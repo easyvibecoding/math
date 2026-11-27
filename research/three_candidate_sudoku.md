@@ -18,7 +18,9 @@ Throughout the main result, blanks lie in the top band and in the first column o
 - The three-candidate edges form an induced matching in the blank graph. In particular, a unit contains at most one three-candidate cell.
 - The blank graph has girth $g>s^\alpha$. Every collection of at most $\lfloor s^\alpha\rfloor$ units supports each candidate in its union.
 
-For any board with the same blank geometry and bound on blanks per unit, exact counting takes $2^{O((m/g)\log(4m/g))}\operatorname{poly}(s)$ time for finite $g$ and polynomial time for a forest. Consequently, $g\ge C m\log\log m/\log m$ suffices for polynomial time for each fixed $C>0$ and sufficiently large $m$. Thus $1/2$ is the boundary among fixed polynomial powers of the side length. The algorithm uses the girth promise and needs no supplied completion.
+For any board with the same blank geometry and bound on blanks per unit, exact counting takes $2^{O((m/g)\log(4m/g))}\operatorname{poly}(s)$ time for finite $g$ and polynomial time for a forest. Consequently, $g\ge C m\log\log m/\log m$ suffices for polynomial time for each fixed $C>0$ and sufficiently large $m$. The algorithm uses the girth promise and needs no supplied completion.
+
+The blank geometry limits the graph to at most $2m=2\sqrt{s}$ vertices. The boundary among fixed powers of the side length is $1/2$. The bounds leave finer promises, such as $g\ge\sqrt{s}/(\log s)^2$, open.
 
 **Proposition 2 (candidate-width baseline).** At width at most two, exact counting is polynomial even with no supplied completion. At width at most three, another-solution Sudoku is NP-complete and total and alternative completion counting are #P-complete under parsimonious reductions. The width-three hardness holds with the blank geometry above and only three candidate symbols. The proof can exhaust both naked singles, which fix a cell with one remaining candidate, and hidden singles, which fix the sole position for a missing symbol in a unit.
 
@@ -115,7 +117,7 @@ This proves the hardness in Proposition 2. Starting with CNF and using §3 witho
 
 **Corollary 3.** Let $q$ be the number of three-candidate cells after singles and $L$ the explicit input length. Width-three Sudoku admits exact counting in $3^q\operatorname{poly}(L)$ time. Assign the $q$ cells in all possible ways. The remaining candidate sets only shrink and have size at most two, so §2 counts the completions of each branch. These completion sets are disjoint. For another-solution testing, compare the total with one.
 
-Under the Exponential Time Hypothesis, another-solution testing in the restricted family admits no $2^{o(q)}\operatorname{poly}(L)$ algorithm. The sparsification lemma lets us use 3-CNF formulas with $t$ variables and $O(t)$ clauses. The switch and OR encoding use $O(t)$ triples. The construction gives $B=O(t)$ blanks and $L=\operatorname{poly}(t)$. As $q\le B$, the hypothesized algorithm would yield a subexponential algorithm for sparse 3-SAT. The same argument rules out $2^{o(B)}\operatorname{poly}(L)$ time. [Impagliazzo, Paturi and Zane, 2001, §2](https://doi.org/10.1006/jcss.2001.1774)
+For 3-CNF formulas with $t$ variables and $O(t)$ clauses, the switch and OR encoding use $O(t)$ triples. The construction gives $q\le B=O(t)$, where $B$ is the number of blanks, and $L=\operatorname{poly}(t)$. An algorithm for another-solution testing on this family with running time $2^{o(q)}\operatorname{poly}(L)$ or $2^{o(B)}\operatorname{poly}(L)$ would yield a $2^{o(t)}$ algorithm for sparse 3-SAT.
 
 ## 6. Realizing an exact number of completions
 
@@ -171,11 +173,11 @@ To extend a specified candidate, start with a selected unit containing its cell.
 
 Let $0<\alpha<1/2$ be fixed. Choose a positive integer $p$ with $p(1-2\alpha)>2\alpha$, and take $r=A c^p+3$ for a fixed integer $A$ large enough that $A^{1-2\alpha}\ge 71^{2\alpha}$. Since $m\le 71rc$, we have $s^\alpha=m^{2\alpha}\le r<2r+1$. The output length of the explicit board is polynomial in the length of the original formula, since $p$ is fixed. Sections 3–5 and the subdivision together give inverse maps on all completions. Without the switch in §3, this is a parsimonious reduction from #SAT. With the switch, the input with $w=0$ supplies an explicit completion, and all other completions correspond to the original satisfying assignments. A completion can be verified in polynomial time, including the requirement to differ from a supplied completion. The structural and local-support properties follow from §§7.1–7.3.
 
-There is also a quantitative lower bound in terms of the ratio $m/g$. The same sparse 3-SAT argument as in §5 gives $c=O(t)$ for $t$ Boolean variables. Even after subdivision, $m/g\le (23+48r)c/(2r+1)\le 24c$ and $s$ is polynomial in $t$. Assuming ETH, another-solution testing on these promised instances therefore admits no $2^{o(m/g)}\operatorname{poly}(s)$ algorithm.
+On sparse 3-SAT with $t$ variables and $O(t)$ clauses, the same argument as in §5 gives $c=O(t)$. After subdivision, $m/g\le(23+48r)c/(2r+1)\le24c$ and $s$ is polynomial in $t$ for fixed $\alpha$. A $2^{o(m/g)}\operatorname{poly}(s)$ algorithm for another-solution testing on the promised instances would therefore yield a $2^{o(t)}$ algorithm for sparse 3-SAT.
 
 ### 7.5. Exact counting when the girth is large
 
-Apply singles as in §2. A contradiction or a filled board yields 0 or 1 immediately. Otherwise delete isolated vertices from the remaining blank graph. Each active vertex has degree at least two, since a unit with one remaining blank would force that entry or certify a contradiction. Each degree is at most three and the geometry bounds the number $n$ of active vertices by $2m$. The residual graph is a subgraph, so its girth is at least the initial $g$. If the initial graph was a forest, the nonempty residual case is impossible.
+Let $N$ be the number of vertices in the input blank graph. Apply singles as in §2. A contradiction or a filled board yields 0 or 1 immediately. Otherwise delete isolated vertices from the remaining blank graph. Each active vertex has degree at least two, since a unit with one remaining blank would force that entry or certify a contradiction. Each degree is at most three, and the number $n$ of residual vertices satisfies $n\le N\le2m$. The residual graph is a subgraph, so its girth is at least the initial $g$. If the initial graph was a forest, the nonempty residual case is impossible.
 
 Let $a$ be the number of degree-three vertices in the residual graph, so its average degree is $d=2+a/n$. For finite input girth $g=2\ell$, with $\ell\ge 2$, the even case of the irregular Moore bound gives
 
@@ -184,7 +186,7 @@ n\ \ge\ 2\sum_{j=0}^{\ell-1}(d-1)^j
 \ \ge\ \ell(1+a/n)^{\lfloor\ell/2\rfloor}.
 $$
 
-The second inequality keeps the final $\lceil\ell/2\rceil$ terms. Since $\log(1+x)\ge x/2$ for $0\le x\le 1$ and $\lfloor\ell/2\rfloor\ge\ell/3$, this implies $a=O((n/g)\log(2n/g))$. A three-candidate blank must have a degree-three row and column. With each such edge using two of the $3a$ incidences, $q\le 3a/2=O((m/g)\log(4m/g))$. Apply Corollary 3 to count all completions. This yields the time bound in Theorem 1. In particular, for $g\ge C m\log\log m/\log m$ the exponent is $O(\log m)$, and for $g\ge C m$ it is bounded by a constant. [Alon, Hoory and Linial, 2002, Theorem 1](https://doi.org/10.1007/S003730200002)
+The second inequality keeps the final $\lceil\ell/2\rceil$ terms. Since $\log(1+x)\ge x/2$ for $0\le x\le 1$ and $\lfloor\ell/2\rfloor\ge\ell/3$, this implies $a=O((n/g)\log(2n/g))$. A three-candidate blank must have a degree-three row and column. With each such edge using two of the $3a$ incidences, $q\le3a/2$. Corollary 3 thus gives a time bound of $2^{O((N/g)\log(2N/g))}\operatorname{poly}(s)$. Using $N\le2m$ yields the time bound in Theorem 1. For $g\ge C m\log\log m/\log m$ the exponent is $O(\log m)$, and for $g\ge C m$ it is bounded by a constant. [Alon, Hoory and Linial, 2002, Theorem 1](https://doi.org/10.1007/S003730200002)
 
 ## 8. Reproducibility
 

@@ -6,13 +6,14 @@ English · [繁體中文](README.zh-TW.md)
 
 [Illustrated paper (PDF)](paper/sudoku-girth.pdf) · [XeLaTeX source](paper/sudoku-girth.tex) · [Lean 4 proofs and reproduction instructions](formal/README.md) · [GPT-6.2 Astra verification report](research/astra-verification.md)
 
-The paper uses XeLaTeX. With TikZ and Noto Serif CJK TC installed, run XeLaTeX twice from the repository root to resolve cross-references.
+## The girth threshold
 
-```sh
-mkdir -p paper/build
-xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
-xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
-```
+Draw an edge between a row and a column for every blank. The **girth** $g$ is the length of the shortest cycle in this graph. The paper places blanks in the top band and the first column of each box, with at most three blanks per row, column, or box. For a board of side $s$, at most $2\sqrt{s}$ rows and columns can contribute vertices.
+
+- For every fixed $0<\alpha<1/2$, testing for a second solution remains NP-complete even when $g>s^\alpha$. Counting all completions or counting alternatives to a supplied solution is #P-complete under reductions that preserve exact counts. In the hard instances, the three-candidate edges form an induced matching. Any candidate fits within every group of at most $\lfloor s^\alpha\rfloor$ rows, columns, or boxes that contains its cell.
+- When $g=\Omega(\sqrt{s}\log\log s/\log s)$, the paper gives a polynomial-time algorithm that counts all completions. The boundary among fixed powers of $s$ is $1/2$. Finer promises such as $g\ge\sqrt{s}/(\log s)^2$ remain open.
+
+One example has **828,100 rows and exactly five completions**. Every candidate, considered separately, fits within any group of up to 95 rows, columns, or boxes that contains its cell. Exact cover checks the five completions on the equivalent graph, and its girth of 96 gives the guarantee for 95 units. Lean 4 checks the component lemmas listed in the formalization guide. The full reduction and runtime analysis are written out in the paper. [Detailed proof](research/three_candidate_sudoku.md) · [Counting and girth checks](research/local_consistency_verification.json)
 
 ## Unique solutions in 4×4 Sudoku
 
@@ -119,13 +120,14 @@ The full inputs, up to two completions, the number of blanks remaining after eac
 
 With at most two candidates per blank, all solutions can be counted in polynomial time. With at most three, deciding whether a supplied solution has an alternative remains NP-complete. The basic threshold follows from prior constructions. The direct construction here also realizes puzzles with exactly $K$ solutions using a number of blanks that grows as $\log K$. [Literature and proof audit (Traditional Chinese)](research/novelty_and_proof_audit.md)
 
-### Shortest cycles and local reasoning
+## Reproduce the paper and checks
 
-Represent each blank as an edge between its row and column. Restrict blanks to the top band and the first column of each box in that band, with at most three blanks per unit. If $s$ is the side length of the board, then for each fixed $0 < \alpha < 1/2$, the shortest cycle can exceed $s^\alpha$ while the three-candidate blanks form an induced matching. Under these restrictions, second-solution testing is NP-complete and exact counting is #P-complete. In any collection of at most $\lfloor s^\alpha \rfloor$ units, any one candidate from the cells covered by those units can be extended to a filling of the selected units.
-
-In the same blank geometry, exact counting takes polynomial time when the shortest cycle is at least on the order of $\sqrt{s}$. The paper gives a finer running-time bound. One constructed instance has exactly five solutions, and each candidate still has local support in any collection of up to 95 units containing its cell. [Paper draft](research/three_candidate_sudoku.md) · [Local-support verification](research/local_consistency_verification.json) · [Candidate-width and counting verification](research/three_candidate_verification.json)
+With TikZ and Noto Serif CJK TC installed, run XeLaTeX twice from the repository root to resolve cross-references. The two Python commands reproduce the [candidate-width report](research/three_candidate_verification.json) and the [local-support report](research/local_consistency_verification.json).
 
 ```sh
+mkdir -p paper/build
+xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
+xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
 python3 -B -m research.verify_three_candidates
 python3 -B -m research.verify_local_consistency
 ```

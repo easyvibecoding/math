@@ -111,6 +111,8 @@ For arbitrary instances in the stated blank geometry, exact completion counting 
 \label{fig:threshold}
 \end{figure}
 
+The scale in Figure~\ref{fig:threshold} comes from the blank geometry. The band has $m$ rows and the designated box columns give at most $m$ column vertices, so the graph has at most $2\sqrt{s}$ vertices. The bounds leave finer girth promises open, for example $g\ge\sqrt{s}/(\log s)^2$.
+
 \paragraph{Prior work.} Easton and Parker established the three-symbol first-completion hardness for partial Latin squares \cite{easton}. Yato and Seta proved unrestricted another-solution hardness and gave a solution-preserving Latin embedding \cite{yato}. From the older local constructions and parsimonious positive 1-in-3-SAT reductions, one can also derive a three-candidate counting and another-solution baseline \cite{bosboom,marx,docker,caifan}. In Marx's Figure~4 the two-list connector has eight cube extensions for each permitted common terminal value. Fixing the upper cube to a coordinate coloring, chosen to match the pinned missing direction, leaves one extension. This permits a solution-preserving version of the baseline. Our use of long cycles also relates to sparse incomparability at every fixed girth bound for decision CSPs \cite{kun}. Theorem~\ref{thm:main} gives a growing girth guarantee for the blank graph of ordinary Sudoku clues, preserves individual solutions, and gives an exact-counting algorithm on the other side of the same fixed-power threshold.
 
 \section{Bivalent counting and branching}
@@ -241,17 +243,17 @@ Identify a column and its box with the same blank scope, and discard units witho
 
 \paragraph{Hardness and growth.} For a fixed rational $a/b\in(0,1/2)$ with positive integers $a,b$, set $r=(71c)^{2a}$. Since $m\le71cr$, we have $m^{2a}\le r^{2a+1}\le r^b<(2r+1)^b$. Hence $g>s^{a/b}$ and the explicit board size is polynomial in the formula length for fixed $a,b$. For a real $\alpha\in(0,1/2)$ choose any fixed rational $a/b$ between $\alpha$ and $1/2$. The same construction supplies all promises for $\alpha$. The switch yields the supplied completion and its alternatives. The version without the switch preserves all models. Completions, including their difference from a named board when required, are verifiable in polynomial time. The standard completeness of SAT and parsimonious completeness of \#SAT prove the lower part of Theorem~\ref{thm:main}.
 
-The sparsification lemma \cite{ipz} permits sparse 3-SAT with $t$ variables and $O(t)$ clauses for ETH lower bounds. Here $c=O(t)$ and $m/g\le (23+48r)c/(2r+1)\le24c$. Under ETH, even the promised instances have no $2^{o(m/g)}\poly(s)$ algorithm for another-solution testing.
+For sparse 3-SAT with $t$ variables and $O(t)$ clauses, the reduction uses $c=O(t)$ triples and $s=\poly(t)$ for fixed $\alpha$. Its output satisfies $m/g\le(23+48r)c/(2r+1)\le24c$. Thus a $2^{o(m/g)}\poly(s)$ algorithm for another-solution testing on the promised instances would yield a $2^{o(t)}$ algorithm for sparse 3-SAT.
 
 \section{The exact-counting upper bound}
 
-Apply singles and return zero on a contradiction or one on a fully determined board. Otherwise remove isolated vertices from the residual blank graph. A degree-one vertex would be a unit with a unique remaining blank, which fixes a single or certifies contradiction. The minimum degree is therefore two and the maximum is three. There are $n\le2m$ vertices. In a forest this nonempty residual case is impossible.
+Let $N$ be the number of vertices in the input blank graph. Apply singles and return zero on a contradiction or one on a fully determined board. Otherwise remove isolated vertices from the residual blank graph. A degree-one vertex would be a unit with a unique remaining blank, which fixes a single or certifies contradiction. The minimum degree is therefore two and the maximum is three. There are $n\le N\le2m$ residual vertices. In a forest this nonempty residual case is impossible.
 
 Let $a$ be the number of degree-three vertices, so the mean degree is $2+a/n$. For finite $g=2\ell\ge4$, the residual graph has girth at least the input girth. The even irregular Moore bound of Alon, Hoory and Linial \cite{ahl} gives
 \[
 n\ge2\sum_{j=0}^{\ell-1}(1+a/n)^j\ge\ell(1+a/n)^{\lfloor\ell/2\rfloor}.
 \]
-Taking logarithms and using $\log(1+x)\ge x/2$ for $0\le x\le1$ and $\lfloor\ell/2\rfloor\ge\ell/3$ shows $a=O((n/g)\log(2n/g))$. Each three-candidate blank has two degree-three endpoints, so $2q\le3a$. Branching only on those blanks proves the stated $2^{O((m/g)\log(4m/g))}\poly(s)$ bound. For $g\ge C m\log\log m/\log m$ the exponent is $O(\log m)$. For $g\ge Cm$ the exponent is bounded by a constant.
+Taking logarithms and using $\log(1+x)\ge x/2$ for $0\le x\le1$ and $\lfloor\ell/2\rfloor\ge\ell/3$ shows $a=O((n/g)\log(2n/g))$. Each three-candidate blank has two degree-three endpoints, so $2q\le3a$. Branching on these blanks gives time $2^{O((N/g)\log(2N/g))}\poly(s)$. Using $N\le2m$ gives the bound in Theorem~\ref{thm:main}. For $g\ge C m\log\log m/\log m$ the exponent is $O(\log m)$. For $g\ge Cm$ the exponent is bounded by a constant.
 
 \section{Realizing an exact number of completions}
 
@@ -290,7 +292,7 @@ Three solutions & 27,889 & 336 & 2 & 36 & 3\\
 Shared variable & 828,100 & 1,824 & 4 & 96 & 5\\
 \bottomrule
 \end{tabular}
-\caption{Exact-cover rechecks on the expanded blank graphs. For the last case, Lemma~\ref{lem:forest} certifies candidate support across any at most 95 selected units. The large arrays are specified by the graph embedding.}
+\caption{Exact-cover counts on the expanded blank graphs. In the last case, Lemma~\ref{lem:forest} certifies each candidate across any group of up to 95 units containing its cell. The graph embedding specifies the large arrays.}
 \label{tab:evidence}
 \end{table}
 
@@ -306,7 +308,6 @@ The Python verifier counts the four expanded instances through their graph repre
 \bibitem{easton} T. Easton and R. G. Parker. On completing Latin squares. \emph{Discrete Applied Mathematics} 113 (2001), 167--181. \href{https://doi.org/10.1016/S0166-218X(00)00282-1}{DOI}.
 \bibitem{eppstein} D. Eppstein. Nonrepetitive paths and cycles in graphs with application to Sudoku. \href{https://arxiv.org/abs/cs/0507053}{arXiv:cs/0507053}, 2005.
 \bibitem{hunt} H. B. Hunt III, M. V. Marathe, V. Radhakrishnan, and R. E. Stearns. The complexity of planar counting problems. \emph{SIAM Journal on Computing} 27 (1998), 1142--1167. \href{https://doi.org/10.1137/S0097539793304601}{DOI}.
-\bibitem{ipz} R. Impagliazzo, R. Paturi, and F. Zane. Which problems have strongly exponential complexity? \emph{Journal of Computer and System Sciences} 63 (2001), 512--530. \href{https://doi.org/10.1006/jcss.2001.1774}{DOI}.
 \bibitem{kun} G. Kun. Constraints, MMSNP and expander relational structures. \href{https://arxiv.org/abs/0706.1701}{arXiv:0706.1701}.
 \bibitem{marx} D. Marx. NP-completeness of list coloring and precoloring extension on the edges of planar graphs. \emph{Journal of Graph Theory} 49 (2005), 313--324. \href{https://doi.org/10.1002/jgt.20085}{DOI}.
 \bibitem{yato} T. Yato and T. Seta. Complexity and completeness of finding another solution and its application to puzzles. \emph{IEICE Transactions on Fundamentals} E86-A (2003), 1052--1060. \href{https://globals.ieice.org/en_transactions/fundamentals/10.1587/e86-a_5_1052/_p}{Journal page}.

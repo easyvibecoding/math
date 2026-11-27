@@ -6,13 +6,14 @@
 
 [圖解論文 PDF](paper/sudoku-girth.pdf) · [XeLaTeX 原稿](paper/sudoku-girth.tex) · [Lean 4 證明與重跑方法](formal/README.md) · [GPT-6.2 Astra 核驗紀錄](research/astra-verification.md)
 
-論文使用 XeLaTeX 排版。安裝 TikZ 與 Noto Serif CJK TC 後，可在專案根目錄重編兩次以更新交叉引用。
+## 最短環的複雜度分界
 
-```sh
-mkdir -p paper/build
-xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
-xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
-```
+把每個空格畫成一條連接橫排和直排的線，圖中最短的環長記為 $g$。論文把空格限在最上方一排宮內，每宮只用第一條直排，每個橫排、直排或宮最多三個空格。盤面邊長為 $s$ 時，空格圖最多有 $2\sqrt{s}$ 個頂點。
+
+- 對每個固定的 $0<\alpha<1/2$，即使要求 $g>s^\alpha$，第二解判定仍是 NP 完全。計算全部解或計算已知解以外的解都是 #P 完全，歸約保留精確解數。困難案例的三候選格在圖上形成誘導匹配。每個候選值都能用在任何包含它、至多 $\lfloor s^\alpha\rfloor$ 個區域的局部填法中。
+- 當 $g=\Omega(\sqrt{s}\log\log s/\log s)$ 時，可以在多項式時間內算出總解數。以 $s$ 的固定冪次衡量，分界是 $1/2$。像 $g\ge\sqrt{s}/(\log s)^2$ 這樣更細的界線仍是開放問題。
+
+其中一題有 **828,100 個橫排，恰好 5 組解**。單獨指定任何一個候選值，只要選的橫排、直排或宮合計至多 95 個且包含該格，就能填出一致的局部解。五組解由等價圖上的精確覆蓋驗算，最短環長 96 則給出 95 個區域的保證。Lean 4 核對形式化指南列出的引理，完整歸約與時間分析見論文。 [英文證明稿](research/three_candidate_sudoku.md) · [計數與環長驗證](research/local_consistency_verification.json)
 
 ## 4×4 數獨唯一解研究
 
@@ -119,13 +120,14 @@ python3 -B sudoku_general.py embed '000/001/012'
 
 每格最多兩個候選時，可以用多項式時間算出全部解數。放寬到三個候選，即使先給一個合法解，判斷有沒有第二解仍是 NP 完全。基礎分界已能由先前研究的構造推出。這裡的直接構造也能產生恰好有 $K$ 個解的題目，讓空格數隨 $\log K$ 成長。 [文獻與逐步證明核對](research/novelty_and_proof_audit.md)
 
-### 空格的最短環與局部推理
+## 重編論文與重跑驗證
 
-把每個空格畫成一條連接橫排和直排的線。限定空格集中在同一個宮帶、每宮同一條直排、每個區域最多三個空格。當盤面邊長為 $s$ 時，對每個固定的 $0<\alpha<1/2$，可以讓最短環長於 $s^\alpha$，並讓三候選格彼此隔開，仍保留第二解的 NP 完全性與精確計數的 #P 完全性。任取至多 $\lfloor s^\alpha\rfloor$ 個區域，都還能替其中單獨指定的一個候選值找到局部填法。
-
-同一類盤面的最短環達到 $\sqrt{s}$ 的量級時，精確計數可在多項式時間內完成。稿件給出更細的時間界線。實測也構造出一題恰有 5 解，而每個候選值仍能通過任何涵蓋它的 95 個以內區域的檢查。 [英文論文稿](research/three_candidate_sudoku.md) · [局部支援驗證](research/local_consistency_verification.json) · [候選數與計數驗證](research/three_candidate_verification.json)
+安裝 TikZ 與 Noto Serif CJK TC 後，可在專案根目錄執行兩次 XeLaTeX 以更新交叉引用。兩條 Python 指令會重現驗證結果。 [候選數與計數驗證](research/three_candidate_verification.json) · [局部支援驗證](research/local_consistency_verification.json)
 
 ```sh
+mkdir -p paper/build
+xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
+xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
 python3 -B -m research.verify_three_candidates
 python3 -B -m research.verify_local_consistency
 ```
