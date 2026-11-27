@@ -1,0 +1,175 @@
+{
+  "complete_grids": 288,
+  "unreduced_grid_mask_pairs": 18874368,
+  "verified_representative_pairs": 131072,
+  "distinct_solvable_puzzles": 15802049,
+  "unique_puzzles": 13579680,
+  "multiple_solution_puzzles": 2222369,
+  "locally_valid_puzzles": 61556225,
+  "locally_valid_unsolvable_puzzles": 45754176,
+  "all_input_boards": 152587890625,
+  "unsolvable_input_boards": 152572088576,
+  "minimum_unique_clues": 4,
+  "maximum_multiple_solution_clues": 12,
+  "minimal_unique_puzzles": 85632,
+  "clue_counts": [
+    {
+      "clues": 0,
+      "unique": 0,
+      "multiple": 1,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 1,
+      "unique": 0,
+      "multiple": 64,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 2,
+      "unique": 0,
+      "multiple": 1696,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 3,
+      "unique": 0,
+      "multiple": 22912,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 4,
+      "unique": 25728,
+      "multiple": 138592,
+      "minimal_unique": 25728
+    },
+    {
+      "clues": 5,
+      "unique": 284160,
+      "multiple": 367872,
+      "minimal_unique": 58368
+    },
+    {
+      "clues": 6,
+      "unique": 1041408,
+      "multiple": 553344,
+      "minimal_unique": 1536
+    },
+    {
+      "clues": 7,
+      "unique": 2141184,
+      "multiple": 544512,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 8,
+      "unique": 2961024,
+      "multiple": 365280,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 9,
+      "unique": 2958336,
+      "multiple": 167424,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 10,
+      "unique": 2204928,
+      "multiple": 50688,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 11,
+      "unique": 1239552,
+      "multiple": 9216,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 12,
+      "unique": 522624,
+      "multiple": 768,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 13,
+      "unique": 161280,
+      "multiple": 0,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 14,
+      "unique": 34560,
+      "multiple": 0,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 15,
+      "unique": 4608,
+      "multiple": 0,
+      "minimal_unique": 0
+    },
+    {
+      "clues": 16,
+      "unique": 288,
+      "multiple": 0,
+      "minimal_unique": 0
+    }
+  ],
+  "representatives": [
+    {
+      "solution": "1234/3412/2143/4321",
+      "orbit_size": 96,
+      "unique_masks": 41401,
+      "clause_masks": [
+        85,
+        170,
+        771,
+        3084,
+        12336,
+        21760,
+        27030,
+        31725,
+        38505,
+        43520,
+        47070,
+        49344,
+        57015,
+        60795
+      ]
+    },
+    {
+      "solution": "1234/3412/2341/4123",
+      "orbit_size": 192,
+      "unique_masks": 50027,
+      "clause_masks": [
+        85,
+        170,
+        3963,
+        4062,
+        13107,
+        15465,
+        21760,
+        27075,
+        27606,
+        28011,
+        31209,
+        31728,
+        38460,
+        38814,
+        40569,
+        43520,
+        46701,
+        46863,
+        50070,
+        52428,
+        54966,
+        57072,
+        59799,
+        60687,
+        61623,
+        61677
+      ]
+    }
+  ]
+}

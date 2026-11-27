@@ -1,0 +1,334 @@
+{
+  "clause_signature": [
+    {
+      "ports": [
+        1,
+        1,
+        1
+      ],
+      "completions": 0
+    },
+    {
+      "ports": [
+        1,
+        1,
+        2
+      ],
+      "completions": 0
+    },
+    {
+      "ports": [
+        1,
+        2,
+        1
+      ],
+      "completions": 0
+    },
+    {
+      "ports": [
+        1,
+        2,
+        2
+      ],
+      "completions": 1
+    },
+    {
+      "ports": [
+        2,
+        1,
+        1
+      ],
+      "completions": 0
+    },
+    {
+      "ports": [
+        2,
+        1,
+        2
+      ],
+      "completions": 1
+    },
+    {
+      "ports": [
+        2,
+        2,
+        1
+      ],
+      "completions": 1
+    },
+    {
+      "ports": [
+        2,
+        2,
+        2
+      ],
+      "completions": 0
+    }
+  ],
+  "small_exact_one_formulas": 29,
+  "cnf_instances": [
+    {
+      "source_variables": 0,
+      "cnf": [],
+      "with_reference": false,
+      "source_models": 1,
+      "constructed_models": 1,
+      "box_side": 69
+    },
+    {
+      "source_variables": 0,
+      "cnf": [],
+      "with_reference": true,
+      "source_models": 1,
+      "constructed_models": 2,
+      "box_side": 92
+    },
+    {
+      "source_variables": 1,
+      "cnf": [
+        []
+      ],
+      "with_reference": false,
+      "source_models": 0,
+      "constructed_models": 0,
+      "box_side": 115
+    },
+    {
+      "source_variables": 1,
+      "cnf": [
+        []
+      ],
+      "with_reference": true,
+      "source_models": 0,
+      "constructed_models": 1,
+      "box_side": 299
+    },
+    {
+      "source_variables": 1,
+      "cnf": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "with_reference": false,
+      "source_models": 0,
+      "constructed_models": 0,
+      "box_side": 138
+    },
+    {
+      "source_variables": 1,
+      "cnf": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "with_reference": true,
+      "source_models": 0,
+      "constructed_models": 1,
+      "box_side": 598
+    },
+    {
+      "source_variables": 2,
+      "cnf": [
+        [
+          1
+        ]
+      ],
+      "with_reference": false,
+      "source_models": 2,
+      "constructed_models": 2,
+      "box_side": 138
+    },
+    {
+      "source_variables": 2,
+      "cnf": [
+        [
+          1
+        ]
+      ],
+      "with_reference": true,
+      "source_models": 2,
+      "constructed_models": 3,
+      "box_side": 621
+    },
+    {
+      "source_variables": 2,
+      "cnf": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "with_reference": false,
+      "source_models": 2,
+      "constructed_models": 2,
+      "box_side": 437
+    },
+    {
+      "source_variables": 2,
+      "cnf": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "with_reference": true,
+      "source_models": 2,
+      "constructed_models": 3,
+      "box_side": 1104
+    },
+    {
+      "source_variables": 3,
+      "cnf": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      "with_reference": false,
+      "source_models": 4,
+      "constructed_models": 4,
+      "box_side": 460
+    },
+    {
+      "source_variables": 3,
+      "cnf": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      "with_reference": true,
+      "source_models": 4,
+      "constructed_models": 5,
+      "box_side": 1288
+    }
+  ],
+  "multiplicity_instances": [
+    {
+      "solutions": 1,
+      "box_side": 115,
+      "sudoku_side": 13225,
+      "blank_cells": 260
+    },
+    {
+      "solutions": 2,
+      "box_side": 138,
+      "sudoku_side": 19044,
+      "blank_cells": 312
+    },
+    {
+      "solutions": 3,
+      "box_side": 276,
+      "sudoku_side": 76176,
+      "blank_cells": 624
+    },
+    {
+      "solutions": 5,
+      "box_side": 460,
+      "sudoku_side": 211600,
+      "blank_cells": 1040
+    },
+    {
+      "solutions": 7,
+      "box_side": 460,
+      "sudoku_side": 211600,
+      "blank_cells": 1040
+    },
+    {
+      "solutions": 11,
+      "box_side": 644,
+      "sudoku_side": 414736,
+      "blank_cells": 1456
+    },
+    {
+      "solutions": 16,
+      "box_side": 207,
+      "sudoku_side": 42849,
+      "blank_cells": 468
+    },
+    {
+      "solutions": 31,
+      "box_side": 828,
+      "sudoku_side": 685584,
+      "blank_cells": 1872
+    }
+  ],
+  "materialized_sudokus": [
+    {
+      "sudoku_side": 529,
+      "blank_cells": 52,
+      "candidate_widths": {
+        "2": 46,
+        "3": 4,
+        "1": 2
+      },
+      "after_singles_candidate_widths": {
+        "2": 48,
+        "3": 2
+      },
+      "solutions": 0
+    },
+    {
+      "sudoku_side": 529,
+      "blank_cells": 52,
+      "candidate_widths": {
+        "2": 46,
+        "3": 4,
+        "1": 2
+      },
+      "after_singles_candidate_widths": {
+        "2": 48,
+        "3": 2
+      },
+      "solutions": 1
+    },
+    {
+      "sudoku_side": 529,
+      "blank_cells": 52,
+      "candidate_widths": {
+        "2": 46,
+        "3": 4,
+        "1": 2
+      },
+      "after_singles_candidate_widths": {
+        "2": 48,
+        "3": 2
+      },
+      "solutions": 3
+    }
+  ],
+  "width_two": {
+    "4x4_verified_counts": {
+      "1": 91428,
+      "2": 26384,
+      "4": 1218
+    },
+    "larger_exact_counts": {
+      "9": 8,
+      "16": 256
+    }
+  }
+}

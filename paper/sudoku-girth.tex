@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{hyperref}
+\usepackage{url}
+\definecolor{ink}{HTML}{182936}
+\definecolor{two}{HTML}{126F81}
+\definecolor{three}{HTML}{AB4B23}
+\definecolor{lighttwo}{HTML}{EDF6F6}
+\definecolor{lightthree}{HTML}{FCF1E9}
+\definecolor{rulegray}{HTML}{B5C2CA}
+\hypersetup{colorlinks=true,linkcolor=two,urlcolor=two,citecolor=two,
+  pdftitle={A Girth Threshold for Another-Solution Sudoku},
+  pdfauthor={Chia Chuan Hsu 許嘉銓, GPT-6.2 Sol}}
+\IfFontExistsTF{Noto Serif CJK TC}{\newfontfamily\han{Noto Serif CJK TC}}{%
+  \IfFontExistsTF{Songti TC}{\newfontfamily\han{Songti TC}}{\newfontfamily\han{Hiragino Sans GB}}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\newcommand{\cjk}[1]{{\han #1}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\Pclass}{\mathsf{P}}
+\newcommand{\CountP}{\ensuremath{\mathsf{\#P}}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Eone}{\operatorname{E}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\setlength\emergencystretch{2em}
+\tikzset{vtx/.style={circle,draw=ink,fill=white,inner sep=2pt,minimum size=5.2mm},
+  binary/.style={two,line width=1pt}, ternary/.style={three,line width=1.6pt},
+  pinned/.style={rulegray,dashed,line width=1pt},
+  labelink/.style={text=ink,font=\small}}
+
+\title{\textcolor{ink}{\bfseries A Girth Threshold for Another-Solution Sudoku}\\[3pt]
+\large Exact counting and the limits of local candidate checks}
+\author{Chia Chuan Hsu \cjk{許嘉銓} \and GPT-6.2 Sol}
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+In generalized Sudoku, join a row to a column for every blank cell. We study the resulting bipartite graph when blanks are contained in one band and one column of each box, with at most three blanks per unit. For every fixed $0<\alpha<1/2$, we prove that deciding whether a given solution has an alternative remains $\NP$-complete when the graph's girth exceeds $s^\alpha$, where $s$ is the side of the board. Counting all completions from clues alone and counting alternatives to a supplied solution are both $\CountP$-complete under parsimonious reductions. The hard instances have three candidate symbols and the three-candidate edges form an induced matching. Each individual candidate extends across every set of at most $\lfloor s^\alpha\rfloor$ units containing its cell. In the same blank geometry, counting is polynomial when the girth is at least a constant times $\sqrt{s}\log\log s/\log s$. This determines the transition among fixed powers of the side length. We give explicit reductions, exact-cover checks, and Lean~4 proofs of the mathematical components listed in Section~\ref{sec:lean}.
+\end{abstract}
+
+\begin{quote}\small\cjk{把數獨的每個空格畫成一條線，連接它的橫排與直排。本文證明，即使最短的環隨盤面變大，許多橫排、直排與宮一起檢查還是不會排除任何一個候選值，第二解判定仍可能很難。同一類盤面中，當最短環長到一定程度，就能精確算出所有解。}\end{quote}
+
+\section{The blank graph and the threshold}
+
+An order-$m$ Sudoku has $s=m^2$ symbols, $s$ rows, $s$ columns and $m\times m$ boxes. A \emph{unit} is a row, column, or box. A candidate at a blank is a symbol absent from the clues of all three of its units. Another-solution testing receives the clues and one valid completion and asks whether there is a distinct completion. Alternative counting excludes the supplied completion.
+
+In this paper's restricted geometry, every blank lies in the top band and the first column of its box. Each unit has at most three blanks. Its \emph{blank graph} has one vertex for every row or column containing a blank, and one edge for each blank. Write $g$ for its girth and put $g=\infty$ for a forest. The number of graph vertices is at most $2m$. The blanks of a participating column and of its top-band box have the same scope. Figure~\ref{fig:blank} shows this geometry.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=4.5mm,y=4.5mm]
+  \fill[lighttwo] (0,6) rectangle (9,9);
+  \draw[step=1,rulegray,very thin] (0,0) grid (9,9);
+  \draw[step=3,ink,thick] (0,0) grid (9,9);
+  \foreach \x/\y in {0/8,0/7,3/8,3/6,6/7,6/6}{\fill[two] (\x+.5,\y+.5) circle (.24);}
+  \draw[two,-{Latex[length=2mm]}] (-.4,8.5) -- (-1.5,8.5) node[left,font=\small]{top band};
+  \node[labelink] at (4.5,-.9) {A schematic top band};
+  \begin{scope}[shift={(15,0)}]
+    \foreach \nam/\yy in {1/7.8,2/4.7,3/1.6}{
+      \node[vtx] (r\nam) at (0,\yy) {$r_{\nam}$};
+      \node[vtx] (c\nam) at (5.7,\yy) {$c_{\nam}$};}
+    \foreach \x/\y in {1/1,2/1,1/2,3/2,2/3,3/3}{\draw[binary] (r\x) -- (c\y);}
+    \node[labelink] at (2.85,-.9) {Its six-edge blank graph};
+  \end{scope}
+\end{tikzpicture}
+\caption{Dots show blanks and the other cells contain clues. A column of dots and its box constrain the same blanks. The displayed blank graph has girth six.}
+\label{fig:blank}
+\end{figure}
+
+We say that a family of units supports a candidate if the chosen value can occur in a filling of the union of those units that uses the original candidate sets and satisfies the selected units. The property is tested for one candidate at a time.
+
+\begin{samepage}
+\begin{theorem}[Fixed-power girth threshold]\label{thm:main}
+In the stated blank geometry, for every fixed $0<\alpha<1/2$, another-solution testing is $\NP$-complete and both total and alternative completion counting are $\CountP$-complete under parsimonious reductions. The hard instances satisfy the following properties simultaneously.
+\begin{itemize}
+\item Every blank has two or three candidates drawn from the same three symbols.
+\item Three-candidate edges form an induced matching in the blank graph.
+\item $g>s^\alpha$, and every collection of at most $\lfloor s^\alpha\rfloor$ units supports each candidate of its cells.
+\end{itemize}
+For arbitrary instances in the stated blank geometry, exact completion counting takes $2^{O((m/g)\log(4m/g))}\poly(s)$ time for finite $g$ and polynomial time for a forest. For any fixed $C>0$ and sufficiently large $m$, the algorithm is polynomial when $g\ge C m\log\log m/\log m$. No reference completion is required for the algorithm.
+\end{theorem}
+\end{samepage}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[rulegray,line width=1.2pt,-{Latex[length=2mm]}] (0,0) -- (134,0);
+  \draw[binary,line width=2.8pt] (4,0) -- (64,0);
+  \draw[ternary,line width=2.8pt] (66,0) -- (124,0);
+  \draw[ink,thick] (65,-2) -- (65,2);
+  \node[labelink,below=3mm] at (65,0) {$1/2$};
+  \node[labelink,above=3mm,align=center] at (34,0) {Second-solution hardness\\Parsimonious counting hardness};
+  \node[labelink,above=3mm,align=center] at (98,0) {Polynomial-time\\exact counting};
+  \node[labelink,below=3mm] at (121,0) {exponent $\alpha$};
+\end{tikzpicture}
+\caption{For a promised lower bound $g\ge s^\alpha$, the fixed-power transition is at $\alpha=1/2$. The upper bound also covers a range of girths below $\sqrt{s}$ by logarithmic factors.}
+\label{fig:threshold}
+\end{figure}
+
+\paragraph{Prior work.} Easton and Parker established the three-symbol first-completion hardness for partial Latin squares \cite{easton}. Yato and Seta proved unrestricted another-solution hardness and gave a solution-preserving Latin embedding \cite{yato}. From the older local constructions and parsimonious positive 1-in-3-SAT reductions, one can also derive a three-candidate counting and another-solution baseline \cite{bosboom,marx,docker,caifan}. In Marx's Figure~4 the two-list connector has eight cube extensions for each permitted common terminal value. Fixing the upper cube to a coordinate coloring, chosen to match the pinned missing direction, leaves one extension. This permits a solution-preserving version of the baseline. Our use of long cycles also relates to sparse incomparability at every fixed girth bound for decision CSPs \cite{kun}. Theorem~\ref{thm:main} gives a growing girth guarantee for the blank graph of ordinary Sudoku clues, preserves individual solutions, and gives an exact-counting algorithm on the other side of the same fixed-power threshold.
+
+\section{Bivalent counting and branching}
+
+\begin{lemma}[Two candidates]\label{lem:two}
+Exact counting is polynomial when every candidate set has size at most two. The answer is zero or a power of two.
+\end{lemma}
+\begin{proof}
+Check the givens for conflicts and apply naked and hidden singles. A naked single is a blank with only one candidate. A hidden single is the unique possible position of a missing symbol in a unit. Either placement is forced in every completion. An empty candidate set or a missing symbol without a possible position certifies failure.
+
+After exhaustion each remaining blank has two candidates. In a unit with $h$ blanks there are $h$ missing symbols, each occurring as a candidate at least twice. There are $2h$ candidate appearances, so each symbol occurs exactly twice. Make a graph whose vertices are candidate placements. Join the two placements of each blank and the two possible positions of each missing symbol in each unit. These are the bivalue and bilocation relations \cite{eppstein}. Every edge requires opposite Boolean choices and together these constraints are equivalent to completion. An odd cycle gives no completions. In a bipartite component one may independently choose either color class. With $b$ components the count is $2^b$. The construction and the bipartiteness check take polynomial time, including writing the count in binary.
+\end{proof}
+
+At width at most three, let $q$ be the number of three-candidate blanks after singles. Enumerate their at most $3^q$ assignments. On each branch the rest have width at most two, since assigning a value can only shrink other lists. Lemma~\ref{lem:two} counts each branch, and the branches partition the set of completions. This gives $3^q\poly(s)$ time. A count above one answers the second-solution question when a valid completion is supplied.
+
+\section{A reduction that preserves every solution}
+
+We use positive exact-one triples $\Eone(x,y,z)$, requiring $x+y+z=1$ for Boolean variables. Fix true and false constants with the three constraints $\Eone(T,F_0,F_1)$, $\Eone(T,F_0,F_2)$, $\Eone(T,F_1,F_2)$, a construction from \cite{hunt}. Complement is given by $\Eone(x,\bar x,F_0)$. A Boolean OR with inputs $x,y$ and output $z$ is encoded using one selector for each input row and an auxiliary $a$ by
+\begin{align*}
+ \Eone(p_{00},p_{01},a),\quad &\Eone(p_{10},p_{11},\bar a),\\
+ \Eone(p_{10},p_{11},\bar x),\quad &\Eone(p_{01},p_{11},\bar y),\\
+ &\Eone(p_{00},z,F_0).
+\end{align*}
+The first two constraints choose one selector, the next two identify its row, and the last sets $z=x\lor y$. Every input assignment determines the auxiliaries uniquely. OR and complement suffice to encode the clauses of a CNF formula, and requiring true outputs preserves the model count. The number of triples is linear in the number of literals and named variables. Retain any unused variable by including its complement constraint.
+
+For the reference variant add a switch $w$. Guard each clause $C$ by $\neg w\lor C$ and add $w\lor\neg x_i$ for every input variable. The single model with $w=0$ is known directly. The remaining models have $w=1$ and are exactly the original satisfying assignments.
+
+\subsection{The three-color graph}
+
+The graph is simple, cubic and bipartite. A proper coloring uses all three colors at each vertex. A pinned edge has its color given. On a type-$ab$ wire, the end vertices are joined by a three-edge path. Pin a third edge at each interior vertex to the omitted color. Then the wire has color sequence $a,b,a$ or $b,a,b$ and extends either end uniquely. A hub joins types $12,23,31$ in that order and allows exactly the two sequences $(1,2,3)$ and $(2,3,1)$. These encode the two truth values.
+
+For a variable with $p$ occurrences, make $p$ left and $p$ right hubs. Join left hub $i$ to right hub $i$ by a type-$23$ wire and right hub $i$ to left hub $i+1$ by a type-$31$ wire, cyclically. Along the cycle all hubs are in the same state. Each occurrence has a free type-$12$ port on each side. When $p=1$, the two paths in the cycle have different interiors.
+
+The clause graph has four vertices on each side. Its inputs at $L_0,L_1,L_2$ use colors 1 or 2, with 1 representing true. The edge $L_3R_3$ is pinned to 1 and the external boundary pins at $R_0,R_1,R_3$ have colors $1,2,2$. The following table gives the eight remaining internal edges in order.
+\[
+\begin{array}{c|cccccccc}
+ & e_1&e_2&e_3&e_4&e_5&e_6&e_7&e_8\\ \hline
+\text{left}&L_1&L_2&L_0&L_3&L_0&L_1&L_2&L_3\\
+\text{right}&R_1&R_2&R_2&R_0&R_1&R_0&R_3&R_2
+\end{array}
+\]
+Since counts of each color at the left and right endpoints of internal edges agree, the input colors must have the same multiset as the boundary pins, namely $\{1,2,2\}$. The extensions are
+\[
+\begin{array}{c|rrrrrrrr}
+ (1,2,2)&1&1&2&2&3&3&3&3\\
+ (2,1,2)&3&1&3&3&1&2&3&2\\
+ (2,2,1)&1&2&1&2&3&3&3&3
+\end{array}
+\]
+For uniqueness, $R_3$ forces $e_7=3$, and then $L_2$ forces $e_2$. The exclusions at $R_1$ and $R_0$ force $e_1,e_6$ from the input at $L_1$. The vertices $R_1,R_0,L_3,L_0$ determine $e_5,e_4,e_8,e_3$ in that order. The remaining constraint at $R_2$ holds in every displayed row.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=10mm,y=6.5mm]
+  \foreach \n in {0,1,2,3}{\node[vtx] (L\n) at (0,-\n) {$L_{\n}$};\node[vtx] (R\n) at (4,-\n) {$R_{\n}$};}
+  \foreach \a/\b in {1/1,2/2,3/0,0/1,1/0,3/2}{\draw[binary] (L\a) -- (R\b);}
+  \draw[ternary] (L0) -- (R2);
+  \draw[pinned] (L2) -- (R3);
+  \draw[pinned] (L3) -- (R3);
+  \foreach \i in {0,1,2}{\draw[binary] (L\i) -- ++(-.7,0);}
+  \foreach \i/\col in {0/1,1/2,3/2}{\draw[pinned] (R\i) -- ++(.7,0) node[right,labelink] {\col};}
+  \node[labelink,above] at (0,.4) {inputs at left};
+  \node[labelink,above] at (4,.4) {boundary pins};
+  \draw[binary] (6.4,-.6) -- ++(.55,0) node[right,labelink] {two candidates};
+  \draw[ternary] (6.4,-1.3) -- ++(.55,0) node[right,labelink] {three candidates ($e_3$)};
+  \draw[pinned] (6.4,-2.0) -- ++(.55,0) node[right,labelink] {fixed or forced};
+\end{tikzpicture}
+\caption{One clause after placing the forced color of $e_7$. An edge crossing in this drawing is not a vertex.}
+\label{fig:clause}
+\end{figure}
+
+Make a second, reflected clause graph for each triple. Pin a matching boundary edge between each of the three external pin ports and its reflected counterpart. Connect the two hub ports for each occurrence to the two clause copies by type-$12$ wires. For each of the three possible omitted colors, cyclically connect the required left pin of each wire interior to the required right pin of the next wire of that type. The groups have $3c,3c,6c$ wires for $c$ triples. The offset ensures distinct endpoints for every free and pinned edge. Every vertex now has degree three. Reading the first hub of each variable recovers its state, and a model gives every hub, wire and clause copy uniquely. There are $23c$ vertices on each side, $69c$ edges, and $52c$ uncolored edges.
+
+\subsection{From the graph to native clues}
+
+The complement of a cubic bipartite graph in $K_{m,m}$ is $(m-3)$-regular. Repeated Hall matchings give a factorization into $m-3$ perfect matchings. Fix a different symbol $4,\ldots,m$ on each matching, retain the pinned edges as symbols $1,2,3$, and leave the other graph edges blank. A Latin completion must use a graph color on every graph edge. Conversely a proper graph coloring completes the Latin square. The factorization is computed during the reduction and contributes no choices to a completion.
+
+A convenient form of the Latin embedding uses the cyclic group $\mathbb{Z}_m$. Index rows by $(b,i)$ and columns by $(j,k)$, where $b$ is the band and $j$ the column stack. Symbols are pairs. The filled pattern is $(b+k,i+j)$. Each row, column, and box sees all pairs once. Replace the cells with $b=k=0$ by $(0,L(i,j))$ using the partial Latin square, including its blanks. The original clue pattern fixes every other cell. In a slot, the fixed cells of that row and column already contain all nonzero first coordinates. The remaining row constraint is a Latin row. The column and the corresponding top-band box impose the same Latin column constraint. This proves that extensions correspond bijectively and that the native candidates in a slot are precisely the available Latin symbols with first coordinate zero. The standard Sudoku encoding writes these symbol pairs as integers.
+
+\section{Preserving solutions while lengthening blank cycles}
+
+First pin each clause's forced $e_7$ to color 3. In each copy, $e_3$ is the only three-candidate edge. Its endpoints in one copy have no free edge connecting them to the endpoints in another copy. Thus these edges form an induced matching. Each other free edge has two candidates. At each active graph vertex, the incident lists have one of the following forms, up to relabeling.
+\[
+(ab,ab),\qquad (12,23,13),\qquad (12,13,123),\qquad (12,23,123).
+\]
+Each individual value extends to a distinct assignment on its incident lists. For equal pairs use either ordering. For three two-element lists use either cyclic order. At the two endpoints of $e_3$ the three rows of the clause table give all such supports.
+
+Fix an integer $r\ge3$. Replace a two-candidate edge by an uncolored path of $2r+1$ edges. Give each interior vertex one pin of the omitted color. In path order, list the $r$ interior pairs $(L_i,R_i)$ with $R_i$ immediately before $L_i$. Connect each $L_i$ to the preceding $R_i$ cyclically, precolored with the omitted color. Within a path the free neighbors of $L_i$ are $R_i$ and $R_{i+1}$, with the old endpoint replacing $R_{i+1}$ at the end. The predecessor is distinct from both because $r\ge3$. This pairing produces all missing pins without repeated edges. The free path alternates, has equal terminal colors, and extends either original color uniquely. This topology is shown in Figure~\ref{fig:wire}.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=11mm,y=8mm]
+  \foreach \i/\name in {0/u,1/R_1,2/L_1,3/R_2,4/L_2,5/R_3,6/L_3,7/v}{
+    \node[vtx] (p\i) at (\i,0) {$\name$};}
+  \foreach \i/\j/\sym in {0/1/a,1/2/b,2/3/a,3/4/b,4/5/a,5/6/b,6/7/a}{
+    \draw[binary] (p\i)--node[below,labelink,yshift=-1mm] {$\sym$}(p\j);}
+  \draw[pinned] (p2) to[bend left=32] (p5);
+  \draw[pinned] (p4) to[bend right=33] (p1);
+  \draw[pinned] (p6) to[bend right=30] (p3);
+  \node[labelink,anchor=west] at (8,0) {pin color is the third color};
+\end{tikzpicture}
+\caption{A seven-edge free path replacing a two-candidate edge. Dashed pins join the predecessor pairs and carry fixed colors. Its shown $a,b$ sequence is uniquely determined by the first color. The alternating sequence beginning with $b$ is also permitted.}
+\label{fig:wire}
+\end{figure}
+
+The new order is $m=(23+48r)c$, the number of blanks is $(50+96r)c$, and exactly $2c$ blanks still have three candidates. The new intermediate vertices have free degree two. Any free cycle that meets a path traverses the whole path. A free cycle cannot consist solely of unchanged edges because those edges form a matching. Thus $g\ge 2r+1$. The graph-to-Sudoku construction preserves the blank graph, the candidate sets and all completions.
+
+\begin{lemma}[Support in any small collection of units]\label{lem:forest}
+Every collection of fewer than $g$ units of a constructed instance supports each candidate in its union.
+\end{lemma}
+\begin{proof}
+Identify a column and its box with the same blank scope, and discard units without blanks. The selected units induce a forest in the blank graph. Choose one endpoint of the specified candidate's blank as a root. All candidate lists at a root are supported by its local constraint. Once a value is fixed on the single edge shared with a parent, each child can choose a local filling that respects this value. Other trees can start with any local filling. This produces one joint filling on all selected units. The construction does not require a global solution.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=10mm,y=7.2mm]
+ \node[vtx,fill=lightthree] (u) at (3,2.7) {$r_0$};
+ \node[vtx] (a) at (1.2,1.35) {$c_0$};\node[vtx] (b) at (4.8,1.35) {$c_1$};
+ \node[vtx] (c) at (0,0) {$r_1$};\node[vtx] (d) at (2.4,0) {$r_2$};\node[vtx] (e) at (6,0) {$r_3$};
+ \draw[ternary,-{Latex[length=2mm]}] (u)--node[above left,labelink]{chosen value}(a);
+ \foreach \s/\t in {u/b,a/c,a/d,b/e}{\draw[binary,-{Latex[length=2mm]}] (\s)--(\t);}
+ \node[labelink,anchor=west,align=left] at (7.1,1.3) {Each next unit receives\\one shared cell value.};
+\end{tikzpicture}
+\caption{Local support extends from a root when the selected units induce a forest. The argument applies independently to each candidate.}
+\label{fig:forest}
+\end{figure}
+
+\paragraph{Hardness and growth.} For a fixed rational $a/b\in(0,1/2)$ with positive integers $a,b$, set $r=(71c)^{2a}$. Since $m\le71cr$, we have $m^{2a}\le r^{2a+1}\le r^b<(2r+1)^b$. Hence $g>s^{a/b}$ and the explicit board size is polynomial in the formula length for fixed $a,b$. For a real $\alpha\in(0,1/2)$ choose any fixed rational $a/b$ between $\alpha$ and $1/2$. The same construction supplies all promises for $\alpha$. The switch yields the supplied completion and its alternatives. The version without the switch preserves all models. Completions, including their difference from a named board when required, are verifiable in polynomial time. The standard completeness of SAT and parsimonious completeness of \#SAT prove the lower part of Theorem~\ref{thm:main}.
+
+The sparsification lemma \cite{ipz} permits sparse 3-SAT with $t$ variables and $O(t)$ clauses for ETH lower bounds. Here $c=O(t)$ and $m/g\le (23+48r)c/(2r+1)\le24c$. Under ETH, even the promised instances have no $2^{o(m/g)}\poly(s)$ algorithm for another-solution testing.
+
+\section{The exact-counting upper bound}
+
+Apply singles and return zero on a contradiction or one on a fully determined board. Otherwise remove isolated vertices from the residual blank graph. A degree-one vertex would be a unit with a unique remaining blank, which fixes a single or certifies contradiction. The minimum degree is therefore two and the maximum is three. There are $n\le2m$ vertices. In a forest this nonempty residual case is impossible.
+
+Let $a$ be the number of degree-three vertices, so the mean degree is $2+a/n$. For finite $g=2\ell\ge4$, the residual graph has girth at least the input girth. The even irregular Moore bound of Alon, Hoory and Linial \cite{ahl} gives
+\[
+n\ge2\sum_{j=0}^{\ell-1}(1+a/n)^j\ge\ell(1+a/n)^{\lfloor\ell/2\rfloor}.
+\]
+Taking logarithms and using $\log(1+x)\ge x/2$ for $0\le x\le1$ and $\lfloor\ell/2\rfloor\ge\ell/3$ shows $a=O((n/g)\log(2n/g))$. Each three-candidate blank has two degree-three endpoints, so $2q\le3a$. Branching only on those blanks proves the stated $2^{O((m/g)\log(4m/g))}\poly(s)$ bound. For $g\ge C m\log\log m/\log m$ the exponent is $O(\log m)$. For $g\ge Cm$ the exponent is bounded by a constant.
+
+\section{Realizing an exact number of completions}
+
+For every integer $K\ge2$, encode the predicate $x<K$ on $\lfloor\log_2 K\rfloor+1$ bits. A comparator from low bit to high bit uses one gate per bit. If the next bit of $K$ is one, the comparison becomes $\neg x_i\lor\text{old}$; if it is zero, it becomes $\neg x_i\land\text{old}$. The circuit admits exactly $K$ inputs, including zero. With the unexpanded graph, the reduction uses $\Theta(\log K)$ blanks and has side $\Theta((\log K)^2)$. These orders are optimal in the stated geometry because $K\le3^B\le3^{3m}$ for $B$ blanks. The result is a size consequence of the reduction.
+
+\section{Lean 4 and executable checks}\label{sec:lean}
+
+The repository contains a Lean~4.19.0 project with a pinned Mathlib revision. The theorem-level inventory in \texttt{formal/README.md} lists the correspondence between paper claims and the checked statements, including premises of the generic graph lemmas. It also distinguishes the complexity-class proof in this paper from the components rechecked by the Lean kernel. Run \texttt{lake build} from \texttt{formal/} to reproduce the checks.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.23\linewidth}p{.72\linewidth}@{}}
+\toprule
+Component & Checked mathematical statement\\
+\midrule
+Solution maps & The guarded reference, clause signatures, variable cycles, and completion-preserving embeddings into native clues.\\
+Blank geometry & Explicit free-edge subdivision increases girth, and supported values extend on smaller collections of units.\\
+Counting & The component formula for two-way choices and the finite partition into branch fibers.\\
+Quantitative bounds & The rational-power size guarantee and the degree-three bound assuming the even irregular Moore inequality.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The complete graph assembly, Hall factorization, runtime analysis and final complexity-class reductions are given in the mathematical proof. The Lean project checks its stated components with their explicit premises. The audit runs \texttt{\#print axioms} on the main declarations.
+
+Independent Python exact-cover code checks clause signatures and solution counts. The width-two counter agrees with 119,030 eligible 4-by-4 records. Three directly materialized 529-by-529 Sudoku boards with exhausted singles have 50 blanks each. Every candidate is supported within every individual active unit. Independent exact cover gives zero, one and three completions for these boards.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Instance & Side & Bivalent & Ternary & Girth & Solutions\\
+\midrule
+Unsatisfiable triple & 27,889 & 336 & 2 & 36 & 0\\
+Unique triple & 27,889 & 336 & 2 & 36 & 1\\
+Three solutions & 27,889 & 336 & 2 & 36 & 3\\
+Shared variable & 828,100 & 1,824 & 4 & 96 & 5\\
+\bottomrule
+\end{tabular}
+\caption{Exact-cover rechecks on the expanded blank graphs. For the last case, Lemma~\ref{lem:forest} certifies candidate support across any at most 95 selected units. The large arrays are specified by the graph embedding.}
+\label{tab:evidence}
+\end{table}
+
+The Python verifier counts the four expanded instances through their graph representations (Table~\ref{tab:evidence}). It uses the per-path subdivision pins described above. It also counts the port signatures of Marx's variable, clause and two-list connector, before and after fixing the cube. The repository includes the source, compiled paper and machine-readable verification results at \url{https://github.com/easyvibecoding/sudoku-girth}.
+
+\paragraph{Acknowledgments.} GPT-6.2 Astra independently rechecked the Lean declarations, the mathematical proof and the two executable reports. The verification record, including the scope of the checks, accompanies the repository.
+
+\begin{thebibliography}{99}\small
+\bibitem{ahl} N. Alon, S. Hoory, and N. Linial. The Moore bound for irregular graphs. \emph{Graphs and Combinatorics} 18 (2002), 53--57. \href{https://doi.org/10.1007/S003730200002}{DOI}.
+\bibitem{bosboom} J. Bosboom, E. D. Demaine, M. L. Demaine, A. Hesterberg, R. Kimball, and J. Kopinsky. Path Puzzles. \emph{Graphs and Combinatorics} 36 (2020), 251--267. \href{https://arxiv.org/abs/1803.01176}{arXiv:1803.01176}.
+\bibitem{caifan} J.-Y. Cai and A. Z. Fan. Planar 3-way edge perfect matching leads to a Holant dichotomy. \href{https://arxiv.org/abs/2303.16705}{arXiv:2303.16705}, 2023.
+\bibitem{docker} J. D\"ocker, B. Dorn, H. Van Santvliet, and K. Willger. Connecting $k$-dimensional matching and exact cover by $k$-sets. \href{https://arxiv.org/abs/2611.31145}{arXiv:2611.31145}, 2026.
+\bibitem{easton} T. Easton and R. G. Parker. On completing Latin squares. \emph{Discrete Applied Mathematics} 113 (2001), 167--181. \href{https://doi.org/10.1016/S0166-218X(00)00282-1}{DOI}.
+\bibitem{eppstein} D. Eppstein. Nonrepetitive paths and cycles in graphs with application to Sudoku. \href{https://arxiv.org/abs/cs/0507053}{arXiv:cs/0507053}, 2005.
+\bibitem{hunt} H. B. Hunt III, M. V. Marathe, V. Radhakrishnan, and R. E. Stearns. The complexity of planar counting problems. \emph{SIAM Journal on Computing} 27 (1998), 1142--1167. \href{https://doi.org/10.1137/S0097539793304601}{DOI}.
+\bibitem{ipz} R. Impagliazzo, R. Paturi, and F. Zane. Which problems have strongly exponential complexity? \emph{Journal of Computer and System Sciences} 63 (2001), 512--530. \href{https://doi.org/10.1006/jcss.2001.1774}{DOI}.
+\bibitem{kun} G. Kun. Constraints, MMSNP and expander relational structures. \href{https://arxiv.org/abs/0706.1701}{arXiv:0706.1701}.
+\bibitem{marx} D. Marx. NP-completeness of list coloring and precoloring extension on the edges of planar graphs. \emph{Journal of Graph Theory} 49 (2005), 313--324. \href{https://doi.org/10.1002/jgt.20085}{DOI}.
+\bibitem{yato} T. Yato and T. Seta. Complexity and completeness of finding another solution and its application to puzzles. \emph{IEICE Transactions on Fundamentals} E86-A (2003), 1052--1060. \href{https://globals.ieice.org/en_transactions/fundamentals/10.1587/e86-a_5_1052/_p}{Journal page}.
+\end{thebibliography}
+\end{document}
