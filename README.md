@@ -1,10 +1,12 @@
-# 數獨的最短環與第二解
+# A Girth Threshold for Another-Solution Sudoku
 
-**A Girth Threshold for Another-Solution Sudoku** 由 Chia Chuan Hsu 許嘉銓與 GPT-6.2 Sol 署名。論文研究空格形成的最短環，以及它怎樣影響第二解判定與精確計數。
+English · [繁體中文](README.zh-TW.md)
 
-[圖解論文 PDF](paper/sudoku-girth.pdf) · [XeLaTeX 原稿](paper/sudoku-girth.tex) · [Lean 4 證明與重跑方法](formal/README.md) · [GPT-6.2 Astra 核驗紀錄](research/astra-verification.md)
+**A Girth Threshold for Another-Solution Sudoku**, by Chia Chuan Hsu (許嘉銓) and GPT-6.2 Sol, studies how the shortest cycle formed by blank cells affects the complexity of testing for a second solution and counting completions.
 
-論文使用 XeLaTeX 排版。安裝 TikZ 與 Noto Serif CJK TC 後，可在專案根目錄重編兩次以更新交叉引用。
+[Illustrated paper (PDF)](paper/sudoku-girth.pdf) · [XeLaTeX source](paper/sudoku-girth.tex) · [Lean 4 proofs and reproduction instructions](formal/README.md) · [GPT-6.2 Astra verification report](research/astra-verification.md)
+
+The paper uses XeLaTeX. With TikZ and Noto Serif CJK TC installed, run XeLaTeX twice from the repository root to resolve cross-references.
 
 ```sh
 mkdir -p paper/build
@@ -12,55 +14,55 @@ xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
 xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
 ```
 
-## 4×4 數獨唯一解研究
+## Unique solutions in 4×4 Sudoku
 
-標準 4×4 數獨的每個橫排、直排和 2×2 宮都要各有一個 1、2、3、4。盤面用 `0` 表示空格，`/` 分隔橫排。
+In standard 4×4 Sudoku, every row, column, and 2×2 box contains each of the digits 1 through 4 exactly once. The examples use `0` for blanks and `/` to separate rows.
 
-## 只看題目就能判定唯一解
+### Testing uniqueness from the clues alone
 
-每次在空格排除同一橫排、直排和宮裡已出現的數字。有一格只剩一個候選就填入，再重複檢查。**4×4 數獨恰好在這個過程能填滿時有唯一解。** 卡住時，題目有多解或無解。程式也會辨認原本就有衝突的提示。
+For each blank, eliminate the digits already present in its row, column, and box. Fill any blank with one remaining candidate and repeat. **A 4×4 Sudoku has a unique solution exactly when this process fills the board.** If it gets stuck, the puzzle has multiple solutions or none. The program also detects conflicting clues.
 
-下面兩題的提示位置一樣。僅改第三排第二格的數字，就從兩個解變成一個解。
+These two puzzles have clues in exactly the same positions. Changing the second entry in the third row changes the solution count from two to one.
 
-| 盤面 | 解數 |
+| Puzzle | Solutions |
 | --- | ---: |
 | `0004/3000/2100/0000` | 2 |
 | `0004/3000/2300/0000` | 1 |
 
-在第二題，左上角的橫排排除了 `4`，直排排除了 `2`、`3`，所以先填 `1`。每次填入的都是所有解都必須用的數字，因此填滿的合法盤面就是唯一解。對另一個方向，程式檢查了兩個代表盤型的所有挖法。任何唯一解題目都能由其中一種挖法經對稱變換取得。對稱操作保留候選數字的限制，在有解的盤面上，先填哪個已確定的格子都會保留其餘已確定的選項。
+In the second puzzle, the top-left cell's row rules out `4` and its column rules out `2` and `3`, so the first move fills in `1`. Every move is forced in all completions, so a completed legal board is the unique solution. For the converse, the program checks every clue subset of two representative boards. Every uniquely solvable puzzle arises from one of those subsets by symmetry. Symmetries preserve candidate constraints, and filling one forced cell in a solvable puzzle preserves the other forced moves.
 
-## 已知完整答案時的挖空公式
+### Which clues to keep when the solution is known
 
-依照數字重新編號、交換同一宮帶內的橫排或直排、交換宮帶及轉置，288 張完整盤面可以歸入兩個代表盤型。程式對每個代表盤面逐一標定 65,536 種保留方式的解數，再從唯一解與多解的分界提取布林規則。
+Digit relabeling, swaps within bands or stacks, swaps of entire bands or stacks, and transposition divide the 288 completed boards into two symmetry classes. For each representative, the program counts completions for all 65,536 clue subsets and extracts Boolean rules at the boundary between one and multiple solutions.
 
-| 代表盤面 | 等價完整盤面 | 唯一解挖法 | 保留規則數 |
+| Representative board | Equivalent completed boards | Uniquely solvable clue subsets | Clue rules |
 | --- | ---: | ---: | ---: |
 | `1234/3412/2143/4321` | 96 | 41,401 | 14 |
 | `1234/3412/2341/4123` | 192 | 50,027 | 26 |
 
-把保留的格子記為集合 $M$，每條規則指定一組格子 $D$。**每一組 $D$ 至少留一格，就有唯一解。** 可寫成 $\bigwedge_D [M \cap D \ne \varnothing]$。
+Let $M$ be the set of retained cells. Each rule specifies a set of cells $D$. **The puzzle has a unique solution exactly when at least one clue from every $D$ is retained.** Equivalently, $\bigwedge_D [M \cap D \ne \varnothing]$.
 
-提取方法是找出仍然多解、但只要再加任何一格提示就成為唯一解的保留方式。把這種保留方式剩下的空格記為一組 $D$。如果把這組全挖空，至少會留下兩個解。如果題目有多解，一定能逐格加提示到這樣的邊界，因此也一定會漏掉其中一組。這些組也稱為最小不可避免集合（minimal unavoidable sets）。[McGuire、Tugemann 與 Civario 的數獨論文](https://arxiv.org/abs/1201.0749)
+To find these sets, take a clue subset with multiple solutions that becomes uniquely solvable upon adding any one missing clue. Its blank cells form a set $D$. Leaving all of $D$ blank allows at least two solutions. Conversely, any clue subset with multiple solutions can be extended to such a boundary by adding clues one at a time while preserving multiple solutions. It therefore misses one of these sets. The sets are called *minimal unavoidable sets*. [McGuire, Tugemann, and Civario](https://arxiv.org/abs/1201.0749)
 
-例如第一個代表盤面的第 1、2 橫排與第 1、3 直排交會處形成一組四格。如果四格都挖空，就是 `0204/0402/2143/4321`。這題可以互換四個空格裡的 `1` 和 `3`，雖然已經給了 12 個提示，仍有兩個解。
+For example, the cells at the intersections of rows 1 and 2 with columns 1 and 3 form one such set on the first representative. Leaving exactly those four cells blank yields `0204/0402/2143/4321`. Swapping `1` and `3` in the four blanks gives the other solution, even with 12 clues.
 
-## 實測數量
+### Enumeration results
 
-| 項目 | 數量 |
+| Quantity | Count |
 | --- | ---: |
-| 完整盤面 × 保留方式 | 18,874,368 |
-| 保留方式產生的不同盤面 | 15,802,049 |
-| 不同的唯一解盤面 | 13,579,680 |
-| 不同的多解盤面 | 2,222,369 |
-| 提示沒有重複衝突、但整題無解的盤面 | 45,754,176 |
+| Completed board and clue subset pairs | 18,874,368 |
+| Distinct puzzles arising from those pairs | 15,802,049 |
+| Distinct puzzles with one solution | 13,579,680 |
+| Distinct puzzles with multiple solutions | 2,222,369 |
+| Puzzles with no conflicting clues and no solution | 45,754,176 |
 
-唯一解最少需要 **4 個提示**，共有 25,728 個四提示唯一解盤面。能完成的盤面有 **13 個以上提示**時必有唯一解。另有 85,632 個唯一解盤面，拿掉任意一個提示就變成多解，這些盤面使用 4 到 6 個提示。計數包含全空和完整盤面。
+The minimum for a unique solution is **four clues**, and 25,728 four-clue puzzles attain it. Every solvable puzzle with **at least 13 clues** has a unique solution. There are 85,632 minimal uniquely solvable puzzles, for which removing any clue gives multiple solutions. They use four to six clues. The counts include empty and completed boards where applicable.
 
-解數用「完整答案在哪些格相同」算出，再以逐格交集重算代表表。研究時也用逐格生成的另一套完整盤面直接枚舉全部 18,874,368 種挖法，按提示數得到相同的計數。兩種判定規則都逐筆通過 131,072 個代表樣本。
+The program counts completions by checking which cells agree with each completed board and recomputes the representative tables by intersecting cell constraints. A separate enumeration generated completed boards cell by cell and checked all 18,874,368 pairs, obtaining the same counts by clue count. Both uniqueness rules agreed on all 131,072 representative samples.
 
-## 重跑與資料
+### Reproducing the 4×4 experiments
 
-用 Python 3.10 或更新版本，在本資料夾執行。
+Run these commands from the repository root with Python 3.10 or later.
 
 ```sh
 python3 sudoku4.py analyze
@@ -68,42 +70,42 @@ python3 sudoku4.py check '0004/3000/2300/0000'
 python3 sudoku4.py check '0004/3000/2100/0000'
 ```
 
-`sudoku4-analysis.json` 是本次 `analyze` 的實跑結果，含每個提示數的計數及兩個代表盤面的 `clause_masks`。`check` 輸出解數、單候選規則的結果和最多兩個解。
+The output of `analyze` is recorded in [sudoku4-analysis.json](sudoku4-analysis.json). It includes counts by number of clues and the `clause_masks` for the two representatives. The `check` command reports the solution count, whether the single-candidate rule finishes, and up to two solutions.
 
-`sudoku4-representatives.csv.gz` 含全部 131,072 筆代表樣本。每筆給出 `solution`、`clue_mask`、`puzzle`、`solution_count`。每個盤面從一張完整答案挖空而來，所以至少有一個解。解數為 1 的資料就是唯一解的正樣本。
+[sudoku4-representatives.csv.gz](sudoku4-representatives.csv.gz) contains all 131,072 representative samples. Each record includes `solution`, `clue_mask`, `puzzle`, and `solution_count`. Each puzzle is formed by removing clues from a complete board and therefore has at least one solution. A count of 1 marks a uniquely solvable sample.
 
-提示遮罩與規則遮罩都以同一種方式編號。左上角是第 0 位，從左到右逐排掃描，右下角是第 15 位。若 `clue_mask & clause_mask` 有值，表示至少留了一個該組的格子。資料可用同一指令重建。
+Clue masks and rule masks use row-major order, with the top-left cell at bit 0 and the bottom-right cell at bit 15. A nonzero `clue_mask & clause_mask` means at least one clue from that set is present. Rebuild the dataset with the following command.
 
 ```sh
 python3 sudoku4.py dataset | gzip -n > sudoku4-representatives.csv.gz
 ```
 
-## 廣義數獨的第二解問題
+## The second-solution problem for generalized Sudoku
 
-NP 完全性適用於尺寸可以隨輸入增長的數獨族。宮格邊長為 $n$ 時，盤面為 $n^2\times n^2$。任一固定尺寸的盤面種類都有限。我們研究的是給定題目與一個合法完整解之後，判斷是否還有第二個解。這項判定是 NP 完全的，反過來問已知解是否唯一，則對應 coNP 完全的判定。[Yato 與 Seta 的論文](https://globals.ieice.org/en_transactions/fundamentals/10.1587/e86-a_5_1052/_p)
+For box side length $n$, the board is $n^2 \times n^2$. The complexity result concerns this growing family. Each fixed board size has finitely many puzzles. Given a puzzle and a valid completion, deciding whether a different completion exists is NP-complete. Deciding whether the supplied completion is unique is coNP-complete. [Yato and Seta](https://globals.ieice.org/en_transactions/fundamentals/10.1587/e86-a_5_1052/_p)
 
-### 9×9 的反例
+### Where the single-candidate rule stops
 
-沿用方形宮格，從 4×4 往上是 9×9。實測找到一題有 32 個提示的唯一解題目。只填候選數字剩一個的格子會留下 49 格，再加上「某個數字在一個橫排、直排或宮只剩一個位置」仍留下 32 格。去掉左上角的 `6`，同一題變成 3 個解。16×16 也測到兩種單一候選規則都卡住的唯一解盤面。
+A 9×9 example with 32 clues has a unique solution. Filling cells that have only one candidate leaves 49 blanks. Also filling a digit when it has only one possible position in a row, column, or box leaves 32 blanks. Removing the top-left `6` from the original puzzle gives three solutions. We also found a uniquely solvable 16×16 puzzle on which both rules stop before the board is full.
 
-### 兩個候選時的解數公式
+### The solution count with two candidates per blank
 
-給定一個完整解，用盡上述兩種填法後，如果每個空格都恰有兩個候選，就能算出全部解數。考慮其中一個橫排、直排或宮。若它有 $k$ 格空格，也恰好缺 $k$ 個數字。每個缺的數字都有至少兩個可能位置，而所有候選加起來只有 $2k$ 個，因此每個數字恰好有兩個位置。
+Suppose one completion is known and each blank still has exactly two candidates after applying both single-placement rules. A row, column, or box with $k$ blanks is missing $k$ digits. Each missing digit has at least two possible positions, and there are $2k$ candidate entries in the unit. Each missing digit therefore has exactly two possible positions.
 
-把同一數字的兩個可能位置連起來。已知解在兩個位置裡選了一個。要換就得兩格一起換，否則那個數字會重複或消失。相連的格子因此形成一組，每組都能獨立選擇照原解填或一起換。若有 $c$ 組，總解數就是 **$2^c$**。只換一組即可構造第二解。
+Connect those two positions for every missing digit in each unit. The known solution chooses one position in each pair. Changing that choice requires the two cells to change together to avoid repeating or omitting the digit. Every connected component can independently keep its current choices or swap them. With $c$ components there are **$2^c$ solutions**. Swapping one component constructs a second solution.
 
-| 驗證題目 | 剩餘空格 | 可獨立交換的組數 | 精確解數 |
+| Verification puzzle | Remaining blanks | Independently swappable components | Exact solutions |
 | --- | ---: | ---: | ---: |
 | 9×9 | 18 | 3 | 8 |
 | 16×16 | 32 | 8 | 256 |
 
-這個公式只需檢查各區域的候選位置，再走過格子之間的連線。有三個以上候選的盤面目前由分支搜尋確認有沒有第二解。新程式也核對了先前 131,072 筆 4×4 樣本的唯一解標籤，其中 27,602 筆符合兩候選條件，公式算出的解數逐筆與原資料相同。
+The algorithm examines candidate positions in each unit and traverses the connections between cells. For puzzles with a blank that has three or more candidates, the checker uses branching to look for a second solution. In the earlier set of 131,072 representative 4×4 samples, 27,602 met the two-candidate condition. Every count from the formula matched the original data.
 
-### 對照 NP 完全性證明的轉換
+### Checking the reduction used in the NP-completeness proof
 
-拉丁方只要求每個數字在橫排和直排各出現一次。程式實作了 Yato 將 $n\times n$ 部分拉丁方轉成 $n^2\times n^2$ 數獨的構造，每一個拉丁方的解都對應數獨的一個解。程式逐一查對了 11,776 個提示無重複的 3×3 部分拉丁方和轉成 9×9 後的完整解集合。其中 5,592 個有唯一解、244 個有多解、5,940 個無解。另以 4×4 拉丁方驗證了轉成 16×16 後分別有 576、1、0 解的三個案例。[Yato 的完整構造](https://zanotti.univ-tln.fr/ALGO/I51/SudokuNP-complet.pdf#page=24)
+In a Latin square, each symbol occurs once in each row and column. The program implements Yato's reduction from an $n \times n$ partial Latin square to an $n^2 \times n^2$ Sudoku. Each completion of the Latin square corresponds to one Sudoku completion. The program compared the full completion sets for 11,776 partial 3×3 Latin squares with nonconflicting clues and their 9×9 Sudoku images. Of these, 5,592 had one solution, 244 had multiple solutions, and 5,940 had none. Three additional reductions from 4×4 Latin squares to 16×16 Sudoku yielded 576, 1, and 0 solutions. [Yato's construction](https://zanotti.univ-tln.fr/ALGO/I51/SudokuNP-complet.pdf#page=24)
 
-### 重跑廣義實驗
+### Reproducing the generalized experiments
 
 ```sh
 python3 -B study_generalized.py
@@ -111,17 +113,17 @@ python3 -B sudoku_general.py check '610039400/040020083/020004000/001008060/0869
 python3 -B sudoku_general.py embed '000/001/012'
 ```
 
-`sudoku-general-study.json` 收錄原題、最多兩個解、兩種填法各剩幾格、可一起交換的格子座標，以及已查到的完整解數。`check` 可用 `--reference` 傳入已知合法解以啟用兩候選公式。輸入仍用 `0` 表示空格，`A` 到 `Z` 表示 10 到 35。也可以傳入整數矩陣的 JSON。如果 `check` 用分支搜尋找到第二解就停止，`exact_solution_count` 會是 `null`。
+The full inputs, up to two completions, the number of blanks remaining after each propagation rule, the swappable cell coordinates, and any exact counts appear in [sudoku-general-study.json](sudoku-general-study.json). Pass a valid completion to `check` with `--reference` to enable the two-candidate formula. Input uses `0` for blanks and `A` through `Z` for 10 through 35. A JSON integer matrix also works. If branching stops as soon as it finds a second solution, `exact_solution_count` is `null`.
 
-## 兩候選與三候選的複雜度分界
+## The complexity threshold between two and three candidates
 
-每格最多兩個候選時，可以用多項式時間算出全部解數。放寬到三個候選，即使先給一個合法解，判斷有沒有第二解仍是 NP 完全。基礎分界已能由先前研究的構造推出。這裡的直接構造也能產生恰好有 $K$ 個解的題目，讓空格數隨 $\log K$ 成長。 [文獻與逐步證明核對](research/novelty_and_proof_audit.md)
+With at most two candidates per blank, all solutions can be counted in polynomial time. With at most three, deciding whether a supplied solution has an alternative remains NP-complete. The basic threshold follows from prior constructions. The direct construction here also realizes puzzles with exactly $K$ solutions using a number of blanks that grows as $\log K$. [Literature and proof audit (Traditional Chinese)](research/novelty_and_proof_audit.md)
 
-### 空格的最短環與局部推理
+### Shortest cycles and local reasoning
 
-把每個空格畫成一條連接橫排和直排的線。限定空格集中在同一個宮帶、每宮同一條直排、每個區域最多三個空格。當盤面邊長為 $s$ 時，對每個固定的 $0<\alpha<1/2$，可以讓最短環長於 $s^\alpha$，並讓三候選格彼此隔開，仍保留第二解的 NP 完全性與精確計數的 #P 完全性。任取至多 $\lfloor s^\alpha\rfloor$ 個區域，都還能替其中單獨指定的一個候選值找到局部填法。
+Represent each blank as an edge between its row and column. Restrict blanks to the top band and the first column of each box in that band, with at most three blanks per unit. If $s$ is the side length of the board, then for each fixed $0 < \alpha < 1/2$, the shortest cycle can exceed $s^\alpha$ while the three-candidate blanks form an induced matching. Under these restrictions, second-solution testing is NP-complete and exact counting is #P-complete. In any collection of at most $\lfloor s^\alpha \rfloor$ units, any one candidate from the cells covered by those units can be extended to a filling of the selected units.
 
-同一類盤面的最短環達到 $\sqrt{s}$ 的量級時，精確計數可在多項式時間內完成。稿件給出更細的時間界線。實測也構造出一題恰有 5 解，而每個候選值仍能通過任何涵蓋它的 95 個以內區域的檢查。 [英文論文稿](research/three_candidate_sudoku.md) · [局部支援驗證](research/local_consistency_verification.json) · [候選數與計數驗證](research/three_candidate_verification.json)
+In the same blank geometry, exact counting takes polynomial time when the shortest cycle is at least on the order of $\sqrt{s}$. The paper gives a finer running-time bound. One constructed instance has exactly five solutions, and each candidate still has local support in any collection of up to 95 units containing its cell. [Paper draft](research/three_candidate_sudoku.md) · [Local-support verification](research/local_consistency_verification.json) · [Candidate-width and counting verification](research/three_candidate_verification.json)
 
 ```sh
 python3 -B -m research.verify_three_candidates
