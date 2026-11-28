@@ -2,6 +2,8 @@
 
 English · [繁體中文](README.zh-TW.md)
 
+[![Lean proofs and Python reproduction](https://github.com/easyvibecoding/sudoku-girth/actions/workflows/reproducibility.yml/badge.svg?branch=main&event=push)](https://github.com/easyvibecoding/sudoku-girth/actions/workflows/reproducibility.yml)
+
 **A Girth Threshold for Another-Solution Sudoku**, by Chia Chuan Hsu (許嘉銓) and GPT-6.2 Sol, studies how the shortest cycle formed by blank cells affects the complexity of testing for a second solution and counting completions.
 
 [Illustrated paper (PDF)](paper/sudoku-girth.pdf) · [XeLaTeX source](paper/sudoku-girth.tex) · [Lean 4 proofs and reproduction instructions](formal/README.md) · [GPT-6.2 Astra verification report](research/astra-verification.md)
