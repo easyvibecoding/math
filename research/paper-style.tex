@@ -1,0 +1,44 @@
+\usepackage[a4paper,margin=23mm,top=22mm,bottom=20mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172D3A}
+\definecolor{teal}{HTML}{126778}
+\definecolor{rust}{HTML}{9B4223}
+\definecolor{softteal}{HTML}{E3F2F2}
+\definecolor{softrust}{HTML}{FAE9E2}
+\definecolor{faint}{HTML}{ECF0F2}
+\IfFontExistsTF{Noto Serif CJK TC}{\newfontfamily\han{Noto Serif CJK TC}}{%
+  \IfFontExistsTF{Songti TC}{\newfontfamily\han{Songti TC}}{\newfontfamily\han{Hiragino Sans GB}}}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={\PaperTitle},pdfauthor={Chia Chuan Hsu 許嘉銓, GPT-6.2 Sol}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\artifact}[1]{\href{https://github.com/easyvibecoding/math/tree/main/research/#1}{Research artifacts and reproduction commands}}
+\newcommand{\paperheading}{%
+  \thispagestyle{plain}
+  {\color{teal}\rule{\linewidth}{1.1pt}}\par\vspace{3pt}
+  {\color{ink}\LARGE\bfseries \PaperTitle\par}
+  \vspace{5pt}
+  Chia Chuan Hsu {\han 許嘉銓}\quad\textperiodcentered\quad GPT-6.2 Sol
+  \hfill November 29, 2026\par
+  \vspace{8pt}
+}
+\newenvironment{papersummary}{\small\noindent\textbf{Abstract}\par}{\par\vspace{4pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{teal}\PaperShortTitle}
+\fancyfoot[R]{\small\color{teal}\thepage}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\raggedbottom

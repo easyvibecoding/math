@@ -1,0 +1,155 @@
+{
+  "repo": "https://github.com/python/cpython.git",
+  "history_head": "a32f37ed99a37d188897b6071020007ec91cdb29",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.8",
+  "trials": 9,
+  "revision_limit": 120,
+  "differential_tests": 400,
+  "files": [
+    {
+      "path": "Python/bytecodes.c",
+      "revisions": 120,
+      "first_commit": "71a7cb8887cd2974de323e2fd8d0f1435789389c",
+      "last_commit": "865d8d8f890352f5bb0ff58b7707179c8b046f8e",
+      "git_history_list_ms": 85.558,
+      "git_blobs_ms": 65.603,
+      "git_edit_strategy": "batched_first_parent_patches",
+      "git_edit_metadata_ms": 172.874,
+      "cases": [
+        {
+          "workload": "many_literals",
+          "patterns": 48,
+          "maximum_length": 14,
+          "native_setup_us": 132.79,
+          "median_total_ms": {
+            "aho": 81.7228,
+            "find": 324.5661,
+            "delta": 2.2906
+          },
+          "speedup_over_fastest_full": 35.677,
+          "unique_blobs": 119,
+          "full_bytes": 30074477,
+          "delta_bytes": 421604,
+          "edit_hunks": 730,
+          "merged_bands": 676,
+          "fallback_full_scans": 0
+        },
+        {
+          "workload": "single_literal",
+          "patterns": 1,
+          "maximum_length": 7,
+          "native_setup_us": 57.79,
+          "median_total_ms": {
+            "aho": 80.553,
+            "find": 11.5358,
+            "delta": 1.9257
+          },
+          "speedup_over_fastest_full": 5.99,
+          "unique_blobs": 119,
+          "full_bytes": 30074477,
+          "delta_bytes": 402410,
+          "edit_hunks": 730,
+          "merged_bands": 700,
+          "fallback_full_scans": 0
+        }
+      ]
+    },
+    {
+      "path": "Objects/unicodeobject.c",
+      "revisions": 66,
+      "first_commit": "4ef51fa75c17d4f027f2b73ff92be7a8b53eeb4f",
+      "last_commit": "a7c50997978361e2d04bba5938bdc18cf4bab9ba",
+      "git_history_list_ms": 81.303,
+      "git_blobs_ms": 42.438,
+      "git_edit_strategy": "batched_first_parent_patches",
+      "git_edit_metadata_ms": 171.601,
+      "cases": [
+        {
+          "workload": "many_literals",
+          "patterns": 48,
+          "maximum_length": 14,
+          "native_setup_us": 116.21,
+          "median_total_ms": {
+            "aho": 85.158,
+            "find": 406.1103,
+            "delta": 2.683
+          },
+          "speedup_over_fastest_full": 31.74,
+          "unique_blobs": 66,
+          "full_bytes": 30391140,
+          "delta_bytes": 662445,
+          "edit_hunks": 495,
+          "merged_bands": 430,
+          "fallback_full_scans": 0
+        },
+        {
+          "workload": "single_literal",
+          "patterns": 1,
+          "maximum_length": 7,
+          "native_setup_us": 55.58,
+          "median_total_ms": {
+            "aho": 80.8068,
+            "find": 16.9483,
+            "delta": 2.4402
+          },
+          "speedup_over_fastest_full": 6.945,
+          "unique_blobs": 66,
+          "full_bytes": 30391140,
+          "delta_bytes": 649915,
+          "edit_hunks": 495,
+          "merged_bands": 459,
+          "fallback_full_scans": 0
+        }
+      ]
+    },
+    {
+      "path": "Lib/test/test_typing.py",
+      "revisions": 31,
+      "first_commit": "4ef51fa75c17d4f027f2b73ff92be7a8b53eeb4f",
+      "last_commit": "3c92a06e0d08f482f1e368a41670404ef5d247da",
+      "git_history_list_ms": 222.584,
+      "git_blobs_ms": 31.333,
+      "git_edit_strategy": "batched_first_parent_patches",
+      "git_edit_metadata_ms": 253.934,
+      "cases": [
+        {
+          "workload": "many_literals",
+          "patterns": 48,
+          "maximum_length": 14,
+          "native_setup_us": 127.21,
+          "median_total_ms": {
+            "aho": 33.7849,
+            "find": 208.26,
+            "delta": 1.3996
+          },
+          "speedup_over_fastest_full": 24.139,
+          "unique_blobs": 31,
+          "full_bytes": 12478268,
+          "delta_bytes": 423914,
+          "edit_hunks": 87,
+          "merged_bands": 84,
+          "fallback_full_scans": 0
+        },
+        {
+          "workload": "single_literal",
+          "patterns": 1,
+          "maximum_length": 7,
+          "native_setup_us": 61.79,
+          "median_total_ms": {
+            "aho": 32.903,
+            "find": 6.2253,
+            "delta": 1.2415
+          },
+          "speedup_over_fastest_full": 5.014,
+          "unique_blobs": 31,
+          "full_bytes": 12478268,
+          "delta_bytes": 421562,
+          "edit_hunks": 87,
+          "merged_bands": 84,
+          "fallback_full_scans": 0
+        }
+      ]
+    }
+  ]
+}

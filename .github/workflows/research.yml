@@ -1,0 +1,56 @@
+name: Research checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean 4 proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: 'false'
+          build: 'true'
+          use-mathlib-cache: 'true'
+      - name: Audit proof dependencies
+        run: lake env lean -DwarningAsError=true research/ProofAudit.lean
+
+  native:
+    name: Native correctness checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash scripts/check-native.sh
+
+  papers:
+    name: Build three PDFs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install XeLaTeX and CJK font
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-pictures fonts-noto-cjk
+      - name: Compile and check manuscripts
+        run: bash scripts/build-papers.sh "$RUNNER_TEMP/papers"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: papers
+          path: ${{ runner.temp }}/papers/*.pdf
+          if-no-files-found: error

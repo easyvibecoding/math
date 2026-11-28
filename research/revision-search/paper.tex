@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Exact Multi-Literal Counts Across Text Revisions}
+\newcommand{\PaperShortTitle}{Exact multi-literal counts}
+\input{../paper-style.tex}
+\newcommand{\occ}{\operatorname{occ}}
+\begin{document}
+\paperheading
+\begin{papersummary}
+A byte edit can change overlapping matches across both of its boundaries. For a fixed collection of nonempty literals of maximum length \(L\), we prove that scanning an edit band with \(L-1\) shared bytes of context on each side gives the exact change in occurrence counts. Padded bands from an ordered edit script compose after merging gaps shorter than \(2(L-1)\), and the padding radius is worst-case tight for this update rule. A Lean 4 implementation proves equivalence to full counting for every valid script and literal. On 413 SQLite and CPython file versions with aligned edits available, a C++ implementation processes 48 literals 24.1--42.5 times as fast as the faster of two full scans. Generating and validating a one-use Git script took longer than the search time saved in every measured file history.
+\end{papersummary}
+
+\section{Problem}
+Let \(X_0,X_1\) be two byte strings. For each pattern \(p\), count all starting offsets \(i\) for which \(X[i:i+|p|]=p\). The offsets can overlap, as in the two occurrences of \file{aa} in \file{aaa}. The supplied script represents substitutions, deletions and insertions:
+\[
+  X_0 = G_0 A_1 G_1 \cdots A_k G_k,\qquad
+  X_1 = G_0 B_1 G_1 \cdots B_k G_k .
+\]
+Every \(G_i\) is identical in the two versions. An \(A_i\) or \(B_i\) may be empty, and positions on the two sides need not agree as integers. This alignment is an input precondition. The benchmark checks it byte by byte.
+
+Aho--Corasick scans for multiple fixed patterns in a single pass \cite{aho}. Amir et al.\ maintain the occurrences of a static pattern under single-character substitutions, and Alstrup et al.\ support dynamic texts using split and concatenate \cite{amir,alstrup}. We study a simpler interface that preserves only a count vector and takes a complete batch of byte edits as input. It can use an existing literal scanner for each window. The measured contribution is the cost of that arrangement on real Git histories, with script preparation cost reported separately.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.72cm, every node/.style={font=\small}]
+  \draw[fill=faint,draw=none] (0,0) rectangle (11.8,0.7);
+  \draw[fill=faint,draw=none] (0,1.5) rectangle (11.8,2.2);
+  \foreach \y in {0,1.5} {
+    \fill[softteal] (2.55,\y) rectangle (4.05,\y+0.7);
+    \fill[softteal] (7.45,\y) rectangle (8.95,\y+0.7);
+    \fill[softrust] (4.05,\y) rectangle (7.45,\y+0.7);
+    \draw[teal,thick] (2.55,\y) rectangle (8.95,\y+0.7);
+    \node[teal] at (3.3,\y+0.35) {$H_L$};
+    \node[teal] at (8.2,\y+0.35) {$H_R$};
+  }
+  \node[anchor=east] at (-0.15,1.85) {Old};
+  \node[anchor=east] at (-0.15,0.35) {New};
+  \node[rust] at (5.75,1.85) {$A$};
+  \node[rust] at (5.75,0.35) {$B$};
+  \node at (1.2,1.85) {$F_L$};
+  \node at (1.2,0.35) {$F_L$};
+  \node at (10.4,1.85) {$F_R$};
+  \node at (10.4,0.35) {$F_R$};
+\end{tikzpicture}
+\caption{The two shaded scan windows share padding. Lengths are schematic and the replacement may change the file size.}
+\label{fig:padding}
+\end{figure}
+
+\section{The padding theorem}
+Write \(\occ_p(Z)\) for the occurrence count of \(p\) in \(Z\). With \(r=L-1\), merge consecutive edits whose shared gap has length \(<2r\). Thus merged edits are separated by at least \(2r\) bytes. For a band \(A\to B\), set \(H_L\) to the last \(r\) bytes of its common left context and \(H_R\) to the first \(r\) bytes of its common right context, truncating when the file ends. Put \(W_0=H_L A H_R\) and \(W_1=H_L B H_R\). Figure~\ref{fig:padding} shows a single band.
+
+\begin{theorem}[Exact batch update]\label{thm:update}
+For every aligned script, every nonempty \(p\) of length at most \(r+1\), and its merged bands indexed by \(i\),
+\[
+   \occ_p(X_1)=\occ_p(X_0)+
+      \sum_i \left(\occ_p(W_1^{(i)})-\occ_p(W_0^{(i)})\right).
+\]
+\end{theorem}
+\begin{proof}
+For one band, use the decomposition \(F_L H_L A H_R F_R\) and its version with \(B\). Starts in \(F_L\) can look ahead at most \(r\) additional bytes. If \(F_L\) is nonempty then \(|H_L|=r\), so those starts give identical counts. Starts in \(H_L A\) are counted by scanning \(W_0\). In particular, truncating the text after \(H_R\) has no effect on any such start, because \(|H_R|=r\) whenever \(F_R\) is nonempty. The same argument applies to starts in \(H_L B\). Starts in \(H_R F_R\) give the same total on both sides. A scan of a padded window also counts starts in \(H_R\) that match wholly within it. These extra counts are equal in \(W_0,W_1\), so they cancel on subtraction.
+
+Merging two adjacent edits across an unchanged gap copies that gap into both replacements, leaving \(X_0\) and \(X_1\) unchanged. In the resulting list, the two padding regions around an intervening gap fit within that gap. Apply the single-band identity in left-to-right order, using a hybrid string after each replacement. Padding comes from the shared gaps and therefore has the same bytes as in the original script. The full counts telescope. The proof includes empty replacements and padding truncated at an endpoint.
+\end{proof}
+
+\begin{proposition}[Worst-case radius]
+For every \(L\ge2\) and every \(r<L-1\), there is a single deletion for which the padded-window update with radius \(r\) is wrong. The same holds for insufficient padding on the right.
+\end{proposition}
+\begin{proof}
+Take \(p=X_0=a^L\) and delete the last \(a\). The full count falls from one to zero. The old scan window has \(r+1<L\) bytes and the new window is shorter, so both window counts are zero. Deleting the first byte gives the right-hand example.
+\end{proof}
+
+\section{Algorithm and cost}
+Coalesce the edit script in one pass. For each pattern keep the old full count, subtract its old-window counts and add its new-window counts. With an existing automaton, \(k\) incoming edit pairs, \(W\) scanned bytes and \(M_W\) match emissions, the update costs \(O(k+W+M_W)\) plus the time to return the vector. Each window starts the scanner at the initial state. The benchmark switches to a whole-new-file scan when the sum of the old and new scan lengths reaches the new length. This threshold bounds scan traffic. Match emission rates and scanner overhead can still affect running time. Loading blobs, obtaining edit metadata and building the automaton are separate costs.
+
+\section{Experiments}
+The same native library implements the window update, a full Aho--Corasick scan, and full per-pattern C++ string searches. All methods use memory-resident blobs, count overlapping occurrences and skip repeated blobs through the same cache policy. The first unseen file version is scanned in full. On each history the three methods must return identical results before timing. An independent byte-by-byte oracle checks 400 synthetic scripts with insertions, deletions, length changes, repeated bytes, and embedded NULs.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+File & Versions & Bytes & Full & Update & \multicolumn{2}{c}{Speedup}\\
+ & & scanned & ms & ms & 48 terms & 1 term\\
+\midrule
+\file{src/vdbe.c} & 53 & 2.05\% & 51.117 & 1.459 & 35.04 & 8.24\\
+\file{src/select.c} & 78 & 1.55\% & 75.229 & 1.770 & 42.50 & 10.38\\
+\file{src/where.c} & 65 & 1.81\% & 55.150 & 1.441 & 38.26 & 8.49\\
+\file{Python/bytecodes.c} & 120 & 1.40\% & 81.723 & 2.291 & 35.68 & 5.99\\
+\file{Objects/unicodeobject.c} & 66 & 2.18\% & 85.158 & 2.683 & 31.74 & 6.95\\
+\file{Lib/test/test\_typing.py} & 31 & 3.40\% & 33.785 & 1.400 & 24.14 & 5.01\\
+\bottomrule
+\end{tabular}
+\caption{Medians of nine whole-history trials per file. The time and traffic columns use 48 literals. Speedup uses the faster full method for each workload.}
+\label{tab:timing}
+\end{table}
+
+The 48 literals include allocation calls, C control-flow tokens and common punctuation. The single-literal workload uses \file{return} followed by a space. The sampled files come from the first-parent histories of fixed SQLite and CPython revisions. The benchmark retrieves Git patches in a batch, converts line positions to byte positions, and validates identical gaps. The receipts record file revisions, raw timing, processed bytes and seeds for reproduction. \artifact{revision-search}.
+
+\paragraph{Cost of edit metadata.}
+Building and validating the Git edit metadata took 103.4--253.9 ms per file history. The largest single-pass saving in the full-versus-update timings was about 82.5 ms. In these runs, building the metadata for one search costs more than the time the scan saves. Applying the same script repeatedly or receiving it from an editor removes the need to regenerate it for each scan. The measurements cover six selected source files and two dictionaries. Dense or widely separated edits can make the full scan preferable.
+
+\section{Formal verification and replay}
+The Lean model accepts scripts over any alphabet with decidable equality. Its specification uses one matching decision per possible start. It handles all legal alignments by construction because each unchanged gap is stored once. Signed update counts agree with nonnegative full counts.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.54\linewidth}X@{}}
+\toprule
+Lean declaration & Checked property\\
+\midrule
+\file{window\_balance} & One padded replacement\\
+\file{coalesce\_preserves} & Both texts and the separated-band condition\\
+\file{update\_eq\_full\_count}, \file{batch\_eq\_full\_scan} & Exact update per literal and per dictionary\\
+\file{updateOrScan\_eq\_full\_count} & Equality for either scan policy\\
+\file{radius\_sharp} & A deletion counterexample for every smaller radius\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The root Lean build checks the complete update equations and the CI axiom audit checks their dependencies. Native differential tests exercise the compiled scanner and coordinate handling separately. Git parsing, C++ memory management and machine-integer arithmetic are outside the Lean model. The Lean source, JSON receipts, native replay and TeX source are available together. \artifact{revision-search}.
+
+\begin{thebibliography}{9}
+\bibitem{aho} A. V. Aho and M. J. Corasick.
+Efficient string matching: an aid to bibliographic search.
+\emph{Communications of the ACM}, 18(6), 333--340, 1975.
+\href{https://doi.org/10.1145/360825.360855}{DOI}.
+\bibitem{amir} A. Amir, G. M. Landau, M. Lewenstein and D. Sokol.
+Dynamic text and static pattern matching.
+\emph{ACM Transactions on Algorithms}, 3(2), article 19, 2007.
+\href{https://doi.org/10.1145/1240233.1240242}{DOI}.
+\bibitem{alstrup} S. Alstrup, G. S. Brodal and T. Rauhe.
+Pattern matching in dynamic texts.
+\emph{Proceedings of SODA}, 819--828, 2000.
+\href{https://cs.au.dk/~gerth/papers/soda00.pdf}{Authors' manuscript}.
+\end{thebibliography}
+\end{document}

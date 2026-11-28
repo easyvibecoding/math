@@ -1,15 +1,38 @@
 # Math
 
+[![Research checks](https://github.com/easyvibecoding/math/actions/workflows/research.yml/badge.svg)](https://github.com/easyvibecoding/math/actions/workflows/research.yml)
+
 數學研究的長期工作區。每個本機研究題目有一個資料夾，可從裡面的 README 找到手稿、證明、實驗結果和重跑指令。
 
 ## 研究
 
 | 題目 | 成果與驗證 |
 |---|---|
+| [用編輯區間更新多關鍵詞搜尋](research/revision-search/README.md) | 第一順位。已有編輯紀錄時，對 SQLite 與 CPython 六個檔案做精確重疊計數，48 個樣式比最快的完整掃描快 24.1–42.5 倍。 [論文](research/revision-search/paper.pdf) · [Lean 4 證明](research/revision-search/RevisionSearch.lean) |
+| [有臨時封路時的精確最短路](research/road-routing/README.md) | 第二順位。對三張原始路網比較使用相同地標的雙向 ALT。在每輪改動 32 條道路的工作量上快 2.92–3.62 倍。 [論文](research/road-routing/paper.pdf) · [Lean 4 證明](research/road-routing/RoadRouting.lean) |
+| [用固定切點加速 SQL 等值連接計數](research/window-joins/README.md) | 第三順位。Divvy 真實紀錄上的共用切點查詢，含建表相較最快原生基準快 1.76–6.19 倍，另有 DuckDB 逐項核對。 [論文](research/window-joins/paper.pdf) · [Lean 4 證明](research/window-joins/WindowJoins.lean) |
 | [長環平面圖的精確計數](research/graph-counting/README.md) | 研究獨立集、匹配與最大匹配的精確計數。手稿給出演算法與歸約。Python 重跑小圖與構件檢查，Lean 4 核對餘數與互質引理。 [手稿](research/graph-counting/planar-counting.pdf) |
 | [長路徑上的選擇性拉普拉斯求解](research/path-solve/README.md) | 手稿推導快取與回復公式。程式核對 392 次查詢，並在四張原始路網比較強基準，最大為 11,548,845 個節點。 [手稿](research/path-solve/note.pdf) |
 | [數獨候選數、環長與第二解](https://github.com/easyvibecoding/sudoku-girth) | 獨立研究 Repo，收錄三篇手稿、Lean 4 驗證範圍和可重現實驗。 |
 
 長環圖計數與選擇性求解都從沒有岔路的路徑切入。一個把邊拉長來控制環長，另一個先壓縮路徑，再算回查詢點。
 
+前三題依開工前的成功機會排序。文字版本的候選區間可直接用編輯位置界定。路由可壓縮的比例能先從道路度數看出來。等值連接的收益還取決於查詢切點是否重用，以及強基準的前處理成本。
+
 接續研究時，從對應題目的 README 和實際驗證命令開始。 [研究工作約定](AGENTS.md)
+
+## 驗證與編譯
+
+前三篇論文沿用 **Chia Chuan Hsu（許嘉銓）、GPT-6.2 Sol** 的署名。每篇手稿都列出完整的核心正確性命題、Lean 對應定理、原生測試與量測條件。GitHub Actions 在 push、pull request 或手動執行時建置 Lean 證明、查核公理依賴、跑原生對照測試並產出三份 PDF。工作流程上傳重編的論文，Repo 也保留可直接閱讀的版本。
+
+從根目錄執行。Lean 由 Elan 根據 `lean-toolchain` 選用。原生測試需 C++20 與 Python 3，編譯論文需 XeLaTeX、TikZ 與 `Noto Serif CJK TC` 或 macOS 的 `Songti TC`。
+
+```sh
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true research/ProofAudit.lean
+bash scripts/check-native.sh
+bash scripts/build-papers.sh "$(mktemp -d)"
+```
+
+各題 README 提供公開資料上的完整重跑指令。小型原生驗證可以在無資料集下載的環境執行。

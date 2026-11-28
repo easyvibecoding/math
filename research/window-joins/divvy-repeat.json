@@ -1,0 +1,118 @@
+{
+  "input": "https://divvy-tripdata.s3.amazonaws.com/202409-divvy-tripdata.zip",
+  "trip_records": 821276,
+  "non_null_departures": 632126,
+  "non_null_arrivals": 628326,
+  "queries_per_case": 2048,
+  "seed": 18891,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "pandas": "2.3.2",
+  "encodings": [
+    {
+      "key": "station",
+      "cases": [
+        {
+          "left": 632126,
+          "right": 628326,
+          "keys": 1411,
+          "queries": 2048,
+          "oracle_queries": 2660,
+          "trials": 7,
+          "block": 213,
+          "block_bytes": 33401192,
+          "block_setup_ms": 3.8054,
+          "grid_setup_ms": 0.5734,
+          "grid_budget_bytes": 16777216,
+          "methods": {
+            "moving_windows": {
+              "median_ms": 906.9537,
+              "work": 1404673522,
+              "cells": 0
+            },
+            "ordered_corners": {
+              "median_ms": 5.5565,
+              "work": 8172044,
+              "cells": 144
+            },
+            "compressed_grid": {
+              "median_ms": 0.5913,
+              "work": 134040,
+              "cells": 169
+            },
+            "block_prefix": {
+              "median_ms": 2.6208,
+              "work": 0,
+              "cells": 0
+            },
+            "prepared_grid": {
+              "median_ms": 0.0339,
+              "work": 134040,
+              "cells": 169
+            }
+          },
+          "workload": "shared_cutoffs",
+          "distinct_queries": 1746,
+          "duckdb": {
+            "queries": 24,
+            "median_ms_per_query": 1.9832
+          }
+        }
+      ],
+      "duckdb_version": "1.4.3",
+      "duckdb_setup_ms": 8.7
+    },
+    {
+      "key": "station_and_clock_hour",
+      "cases": [
+        {
+          "left": 632126,
+          "right": 628326,
+          "keys": 20159,
+          "queries": 2048,
+          "oracle_queries": 2660,
+          "trials": 7,
+          "block": 3045,
+          "block_bytes": 33463940,
+          "block_setup_ms": 3.6765,
+          "grid_setup_ms": 1.5264,
+          "grid_budget_bytes": 16777216,
+          "methods": {
+            "moving_windows": {
+              "median_ms": 935.9881,
+              "work": 1404673522,
+              "cells": 0
+            },
+            "ordered_corners": {
+              "median_ms": 5.7011,
+              "work": 8172044,
+              "cells": 144
+            },
+            "compressed_grid": {
+              "median_ms": 1.3612,
+              "work": 1339560,
+              "cells": 169
+            },
+            "block_prefix": {
+              "median_ms": 37.222,
+              "work": 0,
+              "cells": 0
+            },
+            "prepared_grid": {
+              "median_ms": 0.0349,
+              "work": 1339560,
+              "cells": 169
+            }
+          },
+          "workload": "shared_cutoffs",
+          "distinct_queries": 1746,
+          "duckdb": {
+            "queries": 24,
+            "median_ms_per_query": 4.4378
+          }
+        }
+      ],
+      "duckdb_version": "1.4.3",
+      "duckdb_setup_ms": 8.684
+    }
+  ]
+}

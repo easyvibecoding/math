@@ -1,0 +1,302 @@
+{
+  "input": "https://divvy-tripdata.s3.amazonaws.com/202409-divvy-tripdata.zip",
+  "trip_records": 821276,
+  "non_null_departures": 632126,
+  "non_null_arrivals": 628326,
+  "queries_per_case": 768,
+  "seed": 7361,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "pandas": "2.3.2",
+  "encodings": [
+    {
+      "key": "station",
+      "cases": [
+        {
+          "left": 632126,
+          "right": 628326,
+          "keys": 1411,
+          "queries": 768,
+          "oracle_queries": 2660,
+          "trials": 7,
+          "block": 213,
+          "block_bytes": 33401192,
+          "block_setup_ms": 3.7075,
+          "grid_setup_ms": 0.0379,
+          "grid_budget_bytes": 16777216,
+          "methods": {
+            "moving_windows": {
+              "median_ms": 1.3991,
+              "work": 2205792,
+              "cells": 0
+            },
+            "ordered_corners": {
+              "median_ms": 11.6055,
+              "work": 17561940,
+              "cells": 3069
+            },
+            "compressed_grid": {
+              "median_ms": null,
+              "work": 0,
+              "cells": 2359296
+            },
+            "block_prefix": {
+              "median_ms": 1.5929,
+              "work": 0,
+              "cells": 0
+            },
+            "prepared_grid": {
+              "median_ms": null,
+              "work": 0,
+              "cells": 2359296
+            }
+          },
+          "workload": "rolling",
+          "distinct_queries": 768,
+          "duckdb": {
+            "queries": 24,
+            "median_ms_per_query": 1.6824
+          }
+        },
+        {
+          "left": 632126,
+          "right": 628326,
+          "keys": 1411,
+          "queries": 768,
+          "oracle_queries": 2660,
+          "trials": 7,
+          "block": 213,
+          "block_bytes": 33401192,
+          "block_setup_ms": 3.488,
+          "grid_setup_ms": 0.051,
+          "grid_budget_bytes": 16777216,
+          "methods": {
+            "moving_windows": {
+              "median_ms": 301.3365,
+              "work": 459046681,
+              "cells": 0
+            },
+            "ordered_corners": {
+              "median_ms": 30.741,
+              "work": 46034605,
+              "cells": 3072
+            },
+            "compressed_grid": {
+              "median_ms": null,
+              "work": 0,
+              "cells": 2353156
+            },
+            "block_prefix": {
+              "median_ms": 1.5785,
+              "work": 0,
+              "cells": 0
+            },
+            "prepared_grid": {
+              "median_ms": null,
+              "work": 0,
+              "cells": 2353156
+            }
+          },
+          "workload": "independent",
+          "distinct_queries": 768,
+          "duckdb": {
+            "queries": 24,
+            "median_ms_per_query": 1.7555
+          }
+        },
+        {
+          "left": 632126,
+          "right": 628326,
+          "keys": 1411,
+          "queries": 768,
+          "oracle_queries": 2660,
+          "trials": 7,
+          "block": 213,
+          "block_bytes": 33401192,
+          "block_setup_ms": 3.8259,
+          "grid_setup_ms": 0.5399,
+          "grid_budget_bytes": 16777216,
+          "methods": {
+            "moving_windows": {
+              "median_ms": 345.9106,
+              "work": 532767736,
+              "cells": 0
+            },
+            "ordered_corners": {
+              "median_ms": 7.9005,
+              "work": 12203806,
+              "cells": 144
+            },
+            "compressed_grid": {
+              "median_ms": 0.5493,
+              "work": 134040,
+              "cells": 169
+            },
+            "block_prefix": {
+              "median_ms": 0.9694,
+              "work": 0,
+              "cells": 0
+            },
+            "prepared_grid": {
+              "median_ms": 0.0131,
+              "work": 134040,
+              "cells": 169
+            }
+          },
+          "workload": "shared_cutoffs",
+          "distinct_queries": 725,
+          "duckdb": {
+            "queries": 24,
+            "median_ms_per_query": 1.9455
+          }
+        }
+      ],
+      "duckdb_version": "1.4.3",
+      "duckdb_setup_ms": 8.521
+    },
+    {
+      "key": "station_and_clock_hour",
+      "cases": [
+        {
+          "left": 632126,
+          "right": 628326,
+          "keys": 20159,
+          "queries": 768,
+          "oracle_queries": 2660,
+          "trials": 7,
+          "block": 3045,
+          "block_bytes": 33463940,
+          "block_setup_ms": 3.6311,
+          "grid_setup_ms": 0.0385,
+          "grid_budget_bytes": 16777216,
+          "methods": {
+            "moving_windows": {
+              "median_ms": 1.4649,
+              "work": 2205792,
+              "cells": 0
+            },
+            "ordered_corners": {
+              "median_ms": 12.0482,
+              "work": 17561940,
+              "cells": 3069
+            },
+            "compressed_grid": {
+              "median_ms": null,
+              "work": 0,
+              "cells": 2359296
+            },
+            "block_prefix": {
+              "median_ms": 14.6296,
+              "work": 0,
+              "cells": 0
+            },
+            "prepared_grid": {
+              "median_ms": null,
+              "work": 0,
+              "cells": 2359296
+            }
+          },
+          "workload": "rolling",
+          "distinct_queries": 768,
+          "duckdb": {
+            "queries": 24,
+            "median_ms_per_query": 3.7671
+          }
+        },
+        {
+          "left": 632126,
+          "right": 628326,
+          "keys": 20159,
+          "queries": 768,
+          "oracle_queries": 2660,
+          "trials": 7,
+          "block": 3045,
+          "block_bytes": 33463940,
+          "block_setup_ms": 3.4119,
+          "grid_setup_ms": 0.051,
+          "grid_budget_bytes": 16777216,
+          "methods": {
+            "moving_windows": {
+              "median_ms": 306.1567,
+              "work": 459046681,
+              "cells": 0
+            },
+            "ordered_corners": {
+              "median_ms": 31.5148,
+              "work": 46034605,
+              "cells": 3072
+            },
+            "compressed_grid": {
+              "median_ms": null,
+              "work": 0,
+              "cells": 2353156
+            },
+            "block_prefix": {
+              "median_ms": 14.9281,
+              "work": 0,
+              "cells": 0
+            },
+            "prepared_grid": {
+              "median_ms": null,
+              "work": 0,
+              "cells": 2353156
+            }
+          },
+          "workload": "independent",
+          "distinct_queries": 768,
+          "duckdb": {
+            "queries": 24,
+            "median_ms_per_query": 4.4599
+          }
+        },
+        {
+          "left": 632126,
+          "right": 628326,
+          "keys": 20159,
+          "queries": 768,
+          "oracle_queries": 2660,
+          "trials": 7,
+          "block": 3045,
+          "block_bytes": 33463940,
+          "block_setup_ms": 3.6638,
+          "grid_setup_ms": 1.369,
+          "grid_budget_bytes": 16777216,
+          "methods": {
+            "moving_windows": {
+              "median_ms": 353.5502,
+              "work": 532767736,
+              "cells": 0
+            },
+            "ordered_corners": {
+              "median_ms": 8.1707,
+              "work": 12203806,
+              "cells": 144
+            },
+            "compressed_grid": {
+              "median_ms": 1.3196,
+              "work": 1339560,
+              "cells": 169
+            },
+            "block_prefix": {
+              "median_ms": 14.1161,
+              "work": 0,
+              "cells": 0
+            },
+            "prepared_grid": {
+              "median_ms": 0.0133,
+              "work": 1339560,
+              "cells": 169
+            }
+          },
+          "workload": "shared_cutoffs",
+          "distinct_queries": 725,
+          "duckdb": {
+            "queries": 24,
+            "median_ms_per_query": 5.1279
+          }
+        }
+      ],
+      "duckdb_version": "1.4.3",
+      "duckdb_setup_ms": 8.465
+    }
+  ]
+}

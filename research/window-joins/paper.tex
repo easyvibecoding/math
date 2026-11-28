@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{An Exact Cutoff Index for Windowed Equijoin Counts}
+\newcommand{\PaperShortTitle}{An exact cutoff index for windowed equijoins}
+\input{../paper-style.tex}
+\begin{document}
+\paperheading
+\begin{papersummary}
+A dashboard may reuse a small set of time boundaries across many count queries. We build a table for two fixed event streams by multiplying per-key bucket counts, then summing the resulting two-dimensional grid. Every pair of windows with indexed boundaries is answered exactly by four lookups. Lean 4 verifies the identity from matching record pairs to the finite lookup table, including empty windows, repeated timestamps and multiplicity. On 821,276 Divvy trip records, the cold index runs 1.76--6.19 times as fast as the fastest tested native alternative on shared-cutoff batches. With the table already built, the same batches run 74--614 times as fast. The rolling and independent-window workloads exceed the grid's memory budget and favor different baselines.
+\end{papersummary}
+
+\section{Query model}
+Let \(A\) and \(B\) be finite event streams sorted by timestamp. A query gives half-open time windows for the two sides. It asks for the number of ordered pairs of records in those windows whose keys are equal. The model includes duplicate records with their original multiplicity. A key can be one attribute or a tuple of attributes. As in an SQL inner equijoin, records without a usable key are excluded. The output is a count rather than the materialized list of matching pairs.
+
+For a timestamp cutoff \(\tau\), the rank of \(\tau\) is the number of records with time strictly below it. Mapping both time boundaries to such ranks preserves the half-open window. This handles ties at either boundary. We take the resulting rank cuts as input to the index. Let
+\[
+  0\le a_0\le\cdots\le a_p\le |A|,\qquad
+  0\le b_0\le\cdots\le b_q\le |B|
+\]
+be the allowed rank cuts. Any query is specified by two ordered pairs of cut indices \(l\le r\) and \(u\le v\). Repeated rank cuts simply create empty bins. The native index deduplicates equal cuts.
+
+Factorized join aggregates and incremental view maintenance exploit products of per-key payloads \cite{fivm}. A two-dimensional prefix table is the same inclusion-exclusion construction used for summed-area tables \cite{crow}. We combine these identities for an explicit workload with repeated cutoff combinations and quantify the costs of building and reusing the resulting index.
+
+\section{Counting via the cutoff grid}
+For \(i<p,j<q\), define \(A_{ik}\) to count key \(k\) in \([a_i,a_{i+1})\), and \(B_{jk}\) to count key \(k\) in \([b_j,b_{j+1})\). Define the cell and prefix values by
+\[
+  C_{ij}=\sum_k A_{ik}B_{jk},\qquad
+  P(x,y)=\sum_{i<x}\sum_{j<y} C_{ij}.
+\]
+The table stores \(P\) at every boundary pair, including its zero row and column.
+
+\begin{theorem}[Exact four-lookup count]\label{thm:count}
+The equijoin count over \(A[a_l:a_r)\) and \(B[b_u:b_v)\) is
+\[
+   P(r,v)+P(l,u)-P(l,v)-P(r,u).
+\]
+\end{theorem}
+\begin{proof}
+Within a pair of bins, each key contributes the Cartesian product of its left and right occurrences, giving exactly \(A_{ik}B_{jk}\) pairs. Summing by key partitions the pairs by shared key. Each pair of records in the full query has a unique pair of bins. Summing the cells in \([l,r)\times[u,v)\) therefore gives the required count. Split the prefix rectangle \([0,r)\times[0,v)\) at \(l,u\). Subtracting \(P(l,v)\) and \(P(r,u)\) removes the parts with \(i<l\) or \(j<u\). The overlap \([0,l)\times[0,u)\) was removed twice and is restored once by \(P(l,u)\). The identity also holds when either interval is empty.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.82cm,y=0.82cm,every node/.style={font=\small}]
+  \fill[softteal] (1,-2) rectangle (3,0);
+  \draw[step=1,gray] (0,-3) grid (3,0);
+  \foreach \i/\j/\n in {0/0/2,0/1/0,0/2/4,1/0/1,1/1/2,1/2/0,2/0/2,2/1/2,2/2/2}
+    \node at (\i+0.5,-\j-0.5) {\n};
+  \draw[very thick,teal] (1,-2) rectangle (3,0);
+  \node[above] at (1.5,0.2) {\(C_{ij}\)};
+  \node[below,teal] at (1.5,-3.2) {sum of shaded cells \(=7\)};
+  \draw[-{Stealth[length=3mm]},thick,teal] (3.55,-1.45) -- (4.7,-1.45);
+  \begin{scope}[xshift=5.35cm]
+    \draw[step=1,gray] (0,-4) grid (4,0);
+    \foreach \i/\j/\n in {0/0/0,0/1/0,0/2/0,0/3/0,1/0/0,1/1/2,1/2/2,1/3/6,
+      2/0/0,2/1/3,2/2/5,2/3/9,3/0/0,3/1/5,3/2/9,3/3/15}
+      \node at (\i+0.5,-\j-0.5) {\n};
+    \foreach \x/\y in {1/0,3/2} \draw[teal,very thick] (\x,-\y-1) rectangle (\x+1,-\y);
+    \foreach \x/\y in {3/0,1/2} \draw[rust,very thick] (\x,-\y-1) rectangle (\x+1,-\y);
+    \node[above] at (2,0.2) {\(P(x,y)\)};
+    \node[below,teal] at (2,-4.2) {four lookups \(=9+0-0-2\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{A three-by-three count grid, with the left-stream bin index increasing to the right. The query uses \([1,3)\times[0,2)\). Teal prefix cells are added and rust cells subtracted.}
+\end{figure}
+
+\paragraph{Construction and query cost.}
+With the cuts in rank order, a scan tallies each participating record once. If key \(k\) occurs in \(s_k\) left bins and \(t_k\) right bins, sparse construction accumulates \(\sum_k s_k t_k\) products. Dense histogram arrays improve locality when the key and bin counts fit. For either implementation, a row running sum followed by column accumulation constructs the prefix table in \(O((p+1)(q+1))\) time. It stores that many counts. Once cuts have integer indices, a query takes constant time and four bounded reads. For arbitrary timestamps, finding the matching cuts adds binary searches. A query with an unknown cut requires a different strategy or a rebuilt table.
+
+\section{Comparison strategies}
+The rolling implementation maintains one count and a histogram on each side. Inserting a record of key \(k\) on the left adds the right histogram at \(k\), and deleting it subtracts that value. The symmetric rule applies on the right. The ordered-corner implementation rewrites each query as four prefix points and sorts the points into a processing order that limits window movement. A block-prefix index precomputes per-key counts at periodic cuts and handles remaining edges of a query using partial blocks. These three methods use the same input representation and C++ process. The prepared block prefix can retain roughly 32 MiB. The cutoff grid's prefix table is capped at 16 MiB.
+
+\section{Divvy replay}
+The September 2024 Divvy data have 821,276 trip rows \cite{divvy}. After rejecting missing station or time values on each side, there are 632,126 departures and 628,326 arrivals. The keys are station, or station plus local clock hour, with dictionary sizes 1,411 and 20,159. The query batches are reproducibly sampled from these records. The shared-cutoff cases use 13 cuts on each side. The original seed also supplies rolling and independent-window workloads. A second seed increases the shared-cutoff batch from 768 to 2,048 queries.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rl l rrr@{}}
+\toprule
+Queries & Key & Fastest comparison & Comparison & Cold grid & Prepared grid\\
+ & & method & ms & ms & ms\\
+\midrule
+768 & Station & Block prefix & 0.9694 & 0.5493 & 0.0131\\
+768 & Station + hour & Ordered corners & 8.1707 & 1.3196 & 0.0133\\
+2,048 & Station & Block prefix & 2.6208 & 0.5913 & 0.0339\\
+2,048 & Station + hour & Ordered corners & 5.7011 & 1.3612 & 0.0349\\
+\bottomrule
+\end{tabular}
+\caption{Median batch time over seven trials. Cold grid includes collecting the batch's cuts, building the table and answering the queries. Prepared timings reuse their respective table.}
+\label{tab:times}
+\end{table}
+
+On these shared-cutoff workloads, the cold grid runs 1.76--6.19 times as fast as the fastest measured alternative. Its 169 count entries take 1,352 bytes, in addition to the cut arrays. The prepared grid is 74--614 times as fast as the comparison methods in Table~\ref{tab:times}. These are within-process latency measurements for count queries. Ordered corners uses the known query batch and the block-prefix comparison already has its index. Each prepared grid can also answer future combinations of its recorded cuts.
+
+The rolling and independent workloads need about 2.35 million prefix entries in the 768-query run, exceeding the 16 MiB budget. The grid declines those cases. Rolling windows are fastest on the rolling workloads, and block prefixes are fastest on the independent windows. A nested-loop count oracle checks 2,660 small cases, including future combinations of indexed cutoffs. An independent grouped SQL implementation in DuckDB checks 192 sampled real-data queries, 24 per measured case. The receipts contain the time, number of cuts, memory bounds, and oracle counts. \artifact{window-joins}.
+
+\section{Verification and scope}
+The Lean model counts pairs over two indexed streams with any finite key dictionary. The frequency-product theorem proves the cell identity. Consecutive bin sums recover the exact original record windows. The verified two-pass prefix recurrence and rectangle identity establish the answer for every bounded query in the finite prefix table.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.54\linewidth}X@{}}
+\toprule
+Lean declaration & Checked property\\
+\midrule
+\file{rankBefore\_spec}, \file{rank\_window\_iff} & Correct lower-bound rank and window conversion\\
+\file{frequency\_dot\_eq\_pairs}, \file{sparse\_cells\_eq} & Dense and sparse cell counts\\
+\file{rectangle\_bins}, \file{scan\_eq\_prefix} & Bin decomposition and prefix recurrence\\
+\file{tableQuery\_eq\_pairs} & End-to-end identity with bounded table lookups\\
+\file{pairs\_insert\_left}, \file{pairs\_insert\_right} & One-record updates for moving windows\\
+\file{pairs\_le\_cartesian} & Count bounded by the full Cartesian product\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The mathematical model uses unbounded natural arithmetic. Native replay exercises time parsing, bin layout, lookup and machine-integer arithmetic with the stated datasets. The root Lean build checks the formal statements, and CI also runs the native test oracle. \artifact{window-joins}.
+
+\begin{thebibliography}{9}
+\bibitem{fivm} A. Kara, M. Nikolic, D. Olteanu and H. Zhang.
+F-IVM: analytics over relational databases under updates.
+\emph{The VLDB Journal}, 33, 2024.
+\href{https://doi.org/10.1007/s00778-023-00817-w}{DOI}.
+\bibitem{crow} F. C. Crow. Summed-area tables for texture mapping.
+\emph{ACM SIGGRAPH Computer Graphics}, 18(3), 207--212, 1984.
+\href{https://doi.org/10.1145/800031.808600}{DOI}.
+\bibitem{divvy} Divvy. System data, September 2024.
+\href{https://divvybikes.com/system-data}{Publisher}
+\quad \href{https://divvy-tripdata.s3.amazonaws.com/202409-divvy-tripdata.zip}{Input archive}.
+\end{thebibliography}
+\end{document}

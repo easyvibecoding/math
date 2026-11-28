@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Exact Road Routing Under Sparse Closures and Tolls}
+\newcommand{\PaperShortTitle}{Exact road routing under sparse changes}
+\input{../paper-style.tex}
+\begin{document}
+\paperheading
+\begin{papersummary}
+Repeated shortest-distance queries can reuse the long degree-two corridors of a fixed undirected network even when individual edges close or become more expensive. An index maps each edge and interior vertex to a position along a corridor. A query sorts its changes and two terminals, then emits only the open links between consecutive retained vertices. We prove that the resulting graph preserves shortest distances and reachability. We also verify landmark reweighting, relaxation and bidirectional termination in Lean 4. On raw road topologies with 114,599 to 2,216,688 vertices, the implementation cuts median query time by a factor of 2.92--3.62 against bidirectional ALT using the same landmarks on the original graphs, with up to 32 modified roads per query.
+\end{papersummary}
+
+\section{Setting}
+Let \(G=(V,E)\) be a loop-free undirected network with positive integer weights. A query specifies source \(s\), target \(t\), and a list of \(k\) distinct edges that close or receive nonnegative extra cost. Each query starts from the base network. The goal is the exact shortest distance, with a separate unreachable result. In the experiments each base edge has unit weight. For arbitrary positive weights, the position-to-length conversion uses the base prefix sums of each corridor.
+
+Contraction hierarchies and their customizable versions provide general shortcuts and fast metric customization \cite{cch}. ALT uses distances from landmarks to guide exact searches \cite{alt}. We restrict shortcuts to maximal degree-two corridors and address ephemeral, sparse changes with arbitrary terminals. This restriction makes each change local to one corridor index entry. We isolate the effect of the resulting graph reduction by using the same bidirectional ALT search and landmark data in both graphs.
+
+\section{Index and query overlay}
+Retain each vertex whose original degree differs from two. Each remaining component consisting entirely of a cycle receives one retained anchor. Trace edges from retained vertices until the next retained vertex, taking the unique outgoing continuation at each degree-two interior vertex. Store the corridor identifier and position for every primitive edge and interior vertex. The walk may end at its starting anchor. Each primitive edge belongs to one corridor and every internal vertex belongs to one corridor.
+
+For a query, insert any interior terminals as new cut vertices. Within each touched corridor, sort the cut vertices and modified edges by position. An edge starting at a cut belongs to the interval following that cut. Between consecutive cuts \(a,b\) use the cost
+\[
+  B(b)-B(a)+\sum_{\text{delays in } [a,b)}\delta_e ,
+\]
+where \(B\) is the base prefix sum. Omit this link if any edge of \([a,b)\) is closed. Existing links in untouched corridors are reused. The native code stores the query links in a temporary adjacency overlay. A change to a corridor without an interior terminal only needs to update its single link.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.85cm,every node/.style={font=\small}]
+  \draw[thick] (0,1.55) -- (11,1.55);
+  \draw[rust,very thick] (7,1.55) -- (8.3,1.55);
+  \foreach \x in {1.4,2.8,5.6,7,8.3,9.65} \fill[ink] (\x,1.55) circle (1.6pt);
+  \foreach \x/\label in {0/u,4.2/s,11/v} {
+     \fill[teal] (\x,1.55) circle (3.1pt);
+     \node[above] at (\x,1.62) {$\label$};
+     \fill[teal] (\x,0) circle (3.1pt);
+     \node[below] at (\x,-0.09) {$\label$};
+  }
+  \node[rust,above] at (7.65,1.61) {closed};
+  \node[above] at (2.1,1.6) {$+\delta$};
+  \draw[teal,very thick] (0,0) -- (4.2,0);
+  \node[above,teal] at (2.1,0) {$B(s)-B(u)+\delta$};
+  \draw[rust,densely dashed] (4.35,0) -- (10.85,0);
+  \node[above,rust] at (7.65,0.02) {link omitted};
+\end{tikzpicture}
+\caption{One query exposes an interior terminal \(s\). A closure removes the link beyond \(s\), while a delay affects the usable link before it.}
+\end{figure}
+
+The trace and index build take \(O(|V|+|E|)\) time and space. Sorting at most \(k+2\) events costs \(O((k+2)\log(k+2))\), and the scan and link writes are linear in the number of events. Clearing the previous overlay takes time proportional to its own size. These costs do not depend on the number of primitive edges in a touched corridor. The subsequent search depends on the size and structure of the retained graph.
+
+\section{Preservation of walks and distances}
+
+\begin{theorem}[Exact contraction]\label{thm:dist}
+After applying the edge changes and retaining \(s,t\), the corridor graph and the modified original have the same shortest \(s\)-to-\(t\) distance and agree on reachability.
+\end{theorem}
+\begin{proof}
+First consider eliminating a vertex \(v\) other than the endpoints. Preserve the arcs between surviving vertices and replace each two-edge traversal through \(v\) by an arc of the total cost. Omit a shortcut that returns to its starting vertex. A walk on the new graph expands to an original walk of equal cost. An original walk between surviving vertices can be projected by replacing every traversal through \(v\) with its shortcut. If the walk enters and returns to the same vertex, remove that excursion. This projection yields a walk of no larger cost. Thus for every budget there exists a walk within that budget in one graph exactly when there is one in the other. Repeated eliminations preserve the same property.
+
+Within a corridor, each interior vertex has at most two possible neighbors. During eliminations these are the nearest surviving positions along either direction. An open segment between two consecutive retained positions reduces to its path sum. If a primitive edge is closed there is no such traversal through the segment. Any open stub ending within the segment is removed, since it only permits excursions to and from the same endpoint. A corridor returning to one anchor can leave a self-loop, which cannot improve a shortest walk. If a terminal splits the same corridor, its open segments can produce parallel links. Consequently the sorted overlay computes precisely the usable links of the elimination, with harmless self-loops allowed by the native code.
+\end{proof}
+
+\section{Search on the query graph}
+For a landmark \(\ell\), write \(d_\ell(x)\) for its base distance to \(x\). For every base edge \(xy\) of weight \(w_0\), the triangle inequalities give \(|d_\ell(x)-d_\ell(y)|\le w_0\). Summing along a corridor and adding nonnegative delays preserves this inequality for the new link weight \(w\). This also bounds the difference of \(h(x,z)=\max_\ell |d_\ell(x)-d_\ell(z)|\) between endpoints of the link. The maximum uses only finite coordinates in the relevant base component, with zero when none is available.
+
+Put \(P(x)=h(x,t)-h(x,s)\) and give each oriented link \(x\to y\) key weight
+\[
+  w'(x,y)=2w(x,y)+P(y)-P(x).
+\]
+Both \(h(\cdot,t)\) and \(h(\cdot,s)\) change by at most \(w\) across a link, so \(w'\) is nonnegative. Along any \(s\)-to-\(t\) walk, the key cost is twice the original cost plus the constant \(P(t)-P(s)\). Hence the key costs order the possible answers exactly as the original costs do. Backward search uses the reversed arcs with the same key weights.
+
+\begin{theorem}[Bidirectional stop]\label{thm:stop}
+For two Dijkstra searches on the key-weight graph, let \(f,b\) be the smallest unsettled finite labels. Maintain a feasible incumbent \(\mu\) that is at most the sum of any two finite labels at a common vertex. If \(\mu\le f+b\), then \(\mu\) is optimal. If either queue runs out, a finite incumbent is optimal and an absent incumbent certifies unreachability.
+\end{theorem}
+\begin{proof}
+Each search maintains feasible labels as walk costs. Its settled labels are exact and its settled outgoing edges have been relaxed. For any comparison walk, consider its first forward-unsettled vertex \(x\). The forward label at \(x\) is at most the prefix cost by relaxation from the preceding settled vertex, or by the zero source label. If \(x\) is backward-settled, its backward label is at most the suffix cost. The meeting at \(x\) bounds \(\mu\) by the full walk cost. If \(x\) is backward-unsettled, the reverse suffix must cross a backward frontier at a label of at most the suffix cost. In this case the walk costs at least \(f+b\). If every vertex of the walk is forward-settled, the label at \(t\) and the zero backward seed already give a meeting. Thus every comparison walk has cost at least \(\mu\) at the stated stop. An exhausted frontier has settled all reachable vertices in its direction, since every walk reaching an unsettled vertex would cross into a finite unsettled label. Any \(s\)-to-\(t\) walk would therefore supply a meeting at an endpoint.
+\end{proof}
+The incumbent updates on each strict label decrease that yields a meeting. Lazy heap entries can be discarded when superseded. The native program returns the distance and number of popped vertices. The theorem also gives a witness expansion rule for a corridor walk.
+
+\section{Road-network experiments}
+We use the Luxembourg, Belgium and Netherlands DIMACS10 undirected road topologies with unit weights \cite{dimacs}. For each graph and each of two seeds, draw 96 terminal pairs for a static workload and 96 for a workload with 32 changes, including a closure incident to the source when possible. On these topologies each query uses a batch of closures and integer delays. Each method runs three shuffled trials. The original graph runs both bidirectional Dijkstra and bidirectional ALT. The corridor graph uses the same four original-graph landmark coordinates and search implementation.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Network & Original & Retained & Original ALT & Corridor ALT & Two-seed\\
+ & vertices & vertices & median ms & median ms & speedup\\
+\midrule
+Luxembourg & 114,599 & 16,905 & 0.250 & 0.071 & 3.50--3.62\\
+Belgium & 1,441,295 & 292,366 & 3.917 & 1.104 & 3.55--3.62\\
+Netherlands & 2,216,688 & 641,810 & 2.081 & 0.714 & 2.92--3.11\\
+\bottomrule
+\end{tabular}
+\caption{Queries with 32 changes. The time columns report the first seed. Query time includes applying the changes and preparing the overlay.}
+\end{table}
+
+Across both seeds every graph uses ALT as its fastest original-graph baseline. The four landmarks are computed once and shared. For the modified workloads, the additional corridor setup time divided by the per-query median saving yields a crossover estimate of 11--43 queries after rounding up. This is a latency estimate from medians, with its supporting timings in the receipts. Over both workloads and seeds, 1,152 query instances are checked for agreement. The native test harness independently compares 1,680 smaller cases against a round-based exhaustive relaxation reference.
+
+These measurements cover undirected road structure, unit baseline weights and sparse independent query overlays. They establish a local comparison against ALT. Turn restrictions, directional travel-time measurements, and comparisons to full customizable routing engines would require distinct workloads and baselines. Tables report the data actually measured. \artifact{road-routing}.
+
+\section{Lean 4 verification}
+The model uses cost-indexed walks and exact natural or integer arithmetic. It instantiates repeated elimination on any loop-free positive graph. The sparse cost theorem accounts for closures, zero-delay omission and the splitting of a segment at a terminal. The shortest-path part proves initialization, the minimum-label settlement theorem, concrete relaxation on the label function, preservation of the incumbent condition, and both termination conditions. The final distance equivalence transfers a reweighted answer through the contracted graph to the original graph.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.54\linewidth}X@{}}
+\toprule
+Lean declaration & Checked property\\
+\midrule
+\file{trimMany\_within\_iff}, \file{trimMany\_shortest\_iff} & Exact distances and reachability under elimination\\
+\file{sparseCost\_eq\_denseCost}, \file{split\_costs} & Sparse patch aggregation and split composition\\
+\file{reweight\_nonnegative}, \file{reweight\_walk} & Nonnegative keys and telescoping\\
+\file{relaxLabels\_preserves}, \file{cover\_after\_relax} & Single-frontier and incumbent invariants\\
+\file{bidirectional\_stop}, \file{bidirectional\_exhaustion} & Optimal stop and unreachable result\\
+\file{query\_distance}, \file{query\_reachable} & End-to-end transfer to original graph\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The model verifies the mathematical graph and search states. The native road parser, trace loop, event sorting, heap layout and fixed-width representation are exercised by replay. The root Lean build and CI audit check the proof dependencies. \artifact{road-routing}.
+
+\begin{thebibliography}{9}
+\bibitem{cch} J. Dibbelt, B. Strasser and D. Wagner.
+Customizable contraction hierarchies.
+\emph{ACM Journal of Experimental Algorithmics}, 21, 2016.
+\href{https://doi.org/10.1145/2886843}{DOI}.
+\bibitem{alt} A. V. Goldberg and C. Harrelson.
+Computing the shortest path: A* search meets graph theory.
+\emph{Proceedings of SODA}, 2005.
+\href{https://www.microsoft.com/en-us/research/publication/computing-the-shortest-path-a-search-meets-graph-theory/}{Microsoft Research}.
+\bibitem{dimacs} 10th DIMACS Implementation Challenge.
+Road networks from OpenStreetMap.
+\href{https://sites.cc.gatech.edu/dimacs10/archive/streets.shtml}{Data archive}.
+\end{thebibliography}
+\end{document}
