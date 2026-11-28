@@ -1,8 +1,8 @@
 # A Girth Threshold for Another-Solution Sudoku
 
-English · [繁體中文](README.zh-TW.md)
+English · [繁體中文](README.zh-TW.md) · [Math research index](../../README.md)
 
-[![Lean proofs and Python reproduction](https://github.com/easyvibecoding/sudoku-girth/actions/workflows/reproducibility.yml/badge.svg?branch=main&event=push)](https://github.com/easyvibecoding/sudoku-girth/actions/workflows/reproducibility.yml)
+[![Research checks](https://github.com/easyvibecoding/math/actions/workflows/research.yml/badge.svg)](https://github.com/easyvibecoding/math/actions/workflows/research.yml)
 
 **A Girth Threshold for Another-Solution Sudoku**, by Chia Chuan Hsu (許嘉銓) and GPT-6.2 Sol, studies how the shortest cycle formed by blank cells affects the complexity of testing for a second solution and counting completions.
 
@@ -67,7 +67,7 @@ The program counts completions by checking which cells agree with each completed
 
 ### Reproducing the 4×4 experiments
 
-Run these commands from the repository root with Python 3.10 or later.
+Run these commands from `research/sudoku-girth` in the Math checkout with Python 3.10 or later.
 
 ```sh
 python3 sudoku4.py analyze
@@ -126,7 +126,7 @@ With at most two candidates per blank, all solutions can be counted in polynomia
 
 ## Reproduce the paper and checks
 
-With TikZ and Noto Serif CJK TC installed, run XeLaTeX twice from the repository root to resolve cross-references. The two Python commands reproduce the [candidate-width report](research/three_candidate_verification.json) and the [local-support report](research/local_consistency_verification.json).
+With TikZ and Noto Serif CJK TC installed, run these commands from `research/sudoku-girth` in the Math checkout. The two Python commands reproduce the [candidate-width report](research/three_candidate_verification.json) and the [local-support report](research/local_consistency_verification.json). From the Math root, `bash scripts/check-sudoku.sh` also checks the reports for both follow-up papers.
 
 ```sh
 mkdir -p paper/build

@@ -261,7 +261,7 @@ For every integer $K\ge2$, encode the predicate $x<K$ on $\lfloor\log_2 K\rfloor
 
 \section{Lean 4 and executable checks}\label{sec:lean}
 
-The repository contains a Lean~4.19.0 project with a pinned Mathlib revision. The theorem-level inventory in \texttt{formal/README.md} lists the correspondence between paper claims and the checked statements, including premises of the generic graph lemmas. It also distinguishes the complexity-class proof in this paper from the components rechecked by the Lean kernel. Run \texttt{lake build} from \texttt{formal/} to reproduce the checks.
+The repository contains a Lean~4.19.0 project with a pinned Mathlib revision. The theorem-level inventory in \texttt{formal/README.md} lists the correspondence between paper claims and the checked statements, including premises of the generic graph lemmas. It also distinguishes the complexity-class proof in this paper from the components rechecked by the Lean kernel. Run \texttt{lake build SudokuGirth} from the Math repository root to reproduce the checks.
 
 \begin{center}\small
 \begin{tabular}{@{}p{.23\linewidth}p{.72\linewidth}@{}}
@@ -296,7 +296,7 @@ Shared variable & 828,100 & 1,824 & 4 & 96 & 5\\
 \label{tab:evidence}
 \end{table}
 
-The Python verifier counts the four expanded instances through their graph representations (Table~\ref{tab:evidence}). It uses the per-path subdivision pins described above. It also counts the port signatures of Marx's variable, clause and two-list connector, before and after fixing the cube. The repository includes the source, compiled paper and machine-readable verification results at \url{https://github.com/easyvibecoding/sudoku-girth}.
+The Python verifier counts the four expanded instances through their graph representations (Table~\ref{tab:evidence}). It uses the per-path subdivision pins described above. It also counts the port signatures of Marx's variable, clause and two-list connector, before and after fixing the cube. The repository includes the source, compiled paper and machine-readable verification results at \href{https://github.com/easyvibecoding/math/tree/main/research/sudoku-girth}{the Math repository}.
 
 \paragraph{Acknowledgments.} GPT-6.2 Astra independently rechecked the Lean declarations, the mathematical proof and the two executable reports. The verification record, including the scope of the checks, accompanies the repository.
 

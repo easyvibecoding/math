@@ -20,13 +20,15 @@
 
 ## 重跑
 
-從專案根目錄使用 Python 3.10 以上、專案內鎖定的 Lean 4，以及含 TikZ 的 XeLaTeX。Lean 檢查候選位置數的界線與配對端點的條件表，兩份 PDF 包含完整歸約與複雜度分析。 [Lean 原始碼](../formal/SudokuGirth/Followups.lean)
+使用 Python 3.10 以上、Math 根目錄鎖定的 Lean 4，以及含 TikZ 的 XeLaTeX。從 Math 根目錄執行以下指令。Lean 檢查候選位置數的界線與配對端點的條件表，兩份 PDF 包含完整歸約與複雜度分析。 [Lean 原始碼](../formal/SudokuGirth/Followups.lean)
 
 ```sh
+lake build SudokuGirth
+lake env lean research/sudoku-girth/formal/FollowupsAudit.lean
+cd research/sudoku-girth
 python3 -B -m research.verify_candidate_excess
 python3 -B -m research.verify_candidate_excess --benchmark
 python3 -B -m research.verify_sharp_girth
-(cd formal && lake build && lake env lean FollowupsAudit.lean)
 mkdir -p paper/build
 for manuscript in candidate-excess sharp-girth; do
   xelatex -halt-on-error -output-directory=paper/build "paper/$manuscript.tex"

@@ -4,12 +4,13 @@ This companion checks the solution correspondences, local-support argument and q
 
 ## Run the checks
 
-From this directory with `elan` available, run the following commands. The toolchain file selects Lean 4.19.0, and the Lake manifest pins the Mathlib commit and its dependencies.
+Run the following commands from the Math repository root with `elan` available. The shared toolchain selects Lean 4.19.0, and the [root Lake manifest](../../../lake-manifest.json) pins the Mathlib commit and its dependencies.
 
 ```sh
 lake exe cache get
-lake build
-lake env lean Audit.lean
+lake build SudokuGirth
+lake env lean research/sudoku-girth/formal/Audit.lean
+lake env lean research/sudoku-girth/formal/FollowupsAudit.lean
 ```
 
 On macOS versions where the native cache executable fails to launch, use the interpreter for the cache step after Lake has checked out the dependencies.
@@ -20,7 +21,7 @@ lake build cache
 lake env lean --run .lake/packages/mathlib/Cache/Main.lean get
 ```
 
-The axiom audit reports the dependencies of the named theorems. Lean's standard `propext`, `Quot.sound` and `Classical.choice` appear where needed. The proofs use checked finite decisions and standard tactics.
+The two audits report the dependencies of the named theorems. The Math workflow also checks all safe declarations in the Sudoku library and accepts only Lean's standard `propext`, `Quot.sound` and `Classical.choice`. The proofs use checked finite decisions and standard tactics.
 
 ## Theorem inventory
 
@@ -39,4 +40,4 @@ The paper proves the assembly of the complete precolored reduction, the Hall fac
 
 ## Follow-up papers
 
-`SudokuGirth.Followups` checks the tally of exact-one incidences, the bound of `12κ` long-constraint occurrences from the Sudoku counts, and the compatibility and color uniqueness at a matched pair of endpoints. Run `lake env lean FollowupsAudit.lean` after `lake build` to print the axioms of the five declarations. The complete counting reductions, algebraic graph construction and runtime bounds are proved in the manuscripts. [Follow-up papers and reproduction guide](../research/followups.md)
+`SudokuGirth.Followups` checks the tally of exact-one incidences, the bound of `12κ` long-constraint occurrences from the Sudoku counts, and the compatibility and color uniqueness at a matched pair of endpoints. The follow-up audit command above prints the axioms of these five declarations. The complete counting reductions, algebraic graph construction and runtime bounds are proved in the manuscripts. [Follow-up papers and reproduction guide](../research/followups.md)

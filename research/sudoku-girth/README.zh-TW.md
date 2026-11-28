@@ -1,8 +1,8 @@
 # 數獨的最短環與第二解
 
-[English](README.md) · 繁體中文
+[English](README.md) · 繁體中文 · [Math 研究索引](../../README.md)
 
-[![Lean 證明與 Python 重現驗證](https://github.com/easyvibecoding/sudoku-girth/actions/workflows/reproducibility.yml/badge.svg?branch=main&event=push)](https://github.com/easyvibecoding/sudoku-girth/actions/workflows/reproducibility.yml)
+[![研究驗證](https://github.com/easyvibecoding/math/actions/workflows/research.yml/badge.svg)](https://github.com/easyvibecoding/math/actions/workflows/research.yml)
 
 **A Girth Threshold for Another-Solution Sudoku** 由 Chia Chuan Hsu 許嘉銓與 GPT-6.2 Sol 署名。論文研究空格形成的最短環，以及它怎樣影響第二解判定與精確計數。
 
@@ -126,7 +126,7 @@ python3 -B sudoku_general.py embed '000/001/012'
 
 ## 重編論文與重跑驗證
 
-安裝 TikZ 與 Noto Serif CJK TC 後，可在專案根目錄執行兩次 XeLaTeX 以更新交叉引用。兩條 Python 指令會重現驗證結果。 [候選數與計數驗證](research/three_candidate_verification.json) · [局部支援驗證](research/local_consistency_verification.json)
+安裝 TikZ 與 Noto Serif CJK TC 後，在 Math 的 `research/sudoku-girth` 執行以下指令。也可從 Math 根目錄用 `bash scripts/check-sudoku.sh` 一次核對原論文及兩篇後續論文的四份報告。 [候選數與計數驗證](research/three_candidate_verification.json) · [局部支援驗證](research/local_consistency_verification.json)
 
 ```sh
 mkdir -p paper/build

@@ -1,28 +1,29 @@
 import RevisionSearch
 import RoadRouting
 import WindowJoins
+import SudokuGirth
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
 
-/-- Inspect every safe declaration from the three research modules, including
-private helpers. Stop on an unapproved axiom anywhere in its dependencies. -/
+/-- Inspect safe declarations in each research library and its submodules,
+including private helpers. -/
 elab "#audit_research" : command => do
   let env ← getEnv
-  let modules := #[`RevisionSearch, `RoadRouting, `WindowJoins]
+  let libraries := #[`RevisionSearch, `RoadRouting, `WindowJoins, `SudokuGirth]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
-  for moduleName in modules do
-    let some moduleIndex := env.getModuleIdx? moduleName
-      | throwError m!"Research module is missing: {moduleName}"
+  for library in libraries do
     let names := env.constants.fold (init := #[]) fun found name info =>
-      if env.getModuleIdxFor? name == some moduleIndex && !info.isUnsafe then found.push name
+      let belongs := (env.getModuleIdxFor? name).any fun index =>
+        library.isPrefixOf env.header.moduleNames[index.toNat]!
+      if belongs && !info.isUnsafe then found.push name
       else found
     if names.isEmpty then
-      throwError m!"No declarations found in {moduleName}"
+      throwError m!"No declarations found in {library}"
     for name in names do
       for axiomName in ← collectAxioms name do
         unless allowed.contains axiomName do
           throwError m!"{name} depends on unsupported axiom {axiomName}"
-    logInfo m!"Audited {names.size} declarations in {moduleName}"
+    logInfo m!"Audited {names.size} declarations in {library}"
 
 #audit_research

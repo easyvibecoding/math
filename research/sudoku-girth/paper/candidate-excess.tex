@@ -125,17 +125,18 @@ Remaining cells & Placements & Core variables & Core clauses & Completions\\
 
 On an arm64 Mac with CPython 3.15.2, the median exact-count time on each of these three boards was about 1.01 seconds for the original ternary-cell counter, 0.14 seconds for binary branching, and 0.13 seconds for the compressed counter. We timed five runs per method after one warm-up, rotating method order and excluding board construction. The original counter runs singles for each ternary assignment. Both new programs initialize the candidate system once. The timing concerns these three constructed instances.
 
-Lean checks the incidence tally and the $12\kappa$ bound from the stated counts of constraints and placements. The model correspondence, branching analysis, and application of the sparse \#SAT theorem are given above. The executable CNF counter uses elementary branching. The sharper asymptotic result invokes the external theorem. Run the following from the project root.
+Lean checks the incidence tally and the $12\kappa$ bound from the stated counts of constraints and placements. The model correspondence, branching analysis, and application of the sparse \#SAT theorem are given above. The executable CNF counter uses elementary branching. The sharper asymptotic result invokes the external theorem. Run the Python checks from \texttt{research/sudoku-girth}. Run the Lean commands from the Math repository root.
 \begin{verbatim}
 python3 -B -m research.verify_candidate_excess
 python3 -B -m research.verify_candidate_excess --benchmark
-(cd formal && lake build && lake env lean FollowupsAudit.lean)
+lake build SudokuGirth
+lake env lean research/sudoku-girth/formal/FollowupsAudit.lean
 \end{verbatim}
 
 \begin{thebibliography}{9}\small
 \bibitem{moore} N. Alon, S. Hoory, and N. Linial. The Moore bound for irregular graphs. \emph{Graphs and Combinatorics} 18 (2002), 53--57. \href{https://doi.org/10.1007/S003730200002}{DOI}.
 \bibitem{eppstein} D. Eppstein. Nonrepetitive paths and cycles in graphs with application to Sudoku. \href{https://arxiv.org/abs/cs/0507053}{arXiv:cs/0507053}, 2005.
-\bibitem{girth} C. C. Hsu and GPT-6.2 Sol. A girth threshold for another-solution Sudoku. \href{https://github.com/easyvibecoding/sudoku-girth/blob/main/paper/sudoku-girth.pdf}{Project manuscript}, 2026.
+\bibitem{girth} C. C. Hsu and GPT-6.2 Sol. A girth threshold for another-solution Sudoku. \href{https://github.com/easyvibecoding/math/blob/main/research/sudoku-girth/paper/sudoku-girth.pdf}{Project manuscript}, 2026.
 \bibitem{lagniez} J.-M. Lagniez and P. Marquis. Preprocessing for propositional model counting. \emph{AAAI}, 2014. \href{https://www.cs.toronto.edu/~fbacchus/csc2512/Readings/preprocessing-for-model-counting.pdf}{Paper}.
 \bibitem{openai} OpenAI. The exponential time hypothesis is false. \href{https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026}{Preprint}, revised October 25, 2026.
 \end{thebibliography}

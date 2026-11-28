@@ -149,16 +149,17 @@ $p$ & $r$ & $q$ & $N$ & $g$\\
 \label{tab:primes}
 \end{table}
 
-The earlier Sudoku manuscript uses path subdivision and holds the same growing-girth promise with local candidate support \cite{girth}. The construction here derives a different count correspondence, enforces global support, and realizes the order of its upper bound on $q$. The proof uses the existing Latin embedding, bipartite independent-set counting hardness, and the Sanov generators. Lean checks the matched-endpoint table and uniqueness of its color. The group construction, girth estimates, and complexity reductions are proved in the text. Run the following from the project root.
+The earlier Sudoku manuscript uses path subdivision and holds the same growing-girth promise with local candidate support \cite{girth}. The construction here derives a different count correspondence, enforces global support, and realizes the order of its upper bound on $q$. The proof uses the existing Latin embedding, bipartite independent-set counting hardness, and the Sanov generators. Lean checks the matched-endpoint table and uniqueness of its color. The group construction, girth estimates, and complexity reductions are proved in the text. Run the Python checks from \texttt{research/sudoku-girth}. Run the Lean commands from the Math repository root.
 \begin{verbatim}
 python3 -B -m research.verify_sharp_girth
-(cd formal && lake build && lake env lean FollowupsAudit.lean)
+lake build SudokuGirth
+lake env lean research/sudoku-girth/formal/FollowupsAudit.lean
 \end{verbatim}
 
 \begin{thebibliography}{9}\small
 \bibitem{moore} N. Alon, S. Hoory, and N. Linial. The Moore bound for irregular graphs. \emph{Graphs and Combinatorics} 18 (2002), 53--57. \href{https://doi.org/10.1007/S003730200002}{DOI}.
 \bibitem{sanov} I. N. Sanov. A property of a representation of a free group. \emph{Doklady Akademii Nauk SSSR} 57 (1947), 657--659. See A. Chorna, K. Geller, and V. Shpilrain, \emph{Journal of Algebra} 478 (2017), 367--381, Theorem 1. \href{https://doi.org/10.1016/j.jalgebra.2017.01.036}{DOI}.
-\bibitem{girth} C. C. Hsu and GPT-6.2 Sol. A girth threshold for another-solution Sudoku. \href{https://github.com/easyvibecoding/sudoku-girth/blob/main/paper/sudoku-girth.pdf}{Project manuscript}, 2026.
+\bibitem{girth} C. C. Hsu and GPT-6.2 Sol. A girth threshold for another-solution Sudoku. \href{https://github.com/easyvibecoding/math/blob/main/research/sudoku-girth/paper/sudoku-girth.pdf}{Project manuscript}, 2026.
 \bibitem{provan} J. S. Provan and M. O. Ball. The complexity of counting cuts and of computing the probability that a graph is connected. \emph{SIAM Journal on Computing} 12 (1983), 777--788. \href{https://doi.org/10.1137/0212053}{DOI}.
 \bibitem{yato} T. Yato and T. Seta. Complexity and completeness of finding another solution and its application to puzzles. \emph{IEICE Transactions on Fundamentals} E86-A (2003), 1052--1060. \href{https://globals.ieice.org/en_transactions/fundamentals/10.1587/e86-a_5_1052/_p}{Journal page}.
 \end{thebibliography}

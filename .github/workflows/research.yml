@@ -35,8 +35,18 @@ jobs:
           persist-credentials: false
       - run: bash scripts/check-native.sh
 
+  sudoku:
+    name: Sudoku reproduction checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash scripts/check-sudoku.sh
+
   papers:
-    name: Build three PDFs
+    name: Build six PDFs
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
