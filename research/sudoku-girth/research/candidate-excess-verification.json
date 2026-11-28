@@ -1,0 +1,58 @@
+{
+  "signed_formula_checks": 21760,
+  "4x4_corpus": {
+    "boards": 131072,
+    "maximum_excess": 32,
+    "maximum_candidate_set": 4,
+    "counts_by_solutions": {
+      "1": 91428,
+      "2": 26440,
+      "3": 8128,
+      "4": 1474,
+      "5": 392,
+      "6": 2272,
+      "7": 20,
+      "8": 24,
+      "9": 96,
+      "10": 28,
+      "12": 488,
+      "18": 104,
+      "24": 112,
+      "36": 32,
+      "72": 32,
+      "288": 2
+    }
+  },
+  "materialized_puzzles": [
+    {
+      "side": 529,
+      "remaining_cells": 50,
+      "excess": 2,
+      "placements": 102,
+      "core_variables": 1,
+      "core_clauses": 32,
+      "free_components": 0,
+      "solutions": 0
+    },
+    {
+      "side": 529,
+      "remaining_cells": 50,
+      "excess": 2,
+      "placements": 102,
+      "core_variables": 2,
+      "core_clauses": 32,
+      "free_components": 0,
+      "solutions": 1
+    },
+    {
+      "side": 529,
+      "remaining_cells": 50,
+      "excess": 2,
+      "placements": 102,
+      "core_variables": 3,
+      "core_clauses": 32,
+      "free_components": 0,
+      "solutions": 3
+    }
+  ]
+}

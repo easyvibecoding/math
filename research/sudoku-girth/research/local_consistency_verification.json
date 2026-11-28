@@ -1,0 +1,176 @@
+{
+  "marx_list_coloring": {
+    "variable": [
+      {
+        "port_colors": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "extensions": 1
+      },
+      {
+        "port_colors": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "extensions": 1
+      }
+    ],
+    "clause": [
+      {
+        "port_colors": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "extensions": 1
+      },
+      {
+        "port_colors": [
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "extensions": 1
+      },
+      {
+        "port_colors": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "extensions": 1
+      }
+    ]
+  },
+  "marx_figure_four": {
+    "pinned_color": 3,
+    "terminal_extension_counts": [
+      {
+        "terminal_colors": [
+          1,
+          1
+        ],
+        "original": 8,
+        "with_pinned_cube": 1
+      },
+      {
+        "terminal_colors": [
+          1,
+          2
+        ],
+        "original": 0,
+        "with_pinned_cube": 0
+      },
+      {
+        "terminal_colors": [
+          2,
+          1
+        ],
+        "original": 0,
+        "with_pinned_cube": 0
+      },
+      {
+        "terminal_colors": [
+          2,
+          2
+        ],
+        "original": 8,
+        "with_pinned_cube": 1
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "no solution",
+      "requested_unit_bound": 6,
+      "subdivision_pairs": 3,
+      "blank_graph_girth": 36,
+      "guaranteed_unit_bound": 35,
+      "sudoku_side": 27889,
+      "width_counts": {
+        "2": 336,
+        "3": 2
+      },
+      "exact_completions": 0,
+      "supplied_reference": false,
+      "materialized_unstretched_sudoku": {
+        "side": 529,
+        "blank_cells": 50,
+        "supported_units": 66,
+        "solutions": 0
+      }
+    },
+    {
+      "name": "unique",
+      "requested_unit_bound": 6,
+      "subdivision_pairs": 3,
+      "blank_graph_girth": 36,
+      "guaranteed_unit_bound": 35,
+      "sudoku_side": 27889,
+      "width_counts": {
+        "2": 336,
+        "3": 2
+      },
+      "exact_completions": 1,
+      "supplied_reference": true,
+      "materialized_unstretched_sudoku": {
+        "side": 529,
+        "blank_cells": 50,
+        "supported_units": 66,
+        "solutions": 1
+      }
+    },
+    {
+      "name": "three solutions",
+      "requested_unit_bound": 6,
+      "subdivision_pairs": 3,
+      "blank_graph_girth": 36,
+      "guaranteed_unit_bound": 35,
+      "sudoku_side": 27889,
+      "width_counts": {
+        "2": 336,
+        "3": 2
+      },
+      "exact_completions": 3,
+      "supplied_reference": true,
+      "materialized_unstretched_sudoku": {
+        "side": 529,
+        "blank_cells": 50,
+        "supported_units": 66,
+        "solutions": 3
+      }
+    },
+    {
+      "name": "shared variable",
+      "requested_unit_bound": 18,
+      "subdivision_pairs": 9,
+      "blank_graph_girth": 96,
+      "guaranteed_unit_bound": 95,
+      "sudoku_side": 828100,
+      "width_counts": {
+        "2": 1824,
+        "3": 4
+      },
+      "exact_completions": 5,
+      "supplied_reference": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "bipartite_inputs_with_nonempty_edge_set": 511,
+  "native_boards": [
+    {
+      "edges": 1,
+      "sudoku_side": 49,
+      "solutions": 3
+    },
+    {
+      "edges": 2,
+      "sudoku_side": 196,
+      "solutions": 5
+    },
+    {
+      "edges": 4,
+      "sudoku_side": 784,
+      "solutions": 7
+    }
+  ],
+  "algebraic_family": [
+    {
+      "prime": 3,
+      "subdivision_pairs": 3,
+      "blank_graph_vertices": 336,
+      "sudoku_side": 28224,
+      "ternary_cells": 24,
+      "skeleton_girth": 6,
+      "blank_graph_girth": 24,
+      "expanded_bfs_verified": true
+    },
+    {
+      "prime": 5,
+      "subdivision_pairs": 3,
+      "blank_graph_vertices": 1680,
+      "sudoku_side": 705600,
+      "ternary_cells": 120,
+      "skeleton_girth": 10,
+      "blank_graph_girth": 40,
+      "expanded_bfs_verified": true
+    },
+    {
+      "prime": 7,
+      "subdivision_pairs": 5,
+      "blank_graph_vertices": 7392,
+      "sudoku_side": 13660416,
+      "ternary_cells": 336,
+      "skeleton_girth": 12,
+      "blank_graph_girth": 72
+    },
+    {
+      "prime": 11,
+      "subdivision_pairs": 8,
+      "blank_graph_vertices": 44880,
+      "sudoku_side": 503553600,
+      "ternary_cells": 1320,
+      "skeleton_girth": 14,
+      "blank_graph_girth": 162
+    },
+    {
+      "prime": 13,
+      "subdivision_pairs": 10,
+      "blank_graph_vertices": 91728,
+      "sudoku_side": 2103506496,
+      "ternary_cells": 2184,
+      "skeleton_girth": 14,
+      "blank_graph_girth": 214
+    }
+  ]
+}

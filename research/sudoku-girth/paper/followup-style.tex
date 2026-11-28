@@ -1,0 +1,26 @@
+\usepackage[margin=23mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182936}
+\definecolor{teal}{HTML}{126F81}
+\definecolor{rust}{HTML}{A54A24}
+\definecolor{paperteal}{HTML}{EAF5F6}
+\definecolor{paperrust}{HTML}{FFF1E8}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={Chia Chuan Hsu 許嘉銓, GPT-6.2 Sol}}
+\IfFontExistsTF{Noto Serif CJK TC}{\newfontfamily\han{Noto Serif CJK TC}}{%
+  \IfFontExistsTF{Songti TC}{\newfontfamily\han{Songti TC}}{\newfontfamily\han{Hiragino Sans GB}}}
+\author{Chia Chuan Hsu {\han 許嘉銓} \and GPT-6.2 Sol}
+\date{November 28, 2026}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\CountP}{\ensuremath{\mathsf{\#P}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\setlength\emergencystretch{2em}

@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\input{paper/followup-style.tex}
+\geometry{margin=21mm}
+\title{\textcolor{ink}{\bfseries Globally Supported Candidates in High-Girth Sudoku}\\[2pt]
+\large Exact counting and sharpness of the candidate bound}
+\hypersetup{pdftitle={Globally Supported Candidates in High-Girth Sudoku}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct generalized Sudoku puzzles in which every candidate occurs in a full completion. Blanks occupy a single band and the first column of each box, with at most three per unit. Their three-candidate edges form an induced matching. Within this family, for each fixed $0<\alpha<1/2$, counting completions remains \CountP-complete under polynomial-time counting reductions with the promise that the blank graph has girth $g>s^\alpha$ for Sudoku side $s$. A pair of permutations gives a bijection between completions and independent sets of a bipartite graph. A separate algebraic choice of the permutations produces infinitely many puzzles with $q=\Theta((N/g)\log(2N/g))$ three-candidate blanks for $N$ blank-graph vertices. This attains the order of the earlier Moore-bound estimate even when every candidate has global support.
+\end{abstract}
+
+\section{Setup and claims}
+
+An order-$m$ Sudoku has side $s=m^2$ and $m$-by-$m$ boxes. A candidate is a digit absent from the clues of the blank's row, column, and box. It has \emph{global support} if there is a complete solution assigning it to the blank. The blank graph has a row vertex and a column vertex for each participating row and column, with one edge per blank. We use the top band and the first column of each box. In this geometry a participating column and box contain the same blank cells.
+
+Earlier work bounds the number $q$ of three-candidate blanks after singles by $O((N/g)\log(2N/g))$ in this geometry, when each unit has at most three blanks \cite{girth,moore}. We show that the number of surviving candidates can attain this order. We also show that exact counting can be hard even when the candidate lists already equal the sets of globally feasible values.
+
+\begin{theorem}[Counting with full candidate support]\label{thm:count}
+For every fixed $0<\alpha<1/2$, counting all completions is \CountP-complete under polynomial-time metric reductions within the stated geometry, subject to all of the following promises. Each unit has at most three blanks, each blank has two or three candidates from the same three symbols, every candidate has global support, the three-candidate edges form an induced matching, and $g>s^\alpha$. The construction supplies two distinct completions in polynomial time.
+\end{theorem}
+
+\begin{theorem}[Asymptotic sharpness]\label{thm:sharp}
+There are explicit puzzles satisfying the structural and global-support promises of Theorem~\ref{thm:count} with $N=2m$ and arbitrarily large girth such that
+\[
+q=\Theta\!\left(\frac{N}{g}\log\frac{2N}{g}\right).
+\]
+The constants can be chosen uniformly over the path lengths in the construction. These examples also meet $g>s^\alpha$ for any fixed $0<\alpha<1/2$ by a suitable choice of path length.
+\end{theorem}
+
+\section{A completion-preserving construction}
+
+\subsection{Two permutations and two kinds of paths}
+
+Let $P$ be a finite set of $Q>0$ labels, with permutations $\pi$ and $\sigma$. On left vertices $L_i$ and right vertices $R_i$ for $i\in P$, keep all matching edges $L_iR_i$. For each $i$, replace the connection $L_iR_{\pi(i)}$ by a path of $2r+1$ free edges, with $r\ge3$, and make a path of the same length from $L_i$ to $R_{\sigma(i)}$. All internal vertices are private. At each internal vertex pin a third edge to color 2 for a $\pi$ path, and to color 1 for a $\sigma$ path. These paths then have domains $\{1,3\}$ and $\{2,3\}$ respectively at all their free edges. At an original vertex all three colors are still missing.
+
+The pins close within each path. Order the $r$ internal left vertices and the $r$ internal right vertices by their positions along a path from left to right, numbering from 0. Internal left vertex $i$ has free edges to internal right vertex $i$ and to the next right vertex when it exists. Pin it to internal right vertex $i-1$ modulo $r$. The resulting matching of pins meets every internal vertex once and duplicates no free edge. All paths have odd length, so alternating the two available colors gives the same color at both ends and has a unique extension given that color. The precolored graph is simple, cubic, and bipartite even when two of the original connections had identical ends. Its two parts have size
+\[
+m=(1+2r)Q.
+\]
+The free-edge graph has $N=2m$ vertices and $(4r+3)Q$ edges. The $Q$ old matching edges have three candidates. All other free edges have two. A path separates every pair of old vertices that is connected by a nonmatching edge, so the three-candidate edges form an induced matching.
+
+\subsection{From colors to independent sets}
+
+At each original vertex let a bit $a$ record whether the incident $\pi$ path uses color 3 at that end and a bit $b$ do the same for its $\sigma$ path. The three legal cases are shown in Figure~\ref{fig:ports}. The color of the old matching edge is 1 for $(a,b)=(1,0)$, 2 for $(0,1)$, and 3 for $(0,0)$. This map is one-to-one and the two endpoints agree, so $a$ and $b$ each agree across the old edge.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[node distance=4mm,every node/.style={font=\small}]
+  \node[circle,draw=ink,fill=white,minimum size=8mm] (l) at (0,0) {$L_i$};
+  \node[circle,draw=ink,fill=white,minimum size=8mm] (r) at (2.35,0) {$R_i$};
+  \draw[rust,line width=1.2pt] (l) -- (r) node[midway,above=1mm] {$c_i$};
+  \draw[teal,thick] (l) -- ++(-1.25,1.05) node[left] {$\pi:\{1,3\}$};
+  \draw[teal,thick] (l) -- ++(-1.25,-1.05) node[left] {$\sigma:\{2,3\}$};
+  \draw[teal,thick] (r) -- ++(1.25,1.05) node[right] {$\pi:\{1,3\}$};
+  \draw[teal,thick] (r) -- ++(1.25,-1.05) node[right] {$\sigma:\{2,3\}$};
+  \node[draw=teal,rounded corners,fill=paperteal,inner sep=7pt] at (6.75,0)
+  {$\begin{array}{cc|c}
+       a & b & c_i\\ \hline
+       1 & 0 & 1\\
+       0 & 1 & 2\\
+       0 & 0 & 3
+     \end{array}$};
+\end{tikzpicture}
+\caption{The matched endpoints share one color and therefore the same two path choices. Both path choices cannot use color 3 at a vertex.}
+\label{fig:ports}
+\end{figure}
+
+Across a $\pi$ path the $a$ bit agrees, so it is constant on each cycle of $\pi$. Likewise $b$ is constant on each cycle of $\sigma$. Make an associated bipartite graph with the cycles of $\pi$ on one side and the cycles of $\sigma$ on the other. A label $i$ gives an edge between the two cycles containing it. Multiple copies of the same adjacency have the same independent-set condition. Selecting a cycle denotes bit 1. The restriction $ab=0$ at every label makes the chosen cycles an independent set. Conversely an independent set gives all endpoint bits, then all matching colors, and finally the unique path fillings. This proves a bijection.
+
+The empty independent set gives a reference coloring. Selecting just one $\pi$ cycle gives color 1 on its matching edges, while selecting just one $\sigma$ cycle gives color 2 on its matching edges. Together with the reference, these choices realize every candidate of every old matching edge and both candidates of each path edge. The reference and one chosen cycle give two distinct colorings.
+
+\subsection{Native Sudoku clues}
+
+The complement of the simple cubic bipartite graph inside $K_{m,m}$ is $(m-3)$-regular. Its edges decompose into $m-3$ perfect matchings by Hall's theorem, and this decomposition can be computed by repeated augmenting paths. Pin these matchings to symbols $4,\ldots,m$. The result is a partial Latin square whose completions correspond to the proper colorings above.
+
+Apply the one-band Latin embedding used in \cite{yato,girth}. For zero-based coordinates, the fixed base pattern has digit $1+((u\bmod m)m+\lfloor u/m\rfloor+v)\bmod m^2$ at cell $(u,v)$. Replace its slots $(i,jm)$ for $0\le i,j<m$ by the Latin entry $d$ translated to $1+m(d-1)$, or by a blank. The fixed cells exclude all other residue classes. In the slots the Sudoku row is the Latin row, and both the Sudoku column and the box impose the Latin column condition. This preserves all candidate lists and completions. In particular no naked or hidden single can change the constructed board. A naked single is absent by width. Every missing digit has at least one position in a full solution, and a digit with only one possible position would make that cell's other candidate unsupported.
+
+\section{Counting hardness at large girth}
+
+Take any simple bipartite graph $J$ with $Q\ge1$ edges and no isolated vertices. Use its edges as labels. At each left vertex, cycle the labels of its incident edges to define $\pi$. At each right vertex do the same for $\sigma$. Their cycle-intersection graph is exactly $J$, and the Sudoku count is its independent-set count. For input graphs with isolated vertices, remove those vertices and multiply the output count by two for each removed vertex. When no edges remain, the original count is computed directly.
+
+Each cycle of the free-edge graph uses at least one entire path because the old edges form a matching and path interiors have free degree two. Thus $g\ge 2r+1$. For a fixed $\alpha<1/2$, choose an integer $d>2\alpha/(1-2\alpha)$ and take $r=\lceil C Q^d\rceil$ with a sufficiently large fixed constant $C\ge3$. Since $m\le3rQ$, we have
+\[
+\frac{g}{s^\alpha}\ \ge\ \frac{2r+1}{(3rQ)^{2\alpha}}
+\ \ge\ \frac{2C^{1-2\alpha}}{3^{2\alpha}}\,
+Q^{d(1-2\alpha)-2\alpha}>1.
+\]
+The explicit board has polynomial size for fixed $\alpha$. The exact bipartite independent-set count is \CountP-complete by the result of Provan and Ball on bipartite vertex covers \cite{provan}, using complementation. The following coefficient encodings give a single-query version of the hardness argument. Our map preserves counts for graphs without isolated vertices, and a known power of two accounts for any removed vertices. Sudoku completions are polynomially verifiable. The two witnessed solutions from Section 2 prove the final claim of Theorem~\ref{thm:count}.
+
+\paragraph{One oracle count suffices.}
+For a CNF, make a clique of two truth choices per variable and a clique of literal positions per clause. Connect a clause position to each truth choice that violates the condition that this position is the first true literal in its clause. An independent set choosing one vertex in each clique encodes a unique satisfying assignment, and its size $h$ is the number of cliques. No independent set is larger. For a graph on $b$ vertices, replace each vertex by $b+2$ pairwise nonadjacent copies and each edge by all cross edges between its copies. The new independent-set count evaluates the original independence polynomial at $2^{b+2}-1$. Each coefficient is at most $2^b$. Integer division by $(2^{b+2}-1)^h$ therefore recovers the number of size-$h$ independent sets. An input with an empty clause has count zero and can be handled directly.
+
+For an arbitrary graph $G$ on $n$ vertices, place its vertices on one side of a bipartite graph. On the other side add $n+1$ vertices for each edge, adjacent to its two endpoints. The number of independent sets of this bipartite graph is
+\[
+\sum_{S\subseteq V(G)} (2^{n+1})^{|E(G[V(G)\setminus S])|}.
+\]
+Its remainder modulo $2^{n+1}$ is exactly the independent-set count of $G$. Both constructions and the postprocessing take polynomial time. Composing them with the count correspondence proves metric hardness, where a reduction computes one instance and recovers the original count from its answer in polynomial time.
+
+\section{An explicit sharp family}
+
+Let $P=\mathrm{SL}_2(\mathbb F_p)$ for an odd prime $p$. Its size is $Q=p(p^2-1)$, since there are $p^2-1$ choices of a nonzero first column and $p$ choices of a second column with determinant 1. Take $\pi,\sigma$ to be right multiplication by the reductions of the integer matrices
+\[
+A=\begin{pmatrix}1&2\\0&1\end{pmatrix},
+\qquad
+B=\begin{pmatrix}1&0\\2&1\end{pmatrix}.
+\]
+Before subdivision, the identity matching and the two permutation matchings give a simple cubic bipartite graph. Write $g_0$ for its girth.
+
+\paragraph{The unsubdivided girth.}
+A cycle alternates a left-to-right multiplication by one of $I,A,B$ and a right-to-left multiplication by an inverse. Traversing an edge followed by the same matching backward is immediate backtracking. When identities are deleted, any two retained consecutive letters originally separated by an identity have the same exponent sign. Otherwise consecutive letters of opposite signs came from different matchings. Thus the cycle yields a nonempty freely reduced word of length at most the cycle length.
+
+The matrices $A,B$ freely generate their integer subgroup \cite{sanov}. For a direct check, let $X=\{(x,y):|x|>|y|\}$ and $Y=\{(x,y):|y|>|x|\}$. A nonzero power of $A$ sends $Y$ into $X$, and a nonzero power of $B$ sends $X$ into $Y$, by the triangle inequality. An alternating reduced word grouped into nonzero powers with the same generator at both ends sends the opposite set into a disjoint set. When its ends differ, conjugate by a nonzero power of its first generator chosen so the first power stays nonzero. This makes the ends the same without removing any middle block. Such a word is therefore nonidentity over the integers.
+
+If a cycle has length $\ell$, its matrix word $W$ is the identity modulo $p$. Each generator or inverse has maximum absolute row sum at most 3, so $\|W-I\|_\infty\le3^\ell+1$. A nonzero entry difference divisible by $p$ has absolute value at least $p$, giving $\ell\ge\log_3(p-1)$. The cubic Moore bound, or the breadth-first tree of nonbacktracking paths shorter than half the girth, gives $g_0=O(\log Q)$. Since $Q=p(p^2-1)$, we conclude $g_0=\Theta(\log Q)$.
+
+\paragraph{Weighted cycles and the number of surviving candidates.}
+In a simple cycle of the unsubdivided graph, at most half of its edges come from the identity matching. Replacing the other edges by the paths of length $2r+1$ multiplies the length by a factor between $r+1$ and $2r+1$. Every cycle after expansion projects to a cycle in the unsubdivided graph, since path interiors have free degree two and disjoint interiors. Hence
+\[
+(r+1)g_0\le g\le(2r+1)g_0,\qquad
+q=Q,\qquad N=2(1+2r)Q .
+\]
+It follows that $N/g=\Theta(Q/\log Q)$ and $\log(2N/g)=\Theta(\log Q)$ uniformly in $r\ge3$. This proves Theorem~\ref{thm:sharp}. The path lengths from Section 3 enforce the fixed-power girth promise.
+
+The sharpness statement concerns the number of feasible candidates that survive propagation. An exact counter can exploit dependencies between their choices. In this algebraic family the independent-set graph has an explicit description. A $\pi$ cycle fixes a nonzero first column $u$, since powers of $A$ add all multiples of $u$ to the second column. A $\sigma$ cycle similarly fixes the second column $v$. Their adjacency is $\det(u,v)=1$. This gives $p^2-1$ cycle variables on each side for $q=p(p^2-1)$ three-candidate cells.
+
+\section{Checks and related work}
+
+The verifier runs Algorithm X on the precolored graphs for all 511 nonempty edge patterns in a $3$-by-$3$ bipartite incidence matrix. For each graph it compares the full set of projections and each candidate's global support with direct independent-set enumeration. It also materializes Sudoku boards of sides $49$, $196$, and $784$. Independent Sudoku exact cover gives $3$, $5$, and $7$ solutions respectively.
+
+For the algebraic family, the graph and candidate lists are checked from the precoloring. Weight each unsubdivided edge by its length after expansion. Left multiplication on $\mathrm{SL}_2(\mathbb F_p)$ is transitive on each of the three matching types. The weighted girth is the minimum, over one representative edge of each type, of its weight plus the shortest distance between its ends after removing it. The first two rows of Table~\ref{tab:primes} are also checked by breadth-first search directly on the expanded blank graph. The native embedding specifies the larger boards.
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $r$ & $q$ & $N$ & $g$\\
+\midrule
+3 & 3 & 24 & 336 & 24\\
+5 & 3 & 120 & 1,680 & 40\\
+7 & 5 & 336 & 7,392 & 72\\
+11 & 8 & 1,320 & 44,880 & 162\\
+13 & 10 & 2,184 & 91,728 & 214\\
+\bottomrule
+\end{tabular}
+\caption{Candidate counts and weighted girth for five algebraic examples.}
+\label{tab:primes}
+\end{table}
+
+The earlier Sudoku manuscript uses path subdivision and holds the same growing-girth promise with local candidate support \cite{girth}. The construction here derives a different count correspondence, enforces global support, and realizes the order of its upper bound on $q$. The proof uses the existing Latin embedding, bipartite independent-set counting hardness, and the Sanov generators. Lean checks the matched-endpoint table and uniqueness of its color. The group construction, girth estimates, and complexity reductions are proved in the text. Run the following from the project root.
+\begin{verbatim}
+python3 -B -m research.verify_sharp_girth
+(cd formal && lake build && lake env lean FollowupsAudit.lean)
+\end{verbatim}
+
+\begin{thebibliography}{9}\small
+\bibitem{moore} N. Alon, S. Hoory, and N. Linial. The Moore bound for irregular graphs. \emph{Graphs and Combinatorics} 18 (2002), 53--57. \href{https://doi.org/10.1007/S003730200002}{DOI}.
+\bibitem{sanov} I. N. Sanov. A property of a representation of a free group. \emph{Doklady Akademii Nauk SSSR} 57 (1947), 657--659. See A. Chorna, K. Geller, and V. Shpilrain, \emph{Journal of Algebra} 478 (2017), 367--381, Theorem 1. \href{https://doi.org/10.1016/j.jalgebra.2017.01.036}{DOI}.
+\bibitem{girth} C. C. Hsu and GPT-6.2 Sol. A girth threshold for another-solution Sudoku. \href{https://github.com/easyvibecoding/sudoku-girth/blob/main/paper/sudoku-girth.pdf}{Project manuscript}, 2026.
+\bibitem{provan} J. S. Provan and M. O. Ball. The complexity of counting cuts and of computing the probability that a graph is connected. \emph{SIAM Journal on Computing} 12 (1983), 777--788. \href{https://doi.org/10.1137/0212053}{DOI}.
+\bibitem{yato} T. Yato and T. Seta. Complexity and completeness of finding another solution and its application to puzzles. \emph{IEICE Transactions on Fundamentals} E86-A (2003), 1052--1060. \href{https://globals.ieice.org/en_transactions/fundamentals/10.1587/e86-a_5_1052/_p}{Journal page}.
+\end{thebibliography}
+
+\end{document}
