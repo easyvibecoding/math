@@ -46,7 +46,8 @@ jobs:
       - name: Install XeLaTeX and CJK font
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-pictures fonts-noto-cjk
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-pictures texlive-fonts-recommended fonts-noto-cjk
       - name: Compile and check manuscripts
         run: bash scripts/build-papers.sh "$RUNNER_TEMP/papers"
       - uses: actions/upload-artifact@v4

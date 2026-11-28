@@ -35,4 +35,4 @@ bash scripts/check-native.sh
 bash scripts/build-papers.sh "$(mktemp -d)"
 ```
 
-各題 README 提供公開資料上的完整重跑指令。小型原生驗證可以在無資料集下載的環境執行。
+各題 README 提供公開資料上的完整重跑指令。小型原生驗證可以在無資料集下載的環境執行。Ubuntu 的論文字型套件與安裝指令見 [GitHub Actions 設定](.github/workflows/research.yml)。
