@@ -1,0 +1,76 @@
+{
+  "networkit": "11.2.1",
+  "tolerance": 1e-10,
+  "queries_per_case": 24,
+  "cases": [
+    {
+      "dataset": "DIMACS10/luxembourg_osm",
+      "augmented_vertices": 114600,
+      "lamg_setup_ms_from_grounded_matrix": 140.594,
+      "lamg_maximum_relative_residual": 7.776412570425248e-11,
+      "lamg_maximum_iterations": 8,
+      "methods": {
+        "cholmod_selected": {
+          "median_us": 109.292,
+          "p90_us": 139.983,
+          "max_normalized_error": 0.0,
+          "max_absolute_error": 0.0,
+          "reference_inf_norm_at_max_normalized_error": 0.0
+        },
+        "lamg": {
+          "median_us": 10772.626,
+          "p90_us": 11902.321,
+          "max_normalized_error": 3.1745626850221913e-09,
+          "max_absolute_error": 6.890948705748356e-11,
+          "reference_inf_norm_at_max_normalized_error": 0.02170676527592394
+        }
+      }
+    },
+    {
+      "dataset": "DIMACS10/belgium_osm",
+      "augmented_vertices": 1441296,
+      "lamg_setup_ms_from_grounded_matrix": 1668.772,
+      "lamg_maximum_relative_residual": 5.850216708903788e-11,
+      "lamg_maximum_iterations": 9,
+      "methods": {
+        "cholmod_selected": {
+          "median_us": 685.792,
+          "p90_us": 725.571,
+          "max_normalized_error": 0.0,
+          "max_absolute_error": 0.0,
+          "reference_inf_norm_at_max_normalized_error": 0.0
+        },
+        "lamg": {
+          "median_us": 277766.292,
+          "p90_us": 294904.509,
+          "max_normalized_error": 3.278617734389805e-05,
+          "max_absolute_error": 5.2198592670471555e-12,
+          "reference_inf_norm_at_max_normalized_error": 1.9560302407761077e-08
+        }
+      }
+    },
+    {
+      "dataset": "DIMACS10/netherlands_osm",
+      "augmented_vertices": 2216689,
+      "lamg_setup_ms_from_grounded_matrix": 2918.169,
+      "lamg_maximum_relative_residual": 4.74534335464298e-11,
+      "lamg_maximum_iterations": 9,
+      "methods": {
+        "cholmod_selected": {
+          "median_us": 586.292,
+          "p90_us": 1298.533,
+          "max_normalized_error": 0.0,
+          "max_absolute_error": 0.0,
+          "reference_inf_norm_at_max_normalized_error": 0.0
+        },
+        "lamg": {
+          "median_us": 512016.27,
+          "p90_us": 564003.941,
+          "max_normalized_error": 0.04052828628357351,
+          "max_absolute_error": 2.9404298650624865e-11,
+          "reference_inf_norm_at_max_normalized_error": 9.655116373832275e-13
+        }
+      }
+    }
+  ]
+}

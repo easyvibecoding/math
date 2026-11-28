@@ -1,0 +1,210 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,graphicx,microtype,parskip,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{152E39}
+\definecolor{teal}{HTML}{176B76}
+\definecolor{rust}{HTML}{B35324}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Selected Laplacian Solves on Long Graph Paths}}
+\newcommand{\topic}[1]{\smallskip\par{\large\sffamily\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\cost}{T_{\mathrm R}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+{\sffamily\color{teal}\textbf{Research note}\hfill 29 November 2026}
+\par\vspace{0.65em}
+{\huge\sffamily\bfseries\color{ink} Selected Laplacian Solves\\[0.08em] on Long Graph Paths\par}
+\par\vspace{0.8em}
+
+Each query to a fixed network can inject at a few vertices and request readings at a few others. We eliminate degree-two paths once and recover the selected interior responses without traversing the paths again. The query cost depends on the retained system and the number of vertices named by the query. On three original road graphs up to 2.22 million vertices, the path solver was 1.05--1.18 times as fast as CHOLMOD's selected solve for uniformly distributed queries over two runs. On the 11.55-million-vertex Germany graph, the two solvers performed comparably. On sampled corridors, sweeps gave 2.4--2.6 times faster recovery than direct source--target pairs. CHOLMOD selected was faster end to end for the corridor queries.
+
+\topic{Model}
+
+Let \(G=(V,E)\) be a finite undirected graph with positive edge conductances \(w_{uv}\), no loops, and a nonnegative grounding conductance \(\gamma_v\) at each vertex. Each connected component has a positive total ground. For the adjacency \(W\) and the conductance Laplacian
+\[
+    A=\operatorname{diag}\!\left(\gamma_v+\sum_{u}w_{uv}\right)-W,
+    \qquad x=A^{-1}f,
+\]
+a query gives the \(s\) entries that define \(f\) and \(p\) vertex indices of \(x\) to return. Graph weights and grounds are fixed across queries. The quadratic form
+\[
+    x^\mathsf{T}Ax=\sum_{uv\in E}w_{uv}(x_u-x_v)^2+\sum_{v\in V}\gamma_v x_v^2
+\]
+is positive for nonzero \(x\), so every query has a unique answer.
+
+\begin{center}
+\begin{tikzpicture}[x=0.84cm,y=0.75cm,>=Latex,
+    every node/.style={font=\small\sffamily},
+    path vertex/.style={circle,inner sep=2.2pt,fill=black!28},
+    retained/.style={circle,inner sep=4.1pt,fill=ink},
+    input/.style={circle,inner sep=3pt,fill=rust},
+    measured/.style={circle,inner sep=3pt,fill=teal}]
+  \draw[black!44,thick] (0,0) -- (15,0);
+  \foreach \x in {1.5,3,6,7.5,10.5,12,13.5}
+    \node[path vertex] at (\x,0) {};
+  \node[retained,label={[ink]above:Retained junction}] (left) at (0,0) {};
+  \node[retained,label={[ink]above:Retained junction}] (right) at (15,0) {};
+  \node[input,label={[rust]above:Source \(i\)}] (source) at (4.5,0) {};
+  \node[measured,label={[teal]above:Read \(j\)}] (target) at (9,0) {};
+  \draw[ink,thick] (left) to[bend right=38] node[pos=.5,below=2pt] {One equivalent retained edge} (right);
+  \draw[teal,thick,dashed,-{Latex[length=2mm]}] (source) to[bend left=27] (target);
+\end{tikzpicture}
+\end{center}
+
+The reduced graph carries the interaction between paths. A path's precomputed coefficients carry the response between query locations inside that path. The dashed arrow represents a direct computation of that contribution from the source and target indices.
+
+\topic{Relation to prior work}
+
+The retained matrix is a Kron reduction \cite{kron}. Degree-two reduction is already used in power-grid model reduction \cite{grid}. The path inverse has the classical tridiagonal factorization structure \cite{usmani}, and sparse-vector methods already exploit sparse inputs and outputs in power-system solves \cite{sparsevector}. This note specifies a query bound for arbitrary interior locations on subdivided edges and compares path recovery with sparse direct solves that can exploit the query's sparsity \cite{cholmod,mumps}.
+
+\clearpage
+\topic{Exact reduction and selected recovery}
+
+Keep the vertices of degree other than two, along with one anchor in each component that is itself a cycle. Write \(R\) for the retained set and \(I=V\setminus R\). The induced graph on \(I\) consists of disjoint paths. The two ends of a maximal path can meet the same retained vertex. With \(B=A_{II}\), define
+\[
+    P=-B^{-1}A_{IR},\qquad S=A_{RR}-A_{RI} B^{-1} A_{IR}.
+\]
+Block elimination and symmetry give
+\[
+    Sx_R=f_R+P^\mathsf{T} f_I,\qquad
+    x_I=P x_R+B^{-1}f_I.                                      \tag{1}
+\]
+The inverse \(B^{-1}\) splits into independent path blocks. Each interior row of \(P\) has support only at its path's two retained endpoints. A unit boundary value at each endpoint gives the two coefficients along the path by a tridiagonal solve. At a common endpoint the coefficients add. The reduced system is positive definite as it is a Schur complement of \(A\).
+
+\textbf{Preprocessing.}
+Along a path, eliminating a vertex with left and right conductances \(a,w\) and local grounding \(\eta\) inserts conductance \(aw/d\) between its neighbors and adds grounding \(a\eta/d,w\eta/d\) to those neighbors, where \(d=a+w+\eta\). This follows by expanding the single-variable Schur complement. When the two neighbors coincide, the equivalent edge contributes zero and the two increments still add. Walking each path yields \(S\) using linear work prior to factoring it. Parallel contributions may be combined by sorting integer endpoint indices in two counting passes.
+
+\textbf{Path inverse.}
+On one path, let \(B=LDL^\mathsf{T}\), with \(D_{ii}=d_i>0\) and \(L\) unit lower bidiagonal with \(L_{i+1,i}=-r_i\). The conductance between consecutive interior vertices is \(d_i r_i\), so \(r_i>0\). Solving a bidiagonal system gives \((L^{-1})_{ki}=\prod_{t=i}^{k-1}r_t\) for \(k\ge i\). For \(i\le j\), multiplying \(L^{-\mathsf{T}}D^{-1}L^{-1}\) and splitting the product at \(j\) gives
+\[
+    (B^{-1})_{ij}=g_j \prod_{t=i}^{j-1}r_t,\qquad
+    g_j=(B^{-1})_{jj}=\frac1{d_j}+r_j^2 g_{j+1}.                \tag{2}
+\]
+At the final interior vertex \(\ell\), take \(g_\ell=1/d_\ell\). Store the \(g_j\) and path prefix products. A ratio of two prefixes gives the transport product across any gap. The implementation stores the prefixes as base-two mantissas with separate integer exponents.
+
+\textbf{Query.}
+Send each source to at most two retained vertices using \(P^\mathsf{T}\), solve \(S\), and interpolate at requested interior vertices with \(P\). To add the last term of (1), sort interior source and target entries by path and position. At target \(i\), a forward sweep transports \(\sum_{j\le i} f_j\prod_{t=j}^{i-1}r_t\) and multiplies it by \(g_i\). A backward sweep transports \(\sum_{j>i} f_jg_j\prod_{t=i}^{j-1}r_t\). Each sweep jumps across gaps using the stored prefixes and resets at path boundaries. Equation (2) shows their sum is the desired contribution, with a coincident source counted once.
+
+\textbf{Bound.}
+The graph preprocessing uses \(O(|V|+|E|)\) work and storage, apart from factoring \(S\). If \(\cost\) is the work to apply the retained factors, each query uses
+\[
+    O\!\left(\cost+|R|+(s+p)\log(2+s+p)\right).
+\]
+The retained term accounts for initializing a dense right-hand side on \(R\). Subdividing edges adds no retained junctions or component anchors. With a fixed symbolic factorization of the reduced matrix, the work bound therefore stays independent of all subdivision lengths. The implementation uses double-precision arithmetic.
+
+\clearpage
+\topic{Original road networks}
+
+We built the same grounded operator on each original road topology with unit edge weights and ground conductance 0.05. A query injects at 32 vertices and reads 64, with both sets sampled uniformly. The timings below are first-run medians in milliseconds. All solvers reused their factorization.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Roads & Vertices & Retained & CHOLMOD & \multicolumn{3}{c}{Kron with a selected CHOLMOD core}\\
+\cmidrule(l){5-7}
+ & & & selected & Full recovery & Pairwise & Two sweeps\\
+\midrule
+\input{review-road-table.tex}
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Roads & CHOLMOD full & MUMPS sparse RHS & MUMPS selected inverse\\
+\midrule
+\input{review-native-table.tex}
+\end{tabular}
+\end{center}
+
+\textbf{Selected CHOLMOD.}
+We factor the full or retained matrix in simplicial mode and use \texttt{cholmod\_solve2} with a sparse right-hand-side pattern. The pattern is the union of source and requested target vertices, with zero input at target-only vertices. CHOLMOD works on the elimination-tree reach of that pattern \cite{cholmod}. The ancestor closure of a target contains the dependencies of its backward substitution, so the requested value agrees with a full solve. We checked this numerically against CHOLMOD's full solve. Its full comparison uses CHOLMOD's automatic factorization mode.
+
+\textbf{MUMPS.}
+In the sparse-input mode, MUMPS takes a sparse right-hand side and produces a centralized solution, from which we gather the requested entries. The selected inverse mode computes entries of \(A^{-1}\) at all source--target pairs and multiplies by the given source values. These use \texttt{ICNTL(20)=1} and the selected inversion option \texttt{ICNTL(30)=1} respectively \cite{mumps}.
+
+\textbf{Measured spread.}
+Against selected CHOLMOD, the two-sweep solver ran at 1.08--1.12 times the speed on Belgium and 1.05--1.17 times on the Netherlands. In these two million-scale cases, including compilation of the three recovery modes gives an estimated cold break-even of roughly 23,000 to 74,000 queries over the two runs. The largest normalized infinity-norm disagreement was \(4.0\times10^{-14}\) over the first three roads. Panua's macOS Arm PARDISO distribution requires an account and a license \cite{pardiso}.
+
+\textbf{Germany scale test.}
+We compared selected CHOLMOD with the three Kron variants on 11,548,845 vertices. The sweep medians were 2.153--2.166\,ms and the CHOLMOD medians were 2.174--2.223\,ms. Full interior recovery took 42.093--42.518\,ms. The largest normalized disagreement was \(6.0\times10^{-14}\).
+
+\textbf{Multigrid comparison.}
+For NetworKit LAMG 11.2.1 \cite{lamg}, an additional ground vertex converts the grounded operator to a connected Laplacian. We assign it the opposite sum of all injections and subtract its solved value from each requested reading. With a relative residual tolerance of \(10^{-10}\) and 24 queries per graph, LAMG medians were 10.773, 277.766, and 512.016\,ms on Luxembourg, Belgium, and the Netherlands. Selected CHOLMOD medians were 0.109, 0.686, and 0.586\,ms in the same experiment. The maximum absolute disagreement on requested outputs was \(6.90\times10^{-11}\).
+
+\clearpage
+\topic{Where two sweeps save work}
+
+The three Kron variants reuse the same retained factor, sparse source projection and boundary interpolation. Full recovery solves every eliminated tridiagonal block and gathers its requested interior terms. Pairwise recovery joins sources and targets by path and evaluates (2) once per pair on each shared path. Two-sweep recovery uses the same coefficients to add all of a path's contributions together. If path \(c\) has \(s_c\) sources and \(p_c\) targets, its number of pairwise terms is \(s_cp_c\).
+
+\begin{center}
+  \includegraphics[width=.99\linewidth]{review-figure.pdf}
+\end{center}
+
+\textbf{Uniform queries.}
+Full interior recovery made the common Kron solver 5.3--19.6 times slower than two sweeps in the first run across the four graphs. On Belgium and the Netherlands, only 0--4 of 100 queries per run had any same-path source--target pair. Pairwise recovery alone took about 4--5\,\(\mu\)s, and the sweeps about 5--6\,\(\mu\)s. Overall pairwise and sweep times were close because the retained solve dominated.
+
+\textbf{Queries on real corridors.}
+We separately sampled both sets of vertices on the same path, choosing from the sixteen longest paths per road graph. The selected paths had 88--283 interiors across the three graphs. In this workload the local sweeps were 2.4--2.6 times as fast as pairwise recovery. Selected CHOLMOD still had the lowest end-to-end time. Its full-graph elimination tree can exploit that the requested vertices lie close together, while the reduced solve and the local correction each have a fixed cost for a query.
+
+\textbf{Same-path control.}
+On one 65,537-vertex chain, a query with 2,048 sources and 2,048 targets creates over four million within-path pairs. Median recovery time was 0.30--0.31\,ms for the sweeps and 23.16--23.49\,ms for pairwise recovery across two runs. This control times local recovery alone. It illustrates the difference between work proportional to \(s_cp_c\) and two passes through the \(s_c+p_c\) sorted events.
+
+\clearpage
+\topic{Scaling under edge subdivision}
+
+Both methods reused sparse factors. We compared with the faster median of full-system SuperLU using \texttt{COLAMD} and \texttt{MMD\_AT\_PLUS\_A}, on the same queries. The path solver used \texttt{COLAMD} on the reduced matrix. The \(L=1\) rows use the graph topologies as downloaded. Rows with \(L>1\) replace every original edge with \(L\) equal series segments.
+
+\begin{center}
+  \includegraphics[width=.98\linewidth]{benchmark-figure.pdf}
+\end{center}
+
+\smallskip
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Topology & \(L\) & Vertices & Retained & Full (\(\mu\)s) & Paths (\(\mu\)s) & Speedup\\
+\midrule
+\input{benchmark-table.tex}
+\end{tabular}
+\end{center}
+
+\textbf{First SuperLU comparison.}
+The Luxembourg graph retained 16,905 of 114,599 vertices, with a 4.645-fold reduction in median query time in the first experiment and 4.705-fold in its repeat. Setup took 28.9\,ms for paths and 57.7\,ms for the full factor in the first run. With the original prototype's warm-up cost, the estimated break-even was 638 to 659 queries in this SuperLU comparison.
+
+\textbf{Controlled subdivision.}
+On the \(L=64\) power-grid case, 3,285 retained vertices served 420,363 original and inserted vertices. The median speedup was 33.70-fold in the first run and 34.62-fold in the repeat. The estimated cold break-even was 196 to 205 queries. The two smaller original graphs had modest speedups of 1.13 to 1.17 across both runs. The maximum normalized infinity-norm disagreement with either full solve was \(1.77\times10^{-11}\) across the benchmark.
+
+\clearpage
+\topic{Protocol and reproducibility}
+
+Runs used an Apple M2, Python 3.12.8, NumPy 2.2.6, SciPy 1.16.1, and Numba 0.61.2. The stronger comparison used CHOLMOD 5.3.1 and sequential MUMPS 5.8.2 with one numerical thread. Each road workload had 100 timed queries in four batches. A seeded shuffle placed methods in different batch orders. Each method ran eight untimed queries before its own timed batch, so the preceding method did not solve the same input immediately before it. The repeat used a new query seed. The shared-path control used 25 timed queries per size. In the earlier SuperLU comparison, 180 queries were timed per case and the method order rotated within queries.
+
+A generator selected distinct source vertices with signed normally distributed input values and distinct requested vertices independently within the specified sample. Setup measured matrix construction and factorization separately from query times. The cold estimate divides the additional upfront cost, including path JIT warm-up, by the median query savings. The normalized disagreement divides the infinity norm of the difference by the infinity norm of the full reference output, with a floor of \(10^{-14}\) on the denominator.
+
+The data are public topologies from the Minnesota road network \cite{mn}, the Western States power grid \cite{power}, and the DIMACS10 street networks \cite{lux}. We assigned unit conductance to each original edge. Each edge subdivided into \(L\) segments had conductance \(L\) per segment, preserving its series conductance before grounding. The ground at every vertex was \(0.05/L\). Thus the measured matrices are grounded Laplacians built from the topologies. In particular the power-grid benchmark uses this scalar Laplacian model. Changes to weights or grounding require preprocessing again.
+
+The verification script checked 23 graphs against directly computed dense Schur complements. It compared all three recovery modes and both native libraries with full sparse LU. Across 392 queries the cases included parallel paths between retained vertices, coincident path endpoints, repeated source and target indices, a component grounded at one vertex, and disconnected graphs. A 6,001-vertex chain exercised jumps after the unscaled prefix products had underflowed. The maximum absolute difference for that chain was \(5.55\times10^{-17}\).
+
+The benchmark targets repeated queries with sparse inputs and outputs on graphs with many degree-two vertices. Start-up can dominate short runs. For small selected queries, the ordering and the distribution of query vertices can determine how many columns the triangular solve visits.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{kron} F. Dörfler and F. Bullo. \href{https://arxiv.org/abs/1102.2950}{Kron reduction of graphs with applications to electrical networks}. IEEE Transactions on Circuits and Systems I 60(1), 150--163, 2013.
+\bibitem{grid} C. Grudzien, D. Deka, M. Chertkov and S. N. Backhaus. \href{https://doi.org/10.1137/17M1138054}{Structure- and physics-preserving reductions of power grid models}. Multiscale Modeling \& Simulation 16(4), 1916--1947, 2018.
+\bibitem{usmani} R. A. Usmani. \href{https://doi.org/10.1016/0024-3795(94)90414-6}{Inversion of a tridiagonal Jacobi matrix}. Linear Algebra and its Applications 212--213, 413--414, 1994.
+\bibitem{sparsevector} W. F. Tinney, V. Brandwajn and S. M. Chan. \href{https://doi.org/10.1109/TPAS.1985.319043}{Sparse vector methods}. IEEE Transactions on Power Apparatus and Systems PAS-104(2), 295--301, 1985.
+\bibitem{cholmod} T. A. Davis and the SuiteSparse contributors. \href{https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/dev/CHOLMOD/Cholesky/cholmod_solve.c}{CHOLMOD \texttt{solve2} implementation and sparse pattern semantics}.
+\bibitem{mumps} MUMPS team. \href{https://mumps-solver.org/doc/userguide_5.8.2.pdf}{MUMPS User Guide}, version 5.8.2, section 5.17.
+\bibitem{lamg} O. E. Livne and A. Brandt. \href{https://doi.org/10.1137/110843563}{Lean algebraic multigrid}, SIAM Journal on Scientific Computing 34(4), B499--B522, 2012. \href{https://github.com/networkit/networkit/tree/11.2.1/include/networkit/numerics/LAMG}{NetworKit implementation}.
+\bibitem{pardiso} Panua Technologies. \href{https://www.panua.ch/products/pardiso/}{PARDISO licensing and platforms}.
+\bibitem{mn} D. Gleich. Minnesota road network. \href{https://github.com/dgleich/matlab-bgl/blob/master/graphs/minnesota.mat}{Original MATLAB data} and \href{https://sparse.tamu.edu/Gleich/minnesota}{SuiteSparse entry}.
+\bibitem{power} D. J. Watts and S. H. Strogatz. \href{https://doi.org/10.1038/30918}{Collective dynamics of small-world networks}. Nature 393, 440--442, 1998. \href{https://public.websites.umich.edu/~mejn/netdata/}{Data distribution by M. Newman}.
+\bibitem{lux} 10th DIMACS Implementation Challenge. \href{https://sites.cc.gatech.edu/dimacs10/archive/streets.shtml}{Street networks}. Network Repository distributions for \href{https://networkrepository.com/luxembourg_osm.php}{Luxembourg}, \href{https://networkrepository.com/belgium_osm.php}{Belgium}, \href{https://networkrepository.com/netherlands_osm.php}{the Netherlands}, and \href{https://nrvis.com/download/data/dimacs10/inf-germany-osm.zip}{Germany}.
+\end{thebibliography}
+\end{document}

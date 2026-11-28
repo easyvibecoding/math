@@ -1,0 +1,86 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.8",
+  "numpy": "2.2.6",
+  "scipy": "1.16.1",
+  "numba": "0.61.2",
+  "cholmod": "5.3.1",
+  "mumps": "5.8.2",
+  "path_jit_warmup_ms": 2275.851,
+  "warm_queries_per_batch": 8,
+  "timing_batches": 4,
+  "queries_per_road": 100,
+  "sources_per_query": 32,
+  "targets_per_query": 64,
+  "query_seed": 8713,
+  "corridor_queries_per_road": 0,
+  "ground_per_road_vertex": 0.05,
+  "roads": [
+    {
+      "dataset": "DIMACS10/germany_osm",
+      "vertices": 11548845,
+      "edges": 12369181,
+      "retained_vertices": 2703568,
+      "eliminated_paths": 2081076,
+      "setup_ms": {
+        "cholmod_selected": 5143.356,
+        "kron": 4510.725
+      },
+      "methods": {
+        "cholmod_selected": {
+          "median_us": 2223.25,
+          "p90_us": 2524.7,
+          "max_normalized_error": 0.0,
+          "max_absolute_error": 0.0,
+          "reference_inf_norm_at_max_normalized_error": 0.0
+        },
+        "kron_full": {
+          "median_us": 42092.833,
+          "p90_us": 43053.596,
+          "max_normalized_error": 5.969314715909895e-14,
+          "max_absolute_error": 6.245004513516506e-17,
+          "reference_inf_norm_at_max_normalized_error": 2.2888843240266787e-14
+        },
+        "kron_pairwise": {
+          "median_us": 2203.021,
+          "p90_us": 2492.617,
+          "max_normalized_error": 5.969314715909895e-14,
+          "max_absolute_error": 6.245004513516506e-17,
+          "reference_inf_norm_at_max_normalized_error": 2.2888843240266787e-14
+        },
+        "kron_sweep": {
+          "median_us": 2152.771,
+          "p90_us": 2321.72,
+          "max_normalized_error": 5.969314715909895e-14,
+          "max_absolute_error": 6.245004513516506e-17,
+          "reference_inf_norm_at_max_normalized_error": 2.2888843240266787e-14
+        }
+      },
+      "uniform_recovery_only": {
+        "pairwise": {
+          "median_us": 4.542,
+          "p90_us": 5.088,
+          "max_normalized_error": 0.0,
+          "max_absolute_error": 0.0,
+          "reference_inf_norm_at_max_normalized_error": 0.0
+        },
+        "sweep": {
+          "median_us": 6.708,
+          "p90_us": 23.18,
+          "max_normalized_error": 0.0,
+          "max_absolute_error": 0.0,
+          "reference_inf_norm_at_max_normalized_error": 0.0
+        }
+      },
+      "queries_with_a_same_path_pair": 0,
+      "total_same_path_pairs": 0,
+      "max_same_path_pairs_per_query": 0,
+      "corridor_interior_lengths": [],
+      "corridor_recovery_only": {},
+      "corridor_end_to_end": {}
+    }
+  ],
+  "control_vertices": 65537,
+  "queries_per_control": 25,
+  "shared_path_recovery": []
+}

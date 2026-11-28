@@ -1,0 +1,16 @@
+{
+  "graphs_checked_against_dense_schur_complements": 23,
+  "sparse_queries_checked": 392,
+  "path_recovery_methods": [
+    "sweep",
+    "pairwise",
+    "full"
+  ],
+  "native_verified": {
+    "cholmod": "5.3.1",
+    "mumps": "5.8.2"
+  },
+  "maximum_absolute_error": 4.445155354915187e-11,
+  "underflow_stress_path_vertices": 6001,
+  "underflow_stress_absolute_error": 5.551115123125783e-17
+}

@@ -1,0 +1,444 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.8",
+  "numpy": "2.2.6",
+  "scipy": "1.16.1",
+  "numba": "0.61.2",
+  "cholmod": "5.3.1",
+  "mumps": "5.8.2",
+  "path_jit_warmup_ms": 2148.265,
+  "warm_queries_per_batch": 8,
+  "timing_batches": 4,
+  "queries_per_road": 100,
+  "sources_per_query": 32,
+  "targets_per_query": 64,
+  "query_seed": 5719,
+  "corridor_queries_per_road": 100,
+  "ground_per_road_vertex": 0.05,
+  "roads": [
+    {
+      "dataset": "DIMACS10/luxembourg_osm",
+      "vertices": 114599,
+      "edges": 119666,
+      "retained_vertices": 16905,
+      "eliminated_paths": 15143,
+      "setup_ms": {
+        "cholmod_full": 30.851,
+        "cholmod_selected": 29.056,
+        "mumps": 250.177,
+        "kron": 21.855
+      },
+      "methods": {
+        "cholmod_full": {
+          "median_us": 1475.375,
+          "p90_us": 1717.504,
+          "max_normalized_error": 0.0
+        },
+        "cholmod_selected": {
+          "median_us": 103.438,
+          "p90_us": 131.196,
+          "max_normalized_error": 2.461388144662939e-16
+        },
+        "mumps_sparse": {
+          "median_us": 3426.166,
+          "p90_us": 3919.054,
+          "max_normalized_error": 5.357307756462912e-15
+        },
+        "mumps_inverse": {
+          "median_us": 2212.333,
+          "p90_us": 2913.808,
+          "max_normalized_error": 6.1609039199323485e-15
+        },
+        "kron_full": {
+          "median_us": 471.354,
+          "p90_us": 548.738,
+          "max_normalized_error": 2.3706086822348387e-14
+        },
+        "kron_pairwise": {
+          "median_us": 86.271,
+          "p90_us": 105.762,
+          "max_normalized_error": 2.3706086822348387e-14
+        },
+        "kron_sweep": {
+          "median_us": 88.688,
+          "p90_us": 112.058,
+          "max_normalized_error": 2.3706086822348387e-14
+        }
+      },
+      "uniform_recovery_only": {
+        "pairwise": {
+          "median_us": 3.875,
+          "p90_us": 4.375,
+          "max_normalized_error": 0.0
+        },
+        "sweep": {
+          "median_us": 5.271,
+          "p90_us": 5.837,
+          "max_normalized_error": 1.9920788121942104e-16
+        }
+      },
+      "queries_with_a_same_path_pair": 37,
+      "total_same_path_pairs": 46,
+      "max_same_path_pairs_per_query": 2,
+      "corridor_interior_lengths": [
+        110,
+        111,
+        111,
+        115,
+        117,
+        118,
+        119,
+        119,
+        126,
+        129,
+        132,
+        132,
+        135,
+        145,
+        166,
+        169
+      ],
+      "corridor_recovery_only": {
+        "pairwise": {
+          "median_us": 13.938,
+          "p90_us": 15.212,
+          "max_normalized_error": 0.0
+        },
+        "sweep": {
+          "median_us": 5.625,
+          "p90_us": 7.508,
+          "max_normalized_error": 6.81689447594436e-16
+        }
+      },
+      "corridor_end_to_end": {
+        "cholmod_selected": {
+          "median_us": 23.833,
+          "p90_us": 26.174,
+          "max_normalized_error": 0.0
+        },
+        "kron_pairwise": {
+          "median_us": 54.875,
+          "p90_us": 63.059,
+          "max_normalized_error": 5.184651282218827e-15
+        },
+        "kron_sweep": {
+          "median_us": 43.771,
+          "p90_us": 56.091,
+          "max_normalized_error": 5.184651282218827e-15
+        }
+      }
+    },
+    {
+      "dataset": "DIMACS10/belgium_osm",
+      "vertices": 1441295,
+      "edges": 1549970,
+      "retained_vertices": 292366,
+      "eliminated_paths": 249055,
+      "setup_ms": {
+        "cholmod_full": 670.38,
+        "cholmod_selected": 627.453,
+        "mumps": 4939.437,
+        "kron": 386.778
+      },
+      "methods": {
+        "cholmod_full": {
+          "median_us": 19571.563,
+          "p90_us": 20076.95,
+          "max_normalized_error": 0.0
+        },
+        "cholmod_selected": {
+          "median_us": 660.479,
+          "p90_us": 754.954,
+          "max_normalized_error": 7.702185215054208e-16
+        },
+        "mumps_sparse": {
+          "median_us": 54920.688,
+          "p90_us": 58950.705,
+          "max_normalized_error": 6.189027541875035e-15
+        },
+        "mumps_inverse": {
+          "median_us": 22453.812,
+          "p90_us": 23727.863,
+          "max_normalized_error": 6.0957373707922684e-15
+        },
+        "kron_full": {
+          "median_us": 5136.667,
+          "p90_us": 5348.984,
+          "max_normalized_error": 3.1567211384459966e-14
+        },
+        "kron_pairwise": {
+          "median_us": 595.105,
+          "p90_us": 677.362,
+          "max_normalized_error": 3.1567211384459966e-14
+        },
+        "kron_sweep": {
+          "median_us": 589.667,
+          "p90_us": 687.658,
+          "max_normalized_error": 3.1567211384459966e-14
+        }
+      },
+      "uniform_recovery_only": {
+        "pairwise": {
+          "median_us": 4.458,
+          "p90_us": 5.25,
+          "max_normalized_error": 0.0
+        },
+        "sweep": {
+          "median_us": 5.958,
+          "p90_us": 6.25,
+          "max_normalized_error": 0.0
+        }
+      },
+      "queries_with_a_same_path_pair": 4,
+      "total_same_path_pairs": 4,
+      "max_same_path_pairs_per_query": 1,
+      "corridor_interior_lengths": [
+        132,
+        132,
+        132,
+        135,
+        138,
+        141,
+        141,
+        142,
+        148,
+        148,
+        163,
+        185,
+        196,
+        207,
+        264,
+        283
+      ],
+      "corridor_recovery_only": {
+        "pairwise": {
+          "median_us": 13.5,
+          "p90_us": 13.875,
+          "max_normalized_error": 0.0
+        },
+        "sweep": {
+          "median_us": 5.459,
+          "p90_us": 5.625,
+          "max_normalized_error": 7.266588579374963e-16
+        }
+      },
+      "corridor_end_to_end": {
+        "cholmod_selected": {
+          "median_us": 86.709,
+          "p90_us": 89.383,
+          "max_normalized_error": 0.0
+        },
+        "kron_pairwise": {
+          "median_us": 114.688,
+          "p90_us": 118.338,
+          "max_normalized_error": 5.434012742267384e-15
+        },
+        "kron_sweep": {
+          "median_us": 106.104,
+          "p90_us": 115.283,
+          "max_normalized_error": 5.155345422151108e-15
+        }
+      }
+    },
+    {
+      "dataset": "DIMACS10/netherlands_osm",
+      "vertices": 2216688,
+      "edges": 2441238,
+      "retained_vertices": 641810,
+      "eliminated_paths": 461427,
+      "setup_ms": {
+        "cholmod_full": 794.76,
+        "cholmod_selected": 796.292,
+        "mumps": 7959.926,
+        "kron": 681.416
+      },
+      "methods": {
+        "cholmod_full": {
+          "median_us": 27665.104,
+          "p90_us": 28319.537,
+          "max_normalized_error": 0.0
+        },
+        "cholmod_selected": {
+          "median_us": 613.188,
+          "p90_us": 862.942,
+          "max_normalized_error": 1.968800625634612e-15
+        },
+        "mumps_sparse": {
+          "median_us": 75307.146,
+          "p90_us": 81263.267,
+          "max_normalized_error": 1.0894863510536593e-14
+        },
+        "mumps_inverse": {
+          "median_us": 31082.667,
+          "p90_us": 32387.496,
+          "max_normalized_error": 1.1059937200090179e-14
+        },
+        "kron_full": {
+          "median_us": 8659.604,
+          "p90_us": 8832.991,
+          "max_normalized_error": 3.304760363205724e-14
+        },
+        "kron_pairwise": {
+          "median_us": 528.917,
+          "p90_us": 588.046,
+          "max_normalized_error": 3.304760363205724e-14
+        },
+        "kron_sweep": {
+          "median_us": 524.458,
+          "p90_us": 591.645,
+          "max_normalized_error": 3.304760363205724e-14
+        }
+      },
+      "uniform_recovery_only": {
+        "pairwise": {
+          "median_us": 4.667,
+          "p90_us": 5.5,
+          "max_normalized_error": 0.0
+        },
+        "sweep": {
+          "median_us": 6.0,
+          "p90_us": 6.458,
+          "max_normalized_error": 1.8808919562506238e-16
+        }
+      },
+      "queries_with_a_same_path_pair": 3,
+      "total_same_path_pairs": 3,
+      "max_same_path_pairs_per_query": 1,
+      "corridor_interior_lengths": [
+        88,
+        90,
+        91,
+        92,
+        92,
+        93,
+        103,
+        103,
+        105,
+        109,
+        112,
+        112,
+        121,
+        132,
+        142,
+        212
+      ],
+      "corridor_recovery_only": {
+        "pairwise": {
+          "median_us": 14.562,
+          "p90_us": 17.251,
+          "max_normalized_error": 0.0
+        },
+        "sweep": {
+          "median_us": 5.625,
+          "p90_us": 7.462,
+          "max_normalized_error": 9.642853652288314e-16
+        }
+      },
+      "corridor_end_to_end": {
+        "cholmod_selected": {
+          "median_us": 58.291,
+          "p90_us": 72.508,
+          "max_normalized_error": 0.0
+        },
+        "kron_pairwise": {
+          "median_us": 91.958,
+          "p90_us": 106.675,
+          "max_normalized_error": 3.987679450920899e-15
+        },
+        "kron_sweep": {
+          "median_us": 85.188,
+          "p90_us": 99.496,
+          "max_normalized_error": 3.8143020834895555e-15
+        }
+      }
+    }
+  ],
+  "control_vertices": 65537,
+  "queries_per_control": 25,
+  "shared_path_recovery": [
+    {
+      "sources": 32,
+      "targets": 32,
+      "methods": {
+        "full": {
+          "median_us": 468.792,
+          "p90_us": 511.975,
+          "max_normalized_error": 0.0
+        },
+        "pairwise": {
+          "median_us": 9.208,
+          "p90_us": 10.817,
+          "max_normalized_error": 4.488511021605241e-14
+        },
+        "sweep": {
+          "median_us": 6.5,
+          "p90_us": 7.85,
+          "max_normalized_error": 4.1290794749532594e-14
+        }
+      }
+    },
+    {
+      "sources": 128,
+      "targets": 128,
+      "methods": {
+        "full": {
+          "median_us": 467.583,
+          "p90_us": 491.159,
+          "max_normalized_error": 0.0
+        },
+        "pairwise": {
+          "median_us": 92.792,
+          "p90_us": 96.583,
+          "max_normalized_error": 4.4831523215020625e-14
+        },
+        "sweep": {
+          "median_us": 20.709,
+          "p90_us": 25.725,
+          "max_normalized_error": 4.413646083959395e-14
+        }
+      }
+    },
+    {
+      "sources": 512,
+      "targets": 512,
+      "methods": {
+        "full": {
+          "median_us": 463.417,
+          "p90_us": 479.508,
+          "max_normalized_error": 0.0
+        },
+        "pairwise": {
+          "median_us": 1277.042,
+          "p90_us": 1326.533,
+          "max_normalized_error": 3.062089504321228e-14
+        },
+        "sweep": {
+          "median_us": 71.667,
+          "p90_us": 81.133,
+          "max_normalized_error": 3.11176942253293e-14
+        }
+      }
+    },
+    {
+      "sources": 2048,
+      "targets": 2048,
+      "methods": {
+        "full": {
+          "median_us": 484.5,
+          "p90_us": 498.575,
+          "max_normalized_error": 0.0
+        },
+        "pairwise": {
+          "median_us": 23162.542,
+          "p90_us": 24639.334,
+          "max_normalized_error": 4.255544288628406e-14
+        },
+        "sweep": {
+          "median_us": 306.708,
+          "p90_us": 393.642,
+          "max_normalized_error": 4.182172835376192e-14
+        }
+      }
+    }
+  ]
+}

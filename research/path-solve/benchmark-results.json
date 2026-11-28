@@ -1,0 +1,248 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.8",
+  "numpy": "2.2.6",
+  "scipy": "1.16.1",
+  "numba": "0.61.2",
+  "networkx": "3.5",
+  "jit_warmup_ms": 1123.127,
+  "queries_per_case": 180,
+  "sources_per_query": 32,
+  "targets_per_query": 64,
+  "cases": [
+    {
+      "dataset": "Gleich/minnesota",
+      "segments_per_edge": 1,
+      "vertices": 2642,
+      "edges": 3303,
+      "core_vertices": 1204,
+      "paths": 928,
+      "full_setup_ms": 2.231,
+      "path_setup_ms": 2.438,
+      "full_median_us": 62.292,
+      "path_median_us": 53.27,
+      "full_ordering": "COLAMD",
+      "full_median_us_by_ordering": {
+        "COLAMD": 62.292,
+        "MMD_AT_PLUS_A": 92.875
+      },
+      "full_setup_ms_by_ordering": {
+        "COLAMD": 2.231,
+        "MMD_AT_PLUS_A": 4.689
+      },
+      "speedup": 1.169,
+      "break_even_queries_warm": 23,
+      "break_even_queries_cold": 124518,
+      "maximum_absolute_error": 6.217248937900877e-15,
+      "maximum_normalized_infinity_error": 4.3745945235248135e-15
+    },
+    {
+      "dataset": "Gleich/minnesota",
+      "segments_per_edge": 8,
+      "vertices": 25763,
+      "edges": 26424,
+      "core_vertices": 1204,
+      "paths": 1865,
+      "full_setup_ms": 9.326,
+      "path_setup_ms": 3.54,
+      "full_median_us": 279.521,
+      "path_median_us": 58.75,
+      "full_ordering": "MMD_AT_PLUS_A",
+      "full_median_us_by_ordering": {
+        "COLAMD": 392.916,
+        "MMD_AT_PLUS_A": 279.52
+      },
+      "full_setup_ms_by_ordering": {
+        "COLAMD": 10.11,
+        "MMD_AT_PLUS_A": 9.326
+      },
+      "speedup": 4.758,
+      "break_even_queries_warm": 1,
+      "break_even_queries_cold": 5062,
+      "maximum_absolute_error": 5.346834086594754e-13,
+      "maximum_normalized_infinity_error": 4.268220577265305e-13
+    },
+    {
+      "dataset": "Gleich/minnesota",
+      "segments_per_edge": 32,
+      "vertices": 105035,
+      "edges": 105696,
+      "core_vertices": 1204,
+      "paths": 1865,
+      "full_setup_ms": 70.032,
+      "path_setup_ms": 13.205,
+      "full_median_us": 1296.938,
+      "path_median_us": 94.188,
+      "full_ordering": "MMD_AT_PLUS_A",
+      "full_median_us_by_ordering": {
+        "COLAMD": 1958.625,
+        "MMD_AT_PLUS_A": 1296.938
+      },
+      "full_setup_ms_by_ordering": {
+        "COLAMD": 87.693,
+        "MMD_AT_PLUS_A": 70.032
+      },
+      "speedup": 13.77,
+      "break_even_queries_warm": 1,
+      "break_even_queries_cold": 887,
+      "maximum_absolute_error": 5.9396931817445875e-12,
+      "maximum_normalized_infinity_error": 3.6520830144351786e-12
+    },
+    {
+      "dataset": "Gleich/minnesota",
+      "segments_per_edge": 64,
+      "vertices": 210731,
+      "edges": 211392,
+      "core_vertices": 1204,
+      "paths": 1865,
+      "full_setup_ms": 80.69,
+      "path_setup_ms": 19.306,
+      "full_median_us": 2238.958,
+      "path_median_us": 81.25,
+      "full_ordering": "MMD_AT_PLUS_A",
+      "full_median_us_by_ordering": {
+        "COLAMD": 3418.23,
+        "MMD_AT_PLUS_A": 2238.958
+      },
+      "full_setup_ms_by_ordering": {
+        "COLAMD": 77.924,
+        "MMD_AT_PLUS_A": 80.69
+      },
+      "speedup": 27.556,
+      "break_even_queries_warm": 1,
+      "break_even_queries_cold": 493,
+      "maximum_absolute_error": 3.6992631180510216e-11,
+      "maximum_normalized_infinity_error": 1.6202022954636056e-11
+    },
+    {
+      "dataset": "Newman/power",
+      "segments_per_edge": 1,
+      "vertices": 4941,
+      "edges": 6594,
+      "core_vertices": 3285,
+      "paths": 1127,
+      "full_setup_ms": 3.9,
+      "path_setup_ms": 4.428,
+      "full_median_us": 113.562,
+      "path_median_us": 99.23,
+      "full_ordering": "COLAMD",
+      "full_median_us_by_ordering": {
+        "COLAMD": 113.562,
+        "MMD_AT_PLUS_A": 123.396
+      },
+      "full_setup_ms_by_ordering": {
+        "COLAMD": 3.9,
+        "MMD_AT_PLUS_A": 3.707
+      },
+      "speedup": 1.144,
+      "break_even_queries_warm": 37,
+      "break_even_queries_cold": 78397,
+      "maximum_absolute_error": 3.552713678800501e-15,
+      "maximum_normalized_infinity_error": 2.8957769417716783e-15
+    },
+    {
+      "dataset": "Newman/power",
+      "segments_per_edge": 8,
+      "vertices": 51099,
+      "edges": 52752,
+      "core_vertices": 3285,
+      "paths": 4938,
+      "full_setup_ms": 20.018,
+      "path_setup_ms": 8.093,
+      "full_median_us": 739.354,
+      "path_median_us": 111.792,
+      "full_ordering": "MMD_AT_PLUS_A",
+      "full_median_us_by_ordering": {
+        "COLAMD": 824.666,
+        "MMD_AT_PLUS_A": 739.354
+      },
+      "full_setup_ms_by_ordering": {
+        "COLAMD": 19.572,
+        "MMD_AT_PLUS_A": 20.018
+      },
+      "speedup": 6.614,
+      "break_even_queries_warm": 1,
+      "break_even_queries_cold": 1771,
+      "maximum_absolute_error": 6.772360450213455e-13,
+      "maximum_normalized_infinity_error": 3.73025412545366e-13
+    },
+    {
+      "dataset": "Newman/power",
+      "segments_per_edge": 32,
+      "vertices": 209355,
+      "edges": 211008,
+      "core_vertices": 3285,
+      "paths": 4938,
+      "full_setup_ms": 78.678,
+      "path_setup_ms": 20.449,
+      "full_median_us": 2564.916,
+      "path_median_us": 128.396,
+      "full_ordering": "MMD_AT_PLUS_A",
+      "full_median_us_by_ordering": {
+        "COLAMD": 3282.812,
+        "MMD_AT_PLUS_A": 2564.916
+      },
+      "full_setup_ms_by_ordering": {
+        "COLAMD": 67.058,
+        "MMD_AT_PLUS_A": 78.678
+      },
+      "speedup": 19.977,
+      "break_even_queries_warm": 1,
+      "break_even_queries_cold": 438,
+      "maximum_absolute_error": 5.282885240376345e-12,
+      "maximum_normalized_infinity_error": 3.776282184234012e-12
+    },
+    {
+      "dataset": "Newman/power",
+      "segments_per_edge": 64,
+      "vertices": 420363,
+      "edges": 422016,
+      "core_vertices": 3285,
+      "paths": 4938,
+      "full_setup_ms": 155.153,
+      "path_setup_ms": 38.51,
+      "full_median_us": 5308.104,
+      "path_median_us": 157.5,
+      "full_ordering": "MMD_AT_PLUS_A",
+      "full_median_us_by_ordering": {
+        "COLAMD": 7170.584,
+        "MMD_AT_PLUS_A": 5308.104
+      },
+      "full_setup_ms_by_ordering": {
+        "COLAMD": 153.313,
+        "MMD_AT_PLUS_A": 155.153
+      },
+      "speedup": 33.702,
+      "break_even_queries_warm": 1,
+      "break_even_queries_cold": 196,
+      "maximum_absolute_error": 2.2499779817053422e-11,
+      "maximum_normalized_infinity_error": 1.7671993716974986e-11
+    },
+    {
+      "dataset": "DIMACS10/luxembourg_osm",
+      "segments_per_edge": 1,
+      "vertices": 114599,
+      "edges": 119666,
+      "core_vertices": 16905,
+      "paths": 15143,
+      "full_setup_ms": 57.686,
+      "path_setup_ms": 28.853,
+      "full_median_us": 2187.792,
+      "path_median_us": 471.0,
+      "full_ordering": "COLAMD",
+      "full_median_us_by_ordering": {
+        "COLAMD": 2187.792,
+        "MMD_AT_PLUS_A": 2555.771
+      },
+      "full_setup_ms_by_ordering": {
+        "COLAMD": 57.686,
+        "MMD_AT_PLUS_A": 100.735
+      },
+      "speedup": 4.645,
+      "break_even_queries_warm": 1,
+      "break_even_queries_cold": 638,
+      "maximum_absolute_error": 7.105427357601002e-15,
+      "maximum_normalized_infinity_error": 2.317035604670212e-14
+    }
+  ]
+}

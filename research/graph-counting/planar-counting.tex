@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182936}
+\definecolor{teal}{HTML}{126F81}
+\definecolor{rust}{HTML}{A54A24}
+\definecolor{paperteal}{HTML}{EAF5F6}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Exact Counting in Planar Graphs of Growing Girth},
+  pdfauthor={Chia Chuan Hsu 許嘉銓, GPT-6.2 Sol}}
+\IfFontExistsTF{Noto Serif CJK TC}{\newfontfamily\han{Noto Serif CJK TC}}{%
+  \IfFontExistsTF{Songti TC}{\newfontfamily\han{Songti TC}}{\newfontfamily\han{Hiragino Sans GB}}}
+\author{Chia Chuan Hsu {\han 許嘉銓} \and GPT-6.2 Sol}
+\date{November 29, 2026}
+\title{\textcolor{ink}{\bfseries Exact Counting in Planar Graphs of Growing Girth}\\[3pt]
+  \large Independent sets, matchings, and maximum matchings}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\CountP}{\ensuremath{\mathsf{\#P}}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt}
+\setlength\emergencystretch{2em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a planar graph with $n$ vertices and girth $g$, exact counting of independent sets, matchings, and maximum matchings takes $2^{O(\sqrt{n/g})}\poly(n)$ time. The treewidth bound giving this algorithm is sharp even in bipartite graphs with degrees two and three. For every fixed $0<\alpha<1$, each count remains \CountP-complete under polynomial-time counting reductions in planar bipartite graphs of maximum degree three with $g>n^\alpha$. The hardness also holds with minimum degree two. Even path subdivisions recover ordinary counts from a single query by a common Fibonacci modulus. For maximum matchings, a different planar two-terminal construction uses directed paths to make every single-terminal contribution divisible by an exponentially large modulus. The construction preserves the maximum matching size up to a computable additive offset.
+\end{abstract}
+
+\section{Problems and parameter}
+
+All graphs in this paper are finite and simple. A set of vertices is independent if no edge joins two of its vertices. A matching is a set of pairwise vertex-disjoint edges. A maximum matching has the greatest possible cardinality. We write $I(G)$, $M(G)$, and $X(G)$ for the respective counts of independent sets, matchings, and maximum matchings, and $\nu(G)$ for the maximum matching size. Girth $g$ is the length of a shortest cycle, with $g=\infty$ for forests.
+
+Vadhan used interpolation to prove counting hardness in sparse planar classes \cite{vadhan}. Xia, Zhang, and Zhao proved hardness for vertex covers of cubic bipartite planar graphs and for matchings of cubic planar graphs \cite[Theorems 9 and 11]{xia}. The complement of a vertex cover is an independent set. Liu and Chen studied finer running-time bounds for planar matching and vertex-cover counts in terms of graph order \cite{liu}. We use girth to control the number of vertices that survive degree-two suppression, and use congruences to lengthen edges while retaining enough information to recover exact counts.
+
+\begin{theorem}[Algorithm and sharp width bound]\label{thm:upper}
+For a planar graph of order $n$ and finite girth $g$, one can construct a tree decomposition of width $O(\sqrt{n/g})$ in polynomial time. Each of $I(G)$, $M(G)$, and $X(G)$ can be computed in $2^{O(\sqrt{n/g})}\poly(n)$ time. Forests admit polynomial-time counting. There are planar bipartite graphs of degrees two and three with treewidth $\Theta(\sqrt{n/g})$ and arbitrarily large $g$.
+\end{theorem}
+
+\begin{theorem}[Hardness with growing girth]\label{thm:hard}
+For every fixed $0<\alpha<1$, each of the three counts is \CountP-complete under polynomial-time Turing reductions on planar bipartite graphs with degrees two and three and $g>n^\alpha$. The ordinary-count reductions use one stretched graph and a remainder computation to recover the corresponding source count. The maximum-matching construction uses one graph before the optional elimination of leaves.
+\end{theorem}
+
+\section{Reducing treewidth by degree-two suppression}
+
+Peel vertices of degree at most one. In the resulting $2$-core, let $b$ count vertices of degree at least three. A connected component of this core has minimum degree two and contains a cycle. In a plane embedding each facial walk is nonbacktracking because every incident vertex has at least two edges. Each such walk contains a cycle, so each face has boundary length at least $g$. Euler's formula and the sum of face lengths give
+\[
+  |E_i|\le \frac{g}{g-2}(|V_i|-2)
+\]
+in each component. Summing the excess of degrees over two bounds $b$ by $4n/(g-2)$.
+
+Separate components that are cycles. In the remaining core, suppress maximal paths whose interiors have degree two, dropping loops and identifying parallel edges in the resulting graph. This gives a planar simple graph with at most $b$ vertices. Applying the planar separator theorem recursively and including the current separator in every bag of its recursive subproblems produces width $O(\sqrt b)$ \cite{lipton}. Indeed, the size bound along a recursive branch is a geometric series with ratio $\sqrt{2/3}$.
+
+A bag containing the endpoints $u,v$ of a suppressed path can carry a chain of bags of size three. For a path $u,x_1,\ldots,x_j,v$, start with $\{u,x_1,v\}$ and append $\{x_i,x_{i+1},v\}$ for $1\le i<j$. A path that returns to one endpoint uses the same construction with the endpoint as a common anchor. A cycle component has width two by the same anchoring argument. Restore peeled vertices in reverse order with bags of size at most two. This proves $\tw(G)=O(\sqrt{n/g})$ for finite $g$ and gives a constructive decomposition.
+
+For independent sets, maintain the chosen subset of each bag and combine the ways to extend it, rejecting subsets that contain both ends of an edge. To count matchings, maintain the subset of the current bag already matched within its part of the decomposition. Process each edge once at a bag containing both endpoints. Adding it requires that both endpoints are free. At a join the two sets of matched bag vertices must be disjoint, and the new subset is their union. Use a polynomial variable $z$ for the size of the matching and multiply by $z$ whenever an edge is chosen. Summing compatible states gives the full matching generating polynomial, whose value at $1$ is $M(G)$ and whose leading coefficient is $X(G)$. There are $2^{O(w)}$ combinations per bag of width $w$, and polynomial arithmetic and bit cost per combination. The same method gives the independence polynomial if desired.
+
+\paragraph{A family attaining the width bound.}
+Replace each vertex of the $k$-by-$k$ square grid by a four-cycle with ports in compass order and join adjacent ports along the old edges. This is planar and subcubic. Color opposite ports alike, and flip the two colors at alternate grid vertices to obtain a bipartition. Contracting the four-cycles gives the grid as a minor. For each pair of a row and a column of the grid, their union is a connected cross. The subtrees of bags meeting each cross are pairwise intersecting, hence share a common bag by the Helly property of subtrees. That bag meets all crosses and has at least $k$ vertices, because any smaller set misses some row and some column. Thus the grid has treewidth at least $k-1$.
+
+Replace every edge of the port graph by a path of $L$ edges. The shortest cycle has length $4L$. The original port graph remains a minor and has $4k^2$ vertices and $6k^2-2k$ edges. The stretched graph has $n=4k^2+(L-1)(6k^2-2k)$ vertices. Therefore $\tw(G)=\Theta(k)=\Theta(\sqrt{n/g})$ for $k\ge2$, uniformly in $L\ge1$. Figure~\ref{fig:ports} illustrates the port construction. This is a statement about the treewidth bound, and the optimal counting time remains open.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[scale=0.75, every node/.style={font=\small}]
+  \foreach \x in {0,1,2} {
+    \foreach \y in {0,1,2} {
+      \fill[teal] (\x,\y) circle (2pt);
+      \ifnum\x<2 \draw[teal,thick] (\x,\y) -- ++(1,0); \fi
+      \ifnum\y<2 \draw[teal,thick] (\x,\y) -- ++(0,1); \fi
+    }
+  }
+  \draw[-{Latex[length=2.5mm]},ink,thick] (2.5,1) -- (3.9,1);
+  \foreach \x in {0,1,2} {
+    \foreach \y in {0,1,2} {
+      \begin{scope}[shift={($(4.9,0.0)+1.54*(\x,\y)$)}]
+        \draw[teal,thick,fill=paperteal] (0,.37) -- (.37,0) -- (0,-.37) -- (-.37,0) -- cycle;
+        \ifnum\x<2 \draw[rust,thick] (.37,0) -- (1.17,0); \fi
+        \ifnum\y<2 \draw[rust,thick] (0,.37) -- (0,1.17); \fi
+      \end{scope}
+    }
+  }
+\end{tikzpicture}
+\caption{Each grid vertex becomes a four-cycle. The four ports keep the degree at most three and allow the grid to be recovered by contraction.}
+\label{fig:ports}
+\end{figure}
+
+\section{One query for independent sets and matchings}
+
+Let $G_L$ replace each edge of $G$ by a private path of $L\ge4$ edges. For independent sets, a vertex state is its selection bit. A link forbids two adjacent ones and has transfer matrix
+\[
+T=\begin{pmatrix}1&1\\1&0\end{pmatrix}.
+\]
+A whole path presents $T^L$ to its endpoints. For matchings, encode the selected path edges by a sequence of bits with no adjacent ones. Fix the first and last bits at the old vertices, where at most one incident bit can be one. The path presents $T^{L-1}$, and an original edge presents the identity matrix since its two incidences have the same selection bit.
+
+Write $F_0=0,F_1=1$ for the Fibonacci sequence, $p=F_{L-1}$, and $c=F_{L-2}$. The identity $T^j=F_jT+F_{j-1}\mathrm{Id}$ for $j\ge1$ gives
+\[
+  T^L\equiv cT\pmod p,\qquad T^{L-1}\equiv c\mathrm{Id}\pmod p.
+\]
+These hold entry by entry. Sums and products over all boundary assignments respect congruence, so for $Z=I$ or $Z=M$ and $m=|E(G)|$,
+\begin{equation}\label{eq:fib}
+ Z(G_L)\equiv c^m Z(G)\pmod p .
+\end{equation}
+Consecutive Fibonacci numbers are coprime. Taking $L$ even and at least $2\max(|V(G)|,m)+4$ ensures $p>\max(2^{|V(G)|},2^m)$, by $F_{j+2}\ge2F_j$. The least nonnegative residue after multiplication by $(c^m)^{-1}$ is the exact source count.
+
+Even $L$ puts all original vertices on the same side of a bipartition. Subdivision preserves planarity and maximum degree, and creates only degree-two vertices. Every cycle length is multiplied by $L$. For $t=|V(G)|+m$ the order of the output is at most $tL$. For each fixed $\alpha<1$, an even $L$ polynomial in $t$ can satisfy the count bound and $L^{1-\alpha}>t^\alpha$. The output then has $g>n^\alpha$. Use the cubic source classes of Xia, Zhang, and Zhao for the ordinary-count parts of Theorem~\ref{thm:hard} \cite{xia}.
+
+\section{One query for maximum matchings}
+
+An edge can be replaced by a planar two-terminal graph whose four boundary states track whether the two attachment edges are selected. We construct a graph with the following local maximum counts. The number $d$ is the number of interior vertices on either side of its bipartition.
+
+\begin{center}
+\begin{tabular}{c|rr}
+\toprule
+Attachment bits & Maximum size inside, including attachments & Number attaining it\\
+\midrule
+$00$ & $d$ & $1$\\
+$10$ or $01$ & $d$ & $R$\\
+$11$ & $d+1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Directed paths give the four boundary counts}
+
+For an acyclic digraph $D$, form a bipartite graph on copies $L_i,R_i$ of all vertices $i$. Add the diagonal edges $L_i R_i$ and add $L_i R_j$ for each arc $i\to j$. The diagonal perfect matching is unique since a different perfect matching would give a directed cycle. After removing $R_a$ and $L_b$, a perfect matching of the remaining vertices gives a directed path from $a$ to $b$. In fact the non-diagonal choices form exactly that path. The matching balances indegrees and outdegrees away from its ends, and acyclicity forbids additional directed cycles. Conversely, choose the off-diagonal edges on the path and take the diagonal elsewhere. When $a=b$, the same reasoning gives the empty path and the unique remaining diagonal.
+
+Attach the left terminal to $R_a$ and the right terminal to $L_b$. The $00$ state has the unique diagonal. The $10$ state can match every remaining right vertex with one left vertex unmatched, so its count is the number of directed paths starting at $a$, including the empty path. The $01$ count is the number ending at $b$. The $11$ count is the number of paths from $a$ to $b$.
+
+\subsection{An acyclic graph with a large common modulus}
+
+Make a central arc $a\to b$. Attach an outward stem at $a$ followed by $k$ directed diamonds in series. A diamond consists of two length-two directed paths that share their start and end. Add the reversed mirror of the stem and diamonds ending at $b$. This is a planar acyclic digraph, with a unique path from $a$ to $b$. There are $2^i$ paths from $a$ to the merge of the $i$th diamond and $2^{i-1}$ to each of its two intermediate vertices. Including the empty path and paths to the first stem vertex and $b$, the number of paths starting at $a$ is $2^{k+2}-1$. Reflection and reversal give the same number ending at $b$.
+
+Stretch every arc into a directed path of $h$ arcs. The total number of nonempty paths starting at $a$ is multiplied by $h$. To see this, classify each original nonempty path by its last arc and take its corresponding prefixes ending at each of the $h$ new arc positions. The new common count is
+\[
+ R=1+h(2^{k+2}-2).
+\]
+The central path is still unique. Figure~\ref{fig:wire} shows one diamond on each side before stretching.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm, every node/.style={font=\small},
+  v/.style={circle,draw=teal,fill=paperteal,minimum size=5.6mm,inner sep=0pt},
+  arr/.style={-{Latex[length=2mm]},thick,teal}]
+  \node[v] (a) at (0,0) {$a$};
+  \node[v] (b) at (2.75,0) {$b$};
+  \node[v] (l) at (-1,0) {};
+  \node[v] (lt) at (-2,.57) {};
+  \node[v] (lb) at (-2,-.57) {};
+  \node[v] (ll) at (-3,0) {};
+  \node[v] (r) at (3.75,0) {};
+  \node[v] (rt) at (4.75,.57) {};
+  \node[v] (rb) at (4.75,-.57) {};
+  \node[v] (rr) at (5.75,0) {};
+  \draw[arr,rust] (a) -- (b) node[midway,above] {unique path to $b$};
+  \foreach \u/\w in {a/l,l/lt,l/lb,lt/ll,lb/ll,r/b,rt/r,rb/r,rr/rt,rr/rb}
+    \draw[arr] (\u) -- (\w);
+\end{tikzpicture}
+\caption{The two diamond chains increase the numbers of paths starting at $a$ and ending at $b$. Each directed arc can be replaced by a long directed path.}
+\label{fig:wire}
+\end{figure}
+
+Each vertex has indegree and outdegree at most two. The incoming and outgoing arcs are consecutive groups in the indicated plane embedding. Splitting a vertex into $R_i,L_i$ joined by its diagonal edge is therefore planar and gives degree at most three. The attachments add edges at $R_a$ and $L_b$, which have no incoming and no outgoing arc, respectively. The central path lets the two attachment ports lie on the outside face. Replacing an old edge with this interior preserves planarity and the original endpoint degrees. It preserves bipartiteness when the source is bipartite, since the two attachment ports are on opposite sides. Each of the original arcs becomes a path of $2h-1$ edges in the interior graph. Removing these arc paths leaves only the original diagonal edges and the terminal attachments, which form a forest across all the gadgets. Hence every cycle in the output has length at least $2h-1$.
+
+\subsection{Recovering the maximum count}
+
+An output matching can use both attachments of a set $S$ of gadgets. That set forms a matching in the source graph. The table bounds the total output size by $md+|S|$, and a maximum source matching extends to size $md+\nu(G)$ using the diagonal on the unused edges. Thus every maximum output matching projects by its $11$ states to a maximum source matching and uses a local maximum in each gadget. For a fixed maximum source matching, each unmatched vertex may choose no attachment or one of its incident attachments. Two unmatched vertices of a maximum matching are never adjacent, so these choices are independent. If one attachment is chosen it contributes $R$ local realizations. Consequently, for the transformed graph $H$,
+\begin{equation}\label{eq:max}
+X(H)=\sum_{S\text{ maximum in }G}
+          \prod_{v\notin V(S)}\bigl(1+\deg_G(v)R\bigr)
+      \equiv X(G)\pmod R .
+\end{equation}
+
+With $k=m+1$ the modulus exceeds $2^m$, an upper bound on the source count. The graph has $O(t^2h)$ vertices and girth at least $2h-1$. Choosing $h$ a sufficiently large polynomial in $t$ enforces $g>n^\alpha$ for any fixed $\alpha<1$.
+
+For a subcubic planar bipartite source of maximum-count hardness, start with the even subdivisions in the preceding section. One side of their bipartition contains only degree-two vertices. Add a private leaf to every vertex of that side. A maximum matching must saturate that whole side, since the private leaf matching attains its cardinality. Every ordinary matching extends uniquely by filling unused vertices on that side with their leaf edges. This supplies the hardness source of maximum degree three. Membership in \CountP{} follows by computing the maximum cardinality in polynomial time and verifying a guessed matching of that size.
+
+\paragraph{Eliminating the leaves.}
+Remove isolated source vertices, which have no effect on maximum matchings. After the wire replacement the number $\ell$ of leaves is $O(t)$ and does not increase with the arc stretch $h$. A chain contributes one sink-side and one source-side leaf per gadget. Attach a private even cycle of length $2r$ by a bridge at each leaf. Its contribution to maximum size is always $r$. It gives two options when the leaf is already matched in $H$. If the leaf is unmatched, using the bridge leaves a path on $2r-1$ vertices, with $r$ maximum matchings, in addition to the two choices without the bridge. The enlarged count is therefore the polynomial
+\[
+  \sum_{S\text{ maximum in }H} 2^{\ell-u(S)}(2+r)^{u(S)},
+\]
+where $u(S)$ counts its unmatched leaves. Interpolate at $\ell+1$ consecutive values of $r$ greater than $h$ and evaluate at zero to get $2^\ell X(H)$. Take $h\ge\ell+1$. The resulting simple graphs have degrees two and three, remain planar bipartite, and have order $O(t^2h)$ and girth at least $2h-1$. This proves the remaining part of Theorem~\ref{thm:hard}.
+
+\section{Consequences near linear girth}
+
+The upper bound gives polynomial time whenever $g\ge C n/(\log n)^2$ for any fixed positive $C$. For comparison, a polynomial-time algorithm under the promise $g\ge C n/(\log n)^\gamma$ for a fixed $\gamma>2$ would give a $2^{O(n^{1/\gamma})}$ algorithm on general planar instances for the corresponding ordinary count. To see this, stretch the edges of an $n$-vertex planar graph by an even factor $L=2^{\lceil c n^{1/\gamma}\rceil}$, where $c$ is a sufficiently large constant. The ratio of output order to girth is $O(n)$, and the logarithm of the output order is at least $\log L$ when there is an edge. The modulus in \eqref{eq:fib} exceeds the source count for large $n$. The output size gives the asserted time.
+
+The analogous implication for maximum matching counts on bipartite planar graphs uses odd paths with $2r+1$ edges. Their four local maxima have sizes $r,r,r,r+1$ and respective counts $1,r,r,1$, by counting maximum matchings of the remaining path. Equation~\eqref{eq:max} then holds with $R=r$. Use $n+1$ consecutive choices of $r$ at scale $2^{\lceil c n^{1/\gamma}\rceil}$ and extract the constant coefficient by interpolation. This implication and the treewidth examples give two ways to quantify the remaining logarithmic interval.
+
+\section{Verification}
+
+The Python verifier reproduces the Fibonacci recovery and the maximum-matching recovery on all 76 labelled graphs of orders zero through four. It compares the original answers with direct enumeration, and computes the stretched counts by Boolean factor elimination. It checks all four boundary states in 12 wire configurations. For a three-vertex path, the wire example has 1,063 vertices, girth 78, and 604 maximum matchings. Reducing modulo 301 recovers the original count of two. The cycle interpolation check uses an independently counted example.
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+Grid side & Path length & Vertices & Girth & Branch vertices & Induced width\\
+\midrule
+2 & 8  & 156  & 32 & 8  & 2\\
+3 & 12 & 564  & 48 & 24 & 4\\
+4 & 18 & 1,560 & 72 & 48 & 5\\
+5 & 24 & 3,320 & 96 & 80 & 8\\
+\bottomrule
+\end{tabular}
+\caption{Explicit instances checked by shortest-cycle search and exact counting. Induced width is measured for the verifier's greedy order.}
+\end{table}
+
+The verifier uses a greedy elimination order. The algorithmic guarantee in Theorem~\ref{thm:upper} uses planar separators. Lean checks the path-transfer residues, invertibility of the common factor, and the final maximum-count remainder from the product formula.
+
+\begin{thebibliography}{9}\small
+\bibitem{lipton} R. J. Lipton and R. E. Tarjan. A separator theorem for planar graphs. \emph{SIAM Journal on Applied Mathematics} 36 (1979), 177--189. \href{https://doi.org/10.1137/0136016}{DOI}.
+\bibitem{vadhan} S. P. Vadhan. The complexity of counting in sparse, regular, and planar graphs. \emph{SIAM Journal on Computing} 31 (2001), 398--427. \href{https://doi.org/10.1137/S0097539797321602}{DOI}.
+\bibitem{xia} M. Xia, P. Zhang, and W. Zhao. Computational complexity of counting problems on 3-regular planar graphs. \emph{Theoretical Computer Science} 384 (2007), 111--125. \href{https://doi.org/10.1016/j.tcs.2007.05.023}{DOI}.
+\bibitem{liu} Y. Liu and S. Chen. Sub-exponential time lower bounds for \#VC and \#Matching on 3-regular graphs. \emph{STACS} (2024), 49:1--49:18. \href{https://doi.org/10.4230/LIPIcs.STACS.2024.49}{DOI}.
+\end{thebibliography}
+\end{document}
