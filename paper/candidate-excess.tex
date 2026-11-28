@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\input{paper/followup-style.tex}
+\title{\textcolor{ink}{\bfseries Exact Sudoku Counting by Candidate Excess}}
+\hypersetup{pdftitle={Exact Sudoku Counting by Candidate Excess}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+After exhausting naked and hidden singles in a generalized Sudoku, let $\kappa$ be the sum, over blank cells, of the number of candidates beyond two. We construct a width-three Boolean formula with at most $24\kappa$ variables and $48\kappa$ clauses. The Sudoku count is the formula's model count times a computable power of two. The reduction applies to arbitrary blank layouts and candidate widths. A direct binary branching algorithm takes $O(2^\kappa\poly(s))$ time for side length $s$. Composing the reduction with OpenAI's sparse \#SAT preprint bound gives $2^{O(\kappa/\sqrt{\log(2+\kappa)})}\poly(s)$ time. In the one-band geometry of earlier work, this lowers the sufficient girth for polynomial-time exact counting to order $\sqrt{s}\sqrt{\log\log s}/\log s$. Two reference counters agree on 131,072 four-by-four records and on independently counted larger examples.
+\end{abstract}
+
+\section{The counting problem}
+
+An order-$m$ Sudoku has side $s=m^2$. Its units are rows, columns, and $m$-by-$m$ boxes. A candidate is a digit absent from the clues of all three incident units. We apply naked singles, which assign a cell's only candidate, and hidden singles, which place a missing digit at its only position in a unit. Both moves preserve the set of completions. A conflicting clue, a blank with no candidate, or a missing digit without a position gives count zero. A completely filled legal board gives count one.
+
+On a remaining board let $B$ be the number of blanks, let $D_x$ be the candidate list at blank $x$, and define
+\[
+\kappa=\sum_{x\ {\rm blank}}(|D_x|-2).
+\]
+At width at most three, $\kappa$ equals the number $q$ of three-candidate blanks. The width-two count follows from the bivalue and bilocation relations in Sudoku \cite{eppstein,girth}. At width three, direct branching on all three-candidate blanks gives the earlier bound $3^q\poly(s)$ \cite{girth}. We retain the two-choice structure even when it occurs alongside wider lists.
+
+\begin{theorem}[A linear-size Boolean core]\label{thm:core}
+Given a Sudoku, in polynomial time one can detect a contradiction or construct an integer $f\ge 0$ and a 3-CNF formula $\Phi$ on at most $24\kappa$ declared variables with at most $48\kappa$ clauses. The number of completions is $2^f\#\Phi$.
+\end{theorem}
+
+\section{Proof of the compression bound}
+
+\paragraph{Incidences.}
+Introduce one Boolean placement $p_{x,d}$ for every $d\in D_x$. Impose exactly one true placement in each cell, and exactly one position for each missing digit of each unit. These equations are equivalent to Sudoku completion. A unit with $h$ blanks has $h$ missing digits. Thus there are $B$ cell constraints and $B$ constraints for each of the row, column, and box families, since each blank contributes once to each family. Each placement appears four times. Writing $d(C)$ for the number of placements in constraint $C$, we obtain
+\[
+\sum_C (d(C)-2) = 4\sum_x |D_x|-2(4B)=4\kappa.
+\]
+Every constraint has size at least two at the singles fixed point. For $d\ge3$, $d\le3(d-2)$, so the total number $L$ of occurrences in constraints of size at least three is at most $12\kappa$. This bound includes all occurrences in a constraint even if later substitutions identify two of its placements.
+
+\paragraph{Opposite pairs.}
+Each constraint of size two says that its two placements have opposite truth values. Join them by an edge. An odd cycle contradicts the pair equations. Otherwise choose a root in each connected component. Every placement has the root's truth value at even distance and its opposite at odd distance. This gives a bijection from the pair-equation solutions to one Boolean choice per component. Components absent from all larger constraints contribute an independent factor $2^f$. The remaining at most $L$ components give signed literals in the larger equations, as in Figure~\ref{fig:parity}.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[
+  choice/.style={circle,draw=teal,thick,fill=paperteal,minimum size=7.5mm},
+  scopebox/.style={draw=rust,thick,rounded corners,fill=paperrust,inner sep=6pt},
+  every node/.style={font=\small}]
+  \node[choice] (a) at (0,0) {$x$};
+  \node[choice] (b) at (1.45,0) {$\neg x$};
+  \node[choice] (c) at (2.9,0) {$x$};
+  \draw[teal,thick] (a) -- (b);
+  \draw[teal,thick] (b) -- (c);
+  \node[scopebox] (large) at (5.85,0) {exactly one of $x,u,\neg v$};
+  \draw[rust,thick,-{Latex[length=2mm]}] (c) -- (large);
+  \node[choice] (d) at (9.0,0) {$y$};
+  \node[choice] (e) at (10.45,0) {$\neg y$};
+  \draw[teal,thick] (d) -- (e);
+  \node at (9.7,-.7) {factor of $2$};
+  \node at (1.45,-.7) {one component variable};
+\end{tikzpicture}
+\caption{Each teal edge enforces opposite truth values. The component at left contributes one variable to the larger constraint. The component at right contributes a factor to the count.}
+\label{fig:parity}
+\end{figure}
+
+\paragraph{Clauses with unique auxiliary values.}
+For a list of three signed occurrences, require their disjunction and forbid each pair from being simultaneously true. For a list $l_1,\ldots,l_d$ with $d>3$, start with $z_1=l_1$. For $2\le i\le d$, impose
+\[
+z_i\leftrightarrow(z_{i-1}\lor l_i),\qquad \neg z_{i-1}\lor\neg l_i,
+\]
+and require $z_d$. The equivalence uses three clauses of width at most three. The pair clause permits at most one true occurrence, and the final unit clause requires at least one. Each original assignment uniquely fixes the prefix variables. Repeated and opposite literals are interpreted as occurrences. For example, $x,\neg x,y$ forces $y$ false and leaves both choices of $x$. The formula declares all component variables still present at the encoding step, including any that disappear under tautology simplification.
+
+There are at most $L$ auxiliary variables and $4L$ clauses, since a size-$d$ equation uses at most $d-1$ auxiliaries and $4d$ clauses. Adding the component variables gives at most $2L$ variables. Forced Sudoku placements, the component choices, and the prefix definitions together give a bijection from completions to a satisfying assignment of $\Phi$ and $f$ free bits. This proves Theorem~\ref{thm:core}.
+
+\paragraph{Relation to model-counting preprocessing.}
+Literal equivalence and substitution of defined variables are established tools in \#SAT \cite{lagniez}. The bound here comes from the Sudoku incidence identity. In particular, a unit may have many blanks or a constraint may contain many placements. The aggregate excess still bounds the total size of all larger constraints.
+
+\section{Two running-time bounds}
+
+\begin{theorem}[Binary branching]\label{thm:binary}
+Exact counting takes $O(2^\kappa\poly(s))$ time and polynomial space.
+\end{theorem}
+\begin{proof}
+Carry the candidate lists, including any deletions made by branching. At a cell with at least three candidates, choose one candidate and split into assignments using it and assignments forbidding it. The first branch fixes the cell, and the second deletes one entry from its list. A residual state at which renewed singles stop has excess at least one smaller. Contradictions terminate immediately. At excess zero all remaining constraints have size two by the incidence identity. The opposite-pair graph then gives the count in polynomial time. A binary tree of depth at most $\kappa$ has fewer than $2^{\kappa+1}$ nodes. Processing it depth first needs only polynomial space because the depth and each residual representation are polynomial in the explicit board size.
+\end{proof}
+
+\begin{corollary}[Using sparse \#SAT]\label{cor:sparse}
+The bounded-density counting theorem of OpenAI's preprint \cite[Theorem~1.1 and Appendix~D]{openai} gives an exact Sudoku algorithm taking
+\[
+2^{O(\kappa/\sqrt{\log(2+\kappa)})}\poly(s)
+\]
+time and polynomial space.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:core}, then pad the formula to at least 20 variables and at least as many variables as its original number of clauses. Fix each new variable with one unit clause. The model count stays the same, and the padded formula has at most two clauses per variable and $O(1+\kappa)$ variables. Apply the bounded-density theorem and multiply by $2^f$. Writing the count and performing the shift take polynomial time because a Sudoku count has polynomial binary length.
+\end{proof}
+
+\section{Consequence for large girth}
+
+In the one-band geometry \cite{girth}, blanks lie in the top band and first column of each box, with at most three blanks in any unit. The blank graph joins the row and column of every blank. Let $N\le2m$ be its number of vertices and $g$ its girth. For finite $g$, the even irregular Moore bound \cite{moore} gives
+\[
+q=O\!\left(\frac{N}{g}\log\frac{2N}{g}\right)
+\]
+after singles, as in \cite{girth}. Each remaining cell has at most three candidates, so $\kappa=q$. For $x=N/g\ge1$, the function $u/\sqrt{\log(2+u)}$ is increasing in $u\ge0$, and
+\[
+\frac{x\log(2x)}{\sqrt{\log(2+x\log(2x))}}
+= O\bigl(x\sqrt{\log(2x)}\bigr).
+\]
+The resulting time is $2^{O((N/g)\sqrt{\log(2N/g)})}\poly(s)$. When the blank graph is a forest, singles suffice. If $g\ge C m\sqrt{\log\log m}/\log m$ for fixed $C>0$ and sufficiently large $m$, then $x=O(\log m/\sqrt{\log\log m})$, and the new exponent is $O(\log m)$. This gives a polynomial-time sufficient condition of order $\sqrt{s}\sqrt{\log\log s}/\log s$. It improves the earlier sufficient condition by a factor of order $\sqrt{\log\log s}$.
+
+\section{Executable and formal checks}
+
+The reference implementation provides both the signed core with a simple CNF model counter and the binary branching algorithm. The verifier checks both on all 131,072 entries of the four-by-four representatives file, including width-four residuals. It checks 21,760 fixed assignments of signed exact-one lists of lengths three through six, including repeated literals. Independently computed Algorithm X counts for three explicitly materialized 529-by-529 boards agree with both algorithms. Table~\ref{tab:core-sizes} gives the residual sizes.
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Remaining cells & Placements & Core variables & Core clauses & Completions\\
+\midrule
+50 & 102 & 1 & 32 & 0\\
+50 & 102 & 2 & 32 & 1\\
+50 & 102 & 3 & 32 & 3\\
+\bottomrule
+\end{tabular}
+\caption{Native Sudoku counts checked independently by Algorithm X. Each board has $\kappa=2$.}
+\label{tab:core-sizes}
+\end{table}
+
+On an arm64 Mac with CPython 3.15.2, the median exact-count time on each of these three boards was about 1.01 seconds for the original ternary-cell counter, 0.14 seconds for binary branching, and 0.13 seconds for the compressed counter. We timed five runs per method after one warm-up, rotating method order and excluding board construction. The original counter runs singles for each ternary assignment. Both new programs initialize the candidate system once. The timing concerns these three constructed instances.
+
+Lean checks the incidence tally and the $12\kappa$ bound from the stated counts of constraints and placements. The model correspondence, branching analysis, and application of the sparse \#SAT theorem are given above. The executable CNF counter uses elementary branching. The sharper asymptotic result invokes the external theorem. Run the following from the project root.
+\begin{verbatim}
+python3 -B -m research.verify_candidate_excess
+python3 -B -m research.verify_candidate_excess --benchmark
+(cd formal && lake build && lake env lean FollowupsAudit.lean)
+\end{verbatim}
+
+\begin{thebibliography}{9}\small
+\bibitem{moore} N. Alon, S. Hoory, and N. Linial. The Moore bound for irregular graphs. \emph{Graphs and Combinatorics} 18 (2002), 53--57. \href{https://doi.org/10.1007/S003730200002}{DOI}.
+\bibitem{eppstein} D. Eppstein. Nonrepetitive paths and cycles in graphs with application to Sudoku. \href{https://arxiv.org/abs/cs/0507053}{arXiv:cs/0507053}, 2005.
+\bibitem{girth} C. C. Hsu and GPT-6.2 Sol. A girth threshold for another-solution Sudoku. \href{https://github.com/easyvibecoding/sudoku-girth/blob/main/paper/sudoku-girth.pdf}{Project manuscript}, 2026.
+\bibitem{lagniez} J.-M. Lagniez and P. Marquis. Preprocessing for propositional model counting. \emph{AAAI}, 2014. \href{https://www.cs.toronto.edu/~fbacchus/csc2512/Readings/preprocessing-for-model-counting.pdf}{Paper}.
+\bibitem{openai} OpenAI. The exponential time hypothesis is false. \href{https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026}{Preprint}, revised October 25, 2026.
+\end{thebibliography}
+
+\end{document}

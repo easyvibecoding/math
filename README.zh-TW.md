@@ -6,6 +6,8 @@
 
 [圖解論文 PDF](paper/sudoku-girth.pdf) · [XeLaTeX 原稿](paper/sudoku-girth.tex) · [Lean 4 證明與重跑方法](formal/README.md) · [GPT-6.2 Astra 核驗紀錄](research/astra-verification.md)
 
+[第二篇 候選數壓縮（PDF）](paper/candidate-excess.pdf) · [第三篇 最短環界線與全域支援（PDF）](paper/sharp-girth.pdf) · [成果與重跑方法](research/followups.md)
+
 ## 最短環的複雜度分界
 
 把每個空格畫成一條連接橫排和直排的線，圖中最短的環長記為 $g$。論文把空格限在最上方一排宮內，每宮只用第一條直排，每個橫排、直排或宮最多三個空格。盤面邊長為 $s$ 時，空格圖最多有 $2\sqrt{s}$ 個頂點。

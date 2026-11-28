@@ -1,6 +1,7 @@
 import SudokuGirth.Board
 import SudokuGirth.Bounds
 import SudokuGirth.Counting
+import SudokuGirth.Followups
 import SudokuGirth.Frame
 import SudokuGirth.Gadgets
 import SudokuGirth.Geometry

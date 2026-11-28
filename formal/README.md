@@ -36,3 +36,7 @@ The axiom audit reports the dependencies of the named theorems. Lean's standard 
 | Fixed-power lower bound and analytic upper bound | `subdivision_budget`, `branching_from_moore` | Exact natural-power inequalities for a polynomial subdivision length and the real inequality bounding the number of degree-three vertices from the even Moore inequality. |
 
 The paper proves the assembly of the complete precolored reduction, the Hall factorization of its complement, the passage from explicit size to a runtime bound, and the final complexity classification using SAT and counting SAT. The Lean inventory isolates the checked lemmas used by that argument. In particular, the even Moore bound enters `branching_from_moore` as a stated inequality proved by Alon, Hoory and Linial. The separate Python verifiers provide executable checks against concrete constructed instances.
+
+## Follow-up papers
+
+`SudokuGirth.Followups` checks the tally of exact-one incidences, the bound of `12κ` long-constraint occurrences from the Sudoku counts, and the compatibility and color uniqueness at a matched pair of endpoints. Run `lake env lean FollowupsAudit.lean` after `lake build` to print the axioms of the five declarations. The complete counting reductions, algebraic graph construction and runtime bounds are proved in the manuscripts. [Follow-up papers and reproduction guide](../research/followups.md)

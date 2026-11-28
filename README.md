@@ -6,6 +6,8 @@ English · [繁體中文](README.zh-TW.md)
 
 [Illustrated paper (PDF)](paper/sudoku-girth.pdf) · [XeLaTeX source](paper/sudoku-girth.tex) · [Lean 4 proofs and reproduction instructions](formal/README.md) · [GPT-6.2 Astra verification report](research/astra-verification.md)
 
+[Follow-up paper on candidate compression (PDF)](paper/candidate-excess.pdf) · [Follow-up paper on sharpness and global support (PDF)](paper/sharp-girth.pdf) · [Reproduction guide](research/followups.md)
+
 ## The girth threshold
 
 Draw an edge between a row and a column for every blank. The **girth** $g$ is the length of the shortest cycle in this graph. The paper places blanks in the top band and the first column of each box, with at most three blanks per row, column, or box. For a board of side $s$, at most $2\sqrt{s}$ rows and columns can contribute vertices.
