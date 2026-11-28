@@ -38,3 +38,6 @@ done
 for topic in sudoku-girth candidate-excess sharp-girth; do
   compile_paper "$repo/research/sudoku-girth" "paper/$topic.tex" "$topic"
 done
+
+compile_paper "$repo/research/graph-counting" one-query.tex one-query
+compile_paper "$repo/research/path-solve" corridor-scenarios.tex corridor-scenarios

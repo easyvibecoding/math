@@ -1,0 +1,36 @@
+{
+  "reference": "full Gaussian elimination over rational numbers",
+  "seed": 16127,
+  "cases": 96,
+  "methods_per_case": 4,
+  "maximum_absolute_error": {
+    "tree": 1.1546319456101628e-14,
+    "scan": 1.1546319456101628e-14,
+    "jump": 1.1546319456101628e-14,
+    "auto": 1.1546319456101628e-14
+  },
+  "fixture_order": [
+    "path",
+    "cycle_with_one_port",
+    "shared_ports_and_static_edge"
+  ],
+  "near_open_edge": {
+    "uniform_ground": 9.094947017729282e-13,
+    "selected_node_voltage": [
+      {
+        "new_conductance": 0.0,
+        "binary64_change_from_one": -1.0,
+        "reference": 0.0,
+        "corridor": 0.0,
+        "prepared_woodbury": -8.14000814000071e-05
+      },
+      {
+        "new_conductance": 2.168404344971009e-19,
+        "binary64_change_from_one": -1.0,
+        "reference": 1.1920924691817814e-07,
+        "corridor": 1.1920924691817815e-07,
+        "prepared_woodbury": -8.14000814000071e-05
+      }
+    ]
+  }
+}

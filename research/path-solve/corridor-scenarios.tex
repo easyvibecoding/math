@@ -1,0 +1,132 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{Fast Exact Conductance Scenarios on Corridors}
+\newcommand{\PaperShortTitle}{Exact Conductance Scenarios}
+\input{../paper-style.tex}
+\input{scenario-report.tex}
+\begin{document}
+\paperheading
+\begin{papersummary}
+We study repeated grounded resistor-network solves when a scenario can change many conductances inside a small set of degree-two corridors and requests voltages at a small set of vertices. All edits inside an unobserved corridor affect the surrounding network through a two-terminal matrix of rank at most two. We give a nonnegative composition law that supports complete closures, an immutable tree for batches of edits and a scan for short intervals. The method reuses a single condensed backbone and exposes interior source and observation vertices only when a query needs them. On the IBM PG1 resistor topology at 256 edits per scenario, median latency was \PowerFast{} microseconds, compared with \PowerChol{} for prepared CHOLMOD updates and \PowerWood{} for prepared edge-wise Woodbury. The matched corridor sweep yielded \PowerScan{} microseconds. On a long-corridor control the shared tree gives a separate speedup over both corridor baselines.
+\end{papersummary}
+
+\section{Registered scenarios}
+
+A grounded resistor network has graph Laplacian \(L\) and ground conductances \(q_i>0\). Its voltage vector is the solution to \(Kx=b\) with \(K=L+\operatorname{diag}(q)\). We allow each scenario to set nonnegative conductances at any subset of edges in registered corridors. A corridor is a path whose strict interior vertices have degree two in the baseline graph and belong only to that corridor. Distinct corridors may share terminals. A corridor around a cycle may have two terminals at the same vertex. Each query specifies currents and observed voltages at registered backbone ports or any of the corridor vertices. The short lists of sources and observations may vary across queries. Every scenario begins with the same baseline network.
+
+A relevant use is evaluating many candidate edits on the same extracted interconnect before detailed signoff. Examples include modifications to the conductance of a registered segment or opening it completely. The results here concern the grounded linear resistor model and sparse outputs. Nassif describes the DC power-distribution workload and its public netlists. The companion manuscript studies sparse queries on a fixed \(K\). \cite{nassif,companion}
+
+\section{A three-coefficient description of a path}
+
+For a corridor interval, exclude the grounds on its two ends and eliminate all its other nodes. The resulting quadratic form at endpoint voltages \(u,v\) is
+\[
+ a u^2+b v^2+c(u-v)^2,
+ \qquad
+ S(a,b,c)=
+ \begin{pmatrix}a+c&-c\\-c&b+c\end{pmatrix}.
+\]
+A single edge of conductance \(w\) has \((a,b,c)=(0,0,w)\). Adjacent intervals with coefficients
+\((a_L,b_L,c_L)\), \((a_R,b_R,c_R)\) meet at a node with ground \(q\). Put \(s=b_L+a_R+q\) and \(d=s+c_L+c_R\). Then the merged coefficients are
+\begin{equation}\label{eq:merge}
+ \left(a_L+c_L\,\frac{s}{d},\quad b_R+c_R\,\frac{s}{d},\quad
+ c_L\,\frac{c_R}{d}\right).
+\end{equation}
+Indeed, the part of the energy depending on the middle voltage \(z\) is
+\(sz^2+c_L(u-z)^2+c_R(z-v)^2\). Its minimum is attained at
+\(z=(c_Lu+c_Rv)/d\). Substitution gives \eqref{eq:merge}. Because \(q>0\) and all other operands are nonnegative, \(d>0\). The formula uses nonnegative sums, products and ratios. A closure on either side gives exactly zero coupling in the merged description. Parenthesizations are equivalent in exact arithmetic because they eliminate the same set of vertices.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},
+  wire/.style={teal,thick}, point/.style={circle,draw=teal,fill=softteal,inner sep=2.7pt},
+  terminal/.style={point,fill=teal,text=white}, changed/.style={wire,rust,line width=1.6pt}]
+\node[terminal] (p) at (0,0) {\(P_1\)};
+\node[point] (a) at (1.37,0) {};
+\node[point] (b) at (2.74,0) {};
+\node[terminal] (s) at (4.11,0) {\(s\)};
+\node[point] (c) at (5.48,0) {};
+\node[point] (d) at (6.85,0) {};
+\node[terminal] (t) at (8.22,0) {\(t\)};
+\node[point] (e) at (9.59,0) {};
+\node[terminal] (q) at (10.96,0) {\(P_2\)};
+\draw[wire] (p) -- (a) (b) -- (s) -- (c) (d) -- (t) -- (e) -- (q);
+\draw[changed] (a) -- (b) (c) -- (d);
+\draw[wire,<->] (p.south) .. controls (1,-1) and (3,-1) .. (s.south);
+\draw[wire,<->] (s.south) .. controls (5,-1) and (7,-1) .. (t.south);
+\draw[wire,<->] (t.south) .. controls (9,-1) and (10,-1) .. (q.south);
+\node[rust] at (4.11,.67) {conductance changes shown in rust};
+\node[teal] at (5.48,-1.15) {three condensed intervals on the retained nodes};
+\end{tikzpicture}
+
+{\small The edits may lie anywhere inside a condensed interval. The marks \(s,t\) denote the source and observation of this query.}
+\end{center}
+
+\begin{theorem}[Corridor interface and batch work]\label{thm:corridor}
+Prepare the baseline once with \(p\) registered backbone ports and \(q_\star\) registered corridors. Let \(r\) be the number of distinct exposed interior source or observation vertices in a scenario. Let \(b_\star\) be the total length of the source and observation lists. Write \(L_i\) and \(k_i\) for the length and number of edited edges of corridor \(i\), and \(L_{\max}=\max_i L_i\). With the edits in path order, the scenario is exactly solvable over the reals in
+\[
+ O\!\left(b_\star+q_\star+r(1+\log L_{\max})+
+   \sum_{i:k_i>0} k_i\log(1+L_i/k_i)+(p+r)^3\right)
+\]
+arithmetic operations. An arbitrary batch of changes on corridors with no exposed interiors changes the reduced backbone by a matrix supported on their terminal vertices. Its rank is at most the number of distinct touched terminals, hence at most two per changed corridor. Rank two can occur on a single corridor.
+\end{theorem}
+
+\begin{proof}
+Remove the strict corridor interiors and the registered corridor edges from the backbone. The remaining matrix \(K_{\rm imm}\) stays positive definite because it retains a positive ground at every remaining vertex. Eliminate its non-port vertices once. The condensed matrix is \(\Lambda=([K_{\rm imm}^{-1}]_{P,P})^{-1}\), obtained by solving with port unit vectors and inverting the resulting \(p\)-by-\(p\) matrix. For a scenario, partition each registered corridor between consecutive retained vertices, including \(P\), current injection sites and observation sites. Add the interval matrices \(S\) and the ground conductance of each exposed interior vertex. Grounds of backbone ports are already included in \(\Lambda\). The resulting system has dimension \(p+r\). Every eliminated row had zero current. By the Schur-complement identity, its solution gives the requested entries of the full solution. Shared endpoints use the same row and column.
+
+Store the baseline descriptors in a balanced binary tree over each corridor's edges. The scenario folds one requested interval at a time, returning cached subtree descriptors when the subtree is entirely selected and contains zero edits. An edited singleton uses the new conductance. The other contributing nodes lie on ancestor paths of edited leaves or near interval boundaries. Two interval boundaries add \(O(\log L_i)\) work. At depth \(j\) in a corridor tree at most \(\min(2^j,k_i)\) nodes are ancestors of edited leaves. Summing over depths gives \(O(k_i\log(1+L_i/k_i))\) recompositions. A binary search within sorted edits partitions them between children. The sum of its costs at a depth with \(d_j\) dirty nodes is \(O(d_j\log(1+k_i/d_j))\) by concavity. Summing the first \(\lceil\log_2 k_i\rceil\) levels gives \(O(k_i)\) and the remaining levels cost \(O(k_i)\) each. A single linear pass groups the edits by exposed interval. Including the port solve proves the bound.
+
+At fixed retained vertices, modifications to an unexposed corridor affect only the \(2\)-by-\(2\) additive descriptor on its terminals. Different corridors have support only on the union of their terminal sets. To see tightness, take two edges of conductance \(w>0\) with a middle shunt \(q>0\). The two eigenvalues of its endpoint matrix are \(wq/(q+2w)\) and \(w\). Both strictly increase with \(w\), so increasing both edge conductances by using a common larger \(w\) gives a rank-two difference. With exposed interiors the same support argument also includes those exposed vertices in the edited corridors.
+\end{proof}
+
+The baseline array needs \(O(\sum_i L_i)\) storage in addition to the condensed ports and the corridor membership map. An unsorted scenario can be sorted first. The implementation chooses a direct scan when an affected interval's length is at most \(32+16k\) for \(k\) edits in that interval. This rule was fixed after the pilot and is evaluated on different seeds below. Its scan work is \(O(k)\) on those intervals. Disjoint unchanged intervals still use cached descriptors. All scenario methods keep the baseline untouched.
+
+\section{Experiment}
+
+The test graphs were the positive-resistor subgraphs of IBM PG1 and PG2 and the original DIMACS10 Luxembourg and Belgium road topologies with unit conductances. IBM vertex identifiers come from distinct endpoints of positive resistors, and parallel conductances are summed. Each vertex was given a ground equal to \(0.015\) times the median edge conductance. The selected corridors were the eight longest found by degree-two suppression, or both corridors for the synthetic control. We chose at most 512 approximately equally spaced candidate edges over the concatenated corridors and sampled requested edits uniformly without replacement. New conductances were \(0\), \(0.35\), \(1.75\), or \(3\) times their old values. Each query sampled four current sites and eight observations where available. Current magnitudes were one with sampled signs. The synthetic 100,000-vertex control consists of two 50,000-edge corridors joined by an immutable shortcut. The IBM voltage-source and current-source records are outside this experimental model. \cite{nassif,ibm,lux,belgium}
+
+The sweep and cached-gap baselines use the same reduced backbone, observation layout, and dense solve. The sweep visits each edge in any affected exposed interval. The gap baseline jumps across the unchanged gaps between edited edges using the same baseline tree. Prepared Woodbury has already cached the dense edge-incidence covariance and its response at every candidate observation and source. Its online system is of order \(k\) for \(k\) edited edges. CHOLMOD 5.3.1 copies a prepared sparse factor, applies native multiple-rank updates followed by downdates, and uses its selected sparse-right-hand-side solve. Copying gives independent scenarios. The fresh sparse factorization checks run on the original grounded model with the changed conductances. \cite{hager}
+
+\ScenarioTimingTable
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\ControlPlot\par\smallskip
+{\small The long-corridor control makes the cost of finding affected subintervals visible.}
+\end{minipage}
+\end{center}
+
+The measured machine was ARM64 macOS using one numerical thread, Python 3.12, NumPy 2.2.6, SciPy 1.16.1 and Numba 0.61.2. Timings start after input packing and include the selected solve. Preprocessing and full sparse LU check times are recorded separately. Each primary cell contains 48 scenarios and three timing passes. The repeat seed has 24 scenarios per cell and includes Belgium. Repeated processing compares methods on the same individual scenarios. \ScenarioSummary
+
+The rational verifier solves the full equations on three small topologies, including a cycle whose two terminal ends map to the same backbone vertex. It tests repeated injections, repeated observations, zero-conductance cuts and scenarios after an earlier scenario closed every editable edge. Across 96 scenarios and four corridor implementations its maximum absolute error is recorded with the code. In a separate weak-ground example, setting an edge of conductance one to \(0\) or to \(2^{-62}\) produces the same rounded binary64 additive update \(-1\); the prepared edge-update implementation returns the same voltage in both scenarios. The exact voltages at the far port differ by approximately \(1.19\cdot 10^{-7}\). Evaluating the new conductance directly resolves the difference in the corridor solver. Lean 4 proves that the recursively computed descriptor minimizes the full energy of an arbitrarily parenthesized corridor over all interior voltages. It also proves the rank bound for matrices supported on the touched terminal rows. The backbone application and work bound are proved in Theorem~\ref{thm:corridor}. \artifact{path-solve}.
+
+\section{Relationship to prior methods}
+
+Kron reduction supplies exact network elimination and describes the response to a rank-one perturbation. Dynamic effective-resistance work uses hierarchical Schur complements to maintain approximate responses in much larger classes of changing graphs. Here every editable corridor has at most two permanent ports and only the query exposes its interior points. That structure allows exact local composition and keeps the solve dimension independent of how many edges are edited inside an unexposed corridor. The comparison with the matching sweeps shows where the tree itself provides an additional gain. \cite{kron,goranci,durfee}
+
+The method is appropriate when a scenario family reuses the same backbone, the edited corridors have limited total terminal count, and the requested voltages occupy a small interface. In the IBM PG2 topology the longest registered paths have only three edges. Its ratio of total network size to interface size makes reusing the condensed backbone especially important. Querying all voltages or changing arbitrary backbone edges requires a larger interface or additional preprocessing.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{nassif} S. R. Nassif. Power grid analysis benchmarks.
+\emph{ASP-DAC}, 376--381, 2008.
+\href{https://doi.org/10.1109/ASPDAC.2008.4483978}{DOI}.
+\bibitem{companion} C. C. Hsu and GPT-6.2 Sol.
+Selective path solves for grounded graph Laplacians.
+\href{https://github.com/easyvibecoding/math/tree/main/research/path-solve}{Companion manuscript}, 2026.
+\bibitem{ibm} IBM DC Power Grid Benchmarks.
+\href{https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html}{UCSB data distribution}.
+\bibitem{lux} SuiteSparse Matrix Collection.
+\href{https://sparse.tamu.edu/DIMACS10/luxembourg_osm}{DIMACS10 Luxembourg}.
+\bibitem{belgium} SuiteSparse Matrix Collection.
+\href{https://sparse.tamu.edu/DIMACS10/belgium_osm}{DIMACS10 Belgium}.
+\bibitem{hager} T. A. Davis and W. W. Hager.
+Multiple-rank modifications of a sparse Cholesky factorization.
+\emph{SIAM Journal on Matrix Analysis and Applications} 22, 997--1013, 2001.
+\href{https://people.clas.ufl.edu/hager/files/multirank.pdf}{Author copy}.
+\bibitem{kron} F. Dörfler and F. Bullo. Kron reduction of graphs with applications to electrical networks.
+\href{https://arxiv.org/abs/1102.2950}{arXiv:1102.2950}.
+\bibitem{goranci} G. Goranci, M. Henzinger and P. Peng.
+Dynamic effective resistances and approximate Schur complement on separable graphs.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2018.40}{ESA 2018}.
+\bibitem{durfee} D. Durfee, Y. Gao, G. Goranci and R. Peng.
+Fully dynamic effective resistances.
+\href{https://arxiv.org/abs/1804.04038}{arXiv:1804.04038}.
+\end{thebibliography}
+\end{document}

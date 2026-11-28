@@ -1,0 +1,1585 @@
+{
+  "python": "3.12.8",
+  "numpy": "2.2.6",
+  "scipy": "1.16.1",
+  "numba": "0.61.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "processor": "arm",
+  "thread_settings": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "datasets": {
+    "long_control": {
+      "topology": "synthetic two corridors and static shortcut",
+      "cholmod_version": "5.3.1",
+      "cholmod_prepare_seconds": 0.015301458,
+      "vertices": 100000,
+      "edges": 100001,
+      "uniform_ground": 0.014943954344656958,
+      "seed": 28147,
+      "scenarios_per_batch_size": 24,
+      "corridor_lengths": [
+        50000,
+        50000
+      ],
+      "prepared_ports": 2,
+      "registered_observations": 8,
+      "candidate_edges": 512,
+      "tree_setup_seconds": 0.872575042,
+      "additional_woodbury_precompute_seconds": 0.5656598340000001,
+      "woodbury_cached_dense_bytes": 2130432,
+      "backbone_factor": "cholmod",
+      "full_reference_factor": "cholmod",
+      "rows": [
+        {
+          "edits": 1,
+          "p50_us": {
+            "auto": 25.1665,
+            "tree": 23.167,
+            "scan": 254.66649999999998,
+            "jump": 23.667,
+            "woodbury": 26.458,
+            "cholmod": 3612.813
+          },
+          "p95_us": {
+            "auto": 43.47675000000002,
+            "tree": 24.55625,
+            "scan": 292.4228,
+            "jump": 25.43125,
+            "woodbury": 38.27485000000001,
+            "cholmod": 4132.4103000000005
+          },
+          "repetition_medians_us": {
+            "auto": [
+              25.229,
+              25.2705,
+              25.0835
+            ],
+            "tree": [
+              23.1045,
+              23.333,
+              23.1665
+            ],
+            "scan": [
+              257.292,
+              254.54149999999998,
+              254.333
+            ],
+            "jump": [
+              23.938000000000002,
+              24.3335,
+              23.1045
+            ],
+            "woodbury": [
+              25.854,
+              26.2085,
+              26.7295
+            ],
+            "cholmod": [
+              3612.813,
+              3539.0,
+              3709.625
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 0.0,
+            "scan": 5.888865036281639e-16,
+            "jump": 0.0,
+            "woodbury": 4.153623129722408e-15,
+            "cholmod": 4.049929987138129e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 3.441764349379873e-15,
+              "absolute_error_tree": 1.4210854715202004e-14,
+              "relative_residual": 3.534562850054694e-15,
+              "refactor_and_solve_ms": 18.307292
+            }
+          ]
+        },
+        {
+          "edits": 8,
+          "p50_us": {
+            "auto": 30.7295,
+            "tree": 27.3955,
+            "scan": 900.4795,
+            "jump": 28.6455,
+            "woodbury": 29.875,
+            "cholmod": 6089.2705
+          },
+          "p95_us": {
+            "auto": 43.245800000000024,
+            "tree": 28.49115,
+            "scan": 956.94825,
+            "jump": 33.48735,
+            "woodbury": 38.78575000000002,
+            "cholmod": 6944.95655
+          },
+          "repetition_medians_us": {
+            "auto": [
+              31.0205,
+              30.7295,
+              30.396
+            ],
+            "tree": [
+              27.0415,
+              27.6875,
+              27.0
+            ],
+            "scan": [
+              902.2085,
+              900.125,
+              901.3755
+            ],
+            "jump": [
+              27.0415,
+              30.6875,
+              26.604
+            ],
+            "woodbury": [
+              29.875500000000002,
+              29.875,
+              29.875
+            ],
+            "cholmod": [
+              6198.625,
+              6157.4585,
+              6023.5830000000005
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 0.0,
+            "scan": 1.6133270387718211e-15,
+            "jump": 0.0,
+            "woodbury": 6.103716934321281e-15,
+            "cholmod": 4.6504509975781184e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 1.058834885752156e-15,
+              "absolute_error_tree": 4.440892098500626e-15,
+              "relative_residual": 1.5983163441908636e-15,
+              "refactor_and_solve_ms": 17.400083
+            }
+          ]
+        },
+        {
+          "edits": 32,
+          "p50_us": {
+            "auto": 44.417,
+            "tree": 36.0415,
+            "scan": 924.8545,
+            "jump": 44.8545,
+            "woodbury": 48.3955,
+            "cholmod": 12249.9375
+          },
+          "p95_us": {
+            "auto": 64.20845000000001,
+            "tree": 40.05625,
+            "scan": 969.5001500000001,
+            "jump": 51.67935,
+            "woodbury": 66.80205,
+            "cholmod": 13860.01235
+          },
+          "repetition_medians_us": {
+            "auto": [
+              44.5835,
+              44.1875,
+              44.5835
+            ],
+            "tree": [
+              35.8955,
+              35.6255,
+              36.0835
+            ],
+            "scan": [
+              925.4375,
+              928.6875,
+              905.1875
+            ],
+            "jump": [
+              44.417,
+              47.8955,
+              44.6665
+            ],
+            "woodbury": [
+              48.167,
+              49.396,
+              48.2915
+            ],
+            "cholmod": [
+              12304.292,
+              12224.354500000001,
+              12256.8535
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 0.0,
+            "scan": 9.912293219723097e-16,
+            "jump": 4.248125665595613e-16,
+            "woodbury": 3.6402051144501664e-15,
+            "cholmod": 6.732290351502043e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 7.101802755469245e-15,
+              "absolute_error_tree": 8.881784197001252e-15,
+              "relative_residual": 2.246229852673126e-16,
+              "refactor_and_solve_ms": 16.423167
+            }
+          ]
+        },
+        {
+          "edits": 64,
+          "p50_us": {
+            "auto": 56.646,
+            "tree": 52.0,
+            "scan": 925.4375,
+            "jump": 61.3745,
+            "woodbury": 97.916,
+            "cholmod": 19269.625
+          },
+          "p95_us": {
+            "auto": 98.23370000000007,
+            "tree": 53.24755,
+            "scan": 989.4523,
+            "jump": 79.7266,
+            "woodbury": 118.6939,
+            "cholmod": 21133.46845
+          },
+          "repetition_medians_us": {
+            "auto": [
+              55.5415,
+              57.833,
+              56.875
+            ],
+            "tree": [
+              51.646,
+              52.271,
+              52.0625
+            ],
+            "scan": [
+              925.354,
+              915.0,
+              925.604
+            ],
+            "jump": [
+              58.8755,
+              63.0005,
+              66.542
+            ],
+            "woodbury": [
+              97.7085,
+              97.5625,
+              98.459
+            ],
+            "cholmod": [
+              19071.479,
+              19257.999499999998,
+              19436.896
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 0.0,
+            "scan": 1.0486647741293315e-15,
+            "jump": 0.0,
+            "woodbury": 5.8122284797315045e-15,
+            "cholmod": 6.233729490657693e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 3.4062674931637528e-15,
+              "absolute_error_tree": 1.687538997430238e-14,
+              "relative_residual": 1.3516082044455403e-15,
+              "refactor_and_solve_ms": 15.904417
+            }
+          ]
+        },
+        {
+          "edits": 128,
+          "p50_us": {
+            "auto": 75.6665,
+            "tree": 71.5625,
+            "scan": 924.8335,
+            "jump": 89.8965,
+            "woodbury": 317.83299999999997,
+            "cholmod": 33924.208
+          },
+          "p95_us": {
+            "auto": 119.94390000000004,
+            "tree": 74.85,
+            "scan": 1039.78125,
+            "jump": 107.96480000000001,
+            "woodbury": 373.78315000000003,
+            "cholmod": 36886.8689
+          },
+          "repetition_medians_us": {
+            "auto": [
+              73.2705,
+              78.146,
+              73.7505
+            ],
+            "tree": [
+              71.271,
+              73.667,
+              71.209
+            ],
+            "scan": [
+              924.625,
+              913.875,
+              926.1044999999999
+            ],
+            "jump": [
+              88.688,
+              91.375,
+              89.8965
+            ],
+            "woodbury": [
+              312.83299999999997,
+              312.64599999999996,
+              329.83349999999996
+            ],
+            "cholmod": [
+              33620.8955,
+              34248.792,
+              34050.625
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 0.0,
+            "scan": 9.360787485215775e-16,
+            "jump": 4.302205436724856e-16,
+            "woodbury": 8.470679086017257e-15,
+            "cholmod": 6.2660718191995706e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 5.929475360212074e-15,
+              "absolute_error_tree": 2.4868995751603507e-14,
+              "relative_residual": 1.3861870454814953e-15,
+              "refactor_and_solve_ms": 16.655792
+            }
+          ]
+        },
+        {
+          "edits": 256,
+          "p50_us": {
+            "auto": 107.271,
+            "tree": 105.625,
+            "scan": 927.1044999999999,
+            "jump": 141.583,
+            "woodbury": 1377.312,
+            "cholmod": 62899.7915
+          },
+          "p95_us": {
+            "auto": 157.43155000000002,
+            "tree": 115.992,
+            "scan": 997.3606000000001,
+            "jump": 167.56045000000003,
+            "woodbury": 1490.8542,
+            "cholmod": 66391.30015
+          },
+          "repetition_medians_us": {
+            "auto": [
+              107.479,
+              108.1665,
+              106.875
+            ],
+            "tree": [
+              105.333,
+              105.625,
+              110.104
+            ],
+            "scan": [
+              928.2085,
+              930.875,
+              926.271
+            ],
+            "jump": [
+              141.7495,
+              141.875,
+              141.125
+            ],
+            "woodbury": [
+              1367.1665,
+              1381.4164999999998,
+              1372.2085
+            ],
+            "cholmod": [
+              63158.2085,
+              62860.0835,
+              62840.8955
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 0.0,
+            "scan": 1.5194339231948808e-15,
+            "jump": 7.89647118561109e-16,
+            "woodbury": 8.009277916834105e-15,
+            "cholmod": 7.783664454388074e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 6.920936833384307e-15,
+              "absolute_error_tree": 4.263256414560601e-14,
+              "relative_residual": 6.694453938983801e-16,
+              "refactor_and_solve_ms": 16.819333
+            }
+          ]
+        },
+        {
+          "edits": 512,
+          "p50_us": {
+            "auto": 167.6875,
+            "tree": 166.0625,
+            "scan": 930.688,
+            "jump": 239.75,
+            "woodbury": 6642.3125,
+            "cholmod": 120043.6875
+          },
+          "p95_us": {
+            "auto": 197.38315000000006,
+            "tree": 186.16495,
+            "scan": 1007.26905,
+            "jump": 251.77050000000006,
+            "woodbury": 6926.7106,
+            "cholmod": 123287.73155
+          },
+          "repetition_medians_us": {
+            "auto": [
+              167.7705,
+              167.7705,
+              167.45850000000002
+            ],
+            "tree": [
+              166.062,
+              166.1045,
+              166.0
+            ],
+            "scan": [
+              928.7495,
+              933.7705000000001,
+              932.229
+            ],
+            "jump": [
+              240.14600000000002,
+              239.6875,
+              239.688
+            ],
+            "woodbury": [
+              6629.271000000001,
+              6642.4375,
+              6640.25
+            ],
+            "cholmod": [
+              119373.958,
+              119727.1875,
+              121197.0625
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 0.0,
+            "scan": 1.3642821846542797e-15,
+            "jump": 1.3457771143247558e-15,
+            "woodbury": 8.212985426152968e-15,
+            "cholmod": 1.5341715446330118e-14
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 4.850624386305789e-15,
+              "absolute_error_tree": 2.6645352591003757e-14,
+              "relative_residual": 2.0066812825503884e-15,
+              "refactor_and_solve_ms": 17.235958
+            }
+          ]
+        }
+      ]
+    },
+    "ibmpg1": {
+      "positive_resistor_records": 30027,
+      "zero_resistors_omitted": 0,
+      "topology": "positive resistor records from UCSB IBM DC Power Grid Benchmarks",
+      "cholmod_version": "5.3.1",
+      "cholmod_prepare_seconds": 0.004890417,
+      "vertices": 30583,
+      "edges": 30027,
+      "uniform_ground": 0.129098334201161,
+      "seed": 28147,
+      "scenarios_per_batch_size": 24,
+      "corridor_lengths": [
+        55,
+        54,
+        54,
+        54,
+        54,
+        50,
+        50,
+        50
+      ],
+      "prepared_ports": 16,
+      "registered_observations": 40,
+      "candidate_edges": 421,
+      "tree_setup_seconds": 0.013253792,
+      "additional_woodbury_precompute_seconds": 0.003245833,
+      "woodbury_cached_dense_bytes": 1565448,
+      "backbone_factor": "cholmod",
+      "full_reference_factor": "cholmod",
+      "rows": [
+        {
+          "edits": 1,
+          "p50_us": {
+            "auto": 27.042,
+            "tree": 26.0625,
+            "scan": 26.8125,
+            "jump": 26.271,
+            "woodbury": 26.271,
+            "cholmod": 286.6255
+          },
+          "p95_us": {
+            "auto": 33.06235,
+            "tree": 28.72325,
+            "scan": 33.69550000000001,
+            "jump": 28.755950000000002,
+            "woodbury": 34.71670000000001,
+            "cholmod": 415.2776
+          },
+          "repetition_medians_us": {
+            "auto": [
+              27.4165,
+              27.1045,
+              26.7715
+            ],
+            "tree": [
+              25.374499999999998,
+              26.5,
+              26.229
+            ],
+            "scan": [
+              26.25,
+              27.5,
+              26.2915
+            ],
+            "jump": [
+              26.25,
+              26.271,
+              26.125
+            ],
+            "woodbury": [
+              26.1875,
+              26.458,
+              26.0835
+            ],
+            "cholmod": [
+              216.22899999999998,
+              376.896,
+              272.41700000000003
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 3.454494577374822e-21,
+            "scan": 3.454494577374822e-21,
+            "jump": 1.1514981924582739e-21,
+            "woodbury": 1.9703194939414005e-15,
+            "cholmod": 2.8088212244660866e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 2.7755575615628914e-17,
+              "absolute_error_tree": 2.7755575615628914e-17,
+              "relative_residual": 7.008891191348077e-16,
+              "refactor_and_solve_ms": 5.802292
+            }
+          ]
+        },
+        {
+          "edits": 8,
+          "p50_us": {
+            "auto": 27.5,
+            "tree": 26.9795,
+            "scan": 27.2715,
+            "jump": 27.1875,
+            "woodbury": 30.083,
+            "cholmod": 231.083
+          },
+          "p95_us": {
+            "auto": 31.79595,
+            "tree": 29.0705,
+            "scan": 30.304350000000003,
+            "jump": 29.5337,
+            "woodbury": 39.02470000000001,
+            "cholmod": 391.4728
+          },
+          "repetition_medians_us": {
+            "auto": [
+              28.042,
+              27.2705,
+              27.1045
+            ],
+            "tree": [
+              26.979,
+              27.0205,
+              26.8965
+            ],
+            "scan": [
+              26.875,
+              27.9585,
+              26.5835
+            ],
+            "jump": [
+              26.9795,
+              27.2085,
+              26.896
+            ],
+            "woodbury": [
+              30.083,
+              30.250500000000002,
+              29.604
+            ],
+            "cholmod": [
+              375.27099999999996,
+              221.812,
+              231.083
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 2.16140744733727e-16,
+            "scan": 4.322917177075434e-16,
+            "jump": 7.564926065680445e-16,
+            "woodbury": 1.7732873037565513e-15,
+            "cholmod": 2.8088216577899528e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 1.9703192263961645e-15,
+              "absolute_error_tree": 4.440892098500626e-15,
+              "relative_residual": 5.551115123125783e-16,
+              "refactor_and_solve_ms": 6.214292
+            }
+          ]
+        },
+        {
+          "edits": 32,
+          "p50_us": {
+            "auto": 28.9585,
+            "tree": 29.708,
+            "scan": 28.125,
+            "jump": 30.8955,
+            "woodbury": 46.812,
+            "cholmod": 227.437
+          },
+          "p95_us": {
+            "auto": 34.035450000000004,
+            "tree": 34.2375,
+            "scan": 32.43545,
+            "jump": 35.6208,
+            "woodbury": 57.42515,
+            "cholmod": 261.99215
+          },
+          "repetition_medians_us": {
+            "auto": [
+              29.6455,
+              28.8335,
+              28.5205
+            ],
+            "tree": [
+              30.4165,
+              29.5,
+              29.5625
+            ],
+            "scan": [
+              28.0835,
+              29.0415,
+              27.729
+            ],
+            "jump": [
+              30.3955,
+              31.292,
+              30.833
+            ],
+            "woodbury": [
+              48.062,
+              46.667,
+              45.646
+            ],
+            "cholmod": [
+              234.167,
+              219.20850000000002,
+              217.938
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 6.660328961436193e-16,
+            "scan": 6.660328961436193e-16,
+            "jump": 7.208812581946823e-16,
+            "woodbury": 1.7728289113002325e-15,
+            "cholmod": 3.336355067510497e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 3.3881317890172014e-20,
+              "absolute_error_tree": 3.3881317890172014e-20,
+              "relative_residual": 1.0232632087482294e-15,
+              "refactor_and_solve_ms": 5.81475
+            }
+          ]
+        },
+        {
+          "edits": 64,
+          "p50_us": {
+            "auto": 29.7285,
+            "tree": 32.334,
+            "scan": 28.7085,
+            "jump": 35.125,
+            "woodbury": 99.4375,
+            "cholmod": 386.875
+          },
+          "p95_us": {
+            "auto": 39.67745000000001,
+            "tree": 36.7564,
+            "scan": 32.4769,
+            "jump": 39.4519,
+            "woodbury": 125.96005000000001,
+            "cholmod": 441.58575
+          },
+          "repetition_medians_us": {
+            "auto": [
+              30.5415,
+              29.6455,
+              29.708
+            ],
+            "tree": [
+              32.1875,
+              32.167,
+              32.417
+            ],
+            "scan": [
+              28.542,
+              29.6875,
+              27.896
+            ],
+            "jump": [
+              33.583,
+              36.5005,
+              33.104
+            ],
+            "woodbury": [
+              100.0205,
+              99.146,
+              98.0415
+            ],
+            "cholmod": [
+              381.7085,
+              386.20799999999997,
+              392.542
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 1.339077301508924e-15,
+            "scan": 1.339077301508924e-15,
+            "jump": 8.248412788065615e-21,
+            "woodbury": 6.795934119370873e-15,
+            "cholmod": 4.094724275950458e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 3.82593514716834e-15,
+              "absolute_error_tree": 8.881784197001252e-15,
+              "relative_residual": 7.833682558531922e-16,
+              "refactor_and_solve_ms": 5.909792
+            }
+          ]
+        },
+        {
+          "edits": 128,
+          "p50_us": {
+            "auto": 29.1875,
+            "tree": 36.875,
+            "scan": 28.583,
+            "jump": 38.042,
+            "woodbury": 315.8125,
+            "cholmod": 403.89549999999997
+          },
+          "p95_us": {
+            "auto": 38.443900000000006,
+            "tree": 41.8099,
+            "scan": 32.42295,
+            "jump": 43.377300000000005,
+            "woodbury": 347.54595,
+            "cholmod": 473.56440000000003
+          },
+          "repetition_medians_us": {
+            "auto": [
+              29.167,
+              29.8125,
+              28.5415
+            ],
+            "tree": [
+              35.833,
+              37.0205,
+              35.9795
+            ],
+            "scan": [
+              28.583,
+              28.979,
+              27.8955
+            ],
+            "jump": [
+              36.292,
+              38.271,
+              37.25
+            ],
+            "woodbury": [
+              319.27099999999996,
+              314.9165,
+              314.35400000000004
+            ],
+            "cholmod": [
+              402.646,
+              401.792,
+              419.97900000000004
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 5.926930108381569e-16,
+            "scan": 5.926930108381569e-16,
+            "jump": 4.1181958850191974e-16,
+            "woodbury": 8.739661914786071e-15,
+            "cholmod": 5.486532550195292e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 8.247045757849428e-15,
+              "absolute_error_tree": 1.9984014443252818e-14,
+              "relative_residual": 1.887379141862766e-15,
+              "refactor_and_solve_ms": 5.960167
+            }
+          ]
+        },
+        {
+          "edits": 256,
+          "p50_us": {
+            "auto": 29.458,
+            "tree": 41.708,
+            "scan": 28.8545,
+            "jump": 39.0835,
+            "woodbury": 1452.083,
+            "cholmod": 424.6255
+          },
+          "p95_us": {
+            "auto": 39.683400000000006,
+            "tree": 44.49635,
+            "scan": 32.32035,
+            "jump": 42.542,
+            "woodbury": 1588.74375,
+            "cholmod": 500.56235000000004
+          },
+          "repetition_medians_us": {
+            "auto": [
+              29.7295,
+              29.354,
+              29.4165
+            ],
+            "tree": [
+              41.7705,
+              39.333,
+              41.604
+            ],
+            "scan": [
+              28.4585,
+              29.729,
+              28.521
+            ],
+            "jump": [
+              39.8335,
+              37.5625,
+              37.5005
+            ],
+            "woodbury": [
+              1530.6455,
+              1524.9585,
+              1395.5835
+            ],
+            "cholmod": [
+              423.10400000000004,
+              430.91650000000004,
+              427.33349999999996
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 5.918360474887093e-16,
+            "scan": 5.918360474887093e-16,
+            "jump": 2.559202672469036e-16,
+            "woodbury": 9.420674531522649e-15,
+            "cholmod": 1.0256986764426972e-14
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 4.0016792177490566e-16,
+              "absolute_error_tree": 6.661338147750939e-16,
+              "relative_residual": 8.162920401012055e-16,
+              "refactor_and_solve_ms": 5.897625
+            }
+          ]
+        }
+      ]
+    },
+    "ibmpg2": {
+      "positive_resistor_records": 208325,
+      "zero_resistors_omitted": 0,
+      "topology": "positive resistor records from UCSB IBM DC Power Grid Benchmarks",
+      "cholmod_version": "5.3.1",
+      "cholmod_prepare_seconds": 0.272966417,
+      "vertices": 127235,
+      "edges": 208325,
+      "uniform_ground": 0.07812499999999999,
+      "seed": 28147,
+      "scenarios_per_batch_size": 24,
+      "corridor_lengths": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "prepared_ports": 16,
+      "registered_observations": 32,
+      "candidate_edges": 24,
+      "tree_setup_seconds": 0.379996583,
+      "additional_woodbury_precompute_seconds": 0.000325584,
+      "woodbury_cached_dense_bytes": 18944,
+      "backbone_factor": "cholmod",
+      "full_reference_factor": "cholmod",
+      "rows": [
+        {
+          "edits": 1,
+          "p50_us": {
+            "auto": 24.75,
+            "tree": 23.646,
+            "scan": 23.875,
+            "jump": 22.375500000000002,
+            "woodbury": 25.9375,
+            "cholmod": 9277.5625
+          },
+          "p95_us": {
+            "auto": 44.458700000000036,
+            "tree": 25.47745,
+            "scan": 27.408450000000002,
+            "jump": 25.82095,
+            "woodbury": 37.610600000000005,
+            "cholmod": 10007.34795
+          },
+          "repetition_medians_us": {
+            "auto": [
+              24.6875,
+              24.5835,
+              25.521
+            ],
+            "tree": [
+              23.354,
+              24.0,
+              23.583
+            ],
+            "scan": [
+              23.2085,
+              25.1665,
+              23.5415
+            ],
+            "jump": [
+              22.2085,
+              23.521,
+              20.9585
+            ],
+            "woodbury": [
+              25.9585,
+              25.936999999999998,
+              25.936999999999998
+            ],
+            "cholmod": [
+              9326.4375,
+              9127.0625,
+              9423.9375
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 8.673617379884035e-19,
+            "scan": 8.673617379884035e-19,
+            "jump": 0.0,
+            "woodbury": 8.326672684688674e-16,
+            "cholmod": 1.790234627208065e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 7.494005416219807e-16,
+              "absolute_error_tree": 7.494005416219807e-16,
+              "relative_residual": 1.1396138280591532e-14,
+              "refactor_and_solve_ms": 283.497625
+            }
+          ]
+        },
+        {
+          "edits": 8,
+          "p50_us": {
+            "auto": 25.6665,
+            "tree": 24.604,
+            "scan": 24.729,
+            "jump": 24.375,
+            "woodbury": 29.6455,
+            "cholmod": 10088.959
+          },
+          "p95_us": {
+            "auto": 42.15625000000001,
+            "tree": 27.041300000000003,
+            "scan": 31.000000000000014,
+            "jump": 26.756400000000003,
+            "woodbury": 67.1857500000001,
+            "cholmod": 10725.37065
+          },
+          "repetition_medians_us": {
+            "auto": [
+              25.521,
+              25.729,
+              25.625
+            ],
+            "tree": [
+              23.4165,
+              24.5,
+              24.729
+            ],
+            "scan": [
+              24.4165,
+              25.375500000000002,
+              23.7915
+            ],
+            "jump": [
+              24.229,
+              24.25,
+              24.6665
+            ],
+            "woodbury": [
+              29.541,
+              29.854,
+              29.7915
+            ],
+            "cholmod": [
+              10026.957999999999,
+              10043.332999999999,
+              10207.625
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 6.938893903907228e-18,
+            "scan": 6.938893903907228e-18,
+            "jump": 6.938893903907228e-18,
+            "woodbury": 9.23359017454715e-15,
+            "cholmod": 2.889530727339036e-14
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 1.6653345369377348e-16,
+              "absolute_error_tree": 1.6653345369377348e-16,
+              "relative_residual": 8.222742218083557e-15,
+              "refactor_and_solve_ms": 284.692958
+            }
+          ]
+        }
+      ]
+    },
+    "belgium_osm": {
+      "topology": "unmodified DIMACS10 road topology with unit conductances",
+      "cholmod_version": "5.3.1",
+      "cholmod_prepare_seconds": 0.44902595900000003,
+      "vertices": 1441295,
+      "edges": 1549970,
+      "uniform_ground": 0.015,
+      "seed": 28147,
+      "scenarios_per_batch_size": 24,
+      "corridor_lengths": [
+        284,
+        265,
+        208,
+        197,
+        186,
+        164,
+        149,
+        149
+      ],
+      "prepared_ports": 16,
+      "registered_observations": 40,
+      "candidate_edges": 512,
+      "tree_setup_seconds": 1.068880042,
+      "additional_woodbury_precompute_seconds": 0.02177925,
+      "woodbury_cached_dense_bytes": 2273792,
+      "backbone_factor": "cholmod",
+      "full_reference_factor": "cholmod",
+      "rows": [
+        {
+          "edits": 1,
+          "p50_us": {
+            "auto": 27.811999999999998,
+            "tree": 26.6665,
+            "scan": 28.8125,
+            "jump": 26.625,
+            "woodbury": 26.771,
+            "cholmod": 19550.167
+          },
+          "p95_us": {
+            "auto": 45.38095,
+            "tree": 30.4875,
+            "scan": 41.53140000000002,
+            "jump": 30.341700000000003,
+            "woodbury": 38.68590000000001,
+            "cholmod": 20236.715249999997
+          },
+          "repetition_medians_us": {
+            "auto": [
+              27.666,
+              27.979,
+              27.792
+            ],
+            "tree": [
+              26.7705,
+              26.7085,
+              26.625
+            ],
+            "scan": [
+              28.688000000000002,
+              30.167,
+              28.4165
+            ],
+            "jump": [
+              26.5415,
+              27.021,
+              26.521
+            ],
+            "woodbury": [
+              26.75,
+              26.9165,
+              26.5
+            ],
+            "cholmod": [
+              19595.9795,
+              19382.166,
+              19564.792
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 0.0,
+            "scan": 3.099804714283168e-16,
+            "jump": 5.421010862427522e-20,
+            "woodbury": 8.064739540802593e-15,
+            "cholmod": 4.795212997950055e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 4.35936351401738e-15,
+              "absolute_error_tree": 1.7763568394002505e-14,
+              "relative_residual": 1.7763568394002505e-15,
+              "refactor_and_solve_ms": 508.840625
+            }
+          ]
+        },
+        {
+          "edits": 8,
+          "p50_us": {
+            "auto": 30.896,
+            "tree": 29.354,
+            "scan": 36.375,
+            "jump": 29.021,
+            "woodbury": 31.1875,
+            "cholmod": 19591.333
+          },
+          "p95_us": {
+            "auto": 55.14985,
+            "tree": 46.95595,
+            "scan": 48.11455,
+            "jump": 32.57515,
+            "woodbury": 54.96265000000002,
+            "cholmod": 20500.88925
+          },
+          "repetition_medians_us": {
+            "auto": [
+              32.521,
+              30.4165,
+              30.250500000000002
+            ],
+            "tree": [
+              30.4785,
+              29.2295,
+              28.6875
+            ],
+            "scan": [
+              36.271,
+              38.1665,
+              35.562
+            ],
+            "jump": [
+              28.9165,
+              29.417,
+              29.0
+            ],
+            "woodbury": [
+              31.8125,
+              30.646,
+              31.375
+            ],
+            "cholmod": [
+              19619.229,
+              19577.2085,
+              19587.083
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 0.0,
+            "scan": 7.250343907330907e-16,
+            "jump": 7.250343907330907e-16,
+            "woodbury": 8.064739542162124e-15,
+            "cholmod": 6.756943927813852e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 1.5959141250005336e-15,
+              "absolute_error_tree": 3.9968028886505635e-15,
+              "relative_residual": 1.3322676295501878e-15,
+              "refactor_and_solve_ms": 514.554208
+            }
+          ]
+        },
+        {
+          "edits": 32,
+          "p50_us": {
+            "auto": 35.7705,
+            "tree": 34.3125,
+            "scan": 41.8125,
+            "jump": 36.0835,
+            "woodbury": 55.7085,
+            "cholmod": 20024.479
+          },
+          "p95_us": {
+            "auto": 51.40015000000001,
+            "tree": 37.827450000000006,
+            "scan": 49.32135,
+            "jump": 40.27935,
+            "woodbury": 74.91875,
+            "cholmod": 20787.8545
+          },
+          "repetition_medians_us": {
+            "auto": [
+              36.625,
+              35.625,
+              35.292
+            ],
+            "tree": [
+              35.6875,
+              33.7505,
+              33.2085
+            ],
+            "scan": [
+              39.938,
+              43.771,
+              39.563
+            ],
+            "jump": [
+              35.417,
+              36.0835,
+              34.2085
+            ],
+            "woodbury": [
+              60.625,
+              54.604,
+              54.2915
+            ],
+            "cholmod": [
+              20077.333,
+              20001.333,
+              19882.7295
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 1.181594321484551e-35,
+            "scan": 4.3597941956580913e-16,
+            "jump": 4.359215186711986e-16,
+            "woodbury": 8.501598681533278e-15,
+            "cholmod": 5.0077445541125855e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 1.1485766764768313e-18,
+              "absolute_error_tree": 1.1485766764768313e-18,
+              "relative_residual": 1.3322676295501878e-15,
+              "refactor_and_solve_ms": 555.216625
+            }
+          ]
+        },
+        {
+          "edits": 64,
+          "p50_us": {
+            "auto": 41.417,
+            "tree": 38.7715,
+            "scan": 42.9585,
+            "jump": 44.354,
+            "woodbury": 116.2915,
+            "cholmod": 20358.604
+          },
+          "p95_us": {
+            "auto": 70.49345000000004,
+            "tree": 44.185300000000005,
+            "scan": 50.30030000000001,
+            "jump": 51.225,
+            "woodbury": 140.85365000000004,
+            "cholmod": 20865.151749999997
+          },
+          "repetition_medians_us": {
+            "auto": [
+              41.417,
+              40.625,
+              43.4585
+            ],
+            "tree": [
+              37.042,
+              39.438,
+              36.7915
+            ],
+            "scan": [
+              39.1665,
+              44.646,
+              39.0005
+            ],
+            "jump": [
+              45.875,
+              42.8125,
+              41.625
+            ],
+            "woodbury": [
+              115.875,
+              117.3125,
+              115.8125
+            ],
+            "cholmod": [
+              20452.625500000002,
+              20400.3335,
+              20287.3335
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 4.3758146649110847e-16,
+            "scan": 4.3758146649110847e-16,
+            "jump": 8.989541738663625e-16,
+            "woodbury": 8.532838596576615e-15,
+            "cholmod": 4.345663320079013e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 4.896909226313924e-22,
+              "absolute_error_tree": 4.896909226313924e-22,
+              "relative_residual": 4.768438068672505e-16,
+              "refactor_and_solve_ms": 509.344708
+            }
+          ]
+        },
+        {
+          "edits": 128,
+          "p50_us": {
+            "auto": 45.4585,
+            "tree": 50.8125,
+            "scan": 43.5,
+            "jump": 56.521,
+            "woodbury": 352.2085,
+            "cholmod": 21369.166
+          },
+          "p95_us": {
+            "auto": 63.82895000000001,
+            "tree": 55.89025,
+            "scan": 54.658850000000015,
+            "jump": 64.9016,
+            "woodbury": 570.2209000000009,
+            "cholmod": 21926.285050000002
+          },
+          "repetition_medians_us": {
+            "auto": [
+              45.688,
+              44.9375,
+              46.375
+            ],
+            "tree": [
+              50.479,
+              52.0005,
+              50.583
+            ],
+            "scan": [
+              42.8955,
+              45.0,
+              43.2915
+            ],
+            "jump": [
+              56.6875,
+              56.584,
+              56.333
+            ],
+            "woodbury": [
+              353.25,
+              353.89599999999996,
+              351.47950000000003
+            ],
+            "cholmod": [
+              21296.146,
+              21307.271,
+              21522.042
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 8.723813127449304e-16,
+            "scan": 8.723813127449304e-16,
+            "jump": 4.595859483820595e-16,
+            "woodbury": 1.0589453040735507e-14,
+            "cholmod": 6.633605019518102e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 1.3550856810220792e-15,
+              "absolute_error_tree": 3.552713678800501e-15,
+              "relative_residual": 8.881784197001252e-16,
+              "refactor_and_solve_ms": 506.771083
+            }
+          ]
+        },
+        {
+          "edits": 256,
+          "p50_us": {
+            "auto": 45.8955,
+            "tree": 61.5625,
+            "scan": 43.792,
+            "jump": 72.7085,
+            "woodbury": 1505.771,
+            "cholmod": 23078.521
+          },
+          "p95_us": {
+            "auto": 79.1187500000001,
+            "tree": 64.27485,
+            "scan": 49.64620000000001,
+            "jump": 74.77705,
+            "woodbury": 1806.9125000000001,
+            "cholmod": 23589.29215
+          },
+          "repetition_medians_us": {
+            "auto": [
+              45.8955,
+              46.958,
+              44.375
+            ],
+            "tree": [
+              61.7085,
+              61.146,
+              61.521
+            ],
+            "scan": [
+              43.521,
+              44.458,
+              43.25
+            ],
+            "jump": [
+              72.625,
+              72.938,
+              72.625
+            ],
+            "woodbury": [
+              1497.0625,
+              1522.1045,
+              1496.1045
+            ],
+            "cholmod": [
+              23128.8125,
+              23028.938000000002,
+              22929.6665
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 4.1551124519646166e-16,
+            "scan": 4.1551124519646166e-16,
+            "jump": 1.0370409981787447e-24,
+            "woodbury": 1.4252982949724492e-14,
+            "cholmod": 1.3807577232545601e-14
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 6.943707621002046e-16,
+              "absolute_error_tree": 1.7763568394002505e-15,
+              "relative_residual": 1.3322676295501878e-15,
+              "refactor_and_solve_ms": 508.597041
+            }
+          ]
+        },
+        {
+          "edits": 512,
+          "p50_us": {
+            "auto": 46.208,
+            "tree": 76.9585,
+            "scan": 44.521,
+            "jump": 99.4375,
+            "woodbury": 7122.291499999999,
+            "cholmod": 26606.375500000002
+          },
+          "p95_us": {
+            "auto": 56.61845,
+            "tree": 88.33995,
+            "scan": 50.4875,
+            "jump": 106.1148,
+            "woodbury": 7695.068450000001,
+            "cholmod": 27146.37255
+          },
+          "repetition_medians_us": {
+            "auto": [
+              46.7085,
+              46.2505,
+              45.833
+            ],
+            "tree": [
+              76.896,
+              77.125,
+              76.5835
+            ],
+            "scan": [
+              43.896,
+              46.625,
+              42.875
+            ],
+            "jump": [
+              99.625,
+              99.7085,
+              99.2495
+            ],
+            "woodbury": [
+              7116.021000000001,
+              7181.353999999999,
+              7109.6455000000005
+            ],
+            "cholmod": [
+              26687.333,
+              26606.375500000002,
+              26568.500500000002
+            ]
+          },
+          "max_scaled_error_against_tree": {
+            "auto": 6.281311583260598e-16,
+            "scan": 6.281311583260598e-16,
+            "jump": 4.4062829959097837e-16,
+            "woodbury": 1.2337592388547395e-14,
+            "cholmod": 4.287318788866946e-15
+          },
+          "full_sparse_checks": [
+            {
+              "scaled_error_tree": 1.0914220534513967e-15,
+              "absolute_error_tree": 2.6645352591003757e-15,
+              "relative_residual": 1.3322676295501878e-15,
+              "refactor_and_solve_ms": 507.127292
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

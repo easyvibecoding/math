@@ -1,0 +1,169 @@
+{
+  "above_cube_root_girth_example": {
+    "source": "path on three vertices",
+    "stretch": 24,
+    "removed_leaves": 6,
+    "query_vertices": 7471,
+    "query_girth": 50,
+    "maximum_size": 3735,
+    "oracle_count": 32493568,
+    "modulus": 721,
+    "inverse_multiplier": 442,
+    "exact_maximum_matchings": 2
+  },
+  "cap_rows_diamonds_stretch_girth": [
+    [
+      1,
+      1,
+      4
+    ],
+    [
+      1,
+      2,
+      6
+    ],
+    [
+      1,
+      4,
+      10
+    ],
+    [
+      2,
+      1,
+      4
+    ],
+    [
+      2,
+      2,
+      6
+    ],
+    [
+      2,
+      4,
+      10
+    ],
+    [
+      3,
+      1,
+      4
+    ],
+    [
+      3,
+      2,
+      6
+    ],
+    [
+      3,
+      4,
+      10
+    ],
+    [
+      4,
+      1,
+      4
+    ],
+    [
+      4,
+      2,
+      6
+    ],
+    [
+      4,
+      4,
+      10
+    ],
+    [
+      5,
+      1,
+      4
+    ],
+    [
+      5,
+      2,
+      6
+    ],
+    [
+      5,
+      4,
+      10
+    ]
+  ],
+  "source_cases_with_exact_recovery": 55,
+  "compact_queries_with_exact_residues": 167,
+  "examples": {
+    "path_on_five": {
+      "source_vertices": 5,
+      "source_edges": 4,
+      "one_query_vertices": 2425,
+      "one_query_girth": 8,
+      "one_query_modulus": 379,
+      "compact_residues": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "exact_maximum_matchings": 3
+    },
+    "six_cycle": {
+      "source_vertices": 6,
+      "source_edges": 6,
+      "one_query_vertices": 4254,
+      "one_query_girth": 8,
+      "one_query_modulus": 1531,
+      "compact_residues": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "exact_maximum_matchings": 2
+    },
+    "two_squares_with_bridge": {
+      "source_vertices": 8,
+      "source_edges": 9,
+      "one_query_vertices": 8756,
+      "one_query_girth": 8,
+      "one_query_modulus": 12283,
+      "compact_residues": [
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          11
+        ]
+      ],
+      "exact_maximum_matchings": 4
+    }
+  }
+}

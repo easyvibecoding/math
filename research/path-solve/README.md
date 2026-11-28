@@ -2,6 +2,49 @@
 
 固定一張路網或電路圖。每輪只在少數節點改變輸入，也只想讀少數節點的答案。這個求解器先把無岔路的長段縮成一條等效邊，每輪只解縮小後的圖，再直接算出指定的途中點。數學上求的是同一組方程的答案。
 
+
+## 延伸研究｜多條電阻一起變動
+
+若一條走廊的內部沒有指定注入點或觀察點，走廊內所有電阻的改動都可併成兩端的 $2\times2$ 更新。需要查內部時，只把該次用到的位置加回求解。原型讓長走廊用樹重算受影響的片段，短而密集的片段直接掃描，並支援把導電值設為零。 [延伸論文](corridor-scenarios.pdf) · [XeLaTeX](corridor-scenarios.tex) · [求解器](corridor_scenarios.py)
+
+IBM PG1 正電阻子圖每輪改 256 條電阻，預設方法中位數約 29.8 微秒。重用相同骨架的短走廊重掃約 29.2 微秒，CHOLMOD 預先分解後做多秩更新約 305 微秒，預先快取的逐邊 Woodbury 約 1,395 微秒。另有 100,000 節點長走廊對照。每輪改 512 條邊，預設方法比共用骨架的逐區間掃描快 5.45 倍，比逐段跳過未改區間快 1.44 倍。原始比利時路網有 1,441,295 個頂點，每輪改 512 條邊的中位數約 46.2 微秒。實驗採正接地線性模型，改動與電流為合成情境。 [主實驗 JSON](scenario-results.json) · [重跑與百萬節點實驗](scenario-repeat.json) · [IBM 原始資料](https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html)
+
+96 組小圖情境用有理數解完整方程式。另有一個弱接地案例，精確分辨斷路與很小的非零導電值，兩者的 binary64 加法更新同樣四捨五入為 $-1$。Lean 4 證明任意長度的走廊可壓縮成端點能量，並證明更新矩陣的秩不超過受影響的端點數。全網路接合與時間界限的證明收在 PDF。 [數值驗證](corridor-verification.json) · [驗證器](verify_corridor_scenarios.py) · [Lean 原始碼](CorridorMerge.lean)
+
+從本資料夾執行。Python 套件沿用下方的 `requirements.txt`。小圖驗證及三種走廊比較可直接跑，CHOLMOD 對照需額外編譯介面。
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -B verify_corridor_scenarios.py
+python -B benchmark_scenarios.py --control 100000 --trials 48 --seed 28123
+xelatex -halt-on-error corridor-scenarios.tex
+xelatex -halt-on-error corridor-scenarios.tex
+```
+
+完整重跑使用 CHOLMOD 5.3.1。將 `CHOLMOD_PREFIX` 設為含 `lib` 與 `include/suitesparse` 的安裝目錄。路網下載後可用相鄰的 `road-routing/prepare.py` 轉成原始拓撲的二進位邊表。
+
+```sh
+scenario_data="$(mktemp -d)"
+curl -fL https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpg/ibmpg1.spice.bz2 -o "$scenario_data/ibmpg1.spice.bz2"
+curl -fL https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpg/ibmpg2.spice.bz2 -o "$scenario_data/ibmpg2.spice.bz2"
+curl -fL https://nrvis.com/download/data/misc/luxembourg_osm.zip -o "$scenario_data/luxembourg_osm.zip"
+curl -fL https://nrvis.com/download/data/misc/belgium_osm.zip -o "$scenario_data/belgium_osm.zip"
+python ../road-routing/prepare.py "$scenario_data" "$scenario_data" --datasets luxembourg_osm belgium_osm
+cc -std=c17 -O3 -fPIC -shared -I"$CHOLMOD_PREFIX/include/suitesparse" \
+  -L"$CHOLMOD_PREFIX/lib" -Wl,-rpath,"$CHOLMOD_PREFIX/lib" scenario_cholmod.c -lcholmod \
+  -o "$scenario_data/scenario_cholmod.so"
+python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_cholmod.so" \
+  --trials 48 --seed 28123 --full-checks 2 --control 100000 \
+  --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
+  --roads "$scenario_data/luxembourg_osm.bin"
+python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_cholmod.so" \
+  --cholmod-backbone --native-reference --trials 24 --seed 28147 --full-checks 1 --control 100000 \
+  --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
+  --roads "$scenario_data/belgium_osm.bin"
+```
+
+Lean 核對從數學 Repo 根目錄執行 `lake build CorridorMerge`。
+
 ## 原始路網與選擇性 CHOLMOD
 
 每輪指定 32 個輸入、讀 64 個節點。比利時、荷蘭與盧森堡都沿用原始拓撲和每個節點的同一接地值。CHOLMOD 以稀疏輸入與指定輸出點直接做三角求解。MUMPS 分別測了稀疏右端項與指定逆矩陣元素。表中是 Apple M2 單執行緒第一輪的查詢中位數，單位為毫秒。

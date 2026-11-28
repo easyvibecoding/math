@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\PaperTitle}{Counting Maximum Matchings in High-Girth Planar Graphs with One Query}
+\newcommand{\PaperShortTitle}{Counting Maximum Matchings in High-Girth Graphs}
+\input{../paper-style.tex}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\poly}{poly}
+\newcommand{\CountP}{\ensuremath{\mathsf{\#P}}}
+\begin{document}
+\paperheading
+\begin{papersummary}
+We give a reduction from exact maximum-matching counting on planar bipartite subcubic graphs to the same problem with every degree equal to two or three and girth greater than the order to any fixed power below one. One oracle count suffices. The construction uses a one-port graph with four perfect matchings and exactly twice the wire modulus in maximum matchings after deleting its port. The previous cycle padding needed one interpolation query per leaf plus one. A second reduction uses ordinary odd paths and the Chinese remainder theorem to preserve the order-to-girth parameter within a constant of source size.
+\end{papersummary}
+
+\section{Results and antecedents}
+
+Write \(X(G)\) for the number of matchings of cardinality \(\nu(G)\), and \(t=|V(G)|+|E(G)|\). Every graph is finite and simple. The girth of a forest is \(+\infty\). We assume \(t\ge2\) and at least one edge, since the empty matching is the sole maximum matching of an edgeless graph. Isolated vertices can be deleted at the outset.
+
+\begin{theorem}[One query]\label{thm:one}
+Let \(0<\alpha<1\) be fixed. From a planar bipartite graph \(G\) of maximum degree three, one can construct in polynomial time a planar bipartite graph \(J\) on \(N\) vertices with every degree in \(\{2,3\}\) and girth \(g>N^\alpha\). There are explicitly computable integers \(R>2^{|E(G)|}\) and \(b\) such that \(X(G)=bX(J)\bmod R\). If \(G\) is connected then \(J\) is connected.
+\end{theorem}
+
+\begin{theorem}[Compact residue queries]\label{thm:compact}
+Under the same promise there is also a polynomial-time reduction with \(O(t/\log t)\) nonadaptive queries. Every oracle graph satisfies \(N/g\le 3t/2\). Thus a counter with running time \(2^{o(\sqrt{N/g})}\poly(N)\) on the promised class would give a counter with running time \(2^{o(\sqrt t)}\poly(t)\) on the unrestricted planar bipartite subcubic source class.
+\end{theorem}
+
+The starting hardness follows from the unweighted case of Xia, Zhang and Zhao's result on ordinary matchings in planar bipartite graphs whose sides have degrees two and three, respectively. Add a private leaf at each vertex of the degree-two side. The leaf edges saturate that side, so every maximum matching must saturate it. Every ordinary matching extends uniquely by taking the private leaf edge at each uncovered vertex of that side. This preserves planarity, bipartiteness and maximum degree three. Together with the polynomial-time computation of \(\nu(G)\), either theorem gives \CountP-completeness under polynomial-time Turing reductions on the high-girth class. The one-query guarantee in Theorem~\ref{thm:one} starts with the subcubic maximum-count problem. \cite[\S4, unweighted case]{xia}
+
+Vadhan proved planar bipartite hardness for ordinary matchings with bounded degree. The preprint of Miklós and Krész is marked withdrawn by arXiv. Langlois-Rémillard and Müßig reproduce the private-leaf proof as Proposition~18 and discuss that withdrawal. The directed wire and leaf padding by interpolation appear in the companion manuscript. Our additional results are the congruence-preserving one-port construction and the compact reduction controlling \(N/g\). \cite{vadhan,miklos,langlois,companion}
+
+\section{The common wire modulus}
+
+For a directed graph \(D\), its split graph has two vertices \(L_v,R_v\) for each vertex \(v\), all diagonal edges \(L_vR_v\), and an edge \(L_uR_v\) for each arc \(u\to v\). The non-diagonal edges of a perfect matching are vertex-disjoint directed cycles. If a right vertex \(R_a\) is deleted, a matching saturating the other right vertices instead consists of a directed simple path starting at \(a\), vertex-disjoint directed cycles away from that path, and the diagonals left over. A path of length zero is allowed. Indeed, a non-diagonal choice into a vertex excludes its diagonal and forces an outgoing choice unless that left vertex is the unique unmatched one. All remaining non-diagonal arcs balance incoming and outgoing degrees. Removing \(L_b\) as well forces the path to end at \(b\).
+
+The wire is the split graph of a directed acyclic graph. It contains a central arc \(a\to b\), an outward stem and \(k\) diamonds in series from \(a\), and the reversed mirror of that branch ending at \(b\). Each arc becomes a directed path of length \(h\). A diamond has two directed two-arc routes between its endpoints. Before stretching there are \(2^{k+2}-2\) nonempty paths starting at \(a\), by adding the central arc, the stem, and the paths ending in the diamonds. Stretching multiplies the number of nonempty paths by \(h\), by classifying a path by the last original arc it enters. Attach the endpoints of the old edge to \(R_a\) and \(L_b\), respectively. The single-terminal multiplicity is
+\[
+R=1+h(2^{k+2}-2).
+\]
+With \(d=|V(D)|\) after stretching, the attachment states have the following table. Sizes include the attachment edges.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Used attachments & Maximum size & Multiplicity\\
+\midrule
+Neither & \(d\) & \(1\)\\
+Left only or right only & \(d\) & \(R\)\\
+Both & \(d+1\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row uses the unique directed path \(a\to b\) through the stretched central arc. The two terminal ports can be placed on the outer face. Each split vertex has degree at most three. Planarity follows by splitting each directed vertex in its plane embedding, with the incoming and outgoing arcs forming consecutive groups. For these wires every original directed vertex has total degree at most three. The split graph is bipartite, and the opposite colors of its ports are compatible with the bipartition of \(G\). An undirected cycle must use an entire stretched arc, which is a path of \(2h-1\) edges in the split graph. Deleting those arc paths leaves the original split diagonals and terminal attachments in a forest.
+
+In the wired graph \(H\), the wires using both attachments project to a matching of \(G\), and the table gives \(\nu(H)=md+\nu(G)\) for \(m=|E(G)|\). In particular, every maximum matching of \(H\) projects to a maximum matching \(S\) of \(G\) and is locally maximum in every wire. The vertices that \(S\) leaves unmatched form an independent set. Each can take one incident single attachment or leave them all unused, independently of the other unmatched vertices. Therefore
+\begin{equation}\label{eq:wire}
+ X(H)=\sum_{S\text{ maximum in }G}\prod_{v\notin V(S)}(1+\deg_G(v)R)
+       \equiv X(G)\pmod R.
+\end{equation}
+Taking \(k=m+1\) gives \(R>2^m\). The wired graph may still have degree-one vertices. Its order is \(O(t^2h)\), and the number of leaves is \(O(t)\), since any new leaf occurs at a branch end and stretching creates no leaves.
+
+\section{One cap for each leaf}
+
+\begin{lemma}[A cap with multiplicities \(4,2R\)]\label{lem:cap}
+For \(k,h\ge1\), there exists a planar bipartite graph \(C\) with every degree in \(\{2,3\}\), a degree-two port \(r\) on the outer face, \(O(kh)\) vertices and girth at least \(2h-1\). It has four perfect matchings, and \(C-r\) has exactly \(2R\) maximum matchings, each of size \(|V(C)|/2-1\).
+\end{lemma}
+
+\begin{proof}
+Use directed vertices \(a,b\). Between them, place a single stem, \(k-1\) diamonds in series, and a single tail. Stretch every arc of this series network by \(h\). Then attach a directed cycle of length \(h+1\) at \(a\) and one of length \(6h+2\) at \(b\). The cycles otherwise have disjoint vertices from each other and the series network. Split this directed graph and set \(r=R_a\).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.96, every node/.style={font=\small},
+  dot/.style={circle,draw=teal,fill=softteal,inner sep=2.5pt},
+  arr/.style={-{Latex[length=2mm]},thick,teal}]
+\node[dot] (a) at (0,0) {\(a\)};
+\node[dot] (b) at (8,0) {\(b\)};
+\node[dot] (s) at (2,0) {};
+\node[dot] (t) at (6,0) {};
+\node[dot] (u) at (4,.72) {};
+\node[dot] (v) at (4,-.72) {};
+\draw[arr] (a) -- (s) node[midway,above] {stem};
+\draw[arr] (s) -- (u);
+\draw[arr] (s) -- (v);
+\draw[arr] (u) -- (t);
+\draw[arr] (v) -- (t);
+\draw[arr] (t) -- (b) node[midway,above] {tail};
+\draw[arr,rust] (a.133) .. controls (-2,1.45) and (-2,-1.45) .. (a.227);
+\draw[arr,rust] (b.313) .. controls (10,-1.45) and (10,1.45) .. (b.47);
+\node[align=center,rust] at (-1.3,1.36) {cycle of\\length \(h+1\)};
+\node[align=center,rust] at (9.3,1.36) {cycle of\\length \(6h+2\)};
+\node at (4,-1.28) {\(k-1\) diamonds in series};
+\end{tikzpicture}
+
+{\small The teal arcs are stretched by \(h\), and the rust cycles already have their final lengths.}
+\end{center}
+
+The underlying directed construction is a planar series of cycles and paths, including when a directed cycle has length two. Each vertex has positive indegree and outdegree, both at most two, and total degree at most three. Incoming and outgoing arcs form consecutive groups in its plane embedding. Splitting yields the asserted degrees, and \(R_a\) has degree two because only its directed cycle enters \(a\). A cycle of the split graph either uses a full stretched arc of the series network, of length \(2h-1\), or stays within a split directed cycle of length at least \(2(h+1)\). The size bound follows from the number and lengths of arcs.
+
+The only directed cycles are the two attached ones, and they are disjoint. Either can independently be used in a perfect matching, giving four choices. With \(R_a\) absent a maximum matching saturates the remaining right vertices, as witnessed by the surviving diagonals. Count it by the path starting at \(a\) and its vertex-disjoint cycles. Put \(P=2^{k-1}\). The stem, diamonds and tail have \(P\) paths from \(a\) to \(b\) and \(1+\sum_{i=1}^{k-1}2^{i+1}+P=5P-3\) nonempty paths from \(a\) before stretching. Partition the possibilities into three classes.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{Xr}
+\toprule
+Where the path starting at \(a\) ends & Choices with disjoint cycles\\
+\midrule
+On the first cycle, including the zero-length path & \(2(h+1)\)\\
+In the series network before reaching \(b\) & \(2(h(5P-3)-P)\)\\
+At \(b\) or along the second cycle without repeating \(b\) & \((6h+2)P\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The factors of two come from choosing whether to use the second cycle as a cycle disjoint from the path. The sum is \(2+16hP-4h=2R\).
+\end{proof}
+
+Attach a private copy of \(C\) at each leaf of \(H\) by joining the leaf to \(r\) with a bridge. Flip the colors of the copy when needed. The original leaf grows to degree two, and the port grows to degree three. The bridge preserves planarity and creates no cycle. Given a fixed matching of \(H\), every cap contributes at most \(|V(C)|/2\) edges including its bridge. This maximum is attained with or without a bridge whenever that choice is permitted. A leaf already matched in \(H\) has four maximum extensions at its cap. A free leaf has \(4+2R\). It follows that a maximum matching in the enlarged graph \(J\) must restrict to a maximum matching of \(H\). If there were \(\ell\) leaves, then
+\[
+ X(J)\equiv 4^\ell X(H)\equiv 4^\ell X(G)\pmod R .
+\]
+Because \(R\) is odd, the recovery multiplier is \(b=(4^\ell)^{-1}\bmod R\). Both \(J\) and \(H\) have order \(O(t^2h)\), and \(J\) has girth at least \(2h-1\). Some fixed integer \(C>2\alpha/(1-\alpha)\), with a constant factor if needed, makes \(h=\Theta(t^C)\) sufficient for \(g>N^\alpha\). The construction is connected when \(G\) is connected. This proves Theorem~\ref{thm:one}.
+
+\section{Keeping the order divided by girth small}
+
+Fix an odd prime \(p\). Replace every source edge by a path of length \(2p+1\), treating its first and last edges as the two attachments. The \(2p\) interior vertices give the wire table from Section 2 with \(d=p\) and \(R=p\). With no attachments the even path has one perfect matching. With one attachment there are \(p\) positions where the remaining odd path can leave a vertex uncovered. With both attachments the remaining even path has one perfect matching. Equation~\eqref{eq:wire} therefore applies modulo \(p\).
+
+At each leaf of the resulting graph attach a \(2p\)-cycle by a bridge. The only leaves are the original leaves, of which there are \(\ell\le n=|V(G)|\). A cycle contributes two perfect matchings without its bridge and \(p\) optimum extensions with its bridge, because deleting the port leaves an odd path. Either state achieves \(p\) added edges including the bridge. The final count is congruent to \(2^\ell X(G)\bmod p\). The multiplier \(2^\ell\) is invertible. The new counts can thus give the exact residue \(X(G)\bmod p\) for each chosen \(p\).
+
+Subdividing by an odd length preserves bipartiteness, and using bridges preserves planarity and creates no new cycle. The oracle graph has all degrees in \(\{2,3\}\). Its order is \(N=n+2pm+2p\ell\le3pt\), and its girth is at least \(2p\), giving \(N/g\le3t/2\). For a fixed \(\alpha\), select primes in \([B,2B]\) for \(B\) a sufficiently large fixed polynomial in \(t\), with \(B\ge t^2\). The inequality \(2p>(3pt)^\alpha\) then holds for every selected prime. The prime number theorem supplies enough distinct primes in this interval to take \(O(t/\log B)\) of them with product exceeding \(2^m\). Enumeration and residue recovery via the Chinese remainder theorem take polynomial time. The stated running-time implication follows by substituting \(N/g\le3t/2\) for each of the polynomially many queries. This proves Theorem~\ref{thm:compact}.
+
+\section{Checks and scope}
+
+For the three-vertex path and \(h=24\), the one-query graph has \(7{,}471\) vertices and girth \(50\), already exceeding \(N^{1/3}\). Its maximum count is \(32{,}493{,}568\), with \(R=721\) and \(b=442\). The corrected residue is two. The verifier checks both cap states for fifteen parameter choices and source recovery for fifty-five graphs. It also checks 167 compact modular queries. Lean 4 checks the arithmetic count identity \(2R\), the exact one-query recovery given the wire congruence and cap counts, and exact Chinese remainder recovery given the individual residues. The combinatorial proofs above establish those counting premises, the graph properties, and the complexity bound. \artifact{graph-counting}.
+
+The compact transformation preserves a parameter of the known high-girth algorithm. The transfer theorem leaves the source-class running-time limit as a separate question.
+
+\begin{thebibliography}{9}
+\bibitem{xia} M. Xia, P. Zhang and W. Zhao.
+Computational complexity of counting problems on 3-regular planar graphs.
+\emph{Theoretical Computer Science} 384, 111--125, 2007.
+\href{https://doi.org/10.1016/j.tcs.2007.05.023}{DOI}.
+\bibitem{vadhan} S. P. Vadhan.
+The complexity of counting in sparse, regular, and planar graphs.
+\emph{SIAM Journal on Computing} 31, 398--427, 2001.
+\href{https://doi.org/10.1137/S0097539797321602}{DOI}.
+\bibitem{miklos} I. Miklós and M. Krész.
+Counting maximum matchings in planar graphs is hard.
+Withdrawn preprint, 2020--2021.
+\href{https://arxiv.org/abs/2001.01493}{arXiv record}.
+\bibitem{langlois} A. Langlois-Rémillard and M. Müßig.
+Maximum independent queen set on polyominoes is NP-complete.
+\href{https://arxiv.org/html/2607.24668v1}{arXiv:2607.24668}, 2026.
+\bibitem{companion} C. C. Hsu and GPT-6.2 Sol.
+Exact counting in planar graphs of growing girth.
+\href{https://github.com/easyvibecoding/math/tree/main/research/graph-counting}{Companion manuscript}, 2026.
+\end{thebibliography}
+\end{document}

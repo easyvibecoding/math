@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "LeafCapResidues", "CorridorMerge"]
 
 [[require]]
 name = "mathlib"
@@ -24,4 +24,14 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "SudokuGirth"
 srcDir = "research/sudoku-girth/formal"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "LeafCapResidues"
+srcDir = "research/graph-counting"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "CorridorMerge"
+srcDir = "research/path-solve"
 leanOptions = { warningAsError = true }
