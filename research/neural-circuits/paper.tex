@@ -3,11 +3,12 @@
 \newcommand{\PaperShortTitle}{Pairwise Recovery of Joint Edits}
 \newcommand{\PaperDate}{November 30, 2026}
 \input{../paper-style.tex}
+\geometry{top=20mm,bottom=18mm}
 \newcommand{\dist}{\operatorname{dist}}
 \begin{document}
 \paperheading
 \begin{papersummary}
-The exact alternating difference for a set of independently edited edges in a fixed affine feedforward graph factors into a product of transfer gains. Graph distance determines the minimum number of edits that can affect an output and the space spanned by responses under a cardinality budget. When every singleton is visible, singleton and pair responses recover the entire scalar response for any edit magnitudes. With \(h\) silent edits, measurements through order \(h+2\) suffice and this order is worst-case sharp. In the released OpenAI quote-completion model, we factor routing-by-value interactions at one attention head and distinguish their transmission from interactions created by the remaining layers. The latter generate measurable second- and third-order effects even when the corresponding head terms vanish.
+When every singleton is visible, singleton and pair responses recover the entire scalar response of a fixed affine feedforward graph to independent edge edits at any magnitudes. With at most \(h\) silent edits among \(n\) available edits, the sharp worst-case measurement order is \(\min(n,h+2)\). These results use a chain product that follows from classical transfer sensitivities. Its nonzero transfers also determine minimum detection distance and the span attainable under a cardinality budget. In the released OpenAI quote-completion model, we factor routing-by-value interactions at one attention head and measure how the remaining layers transmit or generate joint effects.
 \end{papersummary}
 
 \section{An exact edit graph for a feedforward calculation}
@@ -45,6 +46,8 @@ If the stated amplitudes are nonzero, the shortest edit support that changes the
 \begin{proof}
 Expand~\eqref{eq:recurrence} in topological order. Every monomial comes from one increasing sequence of edits. Given its support, the increasing sequence is unique. The alternating difference removes all terms supported on proper subsets of \(S\), leaving the displayed product. If a response is nonzero, at least one sequence with nonzero coefficient occurs in its support. Such a sequence starts in \(R\), ends in \(Q\), and follows nonzero transfer entries. Conversely, activate exactly the vertices of a shortest such path. Its product is nonzero and every proper subset has zero coefficient by minimality, so the scalar response changes with the stated nonzero amplitudes.
 \end{proof}
+
+Crochiere and Oppenheim's 1975 survey records the one-branch sensitivity in equation (27), credits earlier derivations, and gives its finite nonrecursive form in equation (33). Equation (31) concerns repeated differentiation of one branch and equation (32) includes feedback for a single finite branch change. In the present notation the first-order transfer identity is \(\partial_i T=T e_{t_i}e_{p_i}^{\top}T\). Differentiating with respect to distinct edits inserts their edge matrices in all orders. Triangularity leaves only the increasing input-to-output sequence. Multiaffinity then gives the same finite mixed difference as Theorem~\ref{thm:chain}. This is a transfer expansion. The reconstruction questions below concern what can be inferred when the transfers are unknown and only the scalar output is measured. \cite{crochiere}
 
 \begin{figure}[htbp]
 \centering
@@ -91,16 +94,24 @@ If the query family is closed under taking subsets, only the singleton and pair 
 Apply \(r_i=b_i\eta_i\) in~\eqref{eq:recurrence} and substitute \(b_iK_{ij}/b_j=p_{ij}/s_j\). A query with zero magnitude at edit \(j\) has \(r_j=0\). For a permitted support all its internal pairs are permitted by closure, so the required ratios are recorded. The recurrence costs quadratic arithmetic in the size of the enabled support, and can omit recorded zero interactions.
 \end{proof}
 
-The higher-order coefficient at unit magnitude can also be recovered as the product of adjacent pair entries divided by one singleton entry for each interior edit. This identity shows how an independently measured triple can test the fixed affine graph assumption. It also shows why near-zero singleton responses make numerical use of the ratio unstable. The result concerns exact scalar queries under a structural graph model and places no hypothesis on signs of contributions.
+For a support \(i_1<\cdots<i_r\) with \(r\ge2\), write \(c(S)\) for its unit mixed coefficient. Whenever the interior singleton responses are nonzero, cancellation of the shared gains gives
+\[
+ c(\{i_1,\ldots,i_r\})=
+ \frac{\displaystyle\prod_{\ell=1}^{r-1}p_{i_{\ell+1},i_\ell}}
+      {\displaystyle\prod_{\ell=2}^{r-1}s_{i_\ell}} .
+\]
+The singleton coefficient is \(c(\{i\})=s_i\). The triple identity \(c(\{i,j,k\})=p_{ji}p_{kj}/s_j\) follows. The reconstruction uses one baseline, \(n\) singletons and \(\binom n2\) pair measurements. Near-zero interior singleton responses can make the ratio numerically unstable.
 
 A silent edit makes the visibility hypothesis essential. In the order \(1,2,3\), take \(a=(1,0,1)\), \(b=(1,1,1)\), \(K_{21}=1\), \(K_{31}=0\), and two versions \(K_{32}=0\) and \(K_{32}=1\). The singleton data are \((1,0,1)\). The pair data are \(p_{21}=1,p_{31}=p_{32}=0\) in both cases. The full three-edit responses are \(3\) and \(4\). These systems are realized by a tail and head for each edit, with the prescribed connections between an earlier head and a later tail. A zero singleton may therefore carry information between earlier and later edits.
 
 \begin{proposition}[Measurement order with silent edits]\label{prop:silent}
-If there are at most \(h\) silent singletons, queries at unit magnitude on supports of size at most \(h+2\) determine all responses. In general measurement order \(h+2\) is necessary.
+Among \(n\) edits with at most \(h\) silent singletons, the sharp worst-case order is \(\min(n,h+2)\). Unit queries through that order determine all responses. The lower bound also applies to exact queries at arbitrary magnitudes subject to a support bound.
 \end{proposition}
 \begin{proof}
-Write \(c(S)\) for the unit mixed difference. Split the ordered sequence \(S\) at a visible interior edit \(j\), keeping \(j\) in both smaller supports \(S_L,S_R\). The product formula gives \(c(S)s_j=c(S_L)c(S_R)\). Any support longer than \(h+2\) has such an interior edit. Recover the coefficients by induction on support size, and evaluate the resulting multilinear polynomial with the requested magnitudes. For sharpness, take \(h+2\) edits and make only the two endpoints visible, giving every interior edit \(a_i=b_i=0\). Use transfers only between consecutive edits, initially all one. Compare with the network in which the first transfer is zero. Every mixed difference of order two through \(h+1\) vanishes in both, and the singleton tables agree. Only the full chain distinguishes them. For \(h=0\) the same example compares the one possible pair.
+Split the ordered sequence \(S\) at a visible interior edit \(j\), keeping \(j\) in both smaller supports \(S_L,S_R\). The product formula gives \(c(S)s_j=c(S_L)c(S_R)\). Any support longer than \(h+2\) has such an interior edit. Recover the coefficients by induction and evaluate the resulting multilinear polynomial with the requested magnitudes. For sharpness when \(n\ge2\), put \(m=\min(n,h+2)\) edits on a chain with only its endpoints visible and add isolated visible edits to reach \(n\). Choose all consecutive gains equal to one and compare with deleting the first transfer. The responses differ by the product of the \(m\) chain edit magnitudes. Every support of size below \(m\) therefore agrees. For \(n=1\), a visible edit needs one nonzero measurement for its response difference. For \(n=0\), the response is constant.
 \end{proof}
+
+The order bound concerns how many edits are active in a query. The accompanying follow-up studies how many total scalar measurements are needed at that order when the allowed magnitudes are binary or graded. \cite{silentrecovery}
 
 Edge pruning uses output fidelity to find edges to retain. Complete Path Contribution integrates products of activation derivatives along an input interpolation to attribute a prediction to paths. Our measured quantities are finite differences in independently edited weights at a fixed input. The visibility hypothesis specifies when those low-order measurements determine the entire intervention response in an affine region. \cite{edgepruning,completepaths}
 
@@ -196,9 +207,11 @@ The rational verifier enumerates the subsets of small directed graphs, computes 
 
 \begingroup
 \small
-\begin{thebibliography}{11}
+\begin{thebibliography}{13}
 \setlength{\itemsep}{0pt}
 \bibitem{gonon} A. Gonon, N. Brisebarre, E. Riccietti, and R. Gribonval. A path-norm toolkit for modern networks. \emph{ICLR}, 2024. \href{https://openreview.net/pdf?id=hiHZVUIYik}{Paper}.
+\bibitem{crochiere} R.\ E. Crochiere and A.\ V. Oppenheim. Analysis of linear digital networks. \emph{Proceedings of the IEEE}, 63(4), 581--595, 1975. \href{https://dsp-group.mit.edu/wp-content/uploads/2024/11/RCrochiere0475.pdf#page=7}{Section V, pp. 587--588, equations (27) and (31)--(33)}.
+\bibitem{silentrecovery} C.\ C. Hsu and GPT-6.2 Sol. Learning silent edits with bounded-support queries. 2026. \href{https://github.com/easyvibecoding/math/blob/main/research/neural-circuits/silent-queries.pdf}{Follow-up}.
 \bibitem{sparseedits} C. C. Hsu and GPT-6.2 Sol. Affine realizations under sparse conductance edits. \href{https://github.com/easyvibecoding/math/blob/1755b17869a9bb8bcb5ee63207cbe67520a94dd7/research/path-solve/sparse-edits.pdf}{Companion manuscript}.
 \bibitem{coax} Z. Gong et al. Conditional co-ablation. Recovering self-repair backups in transformer circuits. 2026. \href{https://arxiv.org/html/2607.01940v3}{arXiv:2607.01940}, Section 2.2.
 \bibitem{vaidyanathan} S. Vaidyanathan, D. Arbour, A. Mueller, S. Niekum, and D. Jensen. The curse of multiple mediators. Hidden interaction effects in activation patching. 2026. \href{https://arxiv.org/abs/2606.27510}{arXiv:2606.27510}.

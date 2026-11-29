@@ -1,0 +1,163 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{\texorpdfstring{Learning Silent Edits\\with Bounded-Support Queries}{Learning Silent Edits with Bounded-Support Queries}}
+\newcommand{\PaperShortTitle}{Learning Silent Edits with Bounded-Support Queries}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\geometry{top=20mm,bottom=18mm}
+\begin{document}
+\paperheading
+\begin{papersummary}
+An edit in a fixed affine feedforward graph is silent if its singleton response vanishes at the original input and readout. With \(h\) silent edits, the scalar response is determined by measurements of order at most \(h+2\). We show that the allowed edit magnitudes govern the total number of measurements at this order. Binary queries can require \(2^h\) exact evaluations in a signed graph family with only two visible edits. Graded queries on a finite rational grid admit a randomized \(O(n^2)\)-query algorithm, with success probability at least \(1-\epsilon\), while each measurement activates at most \(\min(n,h+2)\) edits. The algorithm finds contexts in which silent coordinates become visible and then recovers a triangular evaluator from conditional singleton and pair responses. A quadratic lower bound also holds for graded queries. For nonnegative response coefficients the same order of query count is achievable deterministically with binary inputs.
+\end{papersummary}
+
+\section{Scalar edit oracle}
+
+Let \(n\) independently editable scalar edges in a fixed affine acyclic graph be given in topological order. The input and scalar readout are fixed. Each coordinate \(z_i\) changes one edge occurrence. Denote the unknown response by \(F(z)\). The transfer expansion gives
+\begin{equation}
+ y_i=z_i\left(a_i+\sum_{j<i}K_{ij}y_j\right),\qquad
+ F(z)=F(0)+\sum_i b_i y_i .
+ \label{eq:response}
+\end{equation}
+Here \(a_i\) is the baseline input at the edge, \(b_i\) is the readout gain after the edge, and \(K_{ij}\) is the signed transfer from the head of edit \(j\) to the tail of edit \(i\). One realization of arbitrary such data has a tail and head per edit. Sources feed the tails, each edited edge contributes \(z_i\) between its tail and head, and earlier heads connect to later tails by the indicated transfers. The readout sums the head values with weights \(b_i\).
+
+The transfer sensitivity underlying~\eqref{eq:response} is classical. Crochiere and Oppenheim record the product formula for the derivative of one branch in equation (27) and the finite nonrecursive case in equation (33). Distinct branch derivatives insert the branches into an ordered transfer product. In a DAG the other insertion orders vanish. For an increasing support \(S=\{i_1,\ldots,i_r\}\), the coefficient of \(\prod_{i\in S}z_i\) in~\eqref{eq:response} is
+\begin{equation}
+ c(S)=a_{i_1}\,K_{i_2i_1}\cdots K_{i_ri_{r-1}}\,b_{i_r}.
+ \label{eq:coefficient}
+\end{equation}
+The earlier pairwise recovery paper shows how to use this expansion with unknown transfer gains. \cite{crochiere,first}
+
+An edit \(i\) is \emph{visible} if \(s_i=F(e_i)-F(0)=a_i b_i\ne0\). Let \(V\) be the visible set and \(Z\) the silent set, with \(h=|Z|\). An edit is \emph{relevant} if it occurs in a monomial with nonzero coefficient. A silent edit can be relevant. An exact query returns \(F(z)\) at a chosen \(z\), and its support is the set of nonzero coordinates. In the binary model, \(z\in\{0,1\}^n\). In the graded model, \(z\in[0,1]^n\). Recovery refers to determining the entire scalar response, including its values at arbitrary target magnitudes. Readout measurements are exact.
+
+\section{Binary measurements have an exponential obstruction}
+
+\begin{theorem}[Binary lower bound]\label{thm:binary}
+For each \(h\) there is a family with \(n=h+2\) edits, exactly \(h\) silent singletons, and known order, on which deterministic exact recovery can require \(2^h\) binary queries. A randomized learner with a worst-case budget of \(q\) binary queries has success probability at most \((q+1)/2^h\) on a uniformly chosen member of the needle family.
+\end{theorem}
+\begin{proof}
+The first and last edits are \(L\) and \(R\), and the \(h\) middle edits are silent. For each subset \(P\) of the middle edits, choose the scalar response
+\begin{equation}
+ F_P(z)=z_L+z_R+z_Lz_R
+           \prod_{i\in P}z_i\prod_{j\notin P,\ j\ne L,R}(1-z_j).
+ \label{eq:needle}
+\end{equation}
+To realize it, set \(a_L=b_L=a_R=b_R=1\) and the middle source and readout gains to zero. Allow a transfer \(j\to i\) exactly when no member of \(P\) lies strictly between \(j\) and \(i\). Give the transfer weight \(-1\) if its target is an optional middle edit and \(+1\) otherwise. Every contributing chain from \(L\) to \(R\) then contains all of \(P\) and any subset of optional edits. Equation~\eqref{eq:coefficient} gives~\eqref{eq:needle}, including the two endpoint singletons.
+
+On a binary input, \(F_P\) differs from the baseline \(F_0^{\rm lin}(z)=z_L+z_R\) exactly at the address having both endpoints on and precisely the middle set \(P\) on. A deterministic exact learner on the linear baseline must visit all these addresses to distinguish it from every \(F_P\). For a fixed random seed, on the baseline transcript at most \(q\) addresses can be queried. Among the remaining patterns the output on this transcript can identify at most one. Averaging over a uniform pattern and then over the learner's seed gives the stated probability bound.
+\end{proof}
+
+There is also a binary upper bound of \(2^h(1+|V|+\binom{|V|}{2})\) queries with support at most \(h+2\). Measure every subset using at most two visible edits. These values give the mixed coefficients on all such supports. For a larger number of visible edits, choose a visible interior \(j\) in the increasing sequence \(S\). Split at \(j\) into \(S_-\) and \(S_+\), both containing \(j\). Equation~\eqref{eq:coefficient} gives \(c(S)s_j=c(S_-)c(S_+)\), so recursion recovers the remaining coefficients. The support order lower bound from the earlier work also applies to graded queries. A chain on \(\min(n,h+2)\) edits can hide its entire product up to that order by switching one transfer. \cite{first}
+
+\section{Quadratic graded recovery}
+
+\begin{theorem}[Graded upper bound]\label{thm:graded}
+For an exact ordered scalar edit oracle and any \(0<\epsilon<1\), a randomized algorithm recovers \(F\) with probability at least \(1-\epsilon\) using \(O(n^2)\) queries in the unit box. Every query has support at most \(\min(n,h+2)\). The algorithm uses rational amplitudes on a finite grid of size polynomial in \(n\) and \(1/\epsilon\).
+\end{theorem}
+
+\subsection{Changing the reference point}
+
+The \(1+n\) baseline and singleton queries identify \(V,Z\). Choose a center \(z^\star\) with independent random positive coordinates on \(Z\) and zeros on \(V\). All observations are near this same center in the sense of using the same silent coordinates as a background. Translating the origin preserves~\eqref{eq:response}. To see this, write \(D_\star=\operatorname{diag}(z^\star)\), \(S=(I-D_\star K)^{-1}\), and let \(y^\star\) be the baseline emissions at \(z^\star\). For an increment \(w\), subtract the original equations at \(z^\star\) and define \(\eta=S^{-1}(y-y^\star)\). Then
+\[
+ \eta_i=w_i\left(\alpha_i+\sum_{j<i}L_{ij}\eta_j\right),
+ \qquad
+ F(z^\star+w)-F(z^\star)=\sum_i\beta_i\eta_i,
+\]
+where \(\alpha=a+K y^\star\), \(L=KS\) and \(\beta^\top=b^\top S\). The matrix \(L\) remains strictly triangular. These shifted gains serve as proof variables for the scalar-query learner.
+
+Take a fixed increment \(t=1/2\) when measuring local differences. Let \(\partial_i^\Box F(x)=(F(x+t e_i)-F(x))/t\) and let \(\partial_{ij}^\Box\) be the composition for distinct coordinates. By multiaffinity these agree with the corresponding partial derivatives at \(x\). Let \(C(T)=\sum_{i\in T}e_i\).
+
+\subsection{Finding contexts for relevant silent edits}
+
+For every relevant silent edit \(i\), choose an increasing nonzero chain through it from~\eqref{eq:coefficient}. Truncate the chain at the last visible edit before \(i\), if present, and at the first visible edit after \(i\), if present. The truncated chain still has a nonzero coefficient because a visible endpoint supplies both a nonzero baseline input and a nonzero readout gain. Thus the polynomial restricted to \(Z\) and those at most two visible edits depends on \(i\). Multiaffine interpolation on the anchor coordinates implies that some zero-one setting of the at most two visible edits preserves that dependence.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, vis/.style={draw=teal,rounded corners=2pt,fill=softteal,minimum width=18mm,minimum height=8mm},
+  hid/.style={circle,draw=ink,minimum size=7mm}]
+\node[vis] (start) at (0,0) {Visible};
+\node[hid] (one) at (2.4,0) {};
+\node[hid,fill=softrust] (mid) at (4.2,0) {\(i\)};
+\node[hid] (two) at (6,0) {};
+\node[vis] (end) at (8.4,0) {Visible};
+\draw[teal,-{Stealth}] (start)--(one);
+\draw[ink,-{Stealth}] (one)--(mid);
+\draw[ink,-{Stealth}] (mid)--(two);
+\draw[teal,-{Stealth}] (two)--(end);
+\node[align=center,below] at (4.2,-0.6) {Silent coordinates are varied together.\\At most two visible coordinates remain on.};
+\end{tikzpicture}
+\caption{Truncating a witnessing chain at the nearest visible edits keeps a nonzero coefficient. Either anchor can be absent.}
+\label{fig:context}
+\end{figure}
+
+Let \(N_V=1+|V|+\binom{|V|}{2}\). Visit each context \(T\subseteq V\) of size at most two. For the set \(U\) of silent edits that still lack a context, ask whether
+\[
+ F\left(z^\star+C(T)+\sum_{i\in U}\delta_i e_i\right)-F(z^\star+C(T))
+\]
+vanishes at independent random grid increments \(\delta_i\). If the test is positive, bisect \(U\) and test the two halves until the positive singletons are located. Cache the baseline for each context and remove a silent edit from future searches once it has a witness. This uses the binary splitting pattern of group testing, with an exact polynomial evaluation supplying the group test. \cite{hwang,schwartz}
+
+On a good center, every nonzero derivative polynomial \(\partial_i F(z+C(T))\) in the silent coordinates remains nonzero at \(z^\star\). A group test is then identically zero exactly when the group has no edit that responds in that context. A positive internal node of the splitting tree can be charged to a discovered leaf in that context. With \(d=\lceil\log_2\max(1,h)\rceil\), the search uses at most \(N_V+2hd\) group tests. We cap it there even if an unlucky center disrupts the predicate.
+
+If both activated visible probes lie before \(i\), the late gain is \(\beta_i\). If the empty and both singleton early contexts vanish, then \(\alpha_i=0\) and \(L_{i\ell}=0\) for either visible probe \(\ell\), using their nonzero \(\alpha_\ell\). The two-probe early gain then also vanishes. Hence a positive two-probe context on one side can be replaced by an empty or singleton context. The argument on the late side uses \(\beta_\ell\) in the same way. We thus choose \(P_i\subseteq V\) of size at most one before \(i\), and \(Q_i\subseteq V\) of size at most one after \(i\). For a visible edit take both contexts empty. For each kept edit the measured pivot is
+\[
+ s_i^\star=\partial_i^\Box F(z^\star+C(P_i)+C(Q_i))=\gamma_i \tau_i\ne0.
+\]
+Here \(\gamma_i\) is the input gain after the early probe and \(\tau_i\) the readout gain after the late probe.
+
+\subsection{Conditional reconstruction and query count}
+
+Define the measured readout, input and transfer by
+\begin{align*}
+ B_i &= \partial_i^\Box F(z^\star+C(P_i)),&
+ A_i &= \frac{\partial_i^\Box F(z^\star+C(Q_i))}{s_i^\star},\\
+ H_{ij} &=
+   \frac{\partial_{ij}^\Box F(z^\star+C(P_j)+C(Q_i))}{s_i^\star}
+   && (j<i).
+\end{align*}
+The single differences are \(\beta_i\gamma_i\) and \(\tau_i\alpha_i\), respectively. The pair difference has probes outside both edits, so it equals \(\tau_i L_{ij}\gamma_j\) by the chain rule. Therefore \(A_i=\alpha_i/\gamma_i\), \(B_i=\beta_i\gamma_i\), and \(H_{ij}=L_{ij}\gamma_j/\gamma_i\). Writing \(\xi_i=\eta_i/\gamma_i\) gives
+\begin{equation}
+ \xi_i=w_i\left(A_i+\sum_{j<i}H_{ij}\xi_j\right),\qquad
+ F(z^\star+w)=F(z^\star)+\sum_i B_i\xi_i .
+ \label{eq:recovered}
+\end{equation}
+On successful discovery, omitted coordinates are irrelevant and can be set to zero. This recurrence evaluates every target using quadratic arithmetic.
+
+The initial classification costs \(1+n\) queries, and the shifted baseline and visible pivots at most \(1+n\). Searching all contexts and refining their sides costs at most \(2N_V+2hd+6h\) queries. The normalized table uses at most \(4n+4\binom n2\) more. Thus
+\[
+ 2+6n+2N_V+2hd+6h+4\binom n2=O(n^2)
+\]
+is an upper bound, including any repeated settings before caching. Every group test changes only silent coordinates and at most two visible anchors. In measuring a mixed pair, each visible member of the pair uses empty own contexts. So the active visible edits and the external visible probes together number at most two. The remaining coordinates are among the \(h\) silent edits.
+
+For the success guarantee, use \(\Gamma=\{1/(4M),\ldots,M/(4M)\}\) for the center and group increments. No query leaves the unit box. Each nonzero derivative polynomial above has degree at most \(h\) in the silent coordinates. The event that any of the \(N_V h\) tested derivatives or \(|V|\) visible singleton polynomials is incorrectly zero at the center has probability at most \(h(N_V h+|V|)/M\) by the polynomial identity testing bound. Conditional on a good center and the past transcript, the next nonzero group test polynomial has degree at most \(h\) in its freshly sampled increments, so it vanishes with probability at most \(h/M\). A union bound over the capped tests proves Theorem~\ref{thm:graded} whenever \(M\ge h(N_V h+|V|+N_V+2hd)/\epsilon\). The case \(h=0\) uses the original pair exchange exactly. \cite{schwartz,first}
+
+\subsection{A quadratic lower bound for graded queries}
+
+Split the \(n\) edits into two banks of sizes \(\lfloor n/2\rfloor,\lceil n/2\rceil\). Set every source gain in the first bank and every readout gain in the second bank to 1. In the first bank use the readout gain to set each singleton to 0 or 1. In the second bank use the source gain. This realizes any visible set \(V\), including any prescribed number of silent edits. Only transfers from the first bank to the second vary. Then
+\[
+ F(z)=\sum_{i\in V} z_i+\sum_{i\text{ in first},\,j\text{ in second}}K_{ji}z_i z_j .
+\]
+The \(\lfloor n^2/4\rfloor\) coefficients are free real parameters, and each scalar measurement is one linear constraint after subtracting the singleton sum. Adaptive fixed settings after a transcript still leave a nontrivial affine space whenever fewer measurements have been taken. For randomized measurable strategies, put an independent Gaussian law on the coefficients. Conditional on the history the next linear measurement removes at most one dimension of the conditional Gaussian, so an exact guess has probability zero until at least that many measurements have been obtained. Thus the graded order of growth is sharp for every fixed silent set, even when the learner is given that set and can query at unrestricted magnitudes and supports.
+
+\begin{proposition}[Nonnegative coefficients]
+If the nonconstant coefficients of \(F\) are nonnegative, deterministic binary queries suffice for recovery in \(O(n^2)\) measurements with support at most \(\min(n,h+2)\).
+\end{proposition}
+\begin{proof}
+Turn on all silent coordinates in \(z^\star\). For any visible context \(T\), a relevant silent coordinate has positive partial derivative in that context exactly when some nonzero term of the restricted polynomial contains it. The group test now turns the chosen group off. It changes the response exactly when at least one term contains a group member, because all the contributing terms have the same sign. Use this test in the same search and use increments \(-1\) for silent coordinates and \(+1\) for visible coordinates in the conditional measurements, dividing by the corresponding increments. All visible singletons remain visible at the new center. The truncation, witness refinement, reconstruction and query count apply as above.
+\end{proof}
+
+\section{Exact checks and scope}
+
+The implementation verified 13,872 response predictions on 84 signed DAGs, including 17 cases with no visible singleton. A separate check realizes all 62 needle graphs with one to five silent edits and tests 1,364 binary addresses. On a 100-edit instance with 30 silent edits, the graded acquisition uses 5,483 scalar queries, each activating at most 32 edits, and agrees with 100 independent signed readbacks. The binary lower bound for this family is \(2^{30}=1{,}073{,}741{,}824\) in the worst case. The measured count is an instance result and counts only exact oracle evaluations. The deterministic binary procedure was also verified on 32 nonnegative DAGs. A deliberately degenerate one-point grid gives an explicit missed response, as allowed by the randomized analysis.
+
+Lean 4 checks the conditional singleton and pair identities, normalized recovery for arbitrary increments once the probes are available, and deterministic adaptive indistinguishability for the Boolean address family. The manuscript proves the graph realization, witness search, randomized lower bounds and finite-grid probability bound. The model assumes independent scalar occurrences in a fixed affine DAG, known order, and exact scalar reads. An application within a nonlinear network requires an affine region that contains the relevant queries. Small pivots affect numerical conditioning. \artifact{neural-circuits}.
+
+\begingroup
+\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{0pt}
+\bibitem{crochiere} R.\ E. Crochiere and A.\ V. Oppenheim. Analysis of linear digital networks. \emph{Proceedings of the IEEE}, 63(4), 581--595, 1975. \href{https://dsp-group.mit.edu/wp-content/uploads/2024/11/RCrochiere0475.pdf#page=7}{Section V, pp. 587--588}.
+\bibitem{first} C.\ C. Hsu and GPT-6.2 Sol. Pairwise recovery of joint edits in feedforward circuits. 2026. \href{https://github.com/easyvibecoding/math/blob/main/research/neural-circuits/paper.pdf}{Companion manuscript}.
+\bibitem{hwang} F.\ K. Hwang. A method for detecting all defective members in a population by group testing. \emph{JASA}, 1972. \href{https://doi.org/10.1080/01621459.1972.10481257}{Paper}.
+\bibitem{schwartz} J.\ T. Schwartz. Fast probabilistic algorithms for verification of polynomial identities. \emph{JACM}, 1980. \href{https://pages.cs.wisc.edu/~cs787-1/Schwartz1980.pdf}{Paper}.
+\end{thebibliography}
+\endgroup
+\end{document}

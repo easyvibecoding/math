@@ -50,5 +50,6 @@ compile_paper "$repo/research/path-solve" shared-scale-patches.tex shared-scale-
 compile_paper "$repo/research/path-solve" sparse-edits.tex sparse-edits
 compile_paper "$repo/research/neural-circuits" paper.tex neural-interventions
 compile_paper "$repo/research/neural-circuits" shared-edits.tex shared-interventions
+compile_paper "$repo/research/neural-circuits" silent-queries.tex silent-interventions
 
 echo "PDFs written to $output"

@@ -11,10 +11,24 @@ In a fixed affine feedforward graph, editing two weights can have a joint effect
 ## Mathematical results
 
 - The exact alternating difference for a set of edits is a product along their ordered chain. Shortest-path distances give the minimum observable edit count and the output span for an edit budget.
-- With a nonzero singleton response at every edit and a known topological order, singleton and pair responses determine the scalar response at every edit magnitude, including for sets of three or more edits. With $h$ silent singletons, measurements through order $h+2$ suffice, and examples attain that bound.
+- With a nonzero singleton response at every edit and a known topological order, singleton and pair responses determine the scalar response at every edit magnitude, including for sets of three or more edits. Among $n$ available edits with at most $h$ silent singletons, the sharp worst-case measurement order is $\min(n,h+2)$.
 - At a fixed-input attention head, the joint key–value effect factors into a routing change times a value change. Two value edits have zero local pair interaction. One key edit and two value edits have zero local third-order interaction. A nonlinear continuation can create both effects.
 
 Lean checks the recurrence-level chain identity, pair recovery, splitting a chain through a visible edit, and a counterexample with one silent edit. It also checks the attention product, its rank bound by the number of positions, the vanishing head triple and the exact output split. The paper derives the affine graph model and proves the shortest-path, span, worst-case measurement order, refined rank, and curvature statements.
+
+The ordered transfer product follows from classical sensitivity analysis. Crochiere and Oppenheim give the single-branch sensitivity in equation (27) and its exact finite nonrecursive form in equation (33). The identification results ask which unknown responses can be reconstructed from scalar output measurements. [1975 paper, pp. 587–588](https://dsp-group.mit.edu/wp-content/uploads/2024/11/RCrochiere0475.pdf#page=7)
+
+## Silent edits and measurement count
+
+Binary measurements can require $2^h$ queries for signed graphs. With graded amplitudes, randomized recovery uses $O(n^2)$ exact queries of support at most $\min(n,h+2)$. When response coefficients are nonnegative, deterministic binary recovery also uses $O(n^2)$ queries. One 100-edit example with 30 silent edits was recovered in 5,483 graded measurements, activating at most 32 edits at a time. The proof of the binary lower bound uses an address family with $2^{30}$ possible middle patterns. [Follow-up paper](silent-queries.pdf) · [Lean 4](SilentQueries.lean) · [Exact verification data](silent-query-verification.json)
+
+Lean checks the conditional reconstruction and the transcript argument for the deterministic binary lower bound. The manuscript proves the existence and discovery of the contexts and gives the randomized query bounds.
+
+```bash
+lake build SilentQueries
+python3 -B research/neural-circuits/verify_silent_queries.py \
+  | diff -u research/neural-circuits/silent-query-verification.json -
+```
 
 ## Released Transformer experiment
 

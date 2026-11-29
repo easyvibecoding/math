@@ -18,5 +18,6 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 bash "$repo/scripts/check-native.sh"
 python3 -B "$repo/research/neural-circuits/verify_neural_interventions.py" | diff -u "$repo/research/neural-circuits/verification.json" -
 python3 -B "$repo/research/neural-circuits/verify_shared_interventions.py" | diff -u "$repo/research/neural-circuits/shared-verification.json" -
+python3 -B "$repo/research/neural-circuits/verify_silent_queries.py" | diff -u "$repo/research/neural-circuits/silent-query-verification.json" -
 bash "$repo/scripts/check-sudoku.sh"
 bash "$repo/scripts/build-papers.sh" "$1"

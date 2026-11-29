@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "NeuralInterventions", "SharedInterventions"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "NeuralInterventions", "SharedInterventions", "SilentQueries"]
 
 [[require]]
 name = "mathlib"
@@ -78,5 +78,10 @@ leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "SharedInterventions"
+srcDir = "research/neural-circuits"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "SilentQueries"
 srcDir = "research/neural-circuits"
 leanOptions = { warningAsError = true }

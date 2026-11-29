@@ -3,7 +3,7 @@
 \newcommand{\PaperShortTitle}{Joint Weight Edits with Shared Parameters}
 \newcommand{\PaperDate}{November 30, 2026}
 \input{../paper-style.tex}
-\geometry{top=20mm,bottom=18mm}
+\geometry{top=19mm,bottom=17mm}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \begin{document}
 \paperheading
@@ -13,7 +13,7 @@ When one parameter controls several edge occurrences, visible singleton response
 
 \section{Ordered groups of tied edge occurrences}
 
-In a fixed affine feedforward graph, one edited edge emits an update proportional to its current input. The scalar version admits exact recovery from measured singletons and pairs when every singleton effect is nonzero and the edit order is known. \cite{first}
+In a fixed affine feedforward graph, one edited edge emits an update proportional to its current input. The corresponding finite nonrecursive transfer sensitivity is classical. The scalar version admits exact recovery from measured singletons and pairs when every singleton effect is nonzero and the edit order is known. \cite{crochiere,first}
 Sharing the edit amplitude across occurrences creates a vector of emissions. For example, a weight reused at two token positions can emit two different values under the same change. A chain coefficient then involves a matrix product rather than one scalar gain per transition.
 
 Consider \(m\) ordered interior edits, each acting on \(r\) channels. Within a group, all occurrences use the same amplitude \(z_i\) and there is no path between occurrences that would cause the same parameter to be applied twice on one path. There are \(r-1\) scalar early anchors and \(r-1\) scalar late anchors. Anchors in either bank are parallel, so a path can use at most one anchor from each bank. Fix the graph input and a scalar readout. Write \(\ell=(1,l_1,\ldots,l_{r-1})^\top\) and \(\rho=(1,r_1,\ldots,r_{r-1})^\top\) for the two anchor settings, where the leading ones encode the baseline. We use \(K_{ij}\) for the baseline transfer from the emissions of \(j\) to the input of \(i\), with \(K_{ij}=0\) for \(j\ge i\).
@@ -155,8 +155,10 @@ Lean 4 checks the context-matrix recurrence reconstruction, the support obstruct
 
 \begingroup
 \small
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{crochiere} R.\ E. Crochiere and A.\ V. Oppenheim. Analysis of linear digital networks. \emph{Proc.\ IEEE}, 1975. \href{https://dsp-group.mit.edu/wp-content/uploads/2024/11/RCrochiere0475.pdf#page=7}{Section V}.
 \bibitem{first} C.\ C. Hsu and GPT-6.2 Sol. Pairwise recovery of joint edits in feedforward circuits. 2026. \href{https://github.com/easyvibecoding/math/blob/4ea00c92afe1af3e017de6e3b47e7f371d246c6c/research/neural-circuits/paper.pdf}{Companion manuscript}.
 \bibitem{ttcross} I. Oseledets and E. Tyrtyshnikov. TT-cross approximation for multidimensional arrays. \emph{Linear Algebra and its Applications}, 2010. \href{https://doi.org/10.1016/j.laa.2009.07.024}{Paper}.
 \bibitem{balle} B. Balle and M. Mohri. Spectral learning of general weighted automata via constrained matrix completion. \emph{NeurIPS}, 2012. \href{https://papers.neurips.cc/paper_files/paper/2012/hash/700fdb2ba62d4554dc268c65add4b16e-Abstract.html}{Paper}.
