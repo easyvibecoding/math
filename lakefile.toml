@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits"]
 
 [[require]]
 name = "mathlib"
@@ -58,5 +58,10 @@ leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "PatchTemplates"
+srcDir = "research/path-solve"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "SparseEdits"
 srcDir = "research/path-solve"
 leanOptions = { warningAsError = true }

@@ -1,0 +1,33 @@
+{
+  "budgets": {
+    "seed": 320304,
+    "fixtures": 28,
+    "rational_solves": 1664,
+    "budget_spans": 192,
+    "hereditary_spans": 84,
+    "detection_thresholds": 28
+  },
+  "phase_transition": {
+    "star_sizes": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "one_edit_order": 1,
+    "all_pair_orders": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "star_reduction": {
+    "allowed_queries": 60,
+    "unlisted_pair_full": "1/2",
+    "unlisted_pair_reduced": "3/5",
+    "clique_four_residual_rank": 4
+  }
+}

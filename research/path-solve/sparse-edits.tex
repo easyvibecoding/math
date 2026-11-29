@@ -1,0 +1,188 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{Affine Realizations under Sparse Conductance Edits}
+\newcommand{\PaperShortTitle}{Affine Realizations under Sparse Edits}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\realsclass}{\exists\mathbb R}
+\begin{document}
+\paperheading
+\begin{papersummary}
+The span of voltage corrections produced by at most \(k\) independent rank-one edits is exactly the span of the edit columns within \(k-1\) steps of the directly excited edits in the baseline Gram graph. We then study the order of a single affine pencil that must answer all queries in such a family. With one collocated input and output, singleton queries always admit a realization of order at most two. When every edit couples directly to that port, matching every two-edit query requires order equal to the full edit rank, even for nonsymmetric pencils. On a grounded star the order jumps from one to the number of editable branches. If only prescribed pairs may be edited together, the minimal symmetric collocated order equals a positive semidefinite completion rank. Deciding whether order four suffices is \(\realsclass\)-complete, even on a grounded star with a separate edit for its center shunt.
+\end{papersummary}
+
+\section{Edit budgets and observed voltages}
+
+Let \(W=[w_1,\ldots,w_m]\) and \(M(z)=I+\sum_i z_i w_iw_i^\top\) for \(z\ge0\). For a physical grounded network with symmetric positive definite baseline \(K\) and edit incidence columns \(b_i\), take \(w_i=K^{-1/2}b_i\). Whiten the injection and observation vectors in the same way. The full correction for injection \(h\) is \(M(z)^{-1}h-h\). Its scalar observation at \(q\) is \(q^\top(M(z)^{-1}h-h)\). The edit graph has vertices \(1,\ldots,m\) and edges \(ij\) when \(i\ne j\) and \(w_i^\top w_j\ne0\). The root set \(R\) consists of edits with \(w_i^\top h\ne0\). Distances count edges and are infinite across disconnected components.
+
+\begin{theorem}[Response span under a support budget]\label{thm:budget}
+Let \(\mathcal F\) be a downward-closed family of permitted supports. Define \(T_{\mathcal F}\) as the union, over \(S\in\mathcal F\), of vertices reachable from \(R\cap S\) in the induced edit graph on \(S\). Then
+\[
+ \spn\{M(z)^{-1}h-h : z\ge0,\ \supp(z)\in\mathcal F\}
+   =\spn\{w_i:i\in T_{\mathcal F}\}.
+\]
+In particular, for \(\mathcal F=\{S:|S|\le k\}\) the right side consists of the columns with \(\dist(R,i)<k\). The equality also holds if each enabled edit uses one fixed positive increment.
+\end{theorem}
+
+\begin{proof}
+On a fixed support \(S\), the edit-column spans of its connected components are orthogonal to one another. On a component missed by \(R\), the source projects to zero. The response correction on that component is zero as well. This gives the upper inclusion.
+
+For any reached vertex \(j\) choose a shortest path from \(R\cap S\) to \(j\) inside \(S\). It is chordless and only its first vertex has nonzero source overlap. Write its columns as \(v_0,\ldots,v_\ell\). Use the assigned increments \(\delta_a>0\) on successive prefixes and let \(x_j\) be the solution with the first \(j\) edits enabled. The overlap \(v_0^\top x_0\) is nonzero. If \(v_j^\top x_j\ne0\), then \(v_j^\top x_{j+1}\ne0\) by uniqueness of the prefix equations. A zero overlap would force \(x_{j+1}=x_j\). Taking the inner product of the \(x_{j+1}\) equation with \(v_{j+1}\) gives
+\[
+ v_{j+1}^\top x_{j+1}
+ =-\delta_j(v_{j+1}^\top v_j)(v_j^\top x_{j+1})\ne0.
+\]
+The equation for \(x_{j+1}\) writes a nonzero multiple of \(v_j\) as \(h-x_{j+1}\) plus a combination of earlier columns. Induction puts every path column into the span of these corrections. Every prefix is permitted by downward closure. For a cardinality budget, a path of length below \(k\) has at most \(k\) vertices. Conversely, a shortest path within an active set of size at most \(k\) has length below \(k\).
+\end{proof}
+
+Let \(Q=\{i:q^\top w_i\ne0\}\). The span identity gives the smallest budget producing a nonzero scalar observation,
+\[
+ k_{\min}=1+\dist(R,Q).
+\]
+Indeed, a linear functional vanishes on all responses exactly when it vanishes on their span. In the disconnected or empty case the minimum is infinite. One can take the support \(S\) of a shortest \(R\)-to-\(Q\) path and use any positive edit magnitudes on it. On that path the input and observation overlaps are supported at its endpoints. The scalar correction uses the endpoint entry of the inverse of the positive definite tridiagonal matrix \(\operatorname{diag}(z_S)^{-1}+W_S^\top W_S\). The cofactor expansion expresses this entry as a sign times the product of the nonzero off-diagonals divided by the determinant. For positive edit costs, the corresponding minimum is the least sum of vertex costs on an \(R\)-to-\(Q\) path, including the endpoints. A minimum-cost path can be taken chordless with no other \(R\) or \(Q\) vertices, so the same argument applies.
+
+This span statement refines the earlier unrestricted path certificate by restricting each active support before forming its reached components. Path expansions for inverse entries were developed by Jones and West and by Giscard, Thwaite and Jaksch. The budget identifies which edit directions can occur in the span. The rest of the paper concerns the order of a common affine realization across the permitted supports. \cite{shared,jones,giscard}
+
+\section{One edit and two edits can require different orders}
+
+Now inject and read at the same port \(h\). Write \(F(z)=h^\top M(z)^{-1}h\), \(a_i=w_i^\top h\), and \(g_i=\|w_i\|^2\). A real affine realization of order \(d\) is
+\[
+ \phi(z)=\gamma+\ell^\top\Bigl(I_d+\sum_i z_i A_i\Bigr)^{-1}r.
+\]
+The pencil must be invertible at the origin and on the permitted nonnegative faces. The normalization to \(I_d\) absorbs any invertible constant matrix into its coefficients and input. A symmetric collocated realization uses symmetric \(A_i\) and \(\ell=r\). A constant response may have order zero.
+
+\begin{theorem}[The singleton order]\label{thm:one}
+For queries changing at most one parameter, the minimum order is zero if all \(a_i=0\). Otherwise it is one if \(a_i^2/g_i\) is the same for all \(i\) with \(a_i\ne0\), and two in every other case. Symmetric collocated models attain each minimum.
+\end{theorem}
+\begin{proof}
+On edit \(i\) alone the response is \(F(0)-t a_i^2/(1+t g_i)\). A one-state model on this axis is \(\gamma+\beta/(1+t A_i)\) with the same \(\gamma,\beta\) on every axis. For a nonconstant axis, the first two coefficients give \(\beta A_i=a_i^2\) and \(\beta A_i^2=a_i^2g_i\). Thus \(A_i=g_i\) and \(\beta=a_i^2/g_i\). A common value of \(\beta\) gives a one-state model, with \(A_i=0\) on the constant axes. For the two-state construction choose \(c=(\|h\|,0)\). By Cauchy--Schwarz there is a vector \(v_i\in\mathbb R^2\) with first coordinate \(a_i/\|h\|\) and squared norm \(g_i\). Use \(A_i=v_iv_i^\top\) and port \(c\). The singleton formula is preserved and \(c^\top c=F(0)\).
+\end{proof}
+
+\begin{theorem}[An order bound from all pairs]\label{thm:pairs}
+Any real affine realization exact for all nonnegative edits with at most two nonzero coordinates has order at least \(\rank W_R\), where \(R=\{i:a_i\ne0\}\). If \(R\) contains every nonzero edit column, the minimum is \(\rank W\).
+\end{theorem}
+\begin{proof}
+The quadratic term of the Taylor expansion at the origin is
+\[
+ h^\top\Bigl(\sum_i z_i w_iw_i^\top\Bigr)^2h
+ =\|W\operatorname{diag}(a)z\|^2.
+\]
+Every monomial of degree two survives on some one- or two-coordinate face. Exact equality on those faces gives equality of all quadratic coefficients by one- and two-variable polynomial identities. For the competing affine model the corresponding quadratic form is
+\[
+ \ell^\top \Bigl(\sum_i z_i A_i\Bigr)^2r=(Uz)^\top(Vz),\qquad
+ U_i=A_i^\top\ell,\quad V_i=A_i r.
+\]
+Here \(U,V\) have \(d\) rows. If \(Uz=0\), the equality of quadratic forms implies \(W\operatorname{diag}(a)z=0\). Kernel containment gives \(\rank W_R=\rank(W\operatorname{diag}(a))\le\rank U\le d\). For the upper bound when all nonzero columns belong to \(R\), project onto \(\spn(W)\). The common orthogonal complement contributes a fixed constant to the port response.
+\end{proof}
+
+This argument uses the positive quadratic form at a collocated port. Hessian-based size bounds also appear in determinantal complexity. Here the equality of that quadratic form is forced by sparse edit queries, and the kernel argument gives a sharp affine order in the stated case. \cite{yabe}
+
+For a grounded star with \(m\) editable branches take \(h=e_0\) and \(w_i=e_0-e_i\). Then \(a_i=1\), \(g_i=2\), and the independent columns have rank \(m\). Theorems~\ref{thm:one} and~\ref{thm:pairs} give orders \(1\) and \(m\). The one-edit pencil can use \(\phi(t)=\tfrac12+\tfrac{1}{2(1+2t)}\) on each axis. Requiring every pair forces full order even though each output is a scalar and each query mentions at most two edits.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  terminal/.style={circle,draw=teal,fill=softteal,inner sep=2pt,minimum size=6mm}]
+\node[terminal,draw=rust,fill=softrust] (h) at (0,0) {\(0\)};
+\foreach \n/\x/\y in {1/1.65/1.15,2/2.05/.40,3/2.05/-.40,4/1.65/-1.15}
+  {\node[terminal] (v\n) at (\x,\y) {\(\n\)};\draw[thick,teal] (h)--(v\n);}
+\node[anchor=east,align=right,text=ink] at (-.50,0) {Inject and\\read};
+\node[anchor=west,align=left,text=ink] at (3,0.8) {Allowed per query};
+\node[anchor=west,align=left,text=ink] at (6.15,0.8) {Minimum order};
+\draw[teal] (3,0.49)--(8.60,0.49);
+\node[anchor=west] at (3,0.17) {Only one branch};
+\node[anchor=west,text=teal,font=\bfseries] at (6.15,0.17) {1};
+\node[anchor=west] at (3,-0.42) {Any two branches};
+\node[anchor=west,text=rust,font=\bfseries] at (6.15,-0.42) {\(m\)};
+\end{tikzpicture}
+\caption{A grounded star illustrated with four editable branches. Each vertex has a fixed shunt to ground, omitted from the drawing.}
+\label{fig:star}
+\end{figure}
+
+\section{Prescribed pairs and positive semidefinite completion}
+
+Assume all \(a_i\ne0\) and the support family is downward closed and includes every singleton. Let \(E\) contain the pairs permitted together. Record the specified entries of a partial Gram matrix on the edit indices and an extra port index \(o\). Its specified entries are \(G_{ii}=w_i^\top w_i\), \(G_{ij}=w_i^\top w_j\) for \(ij\in E\), and \(G_{oi}=a_i\) for all \(i\). The entry \(G_{oo}\) is free because the model has constant feedthrough \(\gamma\).
+
+\begin{theorem}[Completion rank of a symmetric realization]\label{thm:completion}
+The minimum symmetric collocated order on the permitted supports is the minimum rank of a positive semidefinite completion of this partial matrix. The minimum is attained by rank-one positive semidefinite update matrices.
+\end{theorem}
+\begin{proof}
+Let \(c\) be the port of a candidate symmetric pencil. The linear coefficient condition gives \(c^\top A_i c=a_i^2\). Define \(v_i=A_i c/a_i\). Then \(c^\top v_i=a_i\). Its quadratic coefficients give
+\[
+ v_i^\top v_i=g_i,\qquad v_i^\top v_j=G_{ij}\quad(ij\in E),
+\]
+because \(c^\top A_iA_j c=(A_i c)^\top(A_j c)\). The vectors \(c,v_i\) form a completion in the candidate's dimension.
+
+For the converse, factor a completion of rank \(d\) as the Gram matrix of \(c,v_i\in\mathbb R^d\) and use \(A_i=v_iv_i^\top\). Use constant \(\gamma=F(0)-\|c\|^2\). For any permitted support \(S\), all pairs on \(S\) are specified. On its positive coordinates, the correction from baseline is
+\[
+ -a_S^\top\bigl(\operatorname{diag}(z_S)^{-1}+G_{SS}\bigr)^{-1}a_S .
+\]
+The update identity gives the same expression for the original and the constructed realizations. An empty support gives zero correction. Thus the construction covers every permitted query.
+\end{proof}
+
+In particular, first- and second-order data on the permitted singleton and pair faces suffice to build an exact symmetric collocated model whenever a model of that order matches those coefficients. The low-rank completion problem itself is established in the matrix completion literature. The equivalence here identifies which entries are determined by allowed conductance comparisons. \cite{completion}
+
+\section{Four-state realization is complete for the existential theory of the reals}
+
+The input consists of a rational grounded network, a collocated port, and a list of permitted pairs, with all singleton queries permitted. Ask whether a symmetric collocated pencil of order at most four answers these queries. By Theorem~\ref{thm:completion}, on the class with all \(a_i\ne0\) this is a system of quadratic feasibility constraints in real coordinates. The entries involving whitened vectors are rational products with \(K^{-1}\), so they are computable in polynomial time from the rational input. Here \(\realsclass\) denotes problems polynomial-time reducible to feasibility of polynomial equalities and inequalities over the reals.
+
+\begin{theorem}[A grounded-star reduction]\label{thm:hard}
+The order-four decision problem is \(\realsclass\)-complete with all \(a_i\ne0\), even for a grounded star with one independently editable center shunt and at most two changes per allowed query.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  chosen/.style={circle,draw=teal,fill=softteal,minimum size=7mm,inner sep=0pt}]
+\node[chosen,fill=softrust,draw=rust] (p) at (0,0) {\(0\)};
+\node[chosen] (a) at (1.0,.85) {\(1\)};
+\node[chosen] (b) at (2.0,0) {\(2\)};
+\node[chosen] (c) at (1.0,-.85) {\(3\)};
+\draw[teal] (p)--(a)--(b)--(c)--(p)--(b) (a)--(c);
+\node[align=center,ink] at (1,-1.45) {Anchor pairs};
+\foreach \i/\x/\y in {1/5.0/0,2/5.7/.85,3/6.75/.55,4/6.75/-.55,5/5.7/-.85}
+  \node[chosen] (g\i) at (\x,\y) {\(\i\)};
+\draw[teal] (g1)--(g2)--(g3)--(g4)--(g5)--(g1);
+\node[align=center,ink] at (5.95,-1.45) {Pairs from the input graph};
+\end{tikzpicture}
+\caption{The graph of allowed pairs. The four anchor edits form a clique. Pairs among the other branches are taken from the input graph, shown here as a five-cycle.}
+\label{fig:pair}
+\end{figure}
+
+\begin{proof}
+Let \(\Gamma\) be a simple graph. Its real orthogonality problem asks whether there are unit vectors \(u_i\in\mathbb R^3\) with \(u_i^\top u_j=0\) for each edge. This problem is \(\realsclass\)-hard by the graph reduction in Dawar and Shah, Proposition~6.7 and Lemma~6.6. Their constructed graphs have maximum clique size three. Unit vectors give rank-one projectors, and a clique of size three automatically gives an orthonormal basis. Their reduction from projective cross-product satisfiability therefore applies to these ordinary unit-vector constraints. \cite{dawar}
+
+Make a physical grounded star with port \(h=e_0\). Its edit columns are \(w_0=e_0\) for the center shunt and \(w_i=e_0-e_i\) for each leaf. All overlaps are \(1\). Include three dummy leaves. Permit every pair among the shunt and those three leaves. Among the other leaves permit exactly the pairs of \(\Gamma\). The star uses the identity reference before the editable branch additions. The input description has polynomial size and all coefficients are integers.
+
+In any completion of rank at most four, the four anchor vectors have their full original Gram matrix, which has rank four. Write \(p\) for the shunt vector and \(x_j\) for each dummy leaf. Then \(p,x_1-p,x_2-p,x_3-p\) are an orthonormal basis. The port vector has dot product \(1\) with each anchor. Its coordinates in this basis are \(1,0,0,0\), so it equals \(p\) and has norm \(1\) even with free feedthrough. For an ordinary leaf vector \(v_i\), the difference \(u_i=v_i-p\) lies in \(p^\perp\) and has norm \(1\). On every allowed ordinary pair,
+\[
+ (v_i-p)^\top(v_j-p)=1-1-1+1=0.
+\]
+Thus the residuals represent \(\Gamma\) in three dimensions.
+
+If \(\Gamma\) has the required unit vectors, place them in \(p^\perp\subset\mathbb R^4\), set \(v_i=p+u_i\), and take the dummy residuals to be any orthonormal basis of \(p^\perp\). These vectors meet every specified entry. The quadratic feasibility characterization proves membership in \(\realsclass\).
+\end{proof}
+
+The construction also works with branch reference conductance \(\tau>0\) and unit shunts. Take \(h=K^{-1/2}e_0\) and include \(h\) as the center shunt edit. Set \(\beta=(1+\tau)^{-1}\). The block inverse formula with the diagonal leaf block \((1+\tau)I\) gives \(w_i^\top h=\beta\|h\|^2\) and \((w_i-\beta h)^\top(w_j-\beta h)=\beta\,\mathbf 1_{i=j}\). Consequently the four anchor vectors still span a four-dimensional space and fix the candidate port. Subtracting \(\beta\) times the port and dividing by \(\sqrt\beta\) again gives the unit orthogonality constraints. A positive rational \(\tau\), for example \(1\), keeps the input rational.
+
+\clearpage
+\section{Verification}
+
+The Lean 4 module \file{SparseEdits.lean} proves the cardinality-budget span identity using the extended shortest-path distance of the edit graph, and proves the equivalent distance criterion for detecting a nonzero scalar change. It also proves the rank bound from pair moments for general pencils, extracts the required partial Gram entries from symmetric moments, and shows exact preservation of the response when those entries match. The star lemmas verify the port normalization by the anchors and the equivalence to unit orthogonality constraints in the remaining coordinates. The manuscript proves the hereditary and positive-cost extensions, the passage from exact response equality to Taylor coefficients, the singleton order formula, and the complexity reduction using the external hardness theorem.
+
+The rational verifier uses full-system elimination on 1,664 edit supports across 28 fixtures. It checks 192 cardinality-budget span identities, 84 hereditary support families, and 28 minimum detection thresholds. For each fixture it checks a fixed positive rational edit magnitude per column and all subsets, then compares the span and predicted detection threshold. On stars of sizes \(2,4,8,16,32\), it checks the singleton ratios and full pair Hessian ranks. A four-state construction for the five-cycle agrees with the original star on 60 tested allowed queries. Two leaves of the same colour give \(1/2\) and \(3/5\) in the original and reduced models when both are edited by one unit on an unlisted pair.
+
+Run \file{lake build SparseEdits} from the repository root and \file{python -B verify\_sparse\_edits.py} from the study directory. The verifier uses seed \(320304\) and exact fractions. The recorded run used Python 3.12 on macOS arm64. The repository's Ubuntu workflow reproduces the JSON, audits Lean dependencies, and rebuilds the paper. \artifact{path-solve}.
+
+\begin{thebibliography}{9}
+\bibitem{shared} C. C. Hsu and GPT-6.2 Sol. Exact conductance sweeps and affine state size. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/shared-scale-patches.pdf}{Companion manuscript}.
+\bibitem{jones} B. Jones and M. West. Covariance decomposition in undirected Gaussian graphical models. \emph{Biometrika} 92(4), 779--786, 2005. \href{https://www2.stat.duke.edu/~mw/MWextrapubs/Jones2005.pdf}{Author copy}.
+\bibitem{giscard} P.-L. Giscard, S. J. Thwaite and D. Jaksch. Evaluating matrix functions by resummations on graphs. \emph{SIAM J. Matrix Anal. Appl.} 34(2), 445--469, 2013. \href{https://arxiv.org/abs/1112.1588}{arXiv:1112.1588}.
+\bibitem{yabe} A. Yabe. Bi-polynomial rank and determinantal complexity. \href{https://arxiv.org/abs/1504.00151}{arXiv:1504.00151}, 2015.
+\bibitem{completion} M. Eisenberg-Nagy, M. Laurent and A. Varvitsiotis. Complexity of the positive semidefinite matrix completion problem with a rank constraint. \href{https://arxiv.org/abs/1203.6602}{arXiv:1203.6602}.
+\bibitem{dawar} A. Dawar and N. Shah. Complexity of satisfiability in Kochen--Specker partial Boolean algebras. \emph{LICS}, 2026, 37:1--37:25. \href{https://doi.org/10.4230/LIPIcs.LICS.2026.37}{DOI}.
+\end{thebibliography}
+\end{document}
