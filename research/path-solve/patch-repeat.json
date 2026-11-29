@@ -1,0 +1,342 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.8",
+  "numpy": "2.2.6",
+  "scipy": "1.16.1",
+  "timing_passes": 3,
+  "thread_settings": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "datasets": {
+    "ibmpg2": {
+      "positive_resistor_records": 208325,
+      "zero_resistors_omitted": 0,
+      "vertices": 127235,
+      "edges": 208325,
+      "patch_interior": 480,
+      "patch_vertices_degree_at_least_three": 437,
+      "registered_boundary": 67,
+      "editable_edges": 809,
+      "cached_edge_candidates": 768,
+      "uniform_ground": 0.07812499999999999,
+      "seed": 84241,
+      "scenarios_per_batch_size": 12,
+      "cholmod_version": "5.3.1",
+      "patch_setup_s": 0.7264427920000001,
+      "additional_local_update_setup_s": 0.000713334,
+      "additional_woodbury_setup_s": 0.01238475,
+      "full_update_setup_s": 0.309551625,
+      "woodbury_cache_bytes": 4950144,
+      "rows": [
+        {
+          "edits": 1,
+          "p50_us": {
+            "patch_refactor": 180.7705,
+            "patch_cholmod_update": 30.771,
+            "prepared_woodbury": 30.125,
+            "full_cholmod_update": 9641.5415
+          },
+          "p95_us": {
+            "patch_refactor": 261.94775,
+            "patch_cholmod_update": 72.104,
+            "prepared_woodbury": 130.19825,
+            "full_cholmod_update": 11089.98925
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 1.0824674490095276e-15,
+            "prepared_woodbury": 1.887379141862766e-15,
+            "full_cholmod_update": 2.1649348980190553e-15
+          },
+          "fresh_full_factor_scaled_error": 1.3322676295501878e-15
+        },
+        {
+          "edits": 16,
+          "p50_us": {
+            "patch_refactor": 185.791,
+            "patch_cholmod_update": 53.4165,
+            "prepared_woodbury": 46.021,
+            "full_cholmod_update": 11111.521
+          },
+          "p95_us": {
+            "patch_refactor": 270.83349999999996,
+            "patch_cholmod_update": 87.21875,
+            "prepared_woodbury": 160.0625,
+            "full_cholmod_update": 12362.832999999999
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 7.771561172376096e-16,
+            "prepared_woodbury": 1.6375789613221059e-15,
+            "full_cholmod_update": 1.7208456881689926e-15
+          },
+          "fresh_full_factor_scaled_error": 3.191891195797325e-16
+        },
+        {
+          "edits": 64,
+          "p50_us": {
+            "patch_refactor": 177.959,
+            "patch_cholmod_update": 119.604,
+            "prepared_woodbury": 118.896,
+            "full_cholmod_update": 16598.4165
+          },
+          "p95_us": {
+            "patch_refactor": 282.20849999999996,
+            "patch_cholmod_update": 152.552,
+            "prepared_woodbury": 225.29225,
+            "full_cholmod_update": 17175.66725
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 1.7208456881689926e-15,
+            "prepared_woodbury": 1.942890293094024e-15,
+            "full_cholmod_update": 2.1094237467877974e-15
+          },
+          "fresh_full_factor_scaled_error": 2.0539125955565396e-15
+        },
+        {
+          "edits": 128,
+          "p50_us": {
+            "patch_refactor": 186.04149999999998,
+            "patch_cholmod_update": 211.292,
+            "prepared_woodbury": 349.0005,
+            "full_cholmod_update": 24054.833
+          },
+          "p95_us": {
+            "patch_refactor": 282.4685,
+            "patch_cholmod_update": 257.79125,
+            "prepared_woodbury": 478.24975,
+            "full_cholmod_update": 24917.48925
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 1.609823385706477e-15,
+            "prepared_woodbury": 1.7486012637846216e-15,
+            "full_cholmod_update": 3.0531133177191805e-15
+          },
+          "fresh_full_factor_scaled_error": 2.942091015256665e-15
+        },
+        {
+          "edits": 256,
+          "p50_us": {
+            "patch_refactor": 178.2295,
+            "patch_cholmod_update": 379.5,
+            "prepared_woodbury": 1491.6875,
+            "full_cholmod_update": 39131.3125
+          },
+          "p95_us": {
+            "patch_refactor": 256.969,
+            "patch_cholmod_update": 423.854,
+            "prepared_woodbury": 1764.68775,
+            "full_cholmod_update": 39973.87475
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 5.384581669432009e-15,
+            "prepared_woodbury": 5.162537064506978e-15,
+            "full_cholmod_update": 5.717648576819556e-15
+          },
+          "fresh_full_factor_scaled_error": 3.58046925441613e-15
+        },
+        {
+          "edits": 512,
+          "p50_us": {
+            "patch_refactor": 178.29149999999998,
+            "patch_cholmod_update": 731.187,
+            "prepared_woodbury": 7421.708500000001,
+            "full_cholmod_update": 69433.813
+          },
+          "p95_us": {
+            "patch_refactor": 251.96875,
+            "patch_cholmod_update": 807.25025,
+            "prepared_woodbury": 8022.708500000001,
+            "full_cholmod_update": 70509.73975000001
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 2.858499552609804e-14,
+            "prepared_woodbury": 1.940441302136582e-14,
+            "full_cholmod_update": 5.633539264267497e-15
+          },
+          "fresh_full_factor_scaled_error": 4.0245584642661925e-16
+        },
+        {
+          "edits": 768,
+          "p50_us": {
+            "patch_refactor": 171.5625,
+            "patch_cholmod_update": 1011.9585,
+            "prepared_woodbury": 12998.833,
+            "full_cholmod_update": 93718.60399999999
+          },
+          "p95_us": {
+            "patch_refactor": 267.584,
+            "patch_cholmod_update": 1174.969,
+            "prepared_woodbury": 13955.43775,
+            "full_cholmod_update": 100530.802
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 1.2150003225741557e-14,
+            "prepared_woodbury": 3.184952301893418e-15,
+            "full_cholmod_update": 1.231653667943533e-14
+          },
+          "fresh_full_factor_scaled_error": 3.164135620181696e-15
+        }
+      ]
+    },
+    "belgium_osm": {
+      "vertices": 1441295,
+      "edges": 1549970,
+      "patch_interior": 480,
+      "patch_vertices_degree_at_least_three": 255,
+      "registered_boundary": 75,
+      "editable_edges": 708,
+      "cached_edge_candidates": 708,
+      "uniform_ground": 0.015,
+      "seed": 84241,
+      "scenarios_per_batch_size": 12,
+      "cholmod_version": "5.3.1",
+      "patch_setup_s": 2.291679792,
+      "additional_local_update_setup_s": 0.0006932500000000001,
+      "additional_woodbury_setup_s": 0.007222834,
+      "full_update_setup_s": 0.47223508300000006,
+      "woodbury_cache_bytes": 4224384,
+      "rows": [
+        {
+          "edits": 1,
+          "p50_us": {
+            "patch_refactor": 139.89600000000002,
+            "patch_cholmod_update": 25.4165,
+            "prepared_woodbury": 27.9375,
+            "full_cholmod_update": 19850.186999999998
+          },
+          "p95_us": {
+            "patch_refactor": 212.98975000000002,
+            "patch_cholmod_update": 94.1875,
+            "prepared_woodbury": 117.7915,
+            "full_cholmod_update": 21204.25025
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 1.3706723186251738e-15,
+            "prepared_woodbury": 1.4685774842412578e-15,
+            "full_cholmod_update": 4.884981308350689e-15
+          },
+          "fresh_full_factor_scaled_error": 3.267625763614402e-15
+        },
+        {
+          "edits": 16,
+          "p50_us": {
+            "patch_refactor": 133.6875,
+            "patch_cholmod_update": 47.9165,
+            "prepared_woodbury": 37.896,
+            "full_cholmod_update": 20009.4375
+          },
+          "p95_us": {
+            "patch_refactor": 212.2605,
+            "patch_cholmod_update": 125.53125,
+            "prepared_woodbury": 109.9165,
+            "full_cholmod_update": 21471.8125
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 1.4400662743886737e-15,
+            "prepared_woodbury": 1.1102230246251565e-15,
+            "full_cholmod_update": 2.6645352591003757e-15
+          },
+          "fresh_full_factor_scaled_error": 1.0019161859267686e-15
+        },
+        {
+          "edits": 64,
+          "p50_us": {
+            "patch_refactor": 140.5,
+            "patch_cholmod_update": 114.4375,
+            "prepared_woodbury": 113.479,
+            "full_cholmod_update": 21490.875
+          },
+          "p95_us": {
+            "patch_refactor": 211.66675,
+            "patch_cholmod_update": 219.81275,
+            "prepared_woodbury": 223.406,
+            "full_cholmod_update": 22642.979
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 2.9976021664879227e-15,
+            "prepared_woodbury": 2.4424906541753444e-15,
+            "full_cholmod_update": 5.551115123125783e-15
+          },
+          "fresh_full_factor_scaled_error": 1.6611067180031366e-15
+        },
+        {
+          "edits": 128,
+          "p50_us": {
+            "patch_refactor": 140.04149999999998,
+            "patch_cholmod_update": 203.79149999999998,
+            "prepared_woodbury": 352.02099999999996,
+            "full_cholmod_update": 21413.875
+          },
+          "p95_us": {
+            "patch_refactor": 216.677,
+            "patch_cholmod_update": 457.8755,
+            "prepared_woodbury": 478.68775,
+            "full_cholmod_update": 22416.9685
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 2.4424906541753444e-15,
+            "prepared_woodbury": 1.5872397457701156e-15,
+            "full_cholmod_update": 5.668713377750413e-15
+          },
+          "fresh_full_factor_scaled_error": 6.539584156433171e-16
+        },
+        {
+          "edits": 256,
+          "p50_us": {
+            "patch_refactor": 135.0625,
+            "patch_cholmod_update": 380.333,
+            "prepared_woodbury": 1491.7710000000002,
+            "full_cholmod_update": 23330.5415
+          },
+          "p95_us": {
+            "patch_refactor": 211.562,
+            "patch_cholmod_update": 540.7295,
+            "prepared_woodbury": 1752.53125,
+            "full_cholmod_update": 24699.9165
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 2.6645352591003757e-15,
+            "prepared_woodbury": 2.11296198366365e-15,
+            "full_cholmod_update": 3.774758283725532e-15
+          },
+          "fresh_full_factor_scaled_error": 1.1830377796188258e-15
+        },
+        {
+          "edits": 512,
+          "p50_us": {
+            "patch_refactor": 143.45850000000002,
+            "patch_cholmod_update": 734.979,
+            "prepared_woodbury": 6594.271000000001,
+            "full_cholmod_update": 24851.3335
+          },
+          "p95_us": {
+            "patch_refactor": 209.77100000000002,
+            "patch_cholmod_update": 1018.9789999999999,
+            "prepared_woodbury": 7173.8125,
+            "full_cholmod_update": 26495.98925
+          },
+          "scaled_error_vs_patch": {
+            "patch_refactor": 0.0,
+            "patch_cholmod_update": 5.546983700460753e-15,
+            "prepared_woodbury": 5.8936701817395505e-15,
+            "full_cholmod_update": 1.245750701327764e-14
+          },
+          "fresh_full_factor_scaled_error": 1.468860505305911e-14
+        }
+      ]
+    }
+  }
+}

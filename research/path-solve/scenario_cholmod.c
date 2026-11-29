@@ -154,3 +154,16 @@ int cs_solve_prepared(ScenarioFactor *state, int ns, const int *sources, const d
     cholmod_free_dense(&solution, &state->common);
     return 1;
 }
+
+/* Reuse the symbolic pattern and replace every numeric entry of the factor. */
+int cs_refactor_prepared(ScenarioFactor *state, int *p, int *i, double *x)
+{
+    int n = state->n;
+    cholmod_sparse matrix = {
+        .nrow = n, .ncol = n, .nzmax = p[n], .p = p, .i = i, .x = x,
+        .stype = -1, .itype = CHOLMOD_INT, .xtype = CHOLMOD_REAL,
+        .dtype = CHOLMOD_DOUBLE, .sorted = 1, .packed = 1,
+    };
+    return cholmod_factorize(&matrix, state->baseline, &state->common)
+        && state->baseline->minor == (size_t)n;
+}

@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{Exact Conductance Scenarios in Branching Network Patches}
+\newcommand{\PaperShortTitle}{Voltage Solves in Branching Patches}
+\input{../paper-style.tex}
+\input{patch-report.tex}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\paperheading
+\begin{papersummary}
+For repeated conductance edits in grounded resistor networks, we characterize the smallest fixed space containing all observable voltage corrections. Its generic dimension is the rank of the baseline transfer from edit edges to observed nodes. Two contracted graphic matroids identify that dimension before numerical factorization. We also give and benchmark an exact solver for branching editable patches, which reuses a permanently eliminated exterior and refactors only a small system. On the IBM PG2 resistor topology, a 480-interior-vertex patch contains 437 vertices of degree at least three. At 768 conductance changes, the prototype takes \IBMTime{} microseconds per scenario, \IBMLocalSpeed{}\(\times\) faster than CHOLMOD updates even after giving the latter the same condensed network. Sparse batches favor the prepared update. A Belgian topology supplies a million-vertex test of the same method.
+\end{papersummary}
+
+\section{A fixed space for finite conductance changes}
+
+Let \(K\) be the grounded symmetric positive definite Laplacian of an undirected resistor network. For example, positive shunts at every vertex ensure positive definiteness even after edge closures. Let \(E\) contain the coordinate vectors at the requested ports and let \(B\) contain the oriented incidence vectors of all candidate edit edges, with the ground row omitted. A scenario changes \(K\) to
+\[
+ \widehat K=K+BDB^\top ,
+\]
+where \(D\) is diagonal and can include zero, positive or negative entries. A scenario is feasible when \(\widehat K\) is positive definite. The port impedance is \(Z=E^\top K^{-1}E\). It maps currents injected at the ports to the observed port voltages. Define the baseline transfer \(T=E^\top K^{-1}B\).
+
+\begin{theorem}[Minimal response space]\label{thm:response}
+For every feasible scenario, the range of
+\(\widehat Z-Z\) lies in \(\operatorname{range}(T)\). Some feasible scenario attains this entire range. Hence the minimum dimension of a fixed subspace containing all port voltage corrections for currents at those same ports is \(\rank(T)\).
+\end{theorem}
+
+\begin{proof}
+The resolvent identity gives
+\[
+ Z-\widehat Z
+ =E^\top K^{-1}(\widehat K-K)\widehat K^{-1}E
+ =T\,D\,B^\top\widehat K^{-1}E.
+\]
+For tightness, choose a strictly positive increment on every candidate edge. Then
+\[
+ Z-\widehat Z=T\,(D^{-1}+B^\top K^{-1}B)^{-1} T^\top.
+\]
+The middle matrix is positive definite. Its invertible square-root factor gives a Gram matrix of rank \(\rank(T)\), establishing equality of the ranges in this case. The first identity also covers zero increments and complete closures when the revised system stays positive definite.
+\end{proof}
+
+A balanced example clarifies two dependencies. In a grounded triangle with one observation node and two symmetric arms, the bridge between the arms sees zero voltage under observation-port excitation. The actual transfer rank for that candidate edge is zero, while its generic rank is one. Mixed signs can also cancel a finite response change even when the baseline transfer is nonzero. Take one port joined by two unit-conductance edges to two leaves with unit shunts. The two leaf branches contribute \(1/2+1/2\) to the port admittance. Changing their conductances to \(3\) and \(1/3\) gives \(3/4+1/4\), exactly the same admittance. The fixed-space bound remains valid. Rank-one Schur perturbation formulas and their electrical interpretation are classical. \cite{kron}
+
+\section{Computing the generic dimension from topology}
+
+Adjoin the ground vertex \(0\), and let \(G_0=(V_0,\mathcal E)\) be the connected base network on \(n+1\) vertices with an independent positive conductance \(c_e\) on each base edge, including the ground shunts. The reduced incidence columns are \(a_e\), so \(K=\sum_e c_ea_ea_e^\top\). Let \(F\) be the candidate edit edges and \(Q=\{0v:v\text{ a port}\}\) be the port edges. Virtual edges in \(F,Q\) are permitted. We use generic to mean outside the zeros of a nonzero polynomial in the independent baseline conductances.
+
+\begin{theorem}[Common spanning forest formula]\label{thm:forest}
+Let \(j_*\) be the fewest base edges in a set \(J\subseteq\mathcal E\) for which both \(J\cup F\) and \(J\cup Q\) connect \(V_0\). Then the generic rank of \(T\) is \(n-j_*\), and every positive assignment has rank at most \(n-j_*\). A minimizing \(J\) is a forest. If \(r_F\) and \(r_Q\) are the graphic ranks of \(F\) and \(Q\), and \(s\) is the largest common independent set size in the graphic matroids of the two contracted base graphs \(G_0/F\) and \(G_0/Q\), then
+\[
+ n-j_*=r_F+r_Q-n+s .
+\]
+Thus a graphic-matroid intersection determines the optimal generic interface dimension.
+Writing \(c(F_0)\) for the number of connected components on \(V_0\) with edges \(F_0\), its dual formula is
+\[
+ n-j_* = n+2 - \max_{U\subseteq\mathcal E}\{c(U\cup F)+c((\mathcal E\setminus U)\cup Q)\}.
+\]
+A common spanning forest and an edge partition can therefore certify matching lower and upper bounds.
+\end{theorem}
+
+\begin{proof}
+Choose \(k\) candidate columns \(F'\subseteq F\) and \(k\) row ports \(Q'\subseteq Q\), with reduced incidence matrices \(B',E'\). Each ground port edge is oriented so that its incidence column is the corresponding coordinate vector. Let \(A_J\) contain the reduced incidence columns of a base edge set \(J\), in a fixed order. Take the coefficient of \(\prod_{i=1}^k y_i\) in
+\[
+ \det\!\left(K+B'\operatorname{diag}(y)(E')^\top\right).
+\]
+By the determinant identity for a low-rank update, this coefficient is
+\(\det(K)\det((E')^\top K^{-1}B')\). Factor the updated matrix as
+\([A,B']\operatorname{diag}(c,y)[A,E']^\top\). Cauchy--Binet gives the same coefficient as
+\begin{equation}\label{eq:coeff}
+ \sum_{\substack{J\subseteq\mathcal E\\|J|=n-k}}
+ \left(\prod_{e\in J}c_e\right)
+ \det[A_J,B']\,\det[A_J,E'] .
+\end{equation}
+The two determinants are each \(0\), \(1\), or \(-1\). They are nonzero exactly when the corresponding \(n\) edges form a spanning tree. Copies of an edge are treated as separate incidence columns, and a repeated column cannot occur in a nonzero determinant. Distinct \(J\) give distinct monomials, so a nonzero coefficient cannot cancel. A \(k\)-minor is generically nonzero exactly when its two sets of selected edges can both extend the same base forest of size \(n-k\) to a tree.
+
+Any minimizing \(J\) spanning after both contractions is a forest, since an edge of a cycle can be removed while retaining connectivity in both unions. For such a forest, choose \(F'\) and \(Q'\) to complete it to a tree. This witnesses rank \(n-j_*\). Conversely every witness in \eqref{eq:coeff} is a spanning set after both contractions and has size at least \(j_*\). Minors above this rank vanish identically. For a fixed positive assignment special cancellations may lower the rank.
+
+The minimum size of a set spanning both contracted graphic matroids equals the minimum size of the union of a basis in each. Each common independent set extends to a basis of each, and a basis intersection is common independent. Therefore the minimum union has size \((n-r_F)+(n-r_Q)-s\). Substituting yields the first formula. Edmonds's matroid intersection theorem gives \(s=\min_U(r_{G_0/F}(U)+r_{G_0/Q}(\mathcal E\setminus U))\). In each contracted graph, the rank of a base edge subset is the number of quotient vertices minus its number of connected components. Substitution gives the dual formula. In the augmentation algorithm, the complement of the vertices reachable in the final exchange graph supplies the edit side \(U\). \cite{edmonds}
+\end{proof}
+
+Equation~\eqref{eq:coeff} uses classical matrix-tree and transfer-current ideas. All-minor constructions for the electrical response and recent quotient-incidence formulas for superport networks also use forest witnesses. Here the two additional edge sets encode the candidate interventions and the observation ports, and the conclusion is the minimum space needed for a family of finite changes. The implementation includes a graphic intersection oracle and checks its certificate against exhaustive common spanning sets. \cite{chaiken,burton,newton}
+
+\section{An exact branching-patch solver}
+
+Let \(I\) be the registered interior of an editable patch. It may have an arbitrary induced topology. All incident edges are editable, so let \(P\) be their outside endpoints together with any extra exterior current or observation sites registered by the application. No edited edge reaches an eliminated vertex. Remove the editable edges and \(I\) from the exterior model and Schur-condense the fixed exterior onto \(P\) once. The exterior supplies a fixed block \(\Lambda_{\rm ext}\) on \(P\). The revised system is solved on \(I\cup P\) using its original editable edges at their new absolute conductances, the physical shunts at \(I\), and the fixed block on \(P\). The physical grounds at \(P\) are already included in \(\Lambda_{\rm ext}\).
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},
+  strong/.style={circle,inner sep=2.1pt,fill=teal},
+  leaf/.style={circle,inner sep=1.8pt,fill=rust}]
+\draw[fill=softteal,draw=teal,rounded corners] (-.45,-1.35) rectangle (4.65,1.45);
+\node[anchor=south,teal] at (2.1,1.05) {Editable branching patch \(I\)};
+\foreach \x/\y/\n in {.5/.25/a,1.55/.64/b,1.65/-.47/c,2.75/.21/d,3.75/.66/e,3.8/-.62/f}
+ \node[leaf] (\n) at (\x,\y) {};
+\foreach \x/\y/\n in {-.45/-.24/p,4.65/.65/q,4.65/-.62/r}
+ \node[strong] (\n) at (\x,\y) {};
+\draw[rust,thick] (p)--(a)--(b)--(d)--(e)--(q) (a)--(c)--(f)--(r) (d)--(c) (e)--(f);
+\draw[fill=faint,draw=ink,rounded corners] (5.6,-1.2) rectangle (9.5,1.2);
+\node[align=center,ink] at (7.55,0) {Fixed exterior\\condensed once as \(\Lambda_{\rm ext}\)};
+\draw[teal,thick] (q)--(5.6,.6) (r)--(5.6,-.6);
+\draw[teal,thick] (p) to[out=-100,in=-95] (7.6,-1.2);
+\end{tikzpicture}
+
+{\small Both injection and observation sites may be anywhere in the patch.}
+\end{center}
+
+To see exactness, let \(D_{\rm ext}\) act on the eliminated exterior. Its right-hand side is zero, since \(P\) retains the external sites that can receive currents. Those eliminated voltages equal \(-D_{\rm ext}^{-1}Cx\) as a function of the retained voltages \(x\). Substitution gives the same condensed system for every scenario. The prototype uses a constant sparse pattern, assigning absolute conductances and reusing the symbolic part of a CHOLMOD factorization. Setting an edge to zero leaves its pattern slot in the matrix. Thus the cost of a patch refactor depends on the patch and the fill at its ports rather than the number of edited edges in a batch. A large patch or a large separating boundary increases both setup and per-query costs. This implementation is the exact fixed-exterior case of regional elimination, while work on dynamic resistance maintains approximate Schur complements on wider graph classes. \cite{goranci,hager}
+
+\section{Real topologies and crossovers}
+
+The public IBM PG2 resistor netlist supplies the positive-resistor subgraph. The Luxembourg and Belgium inputs are the original DIMACS10 road topologies, each edge assigned a unit conductance. All graphs get a uniform positive shunt equal to 0.015 times their median base conductance. We choose 480 interior vertices in breadth-first order from a maximum-degree vertex of the largest component. The setup registers all incident edges. In each repeatable scenario, four current sites and eight output sites are selected from a fixed pool of 36 positions in \(I\cup P\), and edits are sampled without replacement from at most 768 registered candidate edges. The new values are \(0\), \(0.35\), \(1.75\), or \(3\) times baseline. Currents and edits are synthetic. \cite{ibm,lux,bel}
+
+The competitors are native CHOLMOD updates on the full network, native CHOLMOD updates on the same precondensed patch, and patch-local Woodbury with the candidate edge covariance and cross responses already cached. Both update competitors copy a prepared factor for each independent scenario. The patch refactor uses revised absolute values and numeric factorization with the same symbolic pattern. Timings include the solve and exclude the common scenario packing. Setup and extra cache costs are recorded separately. A fresh full-system refactor checks a scenario from every row. The main experiment uses 24 scenarios at every batch size and three timing passes, followed by a separate 12-scenario seed.
+
+\PatchTimingTable
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\PatchPlot\par\smallskip
+{\small IBM PG2 shows a crossover from sparse updates to patch refactorization as the batch grows.}
+\end{minipage}
+\end{center}
+
+\PatchSummary
+
+The rank verifier checks the graph certificate against brute force on 36 small networks and checks 144 grounded rational assignments and coherent changes. A second verifier uses full rational elimination for arbitrary signed changes and closures in a branching patch. Lean 4 proves preservation of the block equations under static exterior elimination, the fixed-space factorization and rank equality for a strictly positive middle quadratic form. It also checks the noncancellation of a witnessed coefficient among distinct monomials. The graphical identification of the coefficients and the two-matroid optimization are given in the proof of Theorem~\ref{thm:forest}. \artifact{path-solve}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{kron} F. Dörfler and F. Bullo. Kron reduction of graphs with applications to electrical networks. \href{https://arxiv.org/abs/1102.2950}{arXiv:1102.2950}.
+\bibitem{edmonds} J. Edmonds. Matroid intersection. \emph{Annals of Discrete Mathematics} 4, 39--49, 1979. \href{https://www.sciencedirect.com/science/article/pii/S0167506008708173}{Publisher}.
+\bibitem{chaiken} S. Chaiken. A combinatorial proof of the all minors matrix tree theorem. \emph{SIAM Journal on Algebraic and Discrete Methods} 3, 319--329, 1982. \href{https://doi.org/10.1137/0603033}{DOI}.
+\bibitem{burton} R. Burton and R. Pemantle. Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances. \href{https://arxiv.org/abs/math/0404048}{arXiv:math/0404048}.
+\bibitem{newton} T. Newton. All-minors matrix-tree theory for superport networks. \href{https://arxiv.org/abs/2609.01672}{arXiv:2609.01672}, 2026.
+\bibitem{goranci} G. Goranci, M. Henzinger and P. Peng. Dynamic effective resistances and approximate Schur complement on separable graphs. \href{https://doi.org/10.4230/LIPIcs.ESA.2018.40}{ESA 2018}.
+\bibitem{hager} T. A. Davis and W. W. Hager. Multiple-rank modifications of a sparse Cholesky factorization. \emph{SIAM Journal on Matrix Analysis and Applications} 22, 997--1013, 2001. \href{https://people.clas.ufl.edu/hager/files/multirank.pdf}{Author copy}.
+\bibitem{ibm} S. R. Nassif. Power grid analysis benchmarks. \emph{ASP-DAC}, 2008. \href{https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html}{IBM public data}.
+\bibitem{lux} SuiteSparse Matrix Collection. \href{https://sparse.tamu.edu/DIMACS10/luxembourg_osm}{DIMACS10 Luxembourg}.
+\bibitem{bel} SuiteSparse Matrix Collection. \href{https://sparse.tamu.edu/DIMACS10/belgium_osm}{DIMACS10 Belgium}.
+\end{thebibliography}
+\end{document}

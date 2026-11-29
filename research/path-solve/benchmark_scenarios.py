@@ -114,9 +114,18 @@ class PreparedWoodbury:
             )
             matrix = grounded_laplacian(reduced, ground) + correction.tocsc()
 
+        self._prepare(matrix, ends, instruments, np.array([idx[vertex] for vertex in instruments]))
+
+    @classmethod
+    def from_matrix(cls, matrix, ends, instruments):
+        result = cls.__new__(cls)
+        result._prepare(matrix, ends, instruments, np.asarray(instruments))
+        return result
+
+    def _prepare(self, matrix, ends, instruments, instrument_indices):
+        order = matrix.shape[0]
         factor = splu(matrix.tocsc(), permc_spec="MMD_AT_PLUS_A")
         directory = {int(vertex): i for i, vertex in enumerate(instruments)}
-        instrument_indices = np.array([idx[vertex] for vertex in instruments])
         self.instrument_number = directory
         self.cross = np.empty((len(instruments), len(ends)))
         self.covariance = np.empty((len(ends), len(ends)))

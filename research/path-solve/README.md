@@ -45,6 +45,25 @@ python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_chol
 
 Lean 核對從數學 Repo 根目錄執行 `lake build CorridorMerge`。
 
+## 新結果｜同一區塊可同時改許多分岔邊
+
+固定區塊外部的網路並先消去一次。之後可以精確重算區塊內的任意一批已登錄電阻，包括斷路，也可以在區塊內指定注入與觀察點。IBM PG2 的實驗區塊有 480 個內部頂點，其中 437 個的度數至少為三。每輪 768 條改動的查詢中位數是 165.7 微秒，同區塊 CHOLMOD 多秩更新是 1,005.4 微秒。每輪只有一條改動時，多秩更新較快。另用 1,441,295 個節點的比利時路網比較完整重算。 [新論文 PDF](branching-patches.pdf) · [原稿](branching-patches.tex) · [主實驗](patch-results.json) · [第二個種子](patch-repeat.json)
+
+新定理給出了整個情境族共用的最小影響空間。對一般正導電值，它的維度由兩個收縮圖共用的生成森林決定，可用圖擬陣交集計算。森林與對應的邊分割分別核對下界和上界。Lean 4 核驗消去區塊外部的等價性、固定空間分解、正定情境的秩等式，以及不同單項式係數的非抵消條件。 [求解器](patch_scenarios.py) · [圖論證書程式](intervention_rank.py) · [驗證](patch-verification.json) · [Lean](PatchRank.lean)
+
+從本資料夾重跑。以下的資料與 CHOLMOD 動態函式庫沿用上一節的下載與編譯，並加上比利時路網。
+
+```sh
+python -B verify_intervention_rank.py
+python -B benchmark_patches.py --library "$scenario_data/scenario_cholmod.so" --trials 24 --seed 84213 \
+  --ibm "$scenario_data/ibmpg2.spice.bz2" \
+  --roads "$scenario_data/luxembourg_osm.bin" "$scenario_data/belgium_osm.bin"
+python -B benchmark_patches.py --library "$scenario_data/scenario_cholmod.so" --trials 12 --seed 84241 \
+  --ibm "$scenario_data/ibmpg2.spice.bz2" --roads "$scenario_data/belgium_osm.bin"
+```
+
+從數學 Repo 根目錄執行 `lake build PatchRank` 核對 Lean 證明。
+
 ## 原始路網與選擇性 CHOLMOD
 
 每輪指定 32 個輸入、讀 64 個節點。比利時、荷蘭與盧森堡都沿用原始拓撲和每個節點的同一接地值。CHOLMOD 以稀疏輸入與指定輸出點直接做三角求解。MUMPS 分別測了稀疏右端項與指定逆矩陣元素。表中是 Apple M2 單執行緒第一輪的查詢中位數，單位為毫秒。

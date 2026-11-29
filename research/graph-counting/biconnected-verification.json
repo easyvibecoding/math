@@ -1,0 +1,219 @@
+{
+  "two_terminal_parameter_combinations": 9,
+  "exhaustive_connected_source_atlas_up_to_six_vertices": 20,
+  "source_examples": {
+    "edge": {
+      "source_vertices": 2,
+      "source_edges": 1,
+      "exact_count": 1,
+      "oracle_vertices": 704,
+      "oracle_girth": 30,
+      "modulus": 69,
+      "stretch": 4,
+      "ear_count": 4,
+      "oracle_remainder": 55,
+      "recovery_multiplier": 64,
+      "compact_residues": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          17
+        ]
+      ]
+    },
+    "path": {
+      "source_vertices": 4,
+      "source_edges": 3,
+      "exact_count": 1,
+      "oracle_vertices": 3730,
+      "oracle_girth": 30,
+      "modulus": 309,
+      "stretch": 4,
+      "ear_count": 12,
+      "oracle_remainder": 58,
+      "recovery_multiplier": 16,
+      "compact_residues": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          17
+        ]
+      ]
+    },
+    "star": {
+      "source_vertices": 4,
+      "source_edges": 3,
+      "exact_count": 3,
+      "oracle_vertices": 3730,
+      "oracle_girth": 30,
+      "modulus": 309,
+      "stretch": 4,
+      "ear_count": 12,
+      "oracle_remainder": 204,
+      "recovery_multiplier": 256,
+      "compact_residues": [
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          17
+        ]
+      ]
+    },
+    "square": {
+      "source_vertices": 4,
+      "source_edges": 4,
+      "exact_count": 2,
+      "oracle_vertices": 9292,
+      "oracle_girth": 30,
+      "modulus": 5109,
+      "stretch": 4,
+      "ear_count": 16,
+      "oracle_remainder": 2381,
+      "recovery_multiplier": 2341,
+      "compact_residues": [
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          17
+        ]
+      ]
+    },
+    "grid_2x3": {
+      "source_vertices": 6,
+      "source_edges": 7,
+      "exact_count": 3,
+      "oracle_vertices": 16260,
+      "oracle_girth": 30,
+      "modulus": 5109,
+      "stretch": 4,
+      "ear_count": 28,
+      "oracle_remainder": 1977,
+      "recovery_multiplier": 4618,
+      "compact_residues": [
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          17
+        ]
+      ]
+    },
+    "K2_3": {
+      "source_vertices": 5,
+      "source_edges": 6,
+      "exact_count": 6,
+      "oracle_vertices": 13937,
+      "oracle_girth": 30,
+      "modulus": 5109,
+      "stretch": 4,
+      "ear_count": 24,
+      "oracle_remainder": 2592,
+      "recovery_multiplier": 3883,
+      "compact_residues": [
+        [
+          6,
+          11
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          17
+        ]
+      ]
+    },
+    "pendent_square": {
+      "source_vertices": 5,
+      "source_edges": 5,
+      "exact_count": 4,
+      "oracle_vertices": 11615,
+      "oracle_girth": 30,
+      "modulus": 5109,
+      "stretch": 4,
+      "ear_count": 20,
+      "oracle_remainder": 4105,
+      "recovery_multiplier": 2239,
+      "compact_residues": [
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          17
+        ]
+      ]
+    },
+    "two_squares_with_bridge": {
+      "source_vertices": 8,
+      "source_edges": 9,
+      "exact_count": 4,
+      "oracle_vertices": 40346,
+      "oracle_girth": 30,
+      "modulus": 1310709,
+      "stretch": 4,
+      "ear_count": 36,
+      "oracle_remainder": 689011,
+      "recovery_multiplier": 607444,
+      "compact_residues": [
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          17
+        ]
+      ]
+    }
+  },
+  "girth_above_cube_root": {
+    "source": "star",
+    "vertices": 30946,
+    "girth": 254
+  }
+}

@@ -1,0 +1,127 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{One-Query Maximum-Matching Counting in Biconnected High-Girth Graphs}
+\newcommand{\PaperShortTitle}{Biconnected High-Girth Counting}
+\input{../paper-style.tex}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\poly}{poly}
+\newcommand{\CountP}{\ensuremath{\mathsf{\#P}}}
+\begin{document}
+\paperheading
+\begin{papersummary}
+We give a one-query exact reduction for counting maximum matchings in a connected planar bipartite subcubic graph. The oracle graph is planar, bipartite and biconnected, every degree is two or three, and its girth exceeds \(N^\alpha\) for any fixed \(0<\alpha<1\), where \(N\) is its order. The construction places two kinds of bypass across the subdivisions and through the corners of a plane embedding. Directed path and cycle counts make every occupied bypass state vanish modulo a shared integer. A prime-by-prime variant preserves the order-to-girth parameter within a constant times source size. Two-vertex connectivity reaches the limit of the planar large-girth promise.
+\end{papersummary}
+
+\section{Statements}
+
+Write \(X(G)\) for the number of matchings of largest size \(\nu(G)\). Let \(t=n+m\) for a connected nontrivial graph \(G\) with \(n\) vertices and \(m\) edges. All graphs are simple, and \(g(G)\) denotes girth. A biconnected graph here has at least three vertices and stays connected after removal of any one vertex.
+
+\begin{theorem}[One biconnected query]\label{thm:single}
+Fix \(0<\alpha<1\). For each connected planar bipartite subcubic graph \(G\) with an edge, a polynomial-time procedure constructs a planar bipartite biconnected graph \(J\) with degrees two and three and \(g(J)>|V(J)|^\alpha\). It computes a modulus \(R>2^m\) and inverse multiplier \(b\) with \(X(G)=(bX(J))\bmod R\).
+\end{theorem}
+
+\begin{theorem}[Compact biconnected queries]\label{thm:crt}
+Under the same promises there is a polynomial-time reduction with \(O(t/\log t)\) nonadaptive oracle calls, each with \(N/g\le9t\). A counter with running time \(2^{o(\sqrt{N/g})}\poly(N)\) on the promised biconnected class would give a \(2^{o(\sqrt t)}\poly(t)\)-time counter for the connected planar bipartite subcubic source class.
+\end{theorem}
+
+The unweighted case of Xia, Zhang and Zhao gives hardness of counting all matchings on planar bipartite graphs with one side of degree two and the other of degree three. Adding one private leaf at each degree-two vertex sends each ordinary matching bijectively to a maximum matching of a planar bipartite subcubic graph. The private leaf edges show that the degree-two side can be saturated. Fill precisely the vertices that the original matching leaves unsaturated on that side. Counts factor across connected components, so the connected source problem suffices for \CountP-hardness under polynomial-time Turing reductions. Computing \(\nu\) in polynomial time gives membership in \CountP. Langlois-Rémillard and Müßig give the underlying private-leaf argument for planar bipartite graphs. The preceding one-query construction removed leaves by adding pendant caps. The new restriction concerns deletion of any single vertex. \cite{xia,langlois,previous}
+
+\section{The biconnected scaffold}
+
+We first give the same geometric augmentation used by both reductions. Each old edge is replaced by a two-terminal graph inside a narrow ribbon of a fixed plane embedding. It has a path from each end into its middle, long enough for ordered ports of alternating colors. All vertices of the replacement lie on paths between its two terminal vertices. At each end of each old edge, choose four ports along the stem in order out from the old vertex \(v\):
+\[
+  a_L,\ b_L,\ a_R,\ b_R .
+\]
+Here the subscripts refer to the two sides of the ribbon when viewed from \(v\). Choose both \(a\) ports of color \(\operatorname{color}(v)\), and both \(b\) ports of one common color throughout the graph. At a leaf use \(a_L=v\). With eight alternating stem vertices the prescribed order and colors are feasible, including the leaf case.
+
+Add two bypasses along every ribbon, each from a \(b\) port to its counterpart on the same geometric side at the other end. Since the sides are viewed outward from opposite ends, the pairings are \(L\)-to-\(R\) and \(R\)-to-\(L\). In each corner at \(v\), join \(a_R\) from a halfedge to \(a_L\) from the next halfedge in clockwise rotation. A leaf has one corner and both ports lie on its own ribbon. Every bypass joins equal colors and is filled by a two-terminal graph whose two terminals have the same color. Use one attachment edge from each old port to its corresponding new terminal.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},dot/.style={circle,fill=ink,inner sep=2.25pt}]
+\node[dot,label=left:\(v\)] (v) at (0,0) {};
+\node[dot,label=below:\(a_L\)] (a) at (1.25,0) {};
+\node[dot,label=below:\(b_L\)] (b) at (2.5,0) {};
+\node[dot,label=below:\(a_R\)] (c) at (3.75,0) {};
+\node[dot,label=below:\(b_R\)] (d) at (5,0) {};
+\node at (9.1,0) {middle of the edge ribbon};
+\draw[ink,thick] (v) -- (7,0);
+\draw[teal,thick] (b) to[out=45,in=180] (4.2,1) -- (8.1,1);
+\draw[teal,thick] (d) to[out=-45,in=180] (6.7,-1) -- (8.1,-1);
+\draw[rust,thick] (a) to[out=145,in=0] (.35,.82)
+ to[out=180,in=0] (-.45,.82);
+\draw[rust,thick] (c) to[out=-145,in=0] (2,-.95)
+ to[out=180,in=0] (-.45,-.95);
+\node[teal,anchor=west] at (8.1,1) {along the left side};
+\node[teal,anchor=west] at (8.1,-1) {along the right side};
+\node[rust,anchor=west] at (-.5,1.18) {corner};
+\end{tikzpicture}
+
+{\small Pairing opposite views along the ribbon and matching neighboring corners leaves every port with at most one attachment.}
+\end{center}
+
+Draw the bypasses in the ribbon margins and the vertex disk sectors. On either side of a stem the corner port lies nearer \(v\) than the ribbon-bypass port. Thus in each margin the corner and ribbon routes occupy disjoint intervals. The two sides can pass along opposite margins, as shown. The ribbon bypasses can surround the middle edge replacement. The two terminal graphs used below have accessible ends in their plane embeddings and fit into the resulting strips. All old stem ports originally have degree two, so one attachment preserves the subcubic bound. Each old leaf receives one extra edge. All new internal vertices in the final graph have degree two or three.
+
+\begin{lemma}[Bypass connectivity]\label{lem:bypass}
+Suppose every vertex inside an edge replacement or bypass lies on a path between its two outer attachment vertices. The augmented graph is biconnected.
+\end{lemma}
+
+\begin{proof}
+Choose one spine path in each edge replacement. Consider the graph on the spines and original vertices with each bypass represented by a single link between its outer attachment vertices. Along each old edge the intervals covered by its two ribbon links overlap through the middle. At either end the earlier \(b\) lies strictly before \(a_R\).
+
+If a deleted vertex is internal to a spine, there are two surviving sides of the cut. In a neighborhood of an old vertex \(v\), when the deletion is strictly before \(a_R\), the corner at \(a_R\) gives a route to \(v\) via an adjacent stem, or directly to \(v\) at a leaf. Otherwise one of the overlapping ribbon links spans the deletion and connects the cut sides. If an old vertex is deleted, the cyclic corner links join all its surviving incident branches. A leaf deletion leaves its neighboring spine connected. These replacements join all components of the surviving spine graph, since the original source is connected.
+
+If a vertex on a spine was deleted, the routes above lift to paths through intact bypasses and the surviving spine segments. If the deleted vertex is outside the spines, all spine segments survive. A vertex inside a bypass can affect that one bypass only, and when such a vertex is deleted the connected spine graph alone suffices to join the old vertices and the stems. Any surviving vertex in a damaged replacement or bypass reaches one of its surviving outer attachment vertices by following one direction of a two-terminal path through it. This connects all surviving vertices.
+\end{proof}
+
+\section{Signal and bypass counts}
+
+Split each vertex \(u\) of a digraph into \(L_u,R_u\), add \(L_uR_u\), and represent \(u\to v\) by \(L_uR_v\). A perfect matching chooses vertex-disjoint directed cycles and uses diagonal edges elsewhere. Deleting right copies at designated start vertices allows one directed simple path starting at each deleted right copy and ending at an unmatched left copy, plus disjoint cycles. An empty path is allowed. The balance of incoming and outgoing choices at all other vertices proves the correspondence. When both \(R_a\) and \(L_b\) are deleted, a saturating matching instead connects \(a\) to \(b\), with the same cycle rule.
+
+A directed arm consists of a stem, \(k\) consecutive directed diamonds, and a tail. Every arc is stretched to \(h\) directed arcs. There are \(P=2^k\) paths reaching the far endpoint. Starting from the near endpoint, there are
+\[
+ R=1+h(5P-3)
+\]
+paths including the empty path, since the stem, diamonds, and tail contribute \(h\), \(4h(P-1)\), and \(hP\). Reflection and reversal give the same count ending at the other end. Split the arm and use \(R_a,L_b\) as signal ports. In a bypass, use two arms directed from \(a\) to \(b\) and from \(b\) to \(a\) with separate interiors, with one extra directed arc on each tail. Choose \(R_a,R_b\) as its same-color ports. The lengths of paths that stay within one arm before reaching its opposite port give \(R\) choices, including the empty path, and the number of full paths remains \(P\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+ & No attachment & One attachment & Both attachments & Sizes including attachments\\
+\midrule
+Signal wire & \(1\) & \(R\) & \(P\) & \(d,d,d+1\)\\
+Bypass & \(1+P^2\) & \(R(1+P)\) & \(R^2\) & \(d',d',d'\)\\
+\bottomrule
+\end{tabular}
+
+Here \(2d\) and \(2d'\) are the respective numbers of interior split vertices.
+\end{center}
+
+For the bypass with no attachment, the non-diagonal choice is either empty or one cycle using both full arms. With one right copy absent, the path stays on its first arm or completes that arm and continues partway through the other. With both absent, both paths stay on their own arms, giving the product \(R^2\). In all cases the remaining right vertices can be saturated. Each split vertex is on a two-terminal path. For the bypass, the two arms give paths in opposite directions between the same right copies. Directed indegrees and outdegrees are at most two, and incoming and outgoing arcs can be grouped consecutively in the embedding because the total degree is at most three. The split graph is planar and the ports are on the outer face. No new leaf survives, and the stems supply the required degree-two ports.
+
+For the signal part of a matching, the wires with two attachments project to a matching of \(G\). The score bound in the table shows that a maximum matching has \(\nu(G)\) such wires and attains all local scores. Each bypass then adds \(d'\) edges at optimum, regardless of its allowable attachment state. Modulo \(R\), all matchings using any bypass attachment or any single signal attachment contribute zero. The surviving contributions are the \(X(G)\) clean projections with common weight
+\[
+ (1+P^2)^{4m}P^{\nu(G)}.
+\]
+The counts of the ribbon and corner bypasses are \(2m\) each. The equality of local scores for all bypass attachment states is what permits this modular elimination.
+
+\section{A polynomial search for an invertible modulus}
+
+Take \(k\) to be the smallest power of two at least \(m+1\), so \(R>2^m\). Use even \(h\) so that \(R\) is odd and coprime to \(P\). Put \(A=1+P^2=1+2^{2k}\). If the prime \(q\) divides \(A\), the multiplicative order of \(2\bmod q\) divides \(4k\) and does not divide \(2k\). Since \(4k\) is a power of two, that order is \(4k\) and \(q\ge4k+1\). There are at most \(k\) distinct prime factors of \(A\), since all are at least five and \(5^{k+1}>1+4^k\).
+
+Check \(k+1\) consecutive even values of \(h\), starting at an arbitrarily chosen even lower bound. A prime \(q\mid A\) either divides \(5P-3\), in which case it never divides \(R\), or excludes at most one candidate. Indeed, two forbidden values would be congruent modulo \(q\), yet differ by at most \(2k\). Therefore a gcd check finds \(h\) with \(\gcd(A,R)=1\), without factoring \(A\). The desired multiplier is the inverse of the displayed common weight modulo \(R\).
+
+The target has \(O(t^2h)\) vertices. A cycle avoiding all bypasses must include a stretched arc of a signal, of length \(2h-1\) in the split graph. A cycle entering a bypass from the outside must traverse between its ports and includes a stretched arc within that bypass. A cycle staying inside a bypass also includes a stretched arc. The extra tail arcs alone, together with diagonals, form a forest. Thus \(g\ge2h-1\). Taking the even lower bound to be a sufficiently large polynomial in \(t\) gives \(g>N^\alpha\), since the search adds only \(2k=O(t)\) to the stretch. Lemma~\ref{lem:bypass} yields Theorem~\ref{thm:single}.
+
+\section{Compact construction and checks}
+
+For an odd prime \(p\ge11\), take a plain path of length \(2p+1\) as the edge replacement, counting its first and last edges as attachments. With respect to the two attachment bits its multiplicities are \(1,p,p,1\), and its scores are \(p,p,p,p+1\). Use a private cycle of length \(4p\) as each bypass, with its attachment ports antipodal. Its multiplicities are \(2,2p,2p,p^2\). Deleting one port leaves an odd path with \(2p\) maximum matchings. Deleting both leaves two odd paths with \(p\) maximum matchings each. Each bypass contributes score \(2p\) in every state. These choices meet the geometric conditions of Lemma~\ref{lem:bypass}. The corrected residue is \(2^{-4m}X(J)\bmod p\). The graph has \(N=n+18pm\) vertices and \(g\ge2p+2\): any cycle using a bypass either remains in it or traverses at least \(2p\) edges of it as well as both attachments. Consequently \(N/g\le9t\).
+
+Choose primes in a common sufficiently large polynomial interval \([B,2B]\) so that \(g>N^\alpha\) for each graph. The prime number theorem supplies \(O(t/\log t)\) primes with product greater than \(2^m\), and Chinese remaindering recovers the bounded exact count. This proves Theorem~\ref{thm:crt}. The same planar promise cannot require three-vertex connectivity with unbounded girth. A simple three-vertex-connected planar graph has minimum degree at least three and its faces are bounded by cycles. Euler's formula then gives a shortest cycle of length less than six, hence at most four in a bipartite graph.
+
+Our exact-count verifier exercises connected input trees, inputs with leaves, and two cyclic blocks connected by a bridge. The three-leaf star gives an oracle graph of \(30{,}946\) vertices and girth \(254\), already exceeding the cube root of its order, and the corrected maximum-matching count is three. Lean 4 checks the modular trace aggregation, exact one-query decoding the Fermat prime-factor bound, the single-exclusion property for each prime, coverage by the ordered bypasses, and the assembly of surviving local routes into global connectivity. The manuscript supplies the embedding, local route construction and matching correspondence. \artifact{graph-counting}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{xia} M. Xia, P. Zhang and W. Zhao. Computational complexity of counting problems on 3-regular planar graphs. \emph{Theoretical Computer Science} 384, 111--125, 2007. \href{https://doi.org/10.1016/j.tcs.2007.05.023}{DOI}.
+\bibitem{langlois} A. Langlois-Rémillard and M. Müßig. Maximum independent queen set on polyominoes is NP-complete. Proposition 18. \href{https://arxiv.org/html/2607.24668v1}{arXiv:2607.24668}, 2026.
+\bibitem{previous} C. C. Hsu and GPT-6.2 Sol. Counting maximum matchings in high-girth planar graphs with one query. \href{https://github.com/easyvibecoding/math/blob/main/research/graph-counting/one-query.pdf}{Companion manuscript}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "LeafCapResidues", "CorridorMerge"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank"]
 
 [[require]]
 name = "mathlib"
@@ -33,5 +33,15 @@ leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "CorridorMerge"
+srcDir = "research/path-solve"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "BiconnectedRecovery"
+srcDir = "research/graph-counting"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "PatchRank"
 srcDir = "research/path-solve"
 leanOptions = { warningAsError = true }

@@ -1,0 +1,62 @@
+\newcommand{\IBMTime}{165.7}
+\newcommand{\IBMLocalSpeed}{6.07}
+\newcommand{\PatchTimingTable}{
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Topology & Edits & Patch refactor & Patch update & Prepared Woodbury & Full update\\
+\midrule
+IBM PG2 & 1 & 162.9 & 28.0 & 26.1 & 8,295.3\\
+IBM PG2 & 128 & 163.2 & 195.0 & 318.6 & 22,047.0\\
+IBM PG2 & 768 & 165.7 & 1,005.4 & 12,909.5 & 93,084.7\\
+IBM PG2 repeat & 768 & 171.6 & 1,012.0 & 12,998.8 & 93,718.6\\
+Luxembourg & 512 & 102.4 & 303.9 & 6,921.2 & 2,119.3\\
+Belgium & 512 & 138.4 & 731.6 & 6,961.2 & 25,911.9\\
+Belgium repeat & 512 & 143.5 & 735.0 & 6,594.3 & 24,851.3\\
+\bottomrule
+\end{tabular}\par\smallskip Median online latency, in microseconds.
+\end{center}}
+\newcommand{\PatchPlot}{
+\begin{tikzpicture}[every node/.style={font=\small}]
+\draw[ink] (1.25,.82)--(12.05,.82);
+\draw[ink] (1.25,.82)--(1.25,4.9);
+\node at (6.7,0) {Edited edges per scenario};
+\node[rotate=90] at (0,2.9) {Median latency (\(\mu\)s)};
+\draw[faint] (1.26,0.820)--(12.04,0.820);
+\node[anchor=east] at (1.20,0.820) {20};
+\draw[faint] (1.26,1.576)--(12.04,1.576);
+\node[anchor=east] at (1.20,1.576) {100};
+\draw[faint] (1.26,2.657)--(12.04,2.657);
+\node[anchor=east] at (1.20,2.657) {1,000};
+\draw[faint] (1.26,3.739)--(12.04,3.739);
+\node[anchor=east] at (1.20,3.739) {10,000};
+\draw[faint] (1.26,4.820)--(12.04,4.820);
+\node[anchor=east] at (1.20,4.820) {100,000};
+\draw[ink] (1.250,.82)--(1.250,.71);
+\node[anchor=north] at (1.250,.70) {1};
+\draw[ink] (5.715,.82)--(5.715,.71);
+\node[anchor=north] at (5.715,.70) {16};
+\draw[ink] (7.948,.82)--(7.948,.71);
+\node[anchor=north] at (7.948,.70) {64};
+\draw[ink] (9.064,.82)--(9.064,.71);
+\node[anchor=north] at (9.064,.70) {128};
+\draw[ink] (10.181,.82)--(10.181,.71);
+\node[anchor=north] at (10.181,.70) {256};
+\draw[ink] (11.297,.82)--(11.297,.71);
+\node[anchor=north] at (11.297,.70) {512};
+\draw[ink] (11.950,.82)--(11.950,.71);
+\node[anchor=north] at (11.950,.70) {768};
+\draw[teal,very thick] (1.250,1.805) -- (5.715,1.798) -- (7.948,1.798) -- (9.064,1.806) -- (10.181,1.806) -- (11.297,1.819) -- (11.950,1.813);
+\draw[teal,very thick] (1.5,5.37)--(1.98,5.37);
+\node[anchor=west] at (2.05,5.37) {Patch refactor};
+\draw[rust,thick,dashed] (1.250,0.978) -- (5.715,1.225) -- (7.948,1.614) -- (9.064,1.889) -- (10.181,2.174) -- (11.297,2.477) -- (11.950,2.660);
+\draw[rust,thick,dashed] (7.1,5.37)--(7.58,5.37);
+\node[anchor=west] at (7.6499999999999995,5.37) {Patch CHOLMOD update};
+\draw[ink,thick,dotted] (1.250,0.946) -- (5.715,1.097) -- (7.948,1.612) -- (9.064,2.120) -- (10.181,2.814) -- (11.297,3.556) -- (11.950,3.859);
+\draw[ink,thick,dotted] (1.5,4.99)--(1.98,4.99);
+\node[anchor=west] at (2.05,4.99) {Prepared Woodbury};
+\draw[gray,thick,dashdotted] (1.250,3.651) -- (5.715,3.725) -- (7.948,3.932) -- (9.064,4.110) -- (10.181,4.340) -- (11.297,4.615) -- (11.950,4.786);
+\draw[gray,thick,dashdotted] (7.1,4.99)--(7.58,4.99);
+\node[anchor=west] at (7.6499999999999995,4.99) {Full CHOLMOD update};
+\end{tikzpicture}}
+\newcommand{\PatchSummary}{The 612 scenarios cover three primary topologies and two repeated topologies. The largest observed scaled error versus a fresh full factorization was below \(2\cdot10^{-14}\), with scaling by \(\max(1,\|x_{\rm ref}\|_\infty)\). On IBM PG2 at 768 edits, the repeated patch median was 171.6~\(\mu\)s against 1,012.0~\(\mu\)s for patch-local updates. At 512 edits on the 1,441,295-vertex Belgian topology, patch refactorization takes 138.4 and 143.5~\(\mu\)s across the two runs. The respective fastest patch-update baselines take 731.6 and 735.0~\(\mu\)s. Primary setup takes 0.65 seconds on IBM PG2 and 2.29 seconds on Belgium. At one edit, the prepared update baselines are faster. Measurements are single-threaded on ARM64 macOS with CHOLMOD 5.3.1, NumPy 2.2.6 and SciPy 1.16.1.}

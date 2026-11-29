@@ -12,6 +12,19 @@
 
 另一方面，對任一固定 $0<\alpha<1$，即使限制在平面二分圖、每個頂點的度數都是 2 或 3，且 $g>n^\alpha$，精確計數仍是 #P 完全。Vadhan 與 Xia 等人的成果提供受限制圖類的起點。這份稿件的歸約把環長拉到隨圖大小成長，並說明怎樣從長環圖的計數用餘數還原原答案。 [Vadhan](https://doi.org/10.1137/S0097539797321602) · [Xia、Zhang 與 Zhao](https://doi.org/10.1016/j.tcs.2007.05.023)
 
+## 新結果｜刪掉任一頂點仍連通
+
+平面、二分、度數為 2 或 3、最短環長大於 $N^\alpha$ 的條件都保留，還能令查詢圖**雙連通**。對連通的來源圖，最大匹配個數仍可從一次查詢精確還原。另一個多質數版本使每張查詢圖的 $N/g$ 至多為來源圖規模的九倍。要求再高一級的三連通時，簡單平面二分圖的最短環長至多為 4。 [新論文 PDF](biconnected-counting.pdf) · [原稿](biconnected-counting.tex)
+
+驗證包含 9 組兩端點構件、8 個來源圖的完整還原，以及 20 個至多六頂點的連通平面二分次三度圖。星形來源圖的長環算例有 30,946 點、最短環長 254，還原出 3 種最大匹配。Lean 4 核驗一次查詢的餘數回復、質因數下界、每個質數至多排除一個候選，以及如何將局部繞路組合成刪點後的全圖連通。平面畫法與匹配對應在論文中有構造證明。 [構造](biconnected_reduction.py) · [重跑驗證](verify_biconnected_reduction.py) · [結果](biconnected-verification.json) · [Lean](BiconnectedRecovery.lean)
+
+Python 驗證用 NetworkX 3.5。從數學 Repo 根目錄執行。
+
+```sh
+python3 -B research/graph-counting/verify_biconnected_reduction.py | diff -u research/graph-counting/biconnected-verification.json -
+lake build BiconnectedRecovery
+```
+
 ## 延伸研究｜最大匹配只查一次
 
 新稿用一種單接口構件填掉所有度數為 1 的點，仍可用同一個模數讀回原始答案。對每個固定的 $0<\alpha<1$，目標圖保持平面、二分、所有點的度數為 2 或 3，最短環長 $g>N^\alpha$。原稿在有 $\ell$ 個葉節點時需查 $\ell+1$ 次，新構造只需查一次。三點路徑的實例從 7 次降為 1 次，得到含 7,471 個頂點、最短環長 50 的圖，餘數還原為 2 種最大匹配。

@@ -4,6 +4,8 @@ import WindowJoins
 import SudokuGirth
 import LeafCapResidues
 import CorridorMerge
+import BiconnectedRecovery
+import PatchRank
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -12,7 +14,8 @@ open Lean Elab Command
 including private helpers. -/
 elab "#audit_research" : command => do
   let env ← getEnv
-  let libraries := #[`RevisionSearch, `RoadRouting, `WindowJoins, `SudokuGirth, `LeafCapResidues, `CorridorMerge]
+  let libraries := #[`RevisionSearch, `RoadRouting, `WindowJoins, `SudokuGirth, `LeafCapResidues, `CorridorMerge,
+    `BiconnectedRecovery, `PatchRank]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   for library in libraries do
     let names := env.constants.fold (init := #[]) fun found name info =>

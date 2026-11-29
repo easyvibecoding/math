@@ -41,3 +41,5 @@ done
 
 compile_paper "$repo/research/graph-counting" one-query.tex one-query
 compile_paper "$repo/research/path-solve" corridor-scenarios.tex corridor-scenarios
+compile_paper "$repo/research/graph-counting" biconnected-counting.tex biconnected-counting
+compile_paper "$repo/research/path-solve" branching-patches.tex branching-patches
