@@ -129,6 +129,9 @@ class PatchScenarios:
             raise ValueError("source or observation outside the registered patch")
         weights = self.weights.copy()
         weights[changed] = updated
+        return self._solve_weights(weights, sources, values, targets)
+
+    def _solve_weights(self, weights, sources, values, targets):
         if self.factor:
             if not self.refactor(self.factor.state, self._offset, self._index, self._data(weights)):
                 raise RuntimeError("CHOLMOD could not refactor the patch")

@@ -82,6 +82,30 @@ python -B benchmark_patches.py --library "$scenario_library" --trials 12 --seed 
 
 從數學 Repo 根目錄執行 `lake build PatchRank` 核對 Lean 證明。
 
+## 延伸研究｜混合求解與輕量路由
+
+少量改動走稀疏增量更新，大量改動重新分解局部系統。求解器可先存好兩種參考版本。下界版本取每條邊的最低允許電導，同一族裡的更新只需往上加。眾數版本保留每條邊最常見的值。查詢會用事先算好的差異數，跳過與這次請求差太遠的版本。 [論文 PDF](hybrid-patches.pdf) · [原稿](hybrid-patches.tex) · [求解器](hybrid_patches.py) · [Lean 4](PatchReferences.lean)
+
+IBM PG2 的兩輪混合工作量中，混合法每次平均 79.9–86.7 微秒，原先只用一個參考版本的路由為 147.5–157.3 微秒，快 1.82–1.85 倍。比利時路網快 1.71–1.73 倍，PG1 相較最快單參考策略快 1.11–1.12 倍。PG2 從已縮減的區塊算起，約 373–401 次查詢可攤回新增準備成本。若單參考路由已校準，約需 84–91 次。兩輪的 PG2 第 95 百分位耗時，混合法為 167.8–181.2 微秒，單參考路由為 167.9–174.1 微秒。計時包含路由成本，原始拓撲上的改動和電流均為合成。 [主實測](hybrid-results.json) · [重跑](hybrid-repeat.json)
+
+下界版本可限制更新表示所引入的相對能量誤差。在所有逐邊下界中，它讓每個情境要更新的邊集合最小。兩節點測試中，從電導 1 出發，斷路和電導 $2^{-56}$ 會四捨五入成相同的差值。下界版本可分辨兩者，求出電壓 1 與 $8/9$。另用有理數完整求解核對了 128 組局部情境。電壓門檻預篩在 PG2 每輪 144 組查詢中，能先淘汰 35–38 組。把預篩放入流程後，這組工作量的平均決策時間多了 2.5–3.1 微秒。 [數值驗證](hybrid-verification.json) · [預篩實驗](hybrid-screening.json)
+
+沿用前面的 Ubuntu／macOS 環境、CHOLMOD 介面，以及備好的 IBM 與比利時資料。Ubuntu 24.04 另可重跑數值驗證和 24 組 PG2 測試，兩者均已驗證。下列指令從本資料夾執行，Lean 建置從 Repo 根目錄執行。
+
+```sh
+python -B verify_hybrid_patches.py --library "$scenario_library"
+for seed in 94127 94211; do
+  python -B benchmark_hybrid_patches.py --library "$scenario_library" --seed "$seed" \
+    --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
+    --roads "$scenario_data/belgium_osm.bin" > "$native_build/hybrid-$seed.json"
+  python -B screen_hybrid_patches.py --library "$scenario_library" --seed "$seed" \
+    --ibm "$scenario_data/ibmpg2.spice.bz2" > "$native_build/screen-$seed.json"
+done
+python -B render_hybrid_report.py | diff -u hybrid-report.tex -
+```
+
+執行 `lake build PatchReferences` 核對下界版本、路由排除規則與電壓範圍。
+
 ## 原始路網與選擇性 CHOLMOD
 
 每輪指定 32 個輸入、讀 64 個節點。比利時、荷蘭與盧森堡都沿用原始拓撲和每個節點的同一接地值。CHOLMOD 以稀疏輸入與指定輸出點直接做三角求解。MUMPS 分別測了稀疏右端項與指定逆矩陣元素。表中是 Apple M2 單執行緒第一輪的查詢中位數，單位為毫秒。

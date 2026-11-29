@@ -1,0 +1,33 @@
+{
+  "rational_full_solves": {
+    "cases": 128,
+    "maximum_absolute_error": 2.7755575615628914e-15,
+    "routes": {
+      "nominal": 32,
+      "floor": 16,
+      "modal": 32,
+      "refactor": 48
+    }
+  },
+  "weak_edge": {
+    "ground": 2.220446049250313e-16,
+    "modal_conductance": 1.3877787807814457e-17,
+    "cases": [
+      {
+        "target_conductance": 0.0,
+        "delta_from_unit_reference": -1.0,
+        "exact_voltage": 1.0,
+        "hybrid_voltage": 1.0,
+        "route": "floor"
+      },
+      {
+        "target_conductance": 1.3877787807814457e-17,
+        "delta_from_unit_reference": -1.0,
+        "exact_voltage": 0.8888888888888888,
+        "hybrid_voltage": 0.8888888888888888,
+        "route": "floor"
+      }
+    ]
+  },
+  "binary64_positive_differences_checked_exactly": 192
+}

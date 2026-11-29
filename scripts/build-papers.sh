@@ -45,5 +45,6 @@ compile_paper "$repo/research/graph-counting" biconnected-counting.tex biconnect
 compile_paper "$repo/research/path-solve" branching-patches.tex branching-patches
 compile_paper "$repo/research/graph-counting" planar-counting.tex planar-counting
 compile_paper "$repo/research/path-solve" note.tex path-solve
+compile_paper "$repo/research/path-solve" hybrid-patches.tex hybrid-patches
 
 echo "PDFs written to $output"

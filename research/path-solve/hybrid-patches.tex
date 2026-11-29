@@ -1,0 +1,234 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{Hybrid Voltage Solves with Conductance References}
+\newcommand{\PaperShortTitle}{Prepared References for Voltage Solves}
+\input{../paper-style.tex}
+\input{hybrid-report.tex}
+\newcommand{\energy}{\mathcal E}
+\newcommand{\nominal}{w_0}
+\begin{document}
+\paperheading
+\begin{papersummary}
+A solver for repeated local power-grid edits can reuse several conductance references. It uses a sparse update near a prepared reference and refactors the reduced patch for a more distant scenario. Among coordinatewise lower references for a family, its pointwise minimum conductances simultaneously minimize the support of each nonnegative update and the worst directional energy ratio. A binary64 subtraction from such a reference preserves each revised conductance to relative unit roundoff in the represented matrix. A mismatch-count bound rules out distant references using the size of the request. We verify these claims in Lean 4 and evaluate \Queries{} scenarios on IBM PG1, IBM PG2, and a million-vertex road topology. In a trace mixing independent edits with variants of two prepared references, mean query time improves by \PGSpeed{} times on PG2 and \BelgiumSpeed{} times on Belgium against the best tested nominal-reference strategy. The 95th percentile stays near the refactor cost. The conductance edits and currents in the timing traces are generated.
+\end{papersummary}
+
+\section{Independent scenarios around a fixed exterior}
+
+Let \(A_\star\) be the symmetric positive definite contribution from shunts and the eliminated exterior. The exterior is independent of the edit scenario. For oriented incidence columns \(b_e\) of the \(m\) editable edges in the patch, the voltage system and its energy are
+\[
+ A(w)x=j,\qquad A(w)=A_\star+\sum_e w_e b_e b_e^\top,\qquad
+ \energy_w(v)=v^\top A_\star v+\sum_e w_e(b_e^\top v)^2.
+\]
+We allow \(w_e=0\) for open edges. Strictly positive shunts ensure that the modeled networks stay grounded. The existing patch construction eliminates its fixed exterior once and permits observations and injections at registered vertices. Each request gives absolute replacements relative to the nominal vector \(\nominal\). It has its own currents and queries about voltages. The same equations define its answer regardless of the reference used for the solve. \cite{kron,patch}
+
+Sparse Cholesky updates and numerical refactorizations both reuse symbolic information. Sparse updates are attractive close to a reference, while refactoring absolute conductances is useful for large changes. Davis and Hager developed graph-aware multiple-rank modifications. Nukala and Simunovic combined inverse updates and factor updates for successive failures in fuse networks. Here the queries are independent, and the reference bank holds alternative states of the same editable patch. \cite{davis,fuse}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=12mm,>=Stealth, every node/.style={font=\small},
+  box/.style={draw=teal!55, fill=softteal, rounded corners=3pt, align=center,
+             inner sep=5pt, text width=30mm, minimum height=14mm}]
+\node[box] (request) at (0,0) {Absolute edits\\and currents};
+\node[box] (gate) at (4,0) {Prune by edit count\\and check eligibility};
+\node[box] (choose) at (8,0) {Choose the reference\\with least changes};
+\node[box] (update) at (12,0) {Sparse update\\and read voltages};
+\node[box,draw=rust!60,fill=softrust] (direct) at (8,-2.0) {Refactor the patch\\at absolute weights};
+\node[text=teal,align=center] at (4,1.18) {Nominal, floor, and modal references\\share the reduced exterior};
+\draw[->,teal,thick] (request) -- (gate);
+\draw[->,teal,thick] (gate) -- (choose);
+\draw[->,teal,thick] (choose) -- (update);
+\draw[->,rust,thick] (choose) -- node[right,font=\footnotesize,align=left]{over cutoff\\or ineligible} (direct);
+\draw[->,rust,thick] (update.south) |- node[pos=0.25,right,font=\footnotesize]{update failure} (direct.east);
+\end{tikzpicture}
+\caption{The exterior reduction is shared across all requests. Each prepared reference has its own patch factor.}
+\end{figure}
+
+\section{Floor references and rounding}
+
+Suppose \(W\) is a finite nonempty family of feasible conductance vectors. Let \(f_e=\min_{w\in W} w_e\). We call \(r\) an admissible lower reference when \(0\le r_e\le w_e\) for every \(w\in W\) and editable edge \(e\).
+
+\begin{theorem}[Optimal coordinatewise lower reference]
+For every admissible lower reference \(r\) and scenario \(w\), the set of edges requiring a positive update from \(f\) is contained in the corresponding set for \(r\). The update from \(f\) has no larger rank. On every nonzero direction \(v\),
+\[
+ 1\le \frac{\energy_w(v)}{\energy_f(v)}
+ \le \frac{\energy_w(v)}{\energy_r(v)}.
+\]
+In particular, \(f\) minimizes the largest such ratio for each scenario and for the family.
+\end{theorem}
+
+\begin{proof}
+\(r_e\le f_e\le w_e\) for every edge, so \(w_e>f_e\) implies \(w_e>r_e\). For either reference, the correction has the form \(BDB^\top\) with \(D\) strictly positive on its active columns. Its rank equals the rank of \(B\) restricted to those columns. Inclusion makes the rank no larger for \(f\). Comparing nonnegative terms in the energies gives
+\(\energy_r(v)\le\energy_f(v)\le\energy_w(v)\). Positive denominators give the ratio inequalities.
+\end{proof}
+
+\begin{theorem}[Relative representation bound]
+Let \(r\) be a lower reference for \(w\), and let \(d_e=\operatorname{fl}(w_e-r_e)\) under a relative subtraction error bound \(u\). Interpret the stored update in exact arithmetic as the represented conductance \(\widetilde w_e=r_e+d_e\). Then for every vector \(v\),
+\[
+ (1-u)\energy_w(v)\le \energy_{\widetilde w}(v)\le (1+u)\energy_w(v).
+\]
+The factor \(u\) is independent of the number of edges and their dynamic range.
+\end{theorem}
+
+\begin{proof}
+\(0\le w_e-r_e\le w_e\), so \(|d_e-(w_e-r_e)|\le u\,w_e\). Multiply each edge bound by \((b_e^\top v)^2\) and sum. The fixed nonnegative energy term is also between its \(1-u\) and \(1+u\) scalings.
+\end{proof}
+
+Under the same model, a signed reference with \(|w_e-r_e|\le\gamma w_e\) on positive targets gives the bound with \(\gamma u\). For a zero target, subtracting \(r_e\) is exact negation. The theorem addresses the representation of the update, followed by exact addition in the mathematical matrix. Factorization, triangular solves, and the previously formed exterior introduce their own roundoff.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\fill[softteal,rounded corners=3pt] (-0.6,-1.35) rectangle (6.45,1.42);
+\draw[thick,teal] (0.8,0.3) -- node[above]{editable \(w\)} (4.8,0.3);
+\fill[teal] (0.8,0.3) circle(2pt) (4.8,0.3) circle(2pt);
+\draw (0.8,0.3) -- node[left]{\(g\)} (0.8,-0.6);
+\draw (4.8,0.3) -- node[right]{\(g\)} (4.8,-0.6);
+\draw (0.53,-0.60)--(1.07,-0.60) (0.61,-0.70)--(0.99,-0.70) (0.70,-0.80)--(0.90,-0.80);
+\draw (4.53,-0.60)--(5.07,-0.60) (4.61,-0.70)--(4.99,-0.70) (4.70,-0.80)--(4.90,-0.80);
+\node[above] at (0.8,0.48) {current \(+g\)};
+\node[above] at (4.8,0.48) {current \(-g\)};
+\node[align=center,font=\footnotesize] at (2.8,-0.96) {\(g=2^{-52}\)};
+\node[align=left,anchor=west] at (6.85,0.0)
+ {\(w=0\) gives \(x_1=1\).\\[2pt]
+  \(w=2^{-56}\) gives \(x_1=8/9\).\\[5pt]
+  Both differences from \(r=1\) round to \(-1\).\\[2pt]
+  The floor \(r=0\) preserves both inputs.};
+\end{tikzpicture}
+\caption{The two-node verifier observes two distinct voltages even though the signed changes from unit conductance coincide in binary64.}
+\end{figure}
+
+The optimum above is over coordinatewise lower references. A matrix inequality allows a wider feasible set. On a triangle, regard one vertex as the voltage reference for the energy increments. The change \((2,2,-1)\) on the two arms and the edge between their tips has quadratic form \(2a^2+2b^2-(a-b)^2=(a+b)^2\). It is nonnegative. Thus for the scenarios \((3,3,1)\) and \((1,1,3)\), the matrix at \((1,1,2)\) is dominated by both scenario matrices and dominates the matrix at their edgewise floor \((1,1,1)\). More general common references could make smaller relative changes while requiring signed edge increments.
+
+\section{A small dispatch rule}
+
+The prototype prepares the nominal factor and one factor per additional reference. A declared set of family templates supplies its floor and modal references. The modal reference uses the most frequent weight on each edge. This minimizes the total mismatch count on the supplied templates among arbitrary coordinatewise choices, since matches add independently over the coordinates. Signed updates can use the modal state. The implementation guards positive targets when an old weight exceeds four times the target. For the floor route, it requires a nonnegative delta on each edge.
+
+Given a request writing a set \(J\) of indices, let \(D(r,w)\) count the weights on which \(r\) and \(w\) differ. A distant reference can be skipped before reading its weights:
+\[
+ D(r,w)\ \ge\ D(r,\nominal)-|J|.
+\]
+Every mismatch of \(r\) and \(\nominal\) outside \(J\) survives in \(w\). Distances from \(\nominal\) are computed at setup. The rule respects no-op writes and lets the search tighten the cutoff once a nearer eligible reference is found. In the prototype the request still materializes a local absolute vector once. A surviving reference requires a linear comparison of the local edge values.
+
+We choose the fewest residual changes among eligible references up to a calibrated cutoff and use absolute refactorization otherwise. If a native update signals failure or returns nonfinite voltages, the same absolute patch is refactored. A no-change query uses the prepared factor directly. These decisions affect timing. The energy splitting identity is the same for all references.
+
+\section{Evaluation on three original topologies}
+
+The topologies are IBM PG1 and PG2 positive-resistor subgraphs and the original Belgium road network with unit edge weights. We add uniform shunts equal to \(0.015\) times median edge conductance. We keep the same patch problem across all methods, with 480 breadth-first interior vertices and registered boundary ports. The edited candidates number at most 768. For each request, four sites inject and eight sites observe within a 36-site pool. \cite{ibm,belgium}
+
+Each evaluation has equally many independent, floor-family, and modal-family scenarios. The independent trace varies from one edit to all candidates at the largest load. The two related groups start from alternatives sharing a fixed 256-edge recipe, then vary between zero and 192 weights. The templates are declared before either evaluation seed. The modal and lower references use those declarations. The dispatcher uses the same bank and receives absolute replacements, current and target sites for every query. A separate seeded timing sweep on nominal edits stops when the update loses its 10 percent advantage. The chosen cutoffs were 16 for PG1 and 64 for PG2 and Belgium on both runs.
+
+The comparisons include direct refactorization, guarded nominal updates, nominal routing, routing with one additional reference, and nominal routing with prepared Woodbury for small batches. All use the same pre-eliminated patch. Timing starts from packed requests and includes forming the local absolute weight vector, dispatch, and solve. Each reported latency is based on the median of five passes per request on ARM64 macOS with one numerical thread and CHOLMOD 5.3.1. The figure and first table show seed 94127. Seed 94211 supplies the repeat. The \Queries{} total scenarios include \FullChecks{} independent voltage comparisons with fresh factors of the complete networks using absolute conductance changes. The largest observed error, scaled by \(\max(1,\|x_{\mathrm{ref}}\|_\infty)\) on the observed vertices, was \(\LargestFullError\). The small verifier compares \RationalCases{} additional scenarios to rational elimination.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.061cm,y=0.59cm,font=\small]
+\fill[softteal] (0,0) rectangle (180,6.6);
+\foreach \x in {0,30,60,90,120,150,180} {
+  \draw[draw=teal!20] (\x,0) -- (\x,6.6);
+  \node[below,font=\footnotesize] at (\x,0) {\x};
+}
+\foreach \y/\label/\before/\after in {
+  5.8/Independent/\IndependentBaseline/\IndependentHybrid,
+  3.8/Floor family/\FloorBaseline/\FloorHybrid,
+  1.8/Modal family/\ModalBaseline/\ModalHybrid} {
+  \node[anchor=east] at (-4,\y-0.38) {\label};
+  \fill[ink!70] (0,\y-0.12) rectangle (\before,\y-0.48);
+  \fill[teal] (0,\y-0.61) rectangle (\after,\y-0.97);
+}
+\node[below] at (90,-0.54) {Mean query time, microseconds};
+\fill[ink!70] (5,7.05) rectangle (13,7.35);
+\node[anchor=west,font=\footnotesize] at (15,7.2) {Nominal routing};
+\fill[teal] (89,7.05) rectangle (97,7.35);
+\node[anchor=west,font=\footnotesize] at (99,7.2) {Three-reference hybrid};
+\end{tikzpicture}
+\caption{IBM PG2, first seed. Related variants have the largest mean gains. The independent trace still mostly uses nominal updates and refactors.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Topology & Vertices & Cutoff & Refactor & Nominal & Floor & Modal & Hybrid & Speedup \\
+\midrule
+\HybridRows
+\bottomrule
+\end{tabular}
+\caption{Overall mean microseconds on the first seed. Floor and modal are one-extra-reference routers. Speedup compares the hybrid with the fastest tested nominal-reference strategy across the two seeds.}
+\end{table}
+
+On PG2, nominal routing takes \PGOneRefTime{} microseconds on average and the hybrid takes \PGHybridTime{}. The hybrid also improves on the faster one-extra-reference router by \PGSingleProfileSpeed{} times across the two seeds. The repeated recipe explains most of the difference. On independent PG2 edits, the average number of changed edges is 221.1, and the edit incidence rank averages about 189. The related families average about 256 to 278 nominal changes with incidence ranks close to those counts. Compressing cycles alone would leave most coordinates in these workloads. Choosing a nearby reference makes far more of the weights equal before updating.
+
+Pruning and weight materialization together take a median \PrunedMedian{} microseconds across the six runs. The median improvement over scanning every candidate reference is \PrunedMedianSavings{} microseconds. Both implementations choose the same routes on every tested request. The ablation indicates a small dispatch saving at three references. Its value may grow with a larger library of distant references.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrr}
+\toprule
+Topology & Nominal P95 & Hybrid P95 & Cold break-even & Warm break-even \\
+\midrule
+\TailRows
+\bottomrule
+\end{tabular}
+\caption{Two-seed ranges. P95 is in microseconds and uses the fastest tested nominal-reference strategy by mean. Cold queries amortize reference setup and calibration against the best fixed method. Warm queries charge reference setup to the already calibrated nominal router.}
+\end{table}
+
+\section{A threshold-only alternative}
+
+When a client needs only to reject voltage violations, two prepared solves can
+bound a whole family. Take a declared ceiling \(h\) and a floor \(f\). For
+\(f\le w\le h\), write \(G_r=A(r)^{-1}\). Comparing quadratic energies and using
+\(z^\top G_r z=\max_y(2z^\top y-y^\top A(r)y)\) gives
+\(G_h\preceq G_w\preceq G_f\). Set
+\(C=(G_f+G_h)/2\), \(D=(G_f-G_h)/2\), and \(X=G_w-C\). The
+sandwich \(-D\preceq X\preceq D\) gives, for each observation vector \(s\)
+and current vector \(j\),
+\[
+ \left|s^\top Xj\right|\ \,\le\,\ \sqrt{(s^\top D s)(j^\top D j)}.
+\]
+To see this, add the upper quadratic bound at \(ts+j\) to the lower bound
+at \(ts-j\). For all real \(t\) this gives
+\((s^\top D s)t^2-2(s^\top Xj)t+j^\top D j\ge0\).
+Its discriminant is nonpositive. This uses bounds on the bilinear voltage
+itself, including signed currents. Fixed-circuit bounds under current constraints
+are an adjacent approach to sign-off. \cite{najm}
+
+The pilot keeps only the two inverse submatrices on the instrument sites.
+It checks membership in the weight box and rejects a query if any voltage
+interval lies wholly beyond the allowed magnitude. Else it calls the hybrid
+solver unless all intervals certify a pass. On PG2 the median of a separate
+sample of nominal voltage magnitudes defines a test limit. The screen rejects
+\ScreenRejects{} of \ScreenQueries{} requests per seed before solving,
+with zero decision disagreements or interval misses across \ScreenTotalQueries{}
+comparisons against direct patch refactors. Every early decision at this limit
+was a rejection. Computing the box check and intervals costs a median
+\ScreenLatency{} microseconds. Including the decisions and remaining solves,
+the screen adds \ScreenMeanPenalty{} microseconds to the mean on these traces.
+A production screen requires outward numerical error bounds for its cached
+inverse entries. The pilot uses a fixed numerical margin to assess the trade-off.
+
+\section{Scope and deployment tests}
+
+The strongest measured benefit is to repeated families of changes with a stable exterior. The prototype spends \PGColdBreakEven{} PG2 queries to amortize its measured extra setup against the fastest fixed method on the tested mix. With the nominal route already calibrated, it takes \PGWarmBreakEven{} queries to recover reference setup. These estimates exclude the patch preparation shared by all compared methods. PG1 has a much smaller patch-refactor cost and correspondingly less room for gain. Large requests still take the refactor path and determine the latency tail.
+
+Two follow-up comparisons deserve separate workloads. A larger reference library should include its model-selection and memory costs, with holdout requests outside every known family. A physical-design benchmark should supply extracted currents, voltage sources, actual edits and their frequency, and independent reference voltages. OpenROAD PDNSim exposes static IR analysis and a power-grid SPICE export for constructing such a benchmark. Voltage sign-off, transient simulation, and full chip design iteration require their own validation. \cite{openroad}
+
+A Loewner-bounded reference search could exploit the triangle compensation above. A second route could reduce the incidence basis of a cycle-rich edit set before updating. The measured rank ratios show which traces could justify that extra machinery. Adaptive eviction and batching of right-hand sides offer independent choices when the same prepared states recur.
+
+\section{Formalization and reproducibility}
+
+\file{PatchReferences.lean} proves the greatest lower reference, the support inclusion, the directional ratio inequality, the exact energy split, the relative subtraction and energy bounds, the mismatch pruning rule, the triangle check, and the squared voltage radius from the two polarized inequalities. The rank argument follows from the positive active diagonal factor in the proof above. Lean's energy claim concerns the represented update in real arithmetic. Numerical and rational comparisons check the prototype solves separately.
+
+\artifact{path-solve}. The two JSON receipts include calibration points, workload summaries, dispatch counts, the unpruned ablation, setup times, and full-system errors. The reported weight-array bytes exclude the native factor objects. The package and commands in the bilingual README run on the project toolchain.
+
+\begin{thebibliography}{9}
+\bibitem{davis} T. A. Davis and W. W. Hager. Multiple-rank modifications of a sparse Cholesky factorization. \emph{SIAM J. Matrix Anal. Appl.}, 22(4), 997--1013. \href{https://doi.org/10.1137/S0895479899357346}{doi:10.1137/S0895479899357346}.
+\bibitem{kron} F. D\"orfler and F. Bullo. Kron reduction of graphs with applications to electrical networks. \href{https://arxiv.org/abs/1102.2950}{arXiv:1102.2950}.
+\bibitem{fuse} P. K. V. V. Nukala and S. Simunovic. An efficient algorithm for simulating fracture using large fuse networks. \href{https://arxiv.org/abs/cond-mat/0503719}{arXiv:cond-mat/0503719}.
+\bibitem{patch} C. C. Hsu and GPT-6.2 Sol. Exact conductance scenarios in branching network patches. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/branching-patches.pdf}{Companion manuscript}.
+\bibitem{ibm} S.-H. R. Nassif. Power grid analysis benchmarks. \href{https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html}{IBM benchmark downloads}.
+\bibitem{belgium} 10th DIMACS Implementation Challenge. \href{https://sites.cc.gatech.edu/dimacs10/archive/streets.shtml}{Street networks}.
+\bibitem{najm} P. Al Haddad and F. N. Najm. Power grid correction using sensitivity analysis under an RC model. \href{https://www.eecg.toronto.edu/~najm/papers/dac11-pamela.pdf}{DAC 2011}.
+\bibitem{openroad} OpenROAD project. \href{https://openroad.readthedocs.io/en/latest/main/src/psm/README.html}{IR drop analysis and power-grid SPICE export}.
+\end{thebibliography}
+\end{document}

@@ -82,6 +82,30 @@ python -B benchmark_patches.py --library "$scenario_library" --trials 12 --seed 
 
 Run `lake build PatchRank` from the math repository root to check the Lean proofs.
 
+## Follow-up study on hybrid patch solves
+
+Route small changes to native sparse updates and use patch refactorization for larger changes. Two extra factors represent reusable editing families. The floor uses the lowest declared conductance of each edge and permits positive-only updates within its family. The modal reference uses the most frequent declared weight per edge. The router skips references whose precomputed mismatch count is too large for the current request. [Paper (PDF)](hybrid-patches.pdf) · [Source](hybrid-patches.tex) · [Solver](hybrid_patches.py) · [Lean 4](PatchReferences.lean)
+
+Across two seeds on IBM PG2, the mixed trace averaged 79.9–86.7 µs per request with the hybrid and 147.5–157.3 µs with nominal routing, a 1.82–1.85× speedup. On Belgium the speedup was 1.71–1.73×. PG1 improved 1.11–1.12× against its fastest tested nominal-reference method. On PG2, the measured extra setup took roughly 373–401 requests to amortize against the best fixed method, or 84–91 requests when nominal calibration was already available. The PG2 P95 was 167.8–181.2 µs with the hybrid and 167.9–174.1 µs with nominal routing. The timing includes reference selection and uses generated edits and currents on original topologies. [Main timing](hybrid-results.json) · [Second seed](hybrid-repeat.json)
+
+The floor bounds the represented update's relative energy error and minimizes the support of every nonnegative update among coordinatewise lower references. In a two-vertex check, a unit reference rounds both a closure and a conductance of $2^{-56}$ to the same delta. The floor route recovers voltages of 1 and $8/9$. The verifier also checks 128 patch requests against rational full-system solves. A threshold-only experiment screened 35–38 of 144 PG2 requests per seed at the median calibrated limit. Including the screen raised the mean decision time by 2.5–3.1 µs on that trace. [Numeric verification](hybrid-verification.json) · [Screening results](hybrid-screening.json)
+
+Reuse the Ubuntu/macOS environment, the CHOLMOD bridge, and the IBM and Belgium files prepared above. The numerical verifier and a 24-request PG2 smoke run also passed on Ubuntu 24.04. Run the commands from this directory and the Lean build from the repository root.
+
+```sh
+python -B verify_hybrid_patches.py --library "$scenario_library"
+for seed in 94127 94211; do
+  python -B benchmark_hybrid_patches.py --library "$scenario_library" --seed "$seed" \
+    --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
+    --roads "$scenario_data/belgium_osm.bin" > "$native_build/hybrid-$seed.json"
+  python -B screen_hybrid_patches.py --library "$scenario_library" --seed "$seed" \
+    --ibm "$scenario_data/ibmpg2.spice.bz2" > "$native_build/screen-$seed.json"
+done
+python -B render_hybrid_report.py | diff -u hybrid-report.tex -
+```
+
+Run `lake build PatchReferences` to check the floor, routing, and voltage bounds.
+
 ## Original road networks and selected CHOLMOD solves
 
 Each query specifies 32 inputs and reads 64 vertices. Belgium, the Netherlands, and Luxembourg use their original topology and the same ground conductance at every vertex. CHOLMOD runs triangular solves with a sparse right-hand side and specified output vertices. MUMPS was tested separately for sparse right-hand sides and selected inverse entries. The table shows first-run median query times in milliseconds on a single Apple M2 thread.

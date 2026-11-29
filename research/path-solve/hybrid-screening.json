@@ -1,0 +1,168 @@
+{
+  "dataset": "ibmpg2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "runs": [
+    {
+      "evaluation_seed": 94127,
+      "calibration_seed": 95100,
+      "queries": 144,
+      "fixed_voltage_limits_from_nominal": {
+        "25": 0.010171834296619636,
+        "50": 0.02941171242077436,
+        "75": 0.07369918008851253
+      },
+      "preparation_us_including_nominal_calibration_inverse": 3644.625,
+      "box_check_and_interval_p50_us": 10.125,
+      "decision_cutoff": 64,
+      "median_calibrated_limit_mean_decision_us": {
+        "solve_each": 81.40184722222223,
+        "screen_then_solve": 84.50634027777778
+      },
+      "interval_misses_vs_refactor": 0,
+      "decisions_disagreeing_with_refactor": 0,
+      "counts": {
+        "all": {
+          "25": {
+            "needs_solve": 55,
+            "above_limit": 45,
+            "outside_box": 44
+          },
+          "50": {
+            "needs_solve": 65,
+            "outside_box": 44,
+            "above_limit": 35
+          },
+          "75": {
+            "needs_solve": 85,
+            "outside_box": 44,
+            "above_limit": 15
+          }
+        },
+        "floor_family": {
+          "25": {
+            "above_limit": 25,
+            "needs_solve": 23
+          },
+          "50": {
+            "above_limit": 21,
+            "needs_solve": 27
+          },
+          "75": {
+            "above_limit": 11,
+            "needs_solve": 37
+          }
+        },
+        "independent": {
+          "25": {
+            "above_limit": 2,
+            "outside_box": 44,
+            "needs_solve": 2
+          },
+          "50": {
+            "needs_solve": 3,
+            "outside_box": 44,
+            "above_limit": 1
+          },
+          "75": {
+            "needs_solve": 4,
+            "outside_box": 44
+          }
+        },
+        "modal_family": {
+          "25": {
+            "needs_solve": 30,
+            "above_limit": 18
+          },
+          "50": {
+            "needs_solve": 35,
+            "above_limit": 13
+          },
+          "75": {
+            "needs_solve": 44,
+            "above_limit": 4
+          }
+        }
+      }
+    },
+    {
+      "evaluation_seed": 94211,
+      "calibration_seed": 95100,
+      "queries": 144,
+      "fixed_voltage_limits_from_nominal": {
+        "25": 0.010171834296619636,
+        "50": 0.02941171242077436,
+        "75": 0.07369918008851253
+      },
+      "preparation_us_including_nominal_calibration_inverse": 4023.666,
+      "box_check_and_interval_p50_us": 9.916,
+      "decision_cutoff": 64,
+      "median_calibrated_limit_mean_decision_us": {
+        "solve_each": 81.06478472222221,
+        "screen_then_solve": 83.59146527777779
+      },
+      "interval_misses_vs_refactor": 0,
+      "decisions_disagreeing_with_refactor": 0,
+      "counts": {
+        "all": {
+          "25": {
+            "above_limit": 48,
+            "outside_box": 46,
+            "needs_solve": 50
+          },
+          "50": {
+            "above_limit": 38,
+            "outside_box": 46,
+            "needs_solve": 60
+          },
+          "75": {
+            "needs_solve": 80,
+            "outside_box": 46,
+            "above_limit": 18
+          }
+        },
+        "floor_family": {
+          "25": {
+            "above_limit": 25,
+            "needs_solve": 23
+          },
+          "50": {
+            "above_limit": 18,
+            "needs_solve": 30
+          },
+          "75": {
+            "needs_solve": 37,
+            "above_limit": 11
+          }
+        },
+        "independent": {
+          "25": {
+            "outside_box": 46,
+            "needs_solve": 2
+          },
+          "50": {
+            "outside_box": 46,
+            "needs_solve": 2
+          },
+          "75": {
+            "outside_box": 46,
+            "needs_solve": 2
+          }
+        },
+        "modal_family": {
+          "25": {
+            "needs_solve": 25,
+            "above_limit": 23
+          },
+          "50": {
+            "needs_solve": 28,
+            "above_limit": 20
+          },
+          "75": {
+            "needs_solve": 41,
+            "above_limit": 7
+          }
+        }
+      }
+    }
+  ]
+}

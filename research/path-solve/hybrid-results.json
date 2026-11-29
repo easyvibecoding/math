@@ -1,0 +1,1249 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.8",
+  "numpy": "2.2.6",
+  "scipy": "1.16.1",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "evaluation_seed": 94127,
+  "scenarios_per_group": 48,
+  "timing_passes": 5,
+  "datasets": {
+    "ibmpg1": {
+      "positive_resistor_records": 30027,
+      "zero_resistors_omitted": 0,
+      "vertices": 30583,
+      "edges": 30027,
+      "patch_interior": 480,
+      "patch_ports": 4,
+      "editable_edges": 515,
+      "candidate_edges": 515,
+      "cholmod_version": "5.3.1",
+      "common_family_edges": 256,
+      "uniform_ground": 0.129098334201161,
+      "cutoff": 16,
+      "calibration_seed": 91074,
+      "calibration": [
+        {
+          "edits": 1,
+          "p50_us": {
+            "nominal": 27.917,
+            "refactor": 40.083
+          }
+        },
+        {
+          "edits": 4,
+          "p50_us": {
+            "nominal": 28.333,
+            "refactor": 38.291
+          }
+        },
+        {
+          "edits": 16,
+          "p50_us": {
+            "nominal": 33.084,
+            "refactor": 39.833
+          }
+        },
+        {
+          "edits": 32,
+          "p50_us": {
+            "nominal": 41.75,
+            "refactor": 40.417
+          }
+        }
+      ],
+      "shared_patch_setup_us": 19177.25,
+      "reference_setup_us": 3774.375,
+      "calibration_us": 6313.417,
+      "woodbury_setup_us": 4035.167,
+      "woodbury_array_bytes": 2280488,
+      "reference_weight_bytes": 12360,
+      "hybrid_selection_us": {
+        "pruned": {
+          "p50": 7.583,
+          "p95": 12.16605
+        },
+        "scan": {
+          "p50": 8.708,
+          "p95": 11.25
+        }
+      },
+      "fastest_fixed": "refactor",
+      "fastest_single_reference": "refactor",
+      "hybrid_break_even_queries_vs_fastest_fixed": 2310,
+      "hybrid_break_even_queries_vs_nominal_route": 840,
+      "scaled_error_vs_refactor": {
+        "refactor": 0.0,
+        "nominal_update": 2.377456496527374e-13,
+        "nominal_route": 1.2212453270876722e-15,
+        "floor_route": 6.8833827526759706e-15,
+        "modal_route": 1.2212453270876722e-15,
+        "hybrid_scan": 6.8833827526759706e-15,
+        "hybrid": 6.8833827526759706e-15,
+        "woodbury_route": 2.4424906541753444e-15
+      },
+      "full_refactor_checks": [
+        {
+          "group": "independent",
+          "nominal_edits": 515,
+          "scaled_error": 3.787758559460911e-15
+        },
+        {
+          "group": "floor_family",
+          "nominal_edits": 363,
+          "scaled_error": 0.0
+        },
+        {
+          "group": "modal_family",
+          "nominal_edits": 256,
+          "scaled_error": 1.915134717478395e-15
+        }
+      ],
+      "workloads": {
+        "all": {
+          "queries": 144,
+          "mean_nominal_edits": 239.34027777777777,
+          "mean_incidence_rank": 236.74305555555554,
+          "methods": {
+            "refactor": {
+              "mean_us": 40.96992361111111,
+              "p50_us": 39.459,
+              "p95_us": 49.0233,
+              "routes": {
+                "refactor": 144
+              }
+            },
+            "nominal_update": {
+              "mean_us": 95.30904166666667,
+              "p50_us": 92.771,
+              "p95_us": 169.66419999999997,
+              "routes": {
+                "nominal": 144
+              }
+            },
+            "nominal_route": {
+              "mean_us": 41.09981944444444,
+              "p50_us": 40.896,
+              "p95_us": 45.658049999999996,
+              "routes": {
+                "refactor": 132,
+                "nominal": 12
+              }
+            },
+            "floor_route": {
+              "mean_us": 40.37211111111111,
+              "p50_us": 42.375,
+              "p95_us": 52.34995,
+              "routes": {
+                "refactor": 96,
+                "floor": 36,
+                "nominal": 12
+              }
+            },
+            "modal_route": {
+              "mean_us": 39.245652777777785,
+              "p50_us": 42.333,
+              "p95_us": 47.57325,
+              "routes": {
+                "refactor": 93,
+                "modal": 39,
+                "nominal": 12
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 37.80090277777778,
+              "p50_us": 34.667,
+              "p95_us": 50.45809999999999,
+              "routes": {
+                "refactor": 57,
+                "floor": 36,
+                "modal": 39,
+                "nominal": 12
+              }
+            },
+            "hybrid": {
+              "mean_us": 36.60270833333333,
+              "p50_us": 35.1455,
+              "p95_us": 48.1187,
+              "routes": {
+                "refactor": 57,
+                "floor": 36,
+                "modal": 39,
+                "nominal": 12
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 45.882506944444444,
+              "p50_us": 41.875,
+              "p95_us": 68.96874999999994,
+              "routes": {
+                "refactor": 132,
+                "woodbury": 12
+              }
+            }
+          }
+        },
+        "independent": {
+          "queries": 48,
+          "mean_nominal_edits": 189.5,
+          "mean_incidence_rank": 181.77083333333334,
+          "methods": {
+            "refactor": {
+              "mean_us": 41.22058333333334,
+              "p50_us": 39.6255,
+              "p95_us": 48.8317,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "nominal_update": {
+              "mean_us": 87.4756875,
+              "p50_us": 66.3125,
+              "p95_us": 199.03124999999997,
+              "routes": {
+                "nominal": 48
+              }
+            },
+            "nominal_route": {
+              "mean_us": 39.7004375,
+              "p50_us": 40.833,
+              "p95_us": 42.91665,
+              "routes": {
+                "refactor": 36,
+                "nominal": 12
+              }
+            },
+            "floor_route": {
+              "mean_us": 41.04425,
+              "p50_us": 41.687,
+              "p95_us": 50.099999999999994,
+              "routes": {
+                "refactor": 36,
+                "nominal": 12
+              }
+            },
+            "modal_route": {
+              "mean_us": 39.624125,
+              "p50_us": 41.9165,
+              "p95_us": 45.8183,
+              "routes": {
+                "refactor": 36,
+                "nominal": 12
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 43.57033333333333,
+              "p50_us": 44.854,
+              "p95_us": 55.76875,
+              "routes": {
+                "refactor": 36,
+                "nominal": 12
+              }
+            },
+            "hybrid": {
+              "mean_us": 40.465333333333334,
+              "p50_us": 42.563,
+              "p95_us": 48.45,
+              "routes": {
+                "refactor": 36,
+                "nominal": 12
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 51.861041666666665,
+              "p50_us": 42.5835,
+              "p95_us": 98.71064999999997,
+              "routes": {
+                "refactor": 36,
+                "woodbury": 12
+              }
+            }
+          }
+        },
+        "floor_family": {
+          "queries": 48,
+          "mean_nominal_edits": 272.5208333333333,
+          "mean_incidence_rank": 272.4583333333333,
+          "methods": {
+            "refactor": {
+              "mean_us": 40.96697916666667,
+              "p50_us": 39.4375,
+              "p95_us": 46.0933,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "nominal_update": {
+              "mean_us": 103.21960416666666,
+              "p50_us": 95.479,
+              "p95_us": 142.18124999999998,
+              "routes": {
+                "nominal": 48
+              }
+            },
+            "nominal_route": {
+              "mean_us": 41.9514375,
+              "p50_us": 40.9585,
+              "p95_us": 46.983549999999994,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "floor_route": {
+              "mean_us": 35.364604166666666,
+              "p50_us": 33.729,
+              "p95_us": 45.19365,
+              "routes": {
+                "floor": 36,
+                "refactor": 12
+              }
+            },
+            "modal_route": {
+              "mean_us": 43.84897916666667,
+              "p50_us": 42.8955,
+              "p95_us": 48.95569999999999,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 35.85064583333334,
+              "p50_us": 32.8125,
+              "p95_us": 50.1249,
+              "routes": {
+                "floor": 36,
+                "refactor": 12
+              }
+            },
+            "hybrid": {
+              "mean_us": 35.235166666666665,
+              "p50_us": 32.208,
+              "p95_us": 48.34585,
+              "routes": {
+                "floor": 36,
+                "refactor": 12
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 43.18227083333334,
+              "p50_us": 42.0005,
+              "p95_us": 49.91305,
+              "routes": {
+                "refactor": 48
+              }
+            }
+          }
+        },
+        "modal_family": {
+          "queries": 48,
+          "mean_nominal_edits": 256.0,
+          "mean_incidence_rank": 256.0,
+          "methods": {
+            "refactor": {
+              "mean_us": 40.722208333333334,
+              "p50_us": 39.3745,
+              "p95_us": 49.114349999999995,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "nominal_update": {
+              "mean_us": 95.23183333333333,
+              "p50_us": 92.3545,
+              "p95_us": 119.04779999999997,
+              "routes": {
+                "nominal": 48
+              }
+            },
+            "nominal_route": {
+              "mean_us": 41.64758333333334,
+              "p50_us": 40.875,
+              "p95_us": 46.11425,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "floor_route": {
+              "mean_us": 44.707479166666666,
+              "p50_us": 43.292,
+              "p95_us": 53.54165,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "modal_route": {
+              "mean_us": 34.26385416666667,
+              "p50_us": 32.2705,
+              "p95_us": 45.49825,
+              "routes": {
+                "modal": 39,
+                "refactor": 9
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 33.98172916666667,
+              "p50_us": 32.6665,
+              "p95_us": 45.260850000000005,
+              "routes": {
+                "modal": 39,
+                "refactor": 9
+              }
+            },
+            "hybrid": {
+              "mean_us": 34.107625,
+              "p50_us": 32.6045,
+              "p95_us": 45.72665,
+              "routes": {
+                "modal": 39,
+                "refactor": 9
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 42.60420833333333,
+              "p50_us": 41.5415,
+              "p95_us": 49.539699999999996,
+              "routes": {
+                "refactor": 48
+              }
+            }
+          }
+        }
+      }
+    },
+    "ibmpg2": {
+      "positive_resistor_records": 208325,
+      "zero_resistors_omitted": 0,
+      "vertices": 127235,
+      "edges": 208325,
+      "patch_interior": 480,
+      "patch_ports": 67,
+      "editable_edges": 809,
+      "candidate_edges": 768,
+      "cholmod_version": "5.3.1",
+      "common_family_edges": 256,
+      "uniform_ground": 0.07812499999999999,
+      "cutoff": 64,
+      "calibration_seed": 91074,
+      "calibration": [
+        {
+          "edits": 1,
+          "p50_us": {
+            "nominal": 42.417,
+            "refactor": 167.875
+          }
+        },
+        {
+          "edits": 4,
+          "p50_us": {
+            "nominal": 47.625,
+            "refactor": 174.208
+          }
+        },
+        {
+          "edits": 16,
+          "p50_us": {
+            "nominal": 68.459,
+            "refactor": 173.666
+          }
+        },
+        {
+          "edits": 32,
+          "p50_us": {
+            "nominal": 89.5,
+            "refactor": 169.167
+          }
+        },
+        {
+          "edits": 64,
+          "p50_us": {
+            "nominal": 148.625,
+            "refactor": 169.958
+          }
+        },
+        {
+          "edits": 96,
+          "p50_us": {
+            "nominal": 190.417,
+            "refactor": 169.958
+          }
+        }
+      ],
+      "shared_patch_setup_us": 699663.375,
+      "reference_setup_us": 6385.416,
+      "calibration_us": 26045.333,
+      "woodbury_setup_us": 11956.792,
+      "woodbury_array_bytes": 5479208,
+      "reference_weight_bytes": 19416,
+      "hybrid_selection_us": {
+        "pruned": {
+          "p50": 8.4585,
+          "p95": 11.0
+        },
+        "scan": {
+          "p50": 9.042,
+          "p95": 10.875
+        }
+      },
+      "fastest_fixed": "refactor",
+      "fastest_single_reference": "nominal_route",
+      "hybrid_break_even_queries_vs_fastest_fixed": 401,
+      "hybrid_break_even_queries_vs_nominal_route": 91,
+      "scaled_error_vs_refactor": {
+        "refactor": 0.0,
+        "nominal_update": 1.787459069646502e-14,
+        "nominal_route": 1.2490009027033011e-15,
+        "floor_route": 1.7208456881689926e-15,
+        "modal_route": 1.2490009027033011e-15,
+        "hybrid_scan": 1.7208456881689926e-15,
+        "hybrid": 1.7208456881689926e-15,
+        "woodbury_route": 1.942890293094024e-15
+      },
+      "full_refactor_checks": [
+        {
+          "group": "independent",
+          "nominal_edits": 768,
+          "scaled_error": 1.1102230246251565e-15
+        },
+        {
+          "group": "floor_family",
+          "nominal_edits": 393,
+          "scaled_error": 8.881784197001252e-16
+        },
+        {
+          "group": "modal_family",
+          "nominal_edits": 256,
+          "scaled_error": 3.5388358909926865e-16
+        }
+      ],
+      "workloads": {
+        "all": {
+          "queries": 144,
+          "mean_nominal_edits": 251.5,
+          "mean_incidence_rank": 240.70138888888889,
+          "methods": {
+            "refactor": {
+              "mean_us": 167.7034097222222,
+              "p50_us": 167.8955,
+              "p95_us": 174.17849999999999,
+              "routes": {
+                "refactor": 144
+              }
+            },
+            "nominal_update": {
+              "mean_us": 427.38716666666664,
+              "p50_us": 433.25,
+              "p95_us": 834.9311999999999,
+              "routes": {
+                "nominal": 144
+              }
+            },
+            "nominal_route": {
+              "mean_us": 157.34665972222223,
+              "p50_us": 171.75,
+              "p95_us": 174.0588,
+              "routes": {
+                "refactor": 120,
+                "nominal": 24
+              }
+            },
+            "floor_route": {
+              "mean_us": 124.97334722222224,
+              "p50_us": 169.3545,
+              "p95_us": 179.84815,
+              "routes": {
+                "refactor": 78,
+                "nominal": 24,
+                "floor": 42
+              }
+            },
+            "modal_route": {
+              "mean_us": 119.53356944444447,
+              "p50_us": 168.1245,
+              "p95_us": 179.29555,
+              "routes": {
+                "modal": 45,
+                "nominal": 24,
+                "refactor": 75
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 88.28208333333333,
+              "p50_us": 56.75,
+              "p95_us": 185.6876,
+              "routes": {
+                "modal": 45,
+                "nominal": 24,
+                "refactor": 33,
+                "floor": 42
+              }
+            },
+            "hybrid": {
+              "mean_us": 86.65940277777776,
+              "p50_us": 54.7705,
+              "p95_us": 181.2482,
+              "routes": {
+                "modal": 45,
+                "nominal": 24,
+                "refactor": 33,
+                "floor": 42
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 158.73004166666666,
+              "p50_us": 171.04149999999998,
+              "p95_us": 177.6768,
+              "routes": {
+                "refactor": 126,
+                "woodbury": 18
+              }
+            }
+          }
+        },
+        "independent": {
+          "queries": 48,
+          "mean_nominal_edits": 221.125,
+          "mean_incidence_rank": 189.33333333333334,
+          "methods": {
+            "refactor": {
+              "mean_us": 168.23524999999998,
+              "p50_us": 168.25,
+              "p95_us": 174.63135,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "nominal_update": {
+              "mean_us": 382.08250000000004,
+              "p50_us": 190.7505,
+              "p95_us": 1205.575,
+              "routes": {
+                "nominal": 48
+              }
+            },
+            "nominal_route": {
+              "mean_us": 128.47564583333335,
+              "p50_us": 159.375,
+              "p95_us": 173.24725,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "floor_route": {
+              "mean_us": 130.90883333333332,
+              "p50_us": 169.35399999999998,
+              "p95_us": 181.9397,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "modal_route": {
+              "mean_us": 128.12243750000002,
+              "p50_us": 160.41649999999998,
+              "p95_us": 178.3352,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 135.30810416666668,
+              "p50_us": 163.6875,
+              "p95_us": 187.83915,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "hybrid": {
+              "mean_us": 131.20389583333335,
+              "p50_us": 159.4995,
+              "p95_us": 182.275,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 132.41933333333333,
+              "p50_us": 167.33350000000002,
+              "p95_us": 175.79595,
+              "routes": {
+                "woodbury": 18,
+                "refactor": 30
+              }
+            }
+          }
+        },
+        "floor_family": {
+          "queries": 48,
+          "mean_nominal_edits": 277.375,
+          "mean_incidence_rank": 276.7708333333333,
+          "methods": {
+            "refactor": {
+              "mean_us": 167.2959375,
+              "p50_us": 167.208,
+              "p95_us": 172.7851,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "nominal_update": {
+              "mean_us": 467.3333333333333,
+              "p50_us": 441.0625,
+              "p95_us": 633.4793999999999,
+              "routes": {
+                "nominal": 48
+              }
+            },
+            "nominal_route": {
+              "mean_us": 171.62939583333332,
+              "p50_us": 171.83350000000002,
+              "p95_us": 176.10614999999999,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "floor_route": {
+              "mean_us": 69.0668125,
+              "p50_us": 53.5,
+              "p95_us": 170.36885,
+              "routes": {
+                "floor": 42,
+                "refactor": 6
+              }
+            },
+            "modal_route": {
+              "mean_us": 173.85677083333334,
+              "p50_us": 173.625,
+              "p95_us": 181.2045,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 71.0955,
+              "p50_us": 54.625,
+              "p95_us": 179.5204,
+              "routes": {
+                "floor": 42,
+                "refactor": 6
+              }
+            },
+            "hybrid": {
+              "mean_us": 70.5113125,
+              "p50_us": 53.333,
+              "p95_us": 179.11599999999999,
+              "routes": {
+                "floor": 42,
+                "refactor": 6
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 171.46962500000004,
+              "p50_us": 171.583,
+              "p95_us": 178.55625,
+              "routes": {
+                "refactor": 48
+              }
+            }
+          }
+        },
+        "modal_family": {
+          "queries": 48,
+          "mean_nominal_edits": 256.0,
+          "mean_incidence_rank": 256.0,
+          "methods": {
+            "refactor": {
+              "mean_us": 167.57904166666665,
+              "p50_us": 167.812,
+              "p95_us": 172.48125,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "nominal_update": {
+              "mean_us": 432.7456666666667,
+              "p50_us": 432.83299999999997,
+              "p95_us": 452.24835,
+              "routes": {
+                "nominal": 48
+              }
+            },
+            "nominal_route": {
+              "mean_us": 171.93493750000002,
+              "p50_us": 172.41649999999998,
+              "p95_us": 173.4955,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "floor_route": {
+              "mean_us": 174.9443958333333,
+              "p50_us": 175.1875,
+              "p95_us": 181.94825,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "modal_route": {
+              "mean_us": 56.621500000000005,
+              "p50_us": 44.75,
+              "p95_us": 163.41874999999996,
+              "routes": {
+                "modal": 45,
+                "refactor": 3
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 58.44264583333334,
+              "p50_us": 47.2495,
+              "p95_us": 167.89364999999995,
+              "routes": {
+                "modal": 45,
+                "refactor": 3
+              }
+            },
+            "hybrid": {
+              "mean_us": 58.263,
+              "p50_us": 46.3755,
+              "p95_us": 166.31259999999995,
+              "routes": {
+                "modal": 45,
+                "refactor": 3
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 172.30116666666666,
+              "p50_us": 171.6045,
+              "p95_us": 177.15395,
+              "routes": {
+                "refactor": 48
+              }
+            }
+          }
+        }
+      }
+    },
+    "belgium_osm": {
+      "vertices": 1441295,
+      "edges": 1549970,
+      "patch_interior": 480,
+      "patch_ports": 75,
+      "editable_edges": 708,
+      "candidate_edges": 708,
+      "cholmod_version": "5.3.1",
+      "common_family_edges": 256,
+      "uniform_ground": 0.015,
+      "cutoff": 64,
+      "calibration_seed": 91074,
+      "calibration": [
+        {
+          "edits": 1,
+          "p50_us": {
+            "nominal": 34.083,
+            "refactor": 137.667
+          }
+        },
+        {
+          "edits": 4,
+          "p50_us": {
+            "nominal": 37.958,
+            "refactor": 124.167
+          }
+        },
+        {
+          "edits": 16,
+          "p50_us": {
+            "nominal": 56.833,
+            "refactor": 141.209
+          }
+        },
+        {
+          "edits": 32,
+          "p50_us": {
+            "nominal": 76.334,
+            "refactor": 133.25
+          }
+        },
+        {
+          "edits": 64,
+          "p50_us": {
+            "nominal": 111.125,
+            "refactor": 126.5
+          }
+        },
+        {
+          "edits": 96,
+          "p50_us": {
+            "nominal": 144.875,
+            "refactor": 132.125
+          }
+        }
+      ],
+      "shared_patch_setup_us": 2372236.834,
+      "reference_setup_us": 5039.583,
+      "calibration_us": 20635.375,
+      "woodbury_setup_us": 7942.75,
+      "woodbury_array_bytes": 4224384,
+      "reference_weight_bytes": 16992,
+      "hybrid_selection_us": {
+        "pruned": {
+          "p50": 9.2085,
+          "p95": 17.18779999999998
+        },
+        "scan": {
+          "p50": 9.625,
+          "p95": 20.619399999999967
+        }
+      },
+      "fastest_fixed": "refactor",
+      "fastest_single_reference": "nominal_route",
+      "hybrid_break_even_queries_vs_fastest_fixed": 441,
+      "hybrid_break_even_queries_vs_nominal_route": 101,
+      "scaled_error_vs_refactor": {
+        "refactor": 0.0,
+        "nominal_update": 9.092726571680032e-14,
+        "nominal_route": 1.4102900899848098e-15,
+        "floor_route": 1.9310607667386815e-15,
+        "modal_route": 1.4102900899848098e-15,
+        "hybrid_scan": 1.9310607667386815e-15,
+        "hybrid": 1.9310607667386815e-15,
+        "woodbury_route": 1.451675339242523e-15
+      },
+      "full_refactor_checks": [
+        {
+          "group": "independent",
+          "nominal_edits": 708,
+          "scaled_error": 1.6711179675548655e-14
+        },
+        {
+          "group": "floor_family",
+          "nominal_edits": 389,
+          "scaled_error": 2.2376541469979342e-15
+        },
+        {
+          "group": "modal_family",
+          "nominal_edits": 256,
+          "scaled_error": 5.134781488891349e-16
+        }
+      ],
+      "workloads": {
+        "all": {
+          "queries": 144,
+          "mean_nominal_edits": 248.88888888888889,
+          "mean_incidence_rank": 240.01388888888889,
+          "methods": {
+            "refactor": {
+              "mean_us": 126.67556944444443,
+              "p50_us": 126.125,
+              "p95_us": 129.48125,
+              "routes": {
+                "refactor": 144
+              }
+            },
+            "nominal_update": {
+              "mean_us": 329.95975,
+              "p50_us": 338.25,
+              "p95_us": 643.425,
+              "routes": {
+                "nominal": 144
+              }
+            },
+            "nominal_route": {
+              "mean_us": 118.58106944444444,
+              "p50_us": 128.08350000000002,
+              "p95_us": 131.23755,
+              "routes": {
+                "refactor": 120,
+                "nominal": 24
+              }
+            },
+            "floor_route": {
+              "mean_us": 95.12993055555556,
+              "p50_us": 128.52100000000002,
+              "p95_us": 135.4982,
+              "routes": {
+                "floor": 42,
+                "nominal": 24,
+                "refactor": 78
+              }
+            },
+            "modal_route": {
+              "mean_us": 92.95575000000001,
+              "p50_us": 129.9795,
+              "p95_us": 132.9874,
+              "routes": {
+                "refactor": 78,
+                "nominal": 24,
+                "modal": 42
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 69.50434027777777,
+              "p50_us": 46.167,
+              "p95_us": 136.64825,
+              "routes": {
+                "floor": 42,
+                "nominal": 24,
+                "refactor": 36,
+                "modal": 42
+              }
+            },
+            "hybrid": {
+              "mean_us": 68.44299305555555,
+              "p50_us": 44.5625,
+              "p95_us": 135.8687,
+              "routes": {
+                "floor": 42,
+                "nominal": 24,
+                "refactor": 36,
+                "modal": 42
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 119.48032638888887,
+              "p50_us": 128.20850000000002,
+              "p95_us": 132.85625,
+              "routes": {
+                "refactor": 126,
+                "woodbury": 18
+              }
+            }
+          }
+        },
+        "independent": {
+          "queries": 48,
+          "mean_nominal_edits": 213.625,
+          "mean_incidence_rank": 189.97916666666666,
+          "methods": {
+            "refactor": {
+              "mean_us": 126.03902083333332,
+              "p50_us": 125.958,
+              "p95_us": 127.5956,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "nominal_update": {
+              "mean_us": 286.796,
+              "p50_us": 146.187,
+              "p95_us": 865.6499,
+              "routes": {
+                "nominal": 48
+              }
+            },
+            "nominal_route": {
+              "mean_us": 98.03827083333333,
+              "p50_us": 123.4375,
+              "p95_us": 129.9581,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "floor_route": {
+              "mean_us": 98.693625,
+              "p50_us": 122.4795,
+              "p95_us": 132.7626,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "modal_route": {
+              "mean_us": 99.12941666666666,
+              "p50_us": 121.7705,
+              "p95_us": 132.90165,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 102.686625,
+              "p50_us": 126.0835,
+              "p95_us": 139.0377,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "hybrid": {
+              "mean_us": 99.36804166666667,
+              "p50_us": 120.9375,
+              "p95_us": 136.14605,
+              "routes": {
+                "nominal": 24,
+                "refactor": 24
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 100.54352083333333,
+              "p50_us": 127.8545,
+              "p95_us": 129.48355,
+              "routes": {
+                "woodbury": 18,
+                "refactor": 30
+              }
+            }
+          }
+        },
+        "floor_family": {
+          "queries": 48,
+          "mean_nominal_edits": 277.0416666666667,
+          "mean_incidence_rank": 275.0625,
+          "methods": {
+            "refactor": {
+              "mean_us": 127.15787499999999,
+              "p50_us": 126.312,
+              "p95_us": 130.1478,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "nominal_update": {
+              "mean_us": 364.0789375,
+              "p50_us": 344.58349999999996,
+              "p95_us": 490.6373,
+              "routes": {
+                "nominal": 48
+              }
+            },
+            "nominal_route": {
+              "mean_us": 129.25,
+              "p50_us": 128.375,
+              "p95_us": 132.5331,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "floor_route": {
+              "mean_us": 55.19702083333333,
+              "p50_us": 41.521,
+              "p95_us": 130.49725,
+              "routes": {
+                "floor": 42,
+                "refactor": 6
+              }
+            },
+            "modal_route": {
+              "mean_us": 131.6284375,
+              "p50_us": 131.0,
+              "p95_us": 134.2228,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 56.30125,
+              "p50_us": 42.479,
+              "p95_us": 135.19155,
+              "routes": {
+                "floor": 42,
+                "refactor": 6
+              }
+            },
+            "hybrid": {
+              "mean_us": 56.31422916666667,
+              "p50_us": 42.479,
+              "p95_us": 135.00185,
+              "routes": {
+                "floor": 42,
+                "refactor": 6
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 129.11710416666668,
+              "p50_us": 128.188,
+              "p95_us": 134.2579,
+              "routes": {
+                "refactor": 48
+              }
+            }
+          }
+        },
+        "modal_family": {
+          "queries": 48,
+          "mean_nominal_edits": 256.0,
+          "mean_incidence_rank": 255.0,
+          "methods": {
+            "refactor": {
+              "mean_us": 126.8298125,
+              "p50_us": 126.125,
+              "p95_us": 129.84365,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "nominal_update": {
+              "mean_us": 339.0043125,
+              "p50_us": 338.187,
+              "p95_us": 351.21855,
+              "routes": {
+                "nominal": 48
+              }
+            },
+            "nominal_route": {
+              "mean_us": 128.4549375,
+              "p50_us": 128.10399999999998,
+              "p95_us": 130.39365,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "floor_route": {
+              "mean_us": 131.49914583333333,
+              "p50_us": 131.16649999999998,
+              "p95_us": 136.19375,
+              "routes": {
+                "refactor": 48
+              }
+            },
+            "modal_route": {
+              "mean_us": 48.10939583333334,
+              "p50_us": 38.0,
+              "p95_us": 131.734,
+              "routes": {
+                "modal": 42,
+                "refactor": 6
+              }
+            },
+            "hybrid_scan": {
+              "mean_us": 49.52514583333333,
+              "p50_us": 39.334,
+              "p95_us": 134.99725,
+              "routes": {
+                "modal": 42,
+                "refactor": 6
+              }
+            },
+            "hybrid": {
+              "mean_us": 49.64670833333333,
+              "p50_us": 39.4585,
+              "p95_us": 135.78925,
+              "routes": {
+                "modal": 42,
+                "refactor": 6
+              }
+            },
+            "woodbury_route": {
+              "mean_us": 128.78035416666668,
+              "p50_us": 128.47899999999998,
+              "p95_us": 131.62685,
+              "routes": {
+                "refactor": 48
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

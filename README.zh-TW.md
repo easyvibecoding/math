@@ -14,7 +14,7 @@
 | [有臨時封路時的精確最短路](research/road-routing/README.zh-TW.md) | 第二順位。對三張原始路網比較使用相同地標的雙向 ALT。在每輪改動 32 條道路的工作量上快 2.92–3.62 倍。 [論文](research/road-routing/paper.pdf) · [Lean 4 證明](research/road-routing/RoadRouting.lean) |
 | [用固定切點加速 SQL 等值連接計數](research/window-joins/README.zh-TW.md) | 第三順位。Divvy 真實紀錄上的共用切點查詢，含建表相較最快原生基準快 1.76–6.19 倍，另有 DuckDB 逐項核對。 [論文](research/window-joins/paper.pdf) · [Lean 4 證明](research/window-joins/WindowJoins.lean) |
 | [長環平面圖的精確計數](research/graph-counting/README.zh-TW.md) | 一次查詢依然成立，即使要求平面二分長環圖刪除任一頂點後仍連通。緊湊版保留 $N/g$ 的線性界。 [新論文](research/graph-counting/biconnected-counting.pdf) · [原延伸](research/graph-counting/one-query.pdf) |
-| [長路徑上的選擇性拉普拉斯求解](research/path-solve/README.zh-TW.md) | 分岔區塊也能用固定外部網路精確求解。IBM PG2 每輪改 768 條邊，比同區塊 CHOLMOD 更新快 6.07 倍。另有圖論定理判定影響空間的通用最小維度。 [新論文](research/path-solve/branching-patches.pdf) · [原延伸](research/path-solve/corridor-scenarios.pdf) |
+| [長路徑上的選擇性拉普拉斯求解](research/path-solve/README.zh-TW.md) | 分岔區塊也能用固定外部網路精確求解。IBM PG2 每輪改 768 條邊，比同區塊 CHOLMOD 更新快 6.07 倍。另有圖論定理判定影響空間的通用最小維度。IBM PG2 的合成混合工作量中，混合路由相較最快單參考策略快 1.82–1.85 倍。 [混合路由](research/path-solve/hybrid-patches.pdf) · [分岔區塊](research/path-solve/branching-patches.pdf) · [原延伸](research/path-solve/corridor-scenarios.pdf) |
 | [數獨候選數、環長與第二解](research/sudoku-girth/README.zh-TW.md) | [最短環與第二解](research/sudoku-girth/paper/sudoku-girth.pdf) · [候選壓縮與 #SAT](research/sudoku-girth/paper/candidate-excess.pdf) · [候選數緊界與全域支援](research/sudoku-girth/paper/sharp-girth.pdf)。另收錄 [Lean 4 證明](research/sudoku-girth/formal/README.zh-TW.md) 與 [重跑方法](research/sudoku-girth/research/followups.md)。 |
 
 長環圖計數與選擇性求解都從沒有岔路的路徑切入。一個把邊拉長來控制環長，另一個先壓縮路徑，再算回查詢點。
@@ -25,7 +25,7 @@
 
 ## 驗證與編譯
 
-文字搜尋、道路路由、等值連接、數獨與四篇延伸論文沿用 **Chia Chuan Hsu（許嘉銓）、GPT-6.2 Sol** 的署名。數獨三篇與原始提交歷史收在 `research/sudoku-girth`。GitHub Actions 會建置九個 Lean 函式庫、查核公理依賴，並重跑原生對照測試和四份數獨驗證報告。工作流程也會重編並上傳十二篇論文的 PDF。
+文字搜尋、道路路由、等值連接、數獨與五篇延伸論文沿用 **Chia Chuan Hsu（許嘉銓）、GPT-6.2 Sol** 的署名。數獨三篇與原始提交歷史收在 `research/sudoku-girth`。GitHub Actions 會建置十個 Lean 函式庫、查核公理依賴，並重跑原生對照測試和四份數獨驗證報告。工作流程也會重編並上傳十三篇論文的 PDF。
 
 ## 重跑整個專案
 
@@ -63,7 +63,7 @@ export PATH="/Library/TeX/texbin:$PATH"
 
 ### 驗證與編譯
 
-安裝 Elan 並確認終端機能執行 `lake`。Repo 的 `lean-toolchain` 會選用指定的 Lean 版本。從 Repo 根目錄執行下列指令，即可編譯並核對 Lean 證明、重跑原生與數獨驗證，以及將十二篇論文編譯成 PDF。 [Lean 安裝方式](https://lean-lang.org/install/manual/)
+安裝 Elan 並確認終端機能執行 `lake`。Repo 的 `lean-toolchain` 會選用指定的 Lean 版本。從 Repo 根目錄執行下列指令，即可編譯並核對 Lean 證明、重跑原生與數獨驗證，以及將十三篇論文編譯成 PDF。 [Lean 安裝方式](https://lean-lang.org/install/manual/)
 
 ```sh
 paper_output="$(mktemp -d)"
