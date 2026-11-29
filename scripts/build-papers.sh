@@ -15,7 +15,7 @@ trap 'rm -r "$work"' EXIT
 compile_paper() {
   local directory=$1 source=$2 topic=$3
   echo "Compiling $topic"
-  for pass in 1 2; do
+  for _ in 1 2; do
     if ! (
       cd "$directory"
       xelatex -no-shell-escape -halt-on-error -file-line-error \
@@ -43,3 +43,7 @@ compile_paper "$repo/research/graph-counting" one-query.tex one-query
 compile_paper "$repo/research/path-solve" corridor-scenarios.tex corridor-scenarios
 compile_paper "$repo/research/graph-counting" biconnected-counting.tex biconnected-counting
 compile_paper "$repo/research/path-solve" branching-patches.tex branching-patches
+compile_paper "$repo/research/graph-counting" planar-counting.tex planar-counting
+compile_paper "$repo/research/path-solve" note.tex path-solve
+
+echo "PDFs written to $output"

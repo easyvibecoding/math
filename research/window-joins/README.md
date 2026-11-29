@@ -47,11 +47,11 @@ Grouping and incremental maintenance of equijoins are well studied. This study u
 
 ## Reproduction
 
-Run from this directory. Use C++20, Python 3.12, NumPy, and pandas 2.3.2. Install DuckDB 1.4.3 and pass `--duckdb` to rerun the independent SQL checks.
+Run from this directory with a C++20 compiler and the [Python benchmark environment](../../README.md). The `--duckdb` flag also runs the independent SQL checks.
 
 ```sh
 join_build="$(mktemp -d)"
-clang++ -std=c++20 -O3 join.cpp -o "$join_build/join"
+"${CXX:-c++}" -std=c++20 -O3 join.cpp -o "$join_build/join"
 "$join_build/join"
 curl -fL https://divvy-tripdata.s3.amazonaws.com/202409-divvy-tripdata.zip \
   -o "$join_build/divvy-202409.zip"

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+  echo "Usage: bash scripts/reproduce.sh OUTPUT_DIRECTORY" >&2
+  exit 2
+fi
+
+repo=$(cd "$(dirname "$0")/.." && pwd)
+(
+  cd "$repo"
+  if ! lake exe cache get; then
+    lake env lean --run .lake/packages/mathlib/Cache/Main.lean get
+  fi
+  lake build
+  lake env lean -DwarningAsError=true research/ProofAudit.lean
+)
+bash "$repo/scripts/check-native.sh"
+bash "$repo/scripts/check-sudoku.sh"
+bash "$repo/scripts/build-papers.sh" "$1"

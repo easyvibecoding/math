@@ -55,12 +55,12 @@ xelatex -halt-on-error one-query.tex
 
 ## 重跑
 
-從本資料夾執行。Python 驗證器只使用標準函式庫。Lean 檢查使用本資料夾固定的 Lean 4.19.0 與 Mathlib。第一次重跑時先取得 Mathlib 快取。
+Python 驗證與 PDF 編譯從本資料夾執行。Python 驗證只用標準函式庫。
 
 ```sh
 python3 -B verify.py | diff -u verification.json -
-lake exe cache get
-lake env lean Residues.lean
 xelatex -halt-on-error planar-counting.tex
 xelatex -halt-on-error planar-counting.tex
 ```
+
+依 [專案說明](../../README.zh-TW.md) 備妥工具後，從 Repo 根目錄執行 `lake build Residues` 核對 Lean 證明。

@@ -39,23 +39,23 @@ Lean 證明合併編輯區間、補邊、批次計數與回退全掃描的結果
 
 ## 重跑
 
-Apple clang 21 和 Python 3.12。從本資料夾執行。搜尋器只需 Python 標準函式庫與 C++20。Git 提交固定輸入版本，原始檔從各自的公開 Repo 取用。
+從本資料夾執行。需要 C++20 編譯器與 Python 3.12。搜尋器只需 Python 標準函式庫與 C++20。Git 提交固定輸入版本，原始檔從各自的公開 Repo 取用。
 
 ```sh
 search_build="$(mktemp -d)"
-clang++ -std=c++20 -O3 -dynamiclib matcher.cpp -o "$search_build/literal.dylib"
-python3.12 -B benchmark.py --library "$search_build/literal.dylib"
+"${CXX:-c++}" -std=c++20 -O3 -fPIC -shared matcher.cpp -o "$search_build/literal.so"
+python3.12 -B benchmark.py --library "$search_build/literal.so"
 
 git init -q "$search_build/sqlite"
 git -C "$search_build/sqlite" remote add origin https://github.com/sqlite/sqlite.git
 git -C "$search_build/sqlite" fetch --depth=1000 origin b50e52db7f4868c376e276b06f63f30627cbdc21
-python3.12 -B benchmark.py --library "$search_build/literal.dylib" \
+python3.12 -B benchmark.py --library "$search_build/literal.so" \
   --repo "$search_build/sqlite" --ref FETCH_HEAD --paths src/vdbe.c src/select.c src/where.c
 
 git init -q "$search_build/cpython"
 git -C "$search_build/cpython" remote add origin https://github.com/python/cpython.git
 git -C "$search_build/cpython" fetch --depth=6000 origin a32f37ed99a37d188897b6071020007ec91cdb29
-python3.12 -B benchmark.py --library "$search_build/literal.dylib" \
+python3.12 -B benchmark.py --library "$search_build/literal.so" \
   --repo "$search_build/cpython" --ref FETCH_HEAD \
   --paths Python/bytecodes.c Objects/unicodeobject.c Lib/test/test_typing.py
 ```

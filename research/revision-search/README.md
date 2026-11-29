@@ -39,23 +39,23 @@ Prior work on matching in dynamic text includes single-character replacements wi
 
 ## Reproduction
 
-Run from this directory with Apple clang 21 and Python 3.12. The search code uses the Python standard library and C++20. Git commits pin the input versions, and the source files come from their public repositories.
+Run from this directory with a C++20 compiler and Python 3.12. The search code uses the Python standard library and C++20. Git commits pin the input versions, and the source files come from their public repositories.
 
 ```sh
 search_build="$(mktemp -d)"
-clang++ -std=c++20 -O3 -dynamiclib matcher.cpp -o "$search_build/literal.dylib"
-python3.12 -B benchmark.py --library "$search_build/literal.dylib"
+"${CXX:-c++}" -std=c++20 -O3 -fPIC -shared matcher.cpp -o "$search_build/literal.so"
+python3.12 -B benchmark.py --library "$search_build/literal.so"
 
 git init -q "$search_build/sqlite"
 git -C "$search_build/sqlite" remote add origin https://github.com/sqlite/sqlite.git
 git -C "$search_build/sqlite" fetch --depth=1000 origin b50e52db7f4868c376e276b06f63f30627cbdc21
-python3.12 -B benchmark.py --library "$search_build/literal.dylib" \
+python3.12 -B benchmark.py --library "$search_build/literal.so" \
   --repo "$search_build/sqlite" --ref FETCH_HEAD --paths src/vdbe.c src/select.c src/where.c
 
 git init -q "$search_build/cpython"
 git -C "$search_build/cpython" remote add origin https://github.com/python/cpython.git
 git -C "$search_build/cpython" fetch --depth=6000 origin a32f37ed99a37d188897b6071020007ec91cdb29
-python3.12 -B benchmark.py --library "$search_build/literal.dylib" \
+python3.12 -B benchmark.py --library "$search_build/literal.so" \
   --repo "$search_build/cpython" --ref FETCH_HEAD \
   --paths Python/bytecodes.c Objects/unicodeobject.c Lib/test/test_typing.py
 ```

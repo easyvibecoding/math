@@ -55,12 +55,12 @@ The verifier checks the ordinary and maximum-matching residue formulas on all 76
 
 ## Reproduction
 
-Run from this directory. The Python verifier uses only the standard library. The Lean checks use the Lean 4.19.0 and Mathlib versions pinned here. Retrieve the Mathlib cache before the first run.
+Run the Python and PDF commands from this directory. The Python verifier uses only the standard library.
 
 ```sh
 python3 -B verify.py | diff -u verification.json -
-lake exe cache get
-lake env lean Residues.lean
 xelatex -halt-on-error planar-counting.tex
 xelatex -halt-on-error planar-counting.tex
 ```
+
+From the repository root, run `lake build Residues` after the [shared setup](../../README.md).

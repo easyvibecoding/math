@@ -44,7 +44,7 @@ Lean 證明道路刪除與加價後的長段成本、縮圖的最短距離與可
 
 ## 重跑
 
-從本資料夾執行。將三份公開網路圖快取在同一資料夾。下方編譯使用 Apple clang 21，資料轉換使用 Python 3.12、NumPy 與 SciPy。
+從本資料夾執行。將三份公開網路圖快取在同一資料夾。使用 C++20 編譯器，並啟用 Python 3.12 的[實驗環境](../../README.zh-TW.md)轉換資料。
 
 ```sh
 route_build="$(mktemp -d)"
@@ -53,7 +53,7 @@ for dataset in luxembourg_osm belgium_osm netherlands_osm; do
   curl -fL "https://nrvis.com/download/data/misc/$dataset.zip" \
     -o "$route_build/data/$dataset.zip"
 done
-clang++ -std=c++20 -O3 route.cpp -o "$route_build/route"
+"${CXX:-c++}" -std=c++20 -O3 route.cpp -o "$route_build/route"
 "$route_build/route"
 python3.12 -B prepare.py "$route_build/data" "$route_build/roads"
 for dataset in luxembourg_osm belgium_osm netherlands_osm; do

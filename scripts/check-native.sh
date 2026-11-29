@@ -7,14 +7,8 @@ build=$(mktemp -d)
 trap 'rm -r "$build"' EXIT
 cxx=${CXX:-c++}
 
-if [[ $(uname -s) == Darwin ]]; then
-  "$cxx" -std=c++20 -O3 -dynamiclib research/revision-search/matcher.cpp -o "$build/literal.dylib"
-  library="$build/literal.dylib"
-else
-  "$cxx" -std=c++20 -O3 -fPIC -shared research/revision-search/matcher.cpp -o "$build/literal.so"
-  library="$build/literal.so"
-fi
-python3 -B research/revision-search/benchmark.py --library "$library"
+"$cxx" -std=c++20 -O3 -fPIC -shared research/revision-search/matcher.cpp -o "$build/literal.so"
+python3 -B research/revision-search/benchmark.py --library "$build/literal.so"
 
 "$cxx" -std=c++20 -O3 research/road-routing/route.cpp -o "$build/route"
 "$build/route"

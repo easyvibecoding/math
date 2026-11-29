@@ -3,6 +3,8 @@
 #include <networkit/numerics/LAMG/Lamg.hpp>
 
 #include <memory>
+#include <omp.h>
+#include <vector>
 
 using NetworKit::CSRMatrix;
 using NetworKit::Vector;

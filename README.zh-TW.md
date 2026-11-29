@@ -25,17 +25,57 @@
 
 ## 驗證與編譯
 
-文字搜尋、道路路由、等值連接、數獨與四篇延伸論文沿用 **Chia Chuan Hsu（許嘉銓）、GPT-6.2 Sol** 的署名。數獨三篇與原始提交歷史收在 `research/sudoku-girth`。GitHub Actions 會建置八個 Lean 函式庫、查核公理依賴，並重跑原生對照測試和四份數獨驗證報告。工作流程也會重編並上傳十篇論文的 PDF。
+文字搜尋、道路路由、等值連接、數獨與四篇延伸論文沿用 **Chia Chuan Hsu（許嘉銓）、GPT-6.2 Sol** 的署名。數獨三篇與原始提交歷史收在 `research/sudoku-girth`。GitHub Actions 會建置九個 Lean 函式庫、查核公理依賴，並重跑原生對照測試和四份數獨驗證報告。工作流程也會重編並上傳十二篇論文的 PDF。
 
-從根目錄執行。Lean 由 Elan 根據 `lean-toolchain` 選用。原生測試需 C++20 與 Python 3，編譯論文需 XeLaTeX、TikZ 與 `Noto Serif CJK TC` 或 macOS 的 `Songti TC`。
+## 重跑整個專案
+
+Ubuntu 24.04 和 macOS 使用同一套驗證指令。Windows 可在 WSL 2 的 Ubuntu 裡執行。
+
+### Ubuntu 24.04
+
+安裝 C++ 編譯器、Python、TeX 及繁體中文字型。
 
 ```sh
-lake exe cache get
-lake build
-lake env lean -DwarningAsError=true research/ProofAudit.lean
-bash scripts/check-native.sh
-bash scripts/check-sudoku.sh
-bash scripts/build-papers.sh "$(mktemp -d)"
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends \
+  build-essential ca-certificates curl git python3 python3-venv \
+  unzip xz-utils texlive-xetex texlive-pictures texlive-fonts-recommended fonts-noto-cjk
 ```
 
-各題 README 提供公開資料上的完整重跑指令。小型原生驗證可以在無資料集下載的環境執行。Ubuntu 的論文字型套件與安裝指令見 [GitHub Actions 設定](.github/workflows/research.yml)。
+### Windows（WSL 2）
+
+以系統管理員身分開啟 PowerShell 安裝 Ubuntu 24.04，完成後確認它使用 WSL 版本 2。接著開啟 Ubuntu，在 Linux 的家目錄內取得 Repo，再照上面的 Ubuntu 步驟做。 [WSL 安裝方式](https://learn.microsoft.com/en-us/windows/wsl/install) · [WSL 的檔案位置](https://learn.microsoft.com/en-us/windows/wsl/filesystems)
+
+```powershell
+wsl --install -d Ubuntu-24.04
+wsl --list --verbose
+```
+
+### macOS
+
+C++20 編譯器由 Xcode Command Line Tools 提供，需要時可執行 `xcode-select --install`。用 Homebrew 安裝 Python、XeLaTeX 和 Ubuntu 使用的同款字型。
+
+```sh
+brew install python@3.12
+brew install --cask mactex-no-gui font-noto-serif-cjk-tc
+export PATH="/Library/TeX/texbin:$PATH"
+```
+
+### 驗證與編譯
+
+安裝 Elan 並確認終端機能執行 `lake`。Repo 的 `lean-toolchain` 會選用指定的 Lean 版本。從 Repo 根目錄執行下列指令，即可編譯並核對 Lean 證明、重跑原生與數獨驗證，以及將十二篇論文編譯成 PDF。 [Lean 安裝方式](https://lean-lang.org/install/manual/)
+
+```sh
+paper_output="$(mktemp -d)"
+bash scripts/reproduce.sh "$paper_output"
+```
+
+完整實驗需要額外的 Python 套件。在 Repo 根目錄建立 Python 3.12 環境，啟用後再進入各題資料夾。
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+各題 README 收錄資料下載與實驗指令。[拉普拉斯求解的設定](research/path-solve/README.zh-TW.md) 也包含 CHOLMOD、MUMPS、NetworKit 的編譯方式。已發布的計時保留實驗當時的硬體資訊。

@@ -44,7 +44,7 @@ Bidirectional ALT uses the landmark potentials of Goldberg and Harrelson. Path c
 
 ## Reproduction
 
-Run from this directory. Cache the three public graphs together. The commands use Apple clang 21 for compilation and Python 3.12, NumPy, and SciPy for data conversion.
+Run from this directory. Cache the three public graphs together. Use a C++20 compiler and activate the Python 3.12 [benchmark environment](../../README.md) for data conversion.
 
 ```sh
 route_build="$(mktemp -d)"
@@ -53,7 +53,7 @@ for dataset in luxembourg_osm belgium_osm netherlands_osm; do
   curl -fL "https://nrvis.com/download/data/misc/$dataset.zip" \
     -o "$route_build/data/$dataset.zip"
 done
-clang++ -std=c++20 -O3 route.cpp -o "$route_build/route"
+"${CXX:-c++}" -std=c++20 -O3 route.cpp -o "$route_build/route"
 "$route_build/route"
 python3.12 -B prepare.py "$route_build/data" "$route_build/roads"
 for dataset in luxembourg_osm belgium_osm netherlands_osm; do

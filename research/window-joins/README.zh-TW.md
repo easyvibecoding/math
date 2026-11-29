@@ -47,11 +47,11 @@ $$
 
 ## 重跑
 
-從本資料夾執行。使用 C++20、Python 3.12、NumPy 和 pandas 2.3.2。安裝 DuckDB 1.4.3 後可加 `--duckdb` 重跑獨立 SQL 核對。
+從本資料夾執行。使用 C++20 編譯器與[實驗用 Python 環境](../../README.zh-TW.md)。加上 `--duckdb` 會重跑獨立的 SQL 核對。
 
 ```sh
 join_build="$(mktemp -d)"
-clang++ -std=c++20 -O3 join.cpp -o "$join_build/join"
+"${CXX:-c++}" -std=c++20 -O3 join.cpp -o "$join_build/join"
 "$join_build/join"
 curl -fL https://divvy-tripdata.s3.amazonaws.com/202409-divvy-tripdata.zip \
   -o "$join_build/divvy-202409.zip"

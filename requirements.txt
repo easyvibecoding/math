@@ -1,0 +1,3 @@
+-r research/path-solve/requirements.txt
+pandas==2.3.2
+duckdb==1.4.3

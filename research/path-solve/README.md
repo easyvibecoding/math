@@ -4,6 +4,27 @@ English · [繁體中文](README.zh-TW.md)
 
 Consider a fixed road or circuit network. Each query changes the inputs at a few vertices and reads the solutions at a few vertices. This solver replaces each long, unbranched path with an equivalent edge, solves the reduced graph, and recovers the requested values along the paths. It solves the same system of equations.
 
+## Reproduction setup
+
+Activate the Python 3.12 benchmark environment from the [project instructions](../../README.md). Run the commands below from this directory. Use one numerical thread for the comparisons.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 OMP_DYNAMIC=FALSE VECLIB_MAXIMUM_THREADS=1
+```
+
+The native comparisons use conda-forge packages. Install [Miniforge](https://github.com/conda-forge/miniforge) for Mamba, or set `MAMBA=micromamba` to use [Micromamba](https://mamba.readthedocs.io/en/stable/installation/micromamba-installation.html) on your PATH. Run the following in the same shell as the experiments.
+
+```sh
+native_build="$(mktemp -d)"
+native_prefix="$native_build/suitesparse"
+"${MAMBA:-mamba}" create -y -p "$native_prefix" --override-channels -c conda-forge \
+  'libcholmod=5.3.1' 'mumps-seq=5.8.2' 'libblas=*=*openblas'
+scenario_library="$(bash build-native.sh scenario "$native_prefix" "$native_build")"
+review_library="$(bash build-native.sh review "$native_prefix" "$native_build")"
+```
+
+The build script uses `CC` and `CXX` when set. An existing CHOLMOD 5.3.1 prefix is sufficient for the `scenario` target. The small Python verifiers run before or after building the native libraries.
+
 ## Follow-up study on simultaneous resistance changes
 
 When a corridor has no interior injection or observation points, all resistance changes along it combine into a two-terminal $2\times2$ update. A query that uses the interior adds back only the positions it needs. The prototype uses a tree to recompute affected sections of long corridors, scans short, dense sections directly, and supports setting conductance to zero. [Follow-up paper](corridor-scenarios.pdf) · [XeLaTeX source](corridor-scenarios.tex) · [Solver](corridor_scenarios.py)
@@ -12,17 +33,16 @@ On the positive-resistance subgraph of IBM PG1, with 256 resistance changes per 
 
 The verifier solves the full equations in rational arithmetic for 96 small-graph scenarios. A weakly grounded example also distinguishes an open circuit from a tiny nonzero conductance exactly, even though the additive update rounds to $-1$ in binary64 for both. Lean 4 proves that a corridor of any length reduces to its endpoint energy and that the update rank is bounded by the number of affected endpoints. The PDF proves how the reductions fit together across the network and establishes the running-time bound. [Numerical verification](corridor-verification.json) · [Verifier](verify_corridor_scenarios.py) · [Lean source](CorridorMerge.lean)
 
-Run the commands from this directory with the Python packages in `requirements.txt` below. The small-graph verification and the comparison of three corridor methods run directly. The CHOLMOD baseline requires a compiled bridge.
+These commands run the small-graph verifier, the three corridor methods, and the manuscript build.
 
 ```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -B verify_corridor_scenarios.py
 python -B benchmark_scenarios.py --control 100000 --trials 48 --seed 28123
 xelatex -halt-on-error corridor-scenarios.tex
 xelatex -halt-on-error corridor-scenarios.tex
 ```
 
-The full run uses CHOLMOD 5.3.1. Set `CHOLMOD_PREFIX` to the installation directory containing `lib` and `include/suitesparse`. The adjacent `road-routing/prepare.py` script converts the downloaded road networks to binary edge lists with their original topology.
+For the full run, use the CHOLMOD bridge built above. The adjacent `road-routing/prepare.py` script converts the downloaded road networks to binary edge lists with their original topology.
 
 ```sh
 scenario_data="$(mktemp -d)"
@@ -31,14 +51,11 @@ curl -fL https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpg/ibmpg2.spice.bz2 -o "$
 curl -fL https://nrvis.com/download/data/misc/luxembourg_osm.zip -o "$scenario_data/luxembourg_osm.zip"
 curl -fL https://nrvis.com/download/data/misc/belgium_osm.zip -o "$scenario_data/belgium_osm.zip"
 python ../road-routing/prepare.py "$scenario_data" "$scenario_data" --datasets luxembourg_osm belgium_osm
-cc -std=c17 -O3 -fPIC -shared -I"$CHOLMOD_PREFIX/include/suitesparse" \
-  -L"$CHOLMOD_PREFIX/lib" -Wl,-rpath,"$CHOLMOD_PREFIX/lib" scenario_cholmod.c -lcholmod \
-  -o "$scenario_data/scenario_cholmod.so"
-python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_cholmod.so" \
+python -B benchmark_scenarios.py --cholmod-library "$scenario_library" \
   --trials 48 --seed 28123 --full-checks 2 --control 100000 \
   --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
   --roads "$scenario_data/luxembourg_osm.bin"
-python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_cholmod.so" \
+python -B benchmark_scenarios.py --cholmod-library "$scenario_library" \
   --cholmod-backbone --native-reference --trials 24 --seed 28147 --full-checks 1 --control 100000 \
   --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
   --roads "$scenario_data/belgium_osm.bin"
@@ -52,14 +69,14 @@ Fix the network outside a patch and eliminate it once. Subsequent queries can ex
 
 The theorem identifies the smallest response space shared by the entire family of scenarios. At generic positive conductances, its dimension equals the size of a largest edge set that forms a forest in both contracted graphs. It can be computed by graphic matroid intersection. A common forest certifies the lower bound, and an edge partition certifies the upper bound. Lean 4 checks equivalence under exterior elimination, the fixed-space decomposition, the rank identity for positive definite scenarios, and the non-cancellation condition for coefficients on distinct monomials. [Solver](patch_scenarios.py) · [Graph certificate implementation](intervention_rank.py) · [Verification](patch-verification.json) · [Lean source](PatchRank.lean)
 
-Run the following from this directory. Reuse the data and CHOLMOD shared library from the previous section, including the Belgium road network.
+Reuse the data from the previous section, including the Belgium road network, and the same CHOLMOD bridge.
 
 ```sh
 python -B verify_intervention_rank.py
-python -B benchmark_patches.py --library "$scenario_data/scenario_cholmod.so" --trials 24 --seed 84213 \
+python -B benchmark_patches.py --library "$scenario_library" --trials 24 --seed 84213 \
   --ibm "$scenario_data/ibmpg2.spice.bz2" \
   --roads "$scenario_data/luxembourg_osm.bin" "$scenario_data/belgium_osm.bin"
-python -B benchmark_patches.py --library "$scenario_data/scenario_cholmod.so" --trials 12 --seed 84241 \
+python -B benchmark_patches.py --library "$scenario_library" --trials 12 --seed 84241 \
   --ibm "$scenario_data/ibmpg2.spice.bz2" --roads "$scenario_data/belgium_osm.bin"
 ```
 
@@ -114,13 +131,10 @@ The implementation combines Kron reduction, degree-two elimination, and tridiago
 
 ## Reproduce locally
 
-Use Python 3.12. The main API is in `path_solver.py`. The download-free `verify.py` script checks 23 Schur complements computed directly and 392 queries, including very long paths, cycles, repeated indices, and disconnected graphs.
+The main API is in `path_solver.py`. The download-free `verify.py` script checks 23 Schur complements computed directly and 392 queries, including very long paths, cycles, repeated indices, and disconnected graphs.
 
 ```sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python verify.py
+python -B verify.py
 ```
 
 ```python
@@ -142,29 +156,20 @@ mkdir -p data
 curl -fL https://raw.githubusercontent.com/dgleich/matlab-bgl/master/graphs/minnesota.mat -o data/minnesota.mat
 curl -fL https://public.websites.umich.edu/~mejn/netdata/power.zip -o data/power.zip
 curl -fL https://nrvis.com/download/data/misc/luxembourg_osm.zip -o data/luxembourg_osm.zip
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
-  python benchmark.py --data-dir data > local-results.json
+python -B benchmark.py --data-dir data > local-results.json
 ```
 
 Use `--datasets luxembourg_osm --lengths 1` to run only the original Luxembourg road network.
 
 ### Native CHOLMOD and MUMPS baselines
 
-On macOS, use the Conda packages and clang to build the benchmark bridge, then download the public road networks. The `data/` directory already contains Luxembourg from the previous step. The road-network tests use separate batches in their query schedule so each method processes its own queries consecutively.
+Use the CHOLMOD and MUMPS bridge built above. The `data/` directory already contains Luxembourg from the previous step. The road-network tests use separate batches in their query schedule so each method processes its own queries consecutively.
 
 ```sh
 curl -fL https://nrvis.com/download/data/misc/belgium_osm.zip -o data/belgium_osm.zip
 curl -fL https://nrvis.com/download/data/misc/netherlands_osm.zip -o data/netherlands_osm.zip
-review_build="$(mktemp -d)"
-review_native="$review_build/native"
-mamba create -y -p "$review_native" --override-channels -c conda-forge \
-  'libcholmod=5.3.1' 'mumps-seq=5.8.2' 'libblas=*=*openblas'
-clang -std=c11 -O3 -dynamiclib -I"$review_native/include" -I"$review_native/include/suitesparse" \
-  -L"$review_native/lib" -Wl,-rpath,"$review_native/lib" native_factors.c \
-  -lcholmod -ldmumps_seq -o "$review_build/libpathbench.dylib"
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_DYNAMIC=FALSE
-python verify.py --library "$review_build/libpathbench.dylib"
-python review_benchmark.py --data-dir data --library "$review_build/libpathbench.dylib" \
+python -B verify.py --library "$review_library"
+python review_benchmark.py --data-dir data --library "$review_library" \
   --inverse-on luxembourg_osm belgium_osm netherlands_osm > local-review.json
 ```
 
@@ -172,26 +177,24 @@ Add `--seed 8713` to reproduce the second set of queries. For Germany, the follo
 
 ```sh
 curl -fL https://nrvis.com/download/data/dimacs10/inf-germany-osm.zip -o data/inf-germany-osm.zip
-python review_benchmark.py --data-dir data --library "$review_build/libpathbench.dylib" \
+python review_benchmark.py --data-dir data --library "$review_library" \
   --datasets germany_osm --selected-only --no-control --corridor-queries 0 > local-germany.json
 ```
 
 ### NetworKit LAMG
 
-LAMG represents the same equations with an added ground vertex. After solving, subtract the solution at that vertex from the outputs. The following commands reproduce the iterative-solver comparison on the three original road networks.
+LAMG represents the same equations with an added ground vertex. After solving, subtract the solution at that vertex from the outputs. The pinned NetworKit package is available on Linux x86-64, Linux ARM64, and Apple Silicon. The commands build the LAMG bridge and reproduce the comparison on the three original road networks.
 
 ```sh
-lamg_native="$review_build/lamg"
-mamba create -y -p "$lamg_native" --override-channels -c conda-forge 'libnetworkit=11.2.1'
-mkdir -p "$review_build/tlx"
+lamg_prefix="$native_build/lamg"
+"${MAMBA:-mamba}" create -y -p "$lamg_prefix" --override-channels -c conda-forge 'libnetworkit=11.2.1'
+mkdir -p "$native_build/tlx"
 curl -fL https://codeload.github.com/tlx/tlx/tar.gz/2dd63ab839909f0b43cd02108a1869c4670b2c8e \
-  -o "$review_build/tlx.tar.gz"
-tar -xzf "$review_build/tlx.tar.gz" --strip-components=1 -C "$review_build/tlx"
-clang++ -std=c++20 -O3 -DNDEBUG -Xpreprocessor -fopenmp -dynamiclib \
-  -I"$lamg_native/include" -I"$review_build/tlx" -L"$lamg_native/lib" -Wl,-rpath,"$lamg_native/lib" \
-  lamg_bridge.cpp -lnetworkit -lomp -o "$review_build/libpathlamg.dylib"
-python lamg_benchmark.py --data-dir data --library "$review_build/libpathbench.dylib" \
-  --lamg-library "$review_build/libpathlamg.dylib" --datasets luxembourg_osm belgium_osm netherlands_osm \
+  -o "$native_build/tlx.tar.gz"
+tar -xzf "$native_build/tlx.tar.gz" --strip-components=1 -C "$native_build/tlx"
+lamg_library="$(bash build-native.sh lamg "$lamg_prefix" "$native_build" "$native_build/tlx")"
+python lamg_benchmark.py --data-dir data --library "$review_library" \
+  --lamg-library "$lamg_library" --datasets luxembourg_osm belgium_osm netherlands_osm \
   > local-lamg.json
 ```
 

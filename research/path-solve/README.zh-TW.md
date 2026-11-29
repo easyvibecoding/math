@@ -4,6 +4,26 @@
 
 固定一張路網或電路圖。每輪只在少數節點改變輸入，也只想讀少數節點的答案。這個求解器先把無岔路的長段縮成一條等效邊，每輪只解縮小後的圖，再直接算出指定的途中點。數學上求的是同一組方程的答案。
 
+## 重跑環境
+
+依 [專案說明](../../README.zh-TW.md) 啟用 Python 3.12 實驗環境。下列指令從本資料夾執行。效能比較使用一個數值運算執行緒。
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 OMP_DYNAMIC=FALSE VECLIB_MAXIMUM_THREADS=1
+```
+
+原生比較用 conda-forge 套件。可安裝 [Miniforge](https://github.com/conda-forge/miniforge) 取得 Mamba，也可設定 `MAMBA=micromamba` 使用 PATH 裡的 [Micromamba](https://mamba.readthedocs.io/en/stable/installation/micromamba-installation.html)。請在執行實驗的同一個終端機輸入以下指令。
+
+```sh
+native_build="$(mktemp -d)"
+native_prefix="$native_build/suitesparse"
+"${MAMBA:-mamba}" create -y -p "$native_prefix" --override-channels -c conda-forge \
+  'libcholmod=5.3.1' 'mumps-seq=5.8.2' 'libblas=*=*openblas'
+scenario_library="$(bash build-native.sh scenario "$native_prefix" "$native_build")"
+review_library="$(bash build-native.sh review "$native_prefix" "$native_build")"
+```
+
+可用 `CC` 與 `CXX` 指定編譯器。若只需要 `scenario` 介面，可直接使用已安裝 CHOLMOD 5.3.1 的目錄。小型 Python 驗證在編譯原生介面前後都能執行。
 
 ## 延伸研究｜多條電阻一起變動
 
@@ -13,17 +33,16 @@ IBM PG1 正電阻子圖每輪改 256 條電阻，預設方法中位數約 29.8 �
 
 96 組小圖情境用有理數解完整方程式。另有一個弱接地案例，精確分辨斷路與很小的非零導電值，兩者的 binary64 加法更新同樣四捨五入為 $-1$。Lean 4 證明任意長度的走廊可壓縮成端點能量，並證明更新矩陣的秩不超過受影響的端點數。全網路接合與時間界限的證明收在 PDF。 [數值驗證](corridor-verification.json) · [驗證器](verify_corridor_scenarios.py) · [Lean 原始碼](CorridorMerge.lean)
 
-從本資料夾執行。Python 套件沿用下方的 `requirements.txt`。小圖驗證及三種走廊比較可直接跑，CHOLMOD 對照需額外編譯介面。
+這組指令重跑小圖驗證、比較三種走廊方法，並編譯論文。
 
 ```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -B verify_corridor_scenarios.py
 python -B benchmark_scenarios.py --control 100000 --trials 48 --seed 28123
 xelatex -halt-on-error corridor-scenarios.tex
 xelatex -halt-on-error corridor-scenarios.tex
 ```
 
-完整重跑使用 CHOLMOD 5.3.1。將 `CHOLMOD_PREFIX` 設為含 `lib` 與 `include/suitesparse` 的安裝目錄。路網下載後可用相鄰的 `road-routing/prepare.py` 轉成原始拓撲的二進位邊表。
+完整測試使用上面編譯的 CHOLMOD 介面。路網下載後可用相鄰的 `road-routing/prepare.py` 轉成原始拓撲的二進位邊表。
 
 ```sh
 scenario_data="$(mktemp -d)"
@@ -32,14 +51,11 @@ curl -fL https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpg/ibmpg2.spice.bz2 -o "$
 curl -fL https://nrvis.com/download/data/misc/luxembourg_osm.zip -o "$scenario_data/luxembourg_osm.zip"
 curl -fL https://nrvis.com/download/data/misc/belgium_osm.zip -o "$scenario_data/belgium_osm.zip"
 python ../road-routing/prepare.py "$scenario_data" "$scenario_data" --datasets luxembourg_osm belgium_osm
-cc -std=c17 -O3 -fPIC -shared -I"$CHOLMOD_PREFIX/include/suitesparse" \
-  -L"$CHOLMOD_PREFIX/lib" -Wl,-rpath,"$CHOLMOD_PREFIX/lib" scenario_cholmod.c -lcholmod \
-  -o "$scenario_data/scenario_cholmod.so"
-python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_cholmod.so" \
+python -B benchmark_scenarios.py --cholmod-library "$scenario_library" \
   --trials 48 --seed 28123 --full-checks 2 --control 100000 \
   --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
   --roads "$scenario_data/luxembourg_osm.bin"
-python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_cholmod.so" \
+python -B benchmark_scenarios.py --cholmod-library "$scenario_library" \
   --cholmod-backbone --native-reference --trials 24 --seed 28147 --full-checks 1 --control 100000 \
   --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
   --roads "$scenario_data/belgium_osm.bin"
@@ -53,14 +69,14 @@ Lean 核對從數學 Repo 根目錄執行 `lake build CorridorMerge`。
 
 新定理給出了整個情境族共用的最小影響空間。對一般正導電值，它的維度由兩個收縮圖共用的生成森林決定，可用圖擬陣交集計算。森林與對應的邊分割分別核對下界和上界。Lean 4 核驗消去區塊外部的等價性、固定空間分解、正定情境的秩等式，以及不同單項式係數的非抵消條件。 [求解器](patch_scenarios.py) · [圖論證書程式](intervention_rank.py) · [驗證](patch-verification.json) · [Lean](PatchRank.lean)
 
-從本資料夾重跑。以下的資料與 CHOLMOD 動態函式庫沿用上一節的下載與編譯，並加上比利時路網。
+沿用前一節的資料與 CHOLMOD 介面，資料須包含比利時路網。
 
 ```sh
 python -B verify_intervention_rank.py
-python -B benchmark_patches.py --library "$scenario_data/scenario_cholmod.so" --trials 24 --seed 84213 \
+python -B benchmark_patches.py --library "$scenario_library" --trials 24 --seed 84213 \
   --ibm "$scenario_data/ibmpg2.spice.bz2" \
   --roads "$scenario_data/luxembourg_osm.bin" "$scenario_data/belgium_osm.bin"
-python -B benchmark_patches.py --library "$scenario_data/scenario_cholmod.so" --trials 12 --seed 84241 \
+python -B benchmark_patches.py --library "$scenario_library" --trials 12 --seed 84241 \
   --ibm "$scenario_data/ibmpg2.spice.bz2" --roads "$scenario_data/belgium_osm.bin"
 ```
 
@@ -115,13 +131,10 @@ Kron 化簡、消去度數為二的節點、三對角逆矩陣公式都有先例
 
 ## 本機重跑
 
-使用 Python 3.12。核心 API 在 `path_solver.py`。`verify.py` 不需下載資料，會比較 23 個直接計算的 Schur 補和 392 次查詢，包含極長路徑、環、重複索引與不連通圖。
+核心 API 在 `path_solver.py`。`verify.py` 不需下載資料，會比較 23 個直接計算的 Schur 補和 392 次查詢，包含極長路徑、環、重複索引與不連通圖。
 
 ```sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python verify.py
+python -B verify.py
 ```
 
 ```python
@@ -143,29 +156,20 @@ mkdir -p data
 curl -fL https://raw.githubusercontent.com/dgleich/matlab-bgl/master/graphs/minnesota.mat -o data/minnesota.mat
 curl -fL https://public.websites.umich.edu/~mejn/netdata/power.zip -o data/power.zip
 curl -fL https://nrvis.com/download/data/misc/luxembourg_osm.zip -o data/luxembourg_osm.zip
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
-  python benchmark.py --data-dir data > local-results.json
+python -B benchmark.py --data-dir data > local-results.json
 ```
 
 可用 `--datasets luxembourg_osm --lengths 1` 單跑原始盧森堡路網。
 
 ### 原生 CHOLMOD 與 MUMPS 基準
 
-在 macOS 用 Conda 套件與 clang 建立基準介面，再下載公開的原始路網。`data/` 沿用上面的盧森堡資料。原始路網測試用不同批次的查詢順序，讓各方法連續處理自己的查詢。
+沿用上面編譯的 CHOLMOD 與 MUMPS 介面。`data/` 沿用上面的盧森堡資料。原始路網測試用不同批次的查詢順序，讓各方法連續處理自己的查詢。
 
 ```sh
 curl -fL https://nrvis.com/download/data/misc/belgium_osm.zip -o data/belgium_osm.zip
 curl -fL https://nrvis.com/download/data/misc/netherlands_osm.zip -o data/netherlands_osm.zip
-review_build="$(mktemp -d)"
-review_native="$review_build/native"
-mamba create -y -p "$review_native" --override-channels -c conda-forge \
-  'libcholmod=5.3.1' 'mumps-seq=5.8.2' 'libblas=*=*openblas'
-clang -std=c11 -O3 -dynamiclib -I"$review_native/include" -I"$review_native/include/suitesparse" \
-  -L"$review_native/lib" -Wl,-rpath,"$review_native/lib" native_factors.c \
-  -lcholmod -ldmumps_seq -o "$review_build/libpathbench.dylib"
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_DYNAMIC=FALSE
-python verify.py --library "$review_build/libpathbench.dylib"
-python review_benchmark.py --data-dir data --library "$review_build/libpathbench.dylib" \
+python -B verify.py --library "$review_library"
+python review_benchmark.py --data-dir data --library "$review_library" \
   --inverse-on luxembourg_osm belgium_osm netherlands_osm > local-review.json
 ```
 
@@ -173,26 +177,24 @@ python review_benchmark.py --data-dir data --library "$review_build/libpathbench
 
 ```sh
 curl -fL https://nrvis.com/download/data/dimacs10/inf-germany-osm.zip -o data/inf-germany-osm.zip
-python review_benchmark.py --data-dir data --library "$review_build/libpathbench.dylib" \
+python review_benchmark.py --data-dir data --library "$review_library" \
   --datasets germany_osm --selected-only --no-control --corridor-queries 0 > local-germany.json
 ```
 
 ### NetworKit LAMG
 
-LAMG 用額外的接地節點表示同一組方程，求解後從輸出值扣除該接地節點的解。以下指令重跑三張原始路網的迭代求解比較。
+LAMG 用額外的接地節點表示同一組方程，求解後從輸出值扣除該接地節點的解。指定的 NetworKit 套件可用於 Linux x86-64、Linux ARM64 與 Apple Silicon。以下指令會編譯介面並重跑三張原始路網的比較。
 
 ```sh
-lamg_native="$review_build/lamg"
-mamba create -y -p "$lamg_native" --override-channels -c conda-forge 'libnetworkit=11.2.1'
-mkdir -p "$review_build/tlx"
+lamg_prefix="$native_build/lamg"
+"${MAMBA:-mamba}" create -y -p "$lamg_prefix" --override-channels -c conda-forge 'libnetworkit=11.2.1'
+mkdir -p "$native_build/tlx"
 curl -fL https://codeload.github.com/tlx/tlx/tar.gz/2dd63ab839909f0b43cd02108a1869c4670b2c8e \
-  -o "$review_build/tlx.tar.gz"
-tar -xzf "$review_build/tlx.tar.gz" --strip-components=1 -C "$review_build/tlx"
-clang++ -std=c++20 -O3 -DNDEBUG -Xpreprocessor -fopenmp -dynamiclib \
-  -I"$lamg_native/include" -I"$review_build/tlx" -L"$lamg_native/lib" -Wl,-rpath,"$lamg_native/lib" \
-  lamg_bridge.cpp -lnetworkit -lomp -o "$review_build/libpathlamg.dylib"
-python lamg_benchmark.py --data-dir data --library "$review_build/libpathbench.dylib" \
-  --lamg-library "$review_build/libpathlamg.dylib" --datasets luxembourg_osm belgium_osm netherlands_osm \
+  -o "$native_build/tlx.tar.gz"
+tar -xzf "$native_build/tlx.tar.gz" --strip-components=1 -C "$native_build/tlx"
+lamg_library="$(bash build-native.sh lamg "$lamg_prefix" "$native_build" "$native_build/tlx")"
+python lamg_benchmark.py --data-dir data --library "$review_library" \
+  --lamg-library "$lamg_library" --datasets luxembourg_osm belgium_osm netherlands_osm \
   > local-lamg.json
 ```
 

@@ -25,17 +25,57 @@ To continue a study, start with its README and reproduction commands. [Research 
 
 ## Verification and builds
 
-The papers on text search, road routing, equijoins, and Sudoku, along with the four follow-up papers, are credited to **Chia Chuan Hsu (許嘉銓) and GPT-6.2 Sol**. The three Sudoku papers and their original commit history are in `research/sudoku-girth`. GitHub Actions builds eight Lean libraries, audits theorem dependencies, reruns native reference checks and four Sudoku verification reports, and rebuilds and uploads ten papers as PDFs.
+The papers on text search, road routing, equijoins, and Sudoku, along with the four follow-up papers, are credited to **Chia Chuan Hsu (許嘉銓) and GPT-6.2 Sol**. The three Sudoku papers and their original commit history are in `research/sudoku-girth`. GitHub Actions builds nine Lean libraries, audits theorem dependencies, reruns native reference checks and four Sudoku verification reports, and rebuilds and uploads twelve papers as PDFs.
 
-Run these commands from the repository root. Elan selects Lean through `lean-toolchain`. Native checks require C++20 and Python 3. Building the papers requires XeLaTeX, TikZ, and `Noto Serif CJK TC` or `Songti TC` on macOS.
+## Reproduce the project
+
+The same checks run on Ubuntu 24.04 and macOS. Windows users can run the Ubuntu steps inside WSL 2.
+
+### Ubuntu 24.04
+
+Install the compiler, Python, TeX, and the Traditional Chinese font.
 
 ```sh
-lake exe cache get
-lake build
-lake env lean -DwarningAsError=true research/ProofAudit.lean
-bash scripts/check-native.sh
-bash scripts/check-sudoku.sh
-bash scripts/build-papers.sh "$(mktemp -d)"
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends \
+  build-essential ca-certificates curl git python3 python3-venv \
+  unzip xz-utils texlive-xetex texlive-pictures texlive-fonts-recommended fonts-noto-cjk
 ```
 
-Each topic README provides complete reproduction commands for public datasets. The small native checks run without downloading a dataset. The [GitHub Actions configuration](.github/workflows/research.yml) lists the fonts and installation commands used on Ubuntu.
+### Windows with WSL 2
+
+From an administrator PowerShell, install Ubuntu 24.04. After installation, check that it runs as WSL version 2. Open Ubuntu, clone the repository inside its Linux home directory, and follow the Ubuntu steps. [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install) · [WSL file locations](https://learn.microsoft.com/en-us/windows/wsl/filesystems)
+
+```powershell
+wsl --install -d Ubuntu-24.04
+wsl --list --verbose
+```
+
+### macOS
+
+Use the Xcode Command Line Tools for the C++20 compiler. If needed, install them with `xcode-select --install`. With Homebrew, install Python, XeLaTeX, and the same font used by Ubuntu.
+
+```sh
+brew install python@3.12
+brew install --cask mactex-no-gui font-noto-serif-cjk-tc
+export PATH="/Library/TeX/texbin:$PATH"
+```
+
+### Verify and build
+
+Install Elan and make `lake` available in your shell. The repository's `lean-toolchain` selects the Lean version. From the repository root, run the following to build and audit the Lean proofs, run the native and Sudoku verifiers, and write the twelve manuscript PDFs to the output directory. [Lean installation](https://lean-lang.org/install/manual/)
+
+```sh
+paper_output="$(mktemp -d)"
+bash scripts/reproduce.sh "$paper_output"
+```
+
+For the full experiments, create a Python 3.12 environment from the repository root and activate it before entering a topic directory.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+The topic READMEs give dataset downloads and experiment commands. The [Laplacian setup](research/path-solve/README.md) also builds the CHOLMOD, MUMPS, and NetworKit bridges. Published timings record the hardware used for those runs.
