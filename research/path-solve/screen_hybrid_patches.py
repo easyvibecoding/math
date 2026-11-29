@@ -12,7 +12,8 @@ from benchmark_hybrid_patches import ALL_REFERENCES, declared_family, workload
 from benchmark_patches import patch_in_largest_component
 from benchmark_scenarios import cholmod_response, resistor_topology
 from corridor_scenarios import _symmetric
-from hybrid_patches import HybridPatch
+from hybrid_patches import HybridPatch, Update
+from patch_decisions import NativeVoltageScreen
 from patch_scenarios import PatchScenarios
 
 
@@ -36,12 +37,99 @@ def decision(lower, upper, threshold, margin):
     return "needs_solve"
 
 
+def compare_native(hybrid, cases, cutoff, thresholds, screen, box):
+    router = hybrid.native_router
+    if router is None:
+        raise RuntimeError("rebuild the scenario library to measure native decisions")
+    compiled_screen = NativeVoltageScreen(hybrid.factors["nominal"].lib, *box)
+    margin = 2e-11
+    limit = thresholds[50]
+
+    def scanned_route(case):
+        _, ids, revised, *_ = case
+        weights = hybrid.absolute_weights(ids, revised)
+        update = hybrid.choose(weights, cutoff, ALL_REFERENCES, edit_bound=len(ids))
+        return weights, update
+
+    def packed_route(case):
+        _, ids, revised, *_ = case
+        plan = router.choose(ids, revised, cutoff)
+        return Update(*plan) if plan is not None else None
+
+    def python_screen(case, threshold):
+        interval = screen(*case[1:])
+        return "outside_box" if interval is None else decision(*interval, threshold, margin)
+
+    def native_screen(case, threshold):
+        return compiled_screen.classify(*case[1:], threshold, margin)
+
+    def query(case, *, native_route, prescreen=None):
+        if prescreen:
+            status = prescreen(case, limit)
+            if status in ("above_limit", "within_limit"):
+                return status
+        _, ids, revised, sources, currents, targets = case
+        if native_route:
+            result, _ = hybrid._solve_packed(ids, revised, sources, currents, targets, cutoff)
+        else:
+            weights, update = scanned_route(case)
+            result, _ = hybrid.apply(weights, sources, currents, targets, update)
+        return "above_limit" if np.max(np.abs(result)) > limit else "within_limit"
+
+    for case in cases:
+        _, expected = scanned_route(case)
+        actual = packed_route(case)
+        if expected is None:
+            assert actual is None
+        else:
+            assert actual.reference == expected.reference
+            np.testing.assert_array_equal(actual.indices, expected.indices)
+            np.testing.assert_array_equal(actual.delta, expected.delta)
+        for threshold in thresholds.values():
+            assert native_screen(case, threshold) == python_screen(case, threshold)
+        assert query(case, native_route=False) == query(case, native_route=True, prescreen=native_screen)
+
+    methods = {
+        "scan_choice": scanned_route,
+        "packed_choice": packed_route,
+        "python_screen": lambda case: python_screen(case, limit),
+        "native_screen": lambda case: native_screen(case, limit),
+        "scan_solve": lambda case: query(case, native_route=False),
+        "packed_solve": lambda case: query(case, native_route=True),
+        "scan_plus_python_screen": lambda case: query(case, native_route=False, prescreen=python_screen),
+        "packed_plus_native_screen": lambda case: query(case, native_route=True, prescreen=native_screen),
+    }
+    runs = 7
+    samples = {name: np.empty((runs, len(cases))) for name in methods}
+    rng = np.random.default_rng(95501)
+    for run in range(runs):
+        order = rng.permutation(len(cases))
+        for name in rng.permutation(list(methods)):
+            method = methods[name]
+            for i in order:
+                start = perf_counter_ns()
+                method(cases[i])
+                samples[name][run, i] = (perf_counter_ns() - start) / 1_000
+
+    def summarize(array):
+        per_query = np.median(array, axis=0)
+        return {"mean_us": float(np.mean(per_query)), "p50_us": float(np.median(per_query)),
+                "p95_us": float(np.percentile(per_query, 95))}
+
+    return {
+        "timing_passes": runs, "route_equivalence_cases": len(cases),
+        "screen_equivalence_cases_times_limits": len(cases) * len(thresholds),
+        "timings": {name: summarize(array) for name, array in samples.items()},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library", type=Path, required=True)
     parser.add_argument("--ibm", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=94127)
     parser.add_argument("--cutoff", type=int, default=64)
+    parser.add_argument("--compare-native", action="store_true")
     args = parser.parse_args()
     adjacency, _ = resistor_topology(args.ibm)
     ground = float(0.015 * np.median(adjacency.data))
@@ -78,6 +166,7 @@ def main():
     interval_misses = 0
     disagreements = 0
     hybrid = HybridPatch(patch, args.library, floor=floor, modal=modal)
+    native_comparison = None
 
     def screen(ids, revised, sources, currents, targets):
         if np.any(floor[ids] > revised) or np.any(revised > ceiling[ids]):
@@ -131,6 +220,9 @@ def main():
                     start = perf_counter_ns()
                     solve_decision(case, thresholds[50], use_screen)
                     comparison[use_screen][p, i] = (perf_counter_ns() - start) / 1_000
+        if args.compare_native:
+            native_comparison = compare_native(
+                hybrid, cases, args.cutoff, thresholds, screen, (floor, ceiling, centre, radius, index))
     finally:
         hybrid.close()
         patch.close()
@@ -147,6 +239,7 @@ def main():
         },
         "interval_misses_vs_refactor": interval_misses, "decisions_disagreeing_with_refactor": disagreements,
         "counts": handled,
+        **({"native_comparison": native_comparison} if native_comparison is not None else {}),
     }, indent=2))
 
 

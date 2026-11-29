@@ -88,7 +88,7 @@ Route small changes to native sparse updates and use patch refactorization for l
 
 Across two seeds on IBM PG2, the mixed trace averaged 79.9–86.7 µs per request with the hybrid and 147.5–157.3 µs with nominal routing, a 1.82–1.85× speedup. On Belgium the speedup was 1.71–1.73×. PG1 improved 1.11–1.12× against its fastest tested nominal-reference method. On PG2, the measured extra setup took roughly 373–401 requests to amortize against the best fixed method, or 84–91 requests when nominal calibration was already available. The PG2 P95 was 167.8–181.2 µs with the hybrid and 167.9–174.1 µs with nominal routing. The timing includes reference selection and uses generated edits and currents on original topologies. [Main timing](hybrid-results.json) · [Second seed](hybrid-repeat.json)
 
-The floor bounds the represented update's relative energy error and minimizes the support of every nonnegative update among coordinatewise lower references. In a two-vertex check, a unit reference rounds both a closure and a conductance of $2^{-56}$ to the same delta. The floor route recovers voltages of 1 and $8/9$. The verifier also checks 128 patch requests against rational full-system solves. A threshold-only experiment screened 35–38 of 144 PG2 requests per seed at the median calibrated limit. Including the screen raised the mean decision time by 2.5–3.1 µs on that trace. [Numeric verification](hybrid-verification.json) · [Screening results](hybrid-screening.json)
+The floor bounds the represented update's relative energy error and minimizes the support of every nonnegative update among coordinatewise lower references. In a two-vertex check, a unit reference rounds both a closure and a conductance of $2^{-56}$ to the same delta. The floor route recovers voltages of 1 and $8/9$. The verifier also checks 128 patch requests against rational full-system solves. A threshold-only experiment screened 35–38 of 144 PG2 requests per seed at the median calibrated limit. Including the original array-based screen raised mean decision time by 2.5–3.1 µs on that trace. [Numeric verification](hybrid-verification.json) · [Screening results](hybrid-screening.json)
 
 Reuse the Ubuntu/macOS environment, the CHOLMOD bridge, and the IBM and Belgium files prepared above. The numerical verifier and a 24-request PG2 smoke run also passed on Ubuntu 24.04. Run the commands from this directory and the Lean build from the repository root.
 
@@ -105,6 +105,12 @@ python -B render_hybrid_report.py | diff -u hybrid-report.tex -
 ```
 
 Run `lake build PatchReferences` to check the floor, routing, and voltage bounds.
+
+### Native reference selection and screening
+
+The native router adjusts mismatch and eligibility counts using the request's written edges. It also uses one pass over the sparse current list for voltage screening. Rebuild the scenario library with `build-native.sh` to enable packed routing. The two PG2 repeats gave matching route, delta and screening decisions. Mean reference selection went from 8.1–8.2 to 5.0 µs and screening from 12.2–12.5 to 5.9 µs. Solving every request with packed routing averaged 80.7–83.7 µs. Adding the native screen brought that mean to 72.8–75.4 µs, and the P95 moved from 172.0–172.7 µs to 177.6–178.9 µs. [Decision timing and checks](fast-decisions.json)
+
+Use `--compare-native` with the screening command above to reproduce the comparison.
 
 ## Original road networks and selected CHOLMOD solves
 

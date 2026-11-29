@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import ctypes as ct
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -10,6 +11,7 @@ import numpy as np
 
 from benchmark_scenarios import adjacency_from_edges
 from hybrid_patches import HybridPatch, family_references
+from patch_decisions import NativeReferenceRouter, NativeVoltageScreen
 from patch_scenarios import PatchScenarios
 from verify_corridor_scenarios import exact_solution
 
@@ -117,6 +119,52 @@ def subtraction_cases():
     return 192
 
 
+def packed_decision_cases(library):
+    handle = ct.CDLL(str(library))
+    if not hasattr(handle, "cs_route_patch"):
+        return {}
+    random = np.random.default_rng(95821)
+    checked = 0
+    for _ in range(16):
+        nominal = random.choice([0.01, 0.25, 1., 2.], size=23)
+        references = {
+            "floor": nominal * random.choice([0.25, 1., 2.], size=len(nominal)),
+            "modal": nominal * random.choice([0.5, 1., 3.], size=len(nominal)),
+            "nominal": nominal,
+        }
+        router = NativeReferenceRouter(handle, nominal, references)
+        for k in range(16):
+            indices = random.choice(len(nominal), size=k, replace=False)
+            revised = nominal[indices] * random.choice([0., 0.01, 1., 2.], size=k)
+            absolute = nominal.copy()
+            absolute[indices] = revised
+            cutoff = int(random.integers(len(nominal) + 1))
+            candidates = []
+            for name, before in references.items():
+                eligible = (np.all(before <= absolute) if name == "floor"
+                            else not np.any((absolute > 0.) & (before * 0.25 > absolute)))
+                changed = np.flatnonzero(before != absolute)
+                if eligible and len(changed) <= cutoff:
+                    candidates.append((name, changed, absolute[changed] - before[changed]))
+            find = router.choose(indices, revised, cutoff)
+            if candidates:
+                expected = min(candidates, key=lambda plan: len(plan[1]))
+                assert find[0] == expected[0]
+                np.testing.assert_array_equal(find[1], expected[1])
+                np.testing.assert_array_equal(find[2], expected[2])
+            else:
+                assert find is None
+            checked += 1
+
+    screen = NativeVoltageScreen(handle, np.zeros(2), np.full(2, 2.),
+                                 np.diag([2., 1.]), 0.25 * np.eye(2), np.arange(2))
+    request = ([0], [1.], [0, 0], [1., -0.5], [0])
+    for limit, expected in [(0.6, "above_limit"), (1., "needs_solve"), (1.2, "within_limit")]:
+        assert screen.classify(*request, limit, 2e-11) == expected
+    assert screen.classify([0], [3.], *request[2:], 1., 2e-11) == "outside_box"
+    return {"native_route_edge_cases": checked, "native_screen_edge_cases": 4}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library", type=Path, required=True)
@@ -125,6 +173,7 @@ def main():
         "rational_full_solves": rational_cases(library),
         "weak_edge": weak_edge(library),
         "binary64_positive_differences_checked_exactly": subtraction_cases(),
+        **packed_decision_cases(library),
     }, indent=2))
 
 

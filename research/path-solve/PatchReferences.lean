@@ -63,6 +63,25 @@ theorem skip_reference (reference nominal proposed : Edge → ℝ) (writes : Fin
   have h := mismatch_bound reference nominal proposed writes unchanged
   omega
 
+/-- Any coordinatewise count can be updated using only the written indices.
+The router uses this for both mismatches and ineligible conductances. -/
+theorem count_after_writes {α : Type*} [DecidableEq α]
+    (before after writes : Finset α)
+    (unchanged : ∀ e ∉ writes, e ∈ before ↔ e ∈ after) :
+    after.card + (before ∩ writes).card = before.card + (after ∩ writes).card := by
+  have outside : before \ writes = after \ writes := by
+    ext e
+    simp only [Finset.mem_sdiff]
+    constructor
+    · rintro ⟨old, h⟩
+      exact ⟨(unchanged e h).mp old, h⟩
+    · rintro ⟨new, h⟩
+      exact ⟨(unchanged e h).mpr new, h⟩
+  have h₁ := Finset.card_sdiff_add_card_inter before writes
+  have h₂ := Finset.card_sdiff_add_card_inter after writes
+  rw [outside] at h₁
+  omega
+
 /-- A patch energy with a fixed contribution and one term per editable edge. -/
 def energy (fixed : ℝ) (w drop : Edge → ℝ) : ℝ :=
   fixed + ∑ e, w e * (drop e)^2
@@ -165,4 +184,5 @@ end PatchReferences
 #print axioms PatchReferences.floor_minimizes_relative_energy
 #print axioms PatchReferences.floor_rounding_energy
 #print axioms PatchReferences.skip_reference
+#print axioms PatchReferences.count_after_writes
 #print axioms PatchReferences.voltage_radius_squared

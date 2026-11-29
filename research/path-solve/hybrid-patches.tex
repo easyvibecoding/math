@@ -203,9 +203,59 @@ with zero decision disagreements or interval misses across \ScreenTotalQueries{}
 comparisons against direct patch refactors. Every early decision at this limit
 was a rejection. Computing the box check and intervals costs a median
 \ScreenLatency{} microseconds. Including the decisions and remaining solves,
-the screen adds \ScreenMeanPenalty{} microseconds to the mean on these traces.
+the array-based screen adds \ScreenMeanPenalty{} microseconds to the mean on these traces.
 A production screen requires outward numerical error bounds for its cached
 inverse entries. The pilot uses a fixed numerical margin to assess the trade-off.
+
+\section{Reducing decision overhead}
+
+The packed implementation scores each reference directly from the original
+default and the explicit writes. For any coordinatewise predicate, let
+\(A\) and \(B\) be the edges satisfying it before and after the writes in
+\(J\). The count identity
+\[
+ |B|+|A\cap J|=|A|+|B\cap J|
+\]
+follows because \(A\setminus J=B\setminus J\). This holds for both
+mismatches and ineligible differences. The router prepares the two counts
+for each reference once, then adjusts them using only payload entries. The
+winning reference equal to nominal reads its update directly from the
+payload. A different winning reference materializes the full weight
+vector once to emit the residual updates. Refactorization also
+materializes it when needed.
+
+For threshold decisions, the native kernel computes the same centre and
+radius using the sparse current list. It can return as soon as one
+requested voltage is above the limit, and it avoids allocating interval
+arrays. We repeated the same 144-query PG2 decision trace for each of the
+two seeds, with seven interleaved timing passes per method. The native and
+scanning routes had identical reference selections, changed indices and
+updates for all \PackedRouteChecks{} requests. The screens agreed for
+all \NativeScreenChecks{} request-limit pairs, and the full classifiers
+agreed on every request at the middle limit. The timings start from
+packed requests and use the same prepared factors and inverse blocks.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Decision stage & Array implementation & Packed native implementation \\
+\midrule
+Reference selection mean & \ScanChoiceMean & \PackedChoiceMean \\
+Threshold screen mean & \PythonScreenMean & \NativeScreenMean \\
+\bottomrule
+\end{tabular}
+\caption{Mean microseconds over the two PG2 seeds for each decision stage.}
+\end{table}
+
+With packed routing, solving every request takes \PackedSolveMean{}
+microseconds on average. Screening first and solving the uncertain requests
+takes \PackedScreenMean{} microseconds. Their respective P95 ranges are
+\PackedSolveTail{} and \PackedScreenTail{} microseconds. Requests that
+still need a full refactor pay the screening cost first. For a given
+trace, screening pays in mean time when its cost is smaller than the
+probability of an early decision times the mean solve cost of requests
+that receive one.
 
 \section{Scope and deployment tests}
 
@@ -217,7 +267,7 @@ A Loewner-bounded reference search could exploit the triangle compensation above
 
 \section{Formalization and reproducibility}
 
-\file{PatchReferences.lean} proves the greatest lower reference, the support inclusion, the directional ratio inequality, the exact energy split, the relative subtraction and energy bounds, the mismatch pruning rule, the triangle check, and the squared voltage radius from the two polarized inequalities. The rank argument follows from the positive active diagonal factor in the proof above. Lean's energy claim concerns the represented update in real arithmetic. Numerical and rational comparisons check the prototype solves separately.
+\file{PatchReferences.lean} proves the greatest lower reference, the support inclusion, the directional ratio inequality, the exact energy split, the relative subtraction and energy bounds, the mismatch pruning rule, the exact count after writes, the triangle check, and the squared voltage radius from the two polarized inequalities. The rank argument follows from the positive active diagonal factor in the proof above. Lean's energy claim concerns the represented update in real arithmetic. Numerical and rational comparisons check the prototype solves.
 
 \artifact{path-solve}. The two JSON receipts include calibration points, workload summaries, dispatch counts, the unpruned ablation, setup times, and full-system errors. The reported weight-array bytes exclude the native factor objects. The package and commands in the bilingual README run on the project toolchain.
 

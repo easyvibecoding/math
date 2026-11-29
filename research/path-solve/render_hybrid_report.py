@@ -16,8 +16,8 @@ def results(data):
 
 
 def interval(entries, decimals):
-    low, high = min(entries), max(entries)
-    return f"{low:,.{decimals}f}--{high:,.{decimals}f}"
+    low, high = (f"{end:,.{decimals}f}" for end in (min(entries), max(entries)))
+    return low if low == high else f"{low}--{high}"
 
 
 def macro(name, value):
@@ -36,6 +36,7 @@ def main():
     repeat = read("hybrid-repeat.json")
     verified = read("hybrid-verification.json")
     screen = read("hybrid-screening.json")["runs"]
+    fast = [r["native_comparison"] for r in read("fast-decisions.json")["runs"]]
     records = [data for report in (first, repeat) for data in report["datasets"].values()]
     pg2 = [report["datasets"]["ibmpg2"] for report in (first, repeat)]
     belgium = [report["datasets"]["belgium_osm"] for report in (first, repeat)]
@@ -69,6 +70,19 @@ def main():
             - r["median_calibrated_limit_mean_decision_us"]["solve_each"] for r in screen
         ], 1),
     }
+    for name, method, statistic in (
+        ("ScanChoiceMean", "scan_choice", "mean_us"),
+        ("PackedChoiceMean", "packed_choice", "mean_us"),
+        ("PythonScreenMean", "python_screen", "mean_us"),
+        ("NativeScreenMean", "native_screen", "mean_us"),
+        ("PackedSolveMean", "packed_solve", "mean_us"),
+        ("PackedScreenMean", "packed_plus_native_screen", "mean_us"),
+        ("PackedSolveTail", "packed_solve", "p95_us"),
+        ("PackedScreenTail", "packed_plus_native_screen", "p95_us"),
+    ):
+        symbols[name] = interval([r["timings"][method][statistic] for r in fast], 1)
+    symbols["PackedRouteChecks"] = str(sum(r["route_equivalence_cases"] for r in fast))
+    symbols["NativeScreenChecks"] = str(sum(r["screen_equivalence_cases_times_limits"] for r in fast))
     mantissa, exponent = f"{maximum_full:.2e}".split("e")
     symbols["LargestFullError"] = rf"{mantissa}\times 10^{{{int(exponent)}}}"
     for name, value in symbols.items():

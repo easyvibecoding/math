@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from benchmark_scenarios import CholmodUpdates
+from patch_decisions import NativeReferenceRouter
 from path_solver import _vertex_indices
 
 
@@ -59,6 +60,10 @@ class HybridPatch:
                 self.references[name] = weights
                 self.factors[name] = factor
                 self.nominal_distances[name] = int(np.count_nonzero(weights != patch.weights))
+            self._nominal_weights = self.references["nominal"]
+            handle = self.factors["nominal"].lib
+            self.native_router = (NativeReferenceRouter(handle, self._nominal_weights, self.references)
+                                  if hasattr(handle, "cs_route_patch") else None)
         except Exception:
             self.close()
             raise
@@ -69,9 +74,10 @@ class HybridPatch:
         self.factors.clear()
         self.references.clear()
         self.nominal_distances.clear()
+        self.native_router = None
 
     def absolute_weights(self, indices, replacements):
-        weights = self.patch.weights.copy()
+        weights = self._nominal_weights.copy()
         weights[indices] = replacements
         return weights
 
@@ -99,7 +105,7 @@ class HybridPatch:
                 break
         return best
 
-    def apply(self, weights, sources, values, targets, update):
+    def _apply_update(self, sources, values, targets, update):
         if update is not None:
             factor = self.factors[update.reference]
             try:
@@ -111,7 +117,27 @@ class HybridPatch:
                     return answer, update.reference
             except RuntimeError:
                 pass
+        return None
+
+    def apply(self, weights, sources, values, targets, update):
+        result = self._apply_update(sources, values, targets, update)
+        if result is not None:
+            return result
         return self.patch._solve_weights(weights, sources, values, targets), "refactor"
+
+    def _solve_packed(self, changed, replacements, sources, values, targets, cutoff):
+        if self.native_router:
+            plan = self.native_router.choose(changed, replacements, cutoff)
+            update = Update(*plan) if plan is not None else None
+            result = self._apply_update(sources, values, targets, update)
+            if result is not None:
+                return result
+            weights = self.absolute_weights(changed, replacements)
+            return self.patch._solve_weights(weights, sources, values, targets), "refactor"
+        weights = self.absolute_weights(changed, replacements)
+        references = tuple(name for name in ("floor", "modal", "nominal") if name in self.references)
+        update = self.choose(weights, cutoff, references, edit_bound=len(changed))
+        return self.apply(weights, sources, values, targets, update)
 
     def solve(self, changed, replacements, sources, values, targets, *, cutoff):
         """Return selected voltages and the method used. Vertex IDs are global."""
@@ -126,7 +152,4 @@ class HybridPatch:
         if (np.any(sources < 0) or np.any(targets < 0)
                 or values.shape != sources.shape or not np.isfinite(values).all()):
             raise ValueError("expected registered vertices and one finite current per source")
-        weights = self.absolute_weights(changed, replacements)
-        references = tuple(name for name in ("floor", "modal", "nominal") if name in self.references)
-        update = self.choose(weights, cutoff, references, edit_bound=len(changed))
-        return self.apply(weights, sources, values, targets, update)
+        return self._solve_packed(changed, replacements, sources, values, targets, cutoff)

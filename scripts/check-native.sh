@@ -6,6 +6,9 @@ cd "$repo"
 build=$(mktemp -d)
 trap 'rm -r "$build"' EXIT
 cxx=${CXX:-c++}
+cc=${CC:-cc}
+
+"$cc" -std=c17 -Wall -Wextra -Werror -fsyntax-only research/path-solve/patch_decisions.c
 
 "$cxx" -std=c++20 -O3 -fPIC -shared research/revision-search/matcher.cpp -o "$build/literal.so"
 python3 -B research/revision-search/benchmark.py --library "$build/literal.so"

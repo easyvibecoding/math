@@ -1,0 +1,307 @@
+{
+  "dataset": "IBM PG2 positive-resistor topology",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.8",
+  "numpy": "2.2.6",
+  "scipy": "1.16.1",
+  "cholmod": "5.3.1",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "OMP_DYNAMIC": false,
+    "VECLIB_MAXIMUM_THREADS": 1
+  },
+  "runs": [
+    {
+      "evaluation_seed": 94127,
+      "calibration_seed": 95100,
+      "queries": 144,
+      "fixed_voltage_limits_from_nominal": {
+        "25": 0.010171834296619636,
+        "50": 0.02941171242077436,
+        "75": 0.07369918008851253
+      },
+      "preparation_us_including_nominal_calibration_inverse": 4292.792,
+      "box_check_and_interval_p50_us": 10.25,
+      "decision_cutoff": 64,
+      "median_calibrated_limit_mean_decision_us": {
+        "solve_each": 84.35969444444444,
+        "screen_then_solve": 87.10527083333335
+      },
+      "interval_misses_vs_refactor": 0,
+      "decisions_disagreeing_with_refactor": 0,
+      "counts": {
+        "all": {
+          "25": {
+            "needs_solve": 55,
+            "above_limit": 45,
+            "outside_box": 44
+          },
+          "50": {
+            "needs_solve": 65,
+            "outside_box": 44,
+            "above_limit": 35
+          },
+          "75": {
+            "needs_solve": 85,
+            "outside_box": 44,
+            "above_limit": 15
+          }
+        },
+        "floor_family": {
+          "25": {
+            "above_limit": 25,
+            "needs_solve": 23
+          },
+          "50": {
+            "above_limit": 21,
+            "needs_solve": 27
+          },
+          "75": {
+            "above_limit": 11,
+            "needs_solve": 37
+          }
+        },
+        "independent": {
+          "25": {
+            "above_limit": 2,
+            "outside_box": 44,
+            "needs_solve": 2
+          },
+          "50": {
+            "needs_solve": 3,
+            "outside_box": 44,
+            "above_limit": 1
+          },
+          "75": {
+            "needs_solve": 4,
+            "outside_box": 44
+          }
+        },
+        "modal_family": {
+          "25": {
+            "needs_solve": 30,
+            "above_limit": 18
+          },
+          "50": {
+            "needs_solve": 35,
+            "above_limit": 13
+          },
+          "75": {
+            "needs_solve": 44,
+            "above_limit": 4
+          }
+        }
+      },
+      "native_comparison": {
+        "timing_passes": 7,
+        "route_equivalence_cases": 144,
+        "screen_equivalence_cases_times_limits": 432,
+        "timings": {
+          "scan_choice": {
+            "mean_us": 8.227375000000002,
+            "p50_us": 7.9585,
+            "p95_us": 10.5777
+          },
+          "packed_choice": {
+            "mean_us": 5.039326388888889,
+            "p50_us": 5.458,
+            "p95_us": 5.9937
+          },
+          "python_screen": {
+            "mean_us": 12.535034722222223,
+            "p50_us": 15.375,
+            "p95_us": 19.15455
+          },
+          "native_screen": {
+            "mean_us": 5.8897152777777775,
+            "p50_us": 5.916,
+            "p95_us": 6.11885
+          },
+          "scan_solve": {
+            "mean_us": 87.46615277777778,
+            "p50_us": 58.9165,
+            "p95_us": 172.9937
+          },
+          "packed_solve": {
+            "mean_us": 83.70897916666667,
+            "p50_us": 54.583,
+            "p95_us": 171.9688
+          },
+          "scan_plus_python_screen": {
+            "mean_us": 87.43374999999999,
+            "p50_us": 73.2915,
+            "p95_us": 183.0563
+          },
+          "packed_plus_native_screen": {
+            "mean_us": 75.44127083333335,
+            "p50_us": 57.333,
+            "p95_us": 177.56875
+          }
+        }
+      }
+    },
+    {
+      "evaluation_seed": 94211,
+      "calibration_seed": 95100,
+      "queries": 144,
+      "fixed_voltage_limits_from_nominal": {
+        "25": 0.010171834296619636,
+        "50": 0.02941171242077436,
+        "75": 0.07369918008851253
+      },
+      "preparation_us_including_nominal_calibration_inverse": 3825.084,
+      "box_check_and_interval_p50_us": 10.208,
+      "decision_cutoff": 64,
+      "median_calibrated_limit_mean_decision_us": {
+        "solve_each": 84.83480555555555,
+        "screen_then_solve": 85.26034027777777
+      },
+      "interval_misses_vs_refactor": 0,
+      "decisions_disagreeing_with_refactor": 0,
+      "counts": {
+        "all": {
+          "25": {
+            "above_limit": 48,
+            "outside_box": 46,
+            "needs_solve": 50
+          },
+          "50": {
+            "above_limit": 38,
+            "outside_box": 46,
+            "needs_solve": 60
+          },
+          "75": {
+            "needs_solve": 80,
+            "outside_box": 46,
+            "above_limit": 18
+          }
+        },
+        "floor_family": {
+          "25": {
+            "above_limit": 25,
+            "needs_solve": 23
+          },
+          "50": {
+            "above_limit": 18,
+            "needs_solve": 30
+          },
+          "75": {
+            "needs_solve": 37,
+            "above_limit": 11
+          }
+        },
+        "independent": {
+          "25": {
+            "outside_box": 46,
+            "needs_solve": 2
+          },
+          "50": {
+            "outside_box": 46,
+            "needs_solve": 2
+          },
+          "75": {
+            "outside_box": 46,
+            "needs_solve": 2
+          }
+        },
+        "modal_family": {
+          "25": {
+            "needs_solve": 25,
+            "above_limit": 23
+          },
+          "50": {
+            "needs_solve": 28,
+            "above_limit": 20
+          },
+          "75": {
+            "needs_solve": 41,
+            "above_limit": 7
+          }
+        }
+      },
+      "native_comparison": {
+        "timing_passes": 7,
+        "route_equivalence_cases": 144,
+        "screen_equivalence_cases_times_limits": 432,
+        "timings": {
+          "scan_choice": {
+            "mean_us": 8.10763888888889,
+            "p50_us": 7.875,
+            "p95_us": 10.445549999999999
+          },
+          "packed_choice": {
+            "mean_us": 5.033833333333333,
+            "p50_us": 5.458,
+            "p95_us": 5.95885
+          },
+          "python_screen": {
+            "mean_us": 12.234659722222224,
+            "p50_us": 15.3545,
+            "p95_us": 19.064249999999998
+          },
+          "native_screen": {
+            "mean_us": 5.892048611111111,
+            "p50_us": 5.917,
+            "p95_us": 6.125
+          },
+          "scan_solve": {
+            "mean_us": 82.95380555555556,
+            "p50_us": 52.6255,
+            "p95_us": 172.3624
+          },
+          "packed_solve": {
+            "mean_us": 80.74310416666667,
+            "p50_us": 50.3545,
+            "p95_us": 172.6607
+          },
+          "scan_plus_python_screen": {
+            "mean_us": 84.35043055555555,
+            "p50_us": 71.2705,
+            "p95_us": 181.19189999999998
+          },
+          "packed_plus_native_screen": {
+            "mean_us": 72.84241666666667,
+            "p50_us": 49.7085,
+            "p95_us": 178.85625
+          }
+        }
+      }
+    }
+  ],
+  "verification": {
+    "rational_full_solves": {
+      "cases": 128,
+      "maximum_absolute_error": 2.7755575615628914e-15,
+      "routes": {
+        "nominal": 32,
+        "floor": 16,
+        "modal": 32,
+        "refactor": 48
+      }
+    },
+    "weak_edge": {
+      "ground": 2.220446049250313e-16,
+      "modal_conductance": 1.3877787807814457e-17,
+      "cases": [
+        {
+          "target_conductance": 0.0,
+          "delta_from_unit_reference": -1.0,
+          "exact_voltage": 1.0,
+          "hybrid_voltage": 1.0,
+          "route": "floor"
+        },
+        {
+          "target_conductance": 1.3877787807814457e-17,
+          "delta_from_unit_reference": -1.0,
+          "exact_voltage": 0.8888888888888888,
+          "hybrid_voltage": 0.8888888888888888,
+          "route": "floor"
+        }
+      ]
+    },
+    "binary64_positive_differences_checked_exactly": 192,
+    "native_route_edge_cases": 256,
+    "native_screen_edge_cases": 4
+  }
+}

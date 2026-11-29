@@ -52,6 +52,10 @@ esac
 
 mkdir -p "$output"
 output=$(cd "$output" && pwd)
+sources=("$source_dir/$source")
+if [[ $target == scenario ]]; then
+  sources+=("$source_dir/patch_decisions.c")
+fi
 "$compiler" "${flags[@]}" -O3 -fPIC -shared "${include[@]}" \
-  "$source_dir/$source" "${link[@]}" "${libraries[@]}" -o "$output/$filename"
+  "${sources[@]}" "${link[@]}" "${libraries[@]}" -o "$output/$filename"
 printf '%s\n' "$output/$filename"
