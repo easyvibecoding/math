@@ -136,16 +136,18 @@ python -B render_amps_report.py | diff -u shared-scale-results.tex -
 
 ## 每次只改一條或兩條邊時，模型最少需要幾個變數
 
-[論文 PDF](sparse-edits.pdf) · [原稿](sparse-edits.tex) · [Lean 4](SparseEdits.lean) · [有理數驗證](sparse-edits-verification.json)
+[論文 PDF](sparse-edits.pdf) · [原稿](sparse-edits.tex) · [改動預算證明](SparseEdits.lean) · [Lean 4 縮模與歸約證明](SparseEditReduction.lean) · [有理數驗證](sparse-edits-verification.json)
 
 每次最多增加 $k$ 條邊的電導時，能出現的電壓改變所張成的空間，恰好由距離輸入敏感邊少於 $k$ 步的改動方向產生。這裡的步數在電導改動的 Gram 圖上計算。指定一個讀值時，最少改動數是 $1+\operatorname{dist}(R,Q)$，其中 $R$ 和 $Q$ 分別是輸入和讀值直接感受到的改動。每條邊也可固定使用一個正的改動幅度。
 
-有 $m$ 條可改動支路的接地星形電路，在同一點注入並讀取電壓。只改一條邊時，一個內部變數便足夠。若任意兩條邊一起改也要答對，最少需要 $m$ 個，即使容許非對稱仿射矩陣。只允許指定配對時，對稱同端口模型的最小維度等於最小半正定 Gram 補全秩。即使只用帶有可調中心接地支路的星形電路，判斷這類對稱模型能否壓到四個變數也是 $\exists\mathbb R$-complete。 [低秩補全的先行研究](https://arxiv.org/abs/1203.6602) · [證明使用的正交向量歸約](https://doi.org/10.4230/LIPIcs.LICS.2026.37)
+有 $m$ 條可改動支路的接地星形電路，在同一點注入並讀取電壓。只改一條邊時，一個內部變數便足夠。若任意兩條邊一起改也要答對，最少需要 $m$ 個，即使容許非對稱仿射矩陣。只允許指定配對時，對稱同端口模型的最小維度等於最小半正定 Gram 補全秩。即使只用帶有可調中心接地支路的星形電路，判斷這類對稱模型能否壓到四個變數也是 $\exists\mathbb R$-complete。 [低秩補全的先行研究](https://arxiv.org/abs/1203.6602) · [用雙負載查詢還原隱藏耦合的先行研究](https://arxiv.org/html/2403.08074#S3.SS1)
 
-Lean 4 證明改動條數限制下的張成空間與讀值判準，也核對從配對係數推出的秩下界、Gram 補全與響應保真所需的等式，以及星形歸約中的座標正規化。單邊最小維度分類、係數辨識與複雜度證明收在論文。有理數驗證涵蓋 192 個條數預算、84 個向下封閉的改動族與 28 個最少改動數。第一條指令從 Repo 根目錄執行，第二條從本目錄執行並沿用上方的 Python 環境。
+第二版納入 GPT-6.2 Astra 的獨立證明與文獻核查，記錄初版所引叉積歸約的反例，並以巢狀 Clifton 圖從有界實數算術重證三維正交圖的困難度。低秩 Gram 補全和配對耦合辨識已有先行結果，本次查核未找到同一個指定配對的精確最小維度定理。 [有界實數算術](https://arxiv.org/pdf/1704.06969#page=11) · [巢狀 Clifton 圖](https://doi.org/10.22331/q-2020-08-14-308)
+
+Lean 4 證明改動預算的張成空間與讀值判準、從精確查詢導出 Gram 資料、含常數項的最小維度判準，以及三維正交圖與至多四變數星形電路精確求解模型的雙向歸約。從有界算術到三維正交圖的前段歸約與多項式規模分析收在論文。有理數驗證涵蓋 192 個條數預算、84 個向下封閉的改動族與 28 個最少改動數。第一條指令從 Repo 根目錄執行，第二條從本目錄執行並沿用上方的 Python 環境。
 
 ```sh
-lake build SparseEdits
+lake build SparseEditReduction
 python -B verify_sparse_edits.py | diff -u sparse-edits-verification.json -
 ```
 

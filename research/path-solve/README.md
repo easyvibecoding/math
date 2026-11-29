@@ -136,16 +136,18 @@ python -B render_amps_report.py | diff -u shared-scale-results.tex -
 
 ## Exact realization with one or two edits per query
 
-[Paper (PDF)](sparse-edits.pdf) · [Manuscript](sparse-edits.tex) · [Lean 4](SparseEdits.lean) · [Rational checks](sparse-edits-verification.json)
+[Paper (PDF)](sparse-edits.pdf) · [Manuscript](sparse-edits.tex) · [Budget proofs](SparseEdits.lean) · [Lean 4 realization and reduction proofs](SparseEditReduction.lean) · [Rational checks](sparse-edits-verification.json)
 
 With up to $k$ nonnegative conductance edits, the exact voltage corrections span the edit directions strictly fewer than $k$ steps from an input-sensitive edit in the baseline Gram graph. A scalar output can first change at budget $1+\operatorname{dist}(R,Q)$, where $R$ and $Q$ are the edits seen directly by the input and output. Both results hold with a fixed positive magnitude per edit.
 
-On a grounded star with $m$ editable branches, the same voltage port needs one state for singleton queries and exactly $m$ states when every pair must be answered. The pair lower bound also holds for nonsymmetric affine pencils. For prescribed pairs, the minimum symmetric collocated order equals the minimum rank of a positive semidefinite Gram completion. Deciding whether four states suffice is $\exists\mathbb R$-complete for that symmetric class, even on a grounded star with an editable center shunt. [Prior low-rank completion work](https://arxiv.org/abs/1203.6602) · [Orthogonality reduction used in the proof](https://doi.org/10.4230/LIPIcs.LICS.2026.37)
+On a grounded star with $m$ editable branches, the same voltage port needs one state for singleton queries and exactly $m$ states when every pair must be answered. The pair lower bound also holds for nonsymmetric affine pencils. For prescribed pairs, the minimum symmetric collocated order equals the minimum rank of a positive semidefinite Gram completion. Deciding whether four states suffice is $\exists\mathbb R$-complete for that symmetric class, even on a grounded star with an editable center shunt. [Prior low-rank completion work](https://arxiv.org/abs/1203.6602) · [Prior recovery of hidden couplings from two-load queries](https://arxiv.org/html/2403.08074#S3.SS1)
 
-Lean 4 proves the cardinality-budget span and scalar detection criterion, the rank bound from pair moments, partial Gram extraction and response preservation, and the normalization used in the star reduction. The singleton classification, analytic identification of the coefficients, and complexity proof are in the paper. The rational checker tests 192 budget spans, 84 downward-closed families, and 28 detection thresholds. Run the first command from the repository root and the second from this directory after installing the Python dependencies above.
+Revision 2 incorporates an independent proof and literature review by GPT-6.2 Astra. The paper documents a counterexample to the cross-product argument used as the original hardness citation and proves three-dimensional orthogonality hardness directly from bounded real arithmetic with nested Clifton graphs. The cited literature covers both low-rank Gram completion and recovery of pair couplings. We found no matching statement of the exact prescribed-pair minimum-order theorem in the checked sources. [Bounded real arithmetic](https://arxiv.org/pdf/1704.06969#page=11) · [Nested Clifton graphs](https://doi.org/10.22331/q-2020-08-14-308)
+
+Lean 4 proves the budget span and detection criterion. It also derives moments from the exact queries, proves the minimum-order criterion with free constant feedthrough, and verifies in both directions that the constructed star has an exact symmetric affine realization with at most four states precisely when the input graph admits a three-dimensional orthogonality representation. The paper supplies the upstream reduction from bounded arithmetic to real orthogonality and the polynomial encoding analysis. The exact rational checker reproduces 192 budget spans, 84 downward-closed families, and 28 detection thresholds. Run the first command from the repository root and the second from this directory after installing the Python dependencies above.
 
 ```sh
-lake build SparseEdits
+lake build SparseEditReduction
 python -B verify_sparse_edits.py | diff -u sparse-edits-verification.json -
 ```
 

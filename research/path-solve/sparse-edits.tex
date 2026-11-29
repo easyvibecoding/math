@@ -10,6 +10,7 @@
 \newcommand{\realsclass}{\exists\mathbb R}
 \begin{document}
 \paperheading
+\noindent{\small Revision 2. Independent mathematical and literature review by GPT-6.2 Astra.}\par
 \begin{papersummary}
 The span of voltage corrections produced by at most \(k\) independent rank-one edits is exactly the span of the edit columns within \(k-1\) steps of the directly excited edits in the baseline Gram graph. We then study the order of a single affine pencil that must answer all queries in such a family. With one collocated input and output, singleton queries always admit a realization of order at most two. When every edit couples directly to that port, matching every two-edit query requires order equal to the full edit rank, even for nonsymmetric pencils. On a grounded star the order jumps from one to the number of editable branches. If only prescribed pairs may be edited together, the minimal symmetric collocated order equals a positive semidefinite completion rank. Deciding whether order four suffices is \(\realsclass\)-complete, even on a grounded star with a separate edit for its center shunt.
 \end{papersummary}
@@ -52,7 +53,7 @@ Now inject and read at the same port \(h\). Write \(F(z)=h^\top M(z)^{-1}h\), \(
 \[
  \phi(z)=\gamma+\ell^\top\Bigl(I_d+\sum_i z_i A_i\Bigr)^{-1}r.
 \]
-The pencil must be invertible at the origin and on the permitted nonnegative faces. The normalization to \(I_d\) absorbs any invertible constant matrix into its coefficients and input. A symmetric collocated realization uses symmetric \(A_i\) and \(\ell=r\). A constant response may have order zero.
+The pencil must be invertible at the origin and on the permitted nonnegative faces. In the general real class, left multiplication by the inverse of an invertible constant matrix normalizes its constant term to \(I_d\). A symmetric collocated realization uses symmetric \(A_i\) and \(\ell=r\). A symmetric positive definite constant term admits the same normalization by congruence, which preserves this class. A constant response may have order zero.
 
 \begin{theorem}[The singleton order]\label{thm:one}
 For queries changing at most one parameter, the minimum order is zero if all \(a_i=0\). Otherwise it is one if \(a_i^2/g_i\) is the same for all \(i\) with \(a_i\ne0\), and two in every other case. Symmetric collocated models attain each minimum.
@@ -123,7 +124,7 @@ For the converse, factor a completion of rank \(d\) as the Gram matrix of \(c,v_
 The update identity gives the same expression for the original and the constructed realizations. An empty support gives zero correction. Thus the construction covers every permitted query.
 \end{proof}
 
-In particular, first- and second-order data on the permitted singleton and pair faces suffice to build an exact symmetric collocated model whenever a model of that order matches those coefficients. The low-rank completion problem itself is established in the matrix completion literature. The equivalence here identifies which entries are determined by allowed conductance comparisons. \cite{completion}
+In particular, first- and second-order data on the permitted singleton and pair faces suffice to build an exact symmetric collocated model whenever a model of that order matches those coefficients. Low-rank positive semidefinite completion and its hardness are established in matrix completion. In a closely related measurement setting, del Hougne uses individual and paired load sweeps to reconstruct hidden port couplings through the terminated-port Schur complement. Theorem~\ref{thm:completion} identifies the least order among all symmetric collocated affine pencils that agree on a prescribed family, including on larger permitted supports, with a free diagonal entry at the port. The cited results establish the completion and identification ingredients. The exact order characterization is the additional claim here. \cite{completion,vna}
 
 \section{Four-state realization is complete for the existential theory of the reals}
 
@@ -153,7 +154,7 @@ The order-four decision problem is \(\realsclass\)-complete with all \(a_i\ne0\)
 \end{figure}
 
 \begin{proof}
-Let \(\Gamma\) be a simple graph. Its real orthogonality problem asks whether there are unit vectors \(u_i\in\mathbb R^3\) with \(u_i^\top u_j=0\) for each edge. This problem is \(\realsclass\)-hard by the graph reduction in Dawar and Shah, Proposition~6.7 and Lemma~6.6. Their constructed graphs have maximum clique size three. Unit vectors give rank-one projectors, and a clique of size three automatically gives an orthonormal basis. Their reduction from projective cross-product satisfiability therefore applies to these ordinary unit-vector constraints. \cite{dawar}
+Let \(\Gamma\) be a simple graph. Its real orthogonality problem asks whether there are unit vectors \(u_i\in\mathbb R^3\) with \(u_i^\top u_j=0\) for each edge. Proposition~\ref{prop:orthogonal-hard} proves its \(\realsclass\)-hardness using bounded arithmetic.
 
 Make a physical grounded star with port \(h=e_0\). Its edit columns are \(w_0=e_0\) for the center shunt and \(w_i=e_0-e_i\) for each leaf. All overlaps are \(1\). Include three dummy leaves. Permit every pair among the shunt and those three leaves. Among the other leaves permit exactly the pairs of \(\Gamma\). The star uses the identity reference before the editable branch additions. The input description has polynomial size and all coefficients are integers.
 
@@ -163,26 +164,89 @@ In any completion of rank at most four, the four anchor vectors have their full 
 \]
 Thus the residuals represent \(\Gamma\) in three dimensions.
 
-If \(\Gamma\) has the required unit vectors, place them in \(p^\perp\subset\mathbb R^4\), set \(v_i=p+u_i\), and take the dummy residuals to be any orthonormal basis of \(p^\perp\). These vectors meet every specified entry. The quadratic feasibility characterization proves membership in \(\realsclass\).
+If \(\Gamma\) has the required unit vectors, place them in \(p^\perp\subset\mathbb R^4\), set \(v_i=p+u_i\), and take the dummy residuals to be any orthonormal basis of \(p^\perp\). These vectors meet every specified entry. Padding a lower-order model with unused coordinates preserves its answers. The reduction adds four vertices to the input size, and its allowed-pair graph is the disjoint union of \(\Gamma\) and a four-clique. The rational star and the list of allowed pairs can therefore be written in polynomial time. The quadratic feasibility characterization proves membership in \(\realsclass\).
 \end{proof}
 
 The construction also works with branch reference conductance \(\tau>0\) and unit shunts. Take \(h=K^{-1/2}e_0\) and include \(h\) as the center shunt edit. Set \(\beta=(1+\tau)^{-1}\). The block inverse formula with the diagonal leaf block \((1+\tau)I\) gives \(w_i^\top h=\beta\|h\|^2\) and \((w_i-\beta h)^\top(w_j-\beta h)=\beta\,\mathbf 1_{i=j}\). Consequently the four anchor vectors still span a four-dimensional space and fix the candidate port. Subtracting \(\beta\) times the port and dividing by \(\sqrt\beta\) again gives the unit orthogonality constraints. A positive rational \(\tau\), for example \(1\), keeps the input rational.
 
-\clearpage
+\section{Hardness of three-dimensional orthogonality}
+
+The orthogonality problem constrains only the edges of a simple graph. Nonadjacent vertices may share a ray. Its rank-three zero-edge Gram completion form was already known to be NP-hard. We give the real-feasibility reduction used in Theorem~\ref{thm:hard}. \cite[Theorem 3.1]{completion}
+
+\begin{proposition}[A fixed graph excluding coincident rays]\label{prop:guard}
+For \(k\ge 0\), construct \(H_k(a,b)\) on two terminals as follows. Take \(H_0(a,b)\) to be the edge \(ab\). For \(k>0\), add two private triangles \((s_i,t_i,N_i)\) for \(i=1,2\), the edges \(as_i,bt_i\), and \(H_{k-1}(N_1,N_2)\). Its terminals have distinct rays in every real three-dimensional orthogonal representation. Any two unit vectors whose absolute inner product is at most \(k/(k+2)\) extend to a representation of \(H_k\).
+\end{proposition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  vertex/.style={circle,draw=teal,fill=softteal,minimum size=7mm,inner sep=0pt}]
+\node[vertex,draw=rust,fill=softrust] (a) at (0,1) {\(a\)};
+\node[vertex,draw=rust,fill=softrust] (b) at (0,-1) {\(b\)};
+\node[vertex] (s1) at (2,1) {\(s_1\)};
+\node[vertex] (t1) at (2,-1) {\(t_1\)};
+\node[vertex] (n1) at (3.45,0) {\(N_1\)};
+\node[vertex] (n2) at (5.80,0) {\(N_2\)};
+\node[vertex] (s2) at (7.25,1) {\(s_2\)};
+\node[vertex] (t2) at (7.25,-1) {\(t_2\)};
+\draw[teal] (s1)--(t1)--(n1)--(s1) (s2)--(t2)--(n2)--(s2) (a)--(s1) (b)--(t1);
+\draw[teal] (a) to[out=70,in=110,looseness=.5] (s2) (b) to[out=-70,in=-110,looseness=.5] (t2);
+\draw[dashed,rust] (n1)--node[above,align=center] {\(H_{k-1}\)} (n2);
+\end{tikzpicture}
+\caption{The recursion for \(H_k\). The dashed connector denotes the entire inner graph, with \(N_1,N_2\) as its terminals.}
+\end{figure}
+
+\begin{proof}
+This is the nested Clifton construction of Ramanathan et al. We include the real-coordinate argument to make its applicability to edge-only constraints explicit. The edge \(H_0\) has both properties. If the terminal rays of \(H_k\) coincide, each orthogonal pair \((s_i,t_i)\) spans their common orthogonal plane, so both \(N_i\) have the terminal ray. The induction hypothesis on the inner graph excludes that case. \cite[Theorem 4]{clifton}
+
+Let \(r=|a^\top b|\le k/(k+2)\). Change the sign of \(b\) if needed and choose orthonormal coordinates with \(a=(\alpha,\beta,0)\), \(b=(\alpha,-\beta,0)\), where \(\alpha^2=(1+r)/2\) and \(\beta^2=(1-r)/2\). A unit vector \(N\) with \((a^\top N)(b^\top N)=r\) makes the projections of \(a,b\) onto \(N^\perp\) mutually orthogonal. In that plane there is an orthonormal pair \(s,t\) with \(s\perp a,t\perp b\). If either projection vanishes, the other projection fixes one direction and the remaining direction is its orthogonal complement.
+
+Set \(N(\theta)=(\sqrt{1-u^2-v^2},u,v)\), with \(u=\beta\sin\theta\) and \(v=(\beta/\alpha)\cos\theta\) for \(0\le\theta\le\pi\). These are real unit vectors since \(u^2+v^2\le\beta^2/\alpha^2\le 1\). Substitution gives \((a^\top N(\theta))(b^\top N(\theta))=r\). The dot product \(N(0)^\top N(\theta)\) starts at \(1\) and ends at \((3r-1)/(1+r)\le (k-1)/(k+1)\). By continuity we can choose \(N_1,N_2\) on this path with dot product \((k-1)/(k+1)\). Each supports the outer triangle, and the induction hypothesis supplies the inner graph. Sign changes and the coordinate rotation preserve edge constraints.
+\end{proof}
+
+\begin{proposition}\label{prop:orthogonal-hard}
+Deciding whether a graph admits a real three-dimensional unit orthogonality representation is \(\realsclass\)-complete.
+\end{proposition}
+\begin{proof}
+Membership is the feasibility of unit-norm and edge-orthogonality quadratic equations. For hardness, start with ETR-INV, which uses \(x=1\), \(x+y=z\) and \(xy=1\) with all input variables in \([1/2,2]\). That restricted problem is \(\realsclass\)-complete. \cite[Definition 5 and Theorem 7]{etrinv}
+
+We use projective incidence in \(\mathbb{RP}^2\). A point is a ray and a line is specified by a normal ray. Their incidence is orthogonality, so a join of two points uses a fresh line vertex adjacent to each point and a meet of two lines uses a fresh point vertex adjacent to each normal. The relevant joins and meets will always have unique rays. This form of arithmetic incidence is related to Kapovich and Millson's metric-graph construction. Their analysis also illustrates why points at infinity require care for a decision problem. \cite[Sections 12--13 and Remark 12.8]{kapovich}
+
+Begin with a triangle on \(O,X_\infty,Y_\infty\). The normals to the \(x\)-axis, \(y\)-axis and line at infinity are \(Y_\infty,X_\infty,O\), respectively. Put \(I\) on the \(x\)-axis by adding \(IY_\infty\) and put \(J\) on the \(y\)-axis by adding \(JX_\infty\). Attach a private \(H_{20}\) from \(I\) to each endpoint of its axis and from \(J\) to each endpoint of its axis. The terminal property excludes the axis endpoints. In any representation a projective change of coordinates gives \(O=(0,0,1)\), \(X_\infty=(1,0,0)\), \(Y_\infty=(0,1,0)\), \(I=(1,0,1)\), and \(J=(0,1,1)\). Apply the inverse transpose of the coordinate change to line normals to preserve incidence. In the forward construction we can choose the displayed coordinates from the start. The four frame guards then extend since their endpoint overlaps in absolute value are \(1/\sqrt 2\).
+
+Represent a number \(x\) by its point \(X=(x,0)\) on the affine \(x\)-axis. Attach \(H_{20}\) from each input or auxiliary number to \(X_\infty\). This ensures its affine coordinate exists in any representation, since the axis has exactly one point at infinity. For a forward witness with \(|x|\le 2\) the absolute overlap is \(|x|/\sqrt{1+x^2}\le2/\sqrt 5<20/22\), so all these private guards can be filled independently.
+
+For an addition \(x+y=z\), let \(D_y\) be the intersection of \(JY\) with the line at infinity. In homogeneous coordinates it is \((y,-1,0)\). Intersect the vertical through \(X\) and horizontal through \(J\) to get \((x,1)\). The line through this point in direction \(D_y\) meets the \(x\)-axis at \((x+y,0)\), which is the required output vertex \(Z\). For a multiplication \(xy=z\), the line through \(X\) with the direction of \(IJ\) meets the \(y\)-axis at \((0,x)\). The line through \((0,x)\) in direction \(D_y\) meets the \(x\)-axis at \((xy,0)\). These intersections are unique for all finite inputs. The line \(JY\) always contains two distinct finite points, its direction always has nonzero vertical coordinate, and the direction of \(IJ\) has nonzero horizontal coordinate. The constructions therefore also work with zero values and shared input or output vertices.
+
+Enforce \(x=1\) by identifying its vertex with \(I\), and use the multiplication with output \(I\) for \(xy=1\). Compute \(2\) by \(1+1\), and fix \(1/2\) by \(1/2+1/2=1\). Enforce the range of each original variable by guarded real auxiliaries \(s,t\) satisfying \(x=1/2+s^2\) and \(2=x+t^2\). These identities give both inequalities in every graph witness. A solution of ETR-INV supplies \(s,t\) of magnitude at most \(\sqrt{3/2}\), and the numbers used in the range checks have magnitude at most \(2\). The finite incidence construction and Proposition~\ref{prop:guard} extend it to a graph witness. Conversely, reading all the finite scalar points produces a feasible input assignment.
+
+Each arithmetic constraint and bound uses a fixed number of incidence vertices and guards. \(H_{20}\) contributes 120 private vertices and 201 edges. Thus the graph and its edge list are constructible in time polynomial in the input length.
+\end{proof}
+
+The first version used Proposition 6.7 of Dawar and Shah to supply hardness. Its graph construction permits the two inner outputs of \(t=(x_1\times x_2)\times(x_2\times x_1)\) to receive the same ray. The underlying graph before triangle completion is \(K_{2,2}\). Assign \(e_1,e_2\) to \(x_1,x_2\) and \(e_3\) to both internal vertices. Each edge extends to its triangle and the assignments extend over the product and consistency graphs as in their forward construction. The two inner cross products, whenever defined, have the same projective ray and the outer cross product is undefined. Proposition~\ref{prop:orthogonal-hard} supplies an independent proof using guards that enforce the required distinctness. \cite[Section 6.1]{dawar}
+
 \section{Verification}
 
-The Lean 4 module \file{SparseEdits.lean} proves the cardinality-budget span identity using the extended shortest-path distance of the edit graph, and proves the equivalent distance criterion for detecting a nonzero scalar change. It also proves the rank bound from pair moments for general pencils, extracts the required partial Gram entries from symmetric moments, and shows exact preservation of the response when those entries match. The star lemmas verify the port normalization by the anchors and the equivalence to unit orthogonality constraints in the remaining coordinates. The manuscript proves the hereditary and positive-cost extensions, the passage from exact response equality to Taylor coefficients, the singleton order formula, and the complexity reduction using the external hardness theorem.
+The Lean 4 module \file{SparseEdits.lean} proves the budget span identity, the detection criterion, and the rank bound from pair moments. The module \file{SparseEditReduction.lean} recovers those moments from exact queries by taking limits along positive rays. It verifies the free constant feedthrough and proves equivalence of symmetric order feasibility and rank-bounded positive semidefinite completion. The theorem \file{fourth\_order\_star\_iff} constructs the star and proves both directions of the reduction from three-dimensional orthogonality, including orders below four. The bounded-arithmetic reduction to orthogonality, polynomial encoding bounds, and positive branch baseline extension are proved in the paper.
 
-The rational verifier uses full-system elimination on 1,664 edit supports across 28 fixtures. It checks 192 cardinality-budget span identities, 84 hereditary support families, and 28 minimum detection thresholds. For each fixture it checks a fixed positive rational edit magnitude per column and all subsets, then compares the span and predicted detection threshold. On stars of sizes \(2,4,8,16,32\), it checks the singleton ratios and full pair Hessian ranks. A four-state construction for the five-cycle agrees with the original star on 60 tested allowed queries. Two leaves of the same colour give \(1/2\) and \(3/5\) in the original and reduced models when both are edited by one unit on an unlisted pair.
+The rational verifier solves 1,664 supports across 28 fixtures with fixed positive magnitudes per edit. It checks 192 budget spans, 84 hereditary support families, and 28 detection thresholds. On stars of sizes \(2,4,8,16,32\) it checks the singleton ratios and pair Hessian ranks. A four-state model for the five-cycle agrees with the original star on 60 tested queries. For an unlisted pair of same-colour leaves edited by one unit each, the original and reduced voltages are \(1/2\) and \(3/5\).
 
-Run \file{lake build SparseEdits} from the repository root and \file{python -B verify\_sparse\_edits.py} from the study directory. The verifier uses seed \(320304\) and exact fractions. The recorded run used Python 3.12 on macOS arm64. The repository's Ubuntu workflow reproduces the JSON, audits Lean dependencies, and rebuilds the paper. \artifact{path-solve}.
+Build the Lean library from the repository root with \file{lake build} \file{SparseEditReduction}. From the study directory run \file{python -B} \file{verify\_sparse\_edits.py}. The verifier uses seed \(320304\) and exact fractions. The recorded run used Python 3.12 on macOS arm64. The repository's Ubuntu workflow reproduces the JSON, audits Lean dependencies, and rebuilds the paper. \artifact{path-solve}.
 
-\begin{thebibliography}{9}
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{0pt}
 \bibitem{shared} C. C. Hsu and GPT-6.2 Sol. Exact conductance sweeps and affine state size. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/shared-scale-patches.pdf}{Companion manuscript}.
 \bibitem{jones} B. Jones and M. West. Covariance decomposition in undirected Gaussian graphical models. \emph{Biometrika} 92(4), 779--786, 2005. \href{https://www2.stat.duke.edu/~mw/MWextrapubs/Jones2005.pdf}{Author copy}.
 \bibitem{giscard} P.-L. Giscard, S. J. Thwaite and D. Jaksch. Evaluating matrix functions by resummations on graphs. \emph{SIAM J. Matrix Anal. Appl.} 34(2), 445--469, 2013. \href{https://arxiv.org/abs/1112.1588}{arXiv:1112.1588}.
 \bibitem{yabe} A. Yabe. Bi-polynomial rank and determinantal complexity. \href{https://arxiv.org/abs/1504.00151}{arXiv:1504.00151}, 2015.
 \bibitem{completion} M. Eisenberg-Nagy, M. Laurent and A. Varvitsiotis. Complexity of the positive semidefinite matrix completion problem with a rank constraint. \href{https://arxiv.org/abs/1203.6602}{arXiv:1203.6602}.
+\bibitem{vna} P. del Hougne. Virtual VNA. Minimal-ambiguity scattering matrix estimation with a fixed set of virtual load-tunable ports. \href{https://arxiv.org/html/2403.08074#S3.SS1}{arXiv:2403.08074}, Section III-A.
+\bibitem{clifton} R. Ramanathan, M. Rosicka, K. Horodecki, S. Pironio, M. Horodecki and P. Horodecki. Gadget structures in proofs of the Kochen--Specker theorem. \emph{Quantum} 4, 308, 2020. \href{https://doi.org/10.22331/q-2020-08-14-308}{DOI}.
+\bibitem{etrinv} M. Abrahamsen, A. Adamaszek and T. Miltzow. The art gallery problem is \(\realsclass\)-complete. \href{https://arxiv.org/pdf/1704.06969#page=11}{arXiv:1704.06969}, Section 3.
+\bibitem{kapovich} M. Kapovich and J. J. Millson. Universality theorems for configuration spaces of planar linkages. \emph{Topology} 41, 1051--1107, 2002. \href{https://www.math.ucdavis.edu/~kapovich/EPR/KM_2002.pdf#page=52}{Author copy}.
 \bibitem{dawar} A. Dawar and N. Shah. Complexity of satisfiability in Kochen--Specker partial Boolean algebras. \emph{LICS}, 2026, 37:1--37:25. \href{https://doi.org/10.4230/LIPIcs.LICS.2026.37}{DOI}.
 \end{thebibliography}
+\endgroup
 \end{document}
