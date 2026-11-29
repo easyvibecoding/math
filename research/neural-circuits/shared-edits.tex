@@ -1,0 +1,171 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{\texorpdfstring{Joint Weight Edits with Shared Parameters\\Exact Recovery and Nonlinear Error}{Joint Weight Edits with Shared Parameters: Exact Recovery and Nonlinear Error}}
+\newcommand{\PaperShortTitle}{Joint Weight Edits with Shared Parameters}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\geometry{top=20mm,bottom=18mm}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\paperheading
+\begin{papersummary}
+When one parameter controls several edge occurrences, visible singleton responses can coexist with an interaction that takes every parameter to reveal. We identify a class of ordered, tied affine edits that remains exactly recoverable. With \(m\) interior edits of width \(r\) and two parallel banks of \(r-1\) anchor edits, the complete response is determined by exactly \(r^2(1+m+\binom{m}{2})\) scalar queries. At most four edits are active in any measurement. Both the arity bound for \(m,r\ge2\) and the scalar query count are sharp. We also give perturbation bounds for noisy anchor matrices. For nonlinear networks, a finite pair predictor leaves one conditional third difference per triple. This identity yields a derivative bound at a smooth attention cut. Experiments with two released weight-sparse Transformers evaluate the predictor and prompt-level prediction bands on new prompts and on released examples.
+\end{papersummary}
+
+\section{Ordered groups of tied edge occurrences}
+
+In a fixed affine feedforward graph, one edited edge emits an update proportional to its current input. The scalar version admits exact recovery from measured singletons and pairs when every singleton effect is nonzero and the edit order is known. \cite{first}
+Sharing the edit amplitude across occurrences creates a vector of emissions. For example, a weight reused at two token positions can emit two different values under the same change. A chain coefficient then involves a matrix product rather than one scalar gain per transition.
+
+Consider \(m\) ordered interior edits, each acting on \(r\) channels. Within a group, all occurrences use the same amplitude \(z_i\) and there is no path between occurrences that would cause the same parameter to be applied twice on one path. There are \(r-1\) scalar early anchors and \(r-1\) scalar late anchors. Anchors in either bank are parallel, so a path can use at most one anchor from each bank. Fix the graph input and a scalar readout. Write \(\ell=(1,l_1,\ldots,l_{r-1})^\top\) and \(\rho=(1,r_1,\ldots,r_{r-1})^\top\) for the two anchor settings, where the leading ones encode the baseline. We use \(K_{ij}\) for the baseline transfer from the emissions of \(j\) to the input of \(i\), with \(K_{ij}=0\) for \(j\ge i\).
+
+With \(B_i\) the early input directions and \(A_i\) the late readout directions, the ordered model is
+\begin{align}
+ u_i &= z_i\left(B_i\ell+\sum_{j<i}K_{ij}u_j\right),\label{eq:original}\\
+ F(\ell,z,\rho)&=\rho^\top\left(C\ell+\sum_i A_i u_i\right).\label{eq:readout}
+\end{align}
+Here \(C,A_i,B_i,K_{ij}\) are real \(r\times r\) matrices. The constant term and responses using only anchors are included in \(C\). Every matrix \(K_{ij}\) sums all baseline paths between the chosen channels. To see why the model describes physical weight edits, subtract the unedited feedforward equations, solve the fixed triangular baseline system, and collect the additional signals entering each edited edge head. Grouping these additional signals by their shared amplitude gives~\eqref{eq:original}. Parallel early anchors contribute linearly to the input of each group, and parallel late anchors contribute linearly to the readout from each group. A general shared weight whose occurrences can lie on the same path falls outside this ordered model.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, anchorblock/.style={draw=teal,fill=softteal,rounded corners=2pt,minimum width=28mm,minimum height=9mm},
+  group/.style={draw=ink,rounded corners=2pt,minimum width=24mm,minimum height=9mm}]
+\node[anchorblock] (left) at (0,0) {Early anchors};
+\node[group] (first) at (3.6,0) {Edit \(j\)};
+\node[group] (second) at (7,0) {Edit \(i\)};
+\node[anchorblock] (right) at (10.6,0) {Late anchors};
+\draw[teal,-{Stealth}] (left) -- node[above]{\(B_j\)} (first);
+\draw[teal,-{Stealth}] (first) -- node[above]{\(K_{ij}\)} (second);
+\draw[teal,-{Stealth}] (second) -- node[above]{\(A_i\)} (right);
+\draw[ink!70,-{Stealth}] (left.north) to[bend left=24] node[above]{\(B_i\)} (second.north);
+\draw[ink!70,-{Stealth}] (first.south) to[bend right=24] node[below]{\(A_j\)} (right.south);
+\end{tikzpicture}
+\caption{One scalar amplitude controls all channels of an interior edit. Early anchors probe the inputs to the channels and late anchors probe their output directions. A singleton matrix tests whether both probes see all \(r\) channels.}
+\label{fig:anchors}
+\end{figure}
+
+\section{Exact reconstruction and query lower bounds}
+
+For an interior active set \(S\), let \(M_S\) be the matrix satisfying \(F(\ell,\mathbf 1_S,\rho)=\rho^\top M_S\ell\). Measure this scalar at \(\ell=e_0\) and each \(\ell=e_0+e_p\), and at \(\rho=e_0\) and each \(\rho=e_0+e_q\), where \(e_j\) denotes a coordinate vector. Differences over the anchor choices recover all entries of \(M_S\) from \(r^2\) measurements. With \(j<i\), define the measured matrices
+\begin{align*}
+ C &= M_\emptyset,&
+ H_i &= M_{\{i\}}-M_\emptyset=A_i B_i,&
+ G_{ij} &= M_{\{i,j\}}-M_{\{i\}}-M_{\{j\}}+M_\emptyset=A_i K_{ij}B_j.
+\end{align*}
+
+\begin{theorem}[Anchored recovery and sharp query count]\label{thm:recover}
+Suppose every \(H_i\) is invertible. The baseline, singleton and pair matrices determine the scalar response for arbitrary interior and anchor amplitudes. They take exactly \(r^2(1+m+\binom{m}{2})\) scalar queries, each activating at most one early anchor, two interior edits and one late anchor. In the worst case any deterministic strategy for exact scalar response recovery, even with adaptive queries at arbitrary real amplitudes, needs at least that many measurements. If \(m,r\ge2\), queries activating at most three parameters are insufficient in general.
+\end{theorem}
+
+\begin{proof}
+Each \(B_i\) is invertible because \(A_iB_i\) is. Use \(v_i=B_i^{-1}u_i\). The normalized model is
+\begin{align}
+ T_{ij} &= H_i^{-1}G_{ij},&
+ v_i &= z_i\left(\ell+\sum_{j<i}T_{ij}v_j\right),&
+ F(\ell,z,\rho)&=\rho^\top\left(C\ell+\sum_i H_i v_i\right).
+ \label{eq:normalized}
+\end{align}
+Thus all queries use just the measured table. The number of interior active sets of size at most two is \(1+m+\binom m2\). The acquisition above uses \(r^2\) scalar settings per such set.
+
+For the scalar lower bound, all matrix entries in \(C,H_i,G_{ij}\) are independent parameters on the open set with all \(H_i\) invertible. Every such table is realizable by \(B_i=I,A_i=H_i,K_{ij}=H_i^{-1}G_{ij}\). A corresponding graph has one tail and head for each channel, with a shared coefficient \(z_i\) between the matched tails and heads. An earlier head connects to a later tail using the corresponding \(K_{ij}\) entry. Baseline tail values and connections from early anchor heads implement \(B_i\). Readout weights and connections to late anchor tails implement \(A_i\) and \(C\). Distinct tables give distinct response functions by the measured difference identities.
+
+Each scalar evaluation at a fixed setting is a smooth function on this open parameter domain. For an adaptive strategy, start with a connected open patch. Once a transcript fixes the next setting, choose a smaller patch where the response has nonzero differential and take a regular level set, losing one dimension. If the differential vanishes everywhere on a connected patch, the response is constant on it and no dimension is lost. Repeat on the remaining local manifold. After fewer evaluations than the parameter dimension, two distinct tables remain with the same transcript. This proves the count lower bound.
+
+For the arity lower bound, take \(H_i=I\) and let all transfers vanish except a selected entry \(G_{ij}=\theta e_1 e_1^\top\) for two interior edits \(j<i\). Varying \(\theta\) changes only \(\theta\,r_1 z_i z_j l_1\). Every setting whose support has size at most three agrees. Positive singleton effects for all edits are compatible with this example by choosing the first row and column of \(C\) accordingly.
+\end{proof}
+
+With width \(r=2\) and 98 interior edits, there are two anchors and \(19{,}408\) scalar measurements. This counts distinct interventions on one fixed input and readout. With width one,~\eqref{eq:normalized} gives the scalar recurrence of the earlier paper. A nonzero determinant can rescue a zero baseline singleton. For instance, \(H_i=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) is invertible.
+
+Width two alone gives no uniform bound on query arity. Give each edit two occurrences. The first occurrence contributes \(z_i\) directly, and the second contributes to a chain that visits all edits before reaching the output. A variable gain \(\theta\) on this chain produces
+\[
+ F_\theta(z)=\sum_{i=1}^m z_i+\theta\prod_{i=1}^m z_i.
+\]
+For \(m\ge2\) every singleton is visible and every proper support agrees as \(\theta\) varies. The rank of the measurement contexts, rather than the channel width by itself, determines whether a short query budget can expose the chain.
+
+The factorization \(A_i B_i\) and the normalization by these probes use the same linear algebra as cross interpolation and Hankel realization. The statements here concern the permitted active supports of a finite weight-edit oracle, the arity obstruction, and the optimal number of scalar queries including the boundary measurements. Adversarial parameter decomposition studies joint ablations of learned weight components. Here the edit groups are specified and the aim is to determine their response function from finite queries. \cite{ttcross,balle,lpv,vpd}
+
+\section{Perturbed measurements}
+
+Let \(\widehat H_i,\widehat G_{ij},\widehat C\) be observed matrices with certified errors \(\epsilon_i,\eta_{ij},\epsilon_C\) in an induced operator norm. Set \(\widehat T_{ij}=\widehat H_i^{-1}\widehat G_{ij}\). If
+\(d_i=1/\norm{\widehat H_i^{-1}}-\epsilon_i>0\), the true transfer obeys
+\begin{equation}\label{eq:perturb}
+ \norm{T_{ij}-\widehat T_{ij}}\le
+ D_{ij}:=\frac{\eta_{ij}+\epsilon_i\norm{\widehat T_{ij}}}{d_i}.
+\end{equation}
+Indeed \(H_i(T_{ij}-\widehat T_{ij})=G_{ij}-\widehat G_{ij}-(H_i-\widehat H_i)\widehat T_{ij}\), and \(\norm{H_i^{-1}}\le1/d_i\) follows from the inverse perturbation bound. If \(\widehat v_i\) follows~\eqref{eq:normalized} with measured matrices, forward propagation yields \(\norm{v_i-\widehat v_i}\le E_i\) with
+\[
+ E_i=|z_i|\sum_{j<i}\bigl[
+   (\norm{\widehat T_{ij}}+D_{ij})E_j+D_{ij}\norm{\widehat v_j}\bigr].
+\]
+The readout error is then at most
+\[
+ \norm{\rho}_*\left[
+ \epsilon_C\norm{\ell}+\sum_i\bigl((\norm{\widehat H_i}+\epsilon_i)E_i+\epsilon_i\norm{\widehat v_i}\bigr)
+ \right],
+\]
+where \(\norm{\cdot}_*\) is the dual norm. The certificate depends on conditioning of the full measured pivot. It applies to deterministic matrix-error bounds and can be evaluated alongside the recovered response.
+
+\section{A finite approximation for nonlinear responses}
+
+Fix the edit magnitudes and write \(f(S)\) for the output with precisely \(S\) enabled. For disjoint sets, \(\Delta_I f(S)\) is the alternating difference over \(I\) on background \(S\). Let \(S_{>k}\) be the portion of the ordered target set after \(k\). The predictor \(Q_2(S)\) sums the baseline, all singleton effects and all centered pair effects within \(S\).
+
+\begin{theorem}[Exact finite pair remainder]\label{thm:rem}
+For any response function and any ordered target set \(S\),
+\[
+ f(S)-Q_2(S)=
+ \sum_{\substack{i<j<k\\i,j,k\in S}}
+       \Delta_{\{i,j,k\}} f(S_{>k}).
+\]
+\end{theorem}
+\begin{proof}
+Remove edits in order to telescope \(f(S)-f(\emptyset)\) into one first difference per edit, each with the remaining suffix as background. Telescope each background once more, leaving its empty-background first difference and a sum of second differences on suffix backgrounds. Telescope the second differences a final time to extract the centered pairs and exactly one conditional third difference per triple.
+\end{proof}
+
+If \(f(S)=g(H+\sum_{i\in S}v_i)\) and \(\norm{D^3 g}\le M_3\) on the convex hull of the possible states, integrate each conditional third difference along its three displacement directions. This gives
+\[
+ |f(S)-Q_2(S)| \le M_3\sum_{i<j<k,\ i,j,k\in S}\norm{v_i}\norm{v_j}\norm{v_k}.
+\]
+The constant is tight for \(g(x)=M_3x^3/6\) and nonnegative collinear shifts.
+
+For a fixed-input attention block with one finite key edit and multiple value edits, the exact residual at the binary endpoints is
+\[
+ Y(a,x)=H+a\,u+\sum_j x_j(v_j+a\,r_j),\qquad (a,x)\in\{0,1\}^{1+t}.
+\]
+Here \(r_j\) is the product of the route change and the value change. The polynomial extends the same endpoints to the unit box, regardless of how softmax behaves along the actual continuous key ablation. Let \(A=\norm u+\sum_j\norm{r_j}\), \(B_j=\norm{v_j}+\norm{r_j}\), and assume \(\norm{D^2 g}\le M_2,\norm{D^3 g}\le M_3\) on the states of this box. The chain rule bounds the derivative of \(g(Y)\) for a key and two distinct values by \(M_3 A B_i B_j+M_2(\norm{r_i} B_j+B_i\norm{r_j})\). A derivative for three distinct values is bounded by \(M_3 B_i B_j B_k\). Inserting these bounds into the exact remainder gives
+\begin{equation}\label{eq:geom}
+ |f(S)-Q_2(S)| \le M_3 L_3(S)+M_2 L_2(S),
+\end{equation}
+where \(L_3\) sums the three-value products and, when the key is active, \(A B_iB_j\) over value pairs. \(L_2\) sums the two Hessian terms without \(M_2\), with \(L_2=0\) when the key is inactive.
+This derivative certificate needs a smooth continuation and valid derivative norm bounds. The experimental score below uses calibrated residuals in place of certified derivative suprema.
+
+Hard top-\(k\) masks are discontinuous at selection ties. \cite{topk} They can violate any pair error bound that tends to zero with the displacement magnitudes alone. Apply hard top-one to \((1,1-\tfrac52\epsilon)\) and read the first coordinate, with \(0<\epsilon<\tfrac25\). Let three edits each add \((0,\epsilon)\). All supports of size at most two give output 1, and the full support gives 0. The finite pair error is 1 for arbitrarily small edits. For a single gate, a baseline gap between the \(k\)-th and \((k+1)\)-st absolute activations exceeding twice a certified maximum coordinate perturbation preserves the original support. This follows from the reverse triangle inequality for each coordinate.
+
+\section{Held-out tests on weight-sparse Transformers}
+
+We use the published checkpoints and localization artifacts for the quote-completion circuit of \file{csp\_yolo1} and the bracket-counting circuit of \file{csp\_yolo2}. The cuts are layer 10, head 82 and layer 4, head 80, respectively, in zero-based indexing. At each cut we choose the strongest incoming weight of the selected key and four incoming value weights, prioritizing the selected value channel and then ordering by weight magnitude within the same head. Each ablation scales one checkpoint weight by \(1-f\), with \(f\in\{0.5,1\}\), across every token position. The scalar output is the candidate closing-token logit difference as defined by the released tasks. \cite{openai,release}
+
+For five weights the predictor uses the baseline, five singles, and ten pairs for each prompt. The 16 remaining supports, of sizes three to five, are evaluated separately through actual weight edits. We compare their measured logit shifts with the singleton sum and with \(Q_2\). We verify the cut against original-model baseline margins. The probe includes the remaining real network, including the bracket model's hard activation sparsity. At that cut, agreement with the one-key polynomial is itself an empirical quantity. A cross-layer quote run at \(f=1\) replaces two value edits with the two strongest weights joining the marked post-MLP and residual channels in layer 0. This run evaluates the original full network for each support.
+
+Per checkpoint and fraction, 48 generated prompts calibrate a uniform split-conformal band. The single-cut runs also use a band scaled by \(L_2+L_3\) computed from low-order residuals. For each prompt the score is the maximum absolute prediction error over all 16 withheld supports, divided by its predicted scale for the scaled band. Taking the 45th smallest of the 48 scores yields at least \(45/49\) marginal coverage for all 16 queries on a new exchangeable prompt. We use distinct seeds for calibration and 64 generated holdout prompts. The 32 examples from the published visualization are a separate distribution-shift check. The rank guarantee concerns the generated prompt distribution. \cite{conformal}
+
+\input{shared-results.tex}
+
+\section{Verification and scope}
+
+Lean 4 checks the context-matrix recurrence reconstruction, the support obstruction for four-way terms, the exact residual identity for measured matrices, the finite pair-remainder identity and the hard-mask jump. The physical graph realization, adaptive scalar-query lower bound, norm inequalities and statistical arguments are written in the manuscript. Exact rational checks include 1,152 reconstructions at varying amplitudes, 72 noisy-table bound checks, and 6,048 conditional third-difference identities. The Transformer runs measure the nonlinear response under direct checkpoint weight edits. \artifact{neural-circuits}.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{first} C.\ C. Hsu and GPT-6.2 Sol. Pairwise recovery of joint edits in feedforward circuits. 2026. \href{https://github.com/easyvibecoding/math/blob/4ea00c92afe1af3e017de6e3b47e7f371d246c6c/research/neural-circuits/paper.pdf}{Companion manuscript}.
+\bibitem{ttcross} I. Oseledets and E. Tyrtyshnikov. TT-cross approximation for multidimensional arrays. \emph{Linear Algebra and its Applications}, 2010. \href{https://doi.org/10.1016/j.laa.2009.07.024}{Paper}.
+\bibitem{balle} B. Balle and M. Mohri. Spectral learning of general weighted automata via constrained matrix completion. \emph{NeurIPS}, 2012. \href{https://papers.neurips.cc/paper_files/paper/2012/hash/700fdb2ba62d4554dc268c65add4b16e-Abstract.html}{Paper}.
+\bibitem{lpv} M. Petreczky, R. T\'oth, and G. Merc\`ere. Realization theory for LPV state-space representations with affine dependence. \href{https://arxiv.org/abs/1601.02777}{Preprint}.
+\bibitem{vpd} L. Bushnaq et al. Interpreting language model parameters. 2026. \href{https://arxiv.org/abs/2610.20748}{Preprint}.
+\bibitem{topk} M. Sander et al. Fast, differentiable and sparse top-\(k\). \emph{ICML}, 2023. \href{https://proceedings.mlr.press/v202/sander23a/sander23a.pdf}{Paper}.
+\bibitem{openai} L. Gao et al. Weight-sparse transformers have interpretable circuits. \href{https://cdn.openai.com/pdf/41df8f28-d4ef-43e9-aed2-823f9393e470/circuit-sparsity-paper.pdf}{Paper}, Sections 3.2.1--3.2.2 and Table 1.
+\bibitem{release} OpenAI. \emph{Circuit sparsity}. \href{https://github.com/openai/circuit_sparsity/tree/dbf1fe0d27b76c19e10d2a715f28c2e5da535e08}{Pinned release}.
+\bibitem{conformal} J. Lei, M. G'Sell, A. Rinaldo, R.\ J. Tibshirani, and L. Wasserman. Distribution-free predictive inference for regression. \emph{JASA}, 2018. \href{https://www.stat.cmu.edu/~ryantibs/papers/conformal-jasa.pdf}{Paper}.
+\end{thebibliography}
+\endgroup
+\end{document}

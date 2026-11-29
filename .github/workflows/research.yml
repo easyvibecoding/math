@@ -36,7 +36,9 @@ jobs:
       - run: bash scripts/check-native.sh
       - name: Check neural edge interventions with rational arithmetic
         shell: bash
-        run: python3 -B research/neural-circuits/verify_neural_interventions.py | diff -u research/neural-circuits/verification.json -
+        run: |
+          python3 -B research/neural-circuits/verify_neural_interventions.py | diff -u research/neural-circuits/verification.json -
+          python3 -B research/neural-circuits/verify_shared_interventions.py | diff -u research/neural-circuits/shared-verification.json -
 
   sudoku:
     name: Sudoku reproduction checks

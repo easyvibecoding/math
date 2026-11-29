@@ -1,0 +1,17 @@
+{
+  "reconstruction": {
+    "seed": 194071,
+    "instances": 72,
+    "acquired_scalar_queries": 3696,
+    "arbitrary_amplitude_reconstructions": 1152,
+    "certified_noise_checks": 72
+  },
+  "sharpness": {
+    "agree_through_order_three": 15,
+    "full_interaction_difference": 1
+  },
+  "finite_pair_remainder": {
+    "seed": 194072,
+    "conditioned_third_difference_checks": 6048
+  }
+}

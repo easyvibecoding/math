@@ -29,6 +29,14 @@ Lean 核驗遞迴中的鏈乘積、配對重建、在可觀測改動處拆鏈，
 
 用裸引號 token 量測同一組改動時，值配對與三階項最大幅度也分別達到 0.19848 與 0.04646 logit。實測涵蓋一個電路，篩選是在同一批用於探索的公開提示上評估。[裸引號測量資料](quote-results.json)
 
+## 共享權重與留出測試
+
+一個權重即使只同時控制兩條邊，也可能要把所有權重一起改，才看得到某項聯合效應。若有 $m$ 個依序排列、各含 $r$ 個通道的內部改動，前後各有 $r-1$ 個可分別啟用的探測改動，且單項探測矩陣可逆，$r^2(1+m+\binom m2)$ 次純量測量就能精確重建，單次最多改四項。測量總數達到最壞情況下界，且確實有需要四項聯合測量的例子。[延伸論文](shared-edits.pdf) · [Lean 4](SharedInterventions.lean)
+
+非線性實驗每筆提示只用原始輸出、單項與配對共 16 次評估做預測，再逐組改權重核對剩下的 16 種組合。測試涵蓋兩個公開模型，補引號模型另做了跨兩層的改動。用新生成提示校準區間，另以未參與校準的生成提示與公開樣本量覆蓋率。[補引號實測](joint-quote-results.json) · [數括號實測](joint-bracket-results.json) · [跨層實測](joint-cross-layer-results.json)
+
+在數括號模型的八筆事後選取提示上，固定注意力頭後的 top‑k 啟用集合，配對預測 RMS 誤差由 0.28942 降到 0.03092 logit。只固定注意力頭的啟用集合時，誤差為 0.29197 logit。[啟用集合重播實測](frozen-topk-results.json)
+
 ## 重現
 
 用專案指定的 Lean 版本在 Repo 根目錄執行下列指令。精確算術程式比對小型帶正負號的計算圖，包含 16,128 次鏈差分與 6,392 次不同改動幅度的重建。GitHub Actions 同時檢查證明依賴並重編 PDF。[環境安裝](../../README.zh-TW.md)
@@ -40,3 +48,5 @@ python3 -B research/neural-circuits/verify_neural_interventions.py \
 ```
 
 完整模型實驗可在 Ubuntu 24.04、WSL 2 或 Apple Silicon macOS 的 Python 3.12 重跑。公開權重約 642 MB。已發布的數據使用 arm64 macOS 的 CPU、PyTorch 2.7.1、四個執行緒，每批四筆。重跑後可將每個讀值及強度的 `summary` 和記錄數據對照，浮點尾數可能隨平台而異。[下載與執行指令](README.md#reproduce) · [原任務 token 的測量資料](quote-closing-results.json) · [裸引號測量資料](quote-results.json)
+
+延伸研究的 Lean 4 核驗涵蓋矩陣遞迴重建、四階項不可由三階量測看見、矩陣擾動等式、有限配對近似的三階餘項，以及硬遮罩跳變反例。自適應測量下界、誤差上界及統計保證由手稿證明。完整實驗與驗證可按英文重跑指令執行。[共享權重研究的重現指令](README.md#reproduce-the-shared-weight-study)

@@ -29,6 +29,14 @@ We selected layer 10, head 82 using the public 64-node quote circuit mask for Op
 
 The same interventions measured with bare quote tokens yielded maximum value-pair and triple interactions of 0.19848 and 0.04646 logit, respectively. The measurements cover one circuit and repeated prompts. The threshold evaluation is in-sample. [Bare-quote measurements](quote-results.json)
 
+## Shared parameters and held-out tests
+
+Two edge occurrences per parameter can hide a joint effect until every parameter is changed, even with visible singletons. With $m$ ordered edits of width $r$ and $r-1$ parallel anchor edits on each side, invertible singleton context matrices allow exact recovery in $r^2(1+m+\binom m2)$ scalar measurements, each changing at most four parameters. The count is worst-case optimal, and four-way measurements are sometimes necessary. The paper gives an error bound for noisy context matrices and a conditional smoothness bound for nonlinear pair prediction. [Follow-up paper](shared-edits.pdf) · [Lean 4](SharedInterventions.lean)
+
+The nonlinear experiment uses five weights, 16 baseline/single/pair evaluations per prompt, and 16 independently measured joint supports of sizes three to five. It examines two checkpoints and a separate set of quote edits across two layers. Prompt-level bands calibrated on generated prompts are tested on additional generated prompts and on the public visualization samples. The public examples test transfer to a different distribution. [Quote runs](joint-quote-results.json) · [Bracket runs](joint-bracket-results.json) · [Cross-layer run](joint-cross-layer-results.json)
+
+On eight selected bracket prompts, fixing the baseline hard masks in the continuation reduces pair prediction RMS error from 0.28942 to 0.03092 logit. Fixing the masks of the chosen attention block gives 0.29197 logit. The eight examples were selected after inspection of the natural-model residuals. [Hard-mask replay](frozen-topk-results.json)
+
 ## Reproduce
 
 From the repository root with the repository's Lean toolchain, run the proof target and exact arithmetic verifier. The verifier compares small signed graphs, including 16,128 chain differences and 6,392 reconstructions at independent edit magnitudes. The GitHub Actions workflow also audits proof dependencies and builds the PDF. [Toolchain setup](../../README.md#verify-and-build)
@@ -78,3 +86,45 @@ done
 ```
 
 Each output includes the prompts' indices, the changed weight coordinates, and every measured interaction. Compare its `summary` with the matching readout and fraction in the recorded runs. Floating-point rounding can vary across Torch builds and CPU architectures. [Closing-token measurements](quote-closing-results.json) · [Bare-quote measurements](quote-results.json)
+
+## Reproduce the shared-weight study
+
+Lean checks recovery from context matrices, the four-way obstruction, the matrix error identity, the finite pair remainder and the hard-mask counterexample. The manuscript supplies the physical realization, adaptive query lower bound, norm bounds and conformal analysis.
+
+```bash
+lake build SharedInterventions
+python3 -B research/neural-circuits/verify_shared_interventions.py \
+  | diff -u research/neural-circuits/shared-verification.json -
+```
+
+Use the Python environment, tokenizer, upstream code and first checkpoint downloaded above. Download the second checkpoint and its public bracket-counting samples. The second checkpoint is 1.68 GB. The experiment uses PyTorch 2.7.1 on an arm64 CPU with four threads and batches of 12. It uses generated seeds 173011 and 173012 for calibration and holdout.
+
+```bash
+mkdir "$work/bracket-checkpoint"
+for file in beeg_config.json final_model.pt; do
+  curl -fLSs "$base/models/csp_yolo2/$file" -o "$work/bracket-checkpoint/$file"
+done
+curl -fLSs "$base/viz/csp_yolo2/bracket_counting_beeg/prune_v4/k_optim/viz_data.pt" \
+  -o "$work/bracket-samples.pt"
+
+for fraction in 0.5 1; do
+  PYTHONPATH="$work/upstream" "$py" -B research/neural-circuits/joint_edit_holdout.py \
+    --task quote --checkpoint "$work/checkpoint" --tokenizer "$work/tokenizer" \
+    --samples "$work/quote-samples.pt" --fraction "$fraction" \
+    --output "$work/joint-quote-$fraction.json"
+  PYTHONPATH="$work/upstream" "$py" -B research/neural-circuits/joint_edit_holdout.py \
+    --task bracket --checkpoint "$work/bracket-checkpoint" --tokenizer "$work/tokenizer" \
+    --samples "$work/bracket-samples.pt" --fraction "$fraction" \
+    --output "$work/joint-bracket-$fraction.json"
+done
+PYTHONPATH="$work/upstream" "$py" -B research/neural-circuits/joint_edit_holdout.py \
+  --task quote --across-layers --checkpoint "$work/checkpoint" \
+  --tokenizer "$work/tokenizer" --samples "$work/quote-samples.pt" --fraction 1 \
+  --output "$work/joint-cross-layer.json"
+PYTHONPATH="$work/upstream" "$py" -B research/neural-circuits/freeze_topk_probe.py \
+  --checkpoint "$work/bracket-checkpoint" --tokenizer "$work/tokenizer" \
+  --samples "$work/bracket-samples.pt" --measurements "$work/joint-bracket-0.5.json" \
+  --output "$work/frozen-topk.json"
+```
+
+Each output includes the generator settings, the actual edited coordinates, the 16 low-order scores and the 16 held-out responses per prompt. Match the task, fraction and layer setting when comparing results.

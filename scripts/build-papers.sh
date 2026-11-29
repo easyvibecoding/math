@@ -49,5 +49,6 @@ compile_paper "$repo/research/path-solve" hybrid-patches.tex hybrid-patches
 compile_paper "$repo/research/path-solve" shared-scale-patches.tex shared-scale-patches
 compile_paper "$repo/research/path-solve" sparse-edits.tex sparse-edits
 compile_paper "$repo/research/neural-circuits" paper.tex neural-interventions
+compile_paper "$repo/research/neural-circuits" shared-edits.tex shared-interventions
 
 echo "PDFs written to $output"

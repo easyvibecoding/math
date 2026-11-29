@@ -1,0 +1,50 @@
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Edited circuit & \(f\) & Singleton RMS & Pair RMS & Band half-width
+ & Held out & Public\\
+\midrule
+Quote head & 0.5 & 0.009571 & 0.000029 & 0.000116 & 60/64 & 14/32\\
+Quote head & 1.0 & 0.040727 & 0.000277 & 0.000849 & 59/64 & 12/32\\
+Quote, two layers & 1.0 & 0.958061 & 0.089926 & 0.256971 & 60/64 & 24/32\\
+Bracket head & 0.5 & 0.113733 & 0.115366 & 0.413190 & 61/64 & 30/32\\
+Bracket head & 1.0 & 0.537815 & 0.267871 & 1.335612 & 61/64 & 32/32\\
+\bottomrule
+\end{tabular}
+\caption{Errors in logit units on unmeasured supports. There are 5,120 predictions on generated holdout prompts across the five runs, with repeated prompts across conditions. The uniform band half-width is selected on 48 calibration prompts per row. Coverage counts a prompt only when all 16 responses fall inside the band. The public examples come from the released visualizations.}
+\label{tab:holdout}
+\end{table}
+
+Pair terms reduce the quote-head held-out RMS error to \(2.77\times10^{-4}\) at full removal. The two-layer quote run retains a reduction from \(0.95806\) to \(0.08993\) logit with edits to a layer-0 MLP and layer-10 attention. At the bracket cut, half removal increases the held-out RMS when pair terms are included. Full removal improves the RMS from \(0.53782\) to \(0.26787\), with a maximum pair prediction error of \(2.13662\) logit. The residual polynomial at the quote attention cut agrees with direct attention forwards to \(2.4\times10^{-7}\) per coordinate. The hard-gated bracket cut shows a discrepancy of \(0.00443\) on the generated holdout at half removal.
+
+The quote-head uniform band's public coverage at full removal is 12 of 32 prompts. The scaled band covers 21 of 32, while its mean holdout half-width grows from \(0.000849\) to \(0.00423\) logit. At half removal on the bracket holdout, the scaled band's mean half-width exceeds \(2{,}700\) logit and its coverage is 58 of 64 versus 61 of 64 for the uniform band. The cut geometry is a poor scale for the bracket model in this regime. These transfer and width measurements place separate limits on marginal calibration and on the usefulness of an error band.
+
+\paragraph{Hard-mask replay.}
+After observing the bracket failure, we select the eight half-removal holdout prompts with the largest pair-prediction residuals. On those prompts we record the baseline top-\(k\) indices and replay the 32 supports under four conditions. We either use the original adaptive masks, fix the masks of the chosen attention block, fix the masks of its continuation, or fix all masks from the cut onward. The replay uses the checkpoint's original normalization and activation functions with the edited weights and specified masks. The four runs agree at baseline. Each condition recomputes its own singleton, pair, and joint responses.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.85cm,font=\small]
+\foreach \height/\markval in {0/{0.01},0.477/{0.03},1/{0.10},1.477/{0.30}} {
+  \draw[faint] (0.4,\height) -- (7.1,\height);
+  \node[anchor=east] at (0.35,\height) {\markval};
+}
+\draw[ink] (0.4,1.7) -- (0.4,0) -- (7.1,0);
+\node[rotate=90] at (-0.28,0.9) {Pair RMS error (logit)};
+\foreach \x/\y/\condition/\markval in {
+  1.2/1.462/{Adaptive}/{0.2894},
+  3/1.465/{Fix attention}/{0.2920},
+  4.8/0.490/{Fix continuation}/{0.03092},
+  6.6/0.488/{Fix both}/{0.03079}} {
+  \fill[teal] (\x,\y) circle (2.1pt);
+  \node[above=2pt] at (\x,\y) {\markval};
+  \node[below=2pt] at (\x,0) {\condition};
+}
+\end{tikzpicture}
+\caption{Post hoc bracket diagnostic on eight prompts, with 128 joint supports per condition. Fixing the continuation's activation masks removes most of the error on this selected set. The axis is logarithmic.}
+\label{fig:gates}
+\end{figure}
+
+In this replay the RMS error falls from \(0.28942\) to \(0.03092\) when the continuation masks are fixed. Fixing the chosen attention block alone gives \(0.29197\). The intervention therefore localizes most of the measured failure in these examples to selection changes after the attention block. The deliberately selected prompts support this mechanistic diagnostic. The unselected holdout and public samples quantify prediction errors under the original model.
