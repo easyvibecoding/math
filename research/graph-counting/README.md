@@ -1,41 +1,43 @@
-# 長環平面圖的精確計數
+# Exact Counting on High-Girth Planar Graphs
 
-這份研究稿把數獨用過的兩個方向移到平面圖。先把長路徑壓縮，估計剩下多少互相牽制的選擇。再反過來把邊拉長，構造環很長、精確計數仍然困難的圖。 [英文 PDF](planar-counting.pdf) · [XeLaTeX 原稿](planar-counting.tex)
+English · [繁體中文](README.zh-TW.md)
 
-## 三個計數問題
+This study applies two ideas from the Sudoku work to planar graphs. It compresses long paths to bound how many interacting choices remain, then stretches edges to construct graphs whose girth grows while exact counting stays hard. [Paper (PDF)](planar-counting.pdf) · [XeLaTeX source](planar-counting.tex)
 
-- **獨立集**是選一些頂點，彼此之間都沒有邊。
-- **匹配**是選一些邊，彼此都不共用頂點。
-- **最大匹配**是邊數最多的匹配。這裡要數的是能達到最大邊數的配法有幾種。
+## Three counting problems
 
-對有 $n$ 個頂點、最短環長 $g$ 的平面圖，三種精確計數皆可在 $2^{O(\sqrt{n/g})}\operatorname{poly}(n)$ 時間完成。當 $g$ 至少達到 $n/(\log n)^2$ 的量級時，就是多項式時間。用放大後的方格圖可達到對應的樹寬上界，最佳計數時間仍待確定。 [平面分隔定理](https://doi.org/10.1137/0136016)
+- An **independent set** is a set of vertices with no edge between any two of them.
+- A **matching** is a set of edges with no shared endpoints.
+- A **maximum matching** is a matching with the largest possible number of edges. The counting problem asks how many matchings attain that size.
 
-另一方面，對任一固定 $0<\alpha<1$，即使限制在平面二分圖、每個頂點的度數都是 2 或 3，且 $g>n^\alpha$，精確計數仍是 #P 完全。Vadhan 與 Xia 等人的成果提供受限制圖類的起點。這份稿件的歸約把環長拉到隨圖大小成長，並說明怎樣從長環圖的計數用餘數還原原答案。 [Vadhan](https://doi.org/10.1137/S0097539797321602) · [Xia、Zhang 與 Zhao](https://doi.org/10.1016/j.tcs.2007.05.023)
+On a planar graph with $n$ vertices and girth $g$, all three exact counts can be computed in $2^{O(\sqrt{n/g})}\operatorname{poly}(n)$ time. This is polynomial when $g$ is at least on the order of $n/(\log n)^2$. Stretched grid graphs attain the corresponding treewidth bound. Optimal counting times remain open. [Planar separator theorem](https://doi.org/10.1137/0136016)
 
-## 新結果｜刪掉任一頂點仍連通
+For each fixed $0<\alpha<1$, exact counting remains #P-complete on planar bipartite graphs with vertex degrees 2 or 3 and $g>n^\alpha$. The hardness results of Vadhan and of Xia, Zhang, and Zhao provide starting instances. The reductions stretch edges to make girth grow with graph size and recover the source answers from residues. [Vadhan](https://doi.org/10.1137/S0097539797321602) · [Xia, Zhang, and Zhao](https://doi.org/10.1016/j.tcs.2007.05.023)
 
-平面、二分、度數為 2 或 3、最短環長大於 $N^\alpha$ 的條件都保留，還能令查詢圖**雙連通**。對連通的來源圖，最大匹配個數仍可從一次查詢精確還原。另一個多質數版本使每張查詢圖的 $N/g$ 至多為來源圖規模的九倍。要求再高一級的三連通時，簡單平面二分圖的最短環長至多為 4。 [新論文 PDF](biconnected-counting.pdf) · [原稿](biconnected-counting.tex)
+## New result on biconnected query graphs
 
-驗證包含 9 組兩端點構件、8 個來源圖的完整還原，以及 20 個至多六頂點的連通平面二分次三度圖。星形來源圖的長環算例有 30,946 點、最短環長 254，還原出 3 種最大匹配。Lean 4 核驗一次查詢的餘數回復、質因數下界、每個質數至多排除一個候選，以及如何將局部繞路組合成刪點後的全圖連通。平面畫法與匹配對應在論文中有構造證明。 [構造](biconnected_reduction.py) · [重跑驗證](verify_biconnected_reduction.py) · [結果](biconnected-verification.json) · [Lean](BiconnectedRecovery.lean)
+The query graph can also be **biconnected**, while remaining planar and bipartite, having vertex degrees 2 or 3, and satisfying $g>N^\alpha$. For connected source graphs, a single query suffices to recover the exact number of maximum matchings. A second reduction uses several primes and keeps $N/g$ for each query graph within nine times the source size. A simple 3-connected planar bipartite graph has girth at most 4. [Follow-up paper (PDF)](biconnected-counting.pdf) · [Source](biconnected-counting.tex)
 
-Python 驗證用 NetworkX 3.5。從數學 Repo 根目錄執行。
+The verifier checks nine two-terminal gadget configurations, complete recovery for eight source graphs, and 20 connected planar bipartite subcubic graphs on at most six vertices. The high-girth star example produces a query graph with 30,946 vertices and girth 254, from which it recovers the three maximum matchings. Lean 4 verifies the single-query residue recovery, the lower bound on the prime factors, the fact that each prime excludes at most one candidate, and the assembly of local bypasses into connectivity after a vertex is deleted. The paper constructs the planar embedding and proves the matching correspondences. [Construction](biconnected_reduction.py) · [Verifier](verify_biconnected_reduction.py) · [Results](biconnected-verification.json) · [Lean](BiconnectedRecovery.lean)
+
+The Python verifier uses NetworkX 3.5. Run from the Math repository root.
 
 ```sh
 python3 -B research/graph-counting/verify_biconnected_reduction.py | diff -u research/graph-counting/biconnected-verification.json -
 lake build BiconnectedRecovery
 ```
 
-## 延伸研究｜最大匹配只查一次
+## Follow-up on counting maximum matchings with one query
 
-新稿用一種單接口構件填掉所有度數為 1 的點，仍可用同一個模數讀回原始答案。對每個固定的 $0<\alpha<1$，目標圖保持平面、二分、所有點的度數為 2 或 3，最短環長 $g>N^\alpha$。原稿在有 $\ell$ 個葉節點時需查 $\ell+1$ 次，新構造只需查一次。三點路徑的實例從 7 次降為 1 次，得到含 7,471 個頂點、最短環長 50 的圖，餘數還原為 2 種最大匹配。
+A one-port gadget removes every degree-one vertex and preserves recovery modulo the same number. For each fixed $0<\alpha<1$, the query graph is planar and bipartite, every vertex has degree 2 or 3, and $g>N^\alpha$. The original construction required $\ell+1$ queries for $\ell$ leaves. The new construction uses one. For a three-vertex path, the reduction goes from seven queries to one. Its query graph has 7,471 vertices and girth 50, and the remainder recovers two maximum matchings.
 
-第二種構造改用多個小質數，各查一張更緊湊的圖。每張查詢圖的 $N/g$ 至多為原圖頂點與邊總數的 $3/2$。這給出了執行時間的傳遞定理，也把來源圖的時間下界變成可以單獨研究的問題。 [延伸論文](one-query.pdf) · [XeLaTeX](one-query.tex) · [結果 JSON](one-query-verification.json)
+A second construction uses several small primes and a more compact query graph for each prime. The ratio $N/g$ of each query graph is at most $3/2$ times the sum of the source vertex and edge counts. This yields a running-time transfer theorem, so lower bounds on the source graphs can be studied independently. [Follow-up paper (PDF)](one-query.pdf) · [XeLaTeX source](one-query.tex) · [Results JSON](one-query-verification.json)
 
-驗證器核對 15 組新構件的兩個邊界狀態、55 個來源圖，以及 167 次緊湊餘數查詢。Lean 4 證明從構件計數還原一次查詢的答案，以及從各質數餘數還原精確值。圖的構造、組合計數雙射、環長及時間界限的證明收在 PDF。 [構造程式](leaf_caps.py) · [驗證器](verify_leaf_caps.py) · [Lean 原始碼](LeafCapResidues.lean)
+The verifier checks 15 gadget parameter settings with both boundary states, 55 source graphs, and 167 compact residue queries. Lean 4 proves exact recovery from the gadget count and reconstruction from the prime residues. The PDF proves the graph construction, counting bijections, girth, and time bounds. [Construction](leaf_caps.py) · [Verifier](verify_leaf_caps.py) · [Lean source](LeafCapResidues.lean)
 
-Miklós 與 Krész 的 arXiv 預印本已撤回。Langlois-Rémillard 與 Müßig 在 2026 年的 Proposition 18 重證一般平面二分圖的最大匹配計數困難性。新稿採用 Xia 等人的已發表結果作為硬度起點，延伸重點是長環、無葉與查詢數。 [2026 論文](https://arxiv.org/html/2607.24668v1) · [撤回紀錄](https://arxiv.org/abs/2001.01493) · [Xia 等人](https://doi.org/10.1016/j.tcs.2007.05.023)
+The arXiv preprint by Miklós and Krész was withdrawn. Proposition 18 in the 2026 paper by Langlois-Rémillard and Müßig reproves the hardness of counting maximum matchings in general planar bipartite graphs. This follow-up uses the published result of Xia, Zhang, and Zhao as its starting point and extends it to large girth, no leaves, and a single query. [2026 paper](https://arxiv.org/html/2607.24668v1) · [Withdrawal record](https://arxiv.org/abs/2001.01493) · [Xia, Zhang, and Zhao](https://doi.org/10.1016/j.tcs.2007.05.023)
 
-從本資料夾重跑。
+Reproduce the checks from this directory.
 
 ```sh
 python3 -B verify_leaf_caps.py | diff -u one-query-verification.json -
@@ -43,17 +45,17 @@ xelatex -halt-on-error one-query.tex
 xelatex -halt-on-error one-query.tex
 ```
 
-從數學 Repo 根目錄執行 `lake build LeafCapResidues` 核對此篇的 Lean 證明。
+Run `lake build LeafCapResidues` from the Math repository root to check the Lean proof for this paper.
 
-## 可檢查的例子
+## Worked examples and checks
 
-一條三點路徑原本有 2 個最大匹配。換成長構件後，圖有 1,063 個頂點、最短環長 78，最大匹配共有 604 個。把 604 除以 301，餘數正好是 2。另有一個實驗把構造的葉節點全部補成度數為 2 或 3，使用多個長環圖的計數還原同一個答案。
+A three-vertex path has two maximum matchings. After replacement with long gadgets, the graph has 1,063 vertices, girth 78, and 604 maximum matchings. The remainder of 604 modulo 301 is 2. A separate experiment pads every leaf to give all vertices degree 2 or 3 and recovers the same answer using counts from multiple high-girth query graphs.
 
-驗證器對階數 0 到 4 的全部 76 張帶標號簡單圖，各自核對普通計數與最大匹配的餘數公式，也逐一核對了 48 個構件邊界狀態。Lean 4 檢查兩種路徑餘數、模數互質，以及最大匹配的最後一步取餘數。完整的圖論構造和複雜度證明見 PDF。 [驗證報告](verification.json) · [Python 驗證器](verify.py) · [Lean 原始碼](Residues.lean)
+The verifier checks the ordinary and maximum-matching residue formulas on all 76 labeled simple graphs on zero to four vertices. It also checks 48 gadget boundary states. Lean 4 verifies residue identities for two path constructions, coprimality, and the final modular recovery for maximum matchings. The paper gives the complete graph constructions and complexity proofs. [Verification report](verification.json) · [Python verifier](verify.py) · [Lean source](Residues.lean)
 
-## 重跑
+## Reproduction
 
-從本資料夾執行。Python 驗證器只使用標準函式庫。Lean 檢查使用本資料夾固定的 Lean 4.19.0 與 Mathlib。第一次重跑時先取得 Mathlib 快取。
+Run from this directory. The Python verifier uses only the standard library. The Lean checks use the Lean 4.19.0 and Mathlib versions pinned here. Retrieve the Mathlib cache before the first run.
 
 ```sh
 python3 -B verify.py | diff -u verification.json -

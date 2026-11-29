@@ -1,12 +1,12 @@
 # 數獨的最短環與第二解
 
-[English](README.md) · 繁體中文 · [Math 研究索引](../../README.md)
+[English](README.md) · 繁體中文 · [Math 研究索引](../../README.zh-TW.md)
 
 [![研究驗證](https://github.com/easyvibecoding/math/actions/workflows/research.yml/badge.svg)](https://github.com/easyvibecoding/math/actions/workflows/research.yml)
 
 **A Girth Threshold for Another-Solution Sudoku** 由 Chia Chuan Hsu 許嘉銓與 GPT-6.2 Sol 署名。論文研究空格形成的最短環，以及它怎樣影響第二解判定與精確計數。
 
-[圖解論文 PDF](paper/sudoku-girth.pdf) · [XeLaTeX 原稿](paper/sudoku-girth.tex) · [Lean 4 證明與重跑方法](formal/README.md) · [GPT-6.2 Astra 核驗紀錄](research/astra-verification.md)
+[圖解論文 PDF](paper/sudoku-girth.pdf) · [XeLaTeX 原稿](paper/sudoku-girth.tex) · [Lean 4 證明與重跑方法](formal/README.zh-TW.md) · [GPT-6.2 Astra 核驗紀錄](research/astra-verification.md)
 
 [第二篇 候選數壓縮（PDF）](paper/candidate-excess.pdf) · [第三篇 最短環界線與全域支援（PDF）](paper/sharp-girth.pdf) · [成果與重跑方法](research/followups.md)
 

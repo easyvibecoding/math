@@ -1,5 +1,7 @@
 # Lean 4 verification
 
+English · [繁體中文](README.zh-TW.md)
+
 This companion checks the solution correspondences, local-support argument and quantitative inequalities in the paper with Lean 4.19.0 and Mathlib v4.19.0. The scope table specifies what each theorem proves and which mathematical steps are given in the paper.
 
 ## Run the checks

@@ -1,51 +1,53 @@
-# 用固定切點加速 SQL 等值連接計數
+# Faster SQL Equijoin Counts with Shared Cutoffs
 
-本輪第三題。給一段出發紀錄和另一段到達紀錄，問兩邊同站的配對有幾筆。資料固定、儀表板只在有限的時間切點取窗時，可以先建立一份精確索引。之後可換任何一組已知切點來問，計算成本不再依賴窗內的紀錄筆數。
+English · [繁體中文](README.zh-TW.md)
 
-[英文論文 PDF](paper.pdf) · [LaTeX 原稿](paper.tex) · [Lean 4 證明](WindowJoins.lean)
+The third study in this round counts pairs of departures and arrivals at the same station within two time windows. When the data is fixed and a dashboard draws its windows from a finite set of cutoffs, an index can answer exact counts for any combination of those cutoffs. Query cost is then independent of the number of records in the windows.
 
-Lean 從逐筆配對計數推到分箱頻次相乘、二維前綴表與四角查詢，並證明兩側視窗的單筆加入規則。C++ 的陣列實作由巢狀迴圈和 DuckDB 另外核對。
+[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Lean 4 proof](WindowJoins.lean)
 
-## 計數公式與複雜度
+Lean derives the product of bucket frequencies, the two-dimensional prefix table, and the four-corner query from pairwise counting. It also proves the single-record insertion rule for either window. Nested loops and DuckDB independently check the C++ array implementation.
 
-將兩邊分別按查詢切點切成互斥的小區間。令 $a_{ik}$ 是左邊第 $i$ 個區間內、鍵 $k$ 的筆數，$b_{jk}$ 是右邊第 $j$ 個區間內的筆數。第 $(i,j)$ 格的等值連接總數是
+## Counting formula and complexity
+
+Partition each side into disjoint intervals using the query cutoffs. Let $a_{ik}$ count records with key $k$ in interval $i$ on the left, and $b_{jk}$ count them in interval $j$ on the right. The equijoin count in cell $(i,j)$ is
 
 $$
 C_{ij}=\sum_k a_{ik}b_{jk}.
 $$
 
-每個配對恰好落在一格。將 $C$ 建立二維前綴和，原本的兩個長窗就能用矩形四角的加減回答。若同一鍵在兩邊分別出現於 $s_k$、$t_k$ 個小區間，稀疏建表訪問 $\sum_k s_kt_k$ 組區間配對，前綴和另需格數的時間和空間。格數少時程式改用連續的密集計數陣列。查詢透過二分找四個切點後，查表做四角加減。切點有預先編好的索引時，查表本身是常數時間。
+Each pair belongs to exactly one cell. A two-dimensional prefix sum of $C$ answers the original two-window query with four table lookups and additions or subtractions. If a key occurs in $s_k$ intervals on one side and $t_k$ on the other, sparse construction visits $\sum_k s_kt_k$ interval pairs. The prefix table adds time and space proportional to the grid size. For small grids, the implementation uses contiguous dense count arrays. Binary search locates the four cutoffs before the table lookup. With precomputed cutoff indices, the lookup itself takes constant time.
 
-比較的另外兩個索引以外方法也利用重用。滾動視窗方案在左邊插入一個鍵時，把右邊同鍵的筆數加到當前答案，刪除則扣除，反之亦同。任意區間方案先把區間問題改寫成四個前綴問題，按照左端分塊和右端掃描順序處理重複的前綴角點。移動端點時以同樣的筆數增量更新。這讓實驗能比較不同重用型態。
+Two alternatives to the prefix indexes also exploit reuse. The moving-window method updates the answer by adding or subtracting the opposite side's frequency for each key inserted or removed. The arbitrary-window method rewrites each query as four prefix queries, groups the left endpoints into blocks, and scans right endpoints in order to reuse overlapping prefix corners. Moving an endpoint updates counts by the same rule. The benchmarks compare these different ways of reusing work.
 
-## 比較方式
+## Benchmark design
 
-使用 2024 年 9 月的 Divvy 公開資料，共 821,276 筆乘車紀錄。出發和到達分別依時間排序，去掉該側無站點或無時間的紀錄，保留 632,126 筆出發和 628,326 筆到達。工作量使用真實記錄和可重現的合成查詢區間。測只使用站點、以及站點加當地時鐘小時兩種等值鍵。 [Divvy 系統資料](https://divvybikes.com/system-data)
+The public September 2024 Divvy dataset contains 821,276 trips. Departures and arrivals are sorted by their respective timestamps. Dropping records missing a station or time on the relevant side leaves 632,126 departures and 628,326 arrivals. The tests use real records and reproducibly generated query intervals, with either station alone or station plus the local hour of day as the join key. [Divvy system data](https://divvybikes.com/system-data)
 
-用移動視窗、重新排列的前綴角點，以及最多約 32 MiB 的原生區塊前綴索引比較。網格的二維前綴表預算為 16 MiB。冷計時包括建立網格與回答整批查詢，重用計時使用已建好、可回答各種切點組合的網格。另用 DuckDB 的分組後相乘 SQL 核對每個情境的 24 筆樣本。這個 SQL 直接計算等值連接的精確配對數，並用 prepared statement 重用查詢計畫。 [DuckDB prepared statements](https://duckdb.org/docs/current/sql/query_syntax/prepared_statements)
+The comparison covers moving windows, reordered prefix-corner queries, and a native block prefix index with a budget of approximately 32 MiB. The grid's two-dimensional prefix table has a 16 MiB budget. Cold timings include constructing the grid and answering the batch. Warm timings reuse the constructed grid across cutoff combinations. DuckDB independently verifies 24 samples per scenario using grouped frequencies, multiplication, and a prepared statement that reuses the query plan. [DuckDB prepared statements](https://duckdb.org/docs/current/sql/query_syntax/prepared_statements)
 
-## 實測
+## Results
 
-共用切點的實驗每側設定 13 個可能的切點，建立的二維前綴表有 169 格。下列時間是整批查詢，基準欄取原生移動視窗、角點排序和已建好的區塊前綴索引中最快者。
+The shared-cutoff workload uses 13 candidate cutoffs per side and a 169-cell two-dimensional prefix table. The timings cover a complete batch. The baseline column uses the fastest of the native moving-window method, reordered prefix corners, and a prepared block prefix index.
 
-| 查詢數與鍵 | 最快比較基準 | 建表加查詢 | 已建表的查詢 |
+| Queries and key | Fastest baseline | Build and query | Query with the index built |
 |---|---:|---:|---:|
-| 768，站點 | 0.969 毫秒 | 0.549 毫秒 | 0.0131 毫秒 |
-| 768，站點＋時鐘小時 | 8.171 毫秒 | 1.320 毫秒 | 0.0133 毫秒 |
-| 2,048，站點 | 2.621 毫秒 | 0.591 毫秒 | 0.0339 毫秒 |
-| 2,048，站點＋時鐘小時 | 5.701 毫秒 | 1.361 毫秒 | 0.0349 毫秒 |
+| 768, station | 0.969 ms | 0.549 ms | 0.0131 ms |
+| 768, station and hour of day | 8.171 ms | 1.320 ms | 0.0133 ms |
+| 2,048, station | 2.621 ms | 0.591 ms | 0.0339 ms |
+| 2,048, station and hour of day | 5.701 ms | 1.361 ms | 0.0349 ms |
 
-含建表快 1.76–6.19 倍。已建表的批次快約 74–614 倍。重用索引只保留切點與 1,352 位元組的前綴表，便可查既定切點間的新組合。滾動時間窗使用移動視窗較快，任意切點的實驗則由區塊前綴索引最快。在 16 MiB 的網格預算下，後兩組工作量的切點數超過可建立的表格大小。
+Including construction, the speedup is 1.76–6.19×. With the index built, batches are approximately 74–614× faster. Reusing the index requires retaining only the cutoffs and the 1,352-byte prefix table. Moving windows perform best for rolling time windows, while the block prefix index is fastest for arbitrary cutoffs. Both workloads exceed the grid size allowed by the 16 MiB budget.
 
-兩份實驗合計和 DuckDB 逐一核對 192 個樣本。原生程式在實測前另用巢狀迴圈核對 2,660 個小型查詢，其中包括用舊索引回答新的切點組合。
+The two experiments check 192 samples against DuckDB in total. Before benchmarking, the native implementation also checks 2,660 small queries against nested loops, including new cutoff combinations answered using an existing index.
 
-[Divvy 主實驗](divvy-results.json) · [共用切點重跑](divvy-repeat.json)
+[Main Divvy experiment](divvy-results.json) · [Shared-cutoff repeat](divvy-repeat.json)
 
-等值連接的分組與增量維護已有廣泛研究。本題利用查詢切點重用，量化建表及索引重用在什麼工作量下有優勢。 [F-IVM](https://doi.org/10.1007/s00778-023-00817-w)
+Grouping and incremental maintenance of equijoins are well studied. This study uses shared query cutoffs to measure when construction and reuse of the grid index pay off. [F-IVM](https://doi.org/10.1007/s00778-023-00817-w)
 
-## 重跑
+## Reproduction
 
-從本資料夾執行。使用 C++20、Python 3.12、NumPy 和 pandas 2.3.2。安裝 DuckDB 1.4.3 後可加 `--duckdb` 重跑獨立 SQL 核對。
+Run from this directory. Use C++20, Python 3.12, NumPy, and pandas 2.3.2. Install DuckDB 1.4.3 and pass `--duckdb` to rerun the independent SQL checks.
 
 ```sh
 join_build="$(mktemp -d)"

@@ -1,17 +1,18 @@
-# 用圖論加速反覆求解稀疏線性方程
+# Faster repeated sparse linear solves with graph reduction
 
-固定一張路網或電路圖。每輪只在少數節點改變輸入，也只想讀少數節點的答案。這個求解器先把無岔路的長段縮成一條等效邊，每輪只解縮小後的圖，再直接算出指定的途中點。數學上求的是同一組方程的答案。
+English · [繁體中文](README.zh-TW.md)
 
+Consider a fixed road or circuit network. Each query changes the inputs at a few vertices and reads the solutions at a few vertices. This solver replaces each long, unbranched path with an equivalent edge, solves the reduced graph, and recovers the requested values along the paths. It solves the same system of equations.
 
-## 延伸研究｜多條電阻一起變動
+## Follow-up study on simultaneous resistance changes
 
-若一條走廊的內部沒有指定注入點或觀察點，走廊內所有電阻的改動都可併成兩端的 $2\times2$ 更新。需要查內部時，只把該次用到的位置加回求解。原型讓長走廊用樹重算受影響的片段，短而密集的片段直接掃描，並支援把導電值設為零。 [延伸論文](corridor-scenarios.pdf) · [XeLaTeX](corridor-scenarios.tex) · [求解器](corridor_scenarios.py)
+When a corridor has no interior injection or observation points, all resistance changes along it combine into a two-terminal $2\times2$ update. A query that uses the interior adds back only the positions it needs. The prototype uses a tree to recompute affected sections of long corridors, scans short, dense sections directly, and supports setting conductance to zero. [Follow-up paper](corridor-scenarios.pdf) · [XeLaTeX source](corridor-scenarios.tex) · [Solver](corridor_scenarios.py)
 
-IBM PG1 正電阻子圖每輪改 256 條電阻，預設方法中位數約 29.8 微秒。重用相同骨架的短走廊重掃約 29.2 微秒，CHOLMOD 預先分解後做多秩更新約 305 微秒，預先快取的逐邊 Woodbury 約 1,395 微秒。另有 100,000 節點長走廊對照。每輪改 512 條邊，預設方法比共用骨架的逐區間掃描快 5.45 倍，比逐段跳過未改區間快 1.44 倍。原始比利時路網有 1,441,295 個頂點，每輪改 512 條邊的中位數約 46.2 微秒。實驗採正接地線性模型，改動與電流為合成情境。 [主實驗 JSON](scenario-results.json) · [重跑與百萬節點實驗](scenario-repeat.json) · [IBM 原始資料](https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html)
+On the positive-resistance subgraph of IBM PG1, with 256 resistance changes per query, the default method took a median of about 29.8 µs. Rescanning the short corridors on the same backbone took about 29.2 µs, CHOLMOD with a precomputed factorization and a multiple-rank update took about 305 µs, and the cached edge-by-edge Woodbury method took about 1,395 µs. A separate control used a 100,000-vertex corridor. With 512 edge changes per query, the default method was 5.45× faster than scanning each interval on the same backbone and 1.44× faster than skipping unchanged sections one at a time. On the original Belgium road network with 1,441,295 vertices, the median for 512 edge changes was about 46.2 µs. The experiments use a linear model with positive grounding and synthetic changes and currents. [Main experiment JSON](scenario-results.json) · [Repeat and million-vertex experiment](scenario-repeat.json) · [Original IBM data](https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html)
 
-96 組小圖情境用有理數解完整方程式。另有一個弱接地案例，精確分辨斷路與很小的非零導電值，兩者的 binary64 加法更新同樣四捨五入為 $-1$。Lean 4 證明任意長度的走廊可壓縮成端點能量，並證明更新矩陣的秩不超過受影響的端點數。全網路接合與時間界限的證明收在 PDF。 [數值驗證](corridor-verification.json) · [驗證器](verify_corridor_scenarios.py) · [Lean 原始碼](CorridorMerge.lean)
+The verifier solves the full equations in rational arithmetic for 96 small-graph scenarios. A weakly grounded example also distinguishes an open circuit from a tiny nonzero conductance exactly, even though the additive update rounds to $-1$ in binary64 for both. Lean 4 proves that a corridor of any length reduces to its endpoint energy and that the update rank is bounded by the number of affected endpoints. The PDF proves how the reductions fit together across the network and establishes the running-time bound. [Numerical verification](corridor-verification.json) · [Verifier](verify_corridor_scenarios.py) · [Lean source](CorridorMerge.lean)
 
-從本資料夾執行。Python 套件沿用下方的 `requirements.txt`。小圖驗證及三種走廊比較可直接跑，CHOLMOD 對照需額外編譯介面。
+Run the commands from this directory with the Python packages in `requirements.txt` below. The small-graph verification and the comparison of three corridor methods run directly. The CHOLMOD baseline requires a compiled bridge.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
@@ -21,7 +22,7 @@ xelatex -halt-on-error corridor-scenarios.tex
 xelatex -halt-on-error corridor-scenarios.tex
 ```
 
-完整重跑使用 CHOLMOD 5.3.1。將 `CHOLMOD_PREFIX` 設為含 `lib` 與 `include/suitesparse` 的安裝目錄。路網下載後可用相鄰的 `road-routing/prepare.py` 轉成原始拓撲的二進位邊表。
+The full run uses CHOLMOD 5.3.1. Set `CHOLMOD_PREFIX` to the installation directory containing `lib` and `include/suitesparse`. The adjacent `road-routing/prepare.py` script converts the downloaded road networks to binary edge lists with their original topology.
 
 ```sh
 scenario_data="$(mktemp -d)"
@@ -43,15 +44,15 @@ python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_chol
   --roads "$scenario_data/belgium_osm.bin"
 ```
 
-Lean 核對從數學 Repo 根目錄執行 `lake build CorridorMerge`。
+Run `lake build CorridorMerge` from the math repository root to check the Lean proof.
 
-## 新結果｜同一區塊可同時改許多分岔邊
+## Simultaneous edits in a branching patch
 
-固定區塊外部的網路並先消去一次。之後可以精確重算區塊內的任意一批已登錄電阻，包括斷路，也可以在區塊內指定注入與觀察點。IBM PG2 的實驗區塊有 480 個內部頂點，其中 437 個的度數至少為三。每輪 768 條改動的查詢中位數是 165.7 微秒，同區塊 CHOLMOD 多秩更新是 1,005.4 微秒。每輪只有一條改動時，多秩更新較快。另用 1,441,295 個節點的比利時路網比較完整重算。 [新論文 PDF](branching-patches.pdf) · [原稿](branching-patches.tex) · [主實驗](patch-results.json) · [第二個種子](patch-repeat.json)
+Fix the network outside a patch and eliminate it once. Subsequent queries can exactly recompute the response to any batch of registered resistance changes inside the patch, including open circuits, with injection and observation points inside the patch. In IBM PG2 the test patch had 480 interior vertices, 437 of degree at least three. With 768 changes per query, the median was 165.7 µs. CHOLMOD's multiple-rank updates on the same patch took 1,005.4 µs. CHOLMOD's updates were faster for single changes. The paper also compares full refactorization on the 1,441,295-vertex Belgium road network. [Paper PDF](branching-patches.pdf) · [Source](branching-patches.tex) · [Main experiment](patch-results.json) · [Second seed](patch-repeat.json)
 
-新定理給出了整個情境族共用的最小影響空間。對一般正導電值，它的維度由兩個收縮圖共用的生成森林決定，可用圖擬陣交集計算。森林與對應的邊分割分別核對下界和上界。Lean 4 核驗消去區塊外部的等價性、固定空間分解、正定情境的秩等式，以及不同單項式係數的非抵消條件。 [求解器](patch_scenarios.py) · [圖論證書程式](intervention_rank.py) · [驗證](patch-verification.json) · [Lean](PatchRank.lean)
+The theorem identifies the smallest response space shared by the entire family of scenarios. At generic positive conductances, its dimension equals the size of a largest edge set that forms a forest in both contracted graphs. It can be computed by graphic matroid intersection. A common forest certifies the lower bound, and an edge partition certifies the upper bound. Lean 4 checks equivalence under exterior elimination, the fixed-space decomposition, the rank identity for positive definite scenarios, and the non-cancellation condition for coefficients on distinct monomials. [Solver](patch_scenarios.py) · [Graph certificate implementation](intervention_rank.py) · [Verification](patch-verification.json) · [Lean source](PatchRank.lean)
 
-從本資料夾重跑。以下的資料與 CHOLMOD 動態函式庫沿用上一節的下載與編譯，並加上比利時路網。
+Run the following from this directory. Reuse the data and CHOLMOD shared library from the previous section, including the Belgium road network.
 
 ```sh
 python -B verify_intervention_rank.py
@@ -62,58 +63,58 @@ python -B benchmark_patches.py --library "$scenario_data/scenario_cholmod.so" --
   --ibm "$scenario_data/ibmpg2.spice.bz2" --roads "$scenario_data/belgium_osm.bin"
 ```
 
-從數學 Repo 根目錄執行 `lake build PatchRank` 核對 Lean 證明。
+Run `lake build PatchRank` from the math repository root to check the Lean proofs.
 
-## 原始路網與選擇性 CHOLMOD
+## Original road networks and selected CHOLMOD solves
 
-每輪指定 32 個輸入、讀 64 個節點。比利時、荷蘭與盧森堡都沿用原始拓撲和每個節點的同一接地值。CHOLMOD 以稀疏輸入與指定輸出點直接做三角求解。MUMPS 分別測了稀疏右端項與指定逆矩陣元素。表中是 Apple M2 單執行緒第一輪的查詢中位數，單位為毫秒。
+Each query specifies 32 inputs and reads 64 vertices. Belgium, the Netherlands, and Luxembourg use their original topology and the same ground conductance at every vertex. CHOLMOD runs triangular solves with a sparse right-hand side and specified output vertices. MUMPS was tested separately for sparse right-hand sides and selected inverse entries. The table shows first-run median query times in milliseconds on a single Apple M2 thread.
 
-| 原始路網 | 節點 | CHOLMOD 選擇性 | Kron＋完整回填 | Kron＋逐對 | Kron＋兩趟掃描 |
+| Original road network | Vertices | Selected CHOLMOD | Kron with full recovery | Kron with pairwise recovery | Kron with two sweeps |
 |---|---:|---:|---:|---:|---:|
-| 盧森堡 | 114,599 | 0.103 | 0.471 | 0.086 | 0.089 |
-| 比利時 | 1,441,295 | 0.660 | 5.137 | 0.595 | 0.590 |
-| 荷蘭 | 2,216,688 | 0.613 | 8.660 | 0.529 | 0.524 |
-| 德國 | 11,548,845 | 2.174 | 42.518 | 2.202 | 2.166 |
+| Luxembourg | 114,599 | 0.103 | 0.471 | 0.086 | 0.089 |
+| Belgium | 1,441,295 | 0.660 | 5.137 | 0.595 | 0.590 |
+| Netherlands | 2,216,688 | 0.613 | 8.660 | 0.529 | 0.524 |
+| Germany | 11,548,845 | 2.174 | 42.518 | 2.202 | 2.166 |
 
-兩輪中，比利時的兩趟掃描版相對選擇性 CHOLMOD 快 1.08–1.12 倍，荷蘭快 1.05–1.17 倍。把三種回填的首次編譯成本算進去，這兩張百萬節點路網估計約 2.3 萬到 7.4 萬次查詢回本。
+Across two runs, the two-sweep method was 1.08–1.12× faster than selected CHOLMOD on Belgium and 1.05–1.17× faster on the Netherlands. Including the initial compilation cost of the three recovery variants, the estimated break-even point for these two million-vertex networks is about 23,000–74,000 queries.
 
-德國測了兩輪選擇性 CHOLMOD 和三種 Kron 版本。完整回填每次約 42 毫秒。兩趟掃描為 2.153–2.166 毫秒，選擇性 CHOLMOD 為 2.174–2.223 毫秒，兩者接近。
+On Germany, two runs compared selected CHOLMOD with all three Kron variants. Full recovery took about 42 ms per query. Two sweeps took 2.153–2.166 ms, and selected CHOLMOD took 2.174–2.223 ms.
 
-NetworKit LAMG 在盧森堡、比利時、荷蘭分別為 10.8、277.8、512.0 毫秒，達到設定的相對殘差門檻 $10^{-10}$。和同批選擇性 CHOLMOD 的讀值相比，最大絕對差約為 $6.9\times10^{-11}$。
+NetworKit LAMG took 10.8, 277.8, and 512.0 ms on Luxembourg, Belgium, and the Netherlands, respectively, reaching the specified relative residual threshold of $10^{-10}$. The largest absolute difference from selected CHOLMOD on the same queries was about $6.9\times10^{-11}$.
 
-三種 Kron 版本共用同一核心矩陣、分解與邊界回復。均勻取點時，比利時與荷蘭每輪 100 次查詢只有 0–4 次在同一路徑同時有輸入與讀取點，逐對法和兩趟掃描的總時間很接近。把輸入和讀取點集中在實際路網的同一條長路徑時，兩趟掃描的**局部回填**快 2.4–2.6 倍，選擇性 CHOLMOD 的**整次查詢**仍較快。人工控制組在 65,537 節點的長鏈上各放 2,048 個輸入與輸出點，掃描相對逐對法快約 76–77 倍，這一組只計回填。
+The three Kron variants share the core matrix, its factorization, and boundary recovery. With uniformly sampled query vertices, inputs and outputs shared a path in only 0–4 of 100 queries per run on Belgium and the Netherlands, and the two-sweep and pairwise methods had similar overall times. When inputs and outputs were concentrated on one long path in an original road network, the two sweeps sped up **local recovery** by 2.4–2.6×. Selected CHOLMOD still completed the **whole query** faster. A synthetic control placed 2,048 inputs and 2,048 outputs on a chain of 65,537 vertices. The sweeps were about 76–77× faster than the pairwise method for recovery alone.
 
-- [兩輪原始路網與消融結果](review-results.json) · [獨立重跑](review-repeat.json)
-- [德國原始路網](review-germany.json) · [德國重跑](review-germany-repeat.json) · [NetworKit LAMG 基準](review-lamg.json)
+- [Original road networks and ablations](review-results.json) · [Independent repeat](review-repeat.json)
+- [Original Germany road network](review-germany.json) · [Germany repeat](review-germany-repeat.json) · [NetworKit LAMG baseline](review-lamg.json)
 
-## SuperLU 與受控細分實驗
+## SuperLU and controlled subdivision
 
-每輪指定 32 個輸入、讀 64 個節點。下表是 Apple M2 上的第一輪中位數，基準採用兩種 SuperLU 排序中較快的一種。兩邊都重用矩陣分解。
+Each query specifies 32 inputs and reads 64 vertices. The table shows first-run medians on Apple M2. The baseline uses the faster of two SuperLU orderings. Both methods reuse their matrix factorization.
 
-| 圖的來源 | 節點數 | 保留節點 | 完整求解 | 路徑求解 | 加速 |
+| Graph source | Vertices | Retained vertices | Full solve | Path solve | Speedup |
 |---|---:|---:|---:|---:|---:|
-| 明尼蘇達原始路網 | 2,642 | 1,204 | 62.3 µs | 53.3 µs | 1.17 倍 |
-| 美國西部原始電網拓撲 | 4,941 | 3,285 | 113.6 µs | 99.2 µs | 1.14 倍 |
-| 盧森堡原始路網 | 114,599 | 16,905 | 2.188 ms | 0.471 ms | 4.645 倍 |
-| 電網拓撲，每條邊人工細分成 64 段 | 420,363 | 3,285 | 5.308 ms | 0.158 ms | 33.70 倍 |
+| Original Minnesota road network | 2,642 | 1,204 | 62.3 µs | 53.3 µs | 1.17× |
+| Original western US power grid topology | 4,941 | 3,285 | 113.6 µs | 99.2 µs | 1.14× |
+| Original Luxembourg road network | 114,599 | 16,905 | 2.188 ms | 0.471 ms | 4.645× |
+| Power grid topology with every edge subdivided into 64 segments | 420,363 | 3,285 | 5.308 ms | 0.158 ms | 33.70× |
 
-另一個 Python 行程重跑，盧森堡為 4.705 倍、細分電網為 34.62 倍。兩輪各有 9 組，每組 180 次計時查詢。和兩種完整求解比較，最大誤差以該次輸出的最大絕對值正規化，約為 $1.77\times10^{-11}$。
+A repeat in a separate Python process gave 4.705× on Luxembourg and 34.62× on the subdivided power grid. Each run had 9 groups of 180 timed queries. Against the two full solvers, the maximum error was about $1.77\times10^{-11}$ after normalizing by the largest absolute output in each query.
 
-盧森堡第一次建表與分解用時 28.9 ms，完整求解的建表與分解用時 57.7 ms。把首次編譯 Numba 的時間也算進去，依兩輪實測估算，盧森堡約在 638–659 次查詢回本。圖結構、權重或接地變動時，需要重建分解。
+On Luxembourg, initial setup and factorization took 28.9 ms for the path solver and 57.7 ms for the full solver. With initial Numba compilation included, the two runs put the break-even point at about 638–659 queries. In this fixed-network solver, changes to the graph, weights, or grounding require rebuilding the factorization.
 
-## 證明涵蓋的條件
+## Scope of the proof
 
-方程是加了接地項的加權圖拉普拉斯。邊權為正，每個連通分量至少有一個正接地項。只要保留節點和查詢大小固定，把路徑再拉長也不會增加逐點求解的工作。核心圖求解以外，每次的成本是建立核心右側向量，以及依路徑位置排序和掃過這次的輸入與讀取點。
+The equations use a weighted graph Laplacian with a grounding term. Edge weights are positive, and every connected component has at least one positive ground conductance. For a fixed set of retained vertices and a fixed query size, lengthening the paths does not increase the work of solving at individual path vertices. Aside from the core solve, each query builds the core right-hand side and sorts and scans the requested inputs and outputs by position along each path.
 
-Kron 化簡、消去度數為二的節點、三對角逆矩陣公式都有先例。這份實作把它們接到同一個介面，支援每輪更換路徑內部的輸入與輸出點，並證明每次查詢可以跳過未指定的途中點。技術報告列出公式、兩趟掃描的證明、基準限制和文獻。
+The implementation combines Kron reduction, degree-two elimination, and tridiagonal inverse formulas in one interface. Inputs and outputs inside paths can change from query to query. The analysis proves that each query can skip unrequested vertices along the paths. The technical report gives the formulas, the proof for the two sweeps, the benchmark limits, and the references for the existing techniques.
 
-- [PDF 技術報告](note.pdf)
-- [完整計時](benchmark-results.json)與[重跑結果](benchmark-repeat.json)
-- [驗證紀錄](verification.json)
+- [Technical report PDF](note.pdf)
+- [Full timings](benchmark-results.json) and [repeat results](benchmark-repeat.json)
+- [Verification record](verification.json)
 
-## 本機重跑
+## Reproduce locally
 
-使用 Python 3.12。核心 API 在 `path_solver.py`。`verify.py` 不需下載資料，會比較 23 個直接計算的 Schur 補和 392 次查詢，包含極長路徑、環、重複索引與不連通圖。
+Use Python 3.12. The main API is in `path_solver.py`. The download-free `verify.py` script checks 23 Schur complements computed directly and 392 queries, including very long paths, cycles, repeated indices, and disconnected graphs.
 
 ```sh
 python3.12 -m venv .venv
@@ -134,7 +135,7 @@ print(solver.solve_selected(sources=[1], values=[1.0], targets=[2, 3]))
 # [0.19047619 0.09523810]
 ```
 
-基準使用原始拓撲，原始邊導通量設為 1，再以腳本建立接地問題與對照用的細分圖。三個公開資料可各下載一次留在本機。
+The benchmark starts with the original graph topology and sets every original edge conductance to 1. A script constructs the grounded problem and the subdivided control. Download the three public datasets once and keep them locally.
 
 ```sh
 mkdir -p data
@@ -145,11 +146,11 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
   python benchmark.py --data-dir data > local-results.json
 ```
 
-可用 `--datasets luxembourg_osm --lengths 1` 單跑原始盧森堡路網。
+Use `--datasets luxembourg_osm --lengths 1` to run only the original Luxembourg road network.
 
-### 原生 CHOLMOD 與 MUMPS 基準
+### Native CHOLMOD and MUMPS baselines
 
-在 macOS 用 Conda 套件與 clang 建立基準介面，再下載公開的原始路網。`data/` 沿用上面的盧森堡資料。原始路網測試用不同批次的查詢順序，讓各方法連續處理自己的查詢。
+On macOS, use the Conda packages and clang to build the benchmark bridge, then download the public road networks. The `data/` directory already contains Luxembourg from the previous step. The road-network tests use separate batches in their query schedule so each method processes its own queries consecutively.
 
 ```sh
 curl -fL https://nrvis.com/download/data/misc/belgium_osm.zip -o data/belgium_osm.zip
@@ -167,7 +168,7 @@ python review_benchmark.py --data-dir data --library "$review_build/libpathbench
   --inverse-on luxembourg_osm belgium_osm netherlands_osm > local-review.json
 ```
 
-加入 `--seed 8713` 可重跑第二組查詢。德國一組以選擇性 CHOLMOD 比較三種 Kron 版本。
+Add `--seed 8713` to reproduce the second set of queries. For Germany, the following run compares selected CHOLMOD with the three Kron variants.
 
 ```sh
 curl -fL https://nrvis.com/download/data/dimacs10/inf-germany-osm.zip -o data/inf-germany-osm.zip
@@ -177,7 +178,7 @@ python review_benchmark.py --data-dir data --library "$review_build/libpathbench
 
 ### NetworKit LAMG
 
-LAMG 用額外的接地節點表示同一組方程，求解後從輸出值扣除該接地節點的解。以下指令重跑三張原始路網的迭代求解比較。
+LAMG represents the same equations with an added ground vertex. After solving, subtract the solution at that vertex from the outputs. The following commands reproduce the iterative-solver comparison on the three original road networks.
 
 ```sh
 lamg_native="$review_build/lamg"
@@ -194,4 +195,4 @@ python lamg_benchmark.py --data-dir data --library "$review_build/libpathbench.d
   > local-lamg.json
 ```
 
-從已收錄的結果重建圖與表，執行 `python report_assets.py`、`python review_assets.py`，再以 `xelatex note.tex` 編譯兩次。
+To rebuild the figures and tables from the archived results, run `python report_assets.py` and `python review_assets.py`, then run `xelatex note.tex` twice.

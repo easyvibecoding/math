@@ -1,0 +1,199 @@
+# 用圖論加速反覆求解稀疏線性方程
+
+[English](README.md) · 繁體中文
+
+固定一張路網或電路圖。每輪只在少數節點改變輸入，也只想讀少數節點的答案。這個求解器先把無岔路的長段縮成一條等效邊，每輪只解縮小後的圖，再直接算出指定的途中點。數學上求的是同一組方程的答案。
+
+
+## 延伸研究｜多條電阻一起變動
+
+若一條走廊的內部沒有指定注入點或觀察點，走廊內所有電阻的改動都可併成兩端的 $2\times2$ 更新。需要查內部時，只把該次用到的位置加回求解。原型讓長走廊用樹重算受影響的片段，短而密集的片段直接掃描，並支援把導電值設為零。 [延伸論文](corridor-scenarios.pdf) · [XeLaTeX](corridor-scenarios.tex) · [求解器](corridor_scenarios.py)
+
+IBM PG1 正電阻子圖每輪改 256 條電阻，預設方法中位數約 29.8 微秒。重用相同骨架的短走廊重掃約 29.2 微秒，CHOLMOD 預先分解後做多秩更新約 305 微秒，預先快取的逐邊 Woodbury 約 1,395 微秒。另有 100,000 節點長走廊對照。每輪改 512 條邊，預設方法比共用骨架的逐區間掃描快 5.45 倍，比逐段跳過未改區間快 1.44 倍。原始比利時路網有 1,441,295 個頂點，每輪改 512 條邊的中位數約 46.2 微秒。實驗採正接地線性模型，改動與電流為合成情境。 [主實驗 JSON](scenario-results.json) · [重跑與百萬節點實驗](scenario-repeat.json) · [IBM 原始資料](https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html)
+
+96 組小圖情境用有理數解完整方程式。另有一個弱接地案例，精確分辨斷路與很小的非零導電值，兩者的 binary64 加法更新同樣四捨五入為 $-1$。Lean 4 證明任意長度的走廊可壓縮成端點能量，並證明更新矩陣的秩不超過受影響的端點數。全網路接合與時間界限的證明收在 PDF。 [數值驗證](corridor-verification.json) · [驗證器](verify_corridor_scenarios.py) · [Lean 原始碼](CorridorMerge.lean)
+
+從本資料夾執行。Python 套件沿用下方的 `requirements.txt`。小圖驗證及三種走廊比較可直接跑，CHOLMOD 對照需額外編譯介面。
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -B verify_corridor_scenarios.py
+python -B benchmark_scenarios.py --control 100000 --trials 48 --seed 28123
+xelatex -halt-on-error corridor-scenarios.tex
+xelatex -halt-on-error corridor-scenarios.tex
+```
+
+完整重跑使用 CHOLMOD 5.3.1。將 `CHOLMOD_PREFIX` 設為含 `lib` 與 `include/suitesparse` 的安裝目錄。路網下載後可用相鄰的 `road-routing/prepare.py` 轉成原始拓撲的二進位邊表。
+
+```sh
+scenario_data="$(mktemp -d)"
+curl -fL https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpg/ibmpg1.spice.bz2 -o "$scenario_data/ibmpg1.spice.bz2"
+curl -fL https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpg/ibmpg2.spice.bz2 -o "$scenario_data/ibmpg2.spice.bz2"
+curl -fL https://nrvis.com/download/data/misc/luxembourg_osm.zip -o "$scenario_data/luxembourg_osm.zip"
+curl -fL https://nrvis.com/download/data/misc/belgium_osm.zip -o "$scenario_data/belgium_osm.zip"
+python ../road-routing/prepare.py "$scenario_data" "$scenario_data" --datasets luxembourg_osm belgium_osm
+cc -std=c17 -O3 -fPIC -shared -I"$CHOLMOD_PREFIX/include/suitesparse" \
+  -L"$CHOLMOD_PREFIX/lib" -Wl,-rpath,"$CHOLMOD_PREFIX/lib" scenario_cholmod.c -lcholmod \
+  -o "$scenario_data/scenario_cholmod.so"
+python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_cholmod.so" \
+  --trials 48 --seed 28123 --full-checks 2 --control 100000 \
+  --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
+  --roads "$scenario_data/luxembourg_osm.bin"
+python -B benchmark_scenarios.py --cholmod-library "$scenario_data/scenario_cholmod.so" \
+  --cholmod-backbone --native-reference --trials 24 --seed 28147 --full-checks 1 --control 100000 \
+  --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
+  --roads "$scenario_data/belgium_osm.bin"
+```
+
+Lean 核對從數學 Repo 根目錄執行 `lake build CorridorMerge`。
+
+## 新結果｜同一區塊可同時改許多分岔邊
+
+固定區塊外部的網路並先消去一次。之後可以精確重算區塊內的任意一批已登錄電阻，包括斷路，也可以在區塊內指定注入與觀察點。IBM PG2 的實驗區塊有 480 個內部頂點，其中 437 個的度數至少為三。每輪 768 條改動的查詢中位數是 165.7 微秒，同區塊 CHOLMOD 多秩更新是 1,005.4 微秒。每輪只有一條改動時，多秩更新較快。另用 1,441,295 個節點的比利時路網比較完整重算。 [新論文 PDF](branching-patches.pdf) · [原稿](branching-patches.tex) · [主實驗](patch-results.json) · [第二個種子](patch-repeat.json)
+
+新定理給出了整個情境族共用的最小影響空間。對一般正導電值，它的維度由兩個收縮圖共用的生成森林決定，可用圖擬陣交集計算。森林與對應的邊分割分別核對下界和上界。Lean 4 核驗消去區塊外部的等價性、固定空間分解、正定情境的秩等式，以及不同單項式係數的非抵消條件。 [求解器](patch_scenarios.py) · [圖論證書程式](intervention_rank.py) · [驗證](patch-verification.json) · [Lean](PatchRank.lean)
+
+從本資料夾重跑。以下的資料與 CHOLMOD 動態函式庫沿用上一節的下載與編譯，並加上比利時路網。
+
+```sh
+python -B verify_intervention_rank.py
+python -B benchmark_patches.py --library "$scenario_data/scenario_cholmod.so" --trials 24 --seed 84213 \
+  --ibm "$scenario_data/ibmpg2.spice.bz2" \
+  --roads "$scenario_data/luxembourg_osm.bin" "$scenario_data/belgium_osm.bin"
+python -B benchmark_patches.py --library "$scenario_data/scenario_cholmod.so" --trials 12 --seed 84241 \
+  --ibm "$scenario_data/ibmpg2.spice.bz2" --roads "$scenario_data/belgium_osm.bin"
+```
+
+從數學 Repo 根目錄執行 `lake build PatchRank` 核對 Lean 證明。
+
+## 原始路網與選擇性 CHOLMOD
+
+每輪指定 32 個輸入、讀 64 個節點。比利時、荷蘭與盧森堡都沿用原始拓撲和每個節點的同一接地值。CHOLMOD 以稀疏輸入與指定輸出點直接做三角求解。MUMPS 分別測了稀疏右端項與指定逆矩陣元素。表中是 Apple M2 單執行緒第一輪的查詢中位數，單位為毫秒。
+
+| 原始路網 | 節點 | CHOLMOD 選擇性 | Kron＋完整回填 | Kron＋逐對 | Kron＋兩趟掃描 |
+|---|---:|---:|---:|---:|---:|
+| 盧森堡 | 114,599 | 0.103 | 0.471 | 0.086 | 0.089 |
+| 比利時 | 1,441,295 | 0.660 | 5.137 | 0.595 | 0.590 |
+| 荷蘭 | 2,216,688 | 0.613 | 8.660 | 0.529 | 0.524 |
+| 德國 | 11,548,845 | 2.174 | 42.518 | 2.202 | 2.166 |
+
+兩輪中，比利時的兩趟掃描版相對選擇性 CHOLMOD 快 1.08–1.12 倍，荷蘭快 1.05–1.17 倍。把三種回填的首次編譯成本算進去，這兩張百萬節點路網估計約 2.3 萬到 7.4 萬次查詢回本。
+
+德國測了兩輪選擇性 CHOLMOD 和三種 Kron 版本。完整回填每次約 42 毫秒。兩趟掃描為 2.153–2.166 毫秒，選擇性 CHOLMOD 為 2.174–2.223 毫秒，兩者接近。
+
+NetworKit LAMG 在盧森堡、比利時、荷蘭分別為 10.8、277.8、512.0 毫秒，達到設定的相對殘差門檻 $10^{-10}$。和同批選擇性 CHOLMOD 的讀值相比，最大絕對差約為 $6.9\times10^{-11}$。
+
+三種 Kron 版本共用同一核心矩陣、分解與邊界回復。均勻取點時，比利時與荷蘭每輪 100 次查詢只有 0–4 次在同一路徑同時有輸入與讀取點，逐對法和兩趟掃描的總時間很接近。把輸入和讀取點集中在實際路網的同一條長路徑時，兩趟掃描的**局部回填**快 2.4–2.6 倍，選擇性 CHOLMOD 的**整次查詢**仍較快。人工控制組在 65,537 節點的長鏈上各放 2,048 個輸入與輸出點，掃描相對逐對法快約 76–77 倍，這一組只計回填。
+
+- [兩輪原始路網與消融結果](review-results.json) · [獨立重跑](review-repeat.json)
+- [德國原始路網](review-germany.json) · [德國重跑](review-germany-repeat.json) · [NetworKit LAMG 基準](review-lamg.json)
+
+## SuperLU 與受控細分實驗
+
+每輪指定 32 個輸入、讀 64 個節點。下表是 Apple M2 上的第一輪中位數，基準採用兩種 SuperLU 排序中較快的一種。兩邊都重用矩陣分解。
+
+| 圖的來源 | 節點數 | 保留節點 | 完整求解 | 路徑求解 | 加速 |
+|---|---:|---:|---:|---:|---:|
+| 明尼蘇達原始路網 | 2,642 | 1,204 | 62.3 µs | 53.3 µs | 1.17 倍 |
+| 美國西部原始電網拓撲 | 4,941 | 3,285 | 113.6 µs | 99.2 µs | 1.14 倍 |
+| 盧森堡原始路網 | 114,599 | 16,905 | 2.188 ms | 0.471 ms | 4.645 倍 |
+| 電網拓撲，每條邊人工細分成 64 段 | 420,363 | 3,285 | 5.308 ms | 0.158 ms | 33.70 倍 |
+
+另一個 Python 行程重跑，盧森堡為 4.705 倍、細分電網為 34.62 倍。兩輪各有 9 組，每組 180 次計時查詢。和兩種完整求解比較，最大誤差以該次輸出的最大絕對值正規化，約為 $1.77\times10^{-11}$。
+
+盧森堡第一次建表與分解用時 28.9 ms，完整求解的建表與分解用時 57.7 ms。把首次編譯 Numba 的時間也算進去，依兩輪實測估算，盧森堡約在 638–659 次查詢回本。圖結構、權重或接地變動時，需要重建分解。
+
+## 證明涵蓋的條件
+
+方程是加了接地項的加權圖拉普拉斯。邊權為正，每個連通分量至少有一個正接地項。只要保留節點和查詢大小固定，把路徑再拉長也不會增加逐點求解的工作。核心圖求解以外，每次的成本是建立核心右側向量，以及依路徑位置排序和掃過這次的輸入與讀取點。
+
+Kron 化簡、消去度數為二的節點、三對角逆矩陣公式都有先例。這份實作把它們接到同一個介面，支援每輪更換路徑內部的輸入與輸出點，並證明每次查詢可以跳過未指定的途中點。技術報告列出公式、兩趟掃描的證明、基準限制和文獻。
+
+- [PDF 技術報告](note.pdf)
+- [完整計時](benchmark-results.json)與[重跑結果](benchmark-repeat.json)
+- [驗證紀錄](verification.json)
+
+## 本機重跑
+
+使用 Python 3.12。核心 API 在 `path_solver.py`。`verify.py` 不需下載資料，會比較 23 個直接計算的 Schur 補和 392 次查詢，包含極長路徑、環、重複索引與不連通圖。
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python verify.py
+```
+
+```python
+import numpy as np
+from scipy.sparse import diags
+from path_solver import PathSolver
+
+# 0 — 1 — 2 — 3, with a unit ground conductance at every vertex
+adjacency = diags([np.ones(3), np.ones(3)], [-1, 1], shape=(4, 4), format="csr")
+solver = PathSolver(adjacency, ground=1.0)
+print(solver.solve_selected(sources=[1], values=[1.0], targets=[2, 3]))
+# [0.19047619 0.09523810]
+```
+
+基準使用原始拓撲，原始邊導通量設為 1，再以腳本建立接地問題與對照用的細分圖。三個公開資料可各下載一次留在本機。
+
+```sh
+mkdir -p data
+curl -fL https://raw.githubusercontent.com/dgleich/matlab-bgl/master/graphs/minnesota.mat -o data/minnesota.mat
+curl -fL https://public.websites.umich.edu/~mejn/netdata/power.zip -o data/power.zip
+curl -fL https://nrvis.com/download/data/misc/luxembourg_osm.zip -o data/luxembourg_osm.zip
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  python benchmark.py --data-dir data > local-results.json
+```
+
+可用 `--datasets luxembourg_osm --lengths 1` 單跑原始盧森堡路網。
+
+### 原生 CHOLMOD 與 MUMPS 基準
+
+在 macOS 用 Conda 套件與 clang 建立基準介面，再下載公開的原始路網。`data/` 沿用上面的盧森堡資料。原始路網測試用不同批次的查詢順序，讓各方法連續處理自己的查詢。
+
+```sh
+curl -fL https://nrvis.com/download/data/misc/belgium_osm.zip -o data/belgium_osm.zip
+curl -fL https://nrvis.com/download/data/misc/netherlands_osm.zip -o data/netherlands_osm.zip
+review_build="$(mktemp -d)"
+review_native="$review_build/native"
+mamba create -y -p "$review_native" --override-channels -c conda-forge \
+  'libcholmod=5.3.1' 'mumps-seq=5.8.2' 'libblas=*=*openblas'
+clang -std=c11 -O3 -dynamiclib -I"$review_native/include" -I"$review_native/include/suitesparse" \
+  -L"$review_native/lib" -Wl,-rpath,"$review_native/lib" native_factors.c \
+  -lcholmod -ldmumps_seq -o "$review_build/libpathbench.dylib"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_DYNAMIC=FALSE
+python verify.py --library "$review_build/libpathbench.dylib"
+python review_benchmark.py --data-dir data --library "$review_build/libpathbench.dylib" \
+  --inverse-on luxembourg_osm belgium_osm netherlands_osm > local-review.json
+```
+
+加入 `--seed 8713` 可重跑第二組查詢。德國一組以選擇性 CHOLMOD 比較三種 Kron 版本。
+
+```sh
+curl -fL https://nrvis.com/download/data/dimacs10/inf-germany-osm.zip -o data/inf-germany-osm.zip
+python review_benchmark.py --data-dir data --library "$review_build/libpathbench.dylib" \
+  --datasets germany_osm --selected-only --no-control --corridor-queries 0 > local-germany.json
+```
+
+### NetworKit LAMG
+
+LAMG 用額外的接地節點表示同一組方程，求解後從輸出值扣除該接地節點的解。以下指令重跑三張原始路網的迭代求解比較。
+
+```sh
+lamg_native="$review_build/lamg"
+mamba create -y -p "$lamg_native" --override-channels -c conda-forge 'libnetworkit=11.2.1'
+mkdir -p "$review_build/tlx"
+curl -fL https://codeload.github.com/tlx/tlx/tar.gz/2dd63ab839909f0b43cd02108a1869c4670b2c8e \
+  -o "$review_build/tlx.tar.gz"
+tar -xzf "$review_build/tlx.tar.gz" --strip-components=1 -C "$review_build/tlx"
+clang++ -std=c++20 -O3 -DNDEBUG -Xpreprocessor -fopenmp -dynamiclib \
+  -I"$lamg_native/include" -I"$review_build/tlx" -L"$lamg_native/lib" -Wl,-rpath,"$lamg_native/lib" \
+  lamg_bridge.cpp -lnetworkit -lomp -o "$review_build/libpathlamg.dylib"
+python lamg_benchmark.py --data-dir data --library "$review_build/libpathbench.dylib" \
+  --lamg-library "$review_build/libpathlamg.dylib" --datasets luxembourg_osm belgium_osm netherlands_osm \
+  > local-lamg.json
+```
+
+從已收錄的結果重建圖與表，執行 `python report_assets.py`、`python review_assets.py`，再以 `xelatex note.tex` 編譯兩次。
