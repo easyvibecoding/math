@@ -4,7 +4,7 @@
 
 想像一個接地星形電路，100 條可調支路都連到同一個中心點。我們在中心注入電流，也只讀中心的電壓。如果每次只改一條支路，同一個仿射模型只需要 **1 個內部變數**。如果任意兩條一起改也要答對，最低就跳到 **100 個**。
 
-[論文 PDF](sparse-edits.pdf) · [Lean 4](SparseEditReduction.lean) · [求解器效能比較](#大型網路的快速重複求解)
+[論文 PDF](sparse-edits.pdf) · [Lean 4 歸約](SparseEditHardness.lean) · [求解器效能比較](#大型網路的快速重複求解)
 
 ## 每次只改一條或兩條邊時，模型最少需要幾個變數
 
@@ -16,12 +16,12 @@
 
 延伸論文要求不同頂點使用不同方向，另外從擬陣歸約，證明 CG-Open16 引用的嵌入問題也有相同的困難度。[三維正交嵌入](../orthogonal-embeddability/README.zh-TW.md)
 
-Lean 4 證明改動預算的張成空間與讀值判準、從精確查詢導出 Gram 資料、含常數項的最小維度判準，以及三維正交圖與至多四變數星形電路精確求解模型的雙向歸約。從有界算術到三維正交圖的前段歸約與多項式規模分析收在論文。有理數驗證涵蓋 192 個條數預算、84 個向下封閉的改動族與 28 個最少改動數。[有理數驗證](sparse-edits-verification.json)
+Lean 4 核驗從有界實數算術到四維星形電路判定的完整歸約，包含巢狀 Clifton 圖、算術構件、雙向等價，以及建圖所需的頂點與配對清單規模。當每條支路的基準電導都是正值 1，困難度歸約也成立。對有理數接地網路，若基準矩陣正定且每項改動可單獨觀測，也核驗了與二次方程可行性的等價。論文引用 ETR-INV 的既有困難度定理，並說明執行時間的位元複雜度。有理數驗算涵蓋 192 個條數預算、84 個向下封閉的改動族與 28 個最少改動數。[困難度證明](SparseEditHardness.lean) · [正基準電導](PositiveStar.lean) · [有理數基準矩陣](PhysicalAffine.lean) · [有理數驗算](sparse-edits-verification.json)
 
 使用專案的 Lean 與 Python 環境，從 Repo 根目錄執行下列指令。[環境安裝](../../README.zh-TW.md#重跑整個專案)
 
 ```sh
-lake build SparseEditReduction
+lake build SparseEditHardness PositiveStar
 python -B research/path-solve/verify_sparse_edits.py \
   | diff -u research/path-solve/sparse-edits-verification.json -
 ```

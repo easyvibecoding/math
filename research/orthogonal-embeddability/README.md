@@ -4,7 +4,7 @@ English · [繁體中文](README.zh-TW.md)
 
 Chia Chuan Hsu (許嘉銓) and GPT-6.2 Sol · November 30, 2026
 
-Can you give every vertex its own direction in three-dimensional space so that the directions at the ends of each edge are perpendicular? We prove that even for **connected bipartite graphs without a four-cycle**, this is as hard as deciding whether a system of real polynomial constraints has a solution. The result also holds when every nonedge must have nonperpendicular directions. [Paper (PDF)](paper.pdf) · [Lean 4](OrthogonalEmbeddability.lean)
+Can you give every vertex its own direction in three-dimensional space so that the directions at the ends of each edge are perpendicular? We prove that even for **connected bipartite graphs without a four-cycle**, this is as hard as deciding whether a system of real polynomial constraints has a solution. The result also holds when every nonedge must have nonperpendicular directions. [Paper (PDF)](paper.pdf) · [Lean 4](MatroidOrthogonality.lean)
 
 ## Why distinct directions matter
 
@@ -18,9 +18,9 @@ If “distinct vectors” means distinct coordinate triples of arbitrary length,
 
 ## Verify
 
-Lean checks both directions from the point--line system to the ray embedding, including the faithful variant. It verifies the recovered triple relations and the projective coordinate change. The polynomial-time construction from a basis list and the reduction from the published matroid hardness theorem are in the paper. Run from the repository root.
+Lean builds the graph from the explicit basis list of a simple rank-three matroid. It checks both representation equivalences, the connected bipartite graph with no four-cycle, and the quadratic size bound. It also checks the polynomial feasibility formulation and the arbitrary-length coordinate conventions. The published hardness of the source matroid problem and the bit-operation analysis are in the manuscript. Run from the repository root. [Basis-list reduction](MatroidOrthogonality.lean) · [Coordinate conventions](OrthogonalConventions.lean)
 
 ```bash
-lake build OrthogonalEmbeddability
+lake build MatroidOrthogonality OrthogonalConventions HardnessFeasibility
 lake env lean -DwarningAsError=true research/ProofAudit.lean
 ```

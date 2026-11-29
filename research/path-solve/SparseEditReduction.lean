@@ -80,7 +80,7 @@ private theorem rank_one_mulVec (w x : n → ℝ) :
   intro k _
   ring
 
-private theorem pencil_mulVec (w : ι → n → ℝ) (s : Finset ι) (z : ι → ℝ) (x : n → ℝ) :
+theorem pencil_mulVec (w : ι → n → ℝ) (s : Finset ι) (z : ι → ℝ) (x : n → ℝ) :
     (pencil (editMatrices w) s z).mulVec x = PatchTemplates.shifted w z s x := by
   classical
   simp only [pencil, PatchTemplates.shifted, Matrix.add_mulVec, Matrix.one_mulVec, add_right_inj]
@@ -90,7 +90,7 @@ private theorem pencil_mulVec (w : ι → n → ℝ) (s : Finset ι) (z : ι →
     rw [Finset.sum_insert hi, Finset.sum_insert hi, Matrix.add_mulVec, Matrix.smul_mulVec_assoc, ih]
     simp only [editMatrices, rank_one_mulVec, smul_smul]
 
-private theorem positive_pencil (w : ι → n → ℝ) (s : Finset ι) (z : ι → ℝ)
+theorem positive_pencil (w : ι → n → ℝ) (s : Finset ι) (z : ι → ℝ)
     (nonnegative : ∀ i ∈ s, 0 ≤ z i) : IsUnit (pencil (editMatrices w) s z).det := by
   apply (Matrix.isUnit_iff_isUnit_det _).mp
   apply Matrix.mulVec_injective_iff_isUnit.mp
@@ -277,7 +277,8 @@ theorem realization_iff_gram [DecidableEq ι] (w : ι → n → ℝ) (h : n → 
       (fun i hi j hj => (entries s hs i hi j hj).symm) full small).symm
 
 omit [DecidableEq n] in
-private theorem pad_gram (w : ι → n → ℝ) (h : n → ℝ) (allows : Finset ι → Prop)
+/-- Isometric zero padding preserves each specified Gram entry. -/
+theorem pad_gram (w : ι → n → ℝ) (h : n → ℝ) (allows : Finset ι → Prop)
     {d k : ℕ} (le : d ≤ k) (gram : HasGramVectors w h allows (Fin d)) :
     HasGramVectors w h allows (Fin k) := by
   obtain ⟨v, c, overlaps, entries⟩ := gram
@@ -404,6 +405,13 @@ def starPort [DecidableEq V] : StarIndex V → ℝ := Pi.single center 1
 def starEdits [DecidableEq V] (i : StarIndex V) : StarIndex V → ℝ :=
   incidence center i
 
+theorem starEdits_center [DecidableEq V] : starEdits (center : StarIndex V) = Pi.single center 1 := by
+  simp [starEdits, incidence]
+
+theorem starEdits_leaf [DecidableEq V] {i : StarIndex V} (h : i ≠ center) :
+    starEdits i = Pi.single center 1 - Pi.single i 1 := by
+  simp [starEdits, incidence, h]
+
 /-- The allowed pair graph copies the input graph on ordinary leaves and
 adds the six pairs between the four anchors. -/
 def pairGraph (G : SimpleGraph V) : SimpleGraph (StarIndex V) :=
@@ -416,10 +424,13 @@ theorem star_hereditary (G : SimpleGraph V) {t s : Finset (StarIndex V)}
     (sub : t ⊆ s) (allowed : starAllows G s) : starAllows G t :=
   ⟨(Finset.card_le_card sub).trans allowed.1, allowed.2.subset sub⟩
 
+theorem star_empty (G : SimpleGraph V) : starAllows G ∅ := by
+  simp [starAllows]
+
 theorem star_singletons (G : SimpleGraph V) (i : StarIndex V) : starAllows G {i} :=
   ⟨by simp, by simp⟩
 
-private theorem star_pair [DecidableEq V] (G : SimpleGraph V) {i j : StarIndex V}
+theorem star_pair [DecidableEq V] (G : SimpleGraph V) {i j : StarIndex V}
     (edge : (pairGraph G).Adj i j) : starAllows G {i, j} :=
   ⟨Finset.card_le_two, by simpa only [Finset.coe_insert, Finset.coe_singleton] using
     SimpleGraph.isClique_pair.mpr fun _ => edge⟩

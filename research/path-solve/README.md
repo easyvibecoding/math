@@ -4,7 +4,7 @@ English · [繁體中文](README.zh-TW.md)
 
 Picture a grounded circuit with 100 adjustable branches meeting at one node. Inject current and read voltage at that node. A single affine model needs **1 internal variable** to answer every one-branch edit. If it must also answer every two-branch edit, the minimum jumps to **100**.
 
-[Paper (PDF)](sparse-edits.pdf) · [Lean 4](SparseEditReduction.lean) · [Solver benchmarks](#faster-repeated-solves-on-large-networks)
+[Paper (PDF)](sparse-edits.pdf) · [Lean 4 reduction](SparseEditHardness.lean) · [Solver benchmarks](#faster-repeated-solves-on-large-networks)
 
 ## Exact realization with one or two edits per query
 
@@ -16,12 +16,12 @@ Revision 2 incorporates an independent proof and literature review by GPT-6.2 As
 
 The follow-up studies the stricter problem in which each graph vertex needs its own direction. A separate matroid reduction proves hardness for the embeddability problem cited by CG-Open16. [Orthogonal embeddability](../orthogonal-embeddability/README.md)
 
-Lean 4 proves the budget span and detection criterion. It also derives moments from the exact queries, proves the minimum-order criterion with free constant feedthrough, and verifies in both directions that the constructed star has an exact symmetric affine realization with at most four states precisely when the input graph admits a three-dimensional orthogonality representation. The paper supplies the upstream reduction from bounded arithmetic to real orthogonality and the polynomial encoding analysis. The exact rational checker reproduces 192 budget spans, 84 downward-closed families, and 28 detection thresholds. [Rational checks](sparse-edits-verification.json)
+Lean 4 verifies the complete reduction from bounded real arithmetic to the four-state star decision. It checks the recursive Clifton graphs, the arithmetic constraints, both directions of the reduction, and the linear bounds on the compiled vertex and pair lists. The hardness reduction also works when every branch has positive unit conductance at the reference. For a rational grounded network with a positive definite reference and individually visible edits, it also proves the equivalence with quadratic feasibility. The external hardness theorem for ETR-INV and the bit-operation analysis are cited in the manuscript. The exact rational checker reproduces 192 budget spans, 84 downward-closed families, and 28 detection thresholds. [Hardness proof](SparseEditHardness.lean) · [Positive branch conductances](PositiveStar.lean) · [Rational reference matrices](PhysicalAffine.lean) · [Rational checks](sparse-edits-verification.json)
 
 Run these checks from the repository root using the project's Lean and Python environments. [Environment setup](../../README.md#verify-and-build)
 
 ```sh
-lake build SparseEditReduction
+lake build SparseEditHardness PositiveStar
 python -B research/path-solve/verify_sparse_edits.py \
   | diff -u research/path-solve/sparse-edits-verification.json -
 ```

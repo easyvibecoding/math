@@ -9,7 +9,7 @@
 \begin{document}
 \paperheading
 \begin{papersummary}
-A graph has an orthogonal embedding in \(\R^3\) if its vertices can be assigned distinct real rays with orthogonal rays on every edge. We prove that recognition is \ER-complete, even for connected bipartite graphs without a four-cycle. The same hardness holds when every nonedge must be nonorthogonal. The reduction sends a simple rank-three matroid to its point--line incidence graph. Distinct point and line rays enforce the unspecified incidences because two distinct points have a unique joining line. A projective coordinate change separates the point rays from the line normals and removes orthogonality within each part. This addresses the embeddability problem cited in item CG-Open16 of the \ER\ compendium. Lean 4 checks the incidence and triple equivalences and the coordinate change.
+A graph has an orthogonal embedding in \(\R^3\) if its vertices can be assigned distinct real rays with orthogonal rays on every edge. We prove that recognition is \ER-complete, even for connected bipartite graphs without a four-cycle. The same hardness holds when every nonedge must be nonorthogonal. The reduction sends a simple rank-three matroid to its point--line incidence graph. Distinct point and line rays enforce the unspecified incidences because two distinct points have a unique joining line. A projective coordinate change separates the point rays from the line normals and removes orthogonality within each part. This addresses the embeddability problem cited in item CG-Open16 of the \ER\ compendium. Lean 4 checks the construction from a finite basis list, the representation equivalences, the graph restrictions and the coordinate change.
 \end{papersummary}
 
 \section{The recognition problem}
@@ -24,7 +24,7 @@ Membership follows by giving each vertex three real coordinates. Unit norms ensu
 
 \section{From matroid lines to an incidence graph}
 
-Kim, de Mesmay and Miltzow prove \ER-hardness for representability of rank-three matroids over the reals. We use valid matroids given by their explicit lists of bases. It suffices to use simple matroids. A loop lies in no basis. Two distinct nonloops are parallel exactly when they occur together in no basis. Delete the loops and keep one representative per parallel class. The original matroid is representable exactly when the simplification is representable, by reinserting zero vectors and parallel copies. Rank remains three and the simplification can be computed from the basis list. \cite{matroid}
+Kim, de Mesmay and Miltzow prove \ER-hardness for rank-three matroid representability. Their direct construction in Section~6 uses distinct projective points, with the stipulated dependencies arising from collinearities of triples. In particular the produced matroids are simple, so every singleton and every pair of distinct elements is independent. We use these hard instances with an explicit list of bases. Rank three allows that list to be written by enumerating the independent triples. \cite[Section 6]{matroid}
 
 The elements of a simple rank-three matroid form a set \(P\) of points. For distinct \(p,q\in P\) put
 \[
@@ -80,7 +80,7 @@ The weak orthogonality dimension has earlier NP-hardness, low-rank positive semi
 
 \section{Formal verification}
 
-The Lean 4 statement \file{embeddability\_iff\_triple\_realization} proves both directions for finite point--line systems in which every pair of distinct points determines a unique line and every line has at least two points. It checks that the graph enforces all incidences and that the triple determinant vanishes exactly on collinear triples. The statement \file{incidence\_gives\_faithful\_embedding} checks the finite polynomial avoidance and the projective coordinate change. The reduction from the published hardness theorem for matroids, the input size bound, and membership in \ER\ are given in the manuscript. \artifact{orthogonal-embeddability}.
+The executable definitions in \file{MatroidOrthogonality.lean} compute the line sets and point--line incidences directly from a finite basis list. The validity hypotheses describe a rank-three simple matroid and its basis-list encoding. Lean proves that the computed line sets are the rank-two flats and that the graph is connected, bipartite and four-cycle-free. It verifies quadratic bounds on the number of vertices and incidence edges. The statements \file{independence\_iff\_embeddable} and \file{independence\_iff\_faithfully\_embeddable} identify both graph decisions with real linear independence on every indexed subset of the matroid. The coordinate change is proved in \file{incidence\_gives\_faithful\_embedding}, and \file{embedding\_iff\_polynomial} verifies the real polynomial feasibility formulation. The theorem \file{weak\_iff\_distinct\_on\_two\_copies} verifies the arbitrary-length convention with zero allowed. The manuscript invokes the published matroid hardness theorem and accounts for the bit complexity of list generation. \artifact{orthogonal-embeddability}.
 
 \begingroup
 \small

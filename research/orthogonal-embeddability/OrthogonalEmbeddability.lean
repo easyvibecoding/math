@@ -40,7 +40,7 @@ def incidenceGraph {P L : Type*} (I : P → L → Prop) : SimpleGraph (P ⊕ L) 
     intro v h
     cases v <;> exact h
 
-private theorem cross_zero_iff_multiple {u v : Vec} (hu : u ≠ 0) :
+theorem cross_zero_iff_multiple {u v : Vec} (hu : u ≠ 0) :
     u ×₃ v = 0 ↔ ∃ a : ℝ, v = a • u := by
   rw [← not_iff_not, ← ne_eq, crossProduct_ne_zero_iff_linearIndependent,
     LinearIndependent.pair_iff' hu]
@@ -49,7 +49,7 @@ private theorem cross_zero_iff_multiple {u v : Vec} (hu : u ≠ 0) :
     exact different a same.symm
   · exact fun different a same => different ⟨a, same.symm⟩
 
-private theorem cross_triple (u v w : Vec) :
+theorem cross_triple (u v w : Vec) :
     u ×₃ (v ×₃ w) = (u ⬝ᵥ w) • v - (u ⬝ᵥ v) • w := by
   funext i
   fin_cases i <;> simp [cross_apply, vec3_dotProduct, Pi.smul_apply] <;> ring

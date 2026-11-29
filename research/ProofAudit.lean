@@ -15,6 +15,16 @@ import NeuralInterventions
 import SharedInterventions
 import SilentQueries
 import OrthogonalEmbeddability
+import OrthogonalGuards
+import ProjectiveArithmetic
+import ProjectiveChart
+import BoundedOrthogonality
+import SparseEditHardness
+import HardnessFeasibility
+import PhysicalAffine
+import PositiveStar
+import MatroidOrthogonality
+import OrthogonalConventions
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -26,20 +36,31 @@ elab "#audit_research" : command => do
   let libraries := #[`RevisionSearch, `RoadRouting, `WindowJoins, `SudokuGirth, `Residues, `LeafCapResidues,
     `CorridorMerge, `BiconnectedRecovery, `PatchRank, `PatchReferences, `PatchTemplates, `SparseEdits,
     `SparseEditReduction, `NeuralInterventions, `SharedInterventions, `SilentQueries,
-    `OrthogonalEmbeddability]
+    `OrthogonalEmbeddability,
+    `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,
+    `SparseEditHardness, `HardnessFeasibility, `PhysicalAffine, `PositiveStar,
+    `MatroidOrthogonality, `OrthogonalConventions]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
-  for library in libraries do
-    let names := env.constants.fold (init := #[]) fun found name info =>
-      let belongs := (env.getModuleIdxFor? name).any fun index =>
-        library.isPrefixOf env.header.moduleNames[index.toNat]!
-      if belongs && !info.isUnsafe then found.push name
-      else found
+  let owners := env.header.moduleNames.map fun module =>
+    libraries.findIdx? (·.isPrefixOf module)
+  let declarations := env.constants.fold
+      (init := Array.replicate libraries.size (#[] : Array Name)) fun groups name info =>
+    if info.isUnsafe then groups
+    else
+      match (env.getModuleIdxFor? name).bind (fun index => owners[index.toNat]!) with
+      | some owner => groups.modify owner (·.push name)
+      | none => groups
+  -- Every reused dependency has already passed the same allowlist.
+  let mut visited : CollectAxioms.State := {}
+  for (library, names) in libraries.zip declarations do
     if names.isEmpty then
       throwError m!"No declarations found in {library}"
     for name in names do
-      for axiomName in ← collectAxioms name do
+      let (_, checked) := ((CollectAxioms.collect name).run env).run visited
+      for axiomName in checked.axioms do
         unless allowed.contains axiomName do
           throwError m!"{name} depends on unsupported axiom {axiomName}"
+      visited := checked
     logInfo m!"Audited {names.size} declarations in {library}"
 
 #audit_research

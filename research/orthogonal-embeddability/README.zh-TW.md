@@ -4,7 +4,7 @@
 
 Chia Chuan Hsu 許嘉銓、GPT-6.2 Sol · 2026 年 11 月 30 日
 
-能不能替圖上的每個頂點指定一個三維方向，讓不同頂點方向不同，而且每條邊的兩端互相垂直？我們證明，即使圖是**沒有四環的連通二分圖**，這個判定也和求解一般的實數多項式限制一樣難。若還要求沒有連邊的兩點不能垂直，複雜度結論同樣成立。[論文 PDF](paper.pdf) · [Lean 4](OrthogonalEmbeddability.lean)
+能不能替圖上的每個頂點指定一個三維方向，讓不同頂點方向不同，而且每條邊的兩端互相垂直？我們證明，即使圖是**沒有四環的連通二分圖**，這個判定也和求解一般的實數多項式限制一樣難。若還要求沒有連邊的兩點不能垂直，複雜度結論同樣成立。[論文 PDF](paper.pdf) · [Lean 4](MatroidOrthogonality.lean)
 
 ## 為什麼方向一定要相異
 
@@ -18,9 +18,9 @@ Chia Chuan Hsu 許嘉銓、GPT-6.2 Sol · 2026 年 11 月 30 日
 
 ## 重現驗證
 
-Lean 核驗點線系統與相異方向嵌入的雙向等價，也涵蓋非鄰點須非正交的版本。三點共線關係和射影座標變換都有形式化證明。如何從基底清單建圖、規模上界，以及與已發表的擬陣 $\exists\mathbb R$ 困難度定理接合，由論文證明。從 Repo 根目錄執行。
+Lean 從單純秩三擬陣的基底清單建圖，核驗兩種嵌入與實數可表示性的雙向等價、連通二分且無四環的圖形限制，以及二次規模上界。實數多項式可行性和自由向量長度的其他定義也有形式化證明。擬陣問題的困難度引用既有文獻，位元複雜度的分析在論文說明。從 Repo 根目錄執行。[基底清單歸約](MatroidOrthogonality.lean) · [向量定義的變體](OrthogonalConventions.lean)
 
 ```bash
-lake build OrthogonalEmbeddability
+lake build MatroidOrthogonality OrthogonalConventions HardnessFeasibility
 lake env lean -DwarningAsError=true research/ProofAudit.lean
 ```
