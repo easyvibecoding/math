@@ -2,6 +2,30 @@
 
 English · [繁體中文](README.zh-TW.md)
 
+Picture a grounded circuit with 100 adjustable branches meeting at one node. Inject current and read voltage at that node. A single affine model needs **1 internal variable** to answer every one-branch edit. If it must also answer every two-branch edit, the minimum jumps to **100**.
+
+[Paper (PDF)](sparse-edits.pdf) · [Lean 4](SparseEditReduction.lean) · [Solver benchmarks](#faster-repeated-solves-on-large-networks)
+
+## Exact realization with one or two edits per query
+
+Suppose only certain pairs of branches can change together. Each permitted pair fixes an inner product between its edit directions. When each edit is visible on its own, the smallest symmetric model that injects and reads at the same port has exactly the minimum rank of a positive semidefinite completion of this partial Gram matrix. Deciding whether four states suffice is $\exists\mathbb R$-complete even on a grounded star with an editable center shunt. On the opening example with $m$ branches, allowing every pair forces order $m$ even among nonsymmetric affine models. [Manuscript](sparse-edits.tex) · [Prior low-rank completion work](https://arxiv.org/abs/1203.6602) · [Prior paired-load measurements](https://arxiv.org/html/2403.08074#S3.SS1)
+
+The baseline Gram graph connects edits whose directions have a nonzero inner product. With up to $k$ nonnegative conductance edits, the exact voltage corrections span the edit directions strictly fewer than $k$ steps from an input-sensitive edit in this graph. A scalar output can first change at budget $1+\operatorname{dist}(R,Q)$, where $R$ and $Q$ are the edits seen directly by the input and output. Both results hold with a fixed positive magnitude per edit. [Budget proofs](SparseEdits.lean)
+
+Revision 2 incorporates an independent proof and literature review by GPT-6.2 Astra. The paper documents a counterexample to the cross-product argument used as the original hardness citation and proves three-dimensional orthogonality hardness directly from bounded real arithmetic with nested Clifton graphs. The cited literature covers both low-rank Gram completion and recovery of pair couplings. We found no matching statement of the exact prescribed-pair minimum-order theorem in the checked sources. [Bounded real arithmetic](https://arxiv.org/pdf/1704.06969#page=11) · [Nested Clifton graphs](https://doi.org/10.22331/q-2020-08-14-308)
+
+Lean 4 proves the budget span and detection criterion. It also derives moments from the exact queries, proves the minimum-order criterion with free constant feedthrough, and verifies in both directions that the constructed star has an exact symmetric affine realization with at most four states precisely when the input graph admits a three-dimensional orthogonality representation. The paper supplies the upstream reduction from bounded arithmetic to real orthogonality and the polynomial encoding analysis. The exact rational checker reproduces 192 budget spans, 84 downward-closed families, and 28 detection thresholds. [Rational checks](sparse-edits-verification.json)
+
+Run these checks from the repository root using the project's Lean and Python environments. [Environment setup](../../README.md#verify-and-build)
+
+```sh
+lake build SparseEditReduction
+python -B research/path-solve/verify_sparse_edits.py \
+  | diff -u research/path-solve/sparse-edits-verification.json -
+```
+
+## Faster repeated solves on large networks
+
 Consider a fixed road or circuit network. Each query changes the inputs at a few vertices and reads the solutions at a few vertices. This solver replaces each long, unbranched path with an equivalent edge, solves the reduced graph, and recovers the requested values along the paths. It solves the same system of equations.
 
 ## Reproduction setup
@@ -132,23 +156,6 @@ for seed in 117031 117089; do
     > "$native_build/amps-$seed.json"
 done
 python -B render_amps_report.py | diff -u shared-scale-results.tex -
-```
-
-## Exact realization with one or two edits per query
-
-[Paper (PDF)](sparse-edits.pdf) · [Manuscript](sparse-edits.tex) · [Budget proofs](SparseEdits.lean) · [Lean 4 realization and reduction proofs](SparseEditReduction.lean) · [Rational checks](sparse-edits-verification.json)
-
-With up to $k$ nonnegative conductance edits, the exact voltage corrections span the edit directions strictly fewer than $k$ steps from an input-sensitive edit in the baseline Gram graph. A scalar output can first change at budget $1+\operatorname{dist}(R,Q)$, where $R$ and $Q$ are the edits seen directly by the input and output. Both results hold with a fixed positive magnitude per edit.
-
-On a grounded star with $m$ editable branches, the same voltage port needs one state for singleton queries and exactly $m$ states when every pair must be answered. The pair lower bound also holds for nonsymmetric affine pencils. For prescribed pairs, the minimum symmetric collocated order equals the minimum rank of a positive semidefinite Gram completion. Deciding whether four states suffice is $\exists\mathbb R$-complete for that symmetric class, even on a grounded star with an editable center shunt. [Prior low-rank completion work](https://arxiv.org/abs/1203.6602) · [Prior recovery of hidden couplings from two-load queries](https://arxiv.org/html/2403.08074#S3.SS1)
-
-Revision 2 incorporates an independent proof and literature review by GPT-6.2 Astra. The paper documents a counterexample to the cross-product argument used as the original hardness citation and proves three-dimensional orthogonality hardness directly from bounded real arithmetic with nested Clifton graphs. The cited literature covers both low-rank Gram completion and recovery of pair couplings. We found no matching statement of the exact prescribed-pair minimum-order theorem in the checked sources. [Bounded real arithmetic](https://arxiv.org/pdf/1704.06969#page=11) · [Nested Clifton graphs](https://doi.org/10.22331/q-2020-08-14-308)
-
-Lean 4 proves the budget span and detection criterion. It also derives moments from the exact queries, proves the minimum-order criterion with free constant feedthrough, and verifies in both directions that the constructed star has an exact symmetric affine realization with at most four states precisely when the input graph admits a three-dimensional orthogonality representation. The paper supplies the upstream reduction from bounded arithmetic to real orthogonality and the polynomial encoding analysis. The exact rational checker reproduces 192 budget spans, 84 downward-closed families, and 28 detection thresholds. Run the first command from the repository root and the second from this directory after installing the Python dependencies above.
-
-```sh
-lake build SparseEditReduction
-python -B verify_sparse_edits.py | diff -u sparse-edits-verification.json -
 ```
 
 ## Original road networks and selected CHOLMOD solves

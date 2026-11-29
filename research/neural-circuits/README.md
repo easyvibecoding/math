@@ -4,25 +4,29 @@ English · [繁體中文](README.zh-TW.md)
 
 Chia Chuan Hsu (許嘉銓) and GPT-6.2 Sol · November 30, 2026
 
-[Paper (PDF)](paper.pdf) · [Lean 4](NeuralInterventions.lean) · [Closing-token measurements](quote-closing-results.json)
+A weight edit can leave an output unchanged on its own and matter once other weights are edited. How many experiments does it take to predict a joint edit you have never tried?
 
-In a fixed affine feedforward graph, editing two weights can have a joint effect that is invisible when either weight is changed alone. The sparse conductance study uses an undirected interaction graph for a related problem. Here a directed graph of baseline transfer gains determines which independent edge edits can interact and how many are needed to affect the output. [Sparse conductance study](../path-solve/sparse-edits.pdf)
+In one fixed affine circuit with **100 edits**, 30 were silent when tried alone. Randomized edit magnitudes recovered the full response in **5,483 exact measurements**, with at most 32 edits active per measurement. In the signed family this example comes from, an on/off-only learner can need **over a billion measurements** in the worst case.
+
+[Silent-edit paper (PDF)](silent-queries.pdf) · [Lean 4](SilentQueries.lean) · [Transformer experiments](#released-transformer-experiment)
 
 ## Mathematical results
 
-- The exact alternating difference for a set of edits is a product along their ordered chain. Shortest-path distances give the minimum observable edit count and the output span for an edit budget.
+- In a fixed affine feedforward graph, the exact alternating difference for a set of independent edge edits is a product along their ordered chain. Shortest-path distances give the minimum observable edit count and the output span for an edit budget.
 - With a nonzero singleton response at every edit and a known topological order, singleton and pair responses determine the scalar response at every edit magnitude, including for sets of three or more edits. Among $n$ available edits with at most $h$ silent singletons, the sharp worst-case measurement order is $\min(n,h+2)$.
 - At a fixed-input attention head, the joint key–value effect factors into a routing change times a value change. Two value edits have zero local pair interaction. One key edit and two value edits have zero local third-order interaction. A nonlinear continuation can create both effects.
 
-Lean checks the recurrence-level chain identity, pair recovery, splitting a chain through a visible edit, and a counterexample with one silent edit. It also checks the attention product, its rank bound by the number of positions, the vanishing head triple and the exact output split. The paper derives the affine graph model and proves the shortest-path, span, worst-case measurement order, refined rank, and curvature statements.
+Lean checks the recurrence-level chain identity, pair recovery, splitting a chain through a visible edit, and a counterexample with one silent edit. It also checks the attention product, its rank bound by the number of positions, the vanishing head triple and the exact output split. The paper derives the affine graph model and proves the shortest-path, span, worst-case measurement order, refined rank, and curvature statements. [Pairwise recovery paper (PDF)](paper.pdf) · [Lean 4](NeuralInterventions.lean)
 
 The ordered transfer product follows from classical sensitivity analysis. Crochiere and Oppenheim give the single-branch sensitivity in equation (27) and its exact finite nonrecursive form in equation (33). The identification results ask which unknown responses can be reconstructed from scalar output measurements. [1975 paper, pp. 587–588](https://dsp-group.mit.edu/wp-content/uploads/2024/11/RCrochiere0475.pdf#page=7)
 
 ## Silent edits and measurement count
 
-Binary measurements can require $2^h$ queries for signed graphs. With graded amplitudes, randomized recovery uses $O(n^2)$ exact queries of support at most $\min(n,h+2)$. When response coefficients are nonnegative, deterministic binary recovery also uses $O(n^2)$ queries. One 100-edit example with 30 silent edits was recovered in 5,483 graded measurements, activating at most 32 edits at a time. The proof of the binary lower bound uses an address family with $2^{30}$ possible middle patterns. [Follow-up paper](silent-queries.pdf) · [Lean 4](SilentQueries.lean) · [Exact verification data](silent-query-verification.json)
+With $h$ silent edits, binary measurements can require $2^h$ queries for signed graphs. Given the edit order, randomized intermediate amplitudes recover the response with high probability in $O(n^2)$ exact scalar queries, with at most $\min(n,h+2)$ edits active in any one experiment. When response coefficients are nonnegative, deterministic binary recovery also uses $O(n^2)$ queries. [Exact verification data](silent-query-verification.json)
 
 Lean checks the conditional reconstruction and the transcript argument for the deterministic binary lower bound. The manuscript proves the existence and discovery of the contexts and gives the randomized query bounds.
+
+The related conductance study asks how many internal variables one exact model needs to cover its permitted edits. [Sparse conductance study](../path-solve/sparse-edits.pdf)
 
 ```bash
 lake build SilentQueries
@@ -32,7 +36,7 @@ python3 -B research/neural-circuits/verify_silent_queries.py \
 
 ## Released Transformer experiment
 
-We selected layer 10, head 82 using the public 64-node quote circuit mask for OpenAI's weight-sparse Transformer. We edited the actual checkpoint weights over all 32 released prompts and measured the logit difference between the task's two closing tokens, `")` and `')`. [OpenAI paper and task definitions](https://cdn.openai.com/pdf/41df8f28-d4ef-43e9-aed2-823f9393e470/circuit-sparsity-paper.pdf) · [OpenAI release](https://github.com/openai/circuit_sparsity/tree/dbf1fe0d27b76c19e10d2a715f28c2e5da535e08)
+Can an interaction appear after the attention head? We tested that on OpenAI's released quote-completion circuit by editing the checkpoint weights at layer 10, head 82, selected using the public 64-node mask. Over all 32 released prompts, we compared interactions predicted inside the head with those measured at the output. The readout was the logit difference for the closing tokens `")` and `')`. [OpenAI paper and task definitions](https://cdn.openai.com/pdf/41df8f28-d4ef-43e9-aed2-823f9393e470/circuit-sparsity-paper.pdf) · [OpenAI release](https://github.com/openai/circuit_sparsity/tree/dbf1fe0d27b76c19e10d2a715f28c2e5da535e08) · [Closing-token measurements](quote-closing-results.json)
 
 | Result | Measurement |
 |---|---|
