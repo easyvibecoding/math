@@ -1,0 +1,21 @@
+{
+  "feedforward": {
+    "seed": 170041,
+    "fixtures": 256,
+    "mixed_checks": 16128,
+    "detection_checks": 256,
+    "visible_fixtures": 192,
+    "recovered_responses": 6392
+  },
+  "obstructions": {
+    "silent_middle_triple": [
+      3,
+      4
+    ],
+    "square_suffix_interaction": 2
+  },
+  "local_attention": {
+    "seed": 170042,
+    "exact_mixed_scores": 640
+  }
+}

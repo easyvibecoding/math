@@ -11,6 +11,7 @@ import PatchReferences
 import PatchTemplates
 import SparseEdits
 import SparseEditReduction
+import NeuralInterventions
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -20,7 +21,8 @@ including private helpers. -/
 elab "#audit_research" : command => do
   let env ← getEnv
   let libraries := #[`RevisionSearch, `RoadRouting, `WindowJoins, `SudokuGirth, `Residues, `LeafCapResidues,
-    `CorridorMerge, `BiconnectedRecovery, `PatchRank, `PatchReferences, `PatchTemplates, `SparseEdits, `SparseEditReduction]
+    `CorridorMerge, `BiconnectedRecovery, `PatchRank, `PatchReferences, `PatchTemplates, `SparseEdits,
+    `SparseEditReduction, `NeuralInterventions]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   for library in libraries do
     let names := env.constants.fold (init := #[]) fun found name info =>

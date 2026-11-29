@@ -1,0 +1,213 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{\texorpdfstring{Pairwise Recovery of Joint Edits\\in Feedforward Circuits}{Pairwise Recovery of Joint Edits in Feedforward Circuits}}
+\newcommand{\PaperShortTitle}{Pairwise Recovery of Joint Edits}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\paperheading
+\begin{papersummary}
+The exact alternating difference for a set of independently edited edges in a fixed affine feedforward graph factors into a product of transfer gains. Graph distance determines the minimum number of edits that can affect an output and the space spanned by responses under a cardinality budget. When every singleton is visible, singleton and pair responses recover the entire scalar response for any edit magnitudes. With \(h\) silent edits, measurements through order \(h+2\) suffice and this order is worst-case sharp. In the released OpenAI quote-completion model, we factor routing-by-value interactions at one attention head and distinguish their transmission from interactions created by the remaining layers. The latter generate measurable second- and third-order effects even when the corresponding head terms vanish.
+\end{papersummary}
+
+\section{An exact edit graph for a feedforward calculation}
+
+Fix an input to a finite directed acyclic graph whose nodes perform affine operations. A ReLU graph gives such a calculation for edits that keep its activation pattern fixed. Write \(x=h+Wx\), where \(W\) is strictly triangular in topological order and \(h\) includes the fixed inputs and biases. The scalar readout is \(q^\top x\). Let \(T=(I-W)^{-1}\) and \(x_0=Th\). The inverse exists as a finite sum of powers of \(W\). This is the baseline path expansion, with signed influences summed before they are used. The path representation for DAG ReLU networks is established in the path-lifting literature. \cite{gonon}
+
+Edit \(i\) changes one independently adjustable scalar edge coefficient by \(z_i\), from a tail \(p_i\) to a head \(t_i\), consistently with the fixed topological order. In the following formulas \(e_p\) denotes the coordinate vector of node \(p\). Define
+\[
+ a_i=e_{p_i}^\top x_0,\qquad
+ b_i=q^\top T e_{t_i},\qquad
+ K_{ji}=e_{p_j}^\top T e_{t_i}.
+\]
+The quantity \(a_i\) is the baseline value presented to the edit, \(b_i\) is the gain from its head to the readout, and \(K_{ji}\) is the total baseline transfer from the head of edit \(i\) to the tail of edit \(j\). Entries \(K_{ji}\) can be nonzero only when \(t_i\) precedes \(t_j\). Ordering the edits by their heads therefore gives a strict triangular matrix \(K\), including when several edits have the same head.
+
+Let \(\eta_i\) be the signal added at \(t_i\) by the edit. Subtract the baseline graph equation and multiply by \(T\) to obtain the exact recurrence
+\begin{equation}\label{eq:recurrence}
+ \eta_i=z_i\left(a_i+\sum_{j<i}K_{ij}\eta_j\right),\qquad
+ F(z)-F(0)=\sum_i b_i\eta_i .
+\end{equation}
+This directed recurrence is the feedforward analogue of the earlier symmetric Gram-graph model for conductance edits. Its directed transfer entries incorporate all baseline routes, including cancellations. \cite{sparseedits}
+
+For a nonempty ordered support \(S=\{i_1<\cdots<i_r\}\), let
+\(\Delta_S F=\sum_{U\subseteq S}(-1)^{|S|-|U|} F(z|_U)\), where \(z|_U\) keeps the stated edit magnitudes on \(U\) and sets the other magnitudes to zero. This is the same alternating difference used for higher-order joint ablations. \cite{coax,vaidyanathan}
+
+\begin{theorem}[Exact chain interaction]\label{thm:chain}
+For each nonempty support,
+\[
+ \Delta_S F =
+ a_{i_1}
+ \left(\prod_{\ell=1}^{r-1} K_{i_{\ell+1},i_\ell}\right)
+ b_{i_r}\prod_{i\in S}z_i.
+\]
+If the stated amplitudes are nonzero, the shortest edit support that changes the scalar readout has size \(1+\dist(R,Q)\) in the edit graph with arrows \(i\to j\) when \(K_{ji}\ne0\), where \(R=\{i:a_i\ne0\}\) and \(Q=\{i:b_i\ne0\}\). An absent path gives an infinite minimum.
+\end{theorem}
+\begin{proof}
+Expand~\eqref{eq:recurrence} in topological order. Every monomial comes from one increasing sequence of edits. Given its support, the increasing sequence is unique. The alternating difference removes all terms supported on proper subsets of \(S\), leaving the displayed product. If a response is nonzero, at least one sequence with nonzero coefficient occurs in its support. Such a sequence starts in \(R\), ends in \(Q\), and follows nonzero transfer entries. Conversely, activate exactly the vertices of a shortest such path. Its product is nonzero and every proper subset has zero coefficient by minimality, so the scalar response changes with the stated nonzero amplitudes.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  state/.style={circle,draw=teal,fill=softteal,inner sep=1pt,minimum size=8mm}]
+\node[state] (input) at (0,0) {\(h\)};
+\node[state] (one) at (2,0) {\(i\)};
+\node[state] (two) at (4,0) {\(j\)};
+\node[state] (three) at (6,0) {\(k\)};
+\node[state] (out) at (8,0) {\(q\)};
+\draw[teal,-{Stealth}] (input)--node[above]{\(a_i\)} (one);
+\draw[teal,-{Stealth}] (one)--node[above]{\(K_{ji}\)} (two);
+\draw[teal,-{Stealth}] (two)--node[above]{\(K_{kj}\)} (three);
+\draw[teal,-{Stealth}] (three)--node[above]{\(b_k\)} (out);
+\end{tikzpicture}
+\caption{The signed transfer gains of the three-edit coefficient. The baseline graph between two edits is already included in the corresponding transfer entry.}
+\end{figure}
+
+For a vector readout \(P x\), let \(g_i=PTe_{t_i}\), and let \(\mathcal U_k\) be the linear span of output differences \(P(x(z)-x_0)\) attainable with at most \(k\) nonzero, nonnegative edits. The same transfer graph gives the exact span
+\[
+ \mathcal U_k=\operatorname{span}\{g_i:\operatorname{dist}(R,i)<k\}.
+\]
+Indeed, a response is a sum of chain contributions with final directions \(g_i\), and each contributing chain uses at most \(k\) edits. Conversely, for a reachable \(i\), take a shortest chain of length less than \(k\) edges from \(R\) to \(i\) and perform the alternating difference along its vertices at unit magnitude. Every constituent response uses at most \(k\) edits. Its alternating difference is a nonzero scalar times \(g_i\), by applying Theorem~\ref{thm:chain} to each output coordinate. This gives the directed counterpart of the budgeted conductance-response span. A zero distance from \(R\) corresponds to a one-edit experiment.
+
+Each coordinate describes a single edge occurrence. A tied parameter reused in several occurrences can generate several paths with the same monomial. In a nonnegative, single-source and single-sink graph with no baseline source-to-sink path and with editable edges starting at zero, grouping edges by shared edit labels turns minimum detection into minimum-label path. In the series construction with one stage per universe element, a label appears across a stage exactly when its set covers that element. A path therefore chooses a set cover. For signed transfers the same label grouping may also introduce cancellations. These distinctions matter for transformer matrices reused across token positions. \cite{labels}
+
+\section{Recovery from only single and pair queries}
+
+For unit edits, record the singleton response \(s_i=F(e_i)-F(0)\) and the ordered pair interaction
+\[
+ p_{ji}=F(e_i+e_j)-F(e_i)-F(e_j)+F(0),\qquad i<j .
+\]
+Here \(e_i\) is the unit vector in edit coordinates. From Theorem~\ref{thm:chain}, \(s_i=b_i a_i\) and \(p_{ji}=b_jK_{ji}a_i\).
+
+\begin{theorem}[Pairwise recovery]\label{thm:recovery}
+If all singletons have \(s_i\ne0\) and the topological order is known, the singleton and pair table determines the scalar response for every support and every choice of magnitudes. Evaluate
+\begin{equation}\label{eq:recovery}
+ r_i=z_i\left(s_i+\sum_{j<i}\frac{p_{ij}}{s_j}r_j\right),\qquad
+ F(z)=F(0)+\sum_i r_i.
+\end{equation}
+If the query family is closed under taking subsets, only the singleton and pair entries inside its permitted supports are needed.
+\end{theorem}
+\begin{proof}
+Apply \(r_i=b_i\eta_i\) in~\eqref{eq:recurrence} and substitute \(b_iK_{ij}/b_j=p_{ij}/s_j\). A query with zero magnitude at edit \(j\) has \(r_j=0\). For a permitted support all its internal pairs are permitted by closure, so the required ratios are recorded. The recurrence costs quadratic arithmetic in the size of the enabled support, and can omit recorded zero interactions.
+\end{proof}
+
+The higher-order coefficient at unit magnitude can also be recovered as the product of adjacent pair entries divided by one singleton entry for each interior edit. This identity shows how an independently measured triple can test the fixed affine graph assumption. It also shows why near-zero singleton responses make numerical use of the ratio unstable. The result concerns exact scalar queries under a structural graph model and places no hypothesis on signs of contributions.
+
+A silent edit makes the visibility hypothesis essential. In the order \(1,2,3\), take \(a=(1,0,1)\), \(b=(1,1,1)\), \(K_{21}=1\), \(K_{31}=0\), and two versions \(K_{32}=0\) and \(K_{32}=1\). The singleton data are \((1,0,1)\). The pair data are \(p_{21}=1,p_{31}=p_{32}=0\) in both cases. The full three-edit responses are \(3\) and \(4\). These systems are realized by a tail and head for each edit, with the prescribed connections between an earlier head and a later tail. A zero singleton may therefore carry information between earlier and later edits.
+
+\begin{proposition}[Measurement order with silent edits]\label{prop:silent}
+If there are at most \(h\) silent singletons, queries at unit magnitude on supports of size at most \(h+2\) determine all responses. In general measurement order \(h+2\) is necessary.
+\end{proposition}
+\begin{proof}
+Write \(c(S)\) for the unit mixed difference. Split the ordered sequence \(S\) at a visible interior edit \(j\), keeping \(j\) in both smaller supports \(S_L,S_R\). The product formula gives \(c(S)s_j=c(S_L)c(S_R)\). Any support longer than \(h+2\) has such an interior edit. Recover the coefficients by induction on support size, and evaluate the resulting multilinear polynomial with the requested magnitudes. For sharpness, take \(h+2\) edits and make only the two endpoints visible, giving every interior edit \(a_i=b_i=0\). Use transfers only between consecutive edits, initially all one. Compare with the network in which the first transfer is zero. Every mixed difference of order two through \(h+1\) vanishes in both, and the singleton tables agree. Only the full chain distinguishes them. For \(h=0\) the same example compares the one possible pair.
+\end{proof}
+
+Edge pruning uses output fidelity to find edges to retain. Complete Path Contribution integrates products of activation derivatives along an input interpolation to attribute a prediction to paths. Our measured quantities are finite differences in independently edited weights at a fixed input. The visibility hypothesis specifies when those low-order measurements determine the entire intervention response in an affine region. \cite{edgepruning,completepaths}
+
+\section{Bilinear attention and nonlinear continuation}
+
+In a single attention head with fixed input activations, let \(A\) be its normalized attention matrix and \(V\) its values. Following the QK and OV split, choose a routing edit that changes \(A\) without changing \(V\), and a value edit that changes \(V\) without changing \(A\). The output projection is fixed. The exact interaction before projection is
+\begin{equation}\label{eq:head}
+ A'V'-A'V-AV'+AV=(A'-A)(V'-V).
+\end{equation}
+It holds for finite changes with the actual softmax on the routing side. The fixed-input and separate-intervention conditions follow from editing weights in one head's key and value projections after the same residual prefix. \cite{transformer,sparsetrans}
+
+At one output position and for a fixed linear readout of the head, the matrix of all routing-by-value interactions factors into a matrix of route differences times a matrix of value differences. Since each route still sums to one, the row differences lie in the zero-sum subspace on the attended positions. Thus for \(T\) available positions the rank is at most \(T-1\). The local pair table needs one routing factor per routing edit and one value factor per value edit. After extraction, all cross pairs are computed by matrix products.
+
+Let \(H\) be the baseline residual tensor just after the attention block, \(u,v\) the two singleton changes there, and \(r\) the projected interaction from~\eqref{eq:head}. The remaining transformer computes a scalar \(g(H)\). The observed interaction splits exactly as
+\begin{align}
+ I={}&g(H+u+v+r)-g(H+u)-g(H+v)+g(H) \nonumber\\
+  ={}&\underbrace{g(H+u+v+r)-g(H+u+v)}_{\text{transmission of the attention interaction}} \nonumber\\
+ &+\underbrace{g(H+u+v)-g(H+u)-g(H+v)+g(H)}_{\text{interaction in the remaining layers}} .\label{eq:suffix}
+\end{align}
+For two edits to values alone, \(r=0\) in this setup and all mixed response is produced by the continuation. With one routing edit and two value edits, the head's third-order difference also vanishes, since each of the two value changes is multiplied by the same route and the values add. A nonzero third-order difference after this cut therefore diagnoses joint dependence generated in the remaining layers. A local linear prediction for the pair is \(Dg(H)r\). If \(g\) is twice differentiable with Hessian norm bounded by \(M\) on the convex hull of the states in~\eqref{eq:suffix}, integration gives
+\[
+ |I-Dg(H)r|
+ \le M\left(\|u\|\|v\|+\bigl(\|u+v\|+\tfrac12\|r\|\bigr)\|r\|\right).
+\]
+Integrate the second difference over the rectangle with sides \(u,v\) to bound its absolute value by \(M\|u\|\|v\|\). For the first difference integrate \(Dg(H+u+v+tr)\) against \(r\) for \(0\le t\le1\), and use the Hessian bound relative to \(H\). The continuation term can have the same order in edit size as the head interaction. Linear attribution diagrams use a frozen routing and normalization to define a local linear model. Equation~\eqref{eq:suffix} gives an observable distinction when that model is compared with the active continuation. \cite{tracing,vaidyanathan}
+
+\section{Released quote-completion experiment}
+
+We used the released \file{csp\_yolo1} checkpoint (159.52 million stored parameters) and all 32 prompts in the public 64-node \file{single\_double\_quote} visualization artifact. Its mask selects layer 10, head 82, key channel 657 and value channel 663, using zero-based indices. We changed the five nonzero incoming weights of the selected key and the three of the selected value, scaling each edited weight by \(1-f\) for \(f=0.25,0.5,1\). The unchanged prefix supplies the same input to the attention block. After the intervention we run the feedforward block of layer 10, layer 11, and the final normalization and readout. Our outcome is the next-token logit of the bare double quote (token 1) minus that of the bare single quote (token 6). The study uses the published mask to select a site and intervenes on the released checkpoint. \cite{sparsetrans}
+
+For each of the 15 key--value pairs and each prompt, we obtained its finite mixed response by directly editing the weights and evaluating the original attention block and continuation. A separate implementation builds the joint attention residual from the one-edit factors in~\eqref{eq:head}; its largest absolute coordinate discrepancy over the full sweep was \(3.0\times10^{-7}\). The baseline scalar readout matched a forward pass through the original model to \(1.5\times10^{-6}\) logit. Per prompt and fraction we also tested the two strongest value weights together and each of the five key edits joined with those same two value edits.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Weight removed & \multicolumn{4}{c}{Key--value pairs} & Value pairs\\
+\cmidrule(lr){2-5}
+\(f\) & Observed RMS & Linear relative error & Suffix RMS & Hits / kept & Median \(\lvert I\rvert\)\\
+\midrule
+25\% & 0.00417 & 8.51\% & 0.00044 & 23 / 24 & 0.00261\\
+50\% & 0.01872 & 7.18\% & 0.00216 & 93 / 96 & 0.01013\\
+100\% & 0.09615 & 4.59\% & 0.01331 & 194 / 204 & 0.04459\\
+\bottomrule
+\end{tabular}
+\caption{The pair experiment at three ablation levels. Suffix RMS is for the second term of~\eqref{eq:suffix}. Relative error divides the RMS prediction error by observed RMS. For the exploratory screen, a prediction is kept when its magnitude is at least \(0.01\) logit, and a hit meets the same threshold in the direct measurement. Each row has 480 key--value observations and 32 value controls.}
+\label{tab:quote}
+\end{table}
+
+Over the \(1{,}440\) key--value observations, the linearized prediction \(Dg(H)r\) finds all 310 interactions with magnitude at least \(0.01\) logit and gets their signs right, while keeping 324. The suffix interaction and changes in transmission can partially offset one another. For the largest absolute pair effect at full removal (prompt 23, key column 898 and value column 460), the head transmission is \(-0.85449\) and the suffix term is \(+0.07651\), yielding \(-0.77798\). The linearized prediction there is \(-0.77195\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.79cm,font=\small]
+\foreach \level/\power in {0/-5,1/-4,2/-3,3/-2,4/-1} {
+  \draw[faint] (0,\level) -- (6,\level);
+  \node[anchor=east] at (-0.1,\level) {\(10^{\power}\)};
+}
+\draw[ink] (0,4.16) -- (0,0) -- (6,0);
+\node[rotate=90] at (-1.15,2.08) {RMS (logit)};
+\node[below] at (0.65,0) {25\%};
+\node[below] at (3,0) {50\%};
+\node[below] at (5.35,0) {100\%};
+\node[below] at (3,-0.53) {Share of each weight removed};
+\draw[teal,thick] (0.65,2.620) -- (3,3.272) -- (5.35,3.983);
+\draw[rust,thick,dashed] (0.65,2.557) -- (3,3.171) -- (5.35,3.790);
+\draw[ink,thick,dotted] (0.65,0.860) -- (3,1.832) -- (5.35,2.867);
+\foreach \x/\y in {0.65/2.620,3/3.272,5.35/3.983}
+ \fill[teal] (\x,\y) circle (1.65pt);
+\foreach \x/\y in {0.65/2.557,3/3.171,5.35/3.790}
+ \draw[rust,fill=white] (\x,\y) circle (1.15pt);
+\foreach \x/\y in {0.65/0.860,3/1.832,5.35/2.867}
+ \fill[ink] (\x,\y) circle (1.45pt);
+\draw[teal,thick] (6.45,3.22) -- (7.05,3.22);
+\node[anchor=west] at (7.15,3.22) {Key--value pair};
+\draw[rust,thick,dashed] (6.45,2.47) -- (7.05,2.47);
+\node[anchor=west] at (7.15,2.47) {Value--value pair};
+\draw[ink,thick,dotted] (6.45,1.72) -- (7.05,1.72);
+\node[anchor=west] at (7.15,1.72) {Key--value--value triple};
+\end{tikzpicture}
+\caption{Final logit interactions versus weight removal. The value pair and the triple have zero mixed term at the attention block by construction. Their measured effect comes from the continuation.}
+\label{fig:quote}
+\end{figure}
+
+At full removal, the value-only interaction reaches \(0.19848\) logit despite exact additivity of the two changes at the head. In the \(480\) triple observations, 14 exceed \(0.01\) logit in absolute value, all at full removal. The largest is \(0.04646\) in magnitude. The directly edited triple residuals agree with the head prediction that uses only terms of order at most two, with a maximum absolute coordinate error of \(3.6\times10^{-7}\). Thus even a locally exact pair description can lose measurable third-order information after composition with an active nonlinear suffix. These measurements cover one released circuit and one scalar readout, with repeated prompts across fractions. They give no estimate of out-of-sample screening error, model-wide circuit recovery, prediction accuracy, or wall-clock acceleration.
+
+\section{Verification and scope}
+
+Lean 4 proves the alternating-difference chain formula for the edit recurrence, reconstruction from singletons and pairs, the product identity for splitting at a visible edit, and the counterexample with a silent middle edit. It also proves the routing-by-value factorization, the attention rank bound by the number of positions, the vanishing third difference at the head and the exact split of the output response. The manuscript derives the recurrence from an affine network and proves the shortest-path, vector-span, sharp measurement-order, refined rank, and curvature statements. The Transformer experiment measures the continuation with its nonlinearities active.
+
+The rational verifier enumerates the subsets of small directed graphs, computes the full graph response in each case, and checks the chain products and reconstruction at different magnitudes. The exact checks and Lean theorem audit run in CI. The numerical OpenAI model run uses the separately downloaded public checkpoint and sample artifact. Commands and raw measurements are linked with the source. \artifact{neural-circuits}.
+
+\begingroup
+\small
+\begin{thebibliography}{11}
+\setlength{\itemsep}{0pt}
+\bibitem{gonon} A. Gonon, N. Brisebarre, E. Riccietti, and R. Gribonval. A path-norm toolkit for modern networks. \emph{ICLR}, 2024. \href{https://openreview.net/pdf?id=hiHZVUIYik}{Paper}.
+\bibitem{sparseedits} C. C. Hsu and GPT-6.2 Sol. Affine realizations under sparse conductance edits. \href{https://github.com/easyvibecoding/math/blob/1755b17869a9bb8bcb5ee63207cbe67520a94dd7/research/path-solve/sparse-edits.pdf}{Companion manuscript}.
+\bibitem{coax} Z. Gong et al. Conditional co-ablation. Recovering self-repair backups in transformer circuits. 2026. \href{https://arxiv.org/html/2607.01940v3}{arXiv:2607.01940}, Section 2.2.
+\bibitem{vaidyanathan} S. Vaidyanathan, D. Arbour, A. Mueller, S. Niekum, and D. Jensen. The curse of multiple mediators. Hidden interaction effects in activation patching. 2026. \href{https://arxiv.org/abs/2606.27510}{arXiv:2606.27510}.
+\bibitem{labels} P. Zhang, L. Tang, W. Zhao, J.-Y. Cai, and A. Li. Approximation and hardness results for label cut and related problems. \href{https://pages.cs.wisc.edu/~jyc/papers/label-cut.pdf}{Author manuscript}.
+\bibitem{transformer} N. Elhage et al. A mathematical framework for transformer circuits. 2021. \href{https://transformer-circuits.pub/2021/framework/index.html}{Paper}.
+\bibitem{sparsetrans} L. Gao, A. Rajaram, J. Coxon, S. V. Govande, B. Baker, and D. Mossing. Weight-sparse transformers have interpretable circuits. 2025. \href{https://cdn.openai.com/pdf/41df8f28-d4ef-43e9-aed2-823f9393e470/circuit-sparsity-paper.pdf}{Paper} and \href{https://github.com/openai/circuit_sparsity}{release}.
+\bibitem{tracing} E. Ameisen et al. Circuit tracing. Revealing computational graphs in language models. 2025. \href{https://transformer-circuits.pub/2025/attribution-graphs/methods.html}{Paper}.
+\bibitem{edgepruning} A. Bhaskar, A. Wettig, D. Friedman, and D. Chen. Finding transformer circuits with edge pruning. \emph{NeurIPS}, 2024. \href{https://arxiv.org/abs/2406.16778}{arXiv:2406.16778}.
+\bibitem{completepaths} S. Liu, Y. Faragalla, S. Ganguli, and S. A. Baccus. Revealing pathway interactions in network computations with complete path contribution. 2026. \href{https://arxiv.org/html/2611.26101v1#S2.SS1}{arXiv:2611.26101}, Section 2.1.
+\end{thebibliography}
+\endgroup
+\end{document}

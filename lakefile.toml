@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "NeuralInterventions"]
 
 [[require]]
 name = "mathlib"
@@ -69,4 +69,9 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "SparseEditReduction"
 srcDir = "research/path-solve"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "NeuralInterventions"
+srcDir = "research/neural-circuits"
 leanOptions = { warningAsError = true }
