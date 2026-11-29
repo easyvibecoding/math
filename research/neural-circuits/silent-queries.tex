@@ -150,6 +150,8 @@ The implementation verified 13,872 response predictions on 84 signed DAGs, inclu
 
 Lean 4 checks the conditional singleton and pair identities, normalized recovery for arbitrary increments once the probes are available, and deterministic adaptive indistinguishability for the Boolean address family. The manuscript proves the graph realization, witness search, randomized lower bounds and finite-grid probability bound. The model assumes independent scalar occurrences in a fixed affine DAG, known order, and exact scalar reads. An application within a nonlinear network requires an affine region that contains the relevant queries. Small pivots affect numerical conditioning. \artifact{neural-circuits}.
 
+Keeping a constant coordinate and the emissions as state gives a read-once oblivious algebraic branching program of width at most \(n+1\). Each stage is affine in its own edit variable. Homogenizing the stages with one auxiliary variable per stage yields the set-multilinear representation used in Klivans and Shpilka's polynomial-time learning theorem with evaluation and equivalence queries. Our bounds count scalar evaluations and active edits simultaneously. \cite{klivans}
+
 \begingroup
 \small
 \begin{thebibliography}{5}
@@ -158,6 +160,7 @@ Lean 4 checks the conditional singleton and pair identities, normalized recovery
 \bibitem{first} C.\ C. Hsu and GPT-6.2 Sol. Pairwise recovery of joint edits in feedforward circuits. 2026. \href{https://github.com/easyvibecoding/math/blob/main/research/neural-circuits/paper.pdf}{Companion manuscript}.
 \bibitem{hwang} F.\ K. Hwang. A method for detecting all defective members in a population by group testing. \emph{JASA}, 1972. \href{https://doi.org/10.1080/01621459.1972.10481257}{Paper}.
 \bibitem{schwartz} J.\ T. Schwartz. Fast probabilistic algorithms for verification of polynomial identities. \emph{JACM}, 1980. \href{https://pages.cs.wisc.edu/~cs787-1/Schwartz1980.pdf}{Paper}.
+\bibitem{klivans} A. R. Klivans and A. Shpilka. Learning restricted models of arithmetic circuits. \emph{Theory of Computing}, 2, 185--206, 2006. \href{https://theoryofcomputing.org/articles/v002a010/}{Theorem 5.6}.
 \end{thebibliography}
 \endgroup
 \end{document}
