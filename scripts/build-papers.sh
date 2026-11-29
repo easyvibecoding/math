@@ -51,5 +51,6 @@ compile_paper "$repo/research/path-solve" sparse-edits.tex sparse-edits
 compile_paper "$repo/research/neural-circuits" paper.tex neural-interventions
 compile_paper "$repo/research/neural-circuits" shared-edits.tex shared-interventions
 compile_paper "$repo/research/neural-circuits" silent-queries.tex silent-interventions
+compile_paper "$repo/research/orthogonal-embeddability" paper.tex orthogonal-embeddability
 
 echo "PDFs written to $output"

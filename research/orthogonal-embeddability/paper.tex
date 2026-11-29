@@ -1,0 +1,101 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{\texorpdfstring{Three-Dimensional Orthogonal Embeddability\\Is \(\exists\mathbb R\)-Complete}{Three-Dimensional Orthogonal Embeddability Is Exists-R-Complete}}
+\newcommand{\PaperShortTitle}{Three-Dimensional Orthogonal Embeddability}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\geometry{top=20mm,bottom=18mm}
+\newcommand{\ER}{\ensuremath{\exists\mathbb R}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\paperheading
+\begin{papersummary}
+A graph has an orthogonal embedding in \(\R^3\) if its vertices can be assigned distinct real rays with orthogonal rays on every edge. We prove that recognition is \ER-complete, even for connected bipartite graphs without a four-cycle. The same hardness holds when every nonedge must be nonorthogonal. The reduction sends a simple rank-three matroid to its point--line incidence graph. Distinct point and line rays enforce the unspecified incidences because two distinct points have a unique joining line. A projective coordinate change separates the point rays from the line normals and removes orthogonality within each part. This addresses the embeddability problem cited in item CG-Open16 of the \ER\ compendium. Lean 4 checks the incidence and triple equivalences and the coordinate change.
+\end{papersummary}
+
+\section{The recognition problem}
+
+A ray throughout this paper is a one-dimensional linear subspace of \(\R^3\). Nonzero scalar multiples represent the same ray. An orthogonal embedding assigns distinct rays to distinct vertices and orthogonal rays to adjacent vertices. A faithful embedding in addition requires nonadjacent distinct vertices to have nonorthogonal rays. These definitions accord with Arends, Ouaknine and Wampler's use of a single unit representative for each direction. Schaefer, Cardinal and Miltzow cite their embeddability problem in item CG-Open16. \cite{aow,compendium}
+
+\begin{theorem}\label{thm:main}
+Recognizing graphs with a three-dimensional real orthogonal embedding is \ER-complete. This holds on connected bipartite graphs without a four-cycle. Requiring the embedding to be faithful gives the same complexity on the same graph class.
+\end{theorem}
+
+Membership follows by giving each vertex three real coordinates. Unit norms ensure nonzero vectors. Edge constraints are dot products equal to zero. Distinct rays are enforced by squared cross-product norms greater than zero. In the faithful version, impose a positive squared dot product on every pair of distinct nonadjacent vertices.
+
+\section{From matroid lines to an incidence graph}
+
+Kim, de Mesmay and Miltzow prove \ER-hardness for representability of rank-three matroids over the reals. We use valid matroids given by their explicit lists of bases. It suffices to use simple matroids. A loop lies in no basis. Two distinct nonloops are parallel exactly when they occur together in no basis. Delete the loops and keep one representative per parallel class. The original matroid is representable exactly when the simplification is representable, by reinserting zero vectors and parallel copies. Rank remains three and the simplification can be computed from the basis list. \cite{matroid}
+
+The elements of a simple rank-three matroid form a set \(P\) of points. For distinct \(p,q\in P\) put
+\[
+ L_{pq}=\{p,q\}\cup\{r\in P\setminus\{p,q\}:\{p,q,r\}\text{ is dependent}\}.
+\]
+These are the rank-two flats. Deduplicate these sets to get a line set \(\mathcal L\). Every pair of points belongs to a unique line. Define \(G_M\) with vertex parts \(P,\mathcal L\) and an edge \(pL\) exactly when \(p\in L\). Every line has at least two points and two different lines have at most one point in common. Thus \(G_M\) is connected and has no four-cycle. The line set is computable in polynomial time. Its size is at most \(\binom{|P|}{2}\), and the number of edges is at most \(2\binom{|P|}{2}\) since \(|L|\le 2\binom{|L|}{2}\) and each point pair contributes to exactly one of the latter terms. Dobler et al.\ use the same rank-two flat sets in a reduction to hypergraph line representations. \cite{hypergraphs}
+
+\subsection{Recovering a matroid from a graph embedding}
+
+In an orthogonal embedding of \(G_M\), read a point vertex as a point ray and a line vertex as the normal to a projective line. An edge gives incidence. Suppose \(p\notin L\) in the matroid and \(p\) nevertheless lies on the geometric line for \(L\). Choose any \(q\in L\). The line vertex \(L_{pq}\) is distinct from \(L\). Their two line normals would both be orthogonal to the distinct point rays \(p,q\). The orthogonal complement of the span of those two points is one-dimensional, so the normals would represent the same ray. Injectivity rules this out.
+
+Consequently every point--line incidence is exact. Since the geometric line through distinct point rays \(p,q\) is the one for \(L_{pq}\), the matroid triples are precisely the collinear triples. The points are nonzero and pairwise nonparallel, so this recovers independence on every subset of size at most three and therefore represents the matroid.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,point/.style={circle,draw=teal,fill=softteal,minimum size=8mm},
+  line/.style={rounded corners=2pt,draw=ink,minimum width=13mm,minimum height=8mm}]
+\node[point] (p) at (0,0) {\(p\)};
+\node[point] (q) at (3.2,0) {\(q\)};
+\node[line] (m) at (0,-1.3) {\(L_{pq}\)};
+\node[line] (l) at (3.2,-1.3) {\(L\)};
+\draw[black] (p)--(m) (m)--(q) (q)--(l);
+\draw[dashed,rust] (p)--(l);
+\node[align=left,anchor=west] at (3.9,-0.65) {The dashed incidence would give two\\different lines through the same two points.};
+\end{tikzpicture}
+\caption{Injectivity rules out an unintended incidence even though the graph only prescribes orthogonality on edges.}
+\end{figure}
+
+\subsection{Producing a faithful graph embedding}
+
+Start with a real representation of the simplified matroid. Use its point vectors \(p\) and, for each rank-two flat, take a nonzero normal \(n\) to its plane through the origin. Each family is injective on rays and the point--line dot products encode exactly the required incidences. It remains to separate the two families on rays and to prevent orthogonal pairs within either family.
+
+Choose nonzero perpendicular vectors \(u,v\) so that \(v^\top p\ne0\) for every point and \(u^\top n\ne0\) for every normal. For example, use \(u=(1,t,t^2)\) and \(v=(-t-t^4,1,t^2)\). These vectors are perpendicular for every real \(t\). Each constraint on \(t\) excludes the roots of a nonzero polynomial since the point or normal vector is nonzero. There are finitely many such polynomials.
+
+For a real parameter \(s\), send points and normals to
+\[
+ p'=p+s(v^\top p)u,\qquad
+ n'=n-s(u^\top n)v .
+\]
+The two maps are \(T_s=I+suv^\top\) and \(T_s^{-\top}=I-svu^\top\), since \(u^\top v=0\). Thus \(p'^\top n'=p^\top n\) and each map preserves distinct rays within its family. For a point--normal pair, consider
+\[
+ (u^\top p')(v^\top n')-(v^\top p')(u^\top n').
+\]
+Its coefficient of \(s^2\) is \(- (v^\top p)(u^\top n)\|u\|^2\|v\|^2\), which is nonzero. Choose \(s\) away from its finitely many zeros for every cross pair. This separates all point rays from all normals. For two point vectors the leading coefficient of their translated dot product is \((v^\top p_i)(v^\top p_j)\|u\|^2\); for two normals it is \((u^\top n_i)(u^\top n_j)\|v\|^2\). These coefficients are nonzero too. Avoiding those finitely many zeros makes the representation faithful. This completes the reduction and the proof of Theorem~\ref{thm:main}.
+
+\section{The conventions in CG-Open16}
+
+The compendium asks for distinct vectors and cites the graph embeddability problem of Arends, Ouaknine and Wampler. Their use of directions is substantive. For example, a four-cycle can assign one direction to each side of its bipartition when repetition is allowed. An injective assignment is impossible because one pair of opposite vertices would then give two distinct line normals through the other pair of point rays. Theorem~\ref{thm:main} applies to the direction convention of the cited problem. \cite[Section 2]{aow}
+
+If distinct vectors means distinct coordinate triples of arbitrary length, with nonzero vectors required, that convention is equivalent to ordinary three-dimensional orthogonality with repeated rays allowed. Normalize any weak representation and rescale its vertices to distinct positive lengths. Conversely, ignore the length labels. The grounded-star companion paper gives a separate hardness proof for that weak problem. With zero vectors allowed in the distinct-coordinate convention, take two disjoint copies of the weak input graph. At most one vertex receives zero, so one copy has a nonzero weak representation. A positive-length rescaling of both copies proves the converse. \cite{sparse}
+
+The weak orthogonality dimension has earlier NP-hardness, low-rank positive semidefinite completion and kernelization results. Dawar and Shah study satisfiability with orthogonal assignments that may identify vertices. The present reduction starts with existing rank-three matroid hardness and the point--line construction. Injectivity recovers all unspecified point--line incidences, and the coordinate change extends the embedding to the faithful case. Siddique and Mian formalize certificates for individual nonembeddability instances. \cite{peeters,completion,haviv,dawar,siddique}
+
+\section{Formal verification}
+
+The Lean 4 statement \file{embeddability\_iff\_triple\_realization} proves both directions for finite point--line systems in which every pair of distinct points determines a unique line and every line has at least two points. It checks that the graph enforces all incidences and that the triple determinant vanishes exactly on collinear triples. The statement \file{incidence\_gives\_faithful\_embedding} checks the finite polynomial avoidance and the projective coordinate change. The reduction from the published hardness theorem for matroids, the input size bound, and membership in \ER\ are given in the manuscript. \artifact{orthogonal-embeddability}.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{0pt}
+\bibitem{aow} F. Arends, J. Ouaknine, and C. W. Wampler. On searching for small Kochen--Specker vector systems. \emph{WG}, 2011. \href{https://people.mpi-sws.org/~joel/publications/ks11.pdf}{Section 2}.
+\bibitem{compendium} M. Schaefer, J. Cardinal, and T. Miltzow. The existential theory of the reals as a complexity class. A compendium. \emph{Courses in Discrete and Computational Geometry}, 2026. \href{https://arxiv.org/html/2407.18006v1}{Preprint, item CG-Open16}.
+\bibitem{matroid} E. J. Kim, A. de Mesmay, and T. Miltzow. Representing matroids over the reals is \ER-complete. \emph{DMTCS} 26(2), 2024. \href{https://dmtcs.episciences.org/en/articles/10810}{Article}.
+\bibitem{hypergraphs} A. Dobler et al. Representing hypergraphs by point--line incidences. \emph{EuroCG}, 2024. \href{https://eurocg2024.math.uoi.gr/data/uploads/paper_39.pdf}{Section 6}.
+\bibitem{sparse} C. C. Hsu and GPT-6.2 Sol. Affine realizations under sparse conductance edits. 2026. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/sparse-edits.pdf}{Section 5}.
+\bibitem{peeters} R. Peeters. Orthogonal representations over finite fields and the chromatic number of graphs. \emph{Combinatorica} 16(3), 1996. \href{https://doi.org/10.1007/BF01261326}{Article}.
+\bibitem{completion} M. Eisenberg-Nagy, M. Laurent, and A. Varvitsiotis. Complexity of positive semidefinite matrix completion with a rank constraint. 2012. \href{https://arxiv.org/abs/1203.6602}{Theorem 3.1}.
+\bibitem{haviv} I. Haviv and D. Rabinovich. Kernelization for orthogonality dimension. \emph{IPEC}, 2024. \href{https://doi.org/10.4230/LIPIcs.IPEC.2024.8}{Article}.
+\bibitem{dawar} A. Dawar and N. Shah. Complexity of satisfiability in Kochen--Specker partial Boolean algebras. \emph{LICS}, 2026. \href{https://doi.org/10.4230/LIPIcs.LICS.2026.37}{Article}.
+\bibitem{siddique} S. Siddique and I. Mian. Machine-checked certificates for the geometric half of the minimum Kochen--Specker bound. 2026. \href{https://arxiv.org/abs/2607.26413}{Preprint}.
+\end{thebibliography}
+\endgroup
+\end{document}
