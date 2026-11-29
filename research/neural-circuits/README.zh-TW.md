@@ -4,7 +4,7 @@
 
 Chia Chuan Hsu 許嘉銓、GPT-6.2 Sol · 2026 年 11 月 30 日
 
-[論文 PDF](paper.pdf) · [Lean 4](NeuralInterventions.lean) · [模型原始測量](quote-results.json)
+[論文 PDF](paper.pdf) · [Lean 4](NeuralInterventions.lean) · [原任務 token 的測量資料](quote-closing-results.json)
 
 在固定的前饋計算圖中，兩個權重可能要一起改動，才看得到它們的聯合效應。先前的稀疏電導研究以無向互動圖處理類似問題。這次改用有向圖，把原始計算中沿各條路徑傳遞的影響合併，求出哪些獨立改動能互相影響，以及要改幾次才傳得到輸出。[稀疏電導論文](../path-solve/sparse-edits.pdf)
 
@@ -18,16 +18,16 @@ Lean 核驗遞迴中的鏈乘積、配對重建、在可觀測改動處拆鏈，
 
 ## 公開 Transformer 實驗
 
-用 OpenAI 公開的 64 節點引號電路遮罩定位第 10 層、第 82 頭，索引從 0 開始。實驗逐組修改原始權重，在全部 32 筆公開提示上量測最終雙引號與單引號的 logit 差。[OpenAI 權重稀疏 Transformer](https://github.com/openai/circuit_sparsity/tree/dbf1fe0d27b76c19e10d2a715f28c2e5da535e08)
+用 OpenAI 公開的 64 節點引號電路遮罩定位第 10 層、第 82 頭，索引從 0 開始。實驗逐組修改原始權重，在全部 32 筆公開提示上量測原任務的兩個結尾 token `")` 與 `')` 的 logit 差。[OpenAI 論文與任務定義](https://cdn.openai.com/pdf/41df8f28-d4ef-43e9-aed2-823f9393e470/circuit-sparsity-paper.pdf) · [公開模型](https://github.com/openai/circuit_sparsity/tree/dbf1fe0d27b76c19e10d2a715f28c2e5da535e08)
 
 | 結果 | 實測 |
 |---|---|
-| 鍵與值配對 | 25%、50%、100% 三種移除強度共 1,440 次。完全歸零時，線性預測誤差是實測 RMS 的 4.59%。 |
-| 鍵與值配對的探索性篩選 | 以 0.01 logit 為門檻，保留 324 次，涵蓋實測達門檻的 310 次，符號全對。 |
-| 值與值配對 | 96 次對照。頭內交互作用為零，最終交互作用最高達 0.19848 logit。 |
-| 一鍵加兩值 | 480 次測試。頭內三階項皆為零，最終仍有 14 次超過 0.01 logit，最大幅度 0.04646。 |
+| 鍵與值配對 | 25%、50%、100% 三種移除強度共 1,440 次。完全歸零時，線性預測誤差是實測 RMS 的 4.46%。 |
+| 鍵與值配對的探索性篩選 | 以 0.01 logit 為門檻，保留 373 次，涵蓋實測達門檻 360 次中的 355 次。360 次的符號全對。 |
+| 值與值配對 | 96 次對照。頭內交互作用為零，最終交互作用最高達 0.21309 logit。 |
+| 一鍵加兩值 | 480 次測試。頭內三階項皆為零，最終仍有 18 次超過 0.01 logit，最大幅度 0.05178。 |
 
-實測涵蓋一個電路與一種輸出讀值，篩選是在同一批用於探索的公開提示上評估。
+用裸引號 token 量測同一組改動時，值配對與三階項最大幅度也分別達到 0.19848 與 0.04646 logit。實測涵蓋一個電路，篩選是在同一批用於探索的公開提示上評估。[裸引號測量資料](quote-results.json)
 
 ## 重現
 
@@ -39,4 +39,4 @@ python3 -B research/neural-circuits/verify_neural_interventions.py \
   | diff -u research/neural-circuits/verification.json -
 ```
 
-完整模型實驗可在 Ubuntu 24.04、WSL 2 或 Apple Silicon macOS 的 Python 3.12 重跑。公開權重約 642 MB。已發布的數據使用 arm64 macOS 的 CPU、PyTorch 2.7.1、四個執行緒，每批四筆。重跑後可將每個強度的 `summary` 和記錄數據對照，浮點尾數可能隨平台而異。[下載與執行指令](README.md#reproduce) · [記錄數據](quote-results.json)
+完整模型實驗可在 Ubuntu 24.04、WSL 2 或 Apple Silicon macOS 的 Python 3.12 重跑。公開權重約 642 MB。已發布的數據使用 arm64 macOS 的 CPU、PyTorch 2.7.1、四個執行緒，每批四筆。重跑後可將每個讀值及強度的 `summary` 和記錄數據對照，浮點尾數可能隨平台而異。[下載與執行指令](README.md#reproduce) · [原任務 token 的測量資料](quote-closing-results.json) · [裸引號測量資料](quote-results.json)

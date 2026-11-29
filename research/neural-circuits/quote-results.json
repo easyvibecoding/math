@@ -20,7 +20,12 @@
         "batch": 4,
         "seed": 170041,
         "ablation_fraction": 0.25,
-        "elapsed_seconds": 23.36500679096207
+        "elapsed_seconds": 23.36500679096207,
+        "readout": "bare",
+        "readout_text": {
+          "single": "'",
+          "double": "\""
+        }
       },
       "keys": [
         {
@@ -7788,7 +7793,12 @@
         "batch": 4,
         "seed": 170041,
         "ablation_fraction": 0.5,
-        "elapsed_seconds": 26.287653957959265
+        "elapsed_seconds": 26.287653957959265,
+        "readout": "bare",
+        "readout_text": {
+          "single": "'",
+          "double": "\""
+        }
       },
       "keys": [
         {
@@ -15556,7 +15566,12 @@
         "batch": 4,
         "seed": 170041,
         "ablation_fraction": 1.0,
-        "elapsed_seconds": 26.49903029180132
+        "elapsed_seconds": 26.49903029180132,
+        "readout": "bare",
+        "readout_text": {
+          "single": "'",
+          "double": "\""
+        }
       },
       "keys": [
         {

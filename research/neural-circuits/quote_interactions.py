@@ -20,6 +20,7 @@ VALUE_CHANNEL = 663
 UPSTREAM = "dbf1fe0d27b76c19e10d2a715f28c2e5da535e08"
 BASE = "https://openaipublic.blob.core.windows.net/circuit-sparsity"
 SAMPLES = f"{BASE}/viz/csp_yolo1/single_double_quote/prune_v2/64/viz_data.pt"
+READOUTS = {"closing": ("')", '")'), "bare": ("'", '"')}
 
 
 @dataclass(frozen=True)
@@ -52,7 +53,9 @@ def load_prompts(args):
 
     os.environ["TINYPYTHON_TOK_DIR"] = str(args.tokenizer.resolve())
     encoding = Encoding(**tinypython_2k())
-    single, double = (encoding.encode(character)[0] for character in ("'", '"'))
+    single, double = (encoding.encode(text) for text in READOUTS[args.readout])
+    if len(single) != 1 or len(double) != 1:
+        raise ValueError("Each quote completion must be one token")
     data = torch.load(args.samples, map_location="cpu", weights_only=True)
     tokens, activations = data["importances"]["task_samples"]
     if list(activations[f"{LAYER}.attn.k"]) != [KEY_CHANNEL]:
@@ -60,7 +63,7 @@ def load_prompts(args):
     if list(activations[f"{LAYER}.attn.v"]) != [VALUE_CHANNEL]:
         raise ValueError("The released sample artifact does not select the expected value")
     prefixes = [row[: int((row != 0).nonzero()[-1]) + 1] for row in tokens[: args.prompts]]
-    return prefixes, single, double
+    return prefixes, single[0], double[0]
 
 
 def strongest_edges(weight, row, count):
@@ -294,6 +297,7 @@ def experiment(args):
             "upstream_source_commit": UPSTREAM, "samples": SAMPLES,
             "config": model.config.tokenizer_name, "layer": LAYER, "head": HEAD,
             "key_channel": KEY_CHANNEL, "value_channel": VALUE_CHANNEL,
+            "readout": args.readout, "readout_text": dict(zip(("single", "double"), READOUTS[args.readout])),
             "single_quote_token": single, "double_quote_token": double,
             "torch": torch.__version__, "environment": platform.platform(),
             "processor": platform.processor(), "threads": args.threads, "batch": args.batch,
@@ -322,6 +326,7 @@ def main():
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--fraction", type=float, default=1.0)
+    parser.add_argument("--readout", choices=READOUTS, default="closing")
     args = parser.parse_args()
     if min(args.key_edits, args.prompts, args.batch, args.threads) < 1 or args.value_edits < 2:
         parser.error("Use positive counts and at least two value edits")

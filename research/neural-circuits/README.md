@@ -4,7 +4,7 @@ English · [繁體中文](README.zh-TW.md)
 
 Chia Chuan Hsu (許嘉銓) and GPT-6.2 Sol · November 30, 2026
 
-[Paper (PDF)](paper.pdf) · [Lean 4](NeuralInterventions.lean) · [Raw model measurements](quote-results.json)
+[Paper (PDF)](paper.pdf) · [Lean 4](NeuralInterventions.lean) · [Closing-token measurements](quote-closing-results.json)
 
 In a fixed affine feedforward graph, editing two weights can have a joint effect that is invisible when either weight is changed alone. The sparse conductance study uses an undirected interaction graph for a related problem. Here a directed graph of baseline transfer gains determines which independent edge edits can interact and how many are needed to affect the output. [Sparse conductance study](../path-solve/sparse-edits.pdf)
 
@@ -18,16 +18,16 @@ Lean checks the recurrence-level chain identity, pair recovery, splitting a chai
 
 ## Released Transformer experiment
 
-We selected layer 10, head 82 using the public 64-node quote circuit mask for OpenAI's weight-sparse Transformer. We edited the actual checkpoint weights and measured the final double-quote minus single-quote logit over all 32 released prompts. [OpenAI release](https://github.com/openai/circuit_sparsity/tree/dbf1fe0d27b76c19e10d2a715f28c2e5da535e08)
+We selected layer 10, head 82 using the public 64-node quote circuit mask for OpenAI's weight-sparse Transformer. We edited the actual checkpoint weights over all 32 released prompts and measured the logit difference between the task's two closing tokens, `")` and `')`. [OpenAI paper and task definitions](https://cdn.openai.com/pdf/41df8f28-d4ef-43e9-aed2-823f9393e470/circuit-sparsity-paper.pdf) · [OpenAI release](https://github.com/openai/circuit_sparsity/tree/dbf1fe0d27b76c19e10d2a715f28c2e5da535e08)
 
 | Result | Measurement |
 |---|---|
-| Key–value pairs | 1,440 tests across 25%, 50%, and 100% weight removal. Full-removal linear prediction error was 4.59% of the observed RMS. |
-| Exploratory key–value screen | Kept 324 of 1,440 tests at a 0.01-logit threshold, including all 310 measured effects at or above the threshold with the correct sign. |
-| Value-only pairs | 96 controls. The largest final interaction was 0.19848 logit despite a zero interaction at the head. |
-| One key plus two values | 480 tests. Fourteen final third-order effects exceeded 0.01 logit, with a maximum magnitude of 0.04646. All corresponding head terms are zero. |
+| Key–value pairs | 1,440 tests across 25%, 50%, and 100% weight removal. Full-removal linear prediction error was 4.46% of the observed RMS. |
+| Exploratory key–value screen | Kept 373 of 1,440 tests at a 0.01-logit threshold, capturing 355 of the 360 measured effects at or above the threshold. All 360 signs were predicted correctly. |
+| Value-only pairs | 96 controls. The largest final interaction was 0.21309 logit despite a zero interaction at the head. |
+| One key plus two values | 480 tests. Eighteen final third-order effects exceeded 0.01 logit, with a maximum magnitude of 0.05178. All corresponding head terms are zero. |
 
-These are measurements of one circuit and one readout. The screen was evaluated on the same released prompts used for exploration.
+The same interventions measured with bare quote tokens yielded maximum value-pair and triple interactions of 0.19848 and 0.04646 logit, respectively. The measurements cover one circuit and repeated prompts. The threshold evaluation is in-sample. [Bare-quote measurements](quote-results.json)
 
 ## Reproduce
 
@@ -67,12 +67,14 @@ else
 fi
 "$py" -m pip install tiktoken==0.9.0 blobfile==3.0.0
 
-for fraction in 0.25 0.5 1; do
-  PYTHONPATH="$work/upstream" "$py" -B research/neural-circuits/quote_interactions.py \
-    --checkpoint "$work/checkpoint" --tokenizer "$work/tokenizer" \
-    --samples "$work/quote-samples.pt" --fraction "$fraction" \
-    --output "$work/quote-$fraction.json"
+for readout in closing bare; do
+  for fraction in 0.25 0.5 1; do
+    PYTHONPATH="$work/upstream" "$py" -B research/neural-circuits/quote_interactions.py \
+      --checkpoint "$work/checkpoint" --tokenizer "$work/tokenizer" \
+      --samples "$work/quote-samples.pt" --readout "$readout" --fraction "$fraction" \
+      --output "$work/quote-$readout-$fraction.json"
+  done
 done
 ```
 
-Each output includes the prompts' indices, the changed weight coordinates, and every measured interaction. Compare its `summary` with the matching fraction in the recorded runs. Floating-point rounding can vary across Torch builds and CPU architectures. [Recorded runs](quote-results.json)
+Each output includes the prompts' indices, the changed weight coordinates, and every measured interaction. Compare its `summary` with the matching readout and fraction in the recorded runs. Floating-point rounding can vary across Torch builds and CPU architectures. [Closing-token measurements](quote-closing-results.json) · [Bare-quote measurements](quote-results.json)
