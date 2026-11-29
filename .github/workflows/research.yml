@@ -45,8 +45,33 @@ jobs:
           persist-credentials: false
       - run: bash scripts/check-sudoku.sh
 
+  patch-solves:
+    name: Selected voltage correctness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends libsuitesparse-dev
+          python -m pip install -r research/path-solve/requirements.txt
+      - name: Check shared-scale patches and AMPS
+        run: |
+          library="$(bash research/path-solve/build-native.sh scenario /usr "$RUNNER_TEMP/patches")"
+          python -B research/path-solve/verify_template_patches.py --library "$library"
+          python -B research/path-solve/render_amps_report.py | diff -u research/path-solve/shared-scale-results.tex -
+
   papers:
-    name: Build six PDFs
+    name: Build research PDFs
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

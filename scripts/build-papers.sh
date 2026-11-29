@@ -46,5 +46,6 @@ compile_paper "$repo/research/path-solve" branching-patches.tex branching-patche
 compile_paper "$repo/research/graph-counting" planar-counting.tex planar-counting
 compile_paper "$repo/research/path-solve" note.tex path-solve
 compile_paper "$repo/research/path-solve" hybrid-patches.tex hybrid-patches
+compile_paper "$repo/research/path-solve" shared-scale-patches.tex shared-scale-patches
 
 echo "PDFs written to $output"

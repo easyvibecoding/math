@@ -112,6 +112,26 @@ The native router adjusts mismatch and eligibility counts using the request's wr
 
 Use `--compare-native` with the screening command above to reproduce the comparison.
 
+## Exact conductance sweeps and AMPS
+
+[Paper (PDF)](shared-scale-patches.pdf) · [Lean 4](PatchTemplates.lean) · [Solver](template_patches.py) · [AMPS variants](amps_baselines.py) · [Timing run 1](amps-run-117031.json) · [Timing run 2](amps-run-117089.json) · [Rational checks](template-verification.json)
+
+Even a single voltage observation can require an affine solver of the full edit rank. The manuscript determines the exact minimum order for independently adjustable conductances from the connected components of the baseline Green matrix on edits. A component contributes its edit rank when it couples to both inputs and outputs. The proof also gives a finite set of shortest-path voltage witnesses. Lean 4 checks the path certificates, the inactive-component rule, the affine determinant degree bound, and exact reconstruction of the shared-scale solver. The manuscript proves the remaining denominator and minimum-order arguments.
+
+For a sweep with one multiplier on 512 edges, diagonalize the condensed patch once and solve only on the individual overrides per query. On the IBM PG2 resistor topology, the median is 7.04–7.47× faster with no overrides and 2.93–2.99× faster with four against the fastest of eight baselines. All AMPS variants use partial triangular columns or a prepared Green cache and return the same selected voltages. At 64 overrides, refactorization wins. On PG1 it wins from four overrides, and independent edits favor conventional baselines on both topologies. The edits and currents are generated.
+
+From this directory, use the scenario library and IBM netlists prepared above.
+
+```sh
+python -B verify_template_patches.py --library "$scenario_library"
+for seed in 117031 117089; do
+  python -B benchmark_amps.py --seed "$seed" --library "$scenario_library" \
+    --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
+    > "$native_build/amps-$seed.json"
+done
+python -B render_amps_report.py | diff -u shared-scale-results.tex -
+```
+
 ## Original road networks and selected CHOLMOD solves
 
 Each query specifies 32 inputs and reads 64 vertices. Belgium, the Netherlands, and Luxembourg use their original topology and the same ground conductance at every vertex. CHOLMOD runs triangular solves with a sparse right-hand side and specified output vertices. MUMPS was tested separately for sparse right-hand sides and selected inverse entries. The table shows first-run median query times in milliseconds on a single Apple M2 thread.

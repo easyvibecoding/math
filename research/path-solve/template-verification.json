@@ -1,0 +1,29 @@
+{
+  "exact_chain_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "seed": 117027,
+  "rational_cases": 112,
+  "max_scaled_error": {
+    "template": 9.543060786043611e-13,
+    "partial-direct": 3.0931299884928027e-12,
+    "partial-gmres": 1.1671487116581293e-11,
+    "cached-direct": 2.9947255721707184e-12,
+    "cached-gmres": 3.889000232959461e-12
+  },
+  "routes": {
+    "template": 64,
+    "refactor": 48
+  }
+}

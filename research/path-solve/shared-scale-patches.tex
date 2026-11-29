@@ -1,0 +1,188 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{Exact Conductance Sweeps and Affine State Size}
+\newcommand{\PaperShortTitle}{Exact Conductance Sweeps}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\input{shared-scale-results.tex}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ran}{\operatorname{range}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\paperheading
+\begin{papersummary}
+A resistor network can send all voltage corrections into a low-dimensional output space even when an exact solver needs many internal variables. For independently adjustable rank-one edits, we determine the minimum order of an affine matrix pencil for any prescribed input and output ports. The order is the sum of edit ranks over the components that couple to both sets of ports in the baseline Green matrix. A separate rank theorem gives finite voltage witnesses along shortest paths. For sweeps with a known shared conductance multiplier, a prepared eigensystem reduces each query to diagonal scaling and a solve indexed by the individual overrides. On the IBM PG2 resistor topology with 512 jointly scaled edges and four overrides, the median is \PGTwoFourSpeed{} times faster than the fastest of eight selected-output baselines. At 64 overrides, local refactorization wins. The experiments use generated edits and currents, and Lean 4 checks the shared-scale solver in exact arithmetic.
+\end{papersummary}
+
+\section{Voltage outputs and internal state}
+
+Consider a grounded resistor network with a symmetric positive definite reference \(K\). Each adjustable edge has an oriented incidence column \(b_i\). We first allow independent conductance changes \(z_i\), with \(z=0\) the reference and \(K(z)=K+\sum_i z_i b_i b_i^\top\). Effective conductances stay nonnegative in the circuit. Small positive changes are always admissible. A fixed exterior without edits or current sites may be eliminated before any query, and all equations below also apply to the resulting patch matrix. \cite{kron,branch}
+
+For injection and observation matrices \(I_P\) and \(O_P\), the family of observed voltages is \(O_P^\top K(z)^{-1} I_P\). The earlier branching-patch result bounds the span of the output corrections by the baseline transfer \(O_P^\top K^{-1}B\), with \(B\) the matrix of edit columns. This span can be one-dimensional as soon as there is a single observation. To determine how much state an exact affine solver needs, consider the whitened columns and the corresponding Gram matrix
+\[
+ w_i=K^{-1/2}b_i,\qquad
+ G_{ij}=w_i^\top w_j=b_i^\top K^{-1}b_j,\qquad
+ M(z)=1+\sum_i z_i w_iw_i^\top.
+\]
+Here \(1\) denotes the identity matrix. Discard zero columns. Join edits \(i,j\) when \(i\ne j\) and \(G_{ij}\ne0\). Throughout the theorems these are exact comparisons. The subspaces \(V_C=\Span\{w_i:i\in C\}\) of distinct connected components are orthogonal. Write \(r_C=\dim V_C\), and let \(H=K^{-1/2}I_P\) and \(Q=K^{-1/2}O_P\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}, x=1cm,
+  edit/.style={circle,draw=teal,fill=softteal,minimum size=8mm,inner sep=0pt},
+  port/.style={rounded corners=2pt,draw=ink,fill=faint,inner sep=4pt}]
+\node[port] (src) at (-1.75,0) {Source};
+\node[edit] (a) at (0,0) {\(i_0\)};
+\node[edit] (b) at (1.25,0) {\(i_1\)};
+\node[edit] (c) at (2.5,0) {\(i_2\)};
+\node[edit] (d) at (3.75,0) {\(i_3\)};
+\node[port] (obs) at (5.6,0) {Observation};
+\node[edit,draw=gray,fill=faint] (e) at (7.3,0) {\(j_0\)};
+\node[edit,draw=gray,fill=faint] (f) at (8.55,0) {\(j_1\)};
+\draw[ink,densely dashed] (src)--(a) (d)--(obs);
+\draw[teal,line width=.85pt] (a)--(b)--(c)--(d);
+\draw[gray] (e)--(f);
+\node[teal] at (1.875,-.72) {Component detected by both ports};
+\node[gray] at (7.92,-.72) {Invisible here};
+\end{tikzpicture}
+\caption{Solid edges show nonzero interactions between edit columns in the baseline inverse. A source at one end and an observation at the other can detect an entire component through mixed terms.}
+\label{fig:path}
+\end{figure}
+
+\begin{theorem}[A finite certificate for the voltage-correction space]\label{thm:span}
+Fix a whitened input \(h\). Let \(\mathcal C(h)\) be the components containing an edit \(i\) for which \(w_i^\top h\ne0\). As \(z\) ranges over nonnegative edits, the span of \(M(z)^{-1}h-h\) is \(\bigoplus_{C\in\mathcal C(h)}V_C\). For any fixed positive increment per edit, one prefix solve per reached edit suffices to witness this span.
+\end{theorem}
+\begin{proof}
+Outside the reached components, all updates are orthogonal to \(h\) and to every reached update column. Decompose the space into the orthogonal \(V_C\)'s and their common complement. The correction vanishes outside the reached components.
+
+For the reverse inclusion, use a multi-source breadth-first forest rooted at the edits that satisfy \(w_i^\top h\ne0\). Each root-to-vertex path is shortest from the root set and has no chord. Denote such a path by \(w_0,\ldots,w_\ell\), with positive increments \(a_j\). Put \(x_j=(1+\sum_{i<j}a_i w_iw_i^\top)^{-1}h\), so \(x_0=h\). Start with \(w_0^\top x_0\ne0\). If \(w_j^\top x_j\ne0\), then \(w_j^\top x_{j+1}\ne0\) by uniqueness of the prefix solve. Otherwise the last update would vanish in the equation for \(x_{j+1}\), forcing \(x_{j+1}=x_j\). The next edit is orthogonal to \(h\) and to the earlier \(w_i\) for \(i<j\). Taking its inner product with the equation for \(x_{j+1}\) gives
+\[
+ w_{j+1}^\top x_{j+1}
+ =-a_j(w_{j+1}^\top w_j)(w_j^\top x_{j+1})\ne0.
+\]
+The equation also expresses \(a_j(w_j^\top x_{j+1})w_j\) as \(h-x_{j+1}\) minus a combination of earlier columns. Induction brings \(w_j\) into the span of the prefix corrections. Reuse the prefixes along the forest and solve once for each vertex with all edits on its root path enabled, including that vertex.
+\end{proof}
+
+\section{The minimum order of an affine solve}
+
+An affine realization here means
+\[
+ F(z)=F_0+U^\top\Bigl(A_0+\sum_i z_i A_i\Bigr)^{-1}D,
+\]
+where the transfer matrices and feedthrough are fixed and the pencil of order \(q\) is regular. The realization must give the exact response on a nonempty open set of feasible assignments where its inverse exists. This permits nonsymmetric pencils. Define \(\mathcal C(H,Q)\) by requiring that both \(H\) and \(Q\) have nonzero projections on \(V_C\). The triggering columns for the source and observation may be different, as in Figure~\ref{fig:path}.
+
+\begin{theorem}[Minimum affine order for selected voltages]\label{thm:order}
+The minimum order of an affine realization of \(Q^\top M(z)^{-1}H\) is
+\[
+ d_*=\sum_{C\in\mathcal C(H,Q)}r_C.
+\]
+In particular, reading a single voltage can require an affine solve of order equal to the full edit rank.
+\end{theorem}
+\begin{proof}
+Choose an orthonormal basis of each \(V_C\). On the common orthogonal complement, \(M(z)\) acts as the identity. On \(V_C\), its entries depend affinely only on \(z_C\). If either projection of the input or output is zero, that block gives zero response. Keeping the other blocks and a constant term proves the upper bound.
+
+For the lower bound, let \(M_C(z_C)\) be the restriction on \(V_C\) and put \(p_C=\det M_C\). Sylvester's determinant identity gives \(p_C=\det(1+\operatorname{diag}(z_C)G_{CC})\). Expanding this determinant by principal minors shows it is multiaffine with constant term \(1\). The coefficients of \(z_i\) and \(z_i z_j\) are \(G_{ii}\) and \(G_{ii}G_{jj}-G_{ij}^2\). Therefore it uses every variable in \(C\). In any nontrivial factorization, the individual variable degrees force the factors to use disjoint nonempty variable sets. Normalize their constant terms to \(1\). For any pair \(i,j\) on opposite sides, the product would have coefficient \(G_{ii}G_{jj}\), forcing \(G_{ij}=0\). Connectivity excludes such a partition. The total degree is \(r_C\) because setting all \(z_i=t\) gives the determinant of the identity plus \(t\) times a positive definite matrix on \(V_C\).
+
+For a scalar transfer \(q^\top M_C^{-1}h\), its numerator over \(p_C\) is
+\(\det(M_C+h q^\top)-\det M_C\). Both determinants are multiaffine. The coefficient of any power \(z_i^j\) with \(j\ge2\) uses at least two proportional columns from the rank-one term and vanishes. A nonconstant scalar transfer with denominator \(p_C\) keeps this factor after cancellation. Indeed, a polynomial quotient of these two multiaffine polynomials would have degree zero in every variable in \(C\).
+
+If \(H\) and \(Q\) both have nonzero projections, choose one source \(h\) and one observation \(q\) with this property. Let \(i_0,\ldots,i_\ell\) be a shortest path from an index with \(w_i^\top h\ne0\) to one with \(q^\top w_i\ne0\) within \(C\). For length zero, the coefficient of \(z_{i_0}\) in the inverse expansion already detects the edit. For positive length, only the first vertex has a nonzero input coefficient and only the last vertex has a nonzero output coefficient along the path. The induced subgraph is a path. In the Neumann expansion at the origin, the square-free monomial of its \(\ell+1\) edit variables therefore has exactly one nonzero ordered term. Its coefficient is
+\[
+ (-1)^{\ell+1}(q^\top w_{i_\ell})
+   \left(\prod_{j=0}^{\ell-1} w_{i_{j+1}}^\top w_{i_j}\right)(w_{i_0}^\top h)\ne0.
+\]
+This is a nonconstant entry. Other components have pairwise coprime denominators using disjoint variables, so they cannot remove \(p_C\) from that entry. Thus the least common denominator of the response entries is the product over \(\mathcal C(H,Q)\). Equality on an open set gives equality of rational functions. Cramer's rule for the realization makes this product divide the pencil determinant. Its degree is \(d_*\) and the determinant of an order-\(q\) affine pencil has degree at most \(q\).
+\end{proof}
+
+For a path on \(m+1\) vertices, take unit shunts as \(K\) and each edge conductance as an independent \(z_i\). The Gram graph of the edit columns is itself a path with \(m\) vertices, and \(r_C=m\). Inject and observe at one end. The output space has dimension one and the required affine order is \(m\). With source and observation at opposite ends, the first nonzero mixed term contains all \(m\) variables, and the affine order remains \(m\).
+
+The factorization argument specializes Al Ahmadieh's correspondence for diagonal determinantal polynomials using variable reciprocals. The selected-port result adds the visibility of each factor and its contribution to affine order. Low-rank parameterizations of dynamical models have a substantial literature. Theorems~\ref{thm:span} and~\ref{thm:order} concern an exact static response with independently editable conductances. The degree bound is specific to the affine realization class. \cite{principal,beattie}
+
+\section{A prepared solver for a shared conductance scale}
+
+Suppose a registered set of \(m_s\) edges has base conductances \(g_i>0\) and each query scales all those edges by \(s\ge0\). A query may override individual absolute conductances on any registered edge, including edges in the scaled set. Write \(A(s)=A_0+sA_1\) on the condensed patch of order \(n\). The zero-scale reference \(A_0\) keeps the fixed exterior, shunts and all other nominal edges. It is SPD, and \(A_1=\sum_{\mathrm{scaled}}g_i b_i b_i^\top\) is positive semidefinite. Simultaneous diagonalization by congruence gives an invertible \(V\) and nonnegative \(\lambda\) with
+\[
+ V^\top A_0 V=1,\qquad V^\top A_1 V=\operatorname{diag}(\lambda),\qquad
+ R(s)=A(s)^{-1}=V D(s) V^\top,\quad D(s)_{jj}=\frac{1}{1+s\lambda_j}.
+\]
+Preparing \(V\) takes a dense eigensolve on the patch. The implementation stores the instrument rows of \(V\) and the edit rows \(b_i^\top V\). It stores all modes, including the constant modes of \(D(s)\).
+
+For each nonzero override difference \(\delta_i\) from the scaled reference, make the column \(u_i=\sqrt{|\delta_i|}b_i\) of \(L\). Let \(J=\operatorname{diag}(\operatorname{sign}\delta_i)\) on the \(k\) overrides. For current \(b\), solve
+\[
+ (J+L^\top R(s)L)c=L^\top R(s)b,\qquad
+ x=R(s)(b-Lc).
+\]
+The answer uses only the requested rows of \(V\). Indeed \(L^\top x=Jc\), so \(A(s)x+LJL^\top x=b\). If the revised matrix is invertible, the correction system is invertible as well. A vector in its kernel would give a homogeneous revised solution \(-R(s)Lc=0\), turning \(Jc=0\) and hence \(c=0\). Zero differences are omitted before assembling \(J\). The floating-point code refactors absolute weights upon a large downward relative subtraction on a positive target, a poorly scaled modal diagonal, or an unsafe solve. The fallback is a numerical guard. Lean checks the exact equations.
+
+Using \(p\) stored instrument rows and \(m\) registered override edges, the modal tables occupy \(O(n(m+p+1))\) scalars. A request with \(a\) source entries, \(t\) observations and \(k\) nonzero overrides takes \(O(n(a+t+1+k+k^2)+k^3)\) operations. The number \(m_s\) influences the offline work but does not enter the per-query bound. This benefit comes from the shared parameterization and can coexist with a large minimum order for unrestricted independent changes on the same edges.
+
+\section{Selected-output AMPS comparison}
+
+The AMPS paper solves principal-submatrix updates using an augmented formulation and sparse triangular work restricted by the elimination tree. It relates its direct method to Sherman--Morrison--Woodbury and reports that recovering the full vector dominates the largest published test. We give both sides the same Schur-condensed matrix, the same selected outputs and the same instrument pool. The AMPS implementation is an SPD adaptation of the published equations. \cite{amps}
+
+Let \(H_A\) select the endpoints of all changed edges, \(K_*\) be the nominal patch, and \(C\) be the assembled conductance change on those endpoints. Write \(G_A=H_A^\top K_*^{-1}H_A\) and \(d=H_A^\top K_*^{-1}b\). The added correction is determined by \((1+C G_A)z=C d\) and the observed part of \(x=K_*^{-1}(b-H_Az)\). A unit sparse forward solve with \(LDL^\top\) stays on one elimination-tree ancestor path. We store normalized columns \(D^{-1/2}L^{-1}P e_i\) once for every possible endpoint and instrument. The partial direct method forms the required Gram block by sparse products. The partial GMRES variant eliminates one block of AMPS equation (19) and applies the Green block by sparse matrix-vector products. Both variants have counterparts that cache the entire registered Green block. GMRES uses diagonal scaling, a \(2\cdot10^{-12}\) relative residual tolerance for the scaled system and direct fallback if it reaches the restart limit. The four variants return selected values without back substitution over the complete network.
+
+The eight baselines comprise these four variants, prepared edge Woodbury, CHOLMOD updates, patch refactorization with symbolic reuse, and the existing hybrid router with nominal and floor references. They consume expanded conductance edits and use the same sources and targets. The template solver consumes the scale and overrides. Tables are prepared ahead of timing on both sides. The sampled requests already hold both input representations so the measurements exclude trace-generation and packing costs.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrr}
+\toprule
+Overrides & Template p50 & Template p95 & Best baseline p50 & Best AMPS p50 & Speedup\\
+\midrule
+\PGTwoRows
+\bottomrule
+\end{tabular}
+\caption{IBM PG2 shared-scale sweeps on 512 edges. Times are in microseconds. Each range covers two seeds. Speedup divides the best baseline median by the template median within each seed.}
+\label{tab:pg2}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.58cm,y=.51cm,every node/.style={font=\small}]
+\draw[->,ink] (-.23,0)--(4.44,0);
+\draw[->,ink] (-.19,0)--(-.19,8.1);
+\foreach \y in {1,2,4,6,8} {
+  \draw[gray!28] (-.18,\y)--(4.29,\y);
+  \node[anchor=east] at (-.23,\y) {\(\y\times\)};
+}
+\draw[gray,densely dashed] (-.18,1)--(4.29,1);
+\foreach \x/\n in {0/0,1/4,2/16,3/32,4/64} {
+  \draw[ink] (\x,0)--(\x,-.13);
+  \node[anchor=north] at (\x,-.16) {\n};
+}
+\draw[rust,thick] plot coordinates {\PGOneCurve};
+\draw[teal,thick] plot coordinates {\PGTwoCurve};
+\draw[teal,thick] (3.03,7.0)--(3.36,7.0);
+\node[anchor=west] at (3.38,7.0) {IBM PG2};
+\draw[rust,thick] (3.03,6.25)--(3.36,6.25);
+\node[anchor=west] at (3.38,6.25) {IBM PG1};
+\node at (2,-1.50) {Individual overrides};
+\end{tikzpicture}
+\caption{Median speed relative to the fastest conventional baseline for each count, using seed 117031. The dashed line marks equal median latency.}
+\label{fig:cross}
+\end{figure}
+
+\section{What the experiments establish}
+
+We use the positive-resistor subgraphs of IBM PG1 and PG2, with 30,583 and 127,235 vertices. The setup uses a uniform shunt of \(0.015\) times the median conductance. It registers 480 interior vertices in breadth-first order in the largest component, giving patch orders 484 and 547 after registering the boundary. Each seed samples 512 editable edges for the shared scale, 36 instrument nodes, four current inputs and eight voltage outputs per query. Scales are uniform on \([0.35,1.65]\). Independent overrides replace a conductance with \(0,0.35,1.75\), or \(3\) times its scaled value. The independent control uses scale \(1\) and the same override process. The two seeds generate 24 cases per row with three timing passes and randomized method order. The reported tests ran on an Apple M2 with macOS, CHOLMOD 5.3.1 and one numerical thread. The two topologies are public benchmark inputs. The shunts, edits and current excitations are synthetic. \cite{ibm}
+
+Table~\ref{tab:pg2} shows the crossover. For zero and four overrides on PG2, the template has median speedups of \PGTwoZeroSpeed{} and \PGTwoFourSpeed{} against the best baseline. Patch refactorization is the fastest conventional baseline in all five shared-scale rows. It overtakes the template at 64 overrides and wins on PG1 as early as four overrides. In the independent controls, a native or cached baseline is fastest in every tested row on both networks. The smaller structure of PG1 already makes direct refactorization cheap.
+
+For PG2, the extra template setup is approximately 27\,ms and the tables occupy 3.70\,MB. The mean latency savings over patch refactorization imply a setup break-even estimate of \PGTwoZeroBreakEven{} queries for zero overrides and \PGTwoFourBreakEven{} for four. The exterior setup is common. The results quantify a repeated-sweep regime on the same machine. AMPS can also use the shared-scale eigensystem if that workload structure is supplied to it. The benchmark quantifies the advantage of that preparation over strong fixed-reference methods.
+
+All methods meet the \(5\cdot10^{-9}\) scaled-error acceptance threshold against the patch refactorization. The maximum observed scaled discrepancy is \(1.32\cdot10^{-11}\) after rounding upward. A fresh full-network CHOLMOD solve checks one case in every row. A separate verifier checks 112 small scenario solves with exact rational elimination, including closures, signed overrides, repeated inputs and the fallback path. It also checks prefix correction ranks on paths of lengths 1 through 12.
+
+\section{Formalization}
+
+\file{PatchTemplates.lean} proves the reachable-path lower certificate and the invisible-component upper rule in Theorem~\ref{thm:span}, using explicit prefix solutions and orthogonality hypotheses. It checks the determinant degree bound used in Theorem~\ref{thm:order}, the inverse from simultaneous diagonalization, and the exact signed-override equation with a shared scale. The breadth-first selection of paths, the irreducible-factor and noncancellation arguments in the affine-order theorem, and the operation counts are proved in the manuscript. The floating-point implementations are tested by the verifiers and timing harness. \artifact{path-solve}.
+
+\begin{thebibliography}{9}
+\bibitem{amps} Y.-H. Yeung, A. Pothen, M. Halappanavar and Z. Huang. AMPS, an augmented matrix formulation for principal submatrix updates with application to power grids. \emph{SIAM J. Sci. Comput.} 39(5), S809--S827, 2017. \href{https://doi.org/10.1137/16M1082755}{DOI}.
+\bibitem{principal} A. Al Ahmadieh. The fiber of the principal minor map. \href{https://arxiv.org/abs/2309.00806}{arXiv:2309.00806}.
+\bibitem{beattie} C. Beattie, S. Gugercin and Z. Tomljanović. Sampling-free parametric model reduction for structured systems. \href{https://arxiv.org/abs/1912.11382}{arXiv:1912.11382}.
+\bibitem{kron} F. Dörfler and F. Bullo. Kron reduction of graphs with applications to electrical networks. \href{https://arxiv.org/abs/1102.2950}{arXiv:1102.2950}.
+\bibitem{branch} C. C. Hsu and GPT-6.2 Sol. Exact conductance scenarios in branching network patches. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/branching-patches.pdf}{Companion manuscript}.
+\bibitem{ibm} S. R. Nassif. Power grid analysis benchmarks. \emph{ASP-DAC}, 2008. \href{https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html}{IBM public data}.
+\end{thebibliography}
+\end{document}

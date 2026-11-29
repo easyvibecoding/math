@@ -141,6 +141,32 @@ int cs_version(int *version)
     return cholmod_version(version);
 }
 
+/* A unit right-hand side in a simplicial LDL' factor touches one ancestor path.
+   Return the sparse column D^(-1/2)L^(-1)P e_vertex in factor order. */
+int cs_forward_unit(ScenarioFactor *state, int vertex, int *rows, double *values)
+{
+    const cholmod_factor *factor = state->baseline;
+    if (vertex < 0 || vertex >= state->n || factor->is_super || factor->is_ll) return -1;
+    const int *offset = factor->p, *index = factor->i, *length = factor->nz;
+    const double *lower = factor->x;
+    double *work = state->rhs->x;
+    int column = state->inverse_order[vertex], count = 0;
+    work[column] = 1.0;
+    for (;;) {
+        int first = offset[column];
+        double value = work[column];
+        work[column] = 0.0;
+        rows[count] = column;
+        values[count++] = value / sqrt(lower[first]);
+        for (int k = first + 1; k < first + length[column]; ++k) {
+            work[index[k]] -= lower[k] * value;
+        }
+        if (length[column] == 1) break;
+        column = index[first + 1];
+    }
+    return count;
+}
+
 int cs_solve_prepared(ScenarioFactor *state, int ns, const int *sources, const double *values,
                       int nt, const int *targets, double *result)
 {

@@ -112,6 +112,26 @@ python -B render_hybrid_report.py | diff -u hybrid-report.tex -
 
 在上方的預篩指令加上 `--compare-native` 可重跑對照。
 
+## 共用倍率的快速求解與 AMPS 比較
+
+[論文 PDF](shared-scale-patches.pdf) · [Lean 4](PatchTemplates.lean) · [求解器](template_patches.py) · [AMPS 對照](amps_baselines.py) · [第一輪數據](amps-run-117031.json) · [第二輪數據](amps-run-117089.json) · [有理數驗證](template-verification.json)
+
+即使只讀一點電壓，精確的仿射求解器仍可能需要保留全部改動維度。論文從改動邊的基準 Green 矩陣判定最小維度。同時和輸入、輸出耦合的每個連通分量，都貢獻其改動秩。Lean 4 核對最短路徑見證、略過不可見分量的規則、仿射行列式的次數上界，以及共用倍率與個別改動的精確還原。分母因子和最小維度的其餘推導收錄在手稿。
+
+一口氣把 512 條邊乘上同一個倍率時，可以預先分解區塊，每次只為少數個別改動解方程。在 IBM PG2 電阻拓樸上，沒有個別改動時，延遲中位數相較最快基準快 7.04–7.47 倍。有四項個別改動時快 2.93–2.99 倍。八個基準包含四種選擇性輸出的 AMPS 實作與快取版。PG2 有 64 項個別改動時，區塊重分解較快。PG1 有四項改動時便超過共用倍率法，兩張拓樸的獨立改動測試也由既有方法勝出。改動和電流是合成資料。
+
+從本目錄沿用上面準備的原生函式庫與 IBM 資料。
+
+```sh
+python -B verify_template_patches.py --library "$scenario_library"
+for seed in 117031 117089; do
+  python -B benchmark_amps.py --seed "$seed" --library "$scenario_library" \
+    --ibm "$scenario_data/ibmpg1.spice.bz2" "$scenario_data/ibmpg2.spice.bz2" \
+    > "$native_build/amps-$seed.json"
+done
+python -B render_amps_report.py | diff -u shared-scale-results.tex -
+```
+
 ## 原始路網與選擇性 CHOLMOD
 
 每輪指定 32 個輸入、讀 64 個節點。比利時、荷蘭與盧森堡都沿用原始拓撲和每個節點的同一接地值。CHOLMOD 以稀疏輸入與指定輸出點直接做三角求解。MUMPS 分別測了稀疏右端項與指定逆矩陣元素。表中是 Apple M2 單執行緒第一輪的查詢中位數，單位為毫秒。
