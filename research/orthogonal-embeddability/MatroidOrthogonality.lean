@@ -98,14 +98,14 @@ theorem line_system (T : BasisTable P) : LineSystem (incident (bases := T.bases)
   unique_join p q l m pq pl ql pm qm := Subtype.ext
     ((inner_pair_same_line T pq pl ql).trans (inner_pair_same_line T pq pm qm).symm)
 
-/-- Real representations of a simple rank-three basis list, using its
+/-- Field representations of a simple rank-three basis list, using its
 three-row determinants as the maximal minors. -/
-def Represents (bases : Finset (Finset P)) (v : P → Vec) : Prop :=
+def Represents {K : Type*} [Field K] (bases : Finset (Finset P)) (v : P → VecOver K) : Prop :=
   (∀ p, v p ≠ 0) ∧ RayInjective v ∧
   ∀ p q r, p ≠ q → r ≠ p → r ≠ q →
     (Matrix.det ![v r, v p, v q] ≠ 0 ↔ ({r,p,q} : Finset P) ∈ bases)
 
-theorem represents_iff_triples (T : BasisTable P) (v : P → Vec) :
+theorem represents_iff_triples {K : Type*} [Field K] (T : BasisTable P) (v : P → VecOver K) :
     Represents T.bases v ↔ RealizesTriples (incident (bases := T.bases)) v := by
   have each (p q r : P) (pq : p ≠ q) :
       (∃ l : Line T.bases, incident p l ∧ incident q l ∧ incident r l) ↔ r ∈ pairFlat T.bases p q := by
@@ -137,13 +137,15 @@ theorem represents_iff_triples (T : BasisTable P) (v : P → Vec) :
     rw [each p q r pq, triple_product_eq_det] at h
     simpa [pairFlat,rp,rq] using not_congr h
 
-theorem basis_iff_embeddable (T : BasisTable P) :
-    (∃ v, Represents T.bases v) ↔ ∃ w, IsEmbedding (graph T.bases) w := by
+theorem basis_iff_embeddable {K : Type*} [Field K] [Infinite K] (T : BasisTable P) :
+    (∃ v : P → VecOver K, Represents T.bases v) ↔
+      ∃ w : P ⊕ Line T.bases → VecOver K, IsEmbedding (graph T.bases) w := by
   exact (exists_congr (represents_iff_triples T)).trans
     (embeddability_iff_triple_realization _ (line_system T)).symm
 
-theorem basis_iff_faithfully_embeddable (T : BasisTable P) :
-    (∃ v, Represents T.bases v) ↔ ∃ w, IsEmbedding (graph T.bases) w ∧
+theorem basis_iff_faithfully_embeddable {K : Type*} [Field K] [Infinite K] (T : BasisTable P) :
+    (∃ v : P → VecOver K, Represents T.bases v) ↔
+      ∃ w : P ⊕ Line T.bases → VecOver K, IsEmbedding (graph T.bases) w ∧
       ∀ a b, a ≠ b → (w a ⬝ᵥ w b = 0 ↔ (graph T.bases).Adj a b) := by
   exact (exists_congr (represents_iff_triples T)).trans
     (faithful_embeddability_iff_triple_realization _ (line_system T)).symm
@@ -280,7 +282,7 @@ theorem faithful_assignment_is_embedding (T : BasisTable P) (v : P ⊕ Line T.ba
   exact (no_four_cycle T a x b y ax bx.symm by' ay.symm).elim ne xy
 
 theorem basis_iff_faithful_vectors (T : BasisTable P) :
-    (∃ v, Represents T.bases v) ↔
+    (∃ v : P → Vec, Represents T.bases v) ↔
       ∃ v : P ⊕ Line T.bases → Vec,
         ∀ a b, a ≠ b → (v a ⬝ᵥ v b = 0 ↔ (graph T.bases).Adj a b) := by
   rw [basis_iff_faithfully_embeddable]
@@ -414,11 +416,11 @@ theorem representation_iff_independence (T : BasisTable P) (v : P → Vec) :
       rw [← linearIndependent_three, ← eq, all 3 f inj, rr, triple_basis T pq rp rq]
 
 theorem independence_iff_embeddable (T : BasisTable P) :
-    (∃ v, RepresentsIndependence T v) ↔ ∃ w, IsEmbedding (graph T.bases) w :=
+    (∃ v, RepresentsIndependence T v) ↔ ∃ w : P ⊕ Line T.bases → Vec, IsEmbedding (graph T.bases) w :=
   (exists_congr fun v => (representation_iff_independence T v).symm).trans (basis_iff_embeddable T)
 
 theorem independence_iff_faithfully_embeddable (T : BasisTable P) :
-    (∃ v, RepresentsIndependence T v) ↔ ∃ w, IsEmbedding (graph T.bases) w ∧
+    (∃ v, RepresentsIndependence T v) ↔ ∃ w : P ⊕ Line T.bases → Vec, IsEmbedding (graph T.bases) w ∧
       ∀ a b, a ≠ b → (w a ⬝ᵥ w b = 0 ↔ (graph T.bases).Adj a b) :=
   (exists_congr fun v => (representation_iff_independence T v).symm).trans
     (basis_iff_faithfully_embeddable T)

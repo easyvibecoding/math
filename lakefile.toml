@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "OrthogonalRealizationSpaces"]
 
 [[require]]
 name = "mathlib"
@@ -167,4 +167,9 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "RankTwoPSDCompletion"
 srcDir = "research/rank-two-psd-completion"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "OrthogonalRealizationSpaces"
+srcDir = "research/orthogonal-realization-spaces"
 leanOptions = { warningAsError = true }

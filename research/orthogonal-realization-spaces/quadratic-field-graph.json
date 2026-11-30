@@ -1,0 +1,83 @@
+{
+  "quadratic_ring": "Z[sqrt(2)]",
+  "point_labels": [
+    "O",
+    "E",
+    "N",
+    "T",
+    "I",
+    "J",
+    "D",
+    "B",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "lines": [
+    [
+      "O",
+      "E",
+      "I",
+      "B",
+      "X"
+    ],
+    [
+      "O",
+      "N",
+      "J",
+      "Y"
+    ],
+    [
+      "E",
+      "N",
+      "D",
+      "Z"
+    ],
+    [
+      "E",
+      "T",
+      "J"
+    ],
+    [
+      "N",
+      "T",
+      "I"
+    ],
+    [
+      "T",
+      "D",
+      "B"
+    ],
+    [
+      "I",
+      "J",
+      "D"
+    ],
+    [
+      "J",
+      "X",
+      "Z"
+    ],
+    [
+      "D",
+      "X",
+      "Y"
+    ],
+    [
+      "B",
+      "Y",
+      "Z"
+    ]
+  ],
+  "vertices": 21,
+  "edges": 34,
+  "connected": true,
+  "bipartite": true,
+  "four_cycle_free": true,
+  "arithmetic_collinearities_checked": 14,
+  "shear": {
+    "t": 2,
+    "s": 1
+  },
+  "faithful_embedding_verified": true
+}

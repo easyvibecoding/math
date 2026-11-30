@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{\texorpdfstring
+  {Orthogonal Realization Spaces\\and the Cubic Grid Conjecture}
+  {Orthogonal Realization Spaces and the Cubic Grid Conjecture}}
+\newcommand{\PaperShortTitle}{Orthogonal Realization Spaces}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OI}{\mathcal O}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\fr}{\mathrm{fr}}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\begin{document}
+\setlength{\parskip}{3pt plus .6pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\paperheading
+\begin{papersummary}
+We study the schemes of direction-injective orthogonal realizations of graphs in
+projective dimension two. With a projective frame fixed in the incidence data,
+the faithful orthogonal realization scheme is an open subscheme of the product
+of the incidence scheme and \(\PGL_3\). Its projection is smooth and surjective
+of relative dimension eight. Lee and Vakil's incidence universality then implies
+that every singularity type of finite type over \(\ZZ\) occurs in an orthogonal
+realization scheme of a connected bipartite graph without four-cycles. This holds
+for both edge-only and faithful realizations. For simple rank-three matroids
+with all rank-two flats listed, the edge-only realization scheme itself is an
+explicit open of the projective matroid realization scheme. We give a
+21-vertex graph with a three-dimensional orthogonal realization over a
+characteristic-zero field \(K\) precisely when \(2\) is a square in \(K\).
+It refutes the cubic grid conjecture of Arends, Ouaknine, and Wampler.
+\end{papersummary}
+\artifact{orthogonal-realization-spaces}
+
+\section{Two realization schemes}
+For a finite simple graph \(G\), let \(\OI(G)\) be the locally closed subscheme
+of \((\PP^2_{\ZZ})^{V(G)}\) cut out by
+\[
+ v_i^{\mathsf T}v_j=0\quad(ij\in E(G)),
+ \qquad [v_i]\ne [v_j]\quad(i\ne j).
+\]
+The inequalities remove the projective diagonals. The faithful scheme
+\(\OI^{\mathrm f}(G)\) further requires \(v_i^{\mathsf T}v_j\ne 0\) for every
+pair of distinct nonadjacent vertices. It is open in \(\OI(G)\). Here and below
+a bilinear inequality is the complement of the zero locus of a section.
+It requires a unit in local homogeneous coordinates on an arbitrary base.
+The graphs represent labelled directions. Over a field we use nonzero
+vectors up to scaling, with no normalization of length.
+
+Let \(I\subseteq P\times L\) be a finite labelled point--line incidence datum.
+Write \(X_I\) for the scheme of exact realizations in
+\((\PP^2)^P\times(\PP^{2*})^L\), with same-family diagonals removed and with
+\(p^{\mathsf T} n_l=0\) exactly on \(I\). The incidence graph \(G_I\) uses the
+disjoint union \(P\sqcup L\) as its vertices and \(I\) as its edges. The standard
+pairing identifies the dual plane with the projective plane of line normals.
+Under this identification \(\OI^{\mathrm f}(G_I)\) is the open of \(X_I\)
+where point and normal directions differ across the two families and all
+same-family dot products between distinct labels are nonzero. The equations
+and opens agree on arbitrary base schemes.
+
+\section{Projective normalization and the fibers}
+Fix four distinct ordered point labels. Their frame locus \(X_I^{\fr}\)
+is the open where every triple of the four points has nonvanishing
+determinant. Let \(F_I\) be the fiber where those labels have coordinates
+\(
+[1:0:0], [0:1:0], [0:0:1], [1:1:1]
+\)
+in that order. Use the same superscript \(\fr\) on orthogonal schemes to
+restrict to this frame locus.
+
+\begin{lemma}[A dual shear]\label{lem:shear}
+Every exact realization over an infinite field \(K\) can be made a faithful,
+direction-injective orthogonal realization by acting by \(T\) on the points
+and \(T^{-\mathsf T}\) on the normals, for some \(T\in\operatorname{GL}_3(K)\).
+For a finite field with \(q\) elements, the same construction works whenever,
+with \(a=|P|\) and \(b=|L|\),
+\[
+ q>\max\left\{4a+2b+12,\;
+ 2\left(ab+\binom{a}{2}+\binom{b}{2}\right)\right\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For a parameter \(t\), put \(u=(1,t,t^2)^{\mathsf T}\) and
+\(v=(-t-t^4,1,t^2)^{\mathsf T}\). We have \(v^{\mathsf T}u=0\). Choose \(t\)
+where \(u^{\mathsf T}u\), \(v^{\mathsf T}v\), all \(v^{\mathsf T}p\) and all
+\(u^{\mathsf T}n\) are nonzero. These are nonzero polynomials in every
+characteristic. The two norms have leading coefficient \(1\), and the
+coordinate polynomials of each of \(u,v\) are linearly independent. Their
+respective degrees are at most \(4,8,4,2\).
+
+Set \(T_s=1+suv^{\mathsf T}\). Its inverse is \(1-suv^{\mathsf T}\),
+so the transformed pair \(p'=T_sp\), \(n'=T_s^{-\mathsf T}n\) satisfies
+\(p'^{\mathsf T}n'=p^{\mathsf T}n\). Distinct directions in one family remain
+distinct by invertibility. To exclude \([p']=[n']\), it suffices that
+\[
+ (u^{\mathsf T}p')(v^{\mathsf T}n')-(v^{\mathsf T}p')(u^{\mathsf T}n')
+\]
+be nonzero. Its quadratic coefficient is
+\(- (v^{\mathsf T}p)(u^{\mathsf T}n)(u^{\mathsf T}u)(v^{\mathsf T}v)\).
+The quadratic coefficient in the dot product of two transformed points is
+\((v^{\mathsf T}p_i)(v^{\mathsf T}p_j)(u^{\mathsf T}u)\), and for two normals
+it is \((u^{\mathsf T}n_i)(u^{\mathsf T}n_j)(v^{\mathsf T}v)\).
+All these coefficients are nonzero. Choose \(s\) away from the roots.
+Counting the maximum number of forbidden values separately for \(t\) and
+\(s\) gives the finite-field bound.
+\end{proof}
+
+\begin{theorem}[Framed transfer]\label{thm:framed}
+The scheme \(\OI^{\mathrm f}(G_I)^{\fr}\) is an open subscheme of
+\(F_I\times_{\ZZ}\PGL_{3,\ZZ}\). Its projection to \(F_I\) is smooth,
+surjective and of relative dimension eight. Each geometric fiber is an
+integral rational variety. Over any infinite field the projection is also
+surjective on rational points.
+\end{theorem}
+
+\begin{proof}
+There is an isomorphism
+\[
+ F_I\times_{\ZZ}\PGL_{3,\ZZ}\ \xrightarrow{\ \sim\ }\ X_I^{\fr},
+ \qquad (x,g)\longmapsto g\cdot x,
+\]
+where \(g\cdot x\) sends points by \(g\) and normals by \(g^{-\mathsf T}\).
+To see the inverse over a base scheme, work locally with lifts of the first
+three frame points as a basis of a free module. The fourth lift has three
+unit coordinates in this basis because the three complementary triple
+minors are units. Rescale the basis vectors by those coordinates. The new
+basis matrix represents the unique projectivity carrying the standard
+ordered frame to this one. Changing lifts changes this matrix only by a
+common scalar, so the projectivity glues. Acting by its inverse recovers
+the normalized configuration. This verifies the inverse on arbitrary bases.
+
+The faithful conditions define the open described in Section 1. Projection
+from the product is smooth of relative dimension eight because \(\PGL_3\)
+is the determinant open of \(\PP^8_{\ZZ}\). Restriction to the open remains
+smooth. Over each geometric point, Lemma~\ref{lem:shear} gives a point in the
+fiber, since algebraically closed fields are infinite. The fiber is thus a
+nonempty open of that determinant open. This proves surjectivity and the
+geometric fiber claims. Applying the same shear over the field of a
+rational point gives the last claim.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\small, align=center}]
+  \node[draw=teal,fill=softteal,rounded corners,inner sep=8pt] (a) at (0,0)
+    {\(F_I\)\\fixed frame};
+  \node[draw=teal,fill=softteal,rounded corners,inner sep=8pt] (b) at (5,0)
+    {\(F_I\times\PGL_3\)\\all projective frames};
+  \node[draw=rust,fill=softrust,rounded corners,inner sep=8pt] (c) at (5,-2.2)
+    {\(\OI^{\mathrm f}(G_I)^{\fr}\)\\faithful orthogonal realizations};
+  \node[draw=teal,fill=softteal,rounded corners,inner sep=8pt] (d) at (10.3,-2.2)
+    {\(\OI(G_I)^{\fr}\)\\edge-only realizations};
+  \draw[->] (b) -- (a) node[midway,above] {projection};
+  \draw[->] (c) -- (b) node[midway,right] {open};
+  \draw[->] (c) -- (d) node[midway,above] {open};
+  \draw[->,thick,teal] (c) -- (a) node[midway,below left] {smooth surjection};
+\end{tikzpicture}
+\caption{The normalized incidence scheme supplies the local singularity
+type. Allowing the projective frame to vary adds eight smooth dimensions.}
+\end{figure}
+
+\section{Universality on graphs without four-cycles}
+Use the singularity types of Lee and Vakil~\cite{lee-vakil}. They are
+equivalence classes of pointed schemes under the relation generated by
+smooth morphisms of pointed schemes. In this sense a smooth parameter
+does not change the singularity type.
+
+\begin{theorem}[Universality]\label{thm:universality}
+Every singularity type of finite type over \(\ZZ\) occurs on each of
+\(\OI^{\mathrm f}(G)\) and \(\OI(G)\) for some finite connected bipartite
+graph \(G\) without a four-cycle, at the same point of the two schemes.
+\end{theorem}
+
+\begin{proof}
+Lee and Vakil's universality theorem for schemes supplies a framed exact
+incidence scheme \(F_I\) and a point of the desired singularity type.
+Each labelled line contains labelled points. Its incidence graph is
+bipartite. A four-cycle would require two distinct projective lines
+through two distinct projective points over a geometric residue field,
+which is impossible at the chosen realization.
+
+If the graph is disconnected, choose a point label \(a_c\) in each component
+\(c\). Add one new point label \(b\) and one new line label through \(b\)
+and \(a_c\) for each \(c\). Specify no other new incidences, and require \(b\)
+to avoid all old lines and all lines through pairs of old points. The last
+conditions define an open in the relative projective plane of choices of
+\(b\) over \(F_I\). Every geometric fiber is nonempty because only finitely
+many lines are excluded. Over this open the new line normals are obtained
+as cross products of the local lifts for \(b,a_c\). A unit minor ensures the
+line normal is unique as a projective direction in families, as in
+Lemma~\ref{lem:ring}. Thus the enlarged framed incidence scheme, restricted
+to this open, projects smoothly and surjectively to \(F_I\).
+The added labels join all components. The new lines have only \(b\) in
+common with each other, and each has at most one point in common with any
+old line, so no four-cycle is introduced.
+
+Lift the chosen point through this smooth surjection when needed, then
+through the projection of Theorem~\ref{thm:framed}. It retains its singularity
+type by definition and lies in the faithful scheme of the resulting
+connected graph. The faithful scheme and the frame locus are both open in
+the edge-only scheme, so this point has the same type there.
+\end{proof}
+
+This argument transports scheme structure, including nonreduced local
+structure. In particular it also applies to singularity types represented
+in positive characteristic. Katz and Payne~\cite{katz-payne} give another
+transfer of incidence universality, to tropical realization spaces, using
+a smooth surjection with torus fibers.
+
+\section{Rank-three matroids over fields and schemes}
+Let \(M\) be a finite simple rank-three matroid. Use the incidence datum
+\(I_M\) containing its points and all its rank-two flats. Let \(R_M\) be the
+labelled projective realization scheme. Its defining conditions require
+distinct directions and zero determinants on dependent triples, and
+nonvanishing determinants on bases.
+
+\begin{lemma}[Uniqueness on an invertible-minor chart]\label{lem:ring}
+Over any commutative ring, let \(d=p\times q\). If \(d_k\) is a unit and
+\(p^{\mathsf T}n=q^{\mathsf T}n=0\), then
+\(n=(n_k/d_k)d\).
+\end{lemma}
+
+\begin{proof}
+For \(k=3\), expand the two dot products to obtain
+\(d_3 n_1=d_1 n_3\) and \(d_3 n_2=d_2 n_3\). The formula follows by
+multiplying by \(d_3^{-1}\). Permuting coordinates proves the other charts.
+\end{proof}
+
+\begin{proposition}[Matroid realization scheme]\label{prop:matroid}
+For \(I=I_M\), projection to the labelled points identifies \(X_I\) with
+\(R_M\). The edge-only scheme \(\OI(G_I)\) is the open of \(X_I\) where no
+point direction equals a line normal direction.
+\end{proposition}
+
+\begin{proof}
+Given a realization in \(R_M\), choose a fixed pair of distinct labels in
+each rank-two flat \(l\). The cross product of their lifts specifies a
+line normal in families. Their directions are distinct at every geometric
+point, so the opens where some cross-product coordinate is a unit cover
+the base. For another label \(r\), the determinant of the pair and \(r\)
+is the line evaluation at \(r\) with this normal. It vanishes for
+\(r\in l\) and is invertible off \(l\) by the matroid conditions. Different
+flats differ in at least one incident label, so their normals differ in
+every geometric fiber.
+
+Conversely, Lemma~\ref{lem:ring} shows that every line of an exact incidence
+realization is the normal of its chosen pair, and projective nonvanishing
+forces the multiplier to be a unit locally. Applying the same reasoning to
+any pair in its flat, the exact incidences recover all the determinant
+conditions. This construction and projection are inverse in families.
+
+For the last assertion, take a geometric point of \(\OI(G_I)\). If a label
+\(p\notin l\) were on line \(l\), take \(q\in l\). The flat through \(p,q\)
+differs from \(l\). Both normals would be perpendicular to the two
+independent point lifts, so they would be proportional. This contradicts
+the deletion of the line diagonal. Thus every zero locus of an unspecified
+point--line evaluation in \(\OI(G_I)\) has empty underlying space. The
+scheme factors through the open where all those evaluations are invertible.
+The only remaining extra condition from \(\OI(G_I)\) is the deletion of
+the cross-family diagonals.
+\end{proof}
+
+\begin{proposition}[Infinite fields]\label{prop:fields}
+For each infinite field \(K\), \(M\) is representable over \(K\) if and
+only if \(G_{I_M}\) has a direction-injective orthogonal realization in
+\(K^3\). Equivalently it has a faithful one.
+\end{proposition}
+
+\begin{proof}
+Use Proposition~\ref{prop:matroid} for necessity of matroid representability
+and Lemma~\ref{lem:shear} for the faithful realization of a representation.
+\end{proof}
+The graph built from all flats is connected and has no four-cycle because
+each point pair has a unique rank-two join. The universality proof in
+Section 3 uses the incidence data supplied by Lee and Vakil directly.
+
+\section{A graph forcing a square root}
+Define \(G_2\) with 11 point labels \(O,E,N,T,I,J,D,B,X,Y,Z\) and ten line
+labels. Each row below lists line neighborhoods, with the points given as
+strings of labels.
+\[
+\begin{array}{ccccc}
+ OEIBX & ONJY & ENDZ & ETJ & NTI\\
+ TDB & IJD & JXZ & DXY & BYZ
+\end{array}
+\]
+The graph has 21 vertices and 34 edges. It is connected through the
+frame points and their lines, and no two line labels have two common
+neighbors, so there is no four-cycle.
+
+\begin{theorem}[A characteristic-zero field test]\label{thm:square}
+For a characteristic-zero field \(K\), the following are equivalent.
+The graph \(G_2\) admits a direction-injective orthogonal realization over
+\(K\), it admits a faithful one over \(K\), and \(x^2=2\) has a solution in
+\(K\). Over \(\QQ\) the normalized exact incidence scheme of this graph is
+\(\Spec(\QQ[x]/(x^2-2))\).
+\end{theorem}
+
+\begin{proof}
+In an edge-only realization, \(O,E,N,T\) form a projective frame when the
+vertices in the line part are read as normals. For every frame triple,
+two of its pairs are joined by distinct listed lines. If the three points
+were collinear those line directions would coincide. Normalize by the
+frame so
+\[
+ O=[0:0:1],\qquad E=[1:0:0],\qquad N=[0:1:0],\qquad T=[1:1:1].
+\]
+The incidences give \(I=OE\cap NT=[1:0:1]\) and
+\(J=ON\cap ET=[0:1:1]\). Next \(D=IJ\cap EN=[1:-1:0]\), and
+\(B=TD\cap OE=[2:0:1]\). The other points lie on the three frame
+lines. Their directions differ from \(E,N,E\), respectively, so they have
+lifts \(X=(x,0,1)\), \(Y=(0,y,1)\), and \(Z=(z,-1,0)\).
+The triples \(DXY,JXZ,BYZ\) give \(y=x,z=x,yz=2\) by expansion
+of the determinants. Thus \(x^2=2\).
+
+For the converse and the normalized scheme, take these coordinates over
+the quadratic field \(A=\QQ[x]/(x^2-2)\). The line equations in the next
+table follow by a cross product for each listed label. Substituting the
+point lifts in the equations gives exactly the prescribed incidences
+using \(x^2=2\). The point directions are distinct, and the ten lines are
+distinct. Each required nonvanishing is therefore a unit over \(A\).
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{\hspace{12mm}}cl@{}}
+\toprule
+Labels & Evaluation at \([a:b:c]\) & Labels & Evaluation at \([a:b:c]\)\\
+\midrule
+\(OEIBX\) & \(b\)            & \(TDB\) & \(a+b-2c\)\\
+\(ONJY\)  & \(a\)            & \(IJD\) & \(a+b-c\)\\
+\(ENDZ\)  & \(c\)            & \(JXZ\) & \(a+xb-xc\)\\
+\(ETJ\)   & \(b-c\)          & \(DXY\) & \(a+b-xc\)\\
+\(NTI\)   & \(a-c\)          & \(BYZ\) & \(a+xb-2c\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The normalization argument works on arbitrary \(\QQ\)-schemes. Each
+intersection and each joining line is determined on unit-minor charts by
+Lemma~\ref{lem:ring}, using point--line duality for intersections.
+The inequalities \(X\ne E,\ Y\ne N,\ Z\ne E\) put the indicated coordinates
+in unit charts. The remaining equations are exactly \(y=x,\ z=x,\ x^2=2\),
+and the construction over \(A\) certifies all the opens. The formulas give
+inverse morphisms between the normalized incidence scheme and \(\Spec A\).
+In fact the argument also forces every point--line nonincidence in an
+edge-only realization over \(\QQ\), by the same formulas.
+
+A root over \(K\) defines a map \(A\to K\), so the configuration over \(A\)
+gives an exact incidence realization over \(K\). In characteristic zero,
+\(K\) is infinite, and Lemma~\ref{lem:shear} gives a faithful orthogonal
+realization over \(K\). Faithful implies edge-only.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.15,>=Latex, every node/.style={font=\small}]
+  \draw[->,gray] (-.12,0) -- (2.18,0);
+  \draw[->,gray] (0,-.12) -- (0,1.65);
+  \draw[gray!70] (0,1) -- (1.3,1);
+  \draw[gray!70] (1,0) -- (1,1.48);
+  \draw[teal,thick] (0,1) -- (1,0);
+  \draw[teal,thick,dashed] (0,1.4142) -- (1.4142,0);
+  \draw[teal,thick] (2,0) -- (.56,1.44);
+  \draw[rust,thick] (0,1) -- (1.4142,0);
+  \draw[rust,thick] (0,1.4142) -- (2,0);
+  \foreach \x/\y/\label/\dir in {
+    0/0/O/below left,1/0/I/below,0/1/J/left,1/1/T/above right,
+    2/0/B/below,1.4142/0/X/below,0/1.4142/Y/left}{
+    \fill (\x,\y) circle[radius=0.024] node[\dir] {\(\label\)};
+  }
+  \node[align=left] at (1.83,1.26) {\(\color{teal}D\) at infinity};
+  \node[align=left] at (1.76,.98) {\(\color{rust}Z\) at infinity};
+\end{tikzpicture}
+\caption{The positive-root branch in the affine chart. The teal lines
+share direction \(D\), giving \(x=y\). The rust lines share direction \(Z\).
+Their slopes are \(-1/x\) and \(-y/2\), which gives \(xy=2\).}
+\end{figure}
+
+Consequently \(G_2\) embeds over \(\RR\) and \(\QQ(\sqrt 2)\) and has no
+such realization over \(\QQ\). Both orthogonal schemes over \(\QQ\)
+are nonempty opens of \(\PGL_{3,A}\) by framed normalization and the forced
+nonincidences. They are integral over \(\QQ\). Over \(\RR\) each has
+two eight-dimensional algebraic irreducible components, distinguished by
+\(x=\pm\sqrt 2\). The shear provides a faithful realization on both branches.
+The field test applies to distinct projective directions; it need not
+apply to conventions allowing several vertices on one direction.
+
+\newpage
+\section{The cubic grid conjecture}
+\begin{proposition}\label{prop:grid}
+The graph \(G_2\) is a counterexample to Conjecture~5 of Arends, Ouaknine,
+and Wampler~\cite[Section 3]{aow}. It embeds over \(\RR\) but has no embedding
+on an integer cubic grid of any resolution.
+\end{proposition}
+
+\begin{proof}
+A rational realization can be scaled direction by direction to the boundary
+of \([-1,1]^3\) by dividing each vector by the maximum absolute value of its
+coordinates. Clearing the denominators simultaneously puts every vector on
+the boundary of \([-N,N]^3\) with integer coordinates for a positive integer
+\(N\). An integer grid embedding already gives a rational realization.
+Apply Theorem~\ref{thm:square}.
+\end{proof}
+
+\section{Proof artifacts}
+Lean 4 verifies the field test for \(G_2\) and its cubic grid obstruction, the
+infinite-field matroid transfer and faithful shear, and the unit-minor
+formula over commutative rings. The scheme identifications and the smooth
+transfer of singularities are proved here. The Python verifier checks
+the graph and a faithful realization over \(\ZZ[\sqrt 2]\) for the integral
+shear \(t=2,\ s=1\).
+
+\begin{thebibliography}{9}
+\bibitem{aow}
+F. Arends, J. Ouaknine, and C.~W. Wampler.
+On searching for small Kochen--Specker vector systems.
+In \emph{Graph-Theoretic Concepts in Computer Science}, LNCS 6986, 23--34,
+2011. \href{https://arxiv.org/abs/1111.3301}{Extended version}.
+\bibitem{lee-vakil}
+S.~H. Lee and R. Vakil.
+Mnëv--Sturmfels universality for schemes.
+In \emph{A Celebration of Algebraic Geometry}, Clay Mathematics Proceedings
+18, 457--468, 2013.
+\href{https://arxiv.org/abs/1202.3934}{Preprint}.
+\bibitem{katz-payne}
+E. Katz and S. Payne.
+Realization spaces for tropical fans.
+In \emph{Combinatorial Aspects of Commutative Algebra and Algebraic Geometry},
+Abel Symposia 6, 73--88, 2011.
+\href{https://arxiv.org/abs/0909.4582}{Preprint}.
+\end{thebibliography}
+\end{document}

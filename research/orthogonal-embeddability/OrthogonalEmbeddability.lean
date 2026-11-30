@@ -9,19 +9,21 @@ namespace OrthogonalEmbeddability
 open Matrix Polynomial
 open scoped BigOperators Matrix
 
-abbrev Vec := Fin 3 → ℝ
+abbrev VecOver (K : Type*) := Fin 3 → K
+
+abbrev Vec := VecOver ℝ
 
 /-- Distinct vertices represent distinct projective directions. -/
-def RayInjective {V : Type*} (v : V → Vec) : Prop :=
+def RayInjective {K V : Type*} [CommRing K] (v : V → VecOver K) : Prop :=
   ∀ i j, i ≠ j → v i ×₃ v j ≠ 0
 
-structure IsEmbedding {V : Type*} (G : SimpleGraph V) (v : V → Vec) : Prop where
+structure IsEmbedding {K V : Type*} [CommRing K] (G : SimpleGraph V) (v : V → VecOver K) : Prop where
   nonzero : ∀ i, v i ≠ 0
   distinct : RayInjective v
   orthogonal : ∀ i j, G.Adj i j → v i ⬝ᵥ v j = 0
 
-structure IsIncidenceRealization {P L : Type*} (I : P → L → Prop)
-    (point : P → Vec) (normal : L → Vec) : Prop where
+structure IsIncidenceRealization {K P L : Type*} [CommRing K] (I : P → L → Prop)
+    (point : P → VecOver K) (normal : L → VecOver K) : Prop where
   point_nonzero : ∀ p, point p ≠ 0
   normal_nonzero : ∀ l, normal l ≠ 0
   point_distinct : RayInjective point
@@ -40,8 +42,10 @@ def incidenceGraph {P L : Type*} (I : P → L → Prop) : SimpleGraph (P ⊕ L) 
     intro v h
     cases v <;> exact h
 
-theorem cross_zero_iff_multiple {u v : Vec} (hu : u ≠ 0) :
-    u ×₃ v = 0 ↔ ∃ a : ℝ, v = a • u := by
+variable {K : Type*} [Field K]
+
+theorem cross_zero_iff_multiple {u v : VecOver K} (hu : u ≠ 0) :
+    u ×₃ v = 0 ↔ ∃ a : K, v = a • u := by
   rw [← not_iff_not, ← ne_eq, crossProduct_ne_zero_iff_linearIndependent,
     LinearIndependent.pair_iff' hu]
   constructor
@@ -49,13 +53,13 @@ theorem cross_zero_iff_multiple {u v : Vec} (hu : u ≠ 0) :
     exact different a same.symm
   · exact fun different a same => different ⟨a, same.symm⟩
 
-theorem cross_triple (u v w : Vec) :
+theorem cross_triple (u v w : VecOver K) :
     u ×₃ (v ×₃ w) = (u ⬝ᵥ w) • v - (u ⬝ᵥ v) • w := by
   funext i
   fin_cases i <;> simp [cross_apply, vec3_dotProduct, Pi.smul_apply] <;> ring
 
 /-- Two distinct point rays have a unique incident line ray. -/
-theorem common_normals_parallel {p q l m : Vec} (hpq : p ×₃ q ≠ 0)
+theorem common_normals_parallel {p q l m : VecOver K} (hpq : p ×₃ q ≠ 0)
     (hpl : p ⬝ᵥ l = 0) (hpm : p ⬝ᵥ m = 0)
     (hql : q ⬝ᵥ l = 0) (hqm : q ⬝ᵥ m = 0) : l ×₃ m = 0 := by
   by_contra different
@@ -69,7 +73,7 @@ theorem common_normals_parallel {p q l m : Vec} (hpq : p ×₃ q ≠ 0)
 unspecified point-line pair to be nonincident. -/
 theorem embedding_gives_incidence {P L : Type*} {I : P → L → Prop}
     (joined : ∀ p q, p ≠ q → ∃ l, I p l ∧ I q l)
-    (occupied : ∀ l, ∃ p, I p l) {v : P ⊕ L → Vec}
+    (occupied : ∀ l, ∃ p, I p l) {v : P ⊕ L → VecOver K}
     (embedding : IsEmbedding (incidenceGraph I) v) :
     IsIncidenceRealization I (v ∘ Sum.inl) (v ∘ Sum.inr) := by
   refine ⟨fun p => embedding.nonzero (.inl p), fun l => embedding.nonzero (.inr l),
@@ -92,8 +96,8 @@ theorem embedding_gives_incidence {P L : Type*} {I : P → L → Prop}
     exact embedding.distinct (.inr l) (.inr m) (by simpa using hlm) parallel
   · exact embedding.orthogonal (.inl p) (.inr l)
 
-private theorem simultaneous_nonroots {ι : Type*} [Fintype ι]
-    (f : ι → ℝ[X]) (nonzero : ∀ i, f i ≠ 0) : ∃ t : ℝ, ∀ i, (f i).eval t ≠ 0 := by
+private theorem simultaneous_nonroots [Infinite K] {ι : Type*} [Fintype ι]
+    (f : ι → K[X]) (nonzero : ∀ i, f i ≠ 0) : ∃ t : K, ∀ i, (f i).eval t ≠ 0 := by
   classical
   by_contra! missing
   have product_ne : (∏ i, f i) ≠ 0 :=
@@ -105,107 +109,121 @@ private theorem simultaneous_nonroots {ι : Type*} [Fintype ι]
   rw [Polynomial.eval_prod]
   exact Finset.prod_eq_zero (Finset.mem_univ i) root
 
-private noncomputable def quadratic (a b c : ℝ) : ℝ[X] :=
+private noncomputable def quadratic (a b c : K) : K[X] :=
   C a * X ^ (0 : ℕ) + C b * X ^ (1 : ℕ) + C c * X ^ (2 : ℕ)
 
-private theorem eval_quadratic (a b c t : ℝ) :
+private theorem eval_quadratic (a b c t : K) :
     (quadratic a b c).eval t = a + b * t + c * t ^ 2 := by
   simp [quadratic]
 
-private theorem quadratic_ne_zero {a b c : ℝ} (hc : c ≠ 0) : quadratic a b c ≠ 0 := by
+private theorem quadratic_ne_zero {a b c : K} (hc : c ≠ 0) : quadratic a b c ≠ 0 := by
   intro eq
-  have coeff := congrArg (fun p : ℝ[X] => p.coeff 2) eq
+  have coeff := congrArg (fun p : K[X] => p.coeff 2) eq
   exact hc (by simpa [quadratic, coeff_add, coeff_C_mul_X_pow] using coeff)
 
-private noncomputable def firstDirection (t : ℝ) : Vec := ![1, t, t ^ 2]
+private noncomputable def firstDirection (t : K) : VecOver K := ![1, t, t ^ 2]
 
-private noncomputable def secondDirection (t : ℝ) : Vec := ![-t - t ^ 4, 1, t ^ 2]
+private noncomputable def secondDirection (t : K) : VecOver K := ![-t - t ^ 4, 1, t ^ 2]
 
-private noncomputable def pointPolynomial (p : Vec) : ℝ[X] :=
+private noncomputable def pointPolynomial (p : VecOver K) : K[X] :=
   quadratic (p 1) (-p 0) (p 2) + C (-p 0) * X ^ (4 : ℕ)
 
-private theorem pointPolynomial_ne {p : Vec} (hp : p ≠ 0) : pointPolynomial p ≠ 0 := by
+private theorem pointPolynomial_ne {p : VecOver K} (hp : p ≠ 0) : pointPolynomial p ≠ 0 := by
   intro eq
-  have h0 := congrArg (fun f : ℝ[X] => f.coeff 4) eq
-  have h1 := congrArg (fun f : ℝ[X] => f.coeff 0) eq
-  have h2 := congrArg (fun f : ℝ[X] => f.coeff 2) eq
+  have h0 := congrArg (fun f : K[X] => f.coeff 4) eq
+  have h1 := congrArg (fun f : K[X] => f.coeff 0) eq
+  have h2 := congrArg (fun f : K[X] => f.coeff 2) eq
   simp [pointPolynomial, quadratic, coeff_add, coeff_C_mul_X_pow] at h0 h1 h2
   apply hp
   funext i
   fin_cases i <;> assumption
 
-private theorem normalPolynomial_ne {n : Vec} (hn : n ≠ 0) :
+private theorem normalPolynomial_ne {n : VecOver K} (hn : n ≠ 0) :
     quadratic (n 0) (n 1) (n 2) ≠ 0 := by
   intro eq
-  have h0 := congrArg (fun f : ℝ[X] => f.coeff 0) eq
-  have h1 := congrArg (fun f : ℝ[X] => f.coeff 1) eq
-  have h2 := congrArg (fun f : ℝ[X] => f.coeff 2) eq
+  have h0 := congrArg (fun f : K[X] => f.coeff 0) eq
+  have h1 := congrArg (fun f : K[X] => f.coeff 1) eq
+  have h2 := congrArg (fun f : K[X] => f.coeff 2) eq
   simp [quadratic, coeff_add, coeff_C_mul_X_pow] at h0 h1 h2
   apply hn
   funext i
   fin_cases i <;> assumption
 
-private theorem axes {P L : Type*} [Fintype P] [Fintype L]
-    (point : P → Vec) (normal : L → Vec)
+private theorem axes [Infinite K] {P L : Type*} [Fintype P] [Fintype L]
+    (point : P → VecOver K) (normal : L → VecOver K)
     (point_ne : ∀ p, point p ≠ 0) (normal_ne : ∀ l, normal l ≠ 0) :
-    ∃ u v : Vec, u ≠ 0 ∧ v ≠ 0 ∧ u ⬝ᵥ v = 0 ∧
+    ∃ u v : VecOver K, u ⬝ᵥ u ≠ 0 ∧ v ⬝ᵥ v ≠ 0 ∧ u ⬝ᵥ v = 0 ∧
       (∀ p, v ⬝ᵥ point p ≠ 0) ∧ (∀ l, u ⬝ᵥ normal l ≠ 0) := by
-  let f : P ⊕ L → ℝ[X]
-    | .inl p => pointPolynomial (point p)
-    | .inr l => quadratic (normal l 0) (normal l 1) (normal l 2)
-  have nonzero (i : P ⊕ L) : f i ≠ 0 := by
-    cases i with
-    | inl p => exact pointPolynomial_ne (point_ne p)
-    | inr l => exact normalPolynomial_ne (normal_ne l)
+  let normU : K[X] := 1 + X ^ 2 + X ^ 4
+  let normV : K[X] := 1 + X ^ 2 + X ^ 4 + C 2 * X ^ 5 + X ^ 8
+  let f : (P ⊕ L) ⊕ Bool → K[X]
+    | .inl (.inl p) => pointPolynomial (point p)
+    | .inl (.inr l) => quadratic (normal l 0) (normal l 1) (normal l 2)
+    | .inr false => normU
+    | .inr true => normV
+  have nonzero (i : (P ⊕ L) ⊕ Bool) : f i ≠ 0 := by
+    rcases i with (p | l) | (b | b)
+    · exact pointPolynomial_ne (point_ne p)
+    · exact normalPolynomial_ne (normal_ne l)
+    · intro eq
+      have coeff := congrArg (fun p : K[X] => p.coeff 4) eq
+      norm_num [f, normU, coeff_add, coeff_X_pow, coeff_one] at coeff
+    · intro eq
+      have coeff := congrArg (fun p : K[X] => p.coeff 8) eq
+      norm_num [f, normV, coeff_add, coeff_X_pow, coeff_one, coeff_C_mul_X_pow] at coeff
   obtain ⟨t, avoid⟩ := simultaneous_nonroots f nonzero
   refine ⟨firstDirection t, secondDirection t, ?_, ?_, ?_, ?_, ?_⟩
-  · intro zero
-    have coord := congrFun zero 0
-    norm_num [firstDirection] at coord
-  · intro zero
-    have coord := congrFun zero 1
-    norm_num [secondDirection] at coord
+  · have value : (f (.inr false)).eval t = firstDirection t ⬝ᵥ firstDirection t := by
+      simp [f, normU, firstDirection, vec3_dotProduct]
+      ring
+    rw [← value]
+    exact avoid (.inr false)
+  · have value : (f (.inr true)).eval t = secondDirection t ⬝ᵥ secondDirection t := by
+      simp [f, normV, secondDirection, vec3_dotProduct]
+      ring
+    rw [← value]
+    exact avoid (.inr true)
   · simp [firstDirection, secondDirection, vec3_dotProduct]
     ring
   · intro p
-    have value : (f (.inl p)).eval t = secondDirection t ⬝ᵥ point p := by
+    have value : (f (.inl (.inl p))).eval t = secondDirection t ⬝ᵥ point p := by
       simp [f, pointPolynomial, eval_quadratic, secondDirection, vec3_dotProduct, vecHead, vecTail]
       ring
     rw [← value]
-    exact avoid (.inl p)
+    exact avoid (.inl (.inl p))
   · intro l
-    have value : (f (.inr l)).eval t = firstDirection t ⬝ᵥ normal l := by
+    have value : (f (.inl (.inr l))).eval t = firstDirection t ⬝ᵥ normal l := by
       simp [f, eval_quadratic, firstDirection, vec3_dotProduct, vecHead, vecTail]
       ring
     rw [← value]
-    exact avoid (.inr l)
+    exact avoid (.inl (.inr l))
 
-private noncomputable def shear (u v : Vec) (s : ℝ) (x : Vec) : Vec :=
+private noncomputable def shear (u v : VecOver K) (s : K) (x : VecOver K) : VecOver K :=
   x + (s * (v ⬝ᵥ x)) • u
 
-private theorem shear_keeps_projection {u v : Vec} (h : v ⬝ᵥ u = 0) (t : ℝ) (x : Vec) :
+private theorem shear_keeps_projection {u v : VecOver K} (h : v ⬝ᵥ u = 0) (t : K) (x : VecOver K) :
     v ⬝ᵥ shear u v t x = v ⬝ᵥ x := by
   simp [shear, dotProduct_add, dotProduct_smul, h]
 
-private theorem shear_cancel {u v : Vec} (h : v ⬝ᵥ u = 0) (t : ℝ) (x : Vec) :
+private theorem shear_cancel {u v : VecOver K} (h : v ⬝ᵥ u = 0) (t : K) (x : VecOver K) :
     shear u v (-t) (shear u v t x) = x := by
   change shear u v t x + (-t * (v ⬝ᵥ shear u v t x)) • u = x
   rw [shear_keeps_projection h]
   simp [shear, neg_smul]
 
-private theorem shear_nonzero {u v : Vec} (h : v ⬝ᵥ u = 0) (t : ℝ) {x : Vec}
+private theorem shear_nonzero {u v : VecOver K} (h : v ⬝ᵥ u = 0) (t : K) {x : VecOver K}
     (hx : x ≠ 0) : shear u v t x ≠ 0 := by
   intro zero
   apply hx
   rw [← shear_cancel h t x, zero]
   simp [shear]
 
-private theorem shear_smul (u v : Vec) (t a : ℝ) (x : Vec) :
+private theorem shear_smul (u v : VecOver K) (t a : K) (x : VecOver K) :
     shear u v t (a • x) = a • shear u v t x := by
   simp only [shear, dotProduct_smul, smul_eq_mul, smul_add, smul_smul]
   rw [mul_left_comm t a]
 
-private theorem shear_distinct {u v : Vec} (h : v ⬝ᵥ u = 0) (t : ℝ) {x y : Vec}
+private theorem shear_distinct {u v : VecOver K} (h : v ⬝ᵥ u = 0) (t : K) {x y : VecOver K}
     (hx : x ≠ 0) (different : x ×₃ y ≠ 0) : shear u v t x ×₃ shear u v t y ≠ 0 := by
   intro same
   obtain ⟨a, eq⟩ := (cross_zero_iff_multiple (shear_nonzero h t hx)).mp same
@@ -213,33 +231,33 @@ private theorem shear_distinct {u v : Vec} (h : v ⬝ᵥ u = 0) (t : ℝ) {x y :
   rw [shear_smul, shear_cancel h, shear_cancel h] at back
   exact different ((cross_zero_iff_multiple hx).mpr ⟨a, back⟩)
 
-private theorem dual_shear_preserves_dot {u v : Vec} (h : u ⬝ᵥ v = 0) (t : ℝ) (x y : Vec) :
+private theorem dual_shear_preserves_dot {u v : VecOver K} (h : u ⬝ᵥ v = 0) (t : K) (x y : VecOver K) :
     shear u v t x ⬝ᵥ shear (-v) u t y = x ⬝ᵥ y := by
   simp only [shear, add_dotProduct, dotProduct_add, smul_dotProduct, dotProduct_smul,
     smul_eq_mul, dotProduct_neg, h, neg_zero, mul_zero, add_zero]
   rw [dotProduct_comm x v]
   ring
 
-private noncomputable def dotAfterShear (u v x y : Vec) : ℝ[X] :=
+private noncomputable def dotAfterShear (u v x y : VecOver K) : K[X] :=
   quadratic (x ⬝ᵥ y)
     ((v ⬝ᵥ y) * (x ⬝ᵥ u) + (v ⬝ᵥ x) * (u ⬝ᵥ y))
     ((v ⬝ᵥ x) * (v ⬝ᵥ y) * (u ⬝ᵥ u))
 
-private theorem eval_dotAfterShear (u v x y : Vec) (t : ℝ) :
+private theorem eval_dotAfterShear (u v x y : VecOver K) (t : K) :
     (dotAfterShear u v x y).eval t = shear u v t x ⬝ᵥ shear u v t y := by
   rw [dotAfterShear, eval_quadratic]
   simp only [shear, add_dotProduct, dotProduct_add, smul_dotProduct, dotProduct_smul, smul_eq_mul]
   ring
 
-private noncomputable def projectionDet (u v x y : Vec) : ℝ :=
+private noncomputable def projectionDet (u v x y : VecOver K) : K :=
   (u ⬝ᵥ x) * (v ⬝ᵥ y) - (v ⬝ᵥ x) * (u ⬝ᵥ y)
 
-private noncomputable def detAfterShear (u v x y : Vec) : ℝ[X] :=
+private noncomputable def detAfterShear (u v x y : VecOver K) : K[X] :=
   quadratic (projectionDet u v x y)
     ((v ⬝ᵥ x) * (u ⬝ᵥ u) * (v ⬝ᵥ y) - (u ⬝ᵥ x) * (u ⬝ᵥ y) * (v ⬝ᵥ v))
     (-(v ⬝ᵥ x) * (u ⬝ᵥ y) * (u ⬝ᵥ u) * (v ⬝ᵥ v))
 
-private theorem eval_detAfterShear {u v : Vec} (huv : u ⬝ᵥ v = 0) (t : ℝ) (x y : Vec) :
+private theorem eval_detAfterShear {u v : VecOver K} (huv : u ⬝ᵥ v = 0) (t : K) (x y : VecOver K) :
     (detAfterShear u v x y).eval t =
       projectionDet u v (shear u v t x) (shear (-v) u t y) := by
   have hvu : v ⬝ᵥ u = 0 := (dotProduct_comm v u).trans huv
@@ -247,7 +265,7 @@ private theorem eval_detAfterShear {u v : Vec} (huv : u ⬝ᵥ v = 0) (t : ℝ) 
     dotProduct_smul, smul_eq_mul, dotProduct_neg, huv, hvu, neg_zero, mul_zero, add_zero]
   ring
 
-private theorem projectionDet_nonparallel {u v x y : Vec} (hx : x ≠ 0)
+private theorem projectionDet_nonparallel {u v x y : VecOver K} (hx : x ≠ 0)
     (det_ne : projectionDet u v x y ≠ 0) : x ×₃ y ≠ 0 := by
   intro parallel
   obtain ⟨a, eq⟩ := (cross_zero_iff_multiple hx).mp parallel
@@ -257,19 +275,17 @@ private theorem projectionDet_nonparallel {u v x y : Vec} (hx : x ≠ 0)
 
 /-- A common projective coordinate change makes the two sets of rays disjoint,
 and removes all orthogonal pairs within each set without altering incidences. -/
-theorem incidence_gives_faithful_embedding {P L : Type*} [Fintype P] [Fintype L]
-    {I : P → L → Prop} {point : P → Vec} {normal : L → Vec}
+theorem incidence_gives_faithful_embedding [Infinite K] {P L : Type*} [Fintype P] [Fintype L]
+    {I : P → L → Prop} {point : P → VecOver K} {normal : L → VecOver K}
     (realization : IsIncidenceRealization I point normal) :
-    ∃ w : P ⊕ L → Vec, IsEmbedding (incidenceGraph I) w ∧
+    ∃ w : P ⊕ L → VecOver K, IsEmbedding (incidenceGraph I) w ∧
       ∀ a b, a ≠ b → (w a ⬝ᵥ w b = 0 ↔ (incidenceGraph I).Adj a b) := by
-  obtain ⟨u, v, u_ne, v_ne, uv, point_projection, normal_projection⟩ :=
+  obtain ⟨u, v, uu, vv, uv, point_projection, normal_projection⟩ :=
     axes point normal realization.point_nonzero realization.normal_nonzero
   have vu : v ⬝ᵥ u = 0 := (dotProduct_comm v u).trans uv
   have u_neg_v : u ⬝ᵥ (-v) = 0 := by simp [uv]
-  have uu : u ⬝ᵥ u ≠ 0 := fun h => u_ne (dotProduct_self_eq_zero.mp h)
-  have vv : v ⬝ᵥ v ≠ 0 := fun h => v_ne (dotProduct_self_eq_zero.mp h)
-  have neg_vv : (-v : Vec) ⬝ᵥ (-v) ≠ 0 := by simpa using vv
-  let checks : (P × P) ⊕ ((L × L) ⊕ (P × L)) → ℝ[X]
+  have neg_vv : (-v : VecOver K) ⬝ᵥ (-v) ≠ 0 := by simpa using vv
+  let checks : (P × P) ⊕ ((L × L) ⊕ (P × L)) → K[X]
     | .inl (p, q) => dotAfterShear u v (point p) (point q)
     | .inr (.inl (l, m)) => dotAfterShear (-v) u (normal l) (normal m)
     | .inr (.inr (p, l)) => detAfterShear u v (point p) (normal l)
@@ -284,7 +300,7 @@ theorem incidence_gives_faithful_embedding {P L : Type*} [Fintype P] [Fintype L]
   obtain ⟨t, avoid⟩ := simultaneous_nonroots checks nonzero
   let p' := fun p => shear u v t (point p)
   let l' := fun l => shear (-v) u t (normal l)
-  let w : P ⊕ L → Vec := Sum.elim p' l'
+  let w : P ⊕ L → VecOver K := Sum.elim p' l'
   have pp (p q) : p' p ⬝ᵥ p' q ≠ 0 := by
     simpa [checks, p', eval_dotAfterShear] using avoid (.inl (p, q))
   have ll (l m) : l' l ⬝ᵥ l' m ≠ 0 := by
@@ -318,11 +334,11 @@ theorem incidence_gives_faithful_embedding {P L : Type*} [Fintype P] [Fintype L]
 
 /-- The produced graph is equivalent to the exact incidence problem even if
 orthogonality is checked only on edges. -/
-theorem embeddability_iff_incidence {P L : Type*} [Fintype P] [Fintype L]
+theorem embeddability_iff_incidence [Infinite K] {P L : Type*} [Fintype P] [Fintype L]
     (I : P → L → Prop) (joined : ∀ p q, p ≠ q → ∃ l, I p l ∧ I q l)
     (occupied : ∀ l, ∃ p, I p l) :
-    (∃ w, IsEmbedding (incidenceGraph I) w) ↔
-      ∃ point normal, IsIncidenceRealization I point normal := by
+    (∃ w : P ⊕ L → VecOver K, IsEmbedding (incidenceGraph I) w) ↔
+      ∃ (point : P → VecOver K) (normal : L → VecOver K), IsIncidenceRealization I point normal := by
   constructor
   · rintro ⟨w, embedding⟩
     exact ⟨_, _, embedding_gives_incidence joined occupied embedding⟩
@@ -337,13 +353,13 @@ structure LineSystem {P L : Type*} (I : P → L → Prop) : Prop where
   has_two_points : ∀ l, ∃ p q, p ≠ q ∧ I p l ∧ I q l
   unique_join : ∀ p q l m, p ≠ q → I p l → I q l → I p m → I q m → l = m
 
-def RealizesTriples {P L : Type*} (I : P → L → Prop) (point : P → Vec) : Prop :=
+def RealizesTriples {P L : Type*} (I : P → L → Prop) (point : P → VecOver K) : Prop :=
   (∀ p, point p ≠ 0) ∧ RayInjective point ∧
   ∀ p q r, p ≠ q →
     (point r ⬝ᵥ point p ×₃ point q = 0 ↔ ∃ l, I p l ∧ I q l ∧ I r l)
 
 private theorem incidence_preserves_triples {P L : Type*} {I : P → L → Prop}
-    (lines : LineSystem I) {point : P → Vec} {normal : L → Vec}
+    (lines : LineSystem I) {point : P → VecOver K} {normal : L → VecOver K}
     (realization : IsIncidenceRealization I point normal) : RealizesTriples I point := by
   refine ⟨realization.point_nonzero, realization.point_distinct, ?_⟩
   intro p q r distinct
@@ -364,7 +380,7 @@ private theorem incidence_preserves_triples {P L : Type*} {I : P → L → Prop}
     exact (lines.unique_join p q l m distinct pl ql pm qm).symm ▸ rm
 
 private theorem triples_give_incidence {P L : Type*} {I : P → L → Prop}
-    (lines : LineSystem I) {point : P → Vec} (realizes : RealizesTriples I point) :
+    (lines : LineSystem I) {point : P → VecOver K} (realizes : RealizesTriples I point) :
     ∃ normal, IsIncidenceRealization I point normal := by
   classical
   rcases realizes with ⟨point_ne, distinct, triples⟩
@@ -389,9 +405,9 @@ private theorem triples_give_incidence {P L : Type*} {I : P → L → Prop}
 
 /-- The incidence graph recognizes exactly the realizable rank-three
 triple relations of the line system. -/
-theorem embeddability_iff_triple_realization {P L : Type*} [Fintype P] [Fintype L]
+theorem embeddability_iff_triple_realization [Infinite K] {P L : Type*} [Fintype P] [Fintype L]
     (I : P → L → Prop) (lines : LineSystem I) :
-    (∃ w, IsEmbedding (incidenceGraph I) w) ↔ ∃ point, RealizesTriples I point := by
+    (∃ w : P ⊕ L → VecOver K, IsEmbedding (incidenceGraph I) w) ↔ ∃ point : P → VecOver K, RealizesTriples I point := by
   constructor
   · rintro ⟨w, embedding⟩
     have occupied (l : L) : ∃ p, I p l := by
@@ -404,11 +420,11 @@ theorem embeddability_iff_triple_realization {P L : Type*} [Fintype P] [Fintype 
     obtain ⟨w, embedding, _⟩ := incidence_gives_faithful_embedding realization
     exact ⟨w, embedding⟩
 
-theorem faithful_embeddability_iff_triple_realization {P L : Type*} [Fintype P] [Fintype L]
+theorem faithful_embeddability_iff_triple_realization [Infinite K] {P L : Type*} [Fintype P] [Fintype L]
     (I : P → L → Prop) (lines : LineSystem I) :
-    (∃ w, IsEmbedding (incidenceGraph I) w ∧
+    (∃ w : P ⊕ L → VecOver K, IsEmbedding (incidenceGraph I) w ∧
       ∀ a b, a ≠ b → (w a ⬝ᵥ w b = 0 ↔ (incidenceGraph I).Adj a b)) ↔
-      ∃ point, RealizesTriples I point := by
+      ∃ point : P → VecOver K, RealizesTriples I point := by
   constructor
   · rintro ⟨w, embedding, _⟩
     exact (embeddability_iff_triple_realization I lines).mp ⟨w, embedding⟩

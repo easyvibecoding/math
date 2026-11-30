@@ -6,6 +6,8 @@ Chia Chuan Hsu (許嘉銓) and GPT-6.2 Sol · November 30, 2026
 
 CG-Open16 asks whether a graph can be represented by distinct vectors in three dimensions, with perpendicular vectors at the ends of every edge. The cited Arends–Ouaknine–Wampler problem identifies opposite vectors on the same line. The literal wording also allows distinct coordinates on a shared direction. The integrated paper proves ∃ℝ-completeness under both readings and spells out the scope of each reduction. [Paper (PDF)](paper.pdf) · [CG-Open16](https://arxiv.org/html/2407.18006v1) · [Original definition, Section 2](https://people.mpi-sws.org/~joel/publications/ks11.pdf#page=5)
 
+The follow-up proves universality for realization schemes and gives a graph that forces irrational coordinates. [Orthogonal Realization Spaces](../orthogonal-realization-spaces/README.md)
+
 ## Results by vector convention
 
 | Edge-only decision | Hard graph class proved in the paper |

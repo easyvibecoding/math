@@ -31,6 +31,7 @@ import PhysicalAffine
 import PositiveStar
 import MatroidOrthogonality
 import OrthogonalConventions
+import OrthogonalRealizationSpaces
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -48,7 +49,7 @@ elab "#audit_research" : command => do
     `OrthogonalEmbeddability,
     `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,
     `SparseEditHardness, `HardnessFeasibility, `PhysicalAffine, `PositiveStar,
-    `MatroidOrthogonality, `OrthogonalConventions]
+    `MatroidOrthogonality, `OrthogonalConventions, `OrthogonalRealizationSpaces]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let owners := env.header.moduleNames.map fun module =>
     libraries.findIdx? (·.isPrefixOf module)

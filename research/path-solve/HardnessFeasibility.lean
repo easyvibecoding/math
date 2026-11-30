@@ -139,7 +139,7 @@ def EmbeddingConstraints (G : SimpleGraph V) (faithful : Bool) (x : V × Fin 3 �
     ∀ i j, i ≠ j → faithful = true → ¬ G.Adj i j → eval x (dot 3 i j) ≠ 0
 
 theorem embedding_iff_polynomial (G : SimpleGraph V) (faithful : Bool) :
-    (∃ v, IsEmbedding G v ∧
+    (∃ v : V → Vec, IsEmbedding G v ∧
       ∀ i j, i ≠ j → faithful = true → ¬ G.Adj i j → v i ⬝ᵥ v j ≠ 0) ↔
     ∃ x, EmbeddingConstraints G faithful x := by
   constructor

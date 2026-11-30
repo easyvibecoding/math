@@ -157,7 +157,7 @@ private theorem choose_twin_directions {V : Type*} (u : V × Bool → Vec)
 /-- Distinct unit vectors can use both signs on a direction. The two-copy
 construction converts their injectivity to projective injectivity. -/
 theorem rays_iff_distinct_unit_on_twins {V : Type*} (G : SimpleGraph V) :
-    (∃ v, IsEmbedding G v) ↔
+    (∃ v : V → Vec, IsEmbedding G v) ↔
       ∃ u, CoordinateEmbedding (twinGraph G) u ∧ ∀ p, UnitVector (u p) := by
   classical
   constructor
