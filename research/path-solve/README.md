@@ -6,6 +6,30 @@ Picture a grounded circuit with 100 adjustable branches meeting at one node. Inj
 
 [Paper (PDF)](sparse-edits.pdf) · [Lean 4 reduction](SparseEditHardness.lean) · [Solver benchmarks](#faster-repeated-solves-on-large-networks)
 
+## Three studies on sparse conductance edits
+
+| Paper | Main result | Artifacts |
+| --- | --- | --- |
+| A. Exact Affine Realizations under Sparse Interventions | Projection energies characterize hidden edits. On stars with $27^n$ branches, symmetric models require at least $9^n+1$ states and regular nonsymmetric pencils use at most $7^n+1$. | [PDF](exact-sparse-interventions.pdf) · [TeX](exact-sparse-interventions.tex) · [Hidden edits in Lean](HiddenPairRealizations.lean) · [Order separation in Lean](SchlafliGap.lean) |
+| B. Optimal Approximate Realizations under Sparse Edits | In calibrated two-edit star models, the optimal order is determined by a spherical-code problem. A deterministic model uses 257 states for 4,096 branches with a $2/47$ relative voltage error guarantee. A randomized construction applies to general collocated multiport systems. | [PDF](approximate-sparse-edits.pdf) · [TeX](approximate-sparse-edits.tex) · [Lean](ApproximateSparseEdits.lean) · [IBM results](sparse-sketch-ibm.json) |
+| C. Complexity of Minimum-Dimensional Sparse Realizations | Orders one and two are polynomial-time decidable. Order three is NP-complete with an all-visible center pin. Rational rank-two PSD completion has a polynomial-time sign verifier. Every fixed order from four on is $\exists\mathbb R$-complete. | [PDF](sparse-realization-complexity.pdf) · [TeX](sparse-realization-complexity.tex) · [Lean](SparseRealizationComplexity.lean) · [Certificate verifier](rational_planar_gram.py) |
+
+In A, Lean checks the mixed response, the two-eigenvalue split from the norm identity, the rank-one obstruction, the bilateral construction and the tensor separation with symmetric lower bound $9^n+1$. The full projection and minrank characterizations are manuscript proofs. In B, Lean checks the calibrated response, its sharp error window and the kernel intersection bound. The sketch probability and finite-field construction are manuscript proofs. In C, Lean checks the determinant cancellation, the scalar Gram conditions, center pinning, the doubled network's odd mode and phase isolation by orthogonal characters. The complexity arguments and the sign certificate proof are in the paper. [Exact rational validation](sparse-extensions-verification.json)
+
+Run from the repository root in the Python and Lean environments.
+
+```sh
+lake build HiddenPairRealizations SchlafliGap ApproximateSparseEdits SparseRealizationComplexity
+lake env lean -DwarningAsError=true research/ProofAudit.lean
+python -B research/path-solve/verify_sparse_extensions.py | diff -u research/path-solve/sparse-extensions-verification.json -
+```
+
+The numerical study uses positive resistor records from IBM PG1 and PG2 with a ground shunt on every node. It samples 256 queries per graph and edit budget and reports both voltage and decrement error. The order-129 sketch reached up to 3.14% voltage error and 42.12% decrement error. [Dataset](https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html) · [Raw results](sparse-sketch-ibm.json)
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B research/path-solve/benchmark_sparse_sketch.py /path/to/ibmpg1.spice.bz2 /path/to/ibmpg2.spice.bz2
+```
+
 ## Exact realization with one or two edits per query
 
 Suppose only certain pairs of branches can change together. Each permitted pair fixes an inner product between its edit directions. When each edit is visible on its own, the smallest symmetric model that injects and reads at the same port has exactly the minimum rank of a positive semidefinite completion of this partial Gram matrix. Deciding whether four states suffice is $\exists\mathbb R$-complete even on a grounded star with an editable center shunt. On the opening example with $m$ branches, allowing every pair forces order $m$ even among nonsymmetric affine models. [Manuscript](sparse-edits.tex) · [Prior low-rank completion work](https://arxiv.org/abs/1203.6602) · [Prior paired-load measurements](https://arxiv.org/html/2403.08074#S3.SS1)

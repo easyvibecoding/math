@@ -1,0 +1,160 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{\texorpdfstring{Complexity of Minimum-Dimensional\\Sparse Realizations}{Complexity of Minimum-Dimensional Sparse Realizations}}
+\newcommand{\PaperShortTitle}{Complexity of Sparse Realizations}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\er}{\exists\mathbb R}
+\begin{document}
+\paperheading
+\begin{papersummary}
+Given a rational grounded conductance network, a collocated port, and a list of pairs of edits, we study whether one symmetric affine pencil of order at most \(d\) answers every allowed query. Orders one and two are decidable in polynomial time, including invisible edits. Order three is NP-hard on networks whose editable branches all have positive baseline conductance. It is NP-complete on the all-visible center-pinned subclass. The certificate also gives NP membership for rational rank-two positive semidefinite completion, a problem left open in the earlier rank-constrained completion study. Every fixed order \(d\ge4\) is \(\er\)-complete. Separately, a clique formula computes the exact order for chordal pair graphs in the all-visible case.
+\end{papersummary}
+
+\section{Input model and complexity}
+
+A rational symmetric grounded matrix \(K\) has nonpositive off-diagonals and strict positive row sums. An edit increases the conductance of an allowed branch or ground shunt, with incidence column \(b_i\). A fixed port \(p\) is used for injection and readout. The response under edits \(z_i\ge0\) is
+\[
+ F(z)=p^\top(K+\textstyle\sum_i z_i b_ib_i^\top)^{-1}p .
+\]
+Allow every singleton and the pairs in a graph \(G\). A reduced model is
+\(\gamma+c^\top(I+\sum_i z_i A_i)^{-1}c\) with real \(d\times d\) symmetric \(A_i\), regular throughout these supports. Its constant term is free. Write \(a_i=b_i^\top K^{-1}p\), \(g_{ij}=b_i^\top K^{-1}b_j\), and call an edit visible if \(a_i\ne0\). These are rational, even though the whitened vectors \(w_i=K^{-1/2}b_i\) need not be.
+
+We use two characterizations. For all-visible data, the minimum order equals the minimum rank of a positive semidefinite completion of the partial Gram on the port and the edits, with entries \(a_i\) on port--edit pairs, \(g_{ii}\) on edit diagonals, and \(g_{ij}\) on allowed edit pairs. The port diagonal is free \cite{sparse}. With hidden edits the companion theorem \cite{exact} uses visible Gram vectors \(v_i\) and an orthogonal projector \(P_j\) with \(P_jc=0\) per hidden edit. It fixes \(\|P_jv_i\|^2=g_{ij}^2/g_{jj}\) on mixed pairs, interpreted as zero at \(g_{jj}=0\). Thus for fixed \(d\) the decision belongs to \(\er\), the class of problems that reduce in polynomial time to existential real polynomial feasibility. For example \(P_j=P_j^\top=P_j^2\), \(P_jc=0\), and the energy conditions are polynomial constraints with rational coefficients.
+
+\section{Polynomial decision at orders one and two}
+
+\begin{theorem}\label{thm:poly}
+Orders one and two can be decided in polynomial time in the input bit length.
+\end{theorem}
+\begin{proof}
+When there are no visible edits, all allowed responses are constant by the characterization. Otherwise \(c\ne0\). Let \(x=1/\|c\|^2>0\) and remove the projection on \(c\) from each visible \(v_i\). Put
+\[
+ R_i(x)=g_{ii}-a_i^2x,\qquad R_{ij}(x)=g_{ij}-a_i a_jx .
+\]
+The residual vectors must have these diagonals and allowed inner products. At order one every residual and every hidden projection is zero. Thus finitely many linear equalities, plus \(x>0\), decide the result.
+
+At order two the residuals are real scalars. On each allowed visible pair impose
+\begin{align*}
+ R_i(x)R_j(x)-R_{ij}(x)^2
+ &=g_{ii}g_{jj}-g_{ij}^2\\
+ &\quad -x\bigl(g_{ii}a_j^2+g_{jj}a_i^2-2g_{ij}a_ia_j\bigr)=0.
+\end{align*}
+Also require \(R_i(x)\ge0\). At a fixed \(x\), any edge incident to a zero residual has \(R_{ij}=0\) by the determinant condition. On the remaining graph check whether signs \(\sigma_i\in\{\pm1\}\) exist with \(\sigma_i\sigma_j=\operatorname{sign}R_{ij}\) on each edge. Propagate from an arbitrary root in each component and test the induced signs on every edge. Then \(u_i=\sigma_i\sqrt{R_i}\) constructs the scalars.
+
+For a hidden edit, the projector acts on the one-dimensional residual space, so it is zero or identity there. If every required energy is zero, choose the zero projector. Otherwise one nonzero energy forces the identity and all adjacent visible residual diagonals must equal their specified energies. Those are additional linear equalities in \(x\). Across the whole system a nonconstant equality either fixes \(x\) uniquely or is inconsistent with another. A nonzero constant equality is also inconsistent. If every equality is identically zero, there are no forced hidden identities, since their visible diagonal constraints have nonzero slope. Choose \(x>0\) smaller than all \(g_{ii}/a_i^2\). All visible residuals are then positive in squared norm and each \(R_{ij}\) on a visible edge has constant sign throughout this interval, by the determinant condition. Every possible feasible \(x\) on its boundary can also be tested, by enumerating the at most \(m\) rational breakpoints \(g_{ii}/a_i^2\). Within the feasible interval all sign tests are identical. Rational comparisons and graph propagation are polynomial. Square roots are only needed to construct a mathematical witness.
+\end{proof}
+
+\section{Center pinning and positive physical realization}
+
+Include a designated center edit \(b_0=p=e_0\), and allow every pair with it. Thus \(w_0=h\) in the source. Let \(K_{II}\) be the interior principal block after removing the port. For branch edits entirely in the interior put
+\[
+ C_{ij}=b_i^\top K_{II}^{-1} b_j .
+\]
+If every edit is visible, the dimension problem after pinning is exactly the minimum completion rank of this leaf Gram plus one.
+Indeed \(v_0^\top v_0=a_0=g_{00}\) and \(v_i^\top v_0=a_i\) are forced by the visible Gram condition. The residuals \(v_i-(a_i/g_{00})v_0\) have prescribed inner products \(g_{ij}-a_i a_j/g_{00}\). For a physical source this is \(C_{ij}\) by the block inverse restricted to the interior. Conversely append an orthogonal \(v_0\) of norm \(\sqrt{g_{00}}\), use \(c=v_0\), and add the prescribed projection of each \(v_i\). This uses only prescribed Gram entries.
+
+\begin{proposition}[Positive branch construction]\label{prop:lift}
+Let \(C\) be rational symmetric, with unit diagonal and \(\|C-I\|_\infty\le1/8\). There is a rational grounded network with center edit and strictly positive baseline conductance on each editable interior branch whose conditional Gram is \(C\). All the edits are visible. The network is constructible in polynomial bit time.
+\end{proposition}
+\begin{proof}
+For every label \(i\) introduce doubled nodes \(i^+,i^-\), with edit incidence \(b_i=e_{i^+}-e_{i^-}\). Set \(D_-=2C^{-1}\), and define \(D_+\) by diagonal \(D_{-,ii}-1/2\) and off-diagonals \(-|D_{-,ij}|\). In the ordinary node basis define
+\[
+ K_{II}=\tfrac12
+ \begin{pmatrix}D_++D_- & D_+-D_-\\ D_+-D_- & D_++D_-\end{pmatrix}.
+\]
+Every off-diagonal is nonpositive. The within-label edge \(i^+i^-\) has conductance \(1/4\). Since \(\|C^{-1}-I\|_\infty\le1/7\), every row sum of \(K_{II}\), which equals the corresponding row sum of \(D_+\), is at least \(2-2/7-1/2>1\). Attach node \(0\) to each plus node with conductance \(1/4\), holding \(K_{II}\) fixed by assigning the remaining row sum to a positive ground shunt. The full block matrix is
+\(
+ K=\left(\begin{smallmatrix}1+\mathbf1^\top g&-g^\top\\-g&K_{II}\end{smallmatrix}\right)
+\)
+with \(g_{i^+}=1/4\), \(g_{i^-}=0\). The center ground shunt has conductance one. The row-sum and sign conditions give strict diagonal dominance and positive definiteness.
+
+The odd basis vectors \((e_{i^+}-e_{i^-})/\sqrt{2}\) reduce \(K_{II}\) to \(D_-\). Thus \(b_i^\top K_{II}^{-1}b_j=2(D_-^{-1})_{ij}=C_{ij}\). Center-to-branch coupling is \(a_i=g_{00}b_i^\top K_{II}^{-1}g=(g_{00}/8)\sum_j C_{ij}>0\). The center is itself visible. Exact rational matrix inversion and the remaining arithmetic have polynomial bit complexity in the size of \(C\).
+\end{proof}
+
+\section{Hardness at order three and above}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},vertex/.style={circle,draw=teal,fill=softteal,minimum size=6mm,inner sep=1pt}]
+\node[vertex] (u) at (0,0) {\(u\)};
+\node[vertex] (v) at (2,0) {\(v\)};
+\draw[thick,teal] (u)--(v) node[midway,above] {\(\ell_e\)};
+\draw[-{Latex},thick] (2.65,0)--(3.55,0);
+\node[vertex] (a) at (4.1,0) {\(u\)};
+\node[vertex,draw=rust,fill=softrust] (z) at (6.35,0) {\(z_e\)};
+\node[vertex] (b) at (8.6,0) {\(v\)};
+\draw[thick,teal] (a)--(z) node[midway,above] {\(\sin(\alpha\ell_e)\)};
+\draw[thick,teal] (z)--(b) node[midway,above] {\(0\)};
+\end{tikzpicture}
+\caption{One length constraint is encoded by two prescribed inner products, each between unit vectors. The ground network realizes these constraints as residual Gram entries.}
+\end{figure}
+
+\begin{theorem}\label{thm:np}
+Order three is NP-hard even on the positive networks of Proposition~\ref{prop:lift}. On the subclass with an all-visible center pin the problem is NP-complete.
+\end{theorem}
+\begin{proof}
+Start with the NP-hard problem of realizing positive integer edge lengths \(\ell_e\in\{1,2\}\) on a line \cite{saxe}. Take \(D=\sum_e\ell_e\) and \(\alpha=2\arctan(1/[32(D+1)])\). Both \(\cos\alpha,\sin\alpha\) are rational and \(\alpha D<1/16\). For each original edge \(e=uv\), introduce one new \(z_e\) with prescribed inner products
+\[
+ u_v^\top z_e=0,\qquad u_u^\top z_e=\sin(\alpha\ell_e)
+\]
+among unit vectors. All other off-diagonals can be zero to build the source matrix \(C\), with the diagonals one. Each row has absolute off-diagonal sum bounded by \(\alpha D\), so Proposition~\ref{prop:lift} applies. The small-angle principle is used in rank-constrained Gram hardness \cite{env}; the subdivision keeps the specified correlations small enough for the grounded conductance construction.
+
+Suppose the inner products have a planar completion. Each \(z_e\) is a unit normal to \(u_v\), so the angles of \(u_u,u_v\), taken modulo \(\pi\), differ by \(+\alpha\ell_e\) or \(-\alpha\ell_e\). Fix a sign per oriented edge. On each fundamental cycle of a spanning forest the signed sum is zero modulo \(\pi\) and has absolute value below \(\pi\). Thus it is zero over the reals. Integrate the signed lengths along the forest to obtain line positions. Conversely use angles \(\alpha\) times the line positions, and choose the sign of each unit normal \(z_e\) so that the prescribed positive sine is attained. This produces a rank-two Gram completion precisely for positive line instances. Center pinning adds one dimension.
+
+For NP membership apply the rank-two completion test below to the residual Gram obtained by center pinning.
+\end{proof}
+
+\begin{theorem}[A polynomial certificate for rational planar Gram completion]\label{thm:planar-cert}
+Given a rational partial symmetric matrix with all diagonal entries specified, deciding whether it has a positive semidefinite completion of rank at most two is NP-complete.
+\end{theorem}
+\begin{proof}
+Hardness already holds for unit diagonals \cite{env}. For membership, reject negative diagonal entries and violated specified two-by-two minors. Delete any zero diagonal, whose corresponding row must be zero. Write \(d_i>0\) for each remaining diagonal. For each oriented constraint edge \(e=ij\), with prescribed inner product \(g_e\), guess a sign \(\sigma_e\). Its candidate phase is
+\[
+ z_e=\frac{g_e+\mathrm{i}\sigma_e\sqrt{d_i d_j-g_e^2}}{\sqrt{d_i d_j}} .
+\]
+Use its conjugate in the reverse direction. Unit phases integrate into planar directions exactly when the product is one around each fundamental cycle \cite{env}. The positive square roots of the diagonal lengths then recover vectors with the required norms. The sign per edge is the certificate. We next show how to verify every cycle in polynomial bit time.
+
+On a fixed cycle, discard the positive real denominators for the test of phase. Multiply the real numerators separately, and group the nonreal numerators by square class of the positive radicand. To group them it suffices to test whether a ratio is a rational square. Within each group multiply in its imaginary quadratic field to get a nonzero element \(U_j\). If the cycle product has phase one then \(\prod_j U_j/\overline U_j=1\). The latter equation holds only if each ratio \(u_j=U_j/\overline U_j\) equals \(\pm1\). To see this take the Galois group \(\Gamma\) of the compositum of the imaginary quadratic fields. Distinct square classes give distinct nontrivial characters \(\chi_j:\Gamma\to\{\pm1\}\). Each automorphism sends \(u_j\) to \(u_j^{\chi_j}\). For one fixed \(j\), multiply all conjugates of \(\prod_j u_j=1\), each raised to \(\chi_j\) of the conjugating automorphism. Character orthogonality isolates \(u_j^{|\Gamma|}=1\). Since \(|\Gamma|\) is a power of two, the only possibilities in an imaginary quadratic field are \(\pm1\) and, in \(\mathbb Q(\mathrm{i})\) alone, \(\pm\mathrm{i}\). There is at most one group of the latter type. Its ratio could not be imaginary while all other ratios are real and the product is one.
+
+It follows that each \(U_j\) must be either purely real or purely imaginary. Compute the sign of its nonzero coefficient and the number of imaginary groups. Accept the cycle precisely when the product of the real numerator signs, the group signs, and the powers of \(\mathrm{i}\) is \(+1\). This test is sufficient because the discarded denominators are positive and the complete product has unit modulus. It also treats rational phases and repeated square classes. The products use two rational coordinates per group. Each coordinate has polynomial bit length by using a product of the input denominators and bounding the numerators by the product of the input magnitudes in these two-coordinate multiplications. A spanning forest supplies a polynomial number of cycles. Thus signs can be verified without constructing the compositum.
+\end{proof}
+
+\begin{theorem}\label{thm:er}
+For every fixed \(d\ge4\), order at most \(d\) is \(\er\)-complete, even on the positive baseline class of Proposition~\ref{prop:lift}.
+\end{theorem}
+\begin{proof}
+Start with the real three-dimensional weak orthogonal embeddability problem \cite{ortho}, in which adjacent vertices require orthogonality and nonadjacent labels may share a line. Add a universal clique of size \(d-4\); its orthogonal unit vectors reserve \(d-4\) dimensions, leaving three for the original vertices under an order-\((d-1)\) residual bound. Set \(C=I\) on all these labels, with prescribed off-diagonal entries zero precisely where the graph requires orthogonality. Proposition~\ref{prop:lift} realizes the data and the center pin adds one to the minimum rank. Membership was shown above.
+\end{proof}
+
+\section{Chordal graphs and exact dimension}
+
+\begin{theorem}\label{thm:chordal}
+For a chordal permitted-pair graph \(G\) with all edits visible, let \(G_C\) be the source Gram on a maximal clique \(C\), let \(a_C\) be the corresponding port vector of inner products, and let \(t_C=a_C^\top G_C^\dagger a_C\). Set \(t_*=\max_C t_C\). The minimum order is
+\[
+ \max_C\left(\rank G_C+\mathbf1_{\{t_*>t_C\}}\right).
+\]
+In particular, a forest admits order at most three.
+\end{theorem}
+\begin{proof}
+If there are no edits the response is constant and order zero suffices. Otherwise append the common port vertex to \(G\), which preserves chordality. The port-augmented maximal cliques specify matrices
+\(
+ \left(\begin{smallmatrix}t&a_C^\top\\a_C&G_C\end{smallmatrix}\right).
+\)
+Every \(a_C\) is in the column space of \(G_C\), since the data are source Gram products. Congruence elimination gives blocks \(G_C\) and \(t-t_C\). Thus positive semidefiniteness requires \(t\ge t_C\), and the rank is \(\rank G_C+\mathbf1_{\{t>t_C\}}\). Dancis's chordal completion theorem identifies the minimum global rank at a fixed feasible \(t\) as the maximum of these clique ranks \cite{dancis}. This quantity is nondecreasing in the feasible range, so \(t=t_*\) is optimal. Maximal clique enumeration and rational systems \(G_Cy=a_C\) compute ranks and \(t_C=a_C^\top y\) in polynomial time. Forest cliques have size at most two.
+\end{proof}
+
+\section{Scope and verification}
+
+The case of order three with a free port diagonal on general inputs remains between NP-hardness and membership in \(\er\). For a specified rational residual partial Gram matrix, Theorem~\ref{thm:planar-cert} answers the rank-two membership question left open in \cite{env}. Work on cycle polynomials studies the same angle identities via algebraic boundaries \cite{lmt}. Once the edge signs have been given, the certificate here verifies one choice by arithmetic in quadratic fields. The chordal formula concerns all-visible data. Lean checks the residual determinant identity, the branch pinning constraints, the doubled network's odd-mode action, and the character orthogonality and phase isolation used by the certificate. The hardness source theorem, angular path integration, quadratic field and torsion arguments, bit complexity, and use of chordal completion are manuscript proofs. \artifact{path-solve}.
+
+\begin{thebibliography}{9}
+\bibitem{sparse} C. C. Hsu and GPT-6.2 Sol. \emph{Affine Realizations under Sparse Conductance Edits}, revision 3, 2026. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/sparse-edits.pdf}{Manuscript}.
+\bibitem{exact} C. C. Hsu and GPT-6.2 Sol. \emph{Exact Affine Realizations under Sparse Interventions}, 2026. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/exact-sparse-interventions.pdf}{Manuscript}.
+\bibitem{saxe} J. B. Saxe. Embeddability of weighted graphs in \(k\)-space is strongly NP-hard. 17th Allerton Conf., 480--489, 1979. \href{https://citeseerx.ist.psu.edu/document?doi=40c783985abafb4ea653373c0ffbfd76f27ab7a5&repid=rep1&type=pdf}{Author report}.
+\bibitem{env} M. E.-Nagy, M. Laurent, and A. Varvitsiotis. Complexity of the positive semidefinite matrix completion problem with a rank constraint. \href{https://arxiv.org/abs/1203.6602}{arXiv:1203.6602}.
+\bibitem{ortho} C. C. Hsu and GPT-6.2 Sol. \emph{Three-Dimensional Orthogonal Embeddability Is \(\er\)-Complete}, 2026. \href{https://github.com/easyvibecoding/math/blob/main/research/orthogonal-embeddability/paper.pdf}{Manuscript}.
+\bibitem{dancis} J. Dancis. Positive semidefinite completions of partial Hermitian matrices. \emph{Linear Algebra Appl.} 175, 97--114, 1992. \href{https://doi.org/10.1016/0024-3795(92)90304-S}{DOI}.
+\bibitem{lmt} M. Laurent, F. M. Mascarin, and S. Telen. The algebraic boundary of graph elliptopes, 2026. \href{https://arxiv.org/abs/2605.02484}{arXiv:2605.02484}.
+\end{thebibliography}
+\end{document}

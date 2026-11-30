@@ -6,6 +6,30 @@
 
 [論文 PDF](sparse-edits.pdf) · [Lean 4 歸約](SparseEditHardness.lean) · [求解器效能比較](#大型網路的快速重複求解)
 
+## 稀疏電導修改的三篇延伸研究
+
+| 論文 | 主要結果 | 資料 |
+| --- | --- | --- |
+| A. 精確仿射實現 | 用投影能量刻畫單獨修改時讀不到的方向。在有 $27^n$ 條支路的一族接地星形電路上，對稱模型至少要 $9^n+1$ 維，非對稱模型至多用 $7^n+1$ 維。 | [PDF](exact-sparse-interventions.pdf) · [原稿](exact-sparse-interventions.tex) · [隱藏改動 Lean](HiddenPairRealizations.lean) · [維度差 Lean](SchlafliGap.lean) |
+| B. 近似仿射實現 | 逐項校準的星形模型，其成對查詢最小維度由球面點配置決定。確定性構造將 4,096 條支路壓到 257 維，任意配對和任意非負改動幅度下，電壓相對誤差最多 $2/47$。一般共置多端口系統有隨機壓縮上界。 | [PDF](approximate-sparse-edits.pdf) · [原稿](approximate-sparse-edits.tex) · [Lean](ApproximateSparseEdits.lean) · [IBM 實測](sparse-sketch-ibm.json) |
+| C. 最小維度的計算複雜度 | 一、二階可在多項式時間判定。有中心錨點且每項改動皆可單獨觀測時，三階是 NP-complete。有理秩二半正定補全也有多項式時間的符號驗證器。固定四階以上是 $\exists\mathbb R$-complete。 | [PDF](sparse-realization-complexity.pdf) · [原稿](sparse-realization-complexity.tex) · [Lean](SparseRealizationComplexity.lean) · [證書驗證器](rational_planar_gram.py) |
+
+A 的 Lean 核對混合改動響應、由範數等式推出的雙特徵值分解、隱藏改動的秩一障礙、雙側構造，以及對稱側下界 $9^n+1$ 的張量證書。完整的投影與最小秩刻畫寫在論文。B 核對成對電壓、精確誤差區間和核空間交集界。隨機嵌入與有限體構造寫在論文。C 核對行列式消去、一維 Gram 條件、中心錨點、加倍電路的奇模態，以及利用特徵標正交性分離相位的步驟。複雜度歸約和符號證書的正確性在論文證明。[有理數驗算](sparse-extensions-verification.json)
+
+使用專案的 Lean 與 Python 環境，從 Repo 根目錄執行。
+
+```sh
+lake build HiddenPairRealizations SchlafliGap ApproximateSparseEdits SparseRealizationComplexity
+lake env lean -DwarningAsError=true research/ProofAudit.lean
+python -B research/path-solve/verify_sparse_extensions.py | diff -u research/path-solve/sparse-extensions-verification.json -
+```
+
+試驗使用 IBM PG1 和 PG2 的正電阻子圖，並替每個節點加上接地電導。每張圖對兩種改動數各抽 256 組。129 維模型在這批查詢中的最大電壓誤差為 3.14%，而變化量的最大相對誤差為 42.12%。[資料集](https://web.ece.ucsb.edu/~lip/PGBenchmarks/ibmpgbench.html) · [原始結果](sparse-sketch-ibm.json)
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B research/path-solve/benchmark_sparse_sketch.py /path/to/ibmpg1.spice.bz2 /path/to/ibmpg2.spice.bz2
+```
+
 ## 每次只改一條或兩條邊時，模型最少需要幾個變數
 
 如果只有指定的配對可以一起改，每個允許的配對就固定了兩個改動方向的內積。當每條支路單獨改動都能影響讀值時，使用對稱矩陣、在同一端口注入和讀取的模型，其最小維度恰好是這個半正定 Gram 矩陣補全的最小秩。即使電路只是帶有可調中心接地支路的星形，判斷四個變數夠不夠也是 $\exists\mathbb R$-complete。開頭的星形例子推廣到 $m$ 條支路時，若允許任意配對，最少需要 $m$ 個變數，這個下界也適用於非對稱仿射模型。[論文原稿](sparse-edits.tex) · [低秩補全的先行研究](https://arxiv.org/abs/1203.6602) · [雙負載量測的先行研究](https://arxiv.org/html/2403.08074#S3.SS1)

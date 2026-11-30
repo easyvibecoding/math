@@ -11,6 +11,11 @@ import PatchReferences
 import PatchTemplates
 import SparseEdits
 import SparseEditReduction
+import ApproximateSparseEdits
+import NonSymmetricSparseEdits
+import SchlafliGap
+import HiddenPairRealizations
+import SparseRealizationComplexity
 import NeuralInterventions
 import SharedInterventions
 import SilentQueries
@@ -35,7 +40,9 @@ elab "#audit_research" : command => do
   let env ← getEnv
   let libraries := #[`RevisionSearch, `RoadRouting, `WindowJoins, `SudokuGirth, `Residues, `LeafCapResidues,
     `CorridorMerge, `BiconnectedRecovery, `PatchRank, `PatchReferences, `PatchTemplates, `SparseEdits,
-    `SparseEditReduction, `NeuralInterventions, `SharedInterventions, `SilentQueries,
+    `SparseEditReduction, `ApproximateSparseEdits, `NonSymmetricSparseEdits, `SchlafliGap,
+    `HiddenPairRealizations, `SparseRealizationComplexity, `NeuralInterventions,
+    `SharedInterventions, `SilentQueries,
     `OrthogonalEmbeddability,
     `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,
     `SparseEditHardness, `HardnessFeasibility, `PhysicalAffine, `PositiveStar,

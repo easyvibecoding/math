@@ -48,6 +48,9 @@ compile_paper "$repo/research/path-solve" note.tex path-solve
 compile_paper "$repo/research/path-solve" hybrid-patches.tex hybrid-patches
 compile_paper "$repo/research/path-solve" shared-scale-patches.tex shared-scale-patches
 compile_paper "$repo/research/path-solve" sparse-edits.tex sparse-edits
+for topic in exact-sparse-interventions approximate-sparse-edits sparse-realization-complexity; do
+  compile_paper "$repo/research/path-solve" "$topic.tex" "$topic"
+done
 compile_paper "$repo/research/neural-circuits" paper.tex neural-interventions
 compile_paper "$repo/research/neural-circuits" shared-edits.tex shared-interventions
 compile_paper "$repo/research/neural-circuits" silent-queries.tex silent-interventions

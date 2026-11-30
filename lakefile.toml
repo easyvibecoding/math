@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions"]
 
 [[require]]
 name = "mathlib"
@@ -139,4 +139,27 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "OrthogonalConventions"
 srcDir = "research/orthogonal-embeddability"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "ApproximateSparseEdits"
+srcDir = "research/path-solve"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "NonSymmetricSparseEdits"
+srcDir = "research/path-solve"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "SchlafliGap"
+srcDir = "research/path-solve"
+
+[[lean_lib]]
+name = "SparseRealizationComplexity"
+srcDir = "research/path-solve"
+
+[[lean_lib]]
+name = "HiddenPairRealizations"
+srcDir = "research/path-solve"
 leanOptions = { warningAsError = true }

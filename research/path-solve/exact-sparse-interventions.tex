@@ -1,0 +1,144 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{Exact Affine Realizations under Sparse Interventions}
+\newcommand{\PaperShortTitle}{Exact Affine Realizations under Sparse Interventions}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\geometry{top=20mm,bottom=17mm,left=21mm,right=21mm}
+\setlength{\parskip}{3pt plus .5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+\paperheading
+\begin{papersummary}
+What dimension is needed for one affine matrix pencil to answer a family of one- and two-coordinate intervention queries? We characterize the exact symmetric collocated order even when some edit directions have zero direct coupling to the port. In that case, the missing Gram constraints are replaced by projection energies. A rational example needs a rank-two hidden edit in every order-four realization, although its source edits all have rank one. We also relate the orders on grounded stars to orthogonal rank and real matrix minrank. The classical Schläfli graph certificate, transferred to this model, gives grounded stars with \(27^n\) leaves for which the symmetric order is at least \(9^n+1\) and a regular nonsymmetric pencil has order at most \(7^n+1\).
+\end{papersummary}
+
+\section{Query model}
+
+Let \(w_i,h\in\mathbb R^N\), let \(X_i=w_iw_i^\top\), and write
+\[
+ F(z)=h^\top\bigl(I+\textstyle\sum_i z_i X_i\bigr)^{-1}h,\qquad z_i\ge0.
+\]
+An allowed query has empty support, one edit, or a pair from a prescribed graph \(G\). Both coordinates of an allowed pair vary independently. A symmetric collocated realization of order \(d\) has response
+\(\gamma+c^\top(I+\sum_i z_i A_i)^{-1}c\), with \(A_i=A_i^\top\in\mathbb R^{d\times d}\).
+The pencil must be invertible for all allowed queries. The constant \(\gamma\) matches the baseline, so exactness is equivalent to equality of the response decrements. A general realization allows nonsymmetric \(A_i\) and separate input and output vectors \(r,\ell\). We put \(a_i=w_i^\top h\), \(g_{ij}=w_i^\top w_j\), and call \(i\) visible if \(a_i\ne0\) and hidden otherwise. For a grounded network of conductance matrix \(K\), edit incidence \(b_i\), and collocated port \(p\), the whitened data are \(w_i=K^{-1/2}b_i\) and \(h=K^{-1/2}p\).
+
+\begin{theorem}[Projection conditions for hidden edits]\label{thm:hidden}
+A symmetric collocated realization of order \(d\) exists if and only if there are \(c\in\mathbb R^d\), a vector \(v_i\) for each visible edit, and an orthogonal projector \(P_j\) for each hidden edit, such that
+\begin{align*}
+ c^\top v_i &=a_i,\qquad v_i^\top v_i=g_{ii} &&\text{for each visible }i,\\
+ v_i^\top v_j&=g_{ij} &&\text{on each visible--visible pair},\\
+ P_jc&=0 &&\text{for each hidden }j,\\
+ \|P_jv_i\|^2&=g_{ij}^2/g_{jj} &&\text{on each visible--hidden pair}.
+\end{align*}
+A zero right denominator is interpreted as zero. The realizers may be chosen as \(A_i=v_iv_i^\top\) for visible \(i\) and \(A_j=g_{jj}P_j\) for hidden \(j\).
+\end{theorem}
+\begin{proof}
+For any fixed nonnegative vector supported on an allowed pair, equality along its ray implies equality of every moment of positive degree. This follows by expanding the inverse near the origin, where the pencils are identity at zero. Singleton moments of orders one and two show that \(A_jc=0\) on hidden edits, since \(c^\top A_j^2c=\|A_jc\|^2=0\). For visible \(i\) define \(v_i=A_ic/a_i\). The same moments give the first line, and the cross term at order two gives the second.
+
+Fix a visible--hidden pair \(i,j\) and put \(C(u)=uA_i+A_j\), \(u>0\). Because \(C(u)c=ua_iv_i\), the degree \(q+2\) moment for \(C(u)\) equals \(u^2a_i^2 v_i^\top C(u)^qv_i\). The source has the same factor with \(v_i\) replaced by \(w_i\) and \(A_i,A_j\) by \(X_i,X_j\). Cancel the factor and take \(u\downarrow0\). The result is
+\[
+ v_i^\top A_j^qv_i=w_i^\top X_j^q w_i .
+\]
+For \(\lambda=g_{jj}>0\), the right side is \(\lambda^{q-1}g_{ij}^2\) for \(q\ge1\). Combining the cases \(q=2,3,4\) gives
+\[
+ \|(A_j^2-\lambda A_j)v_i\|^2=0 .
+\]
+The spectral theorem places \(v_i\) in the sum of eigenspaces for \(0,\lambda\). Taking \(P_j\) to be the projector onto the \(\lambda\)-eigenspace gives \(P_jc=0\), and the \(q=1\) identity gives its required projection energy. When \(\lambda=0\), use \(P_j=0\).
+
+Conversely all proposed edit matrices are positive semidefinite, so the pencil is regular. Hidden-only supports leave \(c\) fixed. Visible-only supports follow the two-column inverse update identity, which uses precisely their Gram and port inner products. On a mixed pair, first invert \(I+s\lambda P_j\) as \(I-\tfrac{s\lambda}{1+s\lambda}P_j\). The remaining rank-one update gives the decrement
+\[
+ \frac{t a_i^2}
+ {1+t\left(g_{ii}-\frac{s\lambda}{1+s\lambda}\|P_jv_i\|^2\right)} .
+\]
+This depends only on the specified data and equals the source formula on the pair.
+\end{proof}
+
+\begin{proposition}[A hidden edit requiring rank two]\label{prop:hidden-rank}
+There is a rational five-dimensional source with rank-one edits whose minimum symmetric order is four. At that order, the hidden edit cannot have rank one.
+\end{proposition}
+\begin{proof}
+Use \(h=e_0\), a visible anchor \(w_0=h\), and four visible columns \(h+e_3\pm\tfrac35e_1\), \(h+e_3\pm\tfrac35e_2\). Allow all visible pairs. The hidden vector is \(w_*=\tfrac35e_3+\tfrac45e_4\) and can be paired with each visible column. The visible Gram block has rank four, which is a lower bound. In dimension four, use the same visible vectors and port, and for the hidden edit project onto \(\operatorname{span}(e_1,e_2)\). Each of the four residuals has squared projection \(9/25\), matching the mixed-pair condition, and the anchor has zero projection.
+
+In any dimension-four realization the visible Gram block fixes those vectors up to an orthogonal transformation. The anchor paired with the hidden edit forces zero projection on \(e_0\). A rank-one hidden edit would give a proper unit vector \((x,y,z)\) in the remaining space satisfying
+\[
+ (z+\tfrac35 x)^2=(z-\tfrac35 x)^2
+ =(z+\tfrac35 y)^2=(z-\tfrac35 y)^2=9/25 .
+\]
+As \(zx=zy=0\), the case \(z=0\) gives \(x^2=y^2=1\), and the case \(z\ne0\) gives \(x=y=0\) and \(z^2=9/25\). Both violate unit norm. A rank-zero edit also fails to produce the required energies.
+\end{proof}
+
+\section{Grounded stars with prescribed branch pairs}
+
+Use the unit baseline \(K=I\), a port and editable center shunt \(w_0=h=e_0\), and \(m\) independently editable branches \(w_i=e_0-e_i\). Each vertex has a unit fixed shunt. A branch is allowed to be added with a nonnegative conductance from zero. The center edit may occur with every branch, and leaf--leaf pairs are allowed precisely on \(G\). Define \(\xi(G)\) as the least dimension of unit vectors orthogonal on \(G\)-edges. Define \(\rho(G)\) as the minimum rank of a real matrix with ones on its diagonal and zeros on both orientations of every \(G\)-edge.
+
+\begin{theorem}[Symmetric and rank-one nonsymmetric order]\label{thm:star}
+The symmetric collocated order on this star is \(1+\xi(G)\). Among general pencils whose edits have rank at most one, the minimum order is \(1+\rho(G)\), and a common input and output port attains it.
+\end{theorem}
+\begin{proof}
+All edits are visible. In a symmetric realization the visible moment conditions give a unit anchor \(v_0\), with \(v_i^\top v_0=1\), \(\|v_i\|^2=2\), and \(v_i^\top v_j=1\) on \(G\)-edges. Subtract \(v_0\) from each \(v_i\) to get a representation in \(v_0^\perp\). Conversely take such a representation and add a unit anchor orthogonal to it, using that anchor as the port.
+
+For the general upper bound factor a fitting matrix as \(B_{ij}=y_i^\top x_j\) with vectors of length \(\rho(G)\). Use the pencil with edit matrices \(u_i v_i^\top\), where \(u_i=e_0+x_i,\ v_i=e_0+y_i\), and \(u_0=v_0=e_0\). Use the common port \(e_0\). On every allowed support \(S\), the bilateral Gram \(V_S^\top U_S\) equals the source Gram \(W_S^\top W_S\). For the diagonal matrix \(Z\) of positive edits on \(S\), \(Z^{-1}+V_S^\top U_S\) is positive definite and the determinant identity ensures regularity of \(I+U_SZV_S^\top\). The inverse update identity then matches the exact voltage decrement \(\mathbf1^\top(Z^{-1}+V_S^\top U_S)^{-1}\mathbf1\).
+
+For the rank-one lower bound of order \(d\), write \(A_i=u_i v_i^\top\). The first moment gives \((\ell^\top u_i)(v_i^\top r)=1\). Rescale the factors reciprocally so both port products are one. Put \(M_{ij}=v_i^\top u_j\). A singleton second moment fixes \(M_{ii}=g_{ii}\). On any allowed pair \(i,j\), the coefficient of \(z_i z_j\) in the second moment gives \(M_{ij}+M_{ji}=2g_{ij}\). The coefficient of \(z_i^2z_j\) in the third gives
+\[
+ g_{ii}(M_{ij}+M_{ji})+M_{ij}M_{ji}
+ =2g_{ii}g_{ij}+g_{ij}^2 .
+\]
+Thus \(M_{ij}=M_{ji}=g_{ij}\). The center row and column are both all ones. Taking the Schur complement at \(M_{00}=1\) gives a fitting leaf matrix of rank \(\rank M-1\le d-1\).
+\end{proof}
+
+\section{An unbounded order separation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},leaf/.style={circle,draw=teal,fill=softteal,inner sep=2pt}]
+\node[leaf,draw=rust,fill=softrust] (o) at (0,0) {\(0\)};
+\foreach \n/\x/\y in {1/1.3/1.0,2/1.65/.43,3/1.65/-.43,4/1.3/-1.0}
+ {\node[leaf] (l\n) at (\x,\y) {\(\n\)};\draw[teal,thick] (o)--(l\n);}
+\draw[thick,rust] (o)--(-.75,0) node[left] {port};
+\draw[dashed,rust] (l1) to[bend left=43] (l2);
+\draw[dashed,rust] (l2) to[bend left=44] (l4);
+\node[align=left,anchor=west] at (3,.50) {Solid lines are editable conductances.};
+\node[align=left,anchor=west] at (3,-.06) {Dashed lines mark permitted leaf pairs.};
+\node[align=left,anchor=west] at (3,-.62) {The center shunt can pair with every leaf.};
+\end{tikzpicture}
+\caption{The permitted-pair graph is imposed on the branches of a grounded star. Fixed ground shunts are omitted.}
+\end{figure}
+
+\begin{theorem}[Separation on a rational grounded network]\label{thm:gap}
+For each positive integer \(n\) there is such a grounded star with \(27^n\) branches for which
+\[
+ d_{\rm sym}\ge 9^n+1,\qquad d_{\rm general}\le 7^n+1.
+\]
+Consequently the ratio of the minimum orders is unbounded.
+\end{theorem}
+\begin{proof}
+We give the classical 27-label fitting certificate explicitly \cite{haemers}. Let the rows \((t_i,p_i)\in\mathbb R\times\mathbb R^6\) be the six \((0,e_a)\), the six \((2,-\sum_{b\ne a}e_b)\), and the fifteen \((1,-e_a-e_b)\) for \(a<b\). Set \(B_{ij}=p_i^\top p_j-t_it_j\). It has diagonal one, off-diagonal entries in \(\{0,-1\}\), and rank at most seven. These entry claims follow directly from the pairwise intersections of the one-, five-, and two-element coordinate supports. The row sums equal \(-9\) because \(\sum_i t_i=27\), \(\sum_i p_i=-9\mathbf1\), and \(3t_i+\mathbf1^\top p_i=1\). Write \(J=\mathbf1\mathbf1^\top\), \(X=(J+B)/2\). For any coefficient vector with \(y=\sum_i \alpha_i\) and \(p=\sum_i\alpha_i p_i\), the quadratic form of \(J+B\) is
+\[
+ y^2+\|p\|^2-(y-\mathbf1^\top p)^2/9\ \ge\ (2/9)(y^2+\|p\|^2)
+\]
+by Cauchy--Schwarz. Thus \(X\succeq0\), with diagonal one and row sum nine.
+
+Take the \(n\)-fold tensor powers \(B_n,X_n\). Join distinct labels by an edge precisely when the corresponding entry of \(B_n\) vanishes. The matrix \(B_n\) fits the graph with rank at most \(7^n\). The matrix \(X_n\) has Gram vectors \(x_i\), unit norm and row sum \(9^n\), and \(X_{n,ij}=0\) for distinct nonadjacent labels. Indeed, on a nonedge every coordinate of \(B_n\) contributes a nonzero entry, at least one of which is \(-1\) off the diagonal of \(B\).
+
+If \(q_i\in\mathbb R^r\) are unit vectors orthogonal on edges, the \(x_i\otimes q_i\otimes q_i\) are mutually orthogonal unit vectors. Contract the last two factors against \(\sum_{\ell=1}^r e_\ell\otimes e_\ell\), which has norm \(\sqrt r\). This sends their sum to \(\sum_i x_i\). Hence \(27^n9^n\le r\,27^n\) and \(r\ge9^n\). Apply Theorem~\ref{thm:star}.
+\end{proof}
+
+\section{Related work and verification}
+
+The transfer starts from the visible Gram order characterization in the original sparse conductance study \cite{sparse}. Positive semidefinite completion supplies the all-visible language \cite{dancis}. Tunable-port identification also uses mixed load sweeps to recover couplings in a Schur complement \cite{vna}. Bilinear switched-system realization treats ordered products via a Hankel matrix \cite{petreczky}. Here constant edits give sums of moments with prescribed support, and the hidden conditions fix norms of projections onto a common spectral subspace. The separation uses the Haemers and Lovász graph certificate as an order gap for two-edit grounded-network queries. The bound on the nonsymmetric side applies to regular algebraic pencils.
+
+Lean checks bilateral Gram sufficiency, the symmetric residual constraints, and both bounds of the tensor separation. It also checks the two-point split from a norm identity, the rank-one hidden obstruction, and the exact mixed projection formula. The necessity argument between the query model and the common hidden spectral projector, and the exact rank-one minrank lower bound are manuscript proofs. The exact-arithmetic companion checks the four-dimensional hidden construction and the finite fitting certificate on rational queries. \artifact{path-solve}.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{0.5pt}
+\setlength{\parskip}{0pt}
+\bibitem{sparse} C. C. Hsu and GPT-6.2 Sol. \emph{Affine Realizations under Sparse Conductance Edits}, revision 3, 2026. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/sparse-edits.pdf}{Manuscript}.
+\bibitem{dancis} J. Dancis. Positive semidefinite completions of partial Hermitian matrices. \emph{Linear Algebra Appl.} 175, 97--114, 1992. \href{https://doi.org/10.1016/0024-3795(92)90304-S}{DOI}.
+\bibitem{vna} P. del Hougne. Virtual VNA, 2024. \href{https://arxiv.org/abs/2403.08074}{arXiv:2403.08074}.
+\bibitem{haemers} W. H. Haemers. On some problems of Lov\'asz concerning the Shannon capacity of a graph. \emph{IEEE Trans. Inform. Theory} 25(2), 231--232, 1979. \href{https://doi.org/10.1109/TIT.1979.1056027}{DOI}.
+\bibitem{petreczky} M. Petreczky. Realization theory for linear and bilinear switched systems. \emph{ESAIM Control Optim. Calc. Var.} 17(2), 446--471, 2011. \href{https://www.numdam.org/item/COCV_2011__17_2_446_0.pdf}{Paper}.
+\end{thebibliography}
+\end{document}

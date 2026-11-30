@@ -76,7 +76,9 @@ jobs:
           python -B research/path-solve/verify_template_patches.py --library "$library"
           python -B research/path-solve/render_amps_report.py | diff -u research/path-solve/shared-scale-results.tex -
       - name: Check sparse conductance edits with rational arithmetic
-        run: python -B research/path-solve/verify_sparse_edits.py | diff -u research/path-solve/sparse-edits-verification.json -
+        run: |
+          python -B research/path-solve/verify_sparse_edits.py | diff -u research/path-solve/sparse-edits-verification.json -
+          python -B research/path-solve/verify_sparse_extensions.py | diff -u research/path-solve/sparse-extensions-verification.json -
 
   papers:
     name: Build research PDFs

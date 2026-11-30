@@ -1,0 +1,95 @@
+{
+  "hidden_pair": {
+    "visible_rank": 4,
+    "hidden_projection_rank": 2,
+    "rational_queries": 240
+  },
+  "schlafli": {
+    "labels": 27,
+    "fitting_rank": 7,
+    "witness_row_sum": 9,
+    "allowed_pairs": 243,
+    "rational_queries": 486
+  },
+  "finite_field_code": {
+    "seed": 40017,
+    "tests": [
+      {
+        "field_size": 4,
+        "vectors": 64,
+        "tested_products": 2016
+      },
+      {
+        "field_size": 16,
+        "vectors": 128,
+        "tested_products": 8128
+      },
+      {
+        "field_size": 32,
+        "vectors": 96,
+        "tested_products": 4560
+      }
+    ],
+    "certified_dimensions": [
+      {
+        "branches": 512,
+        "order": 65,
+        "worst_relative_error": "2/23"
+      },
+      {
+        "branches": 4096,
+        "order": 257,
+        "worst_relative_error": "2/47"
+      },
+      {
+        "branches": 32768,
+        "order": 1025,
+        "worst_relative_error": "2/95"
+      },
+      {
+        "branches": 262144,
+        "order": 4097,
+        "worst_relative_error": "2/191"
+      },
+      {
+        "branches": 2097152,
+        "order": 16385,
+        "worst_relative_error": "2/383"
+      }
+    ]
+  },
+  "calibrated_pair": {
+    "rational_queries": 252
+  },
+  "physical_order_three": [
+    {
+      "editable_branches": 6,
+      "nodes": 13,
+      "cycle_lengths": [
+        1,
+        1,
+        2
+      ],
+      "line_sign_certificates": 2,
+      "planar_sign_certificates": 8,
+      "conditional_gram_entries_checked": 36
+    },
+    {
+      "editable_branches": 6,
+      "nodes": 13,
+      "cycle_lengths": [
+        1,
+        1,
+        1
+      ],
+      "line_sign_certificates": 0,
+      "planar_sign_certificates": 0,
+      "conditional_gram_entries_checked": 36
+    }
+  ],
+  "rational_planar_certificate": {
+    "exact_fixtures": 9,
+    "unequal_diagonal_vertices": 4,
+    "tested_dependent_radical_classes": 4
+  }
+}
