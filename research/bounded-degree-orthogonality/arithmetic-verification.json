@@ -1,0 +1,69 @@
+{
+  "arithmetic_circuit": {
+    "cells": 6,
+    "vertices": 243,
+    "edges": 394,
+    "maximum_degree": 6,
+    "two_center_connections": 8,
+    "connections_not_single_projections": 8,
+    "wire_parameters": [
+      [
+        -2,
+        1,
+        -2
+      ],
+      [
+        -2,
+        1,
+        -2
+      ],
+      [
+        -2,
+        1,
+        -2
+      ],
+      [
+        -2,
+        1,
+        -2
+      ],
+      [
+        -2,
+        1,
+        -1
+      ],
+      [
+        -2,
+        1,
+        -2
+      ],
+      [
+        -2,
+        1,
+        -2
+      ],
+      [
+        -3,
+        2,
+        -3
+      ]
+    ],
+    "faithful_shear": [
+      7,
+      1
+    ]
+  },
+  "prefix_constraint": {
+    "interval_starts": [
+      4,
+      2
+    ],
+    "rational_surplus": "6805/4",
+    "square_roots": [
+      "0",
+      "0",
+      "9/2",
+      "41"
+    ]
+  }
+}

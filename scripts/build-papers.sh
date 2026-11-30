@@ -59,6 +59,7 @@ compile_paper "$repo/research/orthogonal-embeddability" paper.tex orthogonal-emb
 compile_paper "$repo/research/orthogonal-realization-spaces" paper.tex orthogonal-realization-spaces
 compile_paper "$repo/research/countable-orthogonality" paper.tex countable-orthogonality
 compile_paper "$repo/research/locally-finite-orthogonality" paper.tex locally-finite-orthogonality
+compile_paper "$repo/research/bounded-degree-orthogonality" paper.tex bounded-degree-orthogonality
 compile_paper "$repo/research/orthogonal-incidence-compilation" paper.tex orthogonal-incidence-compilation
 compile_paper "$repo/research/orthogonal-gluing" paper.tex orthogonal-gluing
 compile_paper "$repo/research/square-free-canonicity" paper.tex square-free-canonicity

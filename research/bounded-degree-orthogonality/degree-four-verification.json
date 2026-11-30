@@ -1,0 +1,108 @@
+{
+  "prefixes": [
+    {
+      "blocks": 1,
+      "vertices": 22,
+      "edges": 35,
+      "maximum_degree": 4,
+      "last_input": "-2",
+      "first_output_bits": [
+        4,
+        2
+      ],
+      "gluing_parameters": [],
+      "faithful_shear": [
+        2,
+        1
+      ]
+    },
+    {
+      "blocks": 2,
+      "vertices": 49,
+      "edges": 82,
+      "maximum_degree": 4,
+      "last_input": "-2",
+      "first_output_bits": [
+        6,
+        5
+      ],
+      "gluing_parameters": [
+        1
+      ],
+      "faithful_shear": [
+        2,
+        1
+      ]
+    },
+    {
+      "blocks": 4,
+      "vertices": 103,
+      "edges": 176,
+      "maximum_degree": 4,
+      "last_input": "-2",
+      "first_output_bits": [
+        24,
+        22
+      ],
+      "gluing_parameters": [
+        2,
+        1,
+        1
+      ],
+      "faithful_shear": [
+        4,
+        1
+      ]
+    },
+    {
+      "blocks": 8,
+      "vertices": 211,
+      "edges": 364,
+      "maximum_degree": 4,
+      "last_input": "-2",
+      "first_output_bits": [
+        383,
+        381
+      ],
+      "gluing_parameters": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "faithful_shear": [
+        9,
+        1
+      ]
+    },
+    {
+      "blocks": 10,
+      "vertices": 265,
+      "edges": 458,
+      "maximum_degree": 4,
+      "last_input": "-2",
+      "first_output_bits": [
+        1533,
+        1530
+      ],
+      "gluing_parameters": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "faithful_shear": [
+        11,
+        1
+      ]
+    }
+  ]
+}

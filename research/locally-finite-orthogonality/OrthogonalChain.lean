@@ -135,9 +135,9 @@ theorem no_real_recurrence (x : ℕ → ℝ) (h : ∀ j, x j = 1 + (x (j + 1)) ^
   linarith [bound j, lower j]
 
 /-- Determinant of the three row vectors in cyclic order. -/
-private def triple (u v w : Vec) : ℝ := (u ×₃ v) ⬝ᵥ w
+def triple (u v w : Vec) : ℝ := (u ×₃ v) ⬝ᵥ w
 
-private theorem triple_vecMul (u v w : Vec) (A : Matrix (Fin 3) (Fin 3) ℝ) :
+theorem triple_vecMul (u v w : Vec) (A : Matrix (Fin 3) (Fin 3) ℝ) :
     triple (u ᵥ* A) (v ᵥ* A) (w ᵥ* A) = triple u v w * A.det := by
   simp only [triple, dotProduct_comm (crossProduct _ _), triple_product_eq_det]
   change (Matrix.of ![w ᵥ* A, u ᵥ* A, v ᵥ* A]).det =
@@ -147,12 +147,12 @@ private theorem triple_vecMul (u v w : Vec) (A : Matrix (Fin 3) (Fin 3) ℝ) :
   ext i j
   fin_cases i <;> rfl
 
-private theorem triple_scale (u v w : Vec) (a b c : ℝ) :
+theorem triple_scale (u v w : Vec) (a b c : ℝ) :
     triple (a • u) (b • v) (c • w) = a * b * c * triple u v w := by
   simp [triple, LinearMap.map_smul, LinearMap.smul_apply, smul_dotProduct, dotProduct_smul]
   ring
 
-private theorem from_incidence {u v w n : Vec} (hn : n ≠ 0)
+theorem from_incidence {u v w n : Vec} (hn : n ≠ 0)
     (hu : u ⬝ᵥ n = 0) (hv : v ⬝ᵥ n = 0) (hw : w ⬝ᵥ n = 0) :
     triple u v w = 0 :=
   collinear_of_incident hn hu hv hw
@@ -162,12 +162,12 @@ private theorem frame_scale {u : Vec} (h0 : u 0 = 0) (h1 : u 1 = 0) :
   funext i
   fin_cases i <;> simp [Pi.smul_apply, h0, h1]
 
-private theorem affine_scale {u : Vec} (h : u 2 ≠ 0) :
+theorem affine_scale {u : Vec} (h : u 2 ≠ 0) :
     u = u 2 • ![u 0 / u 2, u 1 / u 2, 1] := by
   funext i
   fin_cases i <;> simp [Pi.smul_apply, mul_div_cancel₀, smul_eq_mul, h]
 
-private abbrev Scaled (u v : Vec) : Prop := ∃ s : ℝ, s ≠ 0 ∧ u = s • v
+abbrev Scaled (u v : Vec) : Prop := ∃ s : ℝ, s ≠ 0 ∧ u = s • v
 
 set_option maxHeartbeats 750000 in
 /-- Every direction-injective placement of a block has a calibrated affine
@@ -322,7 +322,7 @@ theorem chart_of_tile {w : Point ⊕ Line → Vec} (h : IsEmbedding (incidenceGr
   · exact ⟨_, neg_ne_zero.mpr z1, cz⟩
   · exact ⟨_, neB, cb⟩
 
-private noncomputable def crossRatio (p : Pin → Vec) (c : Vec) : ℝ :=
+noncomputable def crossRatio (p : Pin → Vec) (c : Vec) : ℝ :=
   triple (p .value) (p .zero) c * triple (p .one) (p .infinity) c /
     (triple (p .value) (p .infinity) c * triple (p .one) (p .zero) c)
 
@@ -351,12 +351,12 @@ private theorem ratio_of_determinant_scales {p q : Pin → Vec} {c d : Vec}
     ring
   rw [numerator, denominator, mul_div_mul_left _ _ hk]
 
-private def mark (s : ℝ) (a : Pin) : Vec := point s a.source
+def mark (s : ℝ) (a : Pin) : Vec := point s a.source
 
 private theorem target_mark (s : ℝ) (a : Pin) : point s a.target = mark (1 + s ^ 2) a := by
   cases a <;> rfl
 
-private theorem ratio_in_chart (s : ℝ) {p : Pin → Vec} {A : Matrix (Fin 3) (Fin 3) ℝ}
+theorem ratio_in_chart (s : ℝ) {p : Pin → Vec} {A : Matrix (Fin 3) (Fin 3) ℝ}
     {c : Vec} (hd : A.det ≠ 0) (h : ∀ a, Scaled (p a ᵥ* A) (mark s a))
     (hc : triple (p .infinity) (p .zero) c ≠ 0) : crossRatio p c = s := by
   choose f hn hf using h
@@ -391,7 +391,7 @@ private theorem ratio_in_chart (s : ℝ) {p : Pin → Vec} {A : Matrix (Fin 3) (
   field_simp [h1]
   ring
 
-private theorem triple_off {u v n c : Vec} (huv : u ×₃ v ≠ 0)
+theorem triple_off {u v n c : Vec} (huv : u ×₃ v ≠ 0)
     (hu : u ⬝ᵥ n = 0) (hv : v ⬝ᵥ n = 0) (hc : c ⬝ᵥ n ≠ 0) :
     triple u v c ≠ 0 := by
   obtain ⟨a, ha⟩ := (cross_zero_iff_multiple huv).mp
@@ -406,7 +406,7 @@ private theorem central_triple (u v c : Vec) (a b : ℝ) :
     Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
-private theorem bridge_preserves_ratio {p q : Pin → Vec} {c ns nt : Vec} {l : Pin → Vec}
+theorem bridge_preserves_ratio {p q : Pin → Vec} {c ns nt : Vec} {l : Pin → Vec}
     (hc : c ⬝ᵥ ns ≠ 0) (ht : c ⬝ᵥ nt ≠ 0)
     (nsep : ∀ a, nt ×₃ l a ≠ 0)
     (pne : ∀ a, p a ≠ 0) (qne : ∀ a, q a ≠ 0)

@@ -57,6 +57,11 @@ jobs:
         run: |
           python3 -B research/locally-finite-orthogonality/verify_chain.py | diff -u research/locally-finite-orthogonality/verification.json -
 
+      - name: Verify bounded-degree orthogonality with rational arithmetic
+        run: |
+          python3 -B research/bounded-degree-orthogonality/verify_degree_four.py | diff -u research/bounded-degree-orthogonality/degree-four-verification.json -
+          python3 -B research/bounded-degree-orthogonality/verify_bounded_arithmetic.py | diff -u research/bounded-degree-orthogonality/arithmetic-verification.json -
+
       - name: Check shared nonincidence guards and minimum covers
         run: |
           python3 -B research/orthogonal-incidence-compilation/verify_compilation.py | diff -u research/orthogonal-incidence-compilation/verification.json -
