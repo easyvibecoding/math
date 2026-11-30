@@ -2,7 +2,7 @@
 
 [English](README.md) · 繁體中文
 
-[論文](paper.pdf) · [Lean 4](CountableOrthogonality.lean) · [精確算術結果](verification.json)
+[論文](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24689088) · [Lean 4](CountableOrthogonality.lean) · [精確算術結果](verification.json)
 
 一張無限圖的每個有限片段都放得進三維，整張圖卻放不進去，可能嗎？可以。我們構造出一張無四環的可數連通二分圖。每個有限誘導子圖都有忠實正交實現，但整張圖無法用互異的方向在三維實現。
 

@@ -2,7 +2,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Paper](paper.pdf) · [Lean 4](CountableOrthogonality.lean) · [Exact arithmetic results](verification.json)
+[Paper](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24689088) · [Lean 4](CountableOrthogonality.lean) · [Exact arithmetic results](verification.json)
 
 Can every finite piece of a graph fit in three dimensions while the whole graph cannot? Yes. We construct a countable connected bipartite graph with no four-cycles. Every finite induced subgraph has a faithful orthogonal placement. The whole graph has no placement with distinct projective directions.
 
