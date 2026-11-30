@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{\texorpdfstring
+  {Sharing Nonincidence Guards\\in Orthogonal Realizations}
+  {Sharing Nonincidence Guards in Orthogonal Realizations}}
+\newcommand{\PaperShortTitle}{Sharing Nonincidence Guards}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+
+\begin{document}
+\paperheading
+\begin{papersummary}
+We turn finite exact point--line incidence data into a bipartite graph whose
+three-dimensional orthogonal embeddings recover the prescribed data. A missing
+incidence is already enforced if the original graph has a three-edge path
+between its endpoints. For the bipartite graph of the remaining \(r\) pairs,
+let \(\tau\) be its minimum vertex cover size. Sharing one auxiliary point or
+line at each chosen endpoint adds \(r+\tau\) vertices and \(2r+\tau\) edges.
+This is optimal for the construction with one private vertex per remaining pair.
+The forgetful map of exact realization schemes is smooth and surjective of
+relative dimension \(\tau\), with rational geometric fibers.
+\end{papersummary}
+\artifact{orthogonal-incidence-compilation}
+
+\section{Which missing incidences need a guard?}
+
+Let \(I\subset P\times L\) be a finite labelled incidence datum. In an exact
+realization over a field \(K\), points are rays in \(K^3\) and lines are rays in
+its dual. Each family is injective, and \(p^{\mathsf T}n_l=0\) holds exactly when
+\((p,l)\in I\). The associated graph has the two label sets as its parts.
+An orthogonal embedding assigns distinct nonzero rays to the vertices and
+requires zero dot product on every edge. A faithful embedding also requires
+nonzero dot product on every pair of distinct nonadjacent vertices. Earlier work
+uses incidence data for orthogonal realization spaces and field
+separations~\cite{spaces,hermitian}, building on point--line realization
+theory~\cite{lee-vakil}.
+
+Suppose \(pl\) is absent but \(p-m-q-l\) is an incidence path. If \(p\) were
+also on \(l\), the two distinct points \(p,q\) would both be on the two
+distinct lines \(l,m\). In dimension two the two points determine a unique
+line. Thus every direction-injective orthogonal embedding already enforces
+\(pl\)'s nonincidence. The argument uses distinct rays within each part.
+
+Write \(R\subset P\times L\) for the missing pairs with no such path, and let
+\(r=|R|\). A vertex cover of this bipartite graph is a set of point and line
+labels meeting every pair in \(R\). Choose a cover and assign each residual
+pair to one of its endpoints in the cover. For a chosen point \(p\), add a
+line \(m_p\) through \(p\). For each pair \((p,l)\) assigned to \(p\), add a
+private point on \(m_p\) and \(l\). For a chosen line \(l\), add a point \(q_l\)
+on \(l\). For each pair \((p,l)\) assigned to \(l\), add a private line
+through \(p\) and \(q_l\). Denote the resulting incidence datum by \(J\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}, point/.style={circle,draw=teal,
+  fill=softteal,minimum size=8mm,inner sep=0pt},
+  line/.style={rounded corners=2pt,draw=rust,fill=softrust,minimum width=10mm,
+  minimum height=7mm,inner sep=2pt}]
+  \node[point] (p) at (0,0) {\(p\)};
+  \node[line] (m) at (1.7,0) {\(m_p\)};
+  \node[point] (q1) at (3.6,.6) {\(q_1\)};
+  \node[point] (q2) at (3.6,-.6) {\(q_2\)};
+  \node[line] (l1) at (5.5,.6) {\(l_1\)};
+  \node[line] (l2) at (5.5,-.6) {\(l_2\)};
+  \draw[thick] (p)--(m) (m)--(q1) (m)--(q2) (q1)--(l1) (q2)--(l2);
+  \node[anchor=west,text width=47mm] at (6.2,0)
+    {The two new paths share the line \(m_p\). Each forbids its missing pair.};
+\end{tikzpicture}
+\caption{One new line through \(p\) handles both \(pl_1\) and \(pl_2\).
+The two new points are intersections with the original lines. The dual construction shares a point.}
+\label{fig:shared}
+\end{figure}
+
+\newpage
+\section{Equivalence and size}
+
+\begin{theorem}\label{thm:field}
+For every infinite field \(K\), the following conditions are equivalent.
+\begin{enumerate}
+\item \(I\) has an exact point--line realization over \(K\).
+\item The incidence graph of \(J\) has a direction-injective orthogonal embedding over \(K\).
+\item The incidence graph of \(J\) has a faithful direction-injective embedding over \(K\).
+\end{enumerate}
+An exact realization of \(I\) extends to an exact realization of \(J\) with
+the original projective coordinates fixed. The graph of \(J\) is connected if
+\(P,L\) are both nonempty, and inherits absence of four-cycles from the graph of \(I\).
+\end{theorem}
+
+\begin{proof}
+For the reverse implication, every original missing pair has a three-edge
+path, either in \(I\) or through the new vertices. Restriction of an edge-only
+embedding therefore recovers the exact original datum over any field.
+
+To extend an exact realization, add the chosen endpoint groups in any order.
+For a point \(p\) with assigned lines \(l_1,\ldots,l_s\), consider the pencil
+of lines through \(p\). Choose \(m_p\) distinct from all existing lines and
+avoiding all existing points except \(p\). For each assigned \(l_i\) also
+require that \(m_p\) avoid the intersection of \(l_i\) with any other existing
+line. Each of these finitely many excluded points differs from \(p\), since
+\(p\) is not on \(l_i\). A projective line over \(K\) is infinite, so one can
+make the choice. The points \(m_p\cap l_i\) are distinct from the existing
+points and from each other, and lie on just their two prescribed lines among
+the lines present. For a line with assigned points, extend by projective
+duality. No later group prescribes an incidence between its own auxiliary
+labels and the auxiliary labels of an earlier group. Repeated extension
+realizes \(J\) exactly. A dual projective change of coordinates on all points
+and normals then gives a faithful embedding, by the shear lemma
+of~\cite{spaces}. Condition 3 implies condition 2 by restriction of the edge
+requirements.
+
+For connectivity every original mixed pair has a path of length at most three,
+and each new vertex attaches to the original vertices. To check four-cycles,
+consider two line labels. Two original lines have no new point in common.
+An original line and an auxiliary line can share a new point in a group
+only when that line is the target of a residual pair. They then cannot share
+the original anchor because that residual pair is absent. Two row-center
+lines have disjoint neighbors. A row-center line and a private new line can
+share only one original point. Two private new lines would have the same
+residual-pair label if they shared both neighbors. This exhausts the possibilities.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+If the cover has size \(c\), the construction adds exactly \(r+c\) vertices
+and \(2r+c\) edges. For the construction with one private vertex per residual
+pair and one shared vertex at each chosen endpoint, both costs are minimized
+by taking a minimum vertex cover of \(R\).
+\end{proposition}
+
+\begin{proof}
+Every chosen endpoint accounts for one added vertex and one edge to its
+original label. Every residual pair accounts for one private vertex and two
+edges. Any choice of endpoints supporting this construction must meet each
+residual pair, so the minimum possible endpoint count is the minimum cover
+size \(\tau\). By the bipartite matching--cover theorem, a matching of size
+\(\tau\) certifies this minimum. The implementation finds a matching by
+augmenting paths~\cite{berge} and then computes a cover by alternating
+reachability. A verifier can check a cover and an equally large matching
+directly from the residual pairs.
+\end{proof}
+
+\newpage
+\section{What happens to the realization space?}
+
+For a datum \(I\), let \(X_I\) be the scheme of exact realizations over
+\(\ZZ\). It is cut out by the incidence equations in
+\((\PP^2)^P\times(\PP^{2*})^L\), with the same-family diagonals and the
+zero loci for the missing incidences removed. Let \(Y_J\) impose the incidence
+equations of \(J\) and the same-family diagonal exclusions. Thus \(X_J\)
+is an open subscheme of \(Y_J\).
+
+\begin{theorem}\label{thm:scheme}
+For a cover of size \(c\), both maps \(X_J\to X_I\) and \(Y_J\to X_I\) are
+smooth and surjective of relative dimension \(c\). Their geometric fibers
+are nonempty opens of \((\PP^1)^c\), hence integral and rational. Both maps
+lift every point over an infinite field with its original coordinates fixed.
+\end{theorem}
+
+\begin{proof}
+The three-edge argument works over every geometric point of \(Y_J\).
+Consequently its projection onto the original labels factors through the
+open conditions of \(X_I\). This uses that a section avoiding its zero locus
+at every geometric point factors through the complement of that locus.
+
+Over \(X_I\), the possible row-center lines form the projectivization
+of the rank-two bundle of linear forms annihilating the original anchor.
+The possible column-center points are given by the dual bundle. Form the
+fiber product of these \(c\) projective line bundles. Restrict to the open
+where each defining pair for a private vertex consists of distinct rays.
+The join or meet gives that vertex by the three signed minors. Locally at
+a unit minor, the two linear equations determine the projective vertex by
+solving for two coordinates. The expressions agree on overlaps and hence
+give the unique vertex over arbitrary base schemes. This identifies \(Y_J\)
+with the further open where all required same-family diagonals are avoided.
+The additional nonincidences of \(X_J\) cut out another open in this product.
+
+The product is smooth of relative dimension \(c\), and each geometric
+fiber is a product of projective lines. The extension in
+Theorem~\ref{thm:field}, before the shear, lies in \(X_J\) and works over any
+infinite field. Applied over algebraically closed residue fields, it also
+shows that every geometric fiber of both opens is nonempty. The conclusions
+follow, including surjectivity on infinite-field points.
+\end{proof}
+
+A faithful orthogonal embedding also imposes open conditions excluding cross-family
+ray coincidences and orthogonal pairs within each family. The proof of
+Theorem~\ref{thm:field} permits a common projectivity to meet these conditions.
+The fixed-coordinate statement of Theorem~\ref{thm:scheme} is for \(X_J\) and
+\(Y_J\). Over \(\mathbb C\), taking the coordinatewise conjugate of each
+normal converts the bilinear realization into a Hermitian one. The reverse
+implication uses only within-family ray distinctness, which this operation
+preserves. The faithful complex extension uses the Hermitian shear
+of~\cite{hermitian}.
+
+\newpage
+\section{Certificates and examples}
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Original datum & Missing & Residual & Cover & New vertices & New edges\\
+\midrule
+Quadratic-field graph~\cite{spaces} & 76 & 0 & 0 & 0 & 0\\
+Möbius--Kantor~\cite{hermitian} & 40 & 0 & 0 & 0 & 0\\
+Open Fano~\cite{hermitian} & 29 & 1 & 1 & 2 & 3\\
+20 disjoint incidences & 380 & 380 & 20 & 400 & 780\\
+Mixed integer lift & 10 & 8 & 3 & 11 & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(n\ge 2\) disjoint incidences, \(R\) is the complete bipartite graph with
+a perfect matching removed. A cyclic matching gives \(\tau=n\), so there are
+\(n^2\) added vertices. Separate three-edge paths for all residual pairs would
+use \(2n(n-1)\) added vertices. This comparison uses the same witness rule
+and makes the sharing effect independent of the initial path savings.
+
+Additional geometric relations can exclude pairs with no original three-edge
+witness. For example, deleting one incidence from the Fano plane creates a
+missing pair that is forced to be nonincident in characteristic zero. An
+extra incidence there would realize the full Fano plane~\cite{hermitian}.
+The residual graph records the reach of the local witness rule.
+
+The verifier checks the certificates, labels, edges, four-cycle condition and
+every original missing pair in the compiled graph. It also checks all 512
+labelled \(3\times3\) incidence tables and an exact integer-coordinate lift
+that uses both orientations of sharing. These are deterministic checks.
+The recorded local run used macOS on arm64. The Linux CI runs the same script.
+
+\paragraph{Formal verification.}
+\file{IncidenceCompilation.lean} verifies that the construction gives every
+original missing pair a three-edge witness, that every embedding restricts
+to an exact original realization, and that there is one private vertex per
+residual pair. It verifies the vertex count, the matching lower bound, and
+the equivalence in the guard-free case. \file{SharedIncidenceGeometry.lean}
+verifies each geometric extension and the equivalence for plans equipped
+with a finite schedule of those extensions. The manuscript constructs the
+schedule for an arbitrary plan and proves smoothness, connectivity, the
+four-cycle assertion, and the optimal cover construction. The compiler and
+its certificate checker run independently in Python.
+
+\begin{thebibliography}{9}
+\bibitem{spaces} C.\ C.\ Hsu and GPT-6.2 Sol.
+\emph{Orthogonal Realization Spaces and the Cubic Grid Conjecture}, 2026.
+\href{https://github.com/easyvibecoding/math/blob/main/research/orthogonal-realization-spaces/paper.pdf}{Manuscript}.
+
+\bibitem{hermitian} C.\ C.\ Hsu and GPT-6.2 Sol.
+\emph{Hermitian Orthogonality in Dimension Three and Certified Qutrit Measurement Menus}, 2026.
+\href{https://github.com/easyvibecoding/math/blob/main/research/hermitian-orthogonality/paper.pdf}{Manuscript}.
+
+\bibitem{lee-vakil} S.\ H.\ Lee and R.\ Vakil.
+\emph{Mn\"ev--Sturmfels universality for schemes}, 2013.
+\href{https://arxiv.org/abs/1202.3934}{arXiv:1202.3934}.
+
+\bibitem{berge} C.\ Berge.
+\emph{Two theorems in graph theory}.
+Proceedings of the National Academy of Sciences 43(9), 842--844, 1957.
+\href{https://doi.org/10.1073/pnas.43.9.842}{DOI}.
+\end{thebibliography}
+\end{document}

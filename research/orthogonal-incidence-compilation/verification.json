@@ -1,0 +1,48 @@
+{
+  "quadratic_field": {
+    "original_vertices": 21,
+    "original_edges": 34,
+    "missing_pairs": 76,
+    "residual_pairs": 0,
+    "centers": 0,
+    "added_vertices": 0,
+    "added_edges": 0
+  },
+  "mobius_kantor": {
+    "original_vertices": 16,
+    "original_edges": 24,
+    "missing_pairs": 40,
+    "residual_pairs": 0,
+    "centers": 0,
+    "added_vertices": 0,
+    "added_edges": 0
+  },
+  "open_fano": {
+    "original_vertices": 14,
+    "original_edges": 20,
+    "missing_pairs": 29,
+    "residual_pairs": 1,
+    "centers": 1,
+    "added_vertices": 2,
+    "added_edges": 3
+  },
+  "isolated_incidences_20": {
+    "original_vertices": 40,
+    "original_edges": 20,
+    "missing_pairs": 380,
+    "residual_pairs": 380,
+    "centers": 20,
+    "added_vertices": 400,
+    "added_edges": 780
+  },
+  "mixed_integer_lift": {
+    "original_vertices": 8,
+    "original_edges": 6,
+    "missing_pairs": 10,
+    "residual_pairs": 8,
+    "centers": 3,
+    "added_vertices": 11,
+    "added_edges": 19
+  },
+  "exhaustive_incidence_tables_3_by_3": 512
+}

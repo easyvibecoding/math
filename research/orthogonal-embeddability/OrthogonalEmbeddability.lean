@@ -152,6 +152,20 @@ private theorem normalPolynomial_ne {n : VecOver K} (hn : n ≠ 0) :
   funext i
   fin_cases i <;> assumption
 
+/-- Over an infinite field, a vector can be chosen outside finitely
+many hyperplanes with nonzero normals. -/
+theorem exists_vector_nonorthogonal [Infinite K] {ι : Type*} [Fintype ι]
+    (v : ι → VecOver K) (nonzero : ∀ i, v i ≠ 0) :
+    ∃ u : VecOver K, ∀ i, u ⬝ᵥ v i ≠ 0 := by
+  obtain ⟨t, avoid⟩ := simultaneous_nonroots (Function.Embedding.refl K)
+    (fun i => quadratic (v i 0) (v i 1) (v i 2)) (fun i => normalPolynomial_ne (nonzero i))
+  refine ⟨firstDirection t, fun i => ?_⟩
+  have value : (quadratic (v i 0) (v i 1) (v i 2)).eval t = firstDirection t ⬝ᵥ v i := by
+    simp [eval_quadratic, firstDirection, vec3_dotProduct, vecHead, vecTail]
+    ring
+  rw [← value]
+  exact avoid i
+
 private theorem axes {F P L : Type*} [Infinite F] [Fintype P] [Fintype L]
     (parameter : F ↪ K) (point : P → VecOver K) (normal : L → VecOver K)
     (point_ne : ∀ p, point p ≠ 0) (normal_ne : ∀ l, normal l ≠ 0) :
