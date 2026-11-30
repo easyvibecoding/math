@@ -16,6 +16,7 @@ import NonSymmetricSparseEdits
 import SchlafliGap
 import HiddenPairRealizations
 import SparseRealizationComplexity
+import RankTwoPSDCompletion
 import NeuralInterventions
 import SharedInterventions
 import SilentQueries
@@ -41,7 +42,8 @@ elab "#audit_research" : command => do
   let libraries := #[`RevisionSearch, `RoadRouting, `WindowJoins, `SudokuGirth, `Residues, `LeafCapResidues,
     `CorridorMerge, `BiconnectedRecovery, `PatchRank, `PatchReferences, `PatchTemplates, `SparseEdits,
     `SparseEditReduction, `ApproximateSparseEdits, `NonSymmetricSparseEdits, `SchlafliGap,
-    `HiddenPairRealizations, `SparseRealizationComplexity, `NeuralInterventions,
+    `HiddenPairRealizations, `SparseRealizationComplexity, `RankTwoPSDCompletion,
+    `NeuralInterventions,
     `SharedInterventions, `SilentQueries,
     `OrthogonalEmbeddability,
     `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,

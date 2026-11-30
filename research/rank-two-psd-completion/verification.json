@@ -1,0 +1,9 @@
+{
+  "cycle_instances": 69,
+  "exact_cover_yes": 41,
+  "exact_cover_no": 28,
+  "three_zero_edges": 34,
+  "four_zero_edges": 35,
+  "rational_three_dimensional_witnesses_checked": 69,
+  "quadratic_product_cases": 8
+}

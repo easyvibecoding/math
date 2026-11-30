@@ -1,0 +1,202 @@
+\documentclass[10pt,a4paper]{article}
+\newcommand{\PaperTitle}{\texorpdfstring{Rank-Two PSD Completion\\over Rational Data Is NP-Complete}{Rank-Two PSD Completion over Rational Data Is NP-Complete}}
+\newcommand{\PaperShortTitle}{Rank-Two PSD Completion}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\NP}{\mathrm{NP}}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\paperheading
+\begin{papersummary}
+Given a rational partial symmetric matrix with specified diagonal, deciding whether it has a real positive semidefinite completion of rank at most two is NP-complete. To verify a certificate of edge signs, we group the factors around each fundamental cycle by rational square class. A character argument reduces the exact product test to arithmetic in individual imaginary quadratic fields. This gives NP membership in the standard bit model for the rank-two case of the question posed by Eisenberg-Nagy, Laurent and Varvitsiotis. A second result gives a bit-polynomial reduction from Exact Cover by 3-Sets when the specified entries form a single cycle. In that construction the diagonal is one, every edge correlation lies in \([0,1/\sqrt 2]\) and has rational sine magnitude, and explicit rational completions exist both in three dimensions and at full rank. The same reduction proves NP-completeness of zero testing for the implicit cycle polynomials of Laurent, Mascarin and Telen.
+\end{papersummary}
+
+\section{Problem and results}
+
+Let \(G=(V,E)\) be a simple graph. The input consists of rational diagonal entries \(d_v\) and one rational entry \(g_e\) for each edge. Rational numbers are encoded by binary numerator and denominator. We seek vectors \(x_v\in\R^2\) with \(\|x_v\|^2=d_v\) and \(\langle x_u,x_v\rangle=g_{uv}\) on the edges. Such vectors exist exactly when the partial matrix has a real positive semidefinite (PSD) completion of rank at most two. The case \(d_v=1\) is membership in the rank-constrained elliptope \(\mathcal E_2(G)\). Even for a path with three unit vectors, the specified entries \(g_{12}=0\) and \(g_{23}=1/3\) force the missing entry to be \(g_{13}=\pm\sqrt{8}/3\). This illustrates the need for a discrete certificate for real completions.
+
+Eisenberg-Nagy, Laurent and Varvitsiotis \cite{env} proved NP-hardness of the rational unit-diagonal rank-two problem. Their Section~5 asks about NP membership of rank-constrained completion. Their Remark~3.1 also identifies a bit-size obstruction for deriving NP-hardness on a single cycle by taking cosines of integer-encoded angles. We use their signed-cycle characterization. The additional ingredients are the polynomial-bit verifier and a separate rational construction for a single cycle. The verifier appeared in our companion manuscript on sparse realizations \cite{companion}. The cycle reduction below is developed here.
+
+\begin{theorem}\label{thm:main}
+The rank-at-most-two PSD completion problem with rational data and fully specified diagonal is in \(\NP\).
+\end{theorem}
+
+\begin{theorem}\label{thm:cycle}
+Rank-at-most-two PSD completion is NP-complete on a single cycle with unit diagonal, rational edge correlations \(0\le c_e\le 1/\sqrt 2\), and \(1-c_e^2\) a rational square for every edge. Hardness holds when a rational three-dimensional Gram representation of the specified entries is supplied as part of the input.
+\end{theorem}
+
+Together these theorems give NP-completeness for general rational data and for \(\mathcal E_2(G)\) membership. In the class of Theorem~\ref{thm:cycle}, the minimum real completion rank is either two or three, since a rank-one completion would require every specified unit-diagonal edge correlation to be \(\pm1\).
+
+\section{A polynomial-bit certificate}\label{sec:verify}
+
+Check all diagonals are nonnegative and that \(g_e^2\le d_ud_v\) on every edge \(e=uv\). Remove vertices of diagonal zero after these checks. Their vectors must be zero and their incident specifications then hold. Orient each remaining edge arbitrarily. Write \(r_e=d_ud_v-g_e^2\). For a sign \(\sigma_e\in\{-1,1\}\) let
+\[
+ z_e=\frac{g_e+\ii\sigma_e\sqrt{r_e}}{\sqrt{d_ud_v}}.
+\]
+The phase has modulus one. Its inverse is its conjugate and represents the reverse direction. The sign can be arbitrary when \(r_e=0\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  vertex/.style={circle,draw=teal,fill=softteal,minimum size=6.5mm,inner sep=1pt}]
+\node[vertex] (a) at (0,0) {\(a\)};
+\node[vertex] (b) at (1.6,1) {\(b\)};
+\node[vertex] (c) at (3.5,1) {\(c\)};
+\node[vertex] (d) at (5.1,0) {\(d\)};
+\draw[teal,thick,-{Latex}] (a)--(b) node[midway,above left] {\(z_{ab}\)};
+\draw[teal,thick,-{Latex}] (b)--(c) node[midway,above] {\(z_{bc}\)};
+\draw[teal,thick,-{Latex}] (c)--(d) node[midway,above right] {\(z_{cd}\)};
+\draw[rust,thick,dashed,-{Latex}] (d)--(a) node[midway,below] {\(z_{da}\)};
+\node[anchor=west,align=left] at (6.05,0.5) {Tree path in teal\\One cycle test per omitted edge};
+\end{tikzpicture}
+\caption{A sign specifies one of two unit phases on each edge. The dashed edge closes a fundamental cycle, whose oriented phase product must be one.}
+\end{figure}
+
+\begin{lemma}[Signed-cycle condition]\label{lem:cycles}
+A planar Gram representation exists if and only if some signing gives cycle product one on all fundamental cycles of a spanning forest.
+\end{lemma}
+\begin{proof}
+Normalize the nonzero vectors to unit complex numbers \(p_v\). Then the prescribed real part of \(\overline p_u p_v\) is \(g_e/\sqrt{d_ud_v}\), so \(\overline p_u p_v\) is one of the two choices for \(z_e\). These phases telescope on cycles. Conversely, set \(p_v=1\) at each root and propagate along the forest with the selected unit phases. For any omitted edge \(u\to v\), its fundamental cycle gives \(z_e=\overline p_u p_v\). The points \(\sqrt{d_v}(\Re p_v,\Im p_v)\) satisfy all the specifications.
+\end{proof}
+
+A cycle product already has modulus one, so it suffices to check that its numerator is positive real after discarding the positive denominators. The nonzero real factors \(r_e=0\) contribute just their signs. Partition the remaining positive \(r_e\) by the relation \(r\sim s\) if \(r/s\) is a rational square. Testing the relation requires reducing the ratio and taking integer square roots of its numerator and denominator. In each class \(j\), fix a representative \(s_j\) and write \(r_e=s_j\lambda_e^2\) with positive rational \(\lambda_e\). The class product has two rational coordinates
+\[
+ U_j=\prod_{e\text{ in class }j}(g_e+\sigma_e\lambda_e\sqrt{-s_j})
+     =a_j+b_j\sqrt{-s_j}\ne0,
+\]
+where \(\sqrt{-s_j}=\ii\sqrt{s_j}\) and \(\sigma_e\) incorporates the direction of traversal.
+
+\begin{lemma}[Quadratic products]\label{lem:quadratic}
+Let the positive rationals \(s_j\) have distinct square classes, and set \(U_j=a_j+b_j\sqrt{-s_j}\ne0\) with rational coefficients. The product \(\prod_j U_j\) is real if and only if every \(U_j\) is purely real or purely imaginary and the number of purely imaginary factors is even.
+\end{lemma}
+\begin{proof}
+Suppose the product is real. Put \(K_j=\Q(\sqrt{-s_j})\) and let \(L\) be the compositum of these distinct quadratic fields. Its Galois group \(\Gamma\) embeds into a product of groups of order two by restriction, so its order is a power of two. Each \(K_j\) gives a distinct sign character \(\chi_j\) by restriction. Distinctness follows from the Galois correspondence, since the kernel fixes precisely \(K_j\).
+
+Define \(u_j=U_j/\overline U_j\). The real-product hypothesis gives \(\prod_j u_j=1\), and an automorphism acts on \(u_j\) as exponentiation by \(\chi_j(\gamma)\). Fix a class \(a\). Applying all automorphisms to the product equation and multiplying their \(\chi_a(\gamma)\)-powers gives
+\[
+ 1=\prod_j u_j^{\sum_{\gamma\in\Gamma}\chi_a(\gamma)\chi_j(\gamma)}
+   =u_a^{|\Gamma|}.
+\]
+For distinct characters the exponent sum vanishes by translation by an element on which their product is \(-1\). This argument allows dependencies among three or more characters.
+
+A root of unity in a quadratic field of order a power of two has order dividing four, because a primitive \(2^t\)-th root for \(t\ge3\) has degree \(2^{t-1}\) over \(\Q\). The only quadratic field in the list containing \(\pm\ii\) is \(\Q(\ii)\). If one \(u_j\) were imaginary, all others would be real and their product could not be one. Hence all \(u_j=\pm1\). The relation \(U_j=\pm\overline U_j\) gives the claimed purity. The product of pure factors is real exactly when the imaginary count is even, which also proves the converse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The witness is one bit per edge. For each fundamental cycle, form its \(U_j\) by rational arithmetic. Reject if any class has two nonzero coefficients or the number \(t\) of purely imaginary groups is odd. Otherwise multiply the rational numerator signs and the signs of the nonzero class coefficients, then multiply by \((-1)^{t/2}\). Accept that cycle if the result is \(+1\). Lemmas~\ref{lem:cycles} and~\ref{lem:quadratic} prove correctness.
+
+For bit complexity, each square-class comparison and each \(\lambda_e\) use rational operations of polynomial bit length. For one class the successive coefficient pairs are products of two-by-two rational matrices with entries \(g_e\), \(\sigma_e\lambda_e\) and \(-s_j\sigma_e\lambda_e\). Clear a common denominator for each matrix. If the largest integer entry of a cleared matrix is at most \(2^B\), a product of \(\ell\) such matrices has entries bounded by \(2^{(B+1)\ell}\), and the product of the denominators also has polynomial bit length. Here \(B\) is polynomial in the input size and \(\ell\le |V|\) for a fundamental cycle. There are at most \(|E|\) tests. The verifier uses only integer and rational arithmetic.
+\end{proof}
+
+\section{A bit-polynomial single-cycle reduction}\label{sec:reduction}
+
+Use Exact Cover by 3-Sets \cite{gj}. Its input is an explicitly listed universe \(U=[n]\) and triples \(S_1,\ldots,S_m\); its question is whether some triples cover each element exactly once. Let \(d_j\) count occurrences of element \(j\).
+
+\paragraph{Encode the incidence counts.}
+Choose distinct rational primes \(p_j\equiv1\pmod4\) and representations \(p_j=a_j^2+b_j^2\) with \(a_j>b_j>0\). With \(\pi_j=a_j+\ii b_j\), put
+\[
+ w_j=\pi_j/\overline{\pi_j},\qquad
+ z_\ell=\prod_{j\in S_\ell} w_j,\qquad
+ z_*=\prod_{j=1}^n w_j^{d_j-2}.
+\]
+The conjugate Gaussian primes \(\pi_j,\overline{\pi_j}\) are nonassociate. Primes belonging to different \(p_j\) have different norms. Unique factorization in \(\Z[\ii]\) gives \(\pi_j\)-valuation one for \(w_j\) and zero for every other \(w_h\). Multiplication by fourth roots of unity preserves all these valuations.
+
+Once the balancing sign is fixed at \(\epsilon_*=-1\), the \(\pi_j\)-valuation of \(z_*^{\epsilon_*}\prod_\ell z_\ell^{\epsilon_\ell}\) is
+\[
+ \sum_{\ell:j\in S_\ell}\epsilon_\ell-(d_j-2)
+  =2-2\bigl|\{\ell:j\in S_\ell,\ \epsilon_\ell=-1\}\bigr|.
+\]
+It vanishes for every \(j\) exactly when the negatively signed triples are an exact cover. The phases then multiply to one, since every exponent of a \(w_j\) is zero.
+
+\paragraph{Turn the phases into correlations.}
+For each of the \(m+1\) phases \(z_e\), choose \(\nu_e\in\{0,1,2,3\}\) with \(0\le\Re(\ii^{\nu_e}z_e)\le 1/\sqrt2\). A quarter turn selects the smaller of the absolute coordinate values and a half turn sets its sign. Prescribe \(c_e=\Re(\ii^{\nu_e}z_e)\) on the edges of one path. Close the path to a simple cycle with \(b\) additional edges of correlation zero, where \(b=3\) if \(\sum_e\nu_e\) is odd and \(b=4\) otherwise. Every correlation is rational, as is the absolute imaginary coordinate of its phase.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  vertex/.style={circle,draw=teal,fill=softteal,minimum size=5mm,inner sep=0pt}]
+\node[vertex] (a) at (0,0) {};
+\node[vertex] (b) at (2.1,0) {};
+\node[vertex] (c) at (4.25,0) {};
+\node[vertex] (d) at (6.5,0) {};
+\node[vertex,draw=rust,fill=softrust] (e) at (4.8,-1.25) {};
+\node[vertex,draw=rust,fill=softrust] (f) at (1.7,-1.25) {};
+\draw[teal,thick] (a)--(b) node[midway,above] {\(c_1\)};
+\draw[teal,thick,densely dotted] (b)--(c) node[midway,above] {\(\cdots\)};
+\draw[teal,thick] (c)--(d) node[midway,above] {\(c_*\)};
+\draw[rust,thick] (d)--(e) node[midway,right] {\(0\)};
+\draw[rust,thick] (e)--(f) node[midway,below] {\(0\)};
+\draw[rust,thick] (f)--(a) node[midway,left] {\(0\)};
+\end{tikzpicture}
+\caption{The triple phases and the balancing phase give the top path. A return path with three or four zero correlations makes the quarter-turn parity adjustable.}
+\end{figure}
+
+\begin{proof}[Correctness in dimension two]
+For each directed edge a planar representation can use a prescribed unit phase or its conjugate. On a zero edge these choices are \(\ii\) and \(-\ii\). Given an exact cover, take the signs on the main path described above. The signed product has only its fourth-root factor left. Its exponent, after adding the zero edges, is even because \(\sum_e\nu_e+b\) is even. Flipping any one zero-edge sign adds two modulo four. Choose the zero-edge signs to give total product one and apply Lemma~\ref{lem:cycles}.
+
+Conversely, a planar representation signs the cycle to product one. Conjugate all phases if needed to obtain \(\epsilon_*=-1\). All quarter-turn factors have zero Gaussian valuations, so product one forces zero valuation at every \(\pi_j\). The incidence count identity then gives an exact cover.
+\end{proof}
+
+\begin{proof}[The three-dimensional witness and size bound]
+Start at \(p=(1,0,0)\), traverse the main path in the first two coordinates using its rational unit phases, and let \(q\) be the last point. If \(b=3\), use the return path \(q,e_3,e_2,p\); if \(b=4\), use \(q,e_3,p,e_3,p\). Repeated vectors at different vertices are allowed. Consecutive points on either return path are orthogonal. This is an explicit rational Gram representation in three dimensions.
+
+There is also a rational positive definite completion. On the main path start with \(y_0=e_0\) and set \(y_{t+1}=c_t y_t+\sqrt{1-c_t^2}\,e_{t+1}\), using successive orthogonal coordinate vectors. These vectors have unit norm and the required consecutive inner products. Their coordinate matrix is triangular with a nonzero diagonal. Assign the interior padding vertices additional orthogonal coordinate vectors. This gives an independent set of rational unit vectors realizing the whole cycle.
+
+By the prime number theorem in the fixed progression \(1\pmod4\), the \(n\)-th such prime is \(O((n+1)^2)\). Trial division and enumeration of representations as two squares therefore suffice in time polynomial in the explicit universe size. Fermat's two-square theorem ensures the representations exist. The balancing phase uses at most \(3m+2n\) elementary factors counting multiplicities. Each factor \(w_j^{\pm1}\) has Gaussian integer numerator and a positive integer denominator of \(O(\log(n+1))\) bits. Products on any path, including the coordinates of the rational witness, thus have polynomial bit length. The rotations and comparisons also use rational arithmetic. This proves the hardness and, with Theorem~\ref{thm:main}, completes Theorem~\ref{thm:cycle}.
+\end{proof}
+
+\section{The cycle polynomial}
+
+Laurent, Mascarin and Telen \cite{boundary} identify the algebraic boundary of cycle elliptopes and give a resultant formula for the cycle polynomial \(\Gamma_n\). Their Remark~2.7 identifies its zero set inside the cycle elliptope with the points admitting a rank-two completion. The same equivalence holds throughout the correlation box \([-1,1]^n\): the product in their equation~(16) is a nonzero constant times \(\Gamma_n(c)^2\), and a factor vanishes exactly when the signed cycle product is one.
+
+\begin{theorem}[Cycle-polynomial zero testing]\label{thm:polynomial}
+Given \(n\ge3\) and rational \(c\in[-1,1]^n\), deciding whether \(\Gamma_n(c)=0\) is NP-complete. Hardness holds on the restricted inputs of Theorem~\ref{thm:cycle}, which lie in the interior of the cycle elliptope by the positive definite construction. The polynomial family is implicit in \(n\).
+\end{theorem}
+\begin{proof}
+In equation~(16) take \(\sqrt{c_e^2-1}=\ii\sqrt{1-c_e^2}\). Either square-root convention gives the same product over signings. Hence \(\Gamma_n(c)=0\) if and only if a signing closes the cycle. Lemma~\ref{lem:cycles} gives the equivalence with planar Gram completion. Apply Theorems~\ref{thm:main} and~\ref{thm:cycle}.
+\end{proof}
+
+\section{Relation to prior work and artifacts}
+
+The signed-cycle description comes from \cite{env}. Tanigawa \cite[Section~4.4]{signed} also reports single-cycle hardness, citing \cite{env}. Theorem~\ref{thm:cycle} gives an explicit bit-polynomial construction for the stated restricted rational family, including a three-dimensional witness. Theorem~\ref{thm:main} addresses the rank-two case of the NP-membership question in \cite{env}. The resultant formulas in \cite{boundary,discriminants} describe algebraic sets. Theorem~\ref{thm:polynomial} classifies the complexity of an exact query to the implicit cycle polynomial.
+
+\artifact{rank-two-psd-completion}. The Lean~4 file proves the purity implication of Lemma~\ref{lem:quadratic}, including the construction of the Galois sign action, and verifies the exponent and polynomial product identities. The geometric equivalence, Gaussian prime construction, and Turing bit-complexity analysis are given in this manuscript. The exact-arithmetic implementation exhaustively checks small instances of the reduction. It confirms all 41 positive and 28 negative instances and their 69 rational three-dimensional witnesses, and checks eight products of quadratic factors.
+
+\begin{thebibliography}{9}
+\bibitem{env}
+M.~Eisenberg-Nagy, M.~Laurent and A.~Varvitsiotis.
+Complexity of the positive semidefinite matrix completion problem with a rank constraint.
+\emph{Discrete Geometry and Optimization}, Fields Institute Communications~69, 2013, pp.~105--120.
+\href{https://ir.cwi.nl/pub/22241/}{Publication record}.
+\href{https://arxiv.org/abs/1203.6602}{Author preprint}.
+
+\bibitem{gj}
+M.~R. Garey and D.~S. Johnson.
+\emph{Computers and Intractability}.
+W. H. Freeman, 1979. Problem SP2.
+
+\bibitem{boundary}
+M.~Laurent, F.~M. Mascarin and S.~Telen.
+The algebraic boundary of graph elliptopes.
+\href{https://arxiv.org/abs/2605.02484}{arXiv:2605.02484}, 2026.
+
+\bibitem{discriminants}
+Y.~Sekiguchi and S.~Tanigawa.
+Matrix completion discriminants.
+\href{https://arxiv.org/abs/2610.21341}{arXiv:2610.21341}, 2026.
+
+\bibitem{signed}
+S.~Tanigawa.
+The signed positive semidefinite matrix completion problem for odd-\(K_4\) minor free signed graphs.
+\href{https://arxiv.org/abs/1603.08370}{arXiv:1603.08370}, 2016.
+
+\bibitem{companion}
+C.~C. Hsu and GPT-6.2 Sol.
+Complexity of minimum-dimensional sparse realizations.
+2026. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/sparse-realization-complexity.pdf}{Companion manuscript}.
+\end{thebibliography}
+\end{document}
