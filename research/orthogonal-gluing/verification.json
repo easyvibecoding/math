@@ -1,0 +1,22 @@
+{
+  "K4_4": {
+    "source_vertices": 8,
+    "source_edges": 16,
+    "merged_tree_vertices": 98,
+    "merged_tree_edges": 97,
+    "individual_orientations_checked": 64,
+    "pair_assignments_checked": 1920,
+    "feasible": true,
+    "certificate": "explicit four-edge colouring"
+  },
+  "K5": {
+    "source_vertices": 5,
+    "source_edges": 10,
+    "merged_tree_vertices": 62,
+    "merged_tree_edges": 61,
+    "individual_orientations_checked": 40,
+    "pair_assignments_checked": 720,
+    "feasible": false,
+    "certificate": "four matchings cannot cover all edges"
+  }
+}

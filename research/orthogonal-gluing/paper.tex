@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{\texorpdfstring{Gluing Fixed Three-Dimensional\\Orthogonal Realizations}{Gluing Fixed Three-Dimensional Orthogonal Realizations}}
+\newcommand{\PaperShortTitle}{Gluing Orthogonal Realizations}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FP}{\mathbb F_2}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\begin{document}
+\paperheading
+\begin{papersummary}
+We study the assembly of labelled three-dimensional orthogonal realizations
+when each piece has fixed coordinates and may move by an orthogonal isometry.
+The pieces share a labelled set of directions. Sharing one direction always
+permits assembly, including for rational input. Two nonorthogonal directions
+leave two projective choices per piece and give a parity problem. Two
+orthogonal directions give four choices and make the decision NP-complete
+with only two private rays per piece. This threshold is sharp for
+edge-only assembly. A second reduction uses integer realizations in which
+every piece is an eight-vertex tree and their union is a tree. Both
+reductions also work for faithful orthogonality.
+\end{papersummary}
+\artifact{orthogonal-gluing}
+
+\section{Fixed realizations and their interface}
+
+A ray is a nonzero vector modulo multiplication by a nonzero scalar, so
+opposite vectors give the same ray. An edge-only orthogonal realization
+assigns distinct rays to the vertices of a simple graph and makes adjacent
+rays orthogonal. A faithful realization also makes each pair of distinct
+nonadjacent vertices nonorthogonal.
+
+The input consists of finitely many pieces with labelled ray realizations.
+Their vertex sets intersect in a common set \(S\), and all pieces give each
+label in \(S\) the same ray. A private vertex lies outside \(S\). A permitted
+motion independently applies a real orthogonal linear map to each piece and
+fixes every shared ray. Assembly asks whether the resulting rays are
+distinct for distinct labels. Faithful assembly also forbids orthogonality
+between private rays from different pieces. The input to faithful assembly
+has faithful pieces and agrees on the induced graph on \(S\). Rational
+coordinates are encoded in binary for the complexity statements.
+
+Every permitted motion preserves the dot products of the supplied vector
+representatives within its piece. An edge of the union always lies inside
+a piece.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Common directions & Assembly with fixed coordinates\\
+\midrule
+At most one & Always feasible\\
+Two nonorthogonal rays & Parity constraints\\
+Two orthogonal rays & Four choices and NP-completeness\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{The possible motions}
+
+\begin{theorem}\label{thm:interface}
+With at most one shared ray, both versions admit assembly. For rational
+input one can construct rational motions in polynomial time. For at least
+two shared rays, form the graph on \(S\) that joins pairs of nonorthogonal
+rays. Let \(c\) be its number of components and \(d=\dim\operatorname{span} S\).
+The projective motions form a group isomorphic to
+\[
+(\FP)^{\,c+(3-d)-1}.
+\]
+Each pair of pieces specifies allowed relative group elements. One choice
+always gives a direct check, and two choices give a parity problem.
+\end{theorem}
+
+\begin{proof}
+For one shared ray, choose its vector \(u\) as the axis of rotation. With
+\(S=\varnothing\), choose an axis different from every input ray. In either
+case every private ray is represented by a vector with nonzero projection
+onto \(u^\perp\). Holding the pieces already placed fixed, rotate the next
+piece around the axis. Coincidence with a fixed prior private ray can
+occur at only finitely many angles, because a moving private ray traces a
+nonconstant projective curve. In the faithful case the dot product with a
+fixed prior private ray is a constant plus a sinusoid with nonzero amplitude.
+The amplitude is the product of the two nonzero projected lengths. This adds
+only finitely many excluded angles.
+
+For rational input use the rational rotations
+\[
+ R_t v =
+ \frac{(1-t^2 u^{\mathsf T}u)v+2t(u\times v)+2t^2 u(u^{\mathsf T}v)}
+ {1+t^2 u^{\mathsf T}u}.
+\]
+They are the Cayley transforms of the skew map \(v\mapsto t(u\times v)\).
+The denominator is positive, the map preserves dot products, and it fixes
+\(u\). As \(t\) varies over \(\RR\), these rotations omit at most a
+half-turn. For a pair of old and new rays, a cross-product coordinate
+giving a nontrivial test and the dot-product test each have numerator of
+degree at most two. If \(L\) pairs are being tested, one of the integers
+from \(0\) through \(4L\) works. With no shared axis, \(u=(1,k,k^2)\) for
+some nonnegative integer \(k\) at most the number of input rays avoids
+all their directions. These bounds give a polynomial-time construction
+with rational entries.
+
+For \(d\ge 2\), an orthogonal map fixing all shared rays acts by a sign
+on each shared vector. If two such vectors have nonzero dot product,
+preservation of that dot product forces their signs to agree. Thus each
+connected component has a single sign on its span. Distinct components
+have mutually orthogonal spans. Every choice of signs on the component
+spans extends orthogonally with an independent sign on the complement
+when \(d=2\). Multiplication by the common sign \(-1\) acts trivially on
+rays. The resulting quotient has the claimed size.
+
+Suppose piece \(i\) has motion \(g_i\). A collision or forbidden
+orthogonality between pieces \(i,j\) depends only on \(g_i^{-1}g_j\), by
+applying \(g_i^{-1}\) to both. Precompute the allowed differences by
+testing private ray pairs. When the group has size two, an empty allow
+set is an obstruction, a full set is unconstrained, and a singleton
+prescribes the parity between the two bits. Label one vertex in each
+constraint component and propagate across its edges. A conflict occurs
+exactly when a cycle has inconsistent parity, as in signed graph
+balance~\cite{harary}. The propagation is linear in the constraint graph.
+For rational input, the component spans and the complement admit rational
+bases, so the sign maps and the pairwise tests use exact rational arithmetic.
+\end{proof}
+
+\newpage
+\section{Two private rays suffice for hardness}
+
+\begin{theorem}\label{thm:hard}
+For the shared orthogonal coordinate rays \(e_1,e_2\), deciding whether
+rational realizations can be assembled is NP-complete in both versions,
+even with two private rays per piece. With at most one private ray per
+piece, edge-only assembly is polynomial-time decidable.
+\end{theorem}
+
+\begin{proof}
+After dividing out the common sign, the four motions are
+\(\operatorname{diag}(1,\sigma,\tau)\) with \(\sigma,\tau\in\{1,-1\}\).
+The choices provide a polynomial-size certificate. Cross and dot products
+verify the result.
+
+Reduce from four-edge-colourability of four-regular graphs, which is
+NP-complete~\cite{leven-galil}. Give each source vertex a different integer
+\(t\ge 2\) and associate the private ray
+\[
+v_t=[1:t:t^2].
+\]
+For a source edge, make one piece with the shared edge \(e_1e_2\) and the
+two private rays of its endpoints. Its two private vertices are isolated.
+After choosing a motion, a private ray is \([1:\sigma t:\tau t^2]\).
+Two such rays agree exactly when both the source vertex and the two signs
+agree. Therefore assembly is equivalent to a four-edge colouring.
+For faithfulness, the dot product between any two private rays has the
+form \(1\pm tt'\pm (tt')^2\). For \(tt'\ge 4\), its last term in absolute
+value exceeds the sum of the other two. Both shared axes have nonzero
+dot product with every private ray. The same reduction works.
+
+With at most one private ray per piece, group those rays by their orbit
+under the four sign choices. The orbits are disjoint, and a ray in an
+orbit can be sent to any element of that orbit. Hence assembly is feasible
+exactly when each orbit has at least as many elements as there are pieces
+using it. Enumeration of four images and exact ray comparison give a
+polynomial-time algorithm.
+\end{proof}
+
+\section{A connected reduction whose union is a tree}
+
+\begin{theorem}\label{thm:tree}
+Both assembly problems remain NP-complete when each supplied piece is
+an eight-vertex tree and the union is a tree. Coordinates in the reduction
+are integers of polynomial bit length.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+   shared/.style={rounded corners=2pt,draw=teal,fill=softteal,minimum width=9mm,minimum height=7mm},
+   ray/.style={circle,draw=rust,fill=softrust,minimum size=8mm,inner sep=1pt}]
+ \node[shared] (u) at (0,0) {\(e_1\)};
+ \node[shared] (w) at (0,-1.5) {\(e_2\)};
+ \node[ray] (a) at (1.55,.58) {\(a_s\)};
+ \node[ray] (b) at (3.05,.58) {\(b_{t,s}\)};
+ \node[ray] (v) at (4.65,.58) {\(v_t\)};
+ \node[ray] (aa) at (1.55,-.63) {\(a_{s'}\)};
+ \node[ray] (bb) at (3.05,-.63) {\(b_{t',s'}\)};
+ \node[ray] (vv) at (4.65,-.63) {\(v_{t'}\)};
+ \draw[thick] (w)--(u) (u)--(a)--(b)--(v) (u)--(aa)--(bb)--(vv);
+ \node[align=left,anchor=west,text width=51mm] at (5.55,0)
+   {One piece per source edge. Its two paths end at the two source labels.};
+\end{tikzpicture}
+\caption{Each edge in the drawing requires a zero dot product. The two
+shared vertices are identified across all pieces.}
+\label{fig:tree}
+\end{figure}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:tree}]
+Use the terminal rays from Theorem~\ref{thm:hard}. Let \(M\) be their
+largest parameter. Choose a different integer \(s>2M^2\) for each occurrence
+of a terminal, using consecutive integers. In its piece add the path
+\(e_1-a_s-b_{t,s}-v_t\), where
+\[
+ a_s=(0,1,s),\qquad b_{t,s}=(st-t^2,-s,1),\qquad v_t=(1,t,t^2).
+\]
+The displayed edges are orthogonal by direct multiplication. Each piece
+has two paths and the shared edge. In the union all paths are private
+away from \(e_1\), so the union is a tree.
+
+Ray coincidences are tested after the coordinate sign changes. The
+two shared axes have third coordinate zero and every private ray has
+third coordinate nonzero. The invariant \(\lvert x/z\rvert\) separates
+the three sorts of private rays. It is zero for \(a_s\), greater than one
+for \(b_{t,s}\), and strictly between zero and one for \(v_t\).
+Within the first two sorts, \(\lvert y/z\rvert=1/s\) and \(s\), respectively,
+distinguish every occurrence. Thus coincidences can arise only between
+terminals of the same parameter and the same sign choice, as before.
+
+We verify all unwanted orthogonalities as well. Every \(a_s\) and \(b_{t,s}\)
+has nonzero second coordinate, and \(st-t^2>0\). The zero dot product
+between \(e_1\) and each \(a_s\) is prescribed. For two rays of type \(a_s\),
+the product of their third coordinates dominates the term of magnitude
+one. For a pair \(a_s,b_{t',s'}\), the dot product can vanish only if \(s=s'\),
+which occurs just on the prescribed edge. For \(a_s,v_{t'}\), the term of
+magnitude \(s(t')^2\) dominates the term of magnitude \(t'\).
+For two rays of type \(b\), each first coordinate is an integer greater
+than the absolute value of its second coordinate. Consequently the first
+product dominates the magnitude of the second product plus one.
+
+For \(b_{t,s},v_{t'}\), changing their signs gives a dot product
+\[
+ s(t-\epsilon t')-t^2+\eta(t')^2,\qquad \epsilon,\eta\in\{1,-1\}.
+\]
+If \(t-\epsilon t'\ne 0\), it has absolute value at least \(1\) before
+multiplication by \(s\), and \(s>2M^2\) makes the first term dominate.
+If \(t-\epsilon t'=0\), then \(t=t'\) and \(\epsilon=1\). The expression
+vanishes exactly when \(\eta=1\). This is the designated terminal of
+the path, or the ray of another occurrence with the same signs,
+which already constitutes a forbidden coincidence. Finally, two terminals
+have nonzero dot product as in Theorem~\ref{thm:hard}. This proves faithful
+assembly for each proper colouring. Conversely any edge-only assembly
+gives a proper colouring from terminal distinctness. The largest integer
+coordinate is bounded polynomially in the source size.
+\end{proof}
+
+\paragraph{Consequences for composition.}
+When a pair of realizations is allowed to vary freely, the scheme of
+edge-only realizations of a glued graph is the open of the fiber product
+of the two realization schemes over the shared labelled rays. The open
+removes the coincidences between private vertices from opposite pieces.
+This follows by writing the equations for each piece on the same shared
+coordinates. It can be empty even over a pair of feasible inputs. For
+example, two distinct shared rays and one common normal in each piece
+produce two private labels for the same normal upon gluing.
+
+The fixed-coordinate results quantify a corresponding constraint for
+arithmetic configurations. Point--line gadgets implement elementary
+arithmetic~\cite{lee-vakil}, and previous work transfers point--line
+realizations to orthogonal graphs while preserving local algebraic
+structure~\cite{spaces,guards}. Theorem~\ref{thm:interface} addresses the
+remaining motions after shared rays are fixed. Polynomial encoding with
+independently chosen private coordinates requires a rule ensuring that
+the requisite open conditions survive assembly.
+
+\newpage
+\section{Verification}
+
+Lean 4 verifies that every real isometry fixing the two coordinate rays
+acts on rays by a choice of the two signs. It proves the union graph is
+a tree and verifies the exact equivalence in Theorem~\ref{thm:tree} between
+four-edge colouring and edge-only assembly for the explicit templates.
+The proofs establish all prescribed dot products and all required ray
+inequalities. The
+faithful extension, the general interface classification, bit complexity,
+and the invocation of known edge-colouring hardness are proved in the
+manuscript.
+
+The exact Python verifier checks each piece in all four orientations and
+each pair of pieces in all sixteen pairs of choices. It independently
+compares the geometric tests with the source edge-colouring conflicts. It
+checks a colourable four-regular input \(K_{4,4}\) and an uncolourable
+four-regular input \(K_5\). The former is coloured by the sum of the
+endpoint indices modulo four. In \(K_5\), one colour can cover at most
+two edges, so four colours cover at most eight of its ten edges.
+The runs are deterministic and use integer arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{harary} F.~Harary.
+\emph{On the notion of balance of a signed graph}.
+Michigan Mathematical Journal 2(2), 143--146, 1953.
+\href{https://doi.org/10.1307/mmj/1028989917}{DOI}.
+
+\bibitem{leven-galil} D.~Leven and Z.~Galil.
+\emph{NP completeness of finding the chromatic index of regular graphs}.
+Journal of Algorithms 4(1), 35--44, 1983.
+\href{https://doi.org/10.1016/0196-6774(83)90032-9}{DOI}.
+
+\bibitem{lee-vakil} S.~H. Lee and R.~Vakil.
+\emph{Mn\"ev--Sturmfels universality for schemes}.
+\href{https://arxiv.org/abs/1202.3934}{arXiv:1202.3934}.
+
+\bibitem{spaces} C.~C. Hsu and GPT-6.2 Sol.
+\emph{Orthogonal Realization Spaces and the Cubic Grid Conjecture}, 2026.
+\href{https://doi.org/10.5281/zenodo.24682260}{Preprint}.
+
+\bibitem{guards} C.~C. Hsu and GPT-6.2 Sol.
+\emph{Sharing Nonincidence Guards in Orthogonal Realizations}, 2026.
+\href{https://doi.org/10.5281/zenodo.24682146}{Preprint}.
+\end{thebibliography}
+\end{document}

@@ -34,6 +34,7 @@ import OrthogonalConventions
 import OrthogonalRealizationSpaces
 import IncidenceCompilation
 import SharedIncidenceGeometry
+import OrthogonalGluing
 import HermitianOrthogonality
 import QutritContexts
 import Lean.Util.CollectAxioms
@@ -54,7 +55,8 @@ elab "#audit_research" : command => do
     `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,
     `SparseEditHardness, `HardnessFeasibility, `PhysicalAffine, `PositiveStar,
     `MatroidOrthogonality, `OrthogonalConventions, `OrthogonalRealizationSpaces,
-    `IncidenceCompilation, `SharedIncidenceGeometry, `HermitianOrthogonality, `QutritContexts]
+    `IncidenceCompilation, `SharedIncidenceGeometry, `OrthogonalGluing,
+    `HermitianOrthogonality, `QutritContexts]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let owners := env.header.moduleNames.map fun module =>
     libraries.findIdx? (·.isPrefixOf module)
