@@ -59,6 +59,7 @@ compile_paper "$repo/research/orthogonal-embeddability" paper.tex orthogonal-emb
 compile_paper "$repo/research/orthogonal-realization-spaces" paper.tex orthogonal-realization-spaces
 compile_paper "$repo/research/orthogonal-incidence-compilation" paper.tex orthogonal-incidence-compilation
 compile_paper "$repo/research/orthogonal-gluing" paper.tex orthogonal-gluing
+compile_paper "$repo/research/square-free-canonicity" paper.tex square-free-canonicity
 compile_paper "$repo/research/hermitian-orthogonality" paper.tex hermitian-orthogonality
 
 echo "PDFs written to $output"
