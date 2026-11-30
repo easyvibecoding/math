@@ -10,9 +10,9 @@
 
 | 題目 | 成果與驗證 |
 |---|---|
-| [用編輯區間更新多關鍵詞搜尋](research/revision-search/README.zh-TW.md) | 第一順位。已有編輯紀錄時，對 SQLite 與 CPython 六個檔案做精確重疊計數，48 個樣式比最快的完整掃描快 24.1–42.5 倍。 [論文](research/revision-search/paper.pdf) · [Lean 4 證明](research/revision-search/RevisionSearch.lean) |
-| [有臨時封路時的精確最短路](research/road-routing/README.zh-TW.md) | 第二順位。對三張原始路網比較使用相同地標的雙向 ALT。在每輪改動 32 條道路的工作量上快 2.92–3.62 倍。 [論文](research/road-routing/paper.pdf) · [Lean 4 證明](research/road-routing/RoadRouting.lean) |
-| [用固定切點加速 SQL 等值連接計數](research/window-joins/README.zh-TW.md) | 第三順位。Divvy 真實紀錄上的共用切點查詢，含建表相較最快原生基準快 1.76–6.19 倍，另有 DuckDB 逐項核對。 [論文](research/window-joins/paper.pdf) · [Lean 4 證明](research/window-joins/WindowJoins.lean) |
+| [用編輯區間更新多關鍵詞搜尋](research/revision-search/README.zh-TW.md) | 已有編輯紀錄時，對 SQLite 與 CPython 六個檔案做精確重疊計數，48 個樣式比最快的完整掃描快 24.1–42.5 倍。 [論文](research/revision-search/paper.pdf) · [Lean 4 證明](research/revision-search/RevisionSearch.lean) |
+| [有臨時封路時的精確最短路](research/road-routing/README.zh-TW.md) | 對三張原始路網比較使用相同地標的雙向 ALT。在每輪改動 32 條道路的工作量上快 2.92–3.62 倍。 [論文](research/road-routing/paper.pdf) · [Lean 4 證明](research/road-routing/RoadRouting.lean) |
+| [用固定切點加速 SQL 等值連接計數](research/window-joins/README.zh-TW.md) | Divvy 真實紀錄上的共用切點查詢，含建表相較最快原生基準快 1.76–6.19 倍，另有 DuckDB 逐項核對。 [論文](research/window-joins/paper.pdf) · [Lean 4 證明](research/window-joins/WindowJoins.lean) |
 | [三維正交嵌入](research/orthogonal-embeddability/README.zh-TW.md) | CG-Open16 引用的相異方向版本，即使限制為沒有四環的連通二分圖，仍是 $\exists\mathbb R$-complete。要求非鄰點也須非正交，困難度相同。 [論文](research/orthogonal-embeddability/paper.pdf) · [Lean 4 基底清單歸約](research/orthogonal-embeddability/MatroidOrthogonality.lean) |
 | [稀疏干預下的精確仿射實現](research/path-solve/exact-sparse-interventions.pdf) | 用投影刻畫隱藏改動。接地星形電路上的對稱與非對稱最小維度可差到無上界。 [Lean 4](research/path-solve/SchlafliGap.lean) |
 | [稀疏修改下的最優近似實現](research/path-solve/approximate-sparse-edits.pdf) | 逐項校準的確定性星形模型以 257 維支援 4,096 條支路，任意成對改動的電壓誤差最多約 4.26%。 [Lean 4](research/path-solve/ApproximateSparseEdits.lean) · [IBM 實測](research/path-solve/sparse-sketch-ibm.json) |
@@ -24,8 +24,6 @@
 | [數獨候選數、環長與第二解](research/sudoku-girth/README.zh-TW.md) | [最短環與第二解](research/sudoku-girth/paper/sudoku-girth.pdf) · [候選壓縮與 #SAT](research/sudoku-girth/paper/candidate-excess.pdf) · [候選數緊界與全域支援](research/sudoku-girth/paper/sharp-girth.pdf)。另收錄 [Lean 4 證明](research/sudoku-girth/formal/README.zh-TW.md) 與 [重跑方法](research/sudoku-girth/research/followups.md)。 |
 
 長環圖計數與選擇性求解都從沒有岔路的路徑切入。一個把邊拉長來控制環長，另一個先壓縮路徑，再算回查詢點。
-
-前三題依開工前的成功機會排序。文字版本的候選區間可直接用編輯位置界定。路由可壓縮的比例能先從道路度數看出來。等值連接的收益還取決於查詢切點是否重用，以及強基準的前處理成本。
 
 接續研究時，從對應題目的 README 和實際驗證命令開始。 [研究工作約定](AGENTS.md)
 
