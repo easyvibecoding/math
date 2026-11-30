@@ -2,7 +2,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Paper](paper.pdf) · [Lean 4](OrthogonalChain.lean) · [Exact arithmetic results](verification.json)
+[Paper](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24690003) · [Lean 4](OrthogonalChain.lean) · [Exact arithmetic results](verification.json)
 
 A twenty-vertex incidence block and a five-vertex bridge repeat along a one-way chain. Each vertex has at most five neighbors. Every finite induced subgraph admits a faithful rational realization by distinct directions in three dimensions. The full graph has no real realization by distinct directions even when only edges prescribe orthogonality.
 

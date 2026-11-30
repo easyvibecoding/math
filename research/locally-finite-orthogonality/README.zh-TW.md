@@ -2,7 +2,7 @@
 
 [English](README.md) · 繁體中文
 
-[論文](paper.pdf) · [Lean 4](OrthogonalChain.lean) · [精確算術結果](verification.json)
+[論文](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24690003) · [Lean 4](OrthogonalChain.lean) · [精確算術結果](verification.json)
 
 把一個二十頂點的點線構件和一個五頂點接線構件重複串接，每個頂點最多只有五個鄰居。所得的無限圖，每個有限誘導子圖都能以相異方向在三維忠實實現，甚至可以使用有理座標。整張圖即使只要求相鄰頂點互相垂直，也無法用相異的實數方向實現。
 
