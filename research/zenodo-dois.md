@@ -1,6 +1,6 @@
 # Zenodo DOI index
 
-Each DOI identifies an individual preprint. Each manuscript link opens the GitHub version deposited under that DOI.
+Each DOI identifies an archived preprint version. Each manuscript link opens the GitHub version deposited under that DOI.
 
 | Manuscript | DOI |
 | --- | --- |
@@ -18,7 +18,8 @@ Each DOI identifies an individual preprint. Each manuscript link opens the GitHu
 | [Orthogonal Realization Spaces and the Cubic Grid Conjecture](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/orthogonal-realization-spaces/paper.pdf) | [10.5281/zenodo.24682260](https://doi.org/10.5281/zenodo.24682260) |
 | [Countable Orthogonal Realizability in Three Dimensions](https://github.com/easyvibecoding/math/blob/1b8dfe4e717fc7d84fc28a4f6ef3bf3c13e9dcb2/research/countable-orthogonality/paper.pdf) | [10.5281/zenodo.24689088](https://doi.org/10.5281/zenodo.24689088) |
 | [A Degree-Five Counterexample to Compactness for Three-Dimensional Orthogonal Realization](https://github.com/easyvibecoding/math/blob/a0ff76a4f0aaa8aed1d6cbdf4660dcc3577b9630/research/locally-finite-orthogonality/paper.pdf) | [10.5281/zenodo.24690003](https://doi.org/10.5281/zenodo.24690003) |
-| [The Compactness Threshold for Countable Orthogonal Graphs](https://github.com/easyvibecoding/math/blob/a13d033b767f7a09d46b4a23a1099273fcec1f8c/research/bounded-degree-orthogonality/paper.pdf) | [10.5281/zenodo.24691398](https://doi.org/10.5281/zenodo.24691398) |
+| [The Compactness Threshold for Countable Orthogonal Graphs (v2)](https://github.com/easyvibecoding/math/blob/e5b4e29ec8f191a441ae57a5852e8293b7f21979/research/bounded-degree-orthogonality/paper.pdf) | [10.5281/zenodo.24692580](https://doi.org/10.5281/zenodo.24692580) |
+| [The Compactness Threshold for Countable Orthogonal Graphs (v1)](https://github.com/easyvibecoding/math/blob/a13d033b767f7a09d46b4a23a1099273fcec1f8c/research/bounded-degree-orthogonality/paper.pdf) | [10.5281/zenodo.24691398](https://doi.org/10.5281/zenodo.24691398) |
 | [Optimal Approximate Realizations under Sparse Edits](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/path-solve/approximate-sparse-edits.pdf) | [10.5281/zenodo.24682499](https://doi.org/10.5281/zenodo.24682499) |
 | [Exact Conductance Scenarios in Branching Network Patches](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/path-solve/branching-patches.pdf) | [10.5281/zenodo.24682510](https://doi.org/10.5281/zenodo.24682510) |
 | [Fast Exact Conductance Scenarios on Corridors](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/path-solve/corridor-scenarios.pdf) | [10.5281/zenodo.24682518](https://doi.org/10.5281/zenodo.24682518) |

@@ -2,7 +2,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Paper](paper.pdf) · [Version 1 DOI](https://doi.org/10.5281/zenodo.24691398) · [Degree-four chain](DegreeFourChain.lean) · [Degree bounds and multiplication chart](DegreeFourCells.lean) · [Arithmetic Lean lemmas](BoundedArithmetic.lean) · [Chain certificates](degree-four-verification.json) · [Circuit certificates](arithmetic-verification.json)
+[Paper](paper.pdf) · [Zenodo DOI v2](https://doi.org/10.5281/zenodo.24692580) · [Version 1 DOI](https://doi.org/10.5281/zenodo.24691398) · [Degree-four chain](DegreeFourChain.lean) · [Degree bounds and multiplication chart](DegreeFourCells.lean) · [Arithmetic Lean lemmas](BoundedArithmetic.lean) · [Chain certificates](degree-four-verification.json) · [Circuit certificates](arithmetic-verification.json)
 
 **Four is the smallest maximum degree for both failure of compactness and analytic completeness.** With at most three neighbors per vertex, realizability of every finite induced subgraph implies realizability of the whole countable graph. On computable graphs under this degree bound, both the edge-only and faithful decisions reduce to checking all finite prefixes.
 

@@ -2,7 +2,7 @@
 
 [English](README.md) · 繁體中文
 
-[論文](paper.pdf) · [第一版 DOI](https://doi.org/10.5281/zenodo.24691398) · [度數四反例鏈](DegreeFourChain.lean) · [度數上界與乘法構件](DegreeFourCells.lean) · [算術 Lean 引理](BoundedArithmetic.lean) · [反例鏈證書](degree-four-verification.json) · [電路證書](arithmetic-verification.json)
+[論文](paper.pdf) · [第二版 DOI](https://doi.org/10.5281/zenodo.24692580) · [第一版 DOI](https://doi.org/10.5281/zenodo.24691398) · [度數四反例鏈](DegreeFourChain.lean) · [度數上界與乘法構件](DegreeFourCells.lean) · [算術 Lean 引理](BoundedArithmetic.lean) · [反例鏈證書](degree-four-verification.json) · [電路證書](arithmetic-verification.json)
 
 **緊緻性失敗及 $\Sigma^1_1$ 完備性的分界都是 4。** 每個頂點最多有 3 個鄰居時，只要所有有限誘導子圖能用相異的三維實數方向實現，整張可數圖也可以。在這個度數限制下，可計算圖的實現問題可化為逐一檢查有限前綴。
 
