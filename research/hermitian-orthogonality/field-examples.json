@@ -1,0 +1,579 @@
+{
+  "ring": "Z[sqrt(-3)]",
+  "maclane": {
+    "vertices": 16,
+    "edges": 24,
+    "connected": true,
+    "four_cycle_free": true,
+    "neighbourhoods": [
+      "EOI",
+      "EPJ",
+      "EDN",
+      "OPQ",
+      "ONJ",
+      "PID",
+      "IQN",
+      "QDJ"
+    ],
+    "hermitian_witness": [
+      {
+        "part": "point",
+        "label": "E",
+        "coordinates": [
+          [
+            -17,
+            0
+          ],
+          [
+            -36,
+            0
+          ],
+          [
+            -72,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "O",
+        "coordinates": [
+          [
+            4,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "P",
+        "coordinates": [
+          [
+            -7,
+            17
+          ],
+          [
+            -14,
+            36
+          ],
+          [
+            -30,
+            72
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "I",
+        "coordinates": [
+          [
+            -13,
+            0
+          ],
+          [
+            -28,
+            0
+          ],
+          [
+            -55,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "Q",
+        "coordinates": [
+          [
+            -25,
+            1
+          ],
+          [
+            -53,
+            3
+          ],
+          [
+            -106,
+            4
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "D",
+        "coordinates": [
+          [
+            -35,
+            1
+          ],
+          [
+            -75,
+            3
+          ],
+          [
+            -148,
+            4
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "N",
+        "coordinates": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "J",
+        "coordinates": [
+          [
+            5,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            21,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "EOI",
+        "coordinates": [
+          [
+            -36,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "EPJ",
+        "coordinates": [
+          [
+            72,
+            0
+          ],
+          [
+            -6,
+            0
+          ],
+          [
+            -14,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "EDN",
+        "coordinates": [
+          [
+            -72,
+            -72
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            15,
+            15
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "OPQ",
+        "coordinates": [
+          [
+            -2,
+            36
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            -8
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "ONJ",
+        "coordinates": [
+          [
+            -19,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "PID",
+        "coordinates": [
+          [
+            -70,
+            -36
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            14,
+            8
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "IQN",
+        "coordinates": [
+          [
+            53,
+            -53
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -11,
+            11
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "QDJ",
+        "coordinates": [
+          [
+            -106,
+            38
+          ],
+          [
+            10,
+            -2
+          ],
+          [
+            20,
+            -8
+          ]
+        ]
+      }
+    ]
+  },
+  "fano_open": {
+    "vertices": 14,
+    "edges": 20,
+    "connected": true,
+    "four_cycle_free": true,
+    "neighbourhoods": [
+      "EOI",
+      "ONJ",
+      "END",
+      "ETJ",
+      "NTI",
+      "OTD",
+      "IJ"
+    ],
+    "witness": [
+      {
+        "part": "point",
+        "label": "E",
+        "coordinates": [
+          [
+            -17,
+            0
+          ],
+          [
+            -36,
+            0
+          ],
+          [
+            -72,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "O",
+        "coordinates": [
+          [
+            4,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "N",
+        "coordinates": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "T",
+        "coordinates": [
+          [
+            -12,
+            0
+          ],
+          [
+            -25,
+            0
+          ],
+          [
+            -51,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "I",
+        "coordinates": [
+          [
+            -13,
+            0
+          ],
+          [
+            -28,
+            0
+          ],
+          [
+            -55,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "J",
+        "coordinates": [
+          [
+            5,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            21,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "point",
+        "label": "D",
+        "coordinates": [
+          [
+            -16,
+            0
+          ],
+          [
+            -33,
+            0
+          ],
+          [
+            -68,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "EOI",
+        "coordinates": [
+          [
+            -36,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "ONJ",
+        "coordinates": [
+          [
+            -19,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "END",
+        "coordinates": [
+          [
+            72,
+            0
+          ],
+          [
+            -4,
+            0
+          ],
+          [
+            -15,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "ETJ",
+        "coordinates": [
+          [
+            36,
+            0
+          ],
+          [
+            -3,
+            0
+          ],
+          [
+            -7,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "NTI",
+        "coordinates": [
+          [
+            -53,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "OTD",
+        "coordinates": [
+          [
+            17,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -4,
+            0
+          ]
+        ]
+      },
+      {
+        "part": "line",
+        "label": "IJ",
+        "coordinates": [
+          [
+            17,
+            0
+          ],
+          [
+            -2,
+            0
+          ],
+          [
+            -3,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "chain_graphs_checked": 30
+}

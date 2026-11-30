@@ -10,6 +10,8 @@ The paper also gives a graph with **21 vertices and 34 edges**. Over any field $
 
 In the fixed frame the exact incidence scheme is $\operatorname{Spec}(\mathbb Q[x]/(x^2-2))$, and the faithful orthogonal scheme over $\mathbb R$ has two algebraic irreducible components.
 
+The follow-up establishes complex Hermitian hardness and studies complete qutrit measurements. [Hermitian Orthogonality and Qutrit Measurements](../hermitian-orthogonality/README.md)
+
 ## Verification
 
 Lean checks the cubic grid counterexample and both directions of the field test, including the finite incidence table in $\mathbb Z[\sqrt 2]$. It also checks the infinite-field matroid equivalence, the dual shear giving faithful realizations, and the common-normal formula on a unit-minor chart over any commutative ring. The scheme identifications and singularity universality are proved in the paper.

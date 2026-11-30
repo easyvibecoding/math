@@ -57,5 +57,6 @@ compile_paper "$repo/research/neural-circuits" shared-edits.tex shared-intervent
 compile_paper "$repo/research/neural-circuits" silent-queries.tex silent-interventions
 compile_paper "$repo/research/orthogonal-embeddability" paper.tex orthogonal-embeddability
 compile_paper "$repo/research/orthogonal-realization-spaces" paper.tex orthogonal-realization-spaces
+compile_paper "$repo/research/hermitian-orthogonality" paper.tex hermitian-orthogonality
 
 echo "PDFs written to $output"

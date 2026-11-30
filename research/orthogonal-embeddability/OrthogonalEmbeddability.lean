@@ -96,16 +96,19 @@ theorem embedding_gives_incidence {P L : Type*} {I : P → L → Prop}
     exact embedding.distinct (.inr l) (.inr m) (by simpa using hlm) parallel
   · exact embedding.orthogonal (.inl p) (.inr l)
 
-private theorem simultaneous_nonroots [Infinite K] {ι : Type*} [Fintype ι]
-    (f : ι → K[X]) (nonzero : ∀ i, f i ≠ 0) : ∃ t : K, ∀ i, (f i).eval t ≠ 0 := by
+private theorem simultaneous_nonroots {F ι : Type*} [Infinite F] [Fintype ι]
+    (parameter : F ↪ K) (f : ι → K[X]) (nonzero : ∀ i, f i ≠ 0) :
+    ∃ t : F, ∀ i, (f i).eval (parameter t) ≠ 0 := by
   classical
   by_contra! missing
   have product_ne : (∏ i, f i) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun i _ => nonzero i
-  apply product_ne
-  apply Polynomial.zero_of_eval_zero
-  intro t
+  apply (show ¬ Set.Finite (Set.range parameter) from
+    Set.infinite_range_of_injective parameter.injective)
+  refine (Polynomial.finite_setOf_isRoot product_ne).subset ?_
+  rintro _ ⟨t, rfl⟩
   obtain ⟨i, root⟩ := missing t
+  change (∏ i, f i).eval (parameter t) = 0
   rw [Polynomial.eval_prod]
   exact Finset.prod_eq_zero (Finset.mem_univ i) root
 
@@ -149,10 +152,12 @@ private theorem normalPolynomial_ne {n : VecOver K} (hn : n ≠ 0) :
   funext i
   fin_cases i <;> assumption
 
-private theorem axes [Infinite K] {P L : Type*} [Fintype P] [Fintype L]
-    (point : P → VecOver K) (normal : L → VecOver K)
+private theorem axes {F P L : Type*} [Infinite F] [Fintype P] [Fintype L]
+    (parameter : F ↪ K) (point : P → VecOver K) (normal : L → VecOver K)
     (point_ne : ∀ p, point p ≠ 0) (normal_ne : ∀ l, normal l ≠ 0) :
-    ∃ u v : VecOver K, u ⬝ᵥ u ≠ 0 ∧ v ⬝ᵥ v ≠ 0 ∧ u ⬝ᵥ v = 0 ∧
+    ∃ t : F, let u := firstDirection (parameter t)
+      let v := secondDirection (parameter t)
+      u ⬝ᵥ u ≠ 0 ∧ v ⬝ᵥ v ≠ 0 ∧ u ⬝ᵥ v = 0 ∧
       (∀ p, v ⬝ᵥ point p ≠ 0) ∧ (∀ l, u ⬝ᵥ normal l ≠ 0) := by
   let normU : K[X] := 1 + X ^ 2 + X ^ 4
   let normV : K[X] := 1 + X ^ 2 + X ^ 4 + C 2 * X ^ 5 + X ^ 8
@@ -171,8 +176,9 @@ private theorem axes [Infinite K] {P L : Type*} [Fintype P] [Fintype L]
     · intro eq
       have coeff := congrArg (fun p : K[X] => p.coeff 8) eq
       norm_num [f, normV, coeff_add, coeff_X_pow, coeff_one, coeff_C_mul_X_pow] at coeff
-  obtain ⟨t, avoid⟩ := simultaneous_nonroots f nonzero
-  refine ⟨firstDirection t, secondDirection t, ?_, ?_, ?_, ?_, ?_⟩
+  obtain ⟨sample, avoid⟩ := simultaneous_nonroots parameter f nonzero
+  let t := parameter sample
+  refine ⟨sample, ?_, ?_, ?_, ?_, ?_⟩
   · have value : (f (.inr false)).eval t = firstDirection t ⬝ᵥ firstDirection t := by
       simp [f, normU, firstDirection, vec3_dotProduct]
       ring
@@ -273,6 +279,142 @@ private theorem projectionDet_nonparallel {u v x y : VecOver K} (hx : x ≠ 0)
   simp only [projectionDet, eq, dotProduct_smul, smul_eq_mul]
   ring
 
+/-- Apply a field automorphism in every coordinate. -/
+def mapCoords (σ : K ≃+* K) (v : VecOver K) : VecOver K := σ ∘ v
+
+@[simp] theorem dot_mapCoords (σ : K ≃+* K) (u v : VecOver K) :
+    mapCoords σ u ⬝ᵥ mapCoords σ v = σ (u ⬝ᵥ v) := by
+  simp [mapCoords, dotProduct, Fin.sum_univ_three]
+
+@[simp] theorem cross_mapCoords (σ : K ≃+* K) (u v : VecOver K) :
+    mapCoords σ u ×₃ mapCoords σ v = mapCoords σ (u ×₃ v) := by
+  funext i
+  fin_cases i <;> simp [mapCoords, cross_apply, cons_val]
+
+@[simp] theorem mapCoords_eq_zero (σ : K ≃+* K) (u : VecOver K) :
+    mapCoords σ u = 0 ↔ u = 0 := by
+  constructor
+  · intro h
+    funext i
+    apply σ.injective
+    simpa [mapCoords] using congrFun h i
+  · rintro rfl
+    funext i
+    simp [mapCoords]
+
+theorem mapCoords_involutive (σ : K ≃+* K) (h : Function.Involutive σ) :
+    Function.Involutive (mapCoords σ) := by
+  intro u
+  funext i
+  exact h (u i)
+
+private theorem mapCoords_shear (σ : K ≃+* K) (u v x : VecOver K) (s : K) :
+    mapCoords σ (shear u v s x) =
+      shear (mapCoords σ u) (mapCoords σ v) (σ s) (mapCoords σ x) := by
+  funext i
+  simp [shear, mapCoords, Pi.smul_apply, dotProduct, Fin.sum_univ_three]
+
+/-- If the involution fixes an infinite set of scalar parameters, a dual
+shear realizes the exact incidence pattern using the associated pairing. -/
+theorem incidence_gives_faithful_pairing {F P L : Type*} [Infinite F] [Fintype P] [Fintype L]
+    (σ : K ≃+* K) (involutive : Function.Involutive σ)
+    (parameter : F ↪ K) (fixed : ∀ t, σ (parameter t) = parameter t)
+    {I : P → L → Prop} {point : P → VecOver K} {normal : L → VecOver K}
+    (realization : IsIncidenceRealization I point normal) :
+    ∃ w : P ⊕ L → VecOver K, (∀ a, w a ≠ 0) ∧ RayInjective w ∧
+      ∀ a b, mapCoords σ (w a) ⬝ᵥ w b = 0 ↔ (incidenceGraph I).Adj a b := by
+  obtain ⟨sample, uu, vv, uv, point_projection, normal_projection⟩ :=
+    axes parameter point normal realization.point_nonzero realization.normal_nonzero
+  let u := firstDirection (parameter sample)
+  let v := secondDirection (parameter sample)
+  change u ⬝ᵥ v = 0 at uv
+  have vu : v ⬝ᵥ u = 0 := (dotProduct_comm v u).trans uv
+  have u_neg_v : u ⬝ᵥ (-v) = 0 := by simp [uv]
+  have neg_vv : (-v : VecOver K) ⬝ᵥ (-v) ≠ 0 := by simpa using vv
+  have fixed_u : mapCoords σ u = u := by
+    funext i
+    fin_cases i <;> simp [mapCoords, u, firstDirection, cons_val, fixed]
+  have fixed_v : mapCoords σ v = v := by
+    funext i
+    fin_cases i <;> simp [mapCoords, v, secondDirection, cons_val, fixed]
+  have fixed_neg_v : mapCoords σ (-v) = -v := by
+    calc
+      mapCoords σ (-v) = -mapCoords σ v := by
+        funext i
+        simp [mapCoords]
+      _ = -v := by rw [fixed_v]
+  have projected_point (p : P) : v ⬝ᵥ mapCoords σ (point p) ≠ 0 := by
+    nth_rw 1 [← fixed_v]
+    rw [dot_mapCoords, ne_eq, ← σ.map_zero, σ.injective.eq_iff]
+    exact point_projection p
+  have projected_normal (l : L) : u ⬝ᵥ mapCoords σ (normal l) ≠ 0 := by
+    nth_rw 1 [← fixed_u]
+    rw [dot_mapCoords, ne_eq, ← σ.map_zero, σ.injective.eq_iff]
+    exact normal_projection l
+  let checks : (P × P) ⊕ ((L × L) ⊕ (P × L)) → K[X]
+    | .inl (p, q) => dotAfterShear u v (mapCoords σ (point p)) (point q)
+    | .inr (.inl (l, m)) => dotAfterShear (-v) u (mapCoords σ (normal l)) (normal m)
+    | .inr (.inr (p, l)) => detAfterShear u v (point p) (mapCoords σ (normal l))
+  have nonzero (i : (P × P) ⊕ ((L × L) ⊕ (P × L))) : checks i ≠ 0 := by
+    rcases i with ⟨p, q⟩ | (⟨l, m⟩ | ⟨p, l⟩)
+    · exact quadratic_ne_zero (mul_ne_zero (mul_ne_zero (projected_point p) (point_projection q)) uu)
+    · exact quadratic_ne_zero
+        (mul_ne_zero (mul_ne_zero (projected_normal l) (normal_projection m)) neg_vv)
+    · exact quadratic_ne_zero
+        (mul_ne_zero (mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr (point_projection p))
+          (projected_normal l)) uu) vv)
+  obtain ⟨sample', avoid⟩ := simultaneous_nonroots parameter checks nonzero
+  let t := parameter sample'
+  let p' := fun p => shear u v t (point p)
+  let l' := fun l => shear (-v) u t (normal l)
+  let w : P ⊕ L → VecOver K := Sum.elim p' (fun l => mapCoords σ (l' l))
+  have point_map (p) : mapCoords σ (p' p) = shear u v t (mapCoords σ (point p)) := by
+    simp only [p', mapCoords_shear, fixed_u, fixed_v, t, fixed]
+  have line_map (l) : mapCoords σ (l' l) = shear (-v) u t (mapCoords σ (normal l)) := by
+    simp only [l', mapCoords_shear, fixed_u, fixed_neg_v, t, fixed]
+  have pp (p q) : mapCoords σ (p' p) ⬝ᵥ p' q ≠ 0 := by
+    rw [point_map p]
+    simpa [checks, p', eval_dotAfterShear] using avoid (.inl (p, q))
+  have ll (l m) : mapCoords σ (l' l) ⬝ᵥ l' m ≠ 0 := by
+    rw [line_map l]
+    simpa [checks, l', eval_dotAfterShear] using avoid (.inr (.inl (l, m)))
+  have pl (p l) : p' p ×₃ mapCoords σ (l' l) ≠ 0 := by
+    apply projectionDet_nonparallel (u := u) (v := v)
+      (shear_nonzero vu t (realization.point_nonzero p))
+    rw [line_map l]
+    simpa [checks, p', eval_detAfterShear uv] using avoid (.inr (.inr (p, l)))
+  have cross_inc (p l) : p' p ⬝ᵥ l' l = 0 ↔ I p l := by
+    simpa only [p', l', dual_shear_preserves_dot uv] using realization.exact_incidence p l
+  have faithful (a b : P ⊕ L) :
+      mapCoords σ (w a) ⬝ᵥ w b = 0 ↔ (incidenceGraph I).Adj a b := by
+    rcases a with p | l <;> rcases b with q | m
+    · exact iff_false_intro (pp p q)
+    · change mapCoords σ (p' p) ⬝ᵥ mapCoords σ (l' m) = 0 ↔ I p m
+      rw [dot_mapCoords, ← σ.map_zero, σ.injective.eq_iff]
+      exact cross_inc p m
+    · change mapCoords σ (mapCoords σ (l' l)) ⬝ᵥ p' q = 0 ↔ I q l
+      rw [mapCoords_involutive σ involutive, dotProduct_comm]
+      exact cross_inc q l
+    · change mapCoords σ (mapCoords σ (l' l)) ⬝ᵥ mapCoords σ (l' m) = 0 ↔ False
+      rw [mapCoords_involutive σ involutive, dotProduct_comm]
+      exact iff_false_intro (ll m l)
+  refine ⟨w, ?_, ?_, faithful⟩
+  · rintro (p | l)
+    · exact shear_nonzero vu t (realization.point_nonzero p)
+    · exact (not_congr (mapCoords_eq_zero σ _)).mpr
+        (shear_nonzero u_neg_v t (realization.normal_nonzero l))
+  · rintro (p | l) (q | m) different
+    · exact shear_distinct vu t (realization.point_nonzero p)
+        (realization.point_distinct p q (fun h => different (congrArg Sum.inl h)))
+    · exact pl p m
+    · change mapCoords σ (l' l) ×₃ p' q ≠ 0
+      rw [← cross_anticomm]
+      exact neg_ne_zero.mpr (pl q l)
+    · change mapCoords σ (l' l) ×₃ mapCoords σ (l' m) ≠ 0
+      rw [cross_mapCoords, ne_eq, mapCoords_eq_zero]
+      exact shear_distinct u_neg_v t (realization.normal_nonzero l)
+        (realization.normal_distinct l m (fun h => different (congrArg Sum.inr h)))
+
 /-- A common projective coordinate change makes the two sets of rays disjoint,
 and removes all orthogonal pairs within each set without altering incidences. -/
 theorem incidence_gives_faithful_embedding [Infinite K] {P L : Type*} [Fintype P] [Fintype L]
@@ -280,57 +422,9 @@ theorem incidence_gives_faithful_embedding [Infinite K] {P L : Type*} [Fintype P
     (realization : IsIncidenceRealization I point normal) :
     ∃ w : P ⊕ L → VecOver K, IsEmbedding (incidenceGraph I) w ∧
       ∀ a b, a ≠ b → (w a ⬝ᵥ w b = 0 ↔ (incidenceGraph I).Adj a b) := by
-  obtain ⟨u, v, uu, vv, uv, point_projection, normal_projection⟩ :=
-    axes point normal realization.point_nonzero realization.normal_nonzero
-  have vu : v ⬝ᵥ u = 0 := (dotProduct_comm v u).trans uv
-  have u_neg_v : u ⬝ᵥ (-v) = 0 := by simp [uv]
-  have neg_vv : (-v : VecOver K) ⬝ᵥ (-v) ≠ 0 := by simpa using vv
-  let checks : (P × P) ⊕ ((L × L) ⊕ (P × L)) → K[X]
-    | .inl (p, q) => dotAfterShear u v (point p) (point q)
-    | .inr (.inl (l, m)) => dotAfterShear (-v) u (normal l) (normal m)
-    | .inr (.inr (p, l)) => detAfterShear u v (point p) (normal l)
-  have nonzero (i : (P × P) ⊕ ((L × L) ⊕ (P × L))) : checks i ≠ 0 := by
-    rcases i with ⟨p, q⟩ | (⟨l, m⟩ | ⟨p, l⟩)
-    · exact quadratic_ne_zero (mul_ne_zero (mul_ne_zero (point_projection p) (point_projection q)) uu)
-    · exact quadratic_ne_zero
-        (mul_ne_zero (mul_ne_zero (normal_projection l) (normal_projection m)) neg_vv)
-    · exact quadratic_ne_zero
-        (mul_ne_zero (mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr (point_projection p))
-          (normal_projection l)) uu) vv)
-  obtain ⟨t, avoid⟩ := simultaneous_nonroots checks nonzero
-  let p' := fun p => shear u v t (point p)
-  let l' := fun l => shear (-v) u t (normal l)
-  let w : P ⊕ L → VecOver K := Sum.elim p' l'
-  have pp (p q) : p' p ⬝ᵥ p' q ≠ 0 := by
-    simpa [checks, p', eval_dotAfterShear] using avoid (.inl (p, q))
-  have ll (l m) : l' l ⬝ᵥ l' m ≠ 0 := by
-    simpa [checks, l', eval_dotAfterShear] using avoid (.inr (.inl (l, m)))
-  have pl (p l) : p' p ×₃ l' l ≠ 0 := by
-    apply projectionDet_nonparallel (shear_nonzero vu t (realization.point_nonzero p))
-    simpa [checks, p', l', eval_detAfterShear uv] using avoid (.inr (.inr (p, l)))
-  have faithful (a b : P ⊕ L) :
-      w a ⬝ᵥ w b = 0 ↔ (incidenceGraph I).Adj a b := by
-    rcases a with p | l <;> rcases b with q | m
-    · exact iff_false_intro (pp p q)
-    · change p' p ⬝ᵥ l' m = 0 ↔ I p m
-      simpa only [p', l', dual_shear_preserves_dot uv] using realization.exact_incidence p m
-    · change l' l ⬝ᵥ p' q = 0 ↔ I q l
-      rw [dotProduct_comm]
-      simpa only [p', l', dual_shear_preserves_dot uv] using realization.exact_incidence q l
-    · exact iff_false_intro (ll l m)
-  refine ⟨w, ⟨?_, ?_, fun a b h => (faithful a b).mpr h⟩, fun a b _ => faithful a b⟩
-  · rintro (p | l)
-    · exact shear_nonzero vu t (realization.point_nonzero p)
-    · exact shear_nonzero u_neg_v t (realization.normal_nonzero l)
-  · rintro (p | l) (q | m) different
-    · exact shear_distinct vu t (realization.point_nonzero p)
-        (realization.point_distinct p q (fun h => different (congrArg Sum.inl h)))
-    · exact pl p m
-    · change l' l ×₃ p' q ≠ 0
-      rw [← cross_anticomm]
-      exact neg_ne_zero.mpr (pl q l)
-    · exact shear_distinct u_neg_v t (realization.normal_nonzero l)
-        (realization.normal_distinct l m (fun h => different (congrArg Sum.inr h)))
+  obtain ⟨w, hn, hd, hw⟩ := incidence_gives_faithful_pairing
+    (RingEquiv.refl K) (fun _ => rfl) (Function.Embedding.refl K) (fun _ => rfl) realization
+  exact ⟨w, ⟨hn, hd, fun a b h => (hw a b).mpr h⟩, fun a b _ => hw a b⟩
 
 /-- The produced graph is equivalent to the exact incidence problem even if
 orthogonality is checked only on edges. -/

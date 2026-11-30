@@ -1,0 +1,432 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{\texorpdfstring
+  {Hermitian Orthogonality in Dimension Three\\and Certified Qutrit Measurement Menus}
+  {Hermitian Orthogonality in Dimension Three and Certified Qutrit Measurement Menus}}
+\newcommand{\PaperShortTitle}{Hermitian Orthogonality and Qutrit Measurements}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\newcommand{\Cm}{\mathbb C}
+\newcommand{\Rm}{\mathbb R}
+\newcommand{\Zm}{\mathbb Z}
+\newcommand{\Pm}{\mathbb P}
+\newcommand{\CC}{\exists\mathbb C}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\setlength{\parskip}{3pt plus .6pt}
+\paperheading
+\begin{papersummary}
+Direction-injective Hermitian orthogonal embeddability in \(\Cm^3\) is
+\(\CC\)-complete on connected bipartite graphs without four-cycles, for
+both edge-only and faithful embeddings. A dual shear with real parameters
+makes conjugated projective incidences faithful, and a three-edge path
+enforces a forbidden incidence. The same transfer makes the
+Möbius--Kantor graph a 16-vertex separation between real and complex
+orthogonality. For qutrit measurements using complete orthogonal bases,
+we certify that the least primitive integer coordinate bound is five.
+Within a fixed menu of 86 bases, the known 36-basis Bub construction is
+optimal, as certified by exact rational arithmetic. Finally, chains of
+Fano incidence graphs give a promised, maximum-degree-four family on which
+bounded-error classical and quantum adjacency-query complexities are
+\(\Theta(N)\) and \(\Theta(\sqrt N)\).
+\end{papersummary}
+\artifact{hermitian-orthogonality}
+
+\section{Hermitian embeddings of bipartite graphs}
+A ray is a point of \(\Pm^2(\Cm)\), represented by a nonzero vector in
+\(\Cm^3\). We require different vertices to have different rays. In an
+edge-only realization \(r\) of \(G\), \(uv\in E(G)\) implies
+\(\langle r(u),r(v)\rangle=0\), where
+\(\langle a,b\rangle=\bar a^{\mathsf T}b\). In a faithful realization the
+implication is an equivalence for distinct vertices. The real version
+uses the ordinary real dot product. A \(\CC\)-complete problem is one
+polynomial-time many-one equivalent to common complex-root feasibility for
+systems of integer polynomials, the decision form of Hilbert's
+Nullstellensatz.
+
+For a bipartition \(P\sqcup L\), apply conjugation to the point side
+of any Hermitian realization. Write \(p=\overline{r(p)}\) for the
+new point lift and \(n_l=r(l)\) for the line normal. The mixed condition
+is now \(p^{\mathsf T}n_l=0\). Within-family ray injectivity is
+preserved. An edge-only realization gives incidence data with possible
+additional incidences. A faithful realization gives exact incidences.
+
+\begin{lemma}[Real shear for complex incidences]\label{lem:shear}
+Any finite exact complex projective point--line incidence realization
+with distinct point labels and distinct line labels gives a faithful
+Hermitian ray realization of its incidence graph.
+\end{lemma}
+\begin{proof}
+For real \(t\) put \(u=(1,t,t^2)^{\mathsf T}\) and
+\(v=(-t-t^4,1,t^2)^{\mathsf T}\), so \(v^{\mathsf T}u=0\).
+Choose \(t\) avoiding the zeros of all \(v^{\mathsf T}p\) and
+\(u^{\mathsf T}n_l\). The coordinate polynomials in each of \(u,v\)
+are linearly independent, hence these nonzero polynomials over \(\Cm\)
+exclude only finitely many real parameters.
+
+For real \(s\), put \(T_s=I+suv^{\mathsf T}\), and use
+\[
+ p'=T_sp,\qquad r_l'=\overline{T_s^{-\mathsf T}n_l}.
+\]
+Mixed Hermitian products are
+\(\langle p',r_l'\rangle=\overline{p^{\mathsf T}n_l}\).
+The within-family directions stay distinct by invertibility and conjugation.
+The within-point products are quadratics in \(s\) with leading coefficients
+\(\overline{v^{\mathsf T}p_i}\,(v^{\mathsf T}p_j)\,u^{\mathsf T}u\);
+within the normal family the corresponding coefficients are
+\((u^{\mathsf T}n_i)\,\overline{u^{\mathsf T}n_j}\,v^{\mathsf T}v\).
+All are nonzero. If \(p'\) and \(r_l'\) point in the same direction, then
+\[
+ (u^{\mathsf T}p')(v^{\mathsf T}r_l')-(v^{\mathsf T}p')(u^{\mathsf T}r_l')=0.
+\]
+The leading coefficient here is
+\(- (v^{\mathsf T}p)\overline{u^{\mathsf T}n_l}\,
+   (u^{\mathsf T}u)(v^{\mathsf T}v)\).
+Choose \(s\) outside all the exceptional roots.
+\end{proof}
+
+The same shear without the final conjugation realizes exact incidence data
+faithfully for the complex bilinear dot product, by replacing conjugated
+coefficients in the proof with their unconjugated versions. For an
+edge-only graph one can take the full mixed incidence pattern of the given
+realization, apply the appropriate shear and retain the original graph
+edges. Consequently edge-only Hermitian and complex bilinear embeddability
+agree on bipartite graphs. The result is specific to the bipartition
+and uses the projective freedom to remove mixed ray coincidences.
+
+\section{Complex-root completeness on sparse graph classes}
+\begin{theorem}\label{thm:complexity}
+Three-dimensional Hermitian ray embeddability is \(\CC\)-complete on finite
+connected bipartite graphs without four-cycles. Both the edge-only and
+faithful variants have this classification.
+\end{theorem}
+
+\begin{proof}
+For membership, use one complex point or normal vector per vertex after
+choosing a bipartition. Write the bilinear incidence equations for edges,
+nonzero conditions for the vectors, and cross-product nonzero conditions
+within each family. For faithfulness also require a nonzero bilinear
+evaluation for every missing mixed edge. A vector \(c\) is nonzero exactly
+when there exists \(\lambda\) with \(\lambda^{\mathsf T}c=1\), so these
+requirements compile to a polynomial-size system of integer equations.
+The partial conjugation and Lemma~\ref{lem:shear} prove equivalence.
+
+For hardness we first compile complex-root feasibility to exact
+point--line incidences. Lee and Vakil's constructions for equality,
+addition and multiplication apply over \(\Cm\)~\cite[Sections 2--4]{lv}.
+Their framing type \(\{0,1\}\) gives a carrier for each scalar, with the
+scalar point distinct from the frame points. Equality between carriers
+uses their same-framing construction, and generic addition and
+multiplication use Sections 4.9 and 4.14. Section 4.10 handles a
+constant \(1\) plus a general value. Each template has constant size
+prior to adding bystander intersections. To make the choice of templates
+independent of a solution, use the following uniform arithmetic
+encoding.
+
+Compile integer polynomials to addition, multiplication, equality,
+zero and one constraints. Negation is addition with output zero, and
+binary constants and powers use repeated doubling and squaring. Express
+each original scalar as \(x=a_x-b_x\). Use fresh arithmetic wires to impose
+\begin{align*}
+ x+y=z &\ \Longleftrightarrow\
+    a_x+a_y+b_z=b_x+b_y+a_z,\\
+ xy=z &\ \Longleftrightarrow\
+    a_xa_y+b_xb_y+b_z=a_xb_y+b_xa_y+a_z.
+\end{align*}
+Equality \(x=y\) uses \(a_x+b_y=b_x+a_y\), zero uses \(a_x=b_x\),
+and one uses \(a_x=b_x+1\). Each side of a sum of three terms is built
+as two additions. Repeated wire positions can be represented by separate
+carriers joined by equality. For a fixed solution, set \(a_x=x+t_x\)
+and \(b_x=t_x\) for independent shifts \(t_x\). Every nonconstant carrier
+in the new computation depends on the shifts by a polynomial whose
+highest-degree terms have positive integer coefficients. In particular no
+such polynomial is identically \(-1,0,1\). Choose all shifts outside
+the finite union of these zero sets. Then every general-valued carrier
+can use type \(\{0,1\}\); the fixed-one gates use the one-plus-general
+template. The generic placements in Lee--Vakil's constructions now give an
+exact incidence realization, including distinct labelled points and
+normals. Conversely the incidence templates recover the gate equations
+in the affine coordinates read from their anchors. The two sides of
+each masked equality encode the original equation by cancellation.
+The construction uses polynomially many labels. Optional pairwise
+bystander intersections of the constructed lines number at most quadratic
+in the number of lines. The fixed projective frame can be specified through
+its anchor incidences and nonincidences and recovered by normalization.
+
+To reduce exact incidences to edges, for each required nonincidence of
+\(p\) with \(l\), add a fresh point \(q\) on \(l\) and a fresh line \(m\)
+through \(p,q\). In any injective edge realization, conjugation gives
+two distinct line normals. If \(p\) also lay on \(l\), then \(l\) and
+\(m\) would contain the same two distinct points \(p,q\), which is
+impossible. Conversely, whenever \(p\notin l\), choose \(q\) on \(l\)
+away from the finitely many old points, other line intersections, and
+intersections of \(l\) with the lines through \(p\) and other points.
+The new line through \(p,q\) and the new point then have precisely the
+specified incidences. Repetition preserves all earlier constraints.
+After the extension Lemma~\ref{lem:shear} yields a faithful realization.
+
+An original incidence graph with a four-cycle is infeasible, in which
+case the reduction outputs the closed Fano example of Section~\ref{sec:queries}.
+Otherwise the new path has no four-cycle, because the only potential
+fourth edge would be the forbidden \(p,l\) incidence. To join components,
+give isolated lines a private point if necessary, select one point in
+each component, and add a new point joined by a separate line to each
+selected point. Choose the new point away from old lines and lines through
+pairs of old points. This preserves feasibility, creates no four-cycle,
+and makes the graph connected. All graph operations take polynomial time.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},x=2.65cm,y=1cm]
+\node[draw=teal,fill=softteal,circle,inner sep=4pt] (p) at (0,0) {\(p\)};
+\node[draw=rust,fill=softrust,rounded corners,inner sep=5pt] (m) at (1,0) {\(m\)};
+\node[draw=teal,fill=softteal,circle,inner sep=4pt] (q) at (2,0) {\(q\)};
+\node[draw=rust,fill=softrust,rounded corners,inner sep=5pt] (l) at (3,0) {\(l\)};
+\draw[thick] (p) -- (m) -- (q) -- (l);
+\draw[dashed,rust] (p) to[bend right=22] node[below] {forbidden incidence} (l);
+\end{tikzpicture}
+\caption{The three required edges force the missing incidence of \(p\) with
+\(l\). If it held, both line vertices would represent the line through \(p,q\).}
+\end{figure}
+
+This classification concerns labelled ray embeddings. In comparison,
+Dawar and Shah study satisfiability of formulas in the partial Boolean
+algebra of projectors, with a different input and a different notion of
+satisfaction~\cite{ds}. The inclusion \(\CC\subseteq\exists\Rm\)
+follows by splitting real and imaginary parts.
+
+\section{The Möbius--Kantor graph needs complex rays}
+Use the eight point labels \(E,O,P,I,Q,D,N,J\), and line neighbourhoods
+\[
+ EOI,\quad EPJ,\quad EDN,\quad OPQ,\quad ONJ,\quad PID,\quad IQN,\quad QDJ.
+\]
+This is the Möbius--Kantor \(8_3\) incidence configuration~\cite{coxeter,stroppel}.
+Its Levi graph is connected and bipartite, with 16 vertices, 24 edges and
+no four-cycle.
+
+\begin{proposition}\label{prop:maclane}
+The Möbius--Kantor graph has a faithful ray embedding with Hermitian
+orthogonality in \(\Cm^3\). It has no edge-only ray embedding in \(\Rm^3\).
+\end{proposition}
+\begin{proof}
+Any edge realization gives the listed incidences. The two distinct lines
+\(EOI\) and \(ONJ\) ensure \(E,O,N\) are noncollinear. Normalize them to
+\([1:0:0],[0:0:1],[0:1:0]\); rescale on the coordinate axes so that
+\(I=[1:0:1]\) and \(J=[0:1:1]\). The three remaining labels have
+representatives \(P=(x,1,1)\), \(Q=(1,y,1)\), \(D=(1,d,0)\), by
+\(EPJ,IQN,EDN\) and distinctness. The triples \(OPQ,PID,QDJ\) give
+\[
+ xy=1,\qquad (x-1)d=1,\qquad y=1+d.
+\]
+Eliminating \(d,y\) gives \(x^2-x+1=0\), which has no real root.
+
+Over \(\Cm\), choose \(x=(1-\sqrt{-3})/2\), \(y=1-x\), \(d=-x\).
+The listed coordinates satisfy the incidences exactly, with distinct
+point and line labels. This gives the complex realization by
+Lemma~\ref{lem:shear}; the artifact checks all pairings with exact
+quadratic arithmetic for the fixed real parameters \(t=2,s=1\).
+\end{proof}
+
+\section{Certified complete-basis measurements}
+For three pairwise orthogonal rays, the projectors sum to the identity.
+In a deterministic noncontextual assignment each ray has a single
+Boolean value, and exactly one ray in each measured basis takes the
+value one. We study these constraints on the selected complete bases.
+A graph with no triangles carries no such basis by its edge adjacencies
+alone. In particular, the bipartite hardness gadgets do not supply
+Kochen--Specker sets by themselves.
+
+For \(R\ge 1\) let \(P_R\) consist of integer rays with primitive coordinates
+bounded by \(R\) in absolute value. Sign is chosen so the first nonzero
+coordinate is positive. Let \(C_R\) be all complete orthogonal bases in
+\(P_R\). In a separate model let \(D_2\) consist of the bases obtained by
+completing every orthogonal pair in \(P_2\), allowing a third ray outside
+\(P_2\). The third ray is uniquely the projective cross product.
+
+\begin{theorem}[Finite experimental menus]\label{thm:menus}
+All 110 complete bases in \(C_4\) admit a common Boolean colouring.
+There is a Kochen--Specker family entirely in \(C_5\), so five is the
+least primitive coordinate bound for a complete-basis contradiction.
+Within \(D_2\), which has 86 bases on 109 participating rays, the minimum
+contradictory subfamily has 36 bases.
+\end{theorem}
+
+\begin{proof}
+The enumeration takes all canonical primitive vectors in the integer
+cube, tests orthogonality with integer dot products, and inserts the
+canonical cross product for each orthogonal pair. It keeps a triple for
+\(C_R\) exactly when the third ray is also in \(P_R\). This enumerates
+every complete basis because two independent perpendicular vectors
+determine their common perpendicular direction.
+The artifact checks a colouring of the resulting \(C_4\) catalogue.
+Every smaller cube is a subset. The 36-basis subfamily found in
+\(D_2\) has 49 participating rays and maximum coordinate bound five.
+The exact-one formula of this subfamily is unsatisfiable. Its incidence hypergraph is isomorphic to the
+known complete Bub configuration~\cite{pavicic}. Its orthogonality
+and contradiction are also checked in Lean.
+
+For the minimum, any contradictory selection must intersect the
+set \(V(c)\) of bases violated by each total colouring \(c\) of the
+109 rays. The certificate contains 151 such colourings and a
+197-node branching proof that any hitting set of their \(V(c)\) has
+size at least 36. Each internal node splits on whether a specified
+basis is selected. At a leaf, let \(A\) be the already selected set
+and \(B\) the excluded set. Choose nonnegative rational weights on
+cuts \(V(c)\) disjoint from \(A\). Every selected basis outside \(A\)
+can cover at most one unit of weight, as checked by summing for each
+eligible basis \(j\notin B\) the weights of the cuts containing \(j\).
+Since each weighted cut must be hit, the weight sum is a lower bound
+on the number of additional bases. The leaf certifies a total strictly
+larger than 35. The checker recomputes all cuts from their colourings
+and checks the weight arithmetic exactly.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Menu & Complete bases & Active rays & Boolean constraint result \\
+\midrule
+\(C_4\) & 110 & 205 & Colourable \\
+\(D_2\) & 86 & 109 & Minimum contradictory selection of 36 bases \\
+Witness in \(C_5\cap D_2\) & 36 & 49 & Contradictory \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Integer ray-pool searches with orthogonal-pair constraints and partial
+contexts optimize different quantities. The complete-basis bound above
+counts measurements that each have three orthogonal outcomes. Prior work
+studies the minimum number of rays, arithmetic restrictions on the
+coordinate palette, and other contextuality objectives~\cite{aow,kernaghan,pavicic}.
+
+\section{A quadratic quantum query separation}\label{sec:queries}
+Take seven points \(O,E,N,T,I,J,D\) with the following seven labelled
+lines. The last line either contains the point \(D\) or omits it, as
+determined by a bit.
+\[
+ EOI,\quad ONJ,\quad END,\quad ETJ,\quad NTI,\quad OTD,\quad
+ \begin{cases} IJ & \text{bit }0,\\ IJD & \text{bit }1.\end{cases}
+\]
+The bit-1 graph is the Fano incidence graph.
+
+\begin{lemma}\label{lem:fano}
+The bit-0 graph has a faithful real embedding. The bit-1 graph has no
+edge-only Hermitian embedding.
+\end{lemma}
+\begin{proof}
+The incidence constraints and distinct directions force \(O,E,N,T\)
+to form a projective frame. Every triple of these four points has at
+least two pairs on distinct listed lines, which could not both be
+present if the triple were collinear. Normalize the frame to
+\([0:0:1],[1:0:0],[0:1:0],[1:1:1]\), respectively. The incidences then
+give \(I=[1:0:1]\), \(J=[0:1:1]\), and \(D=[1:1:0]\).
+The line \(IJ\) misses \(D\), since its equation is \(a+b=c\).
+This prohibits the closed incidence over every characteristic-zero
+field, including the partial conjugation of any Hermitian embedding.
+The displayed coordinates realize all remaining incidences exactly.
+The real shear therefore gives a faithful embedding for bit 0.
+\end{proof}
+
+For \(N\ge 1\) and bits \(x_1,\ldots,x_N\), put one copy of the above
+graph at each position. Join \(E_i\) to \(O_{i+1}\) by a new line vertex
+for \(i<N\), with each bridge incident only to those two endpoints.
+The graph has \(15N-1\) vertices and \(22N-2+\sum_i x_i\) edges.
+It is connected and bipartite, with no four-cycle and maximum degree four.
+
+\begin{theorem}[Query separation]\label{thm:queries}
+On this labelled promise family, deciding edge-only or faithful
+Hermitian embeddability has bounded-error randomized query complexity
+\(\Theta(N)\) and bounded-error quantum query complexity \(\Theta(\sqrt N)\)
+in the adjacency-oracle model. The same holds for real embeddings.
+\end{theorem}
+\begin{proof}
+A closed copy rules out an embedding by Lemma~\ref{lem:fano}.
+If all copies are open, place successive rational or real incidence
+realizations independently in general position. When adding a copy,
+avoid coinciding points or lines and new mixed incidences with earlier
+copies. For its bridge also avoid a line through the previous endpoint
+and any other labelled point. These are finitely many proper
+algebraic closed conditions on the new projectivity. For the bridge
+condition involving another point of the new copy, the previously
+placed endpoint must avoid the image of the joining line of that
+point and the new endpoint, again a proper condition.
+The resulting exact incidence realization gives a faithful embedding by
+the dual shear. Thus embeddability is precisely \(\neg\operatorname{OR}(x)\).
+
+Under the promise, adjacency questions are either structurally fixed or
+read one bit \(x_i\). A known-zero dummy bit lets the same simulation
+use one query in coherent superposition. Conversely each \(x_i\) is read by querying the adjacency
+of \(D_i\) to the last line in copy \(i\). Standard bounded-error OR
+bounds give the two complexities~\cite{bbv,bbht}. For the randomized
+lower bound the all-zero input must be distinguished from a uniformly
+placed single one, which requires a constant fraction of the \(N\) bits.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.35cm,y=1.03cm,every node/.style={font=\small,align=center}]
+  \foreach \i/\lbl in {0/1,1/2,2/N}{
+    \node[draw=teal,fill=softteal,rounded corners,minimum width=2.1cm,
+      minimum height=0.85cm] (v\i) at (\i,0) {Fano copy \(\lbl\)\\edge bit \(x_{\lbl}\)};
+  }
+  \draw[thick] (v0) -- node[above,inner sep=1pt,font=\scriptsize] {bridge} (v1);
+  \draw[dashed,thick] (v1) -- node[above,inner sep=1pt,font=\scriptsize] {\(\cdots\)} (v2);
+\end{tikzpicture}
+\caption{The locations of all potentially obstructing edges are known.
+A quantum search checks whether any copy has its last edge present.}
+\end{figure}
+
+The guarantee in Theorem~\ref{thm:queries} is an oracle query bound with a
+specified promise and a known label layout. It leaves the running time
+of constructing embeddings and deciding general inputs open.
+
+\section{Proof artifacts}
+Lean checks the complex Hermitian and bilinear equivalence on bipartite
+graphs, the faithful transfer from exact incidences, the nonincidence
+guard, and the normalized MacLane and Fano algebra. It checks the
+orthogonality and Boolean refutation of the 36-basis witness, the
+110-basis catalogue's colouring, and the arithmetic inequality used in
+the packing certificate. The catalogue enumeration and the full
+36-basis lower-bound certificate are checked in Python with exact
+arithmetic. The reductions of Theorems~\ref{thm:complexity} and
+\ref{thm:queries} are proved in the manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{lv} S.~H. Lee and R. Vakil.
+Mnëv--Sturmfels universality for schemes.
+\emph{Clay Mathematics Proceedings} 18, 457--468, 2013.
+\href{https://arxiv.org/abs/1202.3934}{Preprint}.
+\bibitem{coxeter} H.~S.~M. Coxeter.
+Self-dual configurations and regular graphs.
+\emph{Bull. Amer. Math. Soc.} 56, 413--455, 1950.
+\href{https://roice3.org/ruen/1950_Self-Dual_Configurations_and_Regular_Graphs.pdf}{Article}.
+\bibitem{stroppel} M. Stroppel.
+Embeddings and ambient automorphisms of the Pappus configuration.
+\emph{Results Math.} 74, 156, 2019.
+\href{https://doi.org/10.1007/s00025-019-1115-7}{Article}.
+\bibitem{ds} A. Dawar and N. Shah.
+Complexity of satisfiability in Kochen--Specker partial Boolean algebras.
+\emph{LICS}, 2026.
+\href{https://arxiv.org/abs/2602.24164}{Preprint}.
+\bibitem{aow} F. Arends, J. Ouaknine, and C.~W. Wampler.
+On searching for small Kochen--Specker vector systems.
+\emph{WG}, LNCS 6986, 23--34, 2011.
+\href{https://arxiv.org/abs/1111.3301}{Extended version}.
+\bibitem{pavicic} M. Pavi\v{c}i\'c.
+Hypergraph contextuality.
+\emph{Entropy} 21(11), 1107, 2019.
+\href{https://doi.org/10.3390/e21111107}{Article}.
+\bibitem{kernaghan} M. Kernaghan.
+The algebraic landscape of Kochen--Specker sets in dimension three.
+\href{https://arxiv.org/abs/2603.16988}{arXiv:2603.16988}, 2026.
+\bibitem{bbv} C.~H. Bennett, E. Bernstein, G. Brassard, and U. Vazirani.
+Strengths and weaknesses of quantum computing.
+\emph{SIAM J. Comput.} 26, 1510--1523, 1997.
+\href{https://arxiv.org/abs/quant-ph/9701001}{Preprint}.
+\bibitem{bbht} M. Boyer, G. Brassard, P. H{\o}yer, and A. Tapp.
+Tight bounds on quantum searching.
+\emph{Fortschr. Phys.} 46, 493--505, 1998.
+\href{https://arxiv.org/abs/quant-ph/9605034}{Preprint}.
+\end{thebibliography}
+\end{document}
