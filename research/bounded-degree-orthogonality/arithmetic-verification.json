@@ -1,58 +1,210 @@
 {
-  "arithmetic_circuit": {
-    "cells": 6,
-    "vertices": 243,
-    "edges": 394,
-    "maximum_degree": 6,
-    "two_center_connections": 8,
-    "connections_not_single_projections": 8,
-    "wire_parameters": [
-      [
-        -2,
-        1,
-        -2
-      ],
-      [
-        -2,
-        1,
-        -2
-      ],
-      [
-        -2,
-        1,
-        -2
-      ],
-      [
-        -2,
-        1,
-        -2
-      ],
-      [
-        -2,
-        1,
-        -1
-      ],
-      [
-        -2,
-        1,
-        -2
-      ],
-      [
-        -2,
-        1,
-        -2
-      ],
-      [
-        -3,
+  "arithmetic_circuits": [
+    {
+      "summands": [
         2,
-        -3
+        2
+      ],
+      "sum": 4,
+      "product": 4,
+      "split": "1/2",
+      "cells": 14,
+      "vertices": 553,
+      "edges": 886,
+      "maximum_degree": 4,
+      "two_center_connections": 17,
+      "complemented_connections": 1,
+      "connections_not_single_projections": 17,
+      "wire_parameters": [
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -1
+        ],
+        [
+          -2,
+          2,
+          -1
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -1
+        ],
+        [
+          -3,
+          2,
+          -3
+        ],
+        [
+          -3,
+          2,
+          -2
+        ],
+        [
+          -3,
+          2,
+          -3
+        ],
+        [
+          -3,
+          2,
+          -2
+        ],
+        [
+          -3,
+          2,
+          -3
+        ]
+      ],
+      "faithful_shear": [
+        16,
+        1
       ]
-    ],
-    "faithful_shear": [
-      7,
-      1
-    ]
-  },
+    },
+    {
+      "summands": [
+        2,
+        3
+      ],
+      "sum": 5,
+      "product": 6,
+      "split": "2/5",
+      "cells": 14,
+      "vertices": 523,
+      "edges": 830,
+      "maximum_degree": 4,
+      "two_center_connections": 15,
+      "complemented_connections": 1,
+      "connections_not_single_projections": 15,
+      "wire_parameters": [
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          1,
+          -1
+        ],
+        [
+          -2,
+          1,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ],
+        [
+          -2,
+          2,
+          -2
+        ]
+      ],
+      "faithful_shear": [
+        16,
+        1
+      ]
+    }
+  ],
   "prefix_constraint": {
     "interval_starts": [
       4,

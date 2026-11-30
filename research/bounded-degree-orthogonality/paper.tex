@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \newcommand{\PaperTitle}{The Compactness Threshold for Countable Orthogonal Graphs}
 \newcommand{\PaperShortTitle}{Compactness and complexity of countable orthogonal graphs}
-\newcommand{\PaperDate}{December 1, 2026}
+\newcommand{\PaperDate}{December 1, 2026 \textperiodcentered{} v2}
 \input{../paper-style.tex}
 \usetikzlibrary{positioning}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -13,18 +13,17 @@
 \begin{document}
 \paperheading
 \begin{papersummary}
-For countable connected graphs, three-dimensional orthogonal
-realization by distinct directions has a sharp compactness threshold at
-maximum degree four. At degree at most three, realizability of every finite
-induced subgraph implies real realizability of the whole graph, under either
-the edge-only or the faithful convention. At degree four, one repeating
-22-vertex incidence configuration gives a computable connected four-cycle-free
-graph whose finite induced subgraphs all have faithful rational realizations,
-but whose whole graph has no real edge-only realization. Separately, a
-degree-bounded construction from trees shows that at maximum degree six
-the decision problem is analytic-complete, even with faithful rational finite
-realizability promised. It uses two central projections to connect marked
-carrier lines in an arbitrary finite incidence configuration.
+Maximum degree four is the sharp threshold for both failure of compactness
+and analytic completeness of three-dimensional orthogonal realization by
+distinct directions. At maximum degree three, realizability of every finite
+induced subgraph implies realizability of the whole countable graph.
+A repeating 22-vertex block gives the degree-four compactness counterexample.
+Then a degree-four construction from trees proves that deciding realizability
+of computable graphs is \(\Sigma^1_1\)-complete, even for connected bipartite
+graphs without four-cycles whose finite induced subgraphs all have faithful
+rational realizations. The reduction uses central projections to connect
+marked carrier lines and expresses each sum with two multiplications
+and one exchange of reference marks.
 \end{papersummary}
 
 \section{Statements}
@@ -49,7 +48,7 @@ The same avoidance works over \(\Q\) for finite placements
 \cite{finite,countable}.
 
 \begin{theorem}[Sharp compactness threshold]\label{thm:threshold}
-Let \(G\) be a countable connected graph with maximum degree at
+Let \(G\) be a countable graph with maximum degree at
 most three. If every finite induced subgraph of \(G\) has an edge-only
 realization in \(\R^3\), then \(G\) has one. The statement also holds with
 faithful realization throughout.
@@ -59,14 +58,19 @@ four and with no four-cycles whose finite induced subgraphs all have faithful
 realizations in \(\Q^3\). It has no edge-only realization in \(\R^3\).
 \end{theorem}
 
-\begin{theorem}[Bounded-degree analytic completeness]\label{thm:analytic}
+\begin{theorem}[Sharp threshold for analytic completeness]\label{thm:analytic}
 On computable graphs, each of the edge-only and faithful real realization
-problems is \(\Sigma^1_1\)-complete at maximum degree at most six, even for
+problems is \(\Sigma^1_1\)-complete at maximum degree at most four, even for
 connected bipartite graphs without four-cycles whose finite induced subgraphs
 all have faithful rational realizations. There is also a continuous reduction
 from ill-founded trees on \(\N\) to this class of graphs. For the graph built
 from a tree, a realization and an infinite branch can each be computed
 uniformly from the other, relative to the tree.
+
+For maximum degree at most three, both realization properties are
+arithmetical on computable graph indices and closed on adjacency codes
+of subcubic graphs. Thus the least degree bound for analytic completeness
+is four.
 \end{theorem}
 
 \begin{center}
@@ -75,17 +79,16 @@ uniformly from the other, relative to the tree.
 Maximum degree & Result for countable connected bipartite graphs \\
 \midrule
 At most 3 & Finite realizability implies real realizability \\
-4 & A single repeating configuration gives failure of compactness \\
-At most 6 & Analytic completeness holds with finite rational realizability promised \\
+4 & Compactness fails and analytic completeness holds with finite rational realizability promised \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 Theorem~\ref{thm:threshold} improves the earlier degree-five chain
-\cite{degreefive}. Theorem~\ref{thm:analytic} gives a degree bound for the
-earlier countable reduction \cite{countable}. Under the finite-realizability
-promise the two theorems bound the least degree for analytic completeness
-between four and six.
+\cite{degreefive}. Theorem~\ref{thm:analytic} bounds the degree of the
+earlier countable reduction \cite{countable}.
+\href{https://doi.org/10.5281/zenodo.24691398}{Version one} used a degree-six
+arithmetic construction. Version two reduces its degree bound to four.
 
 \section{Compactness at maximum degree three}\label{sec:compact}
 
@@ -144,8 +147,29 @@ This avoids all proper closed subsets over \(\Q\) as well as the finitely
 many exclusions defining the allowed chart. When \(d=0\), genericity on
 the base already gives the claim. The recursion gives compatible points
 of all \(X_n\) and thus the required countable realization.
-This proves the first part of Theorem~\ref{thm:threshold}. For finite \(G\), use the
-hypothesis on \(G\) itself.
+This proves the compactness implication for connected graphs. For a finite
+component, use the hypothesis on the entire component.
+
+For an arbitrary countable graph, realize the connected components
+separately. Enumerate them and rotate each realization to avoid ray
+coincidences with previous components and, in the faithful case, all
+orthogonality with previous components. For each pair of rays a forbidden
+rotation sends a fixed ray into one given ray or into one projective line.
+These sets are closed with empty interior in \(SO(3)\), since the orbit
+map to ray space is open. Countably many such conditions can be avoided
+by the Baire category theorem. This proves the first part of
+Theorem~\ref{thm:threshold} in general.
+
+For a graph on \(\N\), the realization test at degree at most three
+therefore reduces to testing all finite induced prefixes. Each finite
+test is the decidable existential theory of real closed fields. Nonzero
+vectors, ray inequality, and the two orthogonality conventions are all
+polynomial conditions \cite{tarski}. Relative to decidable adjacency,
+the resulting universal test is co-c.e. On indices of computing programs
+the required totality and graph conditions are also arithmetical. On the
+space of adjacency codes, the finite-prefix tests are clopen, so their
+intersection is closed. On the finite-realizability promise, all
+subcubic instances are yes instances.
 
 \section{A degree-four counterexample}\label{sec:four}
 
@@ -376,26 +400,14 @@ projectivity between source and target.}
 
 Every port is a carrier with four ordered reference and value points,
 always interpreted as \(0,\infty,1,x\). In an injective edge-only
-realization \(x\) is finite and different from zero and one. For the
-forward construction we will choose all values strictly above one.
-Four finite cell types suffice.
-
-\textbf{Addition.}
-Place three carriers through their shared labelled infinity \(N\), with
-zero pins \(A_0,B_0,C_0\) on a labelled line. Add the diagonal lines
-\(A_1 B_0 C_1\) and \(B_1 A_0 C_1\). The computation line contains
-\(A_x,B_y,C_z\). In any placement, use the common intersection of the
-lines \(A_0B_0\) and \(A_1B_1\) as the unlabelled horizontal infinity.
-Neither line contains \(N\). Take the line joining this point to \(N\)
-as infinity. The four pins on the first two carriers are then finite,
-and affine changes give \(A_0=(0,0), B_0=(2,0), A_1=(0,1), B_1=(2,1)\).
-The diagonals meet at \(C_1=(1,1/2)\), so \(C_0=(1,0)\). The line from
-\((0,x)\) to \((2,y)\) has height \((x+y)/2\) at the middle carrier,
-giving \(z=x+y\). For \(x,y>1\), the three value heights are above
-all the reference and diagonal heights at their own carriers, so the
-placement is exact. This holds also for \(x=y\) because the horizontal
-infinity is unlabelled. Internally \(N\) has three neighbors. It can take
-three more when the ports are connected.
+realization \(x\) is finite and different from zero and one. The
+forward construction uses positive values different from one.
+Use an ordinary connector for equality. To transmit \(1-x\), exchange
+the matches of \(0\) and \(1\) while retaining the infinity and
+value matches in Lemma~\ref{lem:wire}. The unique projectivity between
+the calibrated lines that exchanges those references is \(t\mapsto1-t\).
+The connector has the same local degrees and exact extension proof
+for both matchings.
 
 \textbf{Multiplication.}
 Use three noncollinear labelled triangle points as shared endpoints,
@@ -409,8 +421,13 @@ write the reference pins as \([0:1:\alpha],[\beta:0:1],[\gamma:-1:0]\)
 with nonzero coefficients. Their collinearity gives \(\gamma=\alpha\beta\),
 and variable pins have coordinates
 \([0:1:\alpha x],[\beta y:0:1],[\gamma z:-1:0]\). Collinearity gives \(z=xy\).
-The displayed coordinates with \(\alpha=\beta=\gamma=1\) are exact for
-\(x,y,z>1\) and \(z=xy\). Each triangle point belongs to two ports.
+The displayed coordinates with \(\alpha=\beta=\gamma=1\) form an exact
+placement whenever \(x,y,xy\) are finite and different from zero and one.
+Both the reference line and the value line meet each of the three carriers
+away from its endpoints, with different intersections on each carrier.
+The three carriers are distinct and meet only at the three named endpoints.
+These facts exclude all unlisted incidences and ray coincidences within
+each part. Each triangle point belongs to two ports.
 
 \textbf{Constant two.}
 Use a projective frame \(O,E,N,T\) with affine representatives
@@ -429,30 +446,77 @@ Use three four-pin carriers and one shared center. For each mark add a
 line through the center and the matching pin of all three carriers.
 The center is off the carriers by distinctness. Projection thus gives
 the same scalar on all three. An exact placement uses the center
-\([0:0:1]\), carriers \(w=j(u+v)\) for \(j=0,1,2\), and the four radial
-directions \((u,v)=(1,0),(1,1),(0,1),(1,s)\) for \(s>1\).
-Every new line has four points and each pin has two internal neighbors.
+\([0:0:1]\), carriers \(w=j(u+v)\) for \(j=0,1,2\), and the radial
+directions \((u,v)=(1,0),(0,1),(1,1),(1,s)\) in the \(0,\infty,1,s\)
+order. For \(s>0\) and \(s\ne1\), each radial line meets the three
+carriers at distinct pins because \(u+v\ne0\). Distinct radial lines
+meet only at the center, and any two carriers meet in the unlabelled
+direction with \(u+v=0\). This gives the listed incidences. Each line
+has four points and each pin has two internal neighbors.
+
+\textbf{Addition from two multiplications.}
+For each equation \(z=x+y\) introduce a fresh scalar \(u\). Use two
+multiplication cells to impose
+\[
+x=zu,\qquad y=z(1-u).
+\]
+Connect one occurrence of \(u\) by equality and the other by exchanging
+the reference marks. Both occurrences of \(z\) use equality.
+The two equations imply \(z=x+y\) by addition for any real values in
+an edge-only placement. Conversely, for scalar witnesses with \(x,y>1\)
+and \(z=x+y\), choose \(u=x/z\). Both \(u\) and \(1-u\) lie strictly
+between zero and one, so every port in the replacement is admissible.
+These witnesses are rational when \(x,y\) are rational.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=teal,fill=softteal,rounded corners,minimum width=36mm,
+    minimum height=10mm,align=center},
+  wire/.style={draw=teal,thick,-{Latex}}]
+  \node[box] (left) at (0,1) {\(x=z\cdot u\)};
+  \node[box] (right) at (0,-1) {\(y=z\cdot(1-u)\)};
+  \node (total) at (-4,0) {shared \(z\)};
+  \node (split) at (4,0) {shared \(u\)};
+  \draw[wire] (total) |- (left.west);
+  \draw[wire] (total) |- (right.west);
+  \draw[wire] (split) |- node[above,pos=.75]{same order} (left.east);
+  \draw[wire,rust] (split) |- node[below,pos=.75]{swap \(0,1\)} (right.east);
+\end{tikzpicture}
+\caption{Each branch uses a multiplication cell. Exchanging the zero and
+one matches in one wire changes the transmitted value from \(u\) to \(1-u\).
+Both cells use the same \(z\).}
+\label{fig:addition}
+\end{figure}
 
 Use an infinite sequence of copy cells for each named scalar. Two ports
 of each copy cell are reserved for its predecessor and successor, when
 present. The third is available for one arithmetic gate or constant
 occurrence. Connect each occurrence to its own copy cell by
-Lemma~\ref{lem:wire}. Repeated arguments use separate occurrences.
-Equating two arithmetic expressions uses a shared scalar. All ports
-connected by a wire are in distinct cells. We may use additional isolated
-constant or copy cells to have a countably infinite list of base cells
-regardless of how many scalar occurrences get used.
+Lemma~\ref{lem:wire}, with the required matching of reference marks.
+Repeated arguments use separate occurrences. Equating two arithmetic
+expressions uses a shared scalar. All ports connected by a wire are in
+distinct cells.
 
 To ensure connectedness, add a ray alternating fresh point and line
-vertices. From each point of this ray, attach one new line to a low-degree
-point of a different base cell. For addition use \(A_0\), for
-multiplication use a variable pin, for the constant use \(B\), and for
-the copy cell use one pin. Each uses at most five neighbors after this
-addition. On the ray each point has at most three neighbors and each
-line at most two. All line and point degrees, including the arithmetic
-cells and bridges, are at most six.
+vertices. From each point of this ray, attach one new line to a designated
+point of a different base cell. Use the variable pin on the first
+multiplication carrier, \(B\) on the constant cell, and one pin on the
+copy cell. Each of these points has two internal neighbors, at most
+one connector, and one attachment to the ray. Each triangle endpoint
+has two internal neighbors and receives at most two connectors. Each
+other multiplication point has two internal neighbors and receives at
+most one connector. In the constant cell, \(E,I\) each have three
+internal neighbors and take at most one connector. The table gives
+a bound of four for the other constant points as well. Each copy center
+has four neighbors and takes no connectors. All cell lines have at most
+four points. On the ray each point has at most three neighbors and each
+line at most two. Each connector contributes at most one neighbor to a
+pin for each port that uses that pin, and its own new vertices have degree
+at most four by Lemma~\ref{lem:wire}. Thus the assembled graph has
+maximum degree at most four.
 
-Given satisfying real scalar values above one, first place each base
+Given satisfying admissible positive scalar values, first place each base
 cell by an independent generic projective change as it is introduced.
 A new cell can avoid all unwanted incidences with a finite current
 configuration because a projective change moves any fixed point
@@ -465,8 +529,9 @@ operations so each sees only finitely many old objects and so every cell,
 wire, and ray edge is eventually introduced. All changes can be chosen
 by rational search with effective nonvanishing checks if the given
 scalars are computable relative to an oracle. In a finite construction
-with rational values, every coordinate can be rational. This insertion
-argument makes no restriction on the number of cycles in the wiring.
+with rational values, every coordinate can be rational. The extension
+works for cycles in the wiring because each insertion preserves the
+already placed cells.
 
 \section{Coding paths through trees}\label{sec:trees}
 
@@ -510,8 +575,10 @@ In \eqref{eq:prefix} at least one factor is positive. Set all weights to
 two, then increase the weight of a positive factor until
 \(L_\sigma-R_\sigma>2\). In \eqref{eq:slack} choose the first difference
 \(p_1-q_1=\sqrt{L_\sigma-R_\sigma-2}\) and the other differences zero,
-using variables above one. All intermediate circuit values are also above
-one. Arithmetic placement
+using variables above one. All original arithmetic signals, including
+intermediate values, are above one. Every replacement of a sum adds
+its positive fractional witness \(u\) by the preceding construction.
+Arithmetic placement
 and the countable dual change give a faithful realization. The latter
 change is computable relative to coordinate names by the nested rational
 box proof in \cite{countable}. This proves the relative computability
@@ -532,8 +599,9 @@ of four rational squares by applying Lagrange's four-square theorem to
 \(AB\) and dividing by \(B^2\). Apply this to \(L_\sigma-R_\sigma-2\),
 and represent each of the four rational numbers being squared as
 a difference \(p_j-q_j\) of rationals above one.
-Thus the finite systems have rational solutions with every signal above
-one. This gives exact rational finite placements, and dual avoidance
+Thus the finite scalar systems have rational solutions above one, and
+each replacement of a sum introduces a rational \(u\) strictly between
+zero and one. This gives exact rational finite placements, and dual avoidance
 makes them faithful. It also excludes four-cycles in the output graph,
 as any four-cycle would lie in one of these placements.
 
@@ -565,25 +633,35 @@ one cross-ratio equality per link. The analytic reduction uses the
 standard projective arithmetic operations as in incidence realizability
 reductions \cite{kim,finite}. Its degree bound uses separate ports,
 finite copy cells and exact insertion of two central projections.
-The least degree for the analytic classification remains open here.
+Exchanging two reference marks permits both arithmetic operations
+with the same multiplication cell. This version also orders the
+copy cell's radial directions as \(0,\infty,1,s\). The previous example
+used \(s=2\), where exchanging the infinity and one positions leaves
+the read-out value equal to two.
 
 Lean 4 checks the degree-four graph's neighbor bound, its rational block
 and finite recurrence witnesses, its coordinate normal form from arbitrary
 edge-only embeddings, the cross-ratio recurrence, and the resulting
-nonexistence of a real embedding for the whole chain. It also checks the
-normalized addition and multiplication identities, the two-center
-connector identities, the interval-polynomial expansion, the rational
-four-square slack and branch extraction from the scalar constraints.
-The degree-three compactness proof, exact extension of finite placements
-and uniform analytic reduction are given in the manuscript.
+nonexistence of a real embedding for the whole chain. For the hardness
+construction it checks the cross-ratio identity for exchanging reference
+pins, the soundness of recovering addition from two multiplications,
+admissible fractional witnesses over ordered fields, exactness of the
+multiplication chart, and the rational copy incidence table. It checks
+the degree budgets for multiplication,
+constant, copy and connector cells, including all port uses and the
+connectivity attachments at base cells. The degree-three compactness
+proof, the general geometric extensions and the uniform analytic
+reduction are given in the manuscript.
 
 The first exact-arithmetic script verifies the finite degree-four
 prefixes of lengths \(1,2,4,8,10\), including every prescribed and
 unprescribed incidence, all ray coincidences, the degree bound and
-faithfulness. The longest has 265 vertices and 458 edges. The second script
-checks a connected cyclic arithmetic circuit with 243 vertices, eight
-two-center connections, and maximum degree six. For each of these
-connections the four matching lines fail to share a single center.
+faithfulness. The longest has 265 vertices and 458 edges. The second
+script checks two connected cyclic arithmetic circuits of maximum
+degree four. They compute \(2+2\) and \(2+3\), and have 553 and 523
+vertices, respectively. The asymmetric case reads \(2/5\) and \(3/5\)
+on opposite ends of a complemented wire. Every two-center connection
+in both examples has four matching lines without a common center.
 The script also checks a rational witness for the forbidden-word slack.
 \artifact{bounded-degree-orthogonality}.
 
@@ -614,6 +692,10 @@ S. C. Kleene.
 Arithmetical predicates and function quantifiers.
 \emph{Trans. Amer. Math. Soc.} 79 (1955), 312--340.
 \href{https://doi.org/10.1090/S0002-9947-1955-0070594-4}{Journal article}.
+\bibitem{tarski}
+A. Tarski.
+\emph{A Decision Method for Elementary Algebra and Geometry}.
+\href{https://www.ucpress.edu/books/a-decision-method-for-elementary-algebra-and-geometry/epub-pdf}{University of California Press}, 1951.
 \end{thebibliography}
 
 \end{document}

@@ -1,4 +1,4 @@
-"""Verify a cyclic bounded-degree arithmetic circuit over the rationals."""
+"""Verify degree-four arithmetic circuits with complemented wires over Q."""
 
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -8,20 +8,6 @@ from math import isqrt
 
 from verify_degree_four import integral_ray
 from verify_chain import add, avoid, choose_change, cross, dot, exact_incidence, faithful, scale
-
-
-def addition(x, y):
-    points = {"n": (0, 1, 0)}
-    heights = ((0, 1, x), (0, 1, y), (0, Fraction(1, 2), (Fraction(x) + y) / 2))
-    for port, column, values in zip("abc", (0, 2, 1), heights, strict=True):
-        points.update({port + k: (column, v, 1) for k, v in zip("01v", values, strict=True)})
-    rows = {
-        "a": ("a0", "n", "a1", "av"), "b": ("b0", "n", "b1", "bv"),
-        "c": ("c0", "n", "c1", "cv"), "zero": ("a0", "b0", "c0"),
-        "diagonal1": ("a1", "b0", "c1"), "diagonal2": ("b1", "a0", "c1"),
-        "sum": ("av", "bv", "cv"),
-    }
-    return points, rows, {p: rows[p] for p in "abc"}, "a0"
 
 
 def multiplication(x, y):
@@ -48,7 +34,7 @@ def copy(value):
     rows, ports = {}, {}
     for j, port in enumerate("abc"):
         points.update({port + str(i): (u, v, j * (u + v))
-                       for i, (u, v) in enumerate(((1, 0), (1, 1), (0, 1), (1, value)))})
+                       for i, (u, v) in enumerate(((1, 0), (0, 1), (1, 1), (1, value)))})
         rows[port] = ports[port] = tuple(port + str(i) for i in range(4))
     for i in range(4):
         rows[str(i)] = ("center", "a" + str(i), "b" + str(i), "c" + str(i))
@@ -161,33 +147,68 @@ def place_rail(pins, points, lines, edges):
         previous = rail
 
 
-def verify_circuit():
-    cells = {"constant": constant_two(), "copy1": copy(2), "copy2": copy(2),
-             "copy3": copy(2), "sum": addition(2, 2),
-             "product": multiplication(2, 2)}
+def verify_circuit(y):
+    x = 2
+    total = x + y
+    split = Fraction(x, total)
+    assert 0 < split < 1
+    y_name = "x" if y == x else "y"
+    product_name = "sum" if x * y == total else "product"
+    signals = {"x": x, y_name: y, "sum": total, product_name: x * y, "split": split}
+    cells = {
+        "constant": constant_two(),
+        "sum-left": multiplication(total, split),
+        "sum-right": multiplication(total, 1 - split),
+        "product": multiplication(x, y),
+    }
+    occurrences = {
+        "x": [("constant", "a", False)],
+        "split": [("sum-left", "b", False), ("sum-right", "b", True)],
+    }
+    operations = {
+        "sum-left": (("a", "sum"), ("c", "x")),
+        "sum-right": (("a", "sum"), ("c", y_name)),
+        "product": (("a", "x"), ("b", y_name), ("c", product_name)),
+    }
+    for cell, ports in operations.items():
+        for port, signal in ports:
+            occurrences.setdefault(signal, []).append((cell, port, False))
+
+    connections = []
+    for signal, uses in occurrences.items():
+        previous = None
+        for i, (cell, port, reverse) in enumerate(uses):
+            relay = (signal, i)
+            cells[relay] = copy(signals[signal])
+            if previous is not None:
+                connections.append(((previous, "b"), (relay, "a"), False))
+            connections.append(((relay, "c"), (cell, port), reverse))
+            previous = relay
+
     points, lines, edges = {}, {}, set()
     port_labels, ray_pins = {}, []
     for name, geometry in cells.items():
         ports, rail_pin = place_cell(name, geometry, points, lines, edges)
         port_labels.update({(name, key): refs for key, refs in ports.items()})
         ray_pins.append(rail_pin)
-    connections = [
-        ("constant", "a", "copy1", "a"), ("copy1", "b", "copy2", "a"),
-        ("copy1", "c", "copy3", "a"), ("copy2", "b", "sum", "a"),
-        ("copy3", "b", "sum", "b"), ("copy2", "c", "product", "a"),
-        ("copy3", "c", "product", "b"), ("sum", "c", "product", "c"),
-    ]
-    parameters, nonperspective = [], 0
-    for i, (a, port_a, b, port_b) in enumerate(connections):
-        params, needs_two = place_wire(i, port_labels[a, port_a], port_labels[b, port_b],
-                                       points, lines, edges)
+    parameters, nonperspective, complements = [], 0, 0
+    for i, (source, target, reverse) in enumerate(connections):
+        pins = port_labels[target]
+        if reverse:
+            unflipped = port_frame([points[pin] for pin in pins])[2]
+            pins = (pins[2], pins[1], pins[0], pins[3])
+            flipped = port_frame([points[pin] for pin in pins])[2]
+            assert unflipped == 1 - split and flipped == split
+            complements += 1
+        params, needs_two = place_wire(i, port_labels[source], pins, points, lines, edges)
         parameters.append(params)
         nonperspective += needs_two
     assert nonperspective > 0
+    assert complements == 1 and len(connections) >= len(cells)
     place_rail(ray_pins, points, lines, edges)
     exact_incidence(points, lines, edges)
     point_degrees, line_degrees = Counter(p for p, _ in edges), Counter(n for _, n in edges)
-    assert max(point_degrees.values()) == 6
+    assert max(point_degrees.values()) == 4
     assert max(line_degrees.values()) == 4
     neighbors = defaultdict(set)
     for p, n in edges:
@@ -200,8 +221,10 @@ def verify_circuit():
             reached.add(next_vertex)
             pending.extend(neighbors[next_vertex] - reached)
     assert len(reached) == len(points) + len(lines)
-    return {"cells": len(cells), "vertices": len(reached), "edges": len(edges),
-            "maximum_degree": 6, "two_center_connections": len(connections),
+    return {"summands": [x, y], "sum": total, "product": x * y, "split": str(split),
+            "cells": len(cells), "vertices": len(reached), "edges": len(edges),
+            "maximum_degree": 4, "two_center_connections": len(connections),
+            "complemented_connections": complements,
             "connections_not_single_projections": nonperspective,
             "wire_parameters": parameters, "faithful_shear": list(faithful(points, lines, edges))}
 
@@ -229,5 +252,6 @@ def verify_rational_slack():
 
 
 if __name__ == "__main__":
-    print(json.dumps({"arithmetic_circuit": verify_circuit(), "prefix_constraint": verify_rational_slack()},
+    print(json.dumps({"arithmetic_circuits": [verify_circuit(2), verify_circuit(3)],
+                      "prefix_constraint": verify_rational_slack()},
                      indent=2))

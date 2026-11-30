@@ -1,9 +1,11 @@
 import CountableOrthogonality
+import OrthogonalChain
 import Mathlib.NumberTheory.SumFourSquares
 
 namespace BoundedArithmetic
 
 open Matrix OrthogonalEmbeddability CountableOrthogonality
+open OrthogonalChain (Pin triple crossRatio)
 open scoped Matrix
 
 /-- The midpoint reference sets the output scale to one half. -/
@@ -20,6 +22,76 @@ theorem collinear_multiplication (x y z : ℝ)
     z = x * y := by
   simp [cross_apply, vec3_dotProduct, cons_val, Matrix.vecHead, Matrix.vecTail] at h
   linear_combination h
+
+/-- Exchange the zero and one marks while retaining infinity and the value. -/
+def swapReferences : Pin → Pin
+  | .zero => .one
+  | .one => .zero
+  | .infinity => .infinity
+  | .value => .value
+
+/-- A wire with the zero and one matches exchanged transmits the complement.
+The determinant calculation is valid for arbitrary homogeneous representatives. -/
+theorem swapped_crossRatio (p : Pin → Vec) (c : Vec)
+    (hvi : triple (p .value) (p .infinity) c ≠ 0)
+    (h10 : triple (p .one) (p .zero) c ≠ 0) :
+    crossRatio (fun a => p (swapReferences a)) c = 1 - crossRatio p c := by
+  let D (a b : Pin) := triple (p a) (p b) c
+  have swap : D .zero .one = -(D .one .zero) := by
+    simp only [D, triple, cross_apply, dotProduct, Fin.sum_univ_three, Matrix.cons_val,
+      Matrix.vecHead, Matrix.vecTail]
+    ring
+  have plucker :
+      D .value .one * D .zero .infinity =
+        D .value .zero * D .one .infinity - D .value .infinity * D .one .zero := by
+    simp only [D, triple, cross_apply, dotProduct, Fin.sum_univ_three, Matrix.cons_val,
+      Matrix.vecHead, Matrix.vecTail]
+    ring
+  change D .value .one * D .zero .infinity / (D .value .infinity * D .zero .one) =
+    1 - D .value .zero * D .one .infinity / (D .value .infinity * D .one .zero)
+  rw [swap, plucker, mul_neg, div_neg, ← neg_div, neg_sub, sub_div,
+    div_self (mul_ne_zero hvi h10)]
+
+/-- Two multiplication constraints recover addition once one input is complemented. -/
+theorem sum_from_products {K : Type*} [Field K] {x y z u : K}
+    (hx : x = z * u) (hy : y = z * (1 - u)) : z = x + y := by
+  rw [hx, hy]
+  ring
+
+/-- The split has no degenerate marks for positive summands, over either
+the reals or the rationals. -/
+theorem positive_sum_witness {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x y : K} (hx : 0 < x) (hy : 0 < y) :
+    ∃ u : K, 0 < u ∧ u < 1 ∧
+      x = (x + y) * u ∧ y = (x + y) * (1 - u) := by
+  have sum_pos : 0 < x + y := add_pos hx hy
+  refine ⟨x / (x + y), div_pos hx sum_pos, (div_lt_one sum_pos).mpr ?_, ?_, ?_⟩
+  · simpa using add_lt_add_left hy x
+  · field_simp
+  · field_simp
+
+/-- The local geometric soundness of the replacement for addition.
+The two triples are in the normalized charts of the multiplication cells. -/
+theorem addition_from_collinear_products (x y z u v : ℝ) (hv : v = 1 - u)
+    (hx : (![0, 1, z] ×₃ ![u, 0, 1]) ⬝ᵥ ![x, -1, 0] = 0)
+    (hy : (![0, 1, z] ×₃ ![v, 0, 1]) ⬝ᵥ ![y, -1, 0] = 0) :
+    z = x + y := by
+  have right := collinear_multiplication z v y hy
+  rw [hv] at right
+  exact sum_from_products (collinear_multiplication z u x hx) right
+
+/-- Calibration by any nondegenerate collinear reference triple gives the
+same multiplication equation in the normalized scalar coordinates. -/
+theorem calibrated_multiplication (a b c x y z : ℝ) (hc : c ≠ 0)
+    (ref : (![0, 1, a] ×₃ ![b, 0, 1]) ⬝ᵥ ![c, -1, 0] = 0)
+    (val : (![0, 1, a * x] ×₃ ![b * y, 0, 1]) ⬝ᵥ ![c * z, -1, 0] = 0) :
+    z = x * y := by
+  have ref_eq := collinear_multiplication a b c ref
+  have val_eq := collinear_multiplication (a * x) (b * y) (c * z) val
+  rw [ref_eq] at val_eq
+  apply mul_left_cancel₀ hc
+  rw [ref_eq]
+  simpa only [mul_assoc, mul_left_comm] using val_eq
 
 section Bridge
 
