@@ -38,7 +38,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B research/path-solve/benchmark
 
 第二版納入 GPT-6.2 Astra 的獨立證明與文獻核查，記錄初版所引叉積歸約的反例，並以巢狀 Clifton 圖從有界實數算術重證三維正交圖的困難度。低秩 Gram 補全和配對耦合辨識已有先行結果，本次查核未找到同一個指定配對的精確最小維度定理。 [有界實數算術](https://arxiv.org/pdf/1704.06969#page=11) · [巢狀 Clifton 圖](https://doi.org/10.22331/q-2020-08-14-308)
 
-延伸論文要求不同頂點使用不同方向，另外從擬陣歸約，證明 CG-Open16 引用的嵌入問題也有相同的困難度。[三維正交嵌入](../orthogonal-embeddability/README.zh-TW.md)
+CG-Open16 整合稿納入本篇的有界算術歸約，再用擬陣證明相異射影方向版本的困難性。也處理相異單位向量與任意長度等座標讀法。[三維正交嵌入](../orthogonal-embeddability/README.zh-TW.md)
 
 Lean 4 核驗從有界實數算術到四維星形電路判定的完整歸約，包含巢狀 Clifton 圖、算術構件、雙向等價，以及建圖所需的頂點與配對清單規模。當每條支路的基準電導都是正值 1，困難度歸約也成立。對有理數接地網路，若基準矩陣正定且每項改動可單獨觀測，也核驗了與二次方程可行性的等價。論文引用 ETR-INV 的既有困難度定理，並說明執行時間的位元複雜度。有理數驗算涵蓋 192 個條數預算、84 個向下封閉的改動族與 28 個最少改動數。[困難度證明](SparseEditHardness.lean) · [正基準電導](PositiveStar.lean) · [有理數基準矩陣](PhysicalAffine.lean) · [有理數驗算](sparse-edits-verification.json)
 

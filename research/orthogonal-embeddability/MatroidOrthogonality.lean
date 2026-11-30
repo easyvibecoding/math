@@ -194,6 +194,99 @@ theorem no_four_cycle (T : BasisTable P) (a b c d : P ⊕ Line T.bases)
     · exact Or.inr (congrArg Sum.inl eq)
     · exact Or.inl (congrArg Sum.inr ((line_system T).unique_join q s l j eq ab da bc cd))
 
+private theorem point_other_than (T : BasisTable P) (p : P) : ∃ q : P, q ≠ p := by
+  obtain ⟨B, hB⟩ := T.model.exists_isBase
+  have count : B.encard = 3 := hB.encard_eq_eRank.trans T.rank
+  have notSub : ¬ B ⊆ ({p} : Set P) := by
+    intro h
+    have cards := Set.encard_le_encard h
+    rw [count, Set.encard_singleton] at cards
+    norm_num at cards
+  obtain ⟨q, _, hq⟩ := Set.not_subset.mp notSub
+  exact ⟨q, by simpa using hq⟩
+
+private theorem point_outside_line (T : BasisTable P) (l : Line T.bases) :
+    ∃ r, ¬ incident r l := by
+  obtain ⟨p,q,pq,hl⟩ := line_source l
+  obtain ⟨B, hB, sub⟩ := (T.simple p q pq).exists_isBase_superset
+  have count : B.encard = 3 := hB.encard_eq_eRank.trans T.rank
+  have notSub : ¬ B ⊆ ({p,q} : Set P) := by
+    intro h
+    have cards := Set.encard_le_encard h
+    rw [count, Set.encard_pair pq] at cards
+    norm_num at cards
+  obtain ⟨r, hr, different⟩ := Set.not_subset.mp notSub
+  have rp : r ≠ p := fun eq => different (by simp [eq])
+  have rq : r ≠ q := fun eq => different (by simp [eq])
+  have independent : T.model.Indep {r,p,q} :=
+    hB.indep.subset (Set.insert_subset_iff.mpr ⟨hr,sub⟩)
+  refine ⟨r, ?_⟩
+  simp [incident, ← hl, pairFlat, rp, rq, (triple_basis T pq rp rq).mpr independent]
+
+/-- Every vertex of the matroid incidence graph has two distinct neighbors. -/
+theorem two_neighbors (T : BasisTable P) (a : P ⊕ Line T.bases) :
+    ∃ b c, b ≠ c ∧ (graph T.bases).Adj a b ∧ (graph T.bases).Adj a c := by
+  rcases a with p | l
+  · obtain ⟨q, hq⟩ := point_other_than T p
+    obtain ⟨l, pl, _⟩ := (line_system T).joins p q hq.symm
+    obtain ⟨r, outside⟩ := point_outside_line T l
+    have pr : p ≠ r := fun eq => outside (eq ▸ pl)
+    obtain ⟨m, pm, rm⟩ := (line_system T).joins p r pr
+    exact ⟨.inr l, .inr m, fun eq => outside ((Sum.inr.inj eq).symm ▸ rm), pl, pm⟩
+  · obtain ⟨p,q,pq,pl,ql⟩ := (line_system T).has_two_points l
+    exact ⟨.inl p, .inl q, fun eq => pq (Sum.inl.inj eq), pl, ql⟩
+
+private theorem distinct_nonneighbor (T : BasisTable P) (a : P ⊕ Line T.bases) :
+    ∃ b, a ≠ b ∧ ¬ (graph T.bases).Adj a b := by
+  rcases a with p | l
+  · obtain ⟨q, hq⟩ := point_other_than T p
+    exact ⟨.inl q, fun eq => hq (Sum.inl.inj eq).symm, fun adj => adj⟩
+  · obtain ⟨r, outside⟩ := point_outside_line T l
+    obtain ⟨q, hq⟩ := point_other_than T r
+    obtain ⟨m, rm, _⟩ := (line_system T).joins r q hq.symm
+    exact ⟨.inr m, fun eq => outside ((Sum.inr.inj eq).symm ▸ rm), fun adj => adj⟩
+
+/-- On these incidence graphs an assignment realizing exactly the adjacencies
+automatically uses nonzero vectors on distinct projective directions. -/
+theorem faithful_assignment_is_embedding (T : BasisTable P) (v : P ⊕ Line T.bases → Vec)
+    (faithful : ∀ a b, a ≠ b → (v a ⬝ᵥ v b = 0 ↔ (graph T.bases).Adj a b)) :
+    IsEmbedding (graph T.bases) v := by
+  let G := graph T.bases
+  have nonzero (a : P ⊕ Line T.bases) : v a ≠ 0 := by
+    obtain ⟨b, ne, nonedge⟩ := distinct_nonneighbor T a
+    intro zero
+    exact nonedge ((faithful a b ne).mp (by rw [zero, zero_dotProduct]))
+  refine ⟨nonzero, ?_, fun a b ab => (faithful a b (G.ne_of_adj ab)).mpr ab⟩
+  intro a b ne parallel
+  obtain ⟨c, eq⟩ := (cross_zero_iff_multiple (nonzero a)).mp parallel
+  have cn : c ≠ 0 := fun zero => nonzero b (by simp [eq, zero])
+  have notAdj : ¬ G.Adj a b := by
+    intro edge
+    have hb := (faithful a b ne).mpr edge
+    have dot : v a ⬝ᵥ v a = 0 := by simpa [eq, dotProduct_smul, cn] using hb
+    exact nonzero a (dotProduct_self_eq_zero.mp dot)
+  have same (x : P ⊕ Line T.bases) : G.Adj a x ↔ G.Adj b x := by
+    by_cases ax : a = x
+    · subst x
+      simp [G.adj_comm b a, notAdj]
+    by_cases bx : b = x
+    · subst x
+      simp [notAdj]
+    rw [← faithful a x ax, ← faithful b x bx]
+    simp [eq, smul_dotProduct, cn]
+  obtain ⟨x,y,xy,ax,ay⟩ := two_neighbors T a
+  have bx := (same x).mp ax
+  have by' := (same y).mp ay
+  exact (no_four_cycle T a x b y ax bx.symm by' ay.symm).elim ne xy
+
+theorem basis_iff_faithful_vectors (T : BasisTable P) :
+    (∃ v, Represents T.bases v) ↔
+      ∃ v : P ⊕ Line T.bases → Vec,
+        ∀ a b, a ≠ b → (v a ⬝ᵥ v b = 0 ↔ (graph T.bases).Adj a b) := by
+  rw [basis_iff_faithfully_embeddable]
+  exact ⟨fun ⟨v,_,h⟩ => ⟨v,h⟩,
+    fun ⟨v,h⟩ => ⟨v, faithful_assignment_is_embedding T v h, h⟩⟩
+
 def incidences (bases : Finset (Finset P)) : Finset (P × Line bases) :=
   Finset.univ.filter (fun e => incident e.1 e.2)
 

@@ -9,18 +9,38 @@
 \begin{document}
 \paperheading
 \begin{papersummary}
-A graph has an orthogonal embedding in \(\R^3\) if its vertices can be assigned distinct real rays with orthogonal rays on every edge. We prove that recognition is \ER-complete, even for connected bipartite graphs without a four-cycle. The same hardness holds when every nonedge must be nonorthogonal. The reduction sends a simple rank-three matroid to its point--line incidence graph. Distinct point and line rays enforce the unspecified incidences because two distinct points have a unique joining line. A projective coordinate change separates the point rays from the line normals and removes orthogonality within each part. This addresses the embeddability problem cited in item CG-Open16 of the \ER\ compendium. Lean 4 checks the construction from a finite basis list, the representation equivalences, the graph restrictions and the coordinate change.
+We prove \ER-completeness for several three-dimensional orthogonal representation problems associated with CG-Open16. With distinct projective directions, hardness holds on connected bipartite graphs without a four-cycle, with or without nonorthogonality constraints on nonedges. The reduction turns rank-three matroid lines into a point--line incidence graph. When directions may repeat, we give a separate reduction from bounded real arithmetic using guarded projective joins and meets. It also handles distinct vectors of unrestricted length, both with and without the zero vector. For distinct unit vectors with antipodes allowed, a two-copy construction and Hall's theorem transfer the projective hardness result. Lean~4 verifies the graph constructions and the representation equivalences specified below.
 \end{papersummary}
 
-\section{The recognition problem}
+\section{CG-Open16 and the recognition problems}
 
-A ray throughout this paper is a one-dimensional linear subspace of \(\R^3\). Nonzero scalar multiples represent the same ray. An orthogonal embedding assigns distinct rays to distinct vertices and orthogonal rays to adjacent vertices. A faithful embedding in addition requires nonadjacent distinct vertices to have nonorthogonal rays. These definitions accord with Arends, Ouaknine and Wampler's use of a single unit representative for each direction. Schaefer, Cardinal and Miltzow cite their embeddability problem in item CG-Open16. \cite{aow,compendium}
+Schaefer, Cardinal and Miltzow ask in CG-Open16 for distinct vectors in \(\R^3\) with orthogonal endpoints on every edge. The text places no restrictions on nonedges and cites Arends, Ouaknine and Wampler's embeddability problem. In the cited definition, the vectors represent distinct points in the real projective plane. Opposite unit vectors are identified. The literal wording of CG-Open16 also allows a reading in which two vectors may lie on the same line through the origin if their coordinates differ. We treat these readings explicitly. \cite{compendium,aow}
+
+A direction is a one-dimensional linear subspace of \(\R^3\). Every nonzero vector on it represents the same direction. A \emph{projective embedding} assigns distinct directions to distinct vertices. A \emph{weak representation} uses nonzero vectors with repetitions permitted, or equivalently unit vectors with repetitions permitted. All edge-only formulations require orthogonality on each edge. A \emph{faithful} formulation also requires that every distinct nonadjacent pair have a nonzero dot product.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}Xp{.235\linewidth}@{}}
+\toprule
+\textbf{Edge-only reading} & \textbf{Vector condition} & \textbf{Hardness proved on} \\
+\midrule
+Projective embedding & Distinct directions, as in the cited embeddability problem & Connected bipartite, no four-cycle \\
+Distinct unit vectors & Distinct coordinates, with both signs on a direction permitted & Connected bipartite \\
+Weak representation & Nonzero vectors, with repeated directions permitted & General graphs \\
+Distinct nonzero vectors & Distinct coordinates and arbitrary positive lengths & General graphs \\
+Distinct vectors, zero allowed & Distinct coordinates, including at most one zero & General graphs \\
+\bottomrule
+\end{tabularx}
+\caption{Each decision problem is \ER-complete. The faithful counterparts are all \ER-complete on connected bipartite graphs without a four-cycle.}
+\label{tab:conventions}
+\end{table}
+
+Membership in \ER{} uses three real coordinates per vertex. Unit norms or positive squared norms enforce the specified length convention. Positive squared differences enforce distinct coordinates, and positive squared cross-product norms enforce distinct directions. Each edge has dot product zero. Each faithful nonedge has positive squared dot product. The formula has polynomial size and constant-degree rational polynomials.
 
 \begin{theorem}\label{thm:main}
-Recognizing graphs with a three-dimensional real orthogonal embedding is \ER-complete. This holds on connected bipartite graphs without a four-cycle. Requiring the embedding to be faithful gives the same complexity on the same graph class.
+Three-dimensional projective embeddability is \ER-complete, even on connected bipartite graphs without a four-cycle. The same graph class gives \ER-completeness for faithful projective embeddability.
 \end{theorem}
-
-Membership follows by giving each vertex three real coordinates. Unit norms ensure nonzero vectors. Edge constraints are dot products equal to zero. Distinct rays are enforced by squared cross-product norms greater than zero. In the faithful version, impose a positive squared dot product on every pair of distinct nonadjacent vertices.
 
 \section{From matroid lines to an incidence graph}
 
@@ -70,31 +90,75 @@ The two maps are \(T_s=I+suv^\top\) and \(T_s^{-\top}=I-svu^\top\), since \(u^\t
 \]
 Its coefficient of \(s^2\) is \(- (v^\top p)(u^\top n)\|u\|^2\|v\|^2\), which is nonzero. Choose \(s\) away from its finitely many zeros for every cross pair. This separates all point rays from all normals. For two point vectors the leading coefficient of their translated dot product is \((v^\top p_i)(v^\top p_j)\|u\|^2\); for two normals it is \((u^\top n_i)(u^\top n_j)\|v\|^2\). These coefficients are nonzero too. Avoiding those finitely many zeros makes the representation faithful. This completes the reduction and the proof of Theorem~\ref{thm:main}.
 
-\section{The conventions in CG-Open16}
+\section{Weak orthogonality from bounded real arithmetic}
+\label{sec:weak}
+\input{weak-orthogonality.tex}
 
-The compendium asks for distinct vectors and cites the graph embeddability problem of Arends, Ouaknine and Wampler. Their use of directions is substantive. For example, a four-cycle can assign one direction to each side of its bipartition when repetition is allowed. An injective assignment is impossible because one pair of opposite vertices would then give two distinct line normals through the other pair of point rays. Theorem~\ref{thm:main} applies to the direction convention of the cited problem. \cite[Section 2]{aow}
+This is the graph theorem used in the grounded-star reduction of the conductance companion manuscript. The companion adds a pinned port and translates an orthogonality representation in three dimensions into an affine realization of order four. The proofs in this section use graphs with triangles. Every bipartite graph already admits a weak representation by using one unit direction on each side. \cite{sparse}
 
-If distinct vectors means distinct coordinate triples of arbitrary length, with nonzero vectors required, that convention is equivalent to ordinary three-dimensional orthogonality with repeated rays allowed. Normalize any weak representation and rescale its vertices to distinct positive lengths. Conversely, ignore the length labels. The grounded-star companion paper gives a separate hardness proof for that weak problem. With zero vectors allowed in the distinct-coordinate convention, take two disjoint copies of the weak input graph. At most one vertex receives zero, so one copy has a nonzero weak representation. A positive-length rescaling of both copies proves the converse. \cite{sparse}
+\section{Transferring between coordinate conventions}
+\label{sec:conventions}
 
-The weak orthogonality dimension has earlier NP-hardness, low-rank positive semidefinite completion and kernelization results. Dawar and Shah study satisfiability with orthogonal assignments that may identify vertices. The present reduction starts with existing rank-three matroid hardness and the point--line construction. Injectivity recovers all unspecified point--line incidences, and the coordinate change extends the embedding to the faithful case. Siddique and Mian formalize certificates for individual nonembeddability instances. \cite{peeters,completion,haviv,dawar,siddique}
+\begin{proposition}[Distinct coordinates and unrestricted lengths]\label{prop:coordinates}
+Requiring distinct nonzero coordinate vectors of unrestricted length gives a decision equivalent to weak orthogonality on the same graph. If zero is allowed, weak orthogonality on \(G\) is equivalent to distinct-coordinate embeddability on the disjoint union of two copies of \(G\). Both coordinate decisions are \ER-complete.
+\end{proposition}
+\begin{proof}
+Normalize a weak representation, enumerate the vertices, and give the normalized vector at vertex \(i\) length \(i+1\). This makes all coordinates distinct, with every edge still orthogonal. Conversely, a distinct nonzero assignment is a weak representation after normalizing. If zero is permitted, at most one vertex can receive zero. In a solution on the two copies of \(G\), one copy consequently gives a weak representation with all vectors nonzero. A weak representation supplies a nonzero assignment on both copies, and rescaling the entire union gives distinct coordinates. The constructions and the membership formula are polynomial, so Proposition~\ref{prop:orthogonal-hard} supplies hardness.
+\end{proof}
 
+\newpage
+\begin{proposition}[Distinct unit vectors with antipodes allowed]\label{prop:units}
+Let \(G^{(2)}\) have two nonadjacent copies of each vertex of \(G\), with all four edges between the two pairs corresponding to an original edge. Then \(G\) has a projective embedding if and only if \(G^{(2)}\) has an embedding by distinct unit coordinate vectors. This gives \ER-completeness for distinct unit vectors even on connected bipartite graphs.
+\end{proposition}
+\begin{proof}
+A projective embedding supplies the two opposite unit vectors on each direction. Orthogonality is unchanged by flipping signs. Conversely, suppose that all assigned unit vectors of \(G^{(2)}\) are distinct. A direction contains at most two of them. Any set of \(k\) vertices of \(G\) therefore has at least \(k\) directions among its \(2k\) copies. Hall's marriage theorem selects one distinct direction for each original vertex from its two copies. Each original edge remains orthogonal because all four edges were required. This takes a graph with \(n\) vertices and \(m\) edges to one with \(2n\) vertices and \(4m\) edges. The construction preserves bipartiteness and connectivity on the hard inputs, which are connected and have at least one edge. Each original edge gives a four-cycle in the resulting graph. Apply Theorem~\ref{thm:main}.
+\end{proof}
+
+The four-cycle separates projective from unit-coordinate embeddability. Its two sides can use \(e_1,-e_1\) and \(e_2,-e_2\). If each vertex instead needs its own direction, two opposite vertices leave only a single direction perpendicular to both for the other pair. The complete bipartite graph \(K_{3,3}\) separates the unit-coordinate and weak versions. Three distinct unit vectors on one side need at least two directions. The two sides would then span perpendicular subspaces of dimension at least two each, which is impossible in dimension three. A four-clique separates the two unrestricted-length coordinate readings. It can use \(0,e_1,e_2,e_3\), while four nonzero pairwise orthogonal vectors would be linearly independent. \cite[Section 2]{aow}
+
+\begin{proposition}[Faithful versions]\label{prop:faithful}
+All five faithful decisions in Table~\ref{tab:conventions} are \ER-complete on connected bipartite graphs without a four-cycle.
+\end{proposition}
+\begin{proof}
+Use the same graphs \(G_M\) as in Theorem~\ref{thm:main}. Every line has at least two points. Every point is on at least two lines since there is a point outside any particular line in a rank-three matroid. Each part has at least two vertices, so every vertex has a distinct nonneighbor. Consequently a faithful assignment gives no vertex the zero vector, which would be orthogonal to its nonneighbor.
+
+Any two nonzero vectors sharing a direction are nonorthogonal to each other and have the same orthogonality relation to every other vector. In a faithful assignment, the corresponding vertices must have identical neighborhoods. Vertices on opposite sides cannot have identical neighborhoods because their neighborhoods are nonempty and lie in disjoint parts. Vertices on the same side with identical neighborhoods share two neighbors, giving a four-cycle. Thus any faithful assignment is projective on these inputs. In the other direction, normalizing the faithful projective construction supplies unit vectors that already have distinct coordinates. This satisfies each faithful convention and completes the reduction.
+\end{proof}
+
+\section{Relation to prior work}
+
+The unit-vector, edge-only formulation is also the orthogonality-dimension problem at dimension three. Earlier work established NP-hardness, discussed low-rank PSD completion and investigated kernelization. Dawar and Shah study orthogonal assignments in Kochen--Specker satisfiability, where vertex identifications are permitted. The guarded construction above proves the weak graph theorem directly from ETR-INV. On the projective side we use the existing rank-three matroid hardness and the point--line construction. Siddique and Mian formalize certificates for individual cases of nonembeddability. \cite{peeters,completion,haviv,dawar,siddique}
+
+\newpage
 \section{Formal verification}
 
-The executable definitions in \file{MatroidOrthogonality.lean} compute the line sets and point--line incidences directly from a finite basis list. The validity hypotheses describe a rank-three simple matroid and its basis-list encoding. Lean proves that the computed line sets are the rank-two flats and that the graph is connected, bipartite and four-cycle-free. It verifies quadratic bounds on the number of vertices and incidence edges. The statements \file{independence\_iff\_embeddable} and \file{independence\_iff\_faithfully\_embeddable} identify both graph decisions with real linear independence on every indexed subset of the matroid. The coordinate change is proved in \file{incidence\_gives\_faithful\_embedding}, and \file{embedding\_iff\_polynomial} verifies the real polynomial feasibility formulation. The theorem \file{weak\_iff\_distinct\_on\_two\_copies} verifies the arbitrary-length convention with zero allowed. The manuscript invokes the published matroid hardness theorem and accounts for the bit complexity of list generation. \artifact{orthogonal-embeddability}.
+The definitions in \file{MatroidOrthogonality.lean} generate line sets and graph incidences from a finite basis list. Lean verifies the rank-two flats, the connected bipartite graph without four-cycles, the quadratic size bounds, and both graph decisions as equivalences to matroid representability. The projective coordinate change is verified in \file{OrthogonalEmbeddability.lean}. The unit-norm and projective polynomial formulations are verified in \file{HardnessFeasibility.lean}.
+
+For the weak reduction, \file{SparseEditHardness.lean} builds the graph and proves its equivalence to ETR-INV. Its supporting modules verify the guards, the coordinate chart, and the arithmetic and range constraints. \file{OrthogonalConventions.lean} composes the reduction with both unrestricted-length conventions. It also proves the unit-vector twin equivalence in Proposition~\ref{prop:units}.
+
+The faithful transfer is checked by the theorem \file{faithful\_assignment\_is\_embedding}. It proves that an exact edge and nonedge assignment on the matroid incidence graph automatically uses nonzero vectors on distinct directions. The manuscript supplies the reductions to the five decision problems in Table~\ref{tab:conventions}, invokes the published hardness of the source problems, and accounts for bit complexity. From the repository root, run
+\begin{verbatim}
+lake build
+lake env lean -DwarningAsError=true research/ProofAudit.lean
+\end{verbatim}
+\artifact{orthogonal-embeddability}.
 
 \begingroup
 \small
 \begin{thebibliography}{10}
 \setlength{\itemsep}{0pt}
 \bibitem{aow} F. Arends, J. Ouaknine, and C. W. Wampler. On searching for small Kochen--Specker vector systems. \emph{WG}, 2011. \href{https://people.mpi-sws.org/~joel/publications/ks11.pdf}{Section 2}.
-\bibitem{compendium} M. Schaefer, J. Cardinal, and T. Miltzow. The existential theory of the reals as a complexity class. A compendium. \emph{Courses in Discrete and Computational Geometry}, 2026. \href{https://arxiv.org/html/2407.18006v1}{Preprint, item CG-Open16}.
+\bibitem{compendium} M. Schaefer, J. Cardinal, and T. Miltzow. The existential theory of the reals as a complexity class. A compendium. \emph{Courses in Discrete and Computational Geometry}, 2026. \href{https://doi.org/10.1007/978-3-032-10503-5_5}{Chapter}. \href{https://arxiv.org/html/2407.18006v1}{Preprint, item CG-Open16}.
 \bibitem{matroid} E. J. Kim, A. de Mesmay, and T. Miltzow. Representing matroids over the reals is \ER-complete. \emph{DMTCS} 26(2), 2024. \href{https://dmtcs.episciences.org/en/articles/10810}{Article}.
 \bibitem{hypergraphs} A. Dobler et al. Representing hypergraphs by point--line incidences. \emph{EuroCG}, 2024. \href{https://eurocg2024.math.uoi.gr/data/uploads/paper_39.pdf}{Section 6}.
 \bibitem{sparse} C. C. Hsu and GPT-6.2 Sol. Affine realizations under sparse conductance edits. 2026. \href{https://github.com/easyvibecoding/math/blob/main/research/path-solve/sparse-edits.pdf}{Section 5}.
 \bibitem{peeters} R. Peeters. Orthogonal representations over finite fields and the chromatic number of graphs. \emph{Combinatorica} 16(3), 1996. \href{https://doi.org/10.1007/BF01261326}{Article}.
-\bibitem{completion} M. Eisenberg-Nagy, M. Laurent, and A. Varvitsiotis. Complexity of positive semidefinite matrix completion with a rank constraint. 2012. \href{https://arxiv.org/abs/1203.6602}{Theorem 3.1}.
+\bibitem{completion} M. Eisenberg-Nagy, M. Laurent, and A. Varvitsiotis. Complexity of positive semidefinite matrix completion with a rank constraint. \emph{Fields Institute Communications} 69, 2013. \href{https://arxiv.org/abs/1203.6602}{Theorem 3.1}.
 \bibitem{haviv} I. Haviv and D. Rabinovich. Kernelization for orthogonality dimension. \emph{IPEC}, 2024. \href{https://doi.org/10.4230/LIPIcs.IPEC.2024.8}{Article}.
 \bibitem{dawar} A. Dawar and N. Shah. Complexity of satisfiability in Kochen--Specker partial Boolean algebras. \emph{LICS}, 2026. \href{https://doi.org/10.4230/LIPIcs.LICS.2026.37}{Article}.
+\bibitem{clifton} R. Ramanathan et al. Gadget structures in proofs of the Kochen--Specker theorem. \emph{Quantum} 4, 308, 2020. \href{https://doi.org/10.22331/q-2020-08-14-308}{Theorem 4}.
+\bibitem{etrinv} M. Abrahamsen, A. Adamaszek, and T. Miltzow. The art gallery problem is \ER-complete. \href{https://arxiv.org/pdf/1704.06969#page=11}{Section 3}.
+\bibitem{kapovich} M. Kapovich and J. J. Millson. Universality theorems for configuration spaces of planar linkages. \emph{Topology} 41, 1051--1107, 2002. \href{https://www.math.ucdavis.edu/~kapovich/EPR/KM_2002.pdf#page=52}{Author copy}.
 \bibitem{siddique} S. Siddique and I. Mian. Machine-checked certificates for the geometric half of the minimum Kochen--Specker bound. 2026. \href{https://arxiv.org/abs/2607.26413}{Preprint}.
 \end{thebibliography}
 \endgroup

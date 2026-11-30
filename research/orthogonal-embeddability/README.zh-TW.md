@@ -4,23 +4,31 @@
 
 Chia Chuan Hsu 許嘉銓、GPT-6.2 Sol · 2026 年 11 月 30 日
 
-能不能替圖上的每個頂點指定一個三維方向，讓不同頂點方向不同，而且每條邊的兩端互相垂直？我們證明，即使圖是**沒有四環的連通二分圖**，這個判定也和求解一般的實數多項式限制一樣難。若還要求沒有連邊的兩點不能垂直，複雜度結論同樣成立。[論文 PDF](paper.pdf) · [Lean 4](MatroidOrthogonality.lean)
+CG-Open16 問能否給每個頂點一個相異的三維向量，讓每條邊兩端都互相垂直。它引用的 Arends、Ouaknine 與 Wampler 將同一直線上的正負單位向量視為同一方向。若按「座標相異」來讀，同一條直線可以給多個頂點使用。整合稿為兩種讀法都給出 ∃ℝ-completeness 證明，並列出各歸約適用的圖類。[論文 PDF](paper.pdf) · [CG-Open16 原文](https://arxiv.org/html/2407.18006v1) · [被引用的原始定義第 2 節](https://people.mpi-sws.org/~joel/publications/ks11.pdf#page=5)
 
-## 為什麼方向一定要相異
+## 各種向量定義下的結果
 
-只要容許共用方向，四環的每側就能各用同一個方向。若第一側的兩個方向相異，它們只剩下一個共用的垂直方向，第二側就無法各用不同方向。這正是 CG-Open16 引用的 2011 年嵌入問題所指出的限制。同一條過原點直線上的正負倍數都算同一個方向。[原始問題](https://people.mpi-sws.org/~joel/publications/ks11.pdf) · [綜述預印本 CG-Open16](https://arxiv.org/html/2407.18006v1)
+| 只要求每條邊兩端正交的版本 | 證明困難性的圖類 |
+|---|---|
+| 每個頂點使用相異的射影方向 | 無四環的連通二分圖 |
+| 單位向量的座標相異，可同時用正、負方向 | 連通二分圖 |
+| 允許重複非零方向的弱正交表示 | 一般圖 |
+| 任意長度的相異非零座標向量 | 一般圖 |
+| 任意長度的相異座標向量，允許零 | 一般圖 |
 
-## 歸約怎麼做
+忠實版本另外要求沒有邊的相異頂點不正交。五種忠實版本在無四環的連通二分圖上都是 ∃ℝ-complete。
 
-把秩三擬陣的點與直線變成二分圖的兩側。如果一個原本不在線上的點意外落到那條線上，取線上另一點，就會得到兩條不同的線都穿過同一對點。相異方向禁止這兩條線重合，因此圖會保留原先指定的共線三點關係。再做一次射影座標變換，就能分開點的方向和直線法向量，也能消除同一側意外出現的垂直關係。[秩三擬陣可表示性](https://dmtcs.episciences.org/en/articles/10810) · [點線結構的先行研究](https://eurocg2024.math.uoi.gr/data/uploads/paper_39.pdf)
+## 三條歸約如何接起來
 
-若「相異向量」只要求座標不同、長度可自由選，改用不同長度就能區分非零向量。這個字面版本對應允許重複方向的電導稿結果。[稀疏電導論文第 5 節](../path-solve/sparse-edits.pdf)
+- **相異方向。** 把秩三擬陣變成點與直線的二分圖。相異方向會保留精確的點線關係，再用射影座標變換得到忠實嵌入。[擬陣困難性](https://dmtcs.episciences.org/en/articles/10810) · [Lean 基底清單歸約](MatroidOrthogonality.lean)
+- **允許重複方向。** 利用帶有防退化構件的射影作圖，把有界實數算術轉成弱正交判定。這段證明與接地星形電路論文共用。改變向量長度即可使非零座標相異，兩份不相交的圖則處理允許零向量的情況。[共用證明原稿](weak-orthogonality.tex) · [稀疏電導論文](../path-solve/sparse-edits.pdf) · [Lean 算術歸約](../path-solve/SparseEditHardness.lean)
+- **相異單位向量。** 每個頂點複製成兩個，可用一對反向單位向量。反過來，用 Hall 婚配定理從每對選出一個方向，讓選到的方向全部相異。[Lean 定義轉換](OrthogonalConventions.lean)
 
 ## 重現驗證
 
-Lean 從單純秩三擬陣的基底清單建圖，核驗兩種嵌入與實數可表示性的雙向等價、連通二分且無四環的圖形限制，以及二次規模上界。實數多項式可行性和自由向量長度的其他定義也有形式化證明。擬陣問題的困難度引用既有文獻，位元複雜度的分析在論文說明。從 Repo 根目錄執行。[基底清單歸約](MatroidOrthogonality.lean) · [向量定義的變體](OrthogonalConventions.lean)
+Lean 核對兩套建圖與雙向等價、擬陣歸約的圖形限制，以及兩套歸約的規模界。Lean 也核驗各項向量定義的轉換，並證明擬陣圖上的忠實表示自動使用相異的非零方向。來源問題的困難性引用已發表的定理，位元複雜度及各定義轉換的圖形限制由論文說明。
 
 ```bash
-lake build MatroidOrthogonality OrthogonalConventions HardnessFeasibility
+lake build MatroidOrthogonality OrthogonalConventions SparseEditHardness HardnessFeasibility
 lake env lean -DwarningAsError=true research/ProofAudit.lean
 ```
