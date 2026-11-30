@@ -1,0 +1,84 @@
+{
+  "prefixes": [
+    {
+      "blocks": 1,
+      "vertices": 20,
+      "edges": 31,
+      "maximum_degree": 5,
+      "central_collineation_parameters": [],
+      "faithful_shear": [
+        2,
+        1
+      ]
+    },
+    {
+      "blocks": 2,
+      "vertices": 45,
+      "edges": 74,
+      "maximum_degree": 5,
+      "central_collineation_parameters": [
+        1
+      ],
+      "faithful_shear": [
+        2,
+        1
+      ]
+    },
+    {
+      "blocks": 4,
+      "vertices": 95,
+      "edges": 160,
+      "maximum_degree": 5,
+      "central_collineation_parameters": [
+        2,
+        1,
+        1
+      ],
+      "faithful_shear": [
+        5,
+        1
+      ]
+    },
+    {
+      "blocks": 7,
+      "vertices": 170,
+      "edges": 289,
+      "maximum_degree": 5,
+      "central_collineation_parameters": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "faithful_shear": [
+        8,
+        1
+      ]
+    },
+    {
+      "blocks": 12,
+      "vertices": 295,
+      "edges": 504,
+      "maximum_degree": 5,
+      "central_collineation_parameters": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "faithful_shear": [
+        13,
+        1
+      ]
+    }
+  ]
+}

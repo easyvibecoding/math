@@ -33,6 +33,7 @@ import MatroidOrthogonality
 import OrthogonalConventions
 import OrthogonalRealizationSpaces
 import CountableOrthogonality
+import OrthogonalChain
 import IncidenceCompilation
 import SharedIncidenceGeometry
 import OrthogonalGluing
@@ -56,7 +57,8 @@ elab "#audit_research" : command => do
     `OrthogonalEmbeddability,
     `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,
     `SparseEditHardness, `HardnessFeasibility, `PhysicalAffine, `PositiveStar,
-    `MatroidOrthogonality, `OrthogonalConventions, `OrthogonalRealizationSpaces, `CountableOrthogonality,
+    `MatroidOrthogonality, `OrthogonalConventions, `OrthogonalRealizationSpaces,
+    `CountableOrthogonality, `OrthogonalChain,
     `IncidenceCompilation, `SharedIncidenceGeometry, `OrthogonalGluing, `SquareFreeCanonicity,
     `HermitianOrthogonality, `QutritContexts]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]

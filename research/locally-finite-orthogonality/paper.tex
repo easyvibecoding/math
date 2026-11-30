@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{\texorpdfstring{A Degree-Five Counterexample to Compactness\\for Three-Dimensional Orthogonal Realization}{A Degree-Five Counterexample to Compactness for Three-Dimensional Orthogonal Realization}}
+\newcommand{\PaperShortTitle}{A degree-five orthogonal compactness counterexample}
+\newcommand{\PaperDate}{December 1, 2026}
+\input{../paper-style.tex}
+\usetikzlibrary{positioning}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+
+\begin{document}
+\paperheading
+\begin{papersummary}
+One twenty-vertex incidence block, repeated along a ray, gives a computable
+connected bipartite graph with maximum degree five and no four-cycles.
+Every finite induced subgraph has a faithful orthogonal realization by distinct
+directions in \(\Q^3\). The full graph has no direction-injective orthogonal
+realization in \(\R^3\). The block forces \(x_j=1+x_{j+1}^2\) and a central
+projection identifies the cross-ratios of successive ports. This gives a
+counterexample to compactness with a fixed local rule and no vertices of
+infinite degree. The finite prefixes have pathwidth at most nineteen and
+force exponentially many bits in rational coordinates.
+\end{papersummary}
+
+\section{A local rule for a global obstruction}
+
+An orthogonal realization assigns a nonzero vector to each vertex with
+zero dot product at every edge. We require distinct one-dimensional spans
+for distinct vertices. A realization is faithful when distinct nonadjacent
+vertices have nonzero dot product. A point--line incidence diagram yields a
+bipartite graph by regarding each line as a vertex. In three dimensions the
+normal vector of a projective line is perpendicular to exactly its incident
+point vectors. Distinct lines have nonproportional normals.
+
+The earlier countable construction uses incidence graphs of whole projective
+planes, which have vertices of infinite degree \cite{countable}. Here each
+vertex takes its neighbors from a fixed finite template.
+
+\begin{theorem}\label{thm:main}
+There is a computable connected bipartite graph of maximum degree five with
+no four-cycles that has faithful direction-injective orthogonal realizations
+over \(\Q\) on every finite induced subgraph. The full graph has no
+direction-injective edge-only orthogonal realization in \(\R^3\).
+Its vertices and edges consist of an infinite one-way chain of copies
+of one finite block joined by one fixed bridge.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small, node distance=11mm,
+  block/.style={draw=teal,fill=softteal,rounded corners,minimum width=28mm,
+    minimum height=12mm,align=center},
+  signal/.style={-{Latex[length=2mm]},draw=teal,thick}]
+\node[block] (a) {Block \(0\)\\\(x_0=1+x_1^2\)};
+\node[block,right=of a] (b) {Block \(1\)\\\(x_1=1+x_2^2\)};
+\node[block,right=of b] (c) {Block \(2\)\\\(x_2=1+x_3^2\)};
+\node[right=of c] (d) {\(\cdots\)};
+\draw[signal] (b) -- node[above]{\(x_1\)} (a);
+\draw[signal] (c) -- node[above]{\(x_2\)} (b);
+\draw[signal] (d) -- (c);
+\end{tikzpicture}
+\caption{Each bridge transmits a projective coordinate across two
+distinct copies of the carrier line. A finite prefix chooses its last value
+and works backward. A global realization would have to decrease forever
+while staying above one.}
+\end{figure}
+
+\section{The arithmetic block}
+
+Table~\ref{tab:block} lists the incidences and one choice of point coordinates.
+Capital letters denote projective points. Each row of the incidence list has
+its own line vertex. In particular \(O,E,N\) form a projective triangle.
+Distinctness of points and lines forces this even when only edges are
+checked. If the three points were collinear then the distinct lines
+\(OE\) and \(ON\) would coincide. The point \(I\) on \(OE\) differs from its
+endpoints, and \(J\) on \(ON\) differs from its endpoints.
+Independent coordinate rescaling along the first two axes sets
+\(I=[1:0:1]\) and \(J=[0:1:1]\).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}l l@{\qquad}l l@{}}
+\toprule
+Line & Required points & Point & Coordinate \\
+\midrule
+\(OE\) & \(O,E,I,X,B\) & \(O,E,N\) & \([0:0:1],[1:0:0],[0:1:0]\) \\
+\(ON\) & \(O,N,J,V\)   & \(I,J,D\) & \([1:0:1],[0:1:1],[1:-1:0]\) \\
+\(EN\) & \(E,N,D,Z\)   & \(X\) & \([s:0:1]\) \\
+\(IN\) & \(I,N,Y\)     & \(V\) & \([0:s:1]\) \\
+\(IJ\) & \(I,J,D\)     & \(Y\) & \([1:s:1]\) \\
+\(XD\) & \(X,D,V\)     & \(Z\) & \([s:-1:0]\) \\
+\(JX\) & \(J,X,Z\)     & \(B\) & \([1+s^2:0:1]\) \\
+\(VE\) & \(V,E,Y\)     & & \\
+\(YZ\) & \(Y,Z,B\)     & & \\
+\bottomrule
+\end{tabular}
+\caption{The block has eleven point vertices and nine line vertices.}
+\label{tab:block}
+\end{table}
+
+Because \(X\) differs from \(E\), it has a finite affine coordinate \(s\)
+on \(OE\). The remaining points follow by taking these intersections.
+\[
+D=IJ\cap EN,\quad V=XD\cap ON,\quad Y=VE\cap IN,\quad
+Z=JX\cap EN,\quad B=YZ\cap OE .
+\]
+For example, \(VE\) is the horizontal affine line at height \(s\), and
+\(IN\) is the vertical line at first coordinate one. The normal of \(YZ\)
+is \((1,s,-(1+s^2))\), giving the claimed coordinate of \(B\).
+These intersections are valid in any direction-injective edge-only solution
+and recover the displayed table. For each real \(s\ge2\) the table is also an
+exact incidence realization. The entries are distinct within the point family
+and within the normal family. Line equations are
+\begin{gather*}
+y=0,\quad x=0,\quad z=0,\quad x-z=0,\quad x+y-z=0,\\
+x+y-sz=0,\quad x+sy-sz=0,\quad y-sz=0,\quad x+sy-(1+s^2)z=0 .
+\end{gather*}
+Evaluating each equation at each point gives exactly the indicated incidences.
+The inequality \(1+s^2>2s\) for \(s\ge2\) distinguishes the remaining
+potential coincidences. The arithmetic is rational when \(s\) is rational.
+
+\section{Bridges preserve cross-ratios}
+
+Use the pins \((O,E,I,X)\) as the source of each block and
+\((O,E,I,B)\) as its output. In this order the pins have carrier coordinates
+\(0,\infty,1,s\) and \(0,\infty,1,1+s^2\).
+For adjacent blocks \(j,j+1\), add a point \(C_j\) and four line vertices.
+Each new line is incident with \(C_j\), one source pin of block \(j\), and
+the matching output pin of block \(j+1\). This completes the definition of
+the infinite graph. All labels have computable adjacency because only
+the block index, its successor and two finite incidence tables are used.
+
+In an edge-only solution \(C_j\) is off both carriers. If it lay on either
+carrier, it and one pin would be on that carrier and on their distinct
+connector, contradicting uniqueness of a line through two distinct points.
+Thus central projection from \(C_j\) is a projectivity between the two
+carrier lines. To see its action directly, if \(n\) is a normal to the target
+carrier and \(c\) represents \(C_j\), the projection induces the linear map
+\[
+u\longmapsto u-\frac{n^\top u}{n^\top c}\,c
+\]
+on the two-dimensional vector space of the source carrier. Its restriction is
+injective because the source carrier excludes \(C_j\).
+It sends the four source pins to the corresponding output pins.
+Cross-ratios are therefore equal. Concretely, with \(D(u,v,c)\) denoting
+the determinant of those three vectors and \((o,e,i,u)\) the pins, the coordinate is
+\[
+\frac{D(u,o,c)D(i,e,c)}{D(u,e,c)D(i,o,c)} .
+\]
+Adding multiples of \(c\) to the pin vectors preserves each determinant.
+Rescaling pin representatives cancels between numerator and denominator.
+In the affine frame of the block this quotient is its coordinate \(s\)
+or \(1+s^2\).
+
+Writing \(x_j\) for the output coordinate of block \(j\), we get
+\(x_j=1+x_{j+1}^2\) for each \(j\). Since \(x_j\ge1\) and
+\[
+x_j-x_{j+1}=(x_{j+1}-1/2)^2+3/4\ge3/4,
+\]
+the Archimedean property of \(\R\) gives a contradiction.
+
+\section{Faithful realizations of finite prefixes}
+
+For \(m\) blocks choose the source coordinate of the last block equal
+to two. Apply \(s\mapsto1+s^2\) backward to obtain the other coordinates.
+All are rational and at least two. The coordinate table realizes each
+block separately. The next argument attaches the blocks one at a time
+and maintains exact incidences of all labels.
+
+\begin{lemma}\label{lem:attach}
+Suppose a finite old point--line configuration is exact, uses rational
+representatives and has at least one point incident with each line.
+Suppose a finite new rational exact configuration has four specified pins
+that coincide projectively with four distinct pins of the old configuration
+on the same carrier, in their specified matching. There is a rational
+central collineation of the new configuration and a new center and four
+connector lines that realize the prescribed union exactly.
+\end{lemma}
+
+\begin{proof}
+Keep all old coordinates fixed. Choose \(c\) off every old and new line,
+distinct from all point rays, and off every joining line of a nonparallel
+old and new point pair. These are finitely many exclusions in the rational
+projective plane. A point of the form \((1,t,t^2)\) with rational \(t\)
+can avoid them. Choose a rational vector \(b\) with \(b^\top p\ne0\)
+for every old or new point vector \(p\), again by finite avoidance.
+Apply the same linear transformation to each new point and its dual to
+each new normal. In projective representatives these are
+\[
+p'=p+\lambda(b^\top p)c,qquad
+n'=(1+\lambda b^\top c)n-\lambda(n^\top c)b.
+\]
+Choose \(\lambda\in\Q\setminus\{0\}\) with
+\(1+\lambda b^\top c\ne0\). The two maps are invertible and
+\(p'^\top n'=(1+\lambda b^\top c)p^\top n\).
+Each old line \(l\) and moved point \(p'\) has dot product
+\(l^\top p+\lambda(b^\top p)l^\top c\), a nonconstant affine function
+of \(\lambda\). Each old point \(u\) and moved normal \(n'\) has dot
+product affine in \(\lambda\) with constant term \(u^\top n\).
+If that term is zero, the slope is \(-(n^\top c)(b^\top u)\ne0\).
+A finite number of further exclusions therefore makes all unprescribed
+old--new dot products nonzero.
+
+Old and new point rays are disjoint. If their original representatives
+were nonparallel, \(c\) avoids their join. If they were parallel, the term
+\(\lambda(b^\top p)c\) moves the new point off the shared direction.
+An old and new line cannot coincide because the old line contains an old
+point, and no new line does. The ray \(c\) lies on none of the lines so
+far, as \(c^\top n'=c^\top n\), and differs from all moved points.
+Join \(c\) to the four old pins to create the connector lines.
+Each line contains exactly its specified old pin and moved new pin.
+For the old points this follows from the choice of \(c\) applied to the
+matching, originally aligned new pin. For the new points it follows
+because each line through \(c\) is invariant under the transformation
+and the matching old pin participates in the same avoidance rule.
+The four connectors are distinct because \(c\) is off their old carrier,
+and they differ from all other lines by containing \(c\).
+\end{proof}
+
+When adding block \(j+1\), first use the coordinate change of block \(j\)
+to align their pins. Their subsequent matched coordinates coincide by the
+choice of the finite recurrence values. Lemma~\ref{lem:attach} extends the
+old exact configuration and yields a chart for the new block. This induction
+constructs an exact point--line configuration over \(\Q\) for any finite prefix.
+A final dual projective shear makes all point and line rays mutually distinct
+across the two parts and removes orthogonality within each part. The finite
+avoidance proof for this shear applies over \(\Q\) \cite{finite-orthogonal}. Thus
+every finite induced subgraph has the claimed faithful realization.
+
+\section{Degree and scope}
+
+Each bridge center touches four lines and each connector contains three points.
+The block carrier \(OE\) contains five points and all other lines contain
+at most four. Within the block, both \(E\) and \(I\) have degree three and
+\(O\) has degree two. Each of these can receive one connector on either side.
+The source value and output value each receive at most one connector and
+have block degrees three and two respectively. The other points have degrees
+at most three. These counts give maximum degree five.
+The block itself is connected and each bridge connects two adjacent blocks.
+Any four-cycle would lie in a finite prefix. Exact incidence there excludes it
+because two distinct points determine only one line. This completes the proof
+of Theorem~\ref{thm:main}.
+
+The chain has a path decomposition alternating a bag for an entire block and
+a bag for a bridge together with its eight pins. These bags have twenty and
+thirteen vertices, respectively. Every edge is inside one bag and the bags of
+any vertex are consecutive, giving pathwidth at most nineteen for all finite
+prefixes.
+
+\begin{proposition}\label{prop:bits}
+Consider a prefix of \(m\ge2\) blocks. If each numerator and denominator of
+each rational coordinate has absolute value at most \(2^b\), then any
+direction-injective orthogonal realization satisfies
+\[
+18b+\log_2 36\ \ge\ 2^{m-2}.
+\]
+\end{proposition}
+
+\begin{proof}
+The last output gives \(x_{m-1}\ge1\), then the recurrence gives
+\(x_{m-2}\ge2\). Iterating the squaring lower bound gives
+\(x_0\ge2^{2^{m-2}}\). Read \(x_0\) as the cross-ratio of the output
+pins of block zero using center \(C_0\), which is off its carrier.
+Clear each vector's three denominators to obtain an integer representative
+with entries of absolute value at most \(2^{3b}\).
+Each determinant has absolute value at most \(6\cdot 2^{9b}\).
+Each denominator determinant is a nonzero integer, so
+\(x_0\le36\cdot 2^{18b}\). Taking logarithms proves the estimate.
+\end{proof}
+
+\begin{proposition}
+Every countable bipartite graph without a four-cycle and with one of its
+parts having degrees at most two admits a faithful direction-injective
+orthogonal realization in \(\R^3\).
+\end{proposition}
+\begin{proof}
+Regard the part of degree at most two as lines. Assign the point part
+distinct points on the conic \([1:t:t^2]\), with no three collinear by the
+Vandermonde determinant. For a degree-two line use the join of its two
+neighbors. Distinct such lines have different pairs of neighbors since a
+repeated pair would be a four-cycle. For a degree-one line use any line
+through its neighbor outside the countably many forbidden lines.
+These include every join to another point and any previously assigned line.
+For an isolated line choose a normal off the countably many pencils
+corresponding to the point set, also avoiding previously used directions.
+The countable exact incidence system then admits a faithful real orthogonal
+realization by countable polynomial avoidance \cite{countable}.
+\end{proof}
+
+It follows that the minimum maximum degree for failure of this compactness
+property on countable bipartite graphs without four-cycles lies between
+three and five. The construction above uses a single recurrence.
+A separate question is the complexity of realizability when a computable
+graph can vary its local connections while respecting a fixed degree bound.
+
+\paragraph{Related work.}
+Tao and Tserunyan realize arbitrary countable graphs in a separable Hilbert
+space \cite{tao}. Calvert investigates isomorphism of computable fields
+\cite{calvert}, and Paolini proves invariant universality for bi-embeddability
+of classes of countable projective planes \cite{paolini}. Kim, de Mesmay
+and Miltzow prove hardness of finite rank-three matroid realization over
+the reals \cite{kim}. Here both the ambient dimension and the graph's maximum
+degree are fixed.
+
+\paragraph{Verification.}
+The Lean 4 file verifies the canonical incidence block, the calibration of
+any block, the cross-ratio transmission and the impossibility of a real
+direction-injective orthogonal placement of the specific infinite graph.
+It also verifies the degree bound, the finite scalar recurrence witnesses and
+the growth bound for their first value.
+The arbitrary-prefix geometric construction and its four-cycle, pathwidth
+and bit assertions are proved above. The Python reproducer constructs rational
+prefixes of one, two, four, seven and twelve blocks and checks exact
+faithfulness.
+\artifact{locally-finite-orthogonality}.
+
+\begin{thebibliography}{7}
+\small
+\bibitem{countable} C. C. Hsu and GPT-6.2 Sol. Countable orthogonal
+realizability in three dimensions. Preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.24689088}{Zenodo}.
+\bibitem{finite-orthogonal} C. C. Hsu and GPT-6.2 Sol.
+Three-dimensional orthogonal embeddability is \(\exists\R\)-complete.
+Preprint, 2026. \href{https://doi.org/10.5281/zenodo.24682369}{Zenodo}.
+\bibitem{tao} T. Tao and A. Tserunyan. Realizations of graphs in a Hilbert
+space. Research note, 2015.
+\href{https://www.math.mcgill.ca/atserunyan/Research_notes/Hilbert_space_graph_realizations.pdf}{Author's manuscript}.
+\bibitem{calvert} W. Calvert. The isomorphism problem for classes of
+computable fields. \emph{Archive for Mathematical Logic}, 43, 327--336, 2004.
+\href{https://arxiv.org/abs/math/0212190}{arXiv:math/0212190}.
+\bibitem{paolini} G. Paolini. Invariant universality for projective planes.
+\emph{Reports on Mathematical Logic}, 58, 15--27, 2023.
+\href{https://doi.org/10.4467/20842589RM.23.002.18801}{Journal article}.
+\bibitem{kim} E. J. Kim, A. de Mesmay, and T. Miltzow.
+Representing matroids over the reals is \(\exists\R\)-complete.
+\emph{Discrete Mathematics \& Theoretical Computer Science}, 26(2), 2024.
+\href{https://doi.org/10.46298/dmtcs.10810}{Journal article}.
+\end{thebibliography}
+\end{document}
