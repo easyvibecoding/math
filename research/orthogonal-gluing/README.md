@@ -1,6 +1,6 @@
 # Gluing Fixed Three-Dimensional Orthogonal Realizations
 
-[繁體中文](README.zh-TW.md)
+[繁體中文](README.zh-TW.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24686347)
 
 How many motions are left after two orthogonal configurations agree on their common directions? A single shared ray leaves continuous rotations, enough to avoid collisions. Two nonorthogonal shared rays leave two projective choices per piece, which gives a parity problem. Two orthogonal shared rays leave four choices.
 

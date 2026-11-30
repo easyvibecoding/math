@@ -1,6 +1,6 @@
 # Zenodo DOI index
 
-The 26 preprints below were published individually on November 30, 2026. Each manuscript link opens the GitHub version deposited under that DOI.
+Each DOI identifies an individual preprint. Each manuscript link opens the GitHub version deposited under that DOI.
 
 | Manuscript | DOI |
 | --- | --- |
@@ -12,6 +12,7 @@ The 26 preprints below were published individually on November 30, 2026. Each ma
 | [Joint Weight Edits with Shared Parameters: Exact Recovery and Nonlinear Error](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/neural-circuits/shared-edits.pdf) | [10.5281/zenodo.24682444](https://doi.org/10.5281/zenodo.24682444) |
 | [Learning Silent Edits with Bounded-Support Queries](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/neural-circuits/silent-queries.pdf) | [10.5281/zenodo.24682485](https://doi.org/10.5281/zenodo.24682485) |
 | [Three-Dimensional Orthogonal Embeddability Is ∃ℝ-Complete](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/orthogonal-embeddability/paper.pdf) | [10.5281/zenodo.24682369](https://doi.org/10.5281/zenodo.24682369) |
+| [Gluing Fixed Three-Dimensional Orthogonal Realizations](https://github.com/easyvibecoding/math/blob/664f2cbbc0f78c928287ea33e157f70a3bc990bd/research/orthogonal-gluing/paper.pdf) | [10.5281/zenodo.24686347](https://doi.org/10.5281/zenodo.24686347) |
 | [Sharing Nonincidence Guards in Orthogonal Realizations](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/orthogonal-incidence-compilation/paper.pdf) | [10.5281/zenodo.24682146](https://doi.org/10.5281/zenodo.24682146) |
 | [Orthogonal Realization Spaces and the Cubic Grid Conjecture](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/orthogonal-realization-spaces/paper.pdf) | [10.5281/zenodo.24682260](https://doi.org/10.5281/zenodo.24682260) |
 | [Optimal Approximate Realizations under Sparse Edits](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/path-solve/approximate-sparse-edits.pdf) | [10.5281/zenodo.24682499](https://doi.org/10.5281/zenodo.24682499) |
