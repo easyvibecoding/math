@@ -49,6 +49,10 @@ jobs:
         run: |
           python3 -B research/orthogonal-realization-spaces/verify_quadratic_field.py | diff -u research/orthogonal-realization-spaces/quadratic-field-graph.json -
 
+      - name: Check countable orthogonality sign examples
+        run: |
+          python3 -B research/countable-orthogonality/verify_tree_signs.py | diff -u research/countable-orthogonality/verification.json -
+
       - name: Check shared nonincidence guards and minimum covers
         run: |
           python3 -B research/orthogonal-incidence-compilation/verify_compilation.py | diff -u research/orthogonal-incidence-compilation/verification.json -

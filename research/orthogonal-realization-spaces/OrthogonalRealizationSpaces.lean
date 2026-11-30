@@ -182,23 +182,6 @@ theorem embeds_faithfully_of_root {K : Type} [Field K] [CharZero K] {x : K}
 
 variable {K : Type*} [Field K]
 
-private theorem collinear_of_incident {u v w n : VecOver K} (hn : n ≠ 0)
-    (hu : u ⬝ᵥ n = 0) (hv : v ⬝ᵥ n = 0) (hw : w ⬝ᵥ n = 0) :
-    (u ×₃ v) ⬝ᵥ w = 0 := by
-  rw [dotProduct_comm]
-  by_cases h : u ×₃ v = 0
-  · simp [h]
-  · obtain ⟨a, ha⟩ := (cross_zero_iff_multiple h).mp
-      (common_normals_parallel h (dot_self_cross u v) hu (dot_cross_self u v) hv)
-    have ha_ne : a ≠ 0 := fun zero => hn (by simp [ha, zero])
-    simpa [ha, dotProduct_smul, ha_ne] using hw
-
-private theorem collinear_of_scaled {u v w : VecOver K} {a b c : K}
-    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
-    (h : ((a • u) ×₃ (b • v)) ⬝ᵥ (c • w) = 0) : (u ×₃ v) ⬝ᵥ w = 0 := by
-  simpa [LinearMap.map_smul, LinearMap.smul_apply, smul_dotProduct, dotProduct_smul,
-    ha, hb, hc] using h
-
 /-- The incidence constraints of the 21-vertex graph force a root, even when
 orthogonality is required only on edges. -/
 theorem root_of_embedding {w : Point ⊕ Line → VecOver K} (hw : IsEmbedding graph w) :

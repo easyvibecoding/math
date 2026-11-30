@@ -69,6 +69,23 @@ theorem common_normals_parallel {p q l m : VecOver K} (hpq : p ×₃ q ≠ 0)
   obtain ⟨b, qb⟩ := (cross_zero_iff_multiple different).mp (by rw [← cross_anticomm, hq, neg_zero])
   exact hpq (by simp [pa, qb, LinearMap.map_smul])
 
+theorem collinear_of_incident {u v w n : VecOver K} (hn : n ≠ 0)
+    (hu : u ⬝ᵥ n = 0) (hv : v ⬝ᵥ n = 0) (hw : w ⬝ᵥ n = 0) :
+    (u ×₃ v) ⬝ᵥ w = 0 := by
+  rw [dotProduct_comm]
+  by_cases h : u ×₃ v = 0
+  · simp [h]
+  · obtain ⟨a, ha⟩ := (cross_zero_iff_multiple h).mp
+      (common_normals_parallel h (dot_self_cross u v) hu (dot_cross_self u v) hv)
+    have ha_ne : a ≠ 0 := fun zero => hn (by simp [ha, zero])
+    simpa [ha, dotProduct_smul, ha_ne] using hw
+
+theorem collinear_of_scaled {u v w : VecOver K} {a b c : K}
+    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
+    (h : ((a • u) ×₃ (b • v)) ⬝ᵥ (c • w) = 0) : (u ×₃ v) ⬝ᵥ w = 0 := by
+  simpa [LinearMap.map_smul, LinearMap.smul_apply, smul_dotProduct, dotProduct_smul,
+    ha, hb, hc] using h
+
 /-- If every pair of points has a joining line, injectivity forces every
 unspecified point-line pair to be nonincident. -/
 theorem embedding_gives_incidence {P L : Type*} {I : P → L → Prop}
@@ -166,8 +183,14 @@ theorem exists_vector_nonorthogonal [Infinite K] {ι : Type*} [Fintype ι]
   rw [← value]
   exact avoid i
 
-private theorem axes {F P L : Type*} [Infinite F] [Fintype P] [Fintype L]
+/-- Every family of nonzero polynomials indexed by `ι` has a common non-root
+in the range of the parameter map. -/
+def PolynomialAvoidance {F : Type*} (parameter : F ↪ K) (ι : Type*) : Prop :=
+  ∀ f : ι → K[X], (∀ i, f i ≠ 0) → ∃ t : F, ∀ i, (f i).eval (parameter t) ≠ 0
+
+private theorem axes {F P L : Type*}
     (parameter : F ↪ K) (point : P → VecOver K) (normal : L → VecOver K)
+    (avoidance : PolynomialAvoidance parameter ((P ⊕ L) ⊕ Bool))
     (point_ne : ∀ p, point p ≠ 0) (normal_ne : ∀ l, normal l ≠ 0) :
     ∃ t : F, let u := firstDirection (parameter t)
       let v := secondDirection (parameter t)
@@ -190,7 +213,7 @@ private theorem axes {F P L : Type*} [Infinite F] [Fintype P] [Fintype L]
     · intro eq
       have coeff := congrArg (fun p : K[X] => p.coeff 8) eq
       norm_num [f, normV, coeff_add, coeff_X_pow, coeff_one, coeff_C_mul_X_pow] at coeff
-  obtain ⟨sample, avoid⟩ := simultaneous_nonroots parameter f nonzero
+  obtain ⟨sample, avoid⟩ := avoidance f nonzero
   let t := parameter sample
   refine ⟨sample, ?_, ?_, ?_, ?_, ?_⟩
   · have value : (f (.inr false)).eval t = firstDirection t ⬝ᵥ firstDirection t := by
@@ -328,17 +351,19 @@ private theorem mapCoords_shear (σ : K ≃+* K) (u v x : VecOver K) (s : K) :
   funext i
   simp [shear, mapCoords, Pi.smul_apply, dotProduct, Fin.sum_univ_three]
 
-/-- If the involution fixes an infinite set of scalar parameters, a dual
-shear realizes the exact incidence pattern using the associated pairing. -/
-theorem incidence_gives_faithful_pairing {F P L : Type*} [Infinite F] [Fintype P] [Fintype L]
+/-- A dual shear realizes the exact incidence pattern whenever both families
+of exceptional parameters can be avoided. -/
+theorem incidence_gives_faithful_pairing_of_avoidance {F P L : Type*}
     (σ : K ≃+* K) (involutive : Function.Involutive σ)
     (parameter : F ↪ K) (fixed : ∀ t, σ (parameter t) = parameter t)
+    (avoid_axes : PolynomialAvoidance parameter ((P ⊕ L) ⊕ Bool))
+    (avoid_shear : PolynomialAvoidance parameter ((P × P) ⊕ ((L × L) ⊕ (P × L))))
     {I : P → L → Prop} {point : P → VecOver K} {normal : L → VecOver K}
     (realization : IsIncidenceRealization I point normal) :
     ∃ w : P ⊕ L → VecOver K, (∀ a, w a ≠ 0) ∧ RayInjective w ∧
       ∀ a b, mapCoords σ (w a) ⬝ᵥ w b = 0 ↔ (incidenceGraph I).Adj a b := by
   obtain ⟨sample, uu, vv, uv, point_projection, normal_projection⟩ :=
-    axes parameter point normal realization.point_nonzero realization.normal_nonzero
+    axes parameter point normal avoid_axes realization.point_nonzero realization.normal_nonzero
   let u := firstDirection (parameter sample)
   let v := secondDirection (parameter sample)
   change u ⬝ᵥ v = 0 at uv
@@ -377,7 +402,7 @@ theorem incidence_gives_faithful_pairing {F P L : Type*} [Infinite F] [Fintype P
     · exact quadratic_ne_zero
         (mul_ne_zero (mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr (point_projection p))
           (projected_normal l)) uu) vv)
-  obtain ⟨sample', avoid⟩ := simultaneous_nonroots parameter checks nonzero
+  obtain ⟨sample', avoid⟩ := avoid_shear checks nonzero
   let t := parameter sample'
   let p' := fun p => shear u v t (point p)
   let l' := fun l => shear (-v) u t (normal l)
@@ -428,6 +453,18 @@ theorem incidence_gives_faithful_pairing {F P L : Type*} [Infinite F] [Fintype P
       rw [cross_mapCoords, ne_eq, mapCoords_eq_zero]
       exact shear_distinct u_neg_v t (realization.normal_nonzero l)
         (realization.normal_distinct l m (fun h => different (congrArg Sum.inr h)))
+
+/-- If the involution fixes an infinite set of scalar parameters, a dual
+shear realizes a finite exact incidence pattern using the associated pairing. -/
+theorem incidence_gives_faithful_pairing {F P L : Type*} [Infinite F] [Fintype P] [Fintype L]
+    (σ : K ≃+* K) (involutive : Function.Involutive σ)
+    (parameter : F ↪ K) (fixed : ∀ t, σ (parameter t) = parameter t)
+    {I : P → L → Prop} {point : P → VecOver K} {normal : L → VecOver K}
+    (realization : IsIncidenceRealization I point normal) :
+    ∃ w : P ⊕ L → VecOver K, (∀ a, w a ≠ 0) ∧ RayInjective w ∧
+      ∀ a b, mapCoords σ (w a) ⬝ᵥ w b = 0 ↔ (incidenceGraph I).Adj a b :=
+  incidence_gives_faithful_pairing_of_avoidance σ involutive parameter fixed
+    (simultaneous_nonroots parameter) (simultaneous_nonroots parameter) realization
 
 /-- A common projective coordinate change makes the two sets of rays disjoint,
 and removes all orthogonal pairs within each set without altering incidences. -/

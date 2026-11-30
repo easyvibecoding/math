@@ -1,0 +1,467 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{\texorpdfstring{Countable Orthogonal Realizability\\in Three Dimensions}{Countable Orthogonal Realizability in Three Dimensions}}
+\newcommand{\PaperShortTitle}{Countable orthogonal realizability}
+\newcommand{\PaperDate}{November 30, 2026}
+\input{../paper-style.tex}
+\usetikzlibrary{positioning}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\adj}{\sim}
+\newcommand{\fv}{\mathcal O}
+\newcommand{\Lean}{Lean~4}
+
+\begin{document}
+\paperheading
+\begin{papersummary}
+We transform a tree of finite natural-number sequences into a countable,
+connected bipartite graph with no four-cycles. Every finite induced subgraph has
+a faithful orthogonal realization by distinct real projective directions in
+dimension three. The whole graph has a realization precisely when the tree has
+an infinite branch. The reduction is uniform on computable presentations and
+gives \(\Sigma^1_1\)-completeness, including under the promise of finite
+realizability. The branch space is a continuous retract of the space of faithful
+realizations. For computable trees, the construction and branch recovery also
+preserve computability relative to any oracle. A \Lean{} development verifies
+the projective incidence correspondence, the tree encoding by signs, and a
+countable failure of compactness.
+\end{papersummary}
+
+\section{The countable problem}
+
+An orthogonal realization of a simple graph \(G=(V,E)\) assigns a
+nonzero vector \(w_v\in\R^3\) to each vertex, with distinct one-dimensional
+linear subspaces \([w_v]\), and with \(w_v^\top w_u=0\) whenever \(vu\in E\).
+A faithful realization additionally requires that orthogonality implies adjacency.
+The projective realization space \(\fv(G)\) carries the subspace topology from
+\((\R\mathrm{P}^2)^V\). We use \(\fv_{\rm f}(G)\) for its faithful subspace.
+
+Finite orthogonal realizability is related to finite existential real feasibility
+\cite{orthogonal,kim}. In the countable setting a presentation is a graph on
+\(\N\), with computable adjacency when a program for this relation is supplied.
+The space of countable labeled graphs has the product topology on adjacency bits.
+A rooted tree \(T\subseteq\N^{<\N}\) contains the empty word and is closed under
+prefixes. Its branch space is
+\(
+[T]=\{\beta\in\N^\N: \beta|_n\in T \text{ for all }n\}.
+\)
+
+\begin{theorem}\label{thm:main}
+Uniformly from a rooted tree \(T\), one can obtain a connected countable bipartite
+graph \(G_T\) with no four-cycles such that every finite induced subgraph has
+a faithful real orthogonal realization in dimension three, and
+\[
+[T]\ne\varnothing
+\quad\Longleftrightarrow\quad
+\fv(G_T)\ne\varnothing
+\quad\Longleftrightarrow\quad
+\fv_{\rm f}(G_T)\ne\varnothing .
+\]
+There are continuous maps from \(\fv(G_T)\) to \([T]\) and from
+\([T]\) to \(\fv_{\rm f}(G_T)\) whose composite on \([T]\) is the identity.
+For computable \(T\), both maps admit algorithms on names of their inputs.
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=4mm and 4mm,
+  stage/.style={draw=teal!65,fill=softteal,rounded corners=2pt,
+    text width=31mm,minimum height=15mm,align=center,font=\small},
+  arr/.style={-{Latex[length=2mm]},draw=teal!90,thick}]
+\node[stage] (tree) {Tree\\forbidden prefixes};
+\node[stage,right=of tree] (field) {Field\\positive squares};
+\node[stage,right=of field] (plane) {Projective plane\\point--line incidence};
+\node[stage,right=of plane] (graph) {Orthogonal graph\\distinct directions};
+\draw[arr] (tree) -- (field);
+\draw[arr] (field) -- (plane);
+\draw[arr] (plane) -- (graph);
+\draw[arr,dashed] (graph.south) -- ++(0,-6mm) -| (tree.south);
+\node[fill=white,text=teal,font=\small] at ($(tree.south)!0.5!(graph.south)+(0,-6mm)$)
+  {Read the branch from the integer parts of recovered coordinates};
+\end{tikzpicture}
+\caption{The reduction and the information carried by any global realization.}
+\end{figure}
+
+\begin{theorem}\label{thm:complexity}
+Real orthogonal realizability and faithful real orthogonal realizability in
+dimension three are \(\Sigma^1_1\)-complete on indices of computable graphs under
+computable many-one reductions. The lower bound holds with the promise in
+Theorem~\ref{thm:main}. On the space of adjacency codes, the corresponding sets
+are analytic-complete under continuous reductions from Baire space.
+\end{theorem}
+
+\section{Recovering a field from orthogonality}
+
+For a field \(K\), let \(G(K)\) have a point vertex for each point of
+\(\PG(2,K)\) and a line vertex for each line. Edges join incident pairs.
+Use column vectors for points and for line normals. Each copy of the projective
+plane has normal forms \((x,y,1),(x,1,0),(1,0,0)\).
+Two distinct points have one joining line, so the graph has no four-cycle.
+Each line contains at least two points. Any two points can be joined
+by a two-edge walk, and each line lies on a walk from a point. Thus the graph
+is connected and bipartite. It is countable for countable \(K\).
+
+\begin{proposition}\label{prop:plane}
+For countable \(K\), the following conditions are equivalent.
+\begin{enumerate}
+\item \(G(K)\) has an orthogonal realization in \(\R^3\).
+\item There is a unital field embedding \(K\hookrightarrow\R\).
+\item \(G(K)\) has a faithful orthogonal realization in \(\R^3\).
+\end{enumerate}
+The implication from a realization to a field embedding also holds for
+arbitrary source and target fields with the standard bilinear dot product.
+\end{proposition}
+
+\begin{proof}
+Let \(u_p,v_\ell\) be the realized point and line vectors. Edges force
+\(u_p^\top v_\ell=0\) for incident pairs. Suppose the same equation holds for
+a nonincident pair \((p,\ell)\). Take a point \(q\) on \(\ell\) and let
+\(m\) be the joining line of \(p,q\). Both normals \(v_m,v_\ell\) are orthogonal
+to the independent vectors \(u_p,u_q\). Their common perpendicular space has
+dimension one, contradicting distinctness of the rays for \(m\) and \(\ell\).
+Thus point--line incidence is exact.
+
+The affine chart below recovers the field directly. Write \(E=[1:0:0]\),
+\(N=[0:1:0]\), \(O=[0:0:1]\), and \(D_0=[1:1:1]\).
+Let \(n_i\) be the realized normal of the line with equation
+\(x_i=0\), for \(i=1,2,3\). Compute coordinates
+\[
+c_i(p)=\frac{u_p^\top n_i}{u_{D_0}^\top n_i}.
+\]
+The denominators are nonzero by exact incidence. Each of \(E,N,O\) has
+exactly one nonzero coordinate in this chart, at a different position.
+Consequently the transformation is invertible and sends \(D_0\) to
+\([1:1:1]\). Every affine point has \(c_3(p)\ne0\).
+Collinearity of three points is preserved because their realized vectors
+lie in the kernel of the realized normal of the joining line.
+Vertical and horizontal lines through \(N,E\) force the image of an affine
+point \((x,y)\) to have affine coordinates \((f(x),g(y))\). The line through
+\(O,D_0\) then gives \(f=g\) and preserves the direction \([1:1:0]\).
+The frame gives \(f(0)=0\) and \(f(1)=1\). The collinear triples in the table
+prove the two field operations.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Line & Three points in the source & Equation in the image \\
+\midrule
+\(X-Y=x\) & \([1:1:0],\ (x,0),\ (x+y,y)\) & \(f(x+y)-f(y)=f(x)\) \\
+\(X=xY\) & \((0,0),\ (x,1),\ (xy,y)\) & \(f(xy)=f(x)f(y)\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+This unital field homomorphism is injective.
+
+Conversely a field embedding sends the normalized coordinates into \(\R\),
+preserving exact incidences and distinct rays within each of the two parts.
+Write \(p\) and \(\ell\) for the resulting real coordinate representatives.
+For an invertible real matrix \(A\), the assignments \(p\mapsto Ap\) and
+\(\ell\mapsto A^{-\top}\ell\) preserve every point--line dot product.
+With \(S=A^\top A\) positive definite, the choices to avoid are
+\[
+p^\top S q=0,\qquad
+\ell^\top S^{-1}m=0,\qquad
+(Sp)\times\ell=0
+\]
+for distinct points \(p,q\), distinct lines \(\ell,m\), and every mixed pair.
+Each forbidden set is closed with empty interior in the open cone of symmetric
+positive definite matrices. For fixed \(p\ne0\), the map \(S\mapsto Sp\)
+from symmetric matrices onto \(\R^3\) is surjective. Indeed, for any \(y\),
+\(S=(yp^\top+py^\top)/(p^\top p)-(y^\top p)pp^\top/(p^\top p)^2\)
+sends \(p\) to \(y\). This proves the assertion for the first and third
+conditions, using that a proper linear subspace has empty interior.
+Inversion of positive definite matrices proves it for the second condition.
+The cone is a Baire space, so one \(S\) avoids the countably many sets.
+Take a Cholesky factor \(A\) with \(S=A^\top A\).
+\end{proof}
+
+The chart is an explicit use of projective coordinatization
+\cite{havlicek}. The countable avoidance argument also works for finite
+point and line sets with exact mixed incidences, even if their source
+field fails to embed in \(\R\) as a whole.
+
+\section{Encoding a tree in a countable field}
+
+Use independent indeterminates \(X_i\) for \(i\in\N\), and \(U_\sigma\)
+and \(Z_{\sigma,i}\) for each nonempty word \(\sigma\) and \(i<|\sigma|\).
+Let \(F\) be the rational function field over \(\Q\) on these variables.
+For each forbidden word \(\sigma\notin T\), define
+\[
+B_\sigma=(U_\sigma^2+1)
+  \sum_{i<|\sigma|} Z_{\sigma,i}^{\,2}
+    (X_i-\sigma_i)(X_i-\sigma_i-1).
+\]
+Let \(K_T\) be the multiquadratic extension of \(F\) obtained by adjoining
+\(\sqrt{X_i}\) for every \(i\) and \(\sqrt{B_\sigma}\) for each
+forbidden \(\sigma\).
+
+\begin{lemma}\label{lem:classes}
+The radicands have independent classes in \(F^\times/(F^\times)^2\).
+Consequently \(K_T\) is computably presented relative to membership in \(T\).
+\end{lemma}
+\begin{proof}
+The factor \(U_\sigma^2+1\) is prime in the polynomial ring. The quotient
+by this factor is a polynomial ring over \(\Q(\sqrt{-1})\).
+It occurs to odd valuation in \(B_\sigma\) and to zero valuation in every
+other radicand. In any product of a finite set of radicands that is a square,
+this excludes every \(B_\sigma\). Valuations at \(X_i\) then exclude every
+remaining radicand. Each argument occurs in a polynomial ring in finitely many
+of the variables.
+
+For a finite set of independent square classes \(b_1,\ldots,b_s\),
+the monomials \(r_J=\prod_{j\in J}\sqrt{b_j}\) form a basis indexed by
+subsets of \(\{1,\ldots,s\}\). For the induction step the previous roots
+have independent sign automorphisms. If \(\sqrt{b_s}\) were in the previous
+field, each sign automorphism would send it to itself or its negative. In the
+root-monomial basis each common eigenspace is one-dimensional, so \(b_s\)
+would have the class of a product of the previous radicands.
+Each finite subextension thus has this basis, with multiplication
+\(
+r_Jr_L=\bigl(\prod_{j\in J\cap L}b_j\bigr)r_{J\triangle L}.
+\)
+
+Store an element as a finite sum of these basis monomials with rational
+function coefficients. Arithmetic and equality for the coefficients follow
+from polynomial arithmetic and cross multiplication. To invert a nonzero
+element, solve the linear system for its multiplication matrix in the
+finite subextension containing its support. This gives all field operations
+uniformly. Expression validity asks membership in \(T\) for only the finitely
+many indexed radicals in the expression. Enumerating valid expressions while
+discarding duplicates gives a presentation on \(\N\). The field is infinite
+because it contains \(\Q\).
+\end{proof}
+
+\begin{lemma}\label{lem:branches}
+\(K_T\) embeds in \(\R\) if and only if \(T\) has an infinite branch.
+Every finite set of elements of \(K_T\) is contained in a subfield admitting a
+real embedding.
+\end{lemma}
+\begin{proof}
+Under any field embedding, each \(X_i\) becomes a positive noninteger.
+It is a nonzero square and is transcendental over \(\Q\).
+Set \(\beta_i=\lfloor X_i\rfloor\) in the image. If
+\(\sigma=\beta|_n\notin T\), all \(n\) products
+\((X_i-\sigma_i)(X_i-\sigma_i-1)\) are strictly negative. Every coefficient
+\(Z_{\sigma,i}^2\) is positive. The displayed formula then gives
+\(B_\sigma<0\), which contradicts its being a square.
+
+Given a branch \(\beta\), first put the images of \(X_i\) in
+\((\beta_i+1/4,\beta_i+3/4)\). For any forbidden \(\sigma\), choose
+an index with \(\sigma_i\ne\beta_i\). At that index the product is uniformly
+positive on the closed interval with those endpoints. Bound the other
+products in absolute value on their intervals and take their \(Z\)-values
+in \((0,1)\). Take the chosen \(Z\)-value in an interval \((M,M+1)\) with
+\(M\) a sufficiently large integer. The sum is then strictly positive
+throughout the resulting box. The \(Z\)-variables for different words are
+independent, so all boxes coexist. Put unrestricted variables in \((0,1)\).
+The resulting countable product of open intervals contains a point whose
+coordinates are algebraically independent over \(\Q\). Each nonzero
+rational polynomial involves finitely many variables and its zero set in
+the product is closed with empty interior. There are countably many such
+polynomials and the countable product is a Baire space.
+Evaluate \(F\) at this tuple and take the positive real square roots.
+The monomial basis of Lemma~\ref{lem:classes} and its multiplication law
+give a unital extension of the evaluation to \(K_T\), hence a field embedding.
+
+For a finite set of elements only finitely many variables and radicals
+are needed. Include all variables occurring in their radicands.
+Choose a nonnegative integer for the first interval index larger than
+the first entry of each forbidden word whose radical is needed.
+All those words now have a positive product in coordinate zero.
+Choose the remaining interval indices arbitrarily and apply the same
+argument for these finitely many constraints and variables.
+\end{proof}
+
+The graph \(G_T=G(K_T)\) satisfies the structural hypotheses.
+By Lemma~\ref{lem:branches}, all coefficients of any finite set of its
+points and lines belong to a real-embeddable subfield. The field map
+preserves mixed incidences and within-part distinctness. The final
+paragraph of the proof of Proposition~\ref{prop:plane} yields faithful
+orthogonality on the induced subgraph. The full-graph equivalence in
+Theorem~\ref{thm:main} follows from that proposition and the first claim of
+Lemma~\ref{lem:branches}.
+
+\section{Continuity and computation}
+
+\paragraph{Realizations determine branches.}
+Using the fixed chart of Proposition~\ref{prop:plane}, read \(f(X_i)\)
+from the label for \([X_i:0:1]\). The ratio \(c_1/c_3\) is independent of
+representative choices and is continuous where the denominators are nonzero.
+For the embedding recovered here \(f(X_i)\) is never an integer, so its floor
+is continuous as a map to the discrete space \(\N\).
+The product of these coordinates gives a continuous map \(\fv(G_T)\to[T]\).
+For a computable presentation, each coordinate approximation uses field
+arithmetic in finitely many named reals. Search for bounding consecutive
+integers with both inequalities certified to compute the floor.
+
+\paragraph{Branches determine a choice of faithful realization.}
+The boxes in Lemma~\ref{lem:branches} can be chosen uniformly by reading
+finitely many entries of \(\beta\) for each variable. To select an algebraically
+independent tuple inside them, enumerate the variables and the nonzero rational
+polynomials. At stage \(s\), include the first \(s\) variables and the variables
+needed for the stage's polynomial. Keep rational closed subintervals strictly
+inside the previous intervals or the initial boxes, with lengths below
+\(2^{-s}\), and with the polynomial bounded away from zero on their product.
+Search rational centers followed by rational subintervals using interval
+arithmetic. The search terminates because a nonzero polynomial has zero set
+with empty interior. The resulting coordinates are continuous functions of
+the branch and computable relative to it. Positive square roots and the
+field operations then give names for the point and line representatives.
+
+Choose \(S\) by the same nested-box procedure in the six coordinates of
+a symmetric matrix, beginning inside an open rational box of positive
+definite matrices. Each of the countably many conditions in the proof of
+Proposition~\ref{prop:plane} is open dense. At a rational center, a nonzero
+dot product or a nonzero cross-product coordinate can be certified by
+interval arithmetic in the already selected real coordinates. Search for
+a center and a subbox on which this certificate holds. Inversion and the
+Cholesky factor are continuous and computable on positive definite matrices.
+Fixing the search order gives a uniform procedure, and each completed stage
+uses finitely many branch entries. Thus the selected projective coordinates
+vary continuously. Their recovered branch is the input \(\beta\), since the
+original field evaluation sends \(X_i\) to the interval indexed by \(\beta_i\).
+The chart recovers that evaluation after the dual change of coordinates:
+every quotient defining \(c_i\) is unchanged by that change.
+This proves the retraction and the final statement of
+Theorem~\ref{thm:main}.
+
+In particular, for any oracle \(B\) and computable \(T\), a sequence of
+realization coordinates computable in \(B\) exists exactly when \([T]\) has
+a member computable in \(B\). Coordinates here need only fast rational names.
+A projective name in a computable chart can equivalently be converted into
+such a representative.
+
+\begin{proposition}\label{prop:noncomputable}
+There is a computable graph satisfying the promise of Theorem~\ref{thm:main}
+that has a faithful realization but has no uniformly computable sequence of
+realization coordinates.
+\end{proposition}
+\begin{proof}
+Fix an enumeration of programs with natural-number inputs and outputs.
+Take the tree of finite binary words \(w\) satisfying the following rule.
+For each \(i<|w|\), if program \(i\) on input \(i\) halts within \(|w|\) steps
+with a bit \(b\), require \(w_i=1-b\). Checking membership takes a finite
+simulation and shortening a word weakens the tests. An infinite branch is
+obtained by taking the complementary bit when that program eventually gives
+a bit and using zero otherwise. A program computing a branch would give the
+opposite of its own output at its index, so the tree has no computable branch.
+Apply the oracle equivalence with no oracle.
+\end{proof}
+
+\paragraph{Completeness.}
+Adjacency in \(G(K_T)\) is a test of one field dot product.
+Enumerate the two copies of the normalized projective coordinates and
+discard duplicates by the field equality test. Computing a labeled edge
+of \(G_T\) takes finitely many membership queries to \(T\). This gives both
+a uniform program transformation for computable inputs and a continuous
+map on the spaces of tree and graph codes.
+
+The ill-founded rooted trees on \(\N^{<\N}\) are an analytic-complete set.
+On computable indices the corresponding effective completeness follows from
+the \(\Sigma^1_1\) normal form \cite{kleene}. For a recursive predicate
+\(R(e,\sigma)\), a membership test of the form
+\(\exists f\in\N^\N\,\forall n\, R(e,f|_n)\) is the existence of a branch
+through the tree of words all of whose applicable prefixes satisfy \(R\).
+For the continuous lower bound, write an analytic subset of \(\N^\N\) as
+the projection of a closed set \(C\subseteq\N^\N\times\N^\N\). For each
+input \(x\), include a nonempty word \(\sigma\) in \(T_x\) just when
+\(C\) meets the cylinder \([x|_{|\sigma|}]\times[\sigma]\), and include
+the root. This depends on a finite prefix of \(x\). By closedness, the
+branches of \(T_x\) are exactly the \(y\) with \((x,y)\in C\).
+For the upper bound on graph realizability,
+existentially quantify a single sequence coding fast rational names of
+all three coordinates at all vertices. Validity of those names, nonzeroness,
+nonzero cross products, and the required dot products are arithmetical
+conditions. This also holds with the extra nonedge conditions for faithfulness
+and with the totality condition for a graph program on computable indices.
+In the graph-code space the same conditions give a Borel relation whose
+projection is analytic. This proves Theorem~\ref{thm:complexity}.
+
+\section{A compactness counterexample and proof artifacts}
+
+An explicit smaller field for a counterexample is
+\[
+K_* = \Q(t)\bigl(\sqrt{t-n}:n\in\N\bigr).
+\]
+The classes of \(t-n\) are independent by valuations at the distinct linear
+factors. Every finite set of coordinates belongs to a finite radical
+extension of \(\Q(t)\) that embeds in \(\R\) by sending \(t\) to a sufficiently
+large transcendental. An embedding of \(K_*\) into \(\R\) would force the
+image of \(t\) to lie above every natural number. The graph \(G(K_*)\) therefore
+has faithful realizations on every finite induced subgraph and no global
+orthogonal realization by distinct directions. Equivalently, one may use
+\(G_T\) for the tree containing just the empty word.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=14mm,y=5mm,font=\small]
+\draw[gray] (-0.2,0) -- (7.8,0);
+\foreach \k in {0,1,2,3,4} {
+  \draw[gray] (\k,0.16) -- (\k,-0.16) node[below,text=ink] {\(\k\)};
+}
+\foreach \k/\h in {0/3.5,1/2.5,2/1.5,3/0.5} {
+  \draw[thick,teal,-{Latex[length=2mm]}] (\k,\h) -- (7.8,\h);
+  \fill[teal] (\k,\h) circle (1.2pt);
+  \node[left,text=ink] at (\k,\h) {\(t\ge\k\)};
+}
+\node[below,text=ink] at (7.7,0) {\(t\)};
+\end{tikzpicture}
+\caption{Finite groups of square thresholds admit a real value beyond
+their rightmost endpoint. The infinite group has empty intersection.}
+\end{figure}
+
+\begin{theorem}\label{thm:noncompact}
+There exists a countable connected bipartite graph with no four-cycles whose
+finite induced subgraphs all have faithful real orthogonal realizations in
+dimension three and whose full graph has no orthogonal realization by
+distinct real projective directions.
+\end{theorem}
+
+If repeated directions are permitted and only edge orthogonality is imposed,
+finite realizability implies global realizability by compactness of the product
+of unit spheres. Each edge defines a closed condition. Pairwise distinctness
+of directions is open and can be lost in a limit of placements.
+In the counterexample, each finite group of constraints can use a different
+value of \(t\).
+
+The \Lean{} development verifies Proposition~\ref{prop:plane},
+Theorem~\ref{thm:noncompact}, and the equivalence between an infinite
+branch and a solution of the real sign system of Lemma~\ref{lem:branches}.
+For the compactness counterexample it uses a countable subfield of the
+hyperreal field generated by an infinite element and its square thresholds,
+and checks finite realizations by choosing a common sequence index.
+The manuscript proves the explicit computable field construction, the
+uniform tree reduction, the retraction, and the analytic classification.
+The companion Python script checks
+finite rational instances of the sign encoding and its threshold example.
+\artifact{countable-orthogonality}.
+
+\paragraph{Related scope.}
+Finite rank-three matroid realizability uses projective incidence to encode
+real feasibility \cite{kim}. The countable construction here uses integer parts
+and effective field arithmetic to encode paths with no fixed bound on branching.
+Calvert studies the isomorphism problem for computable fields \cite{calvert}.
+The decision problem considered here asks whether one presented field embeds
+into the fixed real field, or whether one graph has a real orthogonal
+realization. The incidence graphs used in the retraction have infinite degree.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{calvert} W. Calvert. The isomorphism problem for classes of computable
+fields. \emph{Archive for Mathematical Logic}, 43, 327--336, 2004.
+\href{https://arxiv.org/abs/math/0212190}{arXiv:math/0212190}.
+\bibitem{havlicek} H. Havlicek. Weak linear mappings---a survey.
+\href{https://www.geometrie.tuwien.ac.at/havlicek/pub/weaklinear.pdf}{Author's manuscript}.
+\bibitem{orthogonal} C. C. Hsu and GPT-6.2 Sol.
+Three-dimensional orthogonal embeddability is \(\exists\R\)-complete.
+Preprint, 2026. \href{https://doi.org/10.5281/zenodo.24682369}{Zenodo}.
+\bibitem{kim} E. J. Kim, A. de Mesmay, and T. Miltzow.
+Representing matroids over the reals is \(\exists\R\)-complete.
+\emph{Discrete Mathematics \& Theoretical Computer Science}, 26(2), 2024.
+\href{https://doi.org/10.46298/dmtcs.10810}{doi:10.46298/dmtcs.10810}.
+\bibitem{kleene} S. C. Kleene. Arithmetical predicates and function quantifiers.
+\emph{Transactions of the American Mathematical Society}, 79, 312--340, 1955.
+\href{https://doi.org/10.1090/S0002-9947-1955-0070594-4}{doi:10.1090/S0002-9947-1955-0070594-4}.
+\end{thebibliography}
+\end{document}

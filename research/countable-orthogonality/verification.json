@@ -1,0 +1,33 @@
+{
+  "arithmetic": "fractions.Fraction",
+  "words": {
+    "matched_prefixes": 84,
+    "nonmatching_prefixes": 4284,
+    "negative_weight_cases": 1884,
+    "largest_positive_witness_weight": 1
+  },
+  "small_positive_terms": {
+    "offset_denominator_powers_of_two": [
+      4,
+      8,
+      16,
+      24
+    ],
+    "witness_weights": [
+      4,
+      16,
+      256,
+      4096
+    ]
+  },
+  "finite_thresholds": {
+    "cutoffs": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "positive_thresholds_checked": 346
+  }
+}
