@@ -34,3 +34,7 @@ Lean checks both graph reductions, their representation equivalences, the stated
 lake build MatroidOrthogonality OrthogonalConventions SparseEditHardness HardnessFeasibility
 lake env lean -DwarningAsError=true research/ProofAudit.lean
 ```
+
+## Zenodo DOI
+
+- Three-Dimensional Orthogonal Embeddability Is ∃ℝ-Complete · [10.5281/zenodo.24682369](https://doi.org/10.5281/zenodo.24682369)

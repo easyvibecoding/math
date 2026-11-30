@@ -135,3 +135,9 @@ xelatex -halt-on-error -output-directory=paper/build paper/sudoku-girth.tex
 python3 -B -m research.verify_three_candidates
 python3 -B -m research.verify_local_consistency
 ```
+
+## Zenodo DOI
+
+- Exact Sudoku Counting by Candidate Excess · [10.5281/zenodo.24682652](https://doi.org/10.5281/zenodo.24682652)
+- Globally Supported Candidates in High-Girth Sudoku · [10.5281/zenodo.24682668](https://doi.org/10.5281/zenodo.24682668)
+- A Girth Threshold for Another-Solution Sudoku · [10.5281/zenodo.24682676](https://doi.org/10.5281/zenodo.24682676)

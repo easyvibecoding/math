@@ -301,3 +301,15 @@ python lamg_benchmark.py --data-dir data --library "$review_library" \
 ```
 
 To rebuild the figures and tables from the archived results, run `python report_assets.py` and `python review_assets.py`, then run `xelatex note.tex` twice.
+
+## Zenodo DOI
+
+- Optimal Approximate Realizations under Sparse Edits · [10.5281/zenodo.24682499](https://doi.org/10.5281/zenodo.24682499)
+- Exact Conductance Scenarios in Branching Network Patches · [10.5281/zenodo.24682510](https://doi.org/10.5281/zenodo.24682510)
+- Fast Exact Conductance Scenarios on Corridors · [10.5281/zenodo.24682518](https://doi.org/10.5281/zenodo.24682518)
+- Exact Affine Realizations under Sparse Interventions · [10.5281/zenodo.24682532](https://doi.org/10.5281/zenodo.24682532)
+- Hybrid Voltage Solves with Conductance References · [10.5281/zenodo.24682552](https://doi.org/10.5281/zenodo.24682552)
+- Selected Laplacian Solves on Long Graph Paths · [10.5281/zenodo.24682560](https://doi.org/10.5281/zenodo.24682560)
+- Exact Conductance Sweeps and Affine State Size · [10.5281/zenodo.24682574](https://doi.org/10.5281/zenodo.24682574)
+- Affine Realizations under Sparse Conductance Edits · [10.5281/zenodo.24682382](https://doi.org/10.5281/zenodo.24682382)
+- Complexity of Minimum-Dimensional Sparse Realizations · [10.5281/zenodo.24682594](https://doi.org/10.5281/zenodo.24682594)

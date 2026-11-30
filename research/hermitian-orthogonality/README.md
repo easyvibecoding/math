@@ -30,3 +30,7 @@ The search command builds a finite integer menu, checks exact-one satisfiability
 python3 -B research/hermitian-orthogonality/verify_contexts.py --search 5
 python3 -B research/hermitian-orthogonality/verify_contexts.py --witness
 ~~~
+
+## Zenodo DOI
+
+- Hermitian Orthogonality in Dimension Three and Certified Qutrit Measurement Menus · [10.5281/zenodo.24682352](https://doi.org/10.5281/zenodo.24682352)

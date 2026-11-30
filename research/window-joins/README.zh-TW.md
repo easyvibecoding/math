@@ -60,3 +60,7 @@ python3.12 -B benchmark.py --binary "$join_build/join" --zip "$join_build/divvy-
 python3.12 -B benchmark.py --binary "$join_build/join" --zip "$join_build/divvy-202409.zip" \
   --work-dir "$join_build/work" --duckdb --scenarios shared_cutoffs --queries 2048 --seed 18891
 ```
+
+## Zenodo DOI
+
+- An Exact Cutoff Index for Windowed Equijoin Counts · [10.5281/zenodo.24682685](https://doi.org/10.5281/zenodo.24682685)

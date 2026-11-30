@@ -62,3 +62,7 @@ done
 ```
 
 將種子 `5719` 改為 `8713` 可重跑第二組端點與道路變更。
+
+## Zenodo DOI
+
+- Exact Road Routing Under Sparse Closures and Tolls · [10.5281/zenodo.24682646](https://doi.org/10.5281/zenodo.24682646)

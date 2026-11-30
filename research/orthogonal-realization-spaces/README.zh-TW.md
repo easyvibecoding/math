@@ -25,3 +25,7 @@ python3 -B research/orthogonal-realization-spaces/verify_quadratic_field.py |
     diff -u research/orthogonal-realization-spaces/quadratic-field-graph.json -
 bash scripts/build-papers.sh /tmp/math-papers
 ~~~
+
+## Zenodo DOI
+
+- Orthogonal Realization Spaces and the Cubic Grid Conjecture · [10.5281/zenodo.24682260](https://doi.org/10.5281/zenodo.24682260)

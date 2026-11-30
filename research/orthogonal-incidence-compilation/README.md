@@ -34,3 +34,7 @@ The compiler accepts `{"points":["A","B"],"lines":{"x":["A"],"y":["B"]}}`. Each 
 ```sh
 python3 -B research/orthogonal-incidence-compilation/compile_incidence.py incidences.json
 ```
+
+## Zenodo DOI
+
+- Sharing Nonincidence Guards in Orthogonal Realizations · [10.5281/zenodo.24682146](https://doi.org/10.5281/zenodo.24682146)

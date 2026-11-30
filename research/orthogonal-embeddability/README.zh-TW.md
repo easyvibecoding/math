@@ -34,3 +34,7 @@ Lean 核對兩套建圖與雙向等價、擬陣歸約的圖形限制，以及兩
 lake build MatroidOrthogonality OrthogonalConventions SparseEditHardness HardnessFeasibility
 lake env lean -DwarningAsError=true research/ProofAudit.lean
 ```
+
+## Zenodo DOI
+
+- Three-Dimensional Orthogonal Embeddability Is ∃ℝ-Complete · [10.5281/zenodo.24682369](https://doi.org/10.5281/zenodo.24682369)

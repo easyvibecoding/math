@@ -30,3 +30,7 @@ bash scripts/build-papers.sh /tmp/math-papers
 ```
 
 NP 證書也出現在[原稀疏實現論文](../path-solve/sparse-realization-complexity.pdf)，驗證器程式見 [rational_planar_gram.py](../path-solve/rational_planar_gram.py)。
+
+## Zenodo DOI
+
+- Rank-Two PSD Completion over Rational Data Is NP-Complete · [10.5281/zenodo.24682208](https://doi.org/10.5281/zenodo.24682208)

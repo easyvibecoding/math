@@ -68,3 +68,9 @@ python3 -B research/neural-circuits/verify_neural_interventions.py \
 完整模型實驗可在 Ubuntu 24.04、WSL 2 或 Apple Silicon macOS 的 Python 3.12 重跑。公開權重約 642 MB。已發布的數據使用 arm64 macOS 的 CPU、PyTorch 2.7.1、四個執行緒，每批四筆。重跑後可將每個讀值及強度的 `summary` 和記錄數據對照，浮點尾數可能隨平台而異。[下載與執行指令](README.md#reproduce) · [原任務 token 的測量資料](quote-closing-results.json) · [裸引號測量資料](quote-results.json)
 
 延伸研究的 Lean 4 核驗涵蓋矩陣遞迴重建、四階項不可由三階量測看見、矩陣擾動等式、有限配對近似的三階餘項，以及硬遮罩跳變反例。自適應測量下界、誤差上界及統計保證由手稿證明。完整實驗與驗證可按英文重跑指令執行。[共享權重研究的重現指令](README.md#reproduce-the-shared-weight-study)
+
+## Zenodo DOI
+
+- Pairwise Recovery of Joint Edits in Feedforward Circuits · [10.5281/zenodo.24682432](https://doi.org/10.5281/zenodo.24682432)
+- Joint Weight Edits with Shared Parameters: Exact Recovery and Nonlinear Error · [10.5281/zenodo.24682444](https://doi.org/10.5281/zenodo.24682444)
+- Learning Silent Edits with Bounded-Support Queries · [10.5281/zenodo.24682485](https://doi.org/10.5281/zenodo.24682485)

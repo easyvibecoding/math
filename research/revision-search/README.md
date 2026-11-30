@@ -59,3 +59,7 @@ python3.12 -B benchmark.py --library "$search_build/literal.so" \
   --repo "$search_build/cpython" --ref FETCH_HEAD \
   --paths Python/bytecodes.c Objects/unicodeobject.c Lib/test/test_typing.py
 ```
+
+## Zenodo DOI
+
+- Exact Multi-Literal Counts Across Text Revisions · [10.5281/zenodo.24682636](https://doi.org/10.5281/zenodo.24682636)

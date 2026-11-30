@@ -30,3 +30,7 @@ bash scripts/build-papers.sh /tmp/math-papers
 ```
 
 The NP verifier also appears in [the sparse-realization companion manuscript](../path-solve/sparse-realization-complexity.pdf), with the implementation in [rational_planar_gram.py](../path-solve/rational_planar_gram.py).
+
+## Zenodo DOI
+
+- Rank-Two PSD Completion over Rational Data Is NP-Complete · [10.5281/zenodo.24682208](https://doi.org/10.5281/zenodo.24682208)

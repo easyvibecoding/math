@@ -62,3 +62,7 @@ done
 ```
 
 Replace seed `5719` with `8713` to reproduce the second set of endpoints and road changes.
+
+## Zenodo DOI
+
+- Exact Road Routing Under Sparse Closures and Tolls · [10.5281/zenodo.24682646](https://doi.org/10.5281/zenodo.24682646)
