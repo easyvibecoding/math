@@ -2,7 +2,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Paper](paper.pdf) · [Degree-four Lean proof](DegreeFourChain.lean) · [Arithmetic Lean lemmas](BoundedArithmetic.lean) · [Chain certificates](degree-four-verification.json) · [Circuit certificates](arithmetic-verification.json)
+[Paper](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24691398) · [Degree-four Lean proof](DegreeFourChain.lean) · [Arithmetic Lean lemmas](BoundedArithmetic.lean) · [Chain certificates](degree-four-verification.json) · [Circuit certificates](arithmetic-verification.json)
 
 **The exact degree threshold is four.** In a countable connected graph of maximum degree three, if every finite induced subgraph has a three-dimensional realization by distinct real directions, then the whole graph does too. This works under both the edge-only and the faithful conventions.
 

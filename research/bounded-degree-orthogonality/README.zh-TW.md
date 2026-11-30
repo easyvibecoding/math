@@ -2,7 +2,7 @@
 
 [English](README.md) · 繁體中文
 
-[論文](paper.pdf) · [度數四 Lean 證明](DegreeFourChain.lean) · [算術 Lean 引理](BoundedArithmetic.lean) · [反例鏈證書](degree-four-verification.json) · [電路證書](arithmetic-verification.json)
+[論文](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24691398) · [度數四 Lean 證明](DegreeFourChain.lean) · [算術 Lean 引理](BoundedArithmetic.lean) · [反例鏈證書](degree-four-verification.json) · [電路證書](arithmetic-verification.json)
 
 **緊緻性失敗的最小最大度數是 4。** 可數連通圖的最大度數若至多為 3，只要每個有限誘導子圖都能用相異的三維實數方向實現，整張圖也可以。這對只要求相鄰點垂直的版本，以及也要求非相鄰點不垂直的忠實版本都成立。
 
