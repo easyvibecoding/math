@@ -22,7 +22,7 @@
 | [反覆改價時的最小生成森林](research/range-spanning-forest/README.zh-TW.md) | 用價格上下界判定必選與永遠淘汰的邊。在三個交通網的 ±5% 改價情境，較最快實測基準快 6.18–23.66 倍。 [論文](research/range-spanning-forest/paper.pdf) · [Lean 4](research/range-spanning-forest/RangeSpanningForest.lean) |
 | [大型依賴圖的反覆循環檢查](research/dependency-cycles/README.zh-TW.md) | 逐條指出在循環上的可選邊。在兩張 arXiv 引用圖的測試快 35.9–86.3 倍。 [論文](research/dependency-cycles/paper.pdf) · [Lean 4](research/dependency-cycles/OptionalCycles.lean) |
 | [版本間精確編輯距離的安全切點](research/certified-edit-distance/README.zh-TW.md) | 以已知編輯區間找可證明的切點。221 組 CPython 與 SQLite 版本對逐一吻合，六個檔案的批次快 1.66–4.37 倍。 [論文](research/certified-edit-distance/paper.pdf) · [Lean 4](research/certified-edit-distance/CertifiedEditDistance.lean) |
-| [三維正交嵌入](research/orthogonal-embeddability/README.zh-TW.md) | 整合 CG-Open16 的相異方向與允許重複方向的困難性證明。相異方向版在無四環的連通二分圖上是 $\exists\mathbb R$-complete。也涵蓋相異單位向量、任意長度、零向量與忠實版本。 [論文](research/orthogonal-embeddability/paper.pdf) · [Lean 4](research/orthogonal-embeddability/OrthogonalConventions.lean) |
+| [三維正交嵌入](research/orthogonal-embeddability/README.zh-TW.md) | CG-Open16 所引用的相異方向版，即使在無四環的連通二分圖上仍是 $\exists\mathbb R$-complete。忠實版本適用同一圖類。弱版本及任意長度相異座標向量的困難性來自帶防退化構件的實數算術歸約。 [論文](research/orthogonal-embeddability/paper.pdf) · [Lean 4](research/orthogonal-embeddability/OrthogonalConventions.lean) · [Dawar–Shah Lean 4](research/orthogonal-embeddability/DawarShahCounterexamples.lean) |
 | [三維正交實現空間](research/orthogonal-realization-spaces/README.zh-TW.md) | 無四環的連通二分圖能呈現任意有限型代數奇異性，精確至光滑等價。一張 21 頂點圖強制出 2 的平方根，反駁 2011 年的立方格猜想。 [論文](research/orthogonal-realization-spaces/paper.pdf) · [Lean 4](research/orthogonal-realization-spaces/OrthogonalRealizationSpaces.lean) |
 | [三維可數圖的正交實現](research/countable-orthogonality/README.zh-TW.md) | 每個有限誘導子圖都可在三維忠實實現，整張圖卻可以無解。即使有這個有限可解保證，判斷可計算圖能否整體實現仍是 $\Sigma^1_1$-complete。 [論文](research/countable-orthogonality/paper.pdf) · [Lean 4](research/countable-orthogonality/CountableOrthogonality.lean) |
 | [最大度數五的正交緊緻性反例](research/locally-finite-orthogonality/README.zh-TW.md) | 重複接合固定構件得到最大度數五的無限圖。每個有限片段都能有理忠實實現，整張圖卻無法用相異的實數方向實現。 [論文](research/locally-finite-orthogonality/paper.pdf) · [Lean 4](research/locally-finite-orthogonality/OrthogonalChain.lean) |
@@ -46,7 +46,7 @@
 
 ## 驗證與編譯
 
-研究論文沿用 **Chia Chuan Hsu（許嘉銓）、GPT-6.2 Sol** 的署名。數獨三篇與原始提交歷史收在 `research/sudoku-girth`。GitHub Actions 會建置 Lean 函式庫、查核公理依賴，並重跑原生、數獨與選擇性電壓驗證。工作流程也會重編並上傳論文 PDF。
+早期論文的署名為 **Chia Chuan Hsu（許嘉銓）、GPT-6.2 Sol**。新稿列出人類作者，並在 AI 使用聲明記錄模型貢獻。數獨三篇與原始提交歷史收在 `research/sudoku-girth`。GitHub Actions 會建置 Lean 函式庫、查核公理依賴，並重跑原生、數獨與選擇性電壓驗證。工作流程也會重編並上傳論文 PDF。
 
 ## 重跑整個專案
 

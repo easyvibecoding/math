@@ -1,29 +1,38 @@
 \documentclass[10pt,a4paper]{article}
 \newcommand{\PaperTitle}{\texorpdfstring{Three-Dimensional Orthogonal Embeddability\\Is \(\exists\mathbb R\)-Complete}{Three-Dimensional Orthogonal Embeddability Is Exists-R-Complete}}
 \newcommand{\PaperShortTitle}{Three-Dimensional Orthogonal Embeddability}
-\newcommand{\PaperDate}{November 30, 2026}
+\newcommand{\PaperDate}{December 2, 2026}
 \input{../paper-style.tex}
+\hypersetup{pdfauthor={Chia Chuan Hsu 許嘉銓}}
+\renewcommand{\paperheading}{%
+  \thispagestyle{plain}
+  {\color{teal}\rule{\linewidth}{1.1pt}}\par\vspace{3pt}
+  {\color{ink}\LARGE\bfseries \PaperTitle\par}
+  \vspace{5pt}
+  Chia Chuan Hsu {\han 許嘉銓}\hfill \PaperDate\par
+  \vspace{8pt}
+}
 \geometry{top=20mm,bottom=18mm}
 \newcommand{\ER}{\ensuremath{\exists\mathbb R}}
 \newcommand{\R}{\mathbb R}
 \begin{document}
 \paperheading
 \begin{papersummary}
-We prove \ER-completeness for several three-dimensional orthogonal representation problems associated with CG-Open16. With distinct projective directions, hardness holds on connected bipartite graphs without a four-cycle, with or without nonorthogonality constraints on nonedges. The reduction turns rank-three matroid lines into a point--line incidence graph. When directions may repeat, we give a separate reduction from bounded real arithmetic using guarded projective joins and meets. It also handles distinct vectors of unrestricted length, both with and without the zero vector. For distinct unit vectors with antipodes allowed, a two-copy construction and Hall's theorem transfer the projective hardness result. Lean~4 verifies the graph constructions and the representation equivalences specified below.
+Three-dimensional orthogonal embeddability with distinct projective directions is \ER-complete on connected bipartite graphs without four-cycles. This is the embeddability convention cited by CG-Open16. The incidence graph of a rank-three matroid recovers its point--line incidences and gives the same hardness for faithful embeddings, which also prescribe nonorthogonality on nonedges. A separate guarded reduction from bounded real arithmetic proves weak orthogonality hard on general graphs and yields the literal distinct-coordinate readings with unrestricted lengths. A twin construction gives hardness for distinct unit vectors on connected bipartite graphs. We verify how rank-one projectors encode weak representations in the construction of Dawar and Shah and give a counterexample to its reverse cross-product implication. Lean~4 checks the graph and arithmetic reductions, representation transfers, and both projector counterexamples.
 \end{papersummary}
 
 \section{CG-Open16 and the recognition problems}
 
-Schaefer, Cardinal and Miltzow ask in CG-Open16 for distinct vectors in \(\R^3\) with orthogonal endpoints on every edge. The text places no restrictions on nonedges and cites Arends, Ouaknine and Wampler's embeddability problem. In the cited definition, the vectors represent distinct points in the real projective plane. Opposite unit vectors are identified. The literal wording of CG-Open16 also allows a reading in which two vectors may lie on the same line through the origin if their coordinates differ. We treat these readings explicitly. \cite{compendium,aow}
+CG-Open16 in the compendium of Schaefer, Cardinal and Miltzow asks for distinct vectors in \(\R^3\) with orthogonal endpoints on every edge. It leaves nonedges unrestricted and cites the embeddability problem of Arends, Ouaknine and Wampler. Their vector systems identify antipodes and can be viewed as subsets of the real projective plane. Their one-to-one placement therefore requires a distinct direction at each vertex. Theorem~\ref{thm:main} treats this cited convention. The compendium's wording also admits a literal coordinate reading, where two distinct vectors can share a direction and the text leaves the zero vector unspecified. Proposition~\ref{prop:coordinates} covers both unrestricted-length coordinate readings. \cite{compendium,aow}
 
 A direction is a one-dimensional linear subspace of \(\R^3\). Every nonzero vector on it represents the same direction. A \emph{projective embedding} assigns distinct directions to distinct vertices. A \emph{weak representation} uses nonzero vectors with repetitions permitted, or equivalently unit vectors with repetitions permitted. All edge-only formulations require orthogonality on each edge. A \emph{faithful} formulation also requires that every distinct nonadjacent pair have a nonzero dot product.
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}Xp{.235\linewidth}@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.235\linewidth}@{}}
 \toprule
-\textbf{Edge-only reading} & \textbf{Vector condition} & \textbf{Hardness proved on} \\
+\textbf{Edge-only decision} & \textbf{Vector condition} & \textbf{Hardness proved on} \\
 \midrule
 Projective embedding & Distinct directions, as in the cited embeddability problem & Connected bipartite, no four-cycle \\
 Distinct unit vectors & Distinct coordinates, with both signs on a direction permitted & Connected bipartite \\
@@ -32,7 +41,7 @@ Distinct nonzero vectors & Distinct coordinates and arbitrary positive lengths &
 Distinct vectors, zero allowed & Distinct coordinates, including at most one zero & General graphs \\
 \bottomrule
 \end{tabularx}
-\caption{Each decision problem is \ER-complete. The faithful counterparts are all \ER-complete on connected bipartite graphs without a four-cycle.}
+\caption{Edge-only restrictions established here for \ER-completeness. All five faithful counterparts are \ER-complete on connected bipartite graphs without a four-cycle by Proposition~\ref{prop:faithful}.}
 \label{tab:conventions}
 \end{table}
 
@@ -94,7 +103,7 @@ Its coefficient of \(s^2\) is \(- (v^\top p)(u^\top n)\|u\|^2\|v\|^2\), which is
 \label{sec:weak}
 \input{weak-orthogonality.tex}
 
-This is the graph theorem used in the grounded-star reduction of the conductance companion manuscript. The companion adds a pinned port and translates an orthogonality representation in three dimensions into an affine realization of order four. The proofs in this section use graphs with triangles. Every bipartite graph already admits a weak representation by using one unit direction on each side. \cite{sparse}
+This is the graph theorem used in the grounded-star reduction of the conductance companion manuscript. The companion adds a pinned port and translates an orthogonality representation in three dimensions into an affine realization of order four. The weak hardness construction uses triangles. On any bipartite graph, assigning one coordinate axis to each part gives a weak representation. Rescaling gives distinct nonzero vectors of unrestricted length on the same graph. \cite{sparse}
 
 \section{Transferring between coordinate conventions}
 \label{sec:conventions}
@@ -106,7 +115,6 @@ Requiring distinct nonzero coordinate vectors of unrestricted length gives a dec
 Normalize a weak representation, enumerate the vertices, and give the normalized vector at vertex \(i\) length \(i+1\). This makes all coordinates distinct, with every edge still orthogonal. Conversely, a distinct nonzero assignment is a weak representation after normalizing. If zero is permitted, at most one vertex can receive zero. In a solution on the two copies of \(G\), one copy consequently gives a weak representation with all vectors nonzero. A weak representation supplies a nonzero assignment on both copies, and rescaling the entire union gives distinct coordinates. The constructions and the membership formula are polynomial, so Proposition~\ref{prop:orthogonal-hard} supplies hardness.
 \end{proof}
 
-\newpage
 \begin{proposition}[Distinct unit vectors with antipodes allowed]\label{prop:units}
 Let \(G^{(2)}\) have two nonadjacent copies of each vertex of \(G\), with all four edges between the two pairs corresponding to an original edge. Then \(G\) has a projective embedding if and only if \(G^{(2)}\) has an embedding by distinct unit coordinate vectors. This gives \ER-completeness for distinct unit vectors even on connected bipartite graphs.
 \end{proposition}
@@ -127,21 +135,55 @@ Any two nonzero vectors sharing a direction are nonorthogonal to each other and 
 
 \section{Relation to prior work}
 
-The unit-vector, edge-only formulation is also the orthogonality-dimension problem at dimension three. Earlier work established NP-hardness, discussed low-rank PSD completion and investigated kernelization. Dawar and Shah study orthogonal assignments in Kochen--Specker satisfiability, where vertex identifications are permitted. The guarded construction above proves the weak graph theorem directly from ETR-INV. On the projective side we use the existing rank-three matroid hardness and the point--line construction. Siddique and Mian formalize certificates for individual cases of nonembeddability. \cite{peeters,completion,haviv,dawar,siddique}
+The weak edge-only problem is the usual orthogonality-dimension decision in dimension three. Normalization gives unit vectors, with repetitions allowed. Peeters and Eisenberg-Nagy, Laurent and Varvitsiotis establish NP-hardness, and Haviv and Rabinovich study kernelization for orthogonality dimension. The direct proof in Section~\ref{sec:weak} uses bounded real arithmetic and guards for the required noncoincidences. For projective embeddings we use rank-three matroid hardness and point--line incidences to obtain the connected, bipartite, four-cycle-free restriction. Siddique and Mian formalize certificates for individual nonembeddability instances. \cite{peeters,completion,haviv,matroid,hypergraphs,siddique}
 
-\newpage
+\subsection{What the projector reduction implies}
+\label{sec:projectors}
+
+Dawar and Shah's Definition~5.2 assigns orthogonal projectors to vertices. For each edge \(uv\) it requires \(P_uP_v=0\), and on each maximum-cardinality clique it requires \(\sum_v P_v=I\). The assignment may use projectors of any rank, including zero. Their Proposition~6.7 constructs \(\mathsf{CKE}(G_t)\) from a projective cross-product term \(t\). We use the construction as printed in the LICS paper and the proof in its arXiv version. \cite[Definition~5.2 and Section~6.1]{dawar}
+
+\begin{proposition}[Rank-one assignments on the product construction]
+\label{prop:cke}
+For every nonempty finite simple graph \(G\), the clique number of \(\mathsf{CKE}(G)\) is three. Weak representability of \(G\) is equivalent to weak representability of \(\mathsf{CKE}(G)\), and hence to a rank-one orthogonal assignment on \(\mathsf{CKE}(G)\) in the sense of Definition~5.2.
+\end{proposition}
+\begin{proof}
+A clique in the categorical product \(G\times G_{\mathsf{CK}}\) projects injectively to a clique of \(G_{\mathsf{CK}}\). Distinct vertices in a clique must have adjacent second coordinates, since \(G_{\mathsf{CK}}\) has no loops. This factor is the orthogonality graph of nonzero directions in \(\R^3\), so its clique number is at most three. Each added consistency gadget consists of two triangles sharing an edge. Its two fresh vertices are adjacent to each other and to the two terminals, which lie over the same vertex of \(G\) and are nonadjacent. Every clique meeting a fresh vertex is thus contained in that gadget and has size at most three. There is at least one gadget and hence a triangle, since \(G\) is nonempty and the factor has at least two vertices.
+
+Given a weak representation of \(G\), give each product vertex the vector at its first coordinate. In each gadget fill the two fresh vertices with an orthonormal basis of the plane perpendicular to the common terminal vector. This is the rank-one extension used in the forward direction of Proposition~6.7 after triangle completion. Conversely, in a weak representation of \(\mathsf{CKE}(G)\) the two terminal vectors of every gadget are perpendicular to the same pair of orthogonal nonzero vectors. They therefore share a direction. This gives one direction over each vertex of \(G\), and each original edge imposes orthogonality by pairing it with any edge in the factor.
+
+For a nonzero vector \(z_v\), set \(P_v=z_vz_v^\top/(z_v^\top z_v)\). Edge orthogonality gives \(P_uP_v=0\). The three directions on every maximum clique of \(\mathsf{CKE}(G)\) form an orthogonal basis of \(\R^3\), so the three projectors sum to \(I\). Conversely, select a nonzero vector in the image of each rank-one projector. The edge equations give orthogonality of those vectors.
+\end{proof}
+
+\paragraph{A counterexample to the reverse term implication.}
+Take the term
+\[
+ t=(x_1\times x_2)\times(x_2\times x_1).
+\]
+Whenever the inner projective cross products are defined, they are the same direction, since the two Euclidean cross products differ by a sign. The outer cross product is therefore undefined on every input. After the root is identified with \(x_1\), the parse graph \(G'_t\) is a four-cycle with parts \(\{x_1,x_2\}\) and \(\{x_1\times x_2,x_2\times x_1\}\). Assign \(e_1,e_2\) to \(x_1,x_2\) and assign \(e_3\) to both inner-term vertices. Each edge of \(G'_t\) is orthogonal. Complete each edge to a triangle by giving its fresh vertex the remaining coordinate axis, obtaining a weak representation of \(G_t\). Proposition~\ref{prop:cke} supplies even a rank-one assignment of \(\mathsf{CKE}(G_t)\). The implication from item~(2) to item~(1) of Dawar and Shah's Proposition~6.7 thus fails for the stated construction. A common perpendicular to the two operands can represent a cross-product direction only when the operands have distinct directions.
+
+\paragraph{The unrestricted-rank step.}
+Under Definition~5.2, the implication in Lemma~6.6 also has a counterexample. Let \(G\) be the wheel formed from a five-cycle and a hub. Every maximal clique is a triangle. Give each product vertex over the hub the projector \(I\), and each over a rim vertex the projector \(0\). For a gadget with common terminal projector \(P\), assign \(I-P\) and \(0\) to the fresh vertices. The product edges are orthogonal, every product triangle projects to a hub triangle, and both triangles in each gadget sum to \(I\). These projectors satisfy Definition~5.2 on \(\mathsf{CKE}(G)\). A rank-one assignment on \(G\) would put all rim vectors in the two-dimensional plane perpendicular to the hub direction. Orthogonality then alternates between two perpendicular directions around an odd cycle, which is impossible.
+
+The projector comparison therefore gives a valid equivalence at rank one on the constructed graph. The general-graph hardness in this paper follows from Proposition~\ref{prop:orthogonal-hard}, which supplies the noncoincidence and finite-coordinate conditions through the guarded arithmetic construction.
+
 \section{Formal verification}
+\label{sec:formal}
 
-The definitions in \file{MatroidOrthogonality.lean} generate line sets and graph incidences from a finite basis list. Lean verifies the rank-two flats, the connected bipartite graph without four-cycles, the quadratic size bounds, and both graph decisions as equivalences to matroid representability. The projective coordinate change is verified in \file{OrthogonalEmbeddability.lean}. The unit-norm and projective polynomial formulations are verified in \file{HardnessFeasibility.lean}.
+The definitions in \file{MatroidOrthogonality.lean} generate the rank-two flats and incidences from a rank-three basis table. Lean checks connectedness, bipartiteness, absence of four-cycles, quadratic size bounds, and the equivalences between matroid representability and projective or faithful embeddability. It also proves \file{faithful\_assignment\_is\_embedding}, which recovers distinct nonzero directions from exact edge and nonedge relations on these inputs. \file{OrthogonalEmbeddability.lean} verifies the incidence recovery and the faithful coordinate change. \file{HardnessFeasibility.lean} checks the unit-norm and projective polynomial formulations.
 
-For the weak reduction, \file{SparseEditHardness.lean} builds the graph and proves its equivalence to ETR-INV. Its supporting modules verify the guards, the coordinate chart, and the arithmetic and range constraints. \file{OrthogonalConventions.lean} composes the reduction with both unrestricted-length conventions. It also proves the unit-vector twin equivalence in Proposition~\ref{prop:units}.
+\file{SparseEditHardness.lean} implements the bounded-arithmetic graph construction, verifies its vertex and edge-record bounds, and proves its equivalence to ETR-INV. Its dependencies check the guards, coordinate chart, arithmetic and range constraints. \file{OrthogonalConventions.lean} verifies the two unrestricted-length transfers and the distinct-unit-vector twin equivalence. The manuscript gives the complexity-class conclusions from published source hardness and the bit-complexity argument.
 
-The faithful transfer is checked by the theorem \file{faithful\_assignment\_is\_embedding}. It proves that an exact edge and nonedge assignment on the matroid incidence graph automatically uses nonzero vectors on distinct directions. The manuscript supplies the reductions to the five decision problems in Table~\ref{tab:conventions}, invokes the published hardness of the source problems, and accounts for bit complexity. From the repository root, run
+\file{DawarShahCounterexamples.lean} formalizes the two counterexamples in Section~\ref{sec:projectors}. It checks the partial projective cross product, the parse graph and its triangle completion, the categorical product and consistency gadgets, and the matrix projector conditions on all edges and maximum cliques. Lean proves that the term is undefined for every input and that the output has an assignment of projectors of matrix rank one. For the five-cycle wheel it checks the maximal-clique condition, gives the unrestricted assignment on its \(\mathsf{CKE}\) output, and proves that the wheel has no rank-one assignment. Both theorems quantify over any finite simple factor graph with at least two vertices, including the CK factor.
+
 \begin{verbatim}
-lake build
-lake env lean -DwarningAsError=true research/ProofAudit.lean
+lake build DawarShahCounterexamples OrthogonalEmbeddability \
+  MatroidOrthogonality SparseEditHardness HardnessFeasibility \
+  OrthogonalConventions
 \end{verbatim}
-\artifact{orthogonal-embeddability}.
+The repository's \file{ProofAudit.lean} checks axiom dependencies after a full build. \artifact{orthogonal-embeddability}.
+
+\section*{AI use disclosure}
+GPT-6.2 Sol contributed to the earlier proofs, Lean development and manuscript preparation. OpenAI Codex assisted this revision by checking the cited constructions, deriving and formalizing the counterexamples, revising the exposition, and running the proof audit. GPT-6.2 Astra independently checked the statements against the cited construction and reran Lean and the axiom audit.
 
 \begingroup
 \small
@@ -155,7 +197,7 @@ lake env lean -DwarningAsError=true research/ProofAudit.lean
 \bibitem{peeters} R. Peeters. Orthogonal representations over finite fields and the chromatic number of graphs. \emph{Combinatorica} 16(3), 1996. \href{https://doi.org/10.1007/BF01261326}{Article}.
 \bibitem{completion} M. Eisenberg-Nagy, M. Laurent, and A. Varvitsiotis. Complexity of positive semidefinite matrix completion with a rank constraint. \emph{Fields Institute Communications} 69, 2013. \href{https://arxiv.org/abs/1203.6602}{Theorem 3.1}.
 \bibitem{haviv} I. Haviv and D. Rabinovich. Kernelization for orthogonality dimension. \emph{IPEC}, 2024. \href{https://doi.org/10.4230/LIPIcs.IPEC.2024.8}{Article}.
-\bibitem{dawar} A. Dawar and N. Shah. Complexity of satisfiability in Kochen--Specker partial Boolean algebras. \emph{LICS}, 2026. \href{https://doi.org/10.4230/LIPIcs.LICS.2026.37}{Article}.
+\bibitem{dawar} A. Dawar and N. Shah. Complexity of satisfiability in Kochen--Specker partial Boolean algebras. \emph{LICS}, LIPIcs 380, 37:1--37:25, 2026. \href{https://doi.org/10.4230/LIPIcs.LICS.2026.37}{Proceedings}. \href{https://arxiv.org/html/2602.24164v1\#S6.SS1}{arXiv v1 proof, Section 6.1}.
 \bibitem{clifton} R. Ramanathan et al. Gadget structures in proofs of the Kochen--Specker theorem. \emph{Quantum} 4, 308, 2020. \href{https://doi.org/10.22331/q-2020-08-14-308}{Theorem 4}.
 \bibitem{etrinv} M. Abrahamsen, A. Adamaszek, and T. Miltzow. The art gallery problem is \ER-complete. \href{https://arxiv.org/pdf/1704.06969#page=11}{Section 3}.
 \bibitem{kapovich} M. Kapovich and J. J. Millson. Universality theorems for configuration spaces of planar linkages. \emph{Topology} 41, 1051--1107, 2002. \href{https://www.math.ucdavis.edu/~kapovich/EPR/KM_2002.pdf#page=52}{Author copy}.

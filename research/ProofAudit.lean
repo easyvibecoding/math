@@ -31,6 +31,7 @@ import PhysicalAffine
 import PositiveStar
 import MatroidOrthogonality
 import OrthogonalConventions
+import DawarShahCounterexamples
 import OrthogonalRealizationSpaces
 import CountableOrthogonality
 import OrthogonalChain
@@ -72,7 +73,8 @@ elab "#audit_research" : command => do
     `OrthogonalEmbeddability,
     `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,
     `SparseEditHardness, `HardnessFeasibility, `PhysicalAffine, `PositiveStar,
-    `MatroidOrthogonality, `OrthogonalConventions, `OrthogonalRealizationSpaces,
+    `MatroidOrthogonality, `OrthogonalConventions, `DawarShahCounterexamples,
+    `OrthogonalRealizationSpaces,
     `CountableOrthogonality, `OrthogonalChain, `DegreeFourChain, `BoundedArithmetic, `DegreeFourCells,
     `IncidenceCompilation, `SharedIncidenceGeometry, `OrthogonalGluing, `SquareFreeCanonicity,
     `HermitianOrthogonality, `QutritContexts,
