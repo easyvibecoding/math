@@ -70,6 +70,7 @@ compile_paper "$repo/research/verification-representations/neural/coupled-attent
 compile_paper "$repo/research/verification-representations/neural/coupled-attention/minimum" paper.tex attention-minimum
 compile_paper "$repo/research/certified-edit-distance" paper.tex certified-edit-distance
 compile_paper "$repo/research/dependency-cycles" paper.tex dependency-cycles
+compile_paper "$repo/research/range-spanning-forest" paper.tex range-spanning-forest
 compile_paper "$repo/research/verification-representations/dobrushin" paper.tex craig-dobrushin
 compile_paper "$repo/research/verification-representations/dobrushin/onsite" paper.tex craig-onsite-quartic
 compile_paper "$repo/research/verification-representations/dobrushin/geometry" paper.tex craig-geometry

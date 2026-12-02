@@ -1,0 +1,699 @@
+{
+  "environment": {
+    "platform": "macOS 27.2.1 arm64",
+    "compiler": "Apple clang 21 (clang-2100.3.34.2)",
+    "flags": [
+      "-std=c++20",
+      "-O3"
+    ]
+  },
+  "source": "https://github.com/bstabler/TransportationNetworks",
+  "source_revision": "d1639b4ef218c17928ba573e806ddf8ba5e7ae6d",
+  "weight": "free flow time, rounded half up to 0.001 source units",
+  "cases": [
+    {
+      "dataset": "ChicagoRegional",
+      "tntp_path": "chicago-regional/ChicagoRegional_net.tntp",
+      "vertices": 12982,
+      "edges": 20627,
+      "catalog": 2048,
+      "max_percent": 5,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 8467,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 1.139625,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.266875,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 12982,
+          "stable_edges": 12773,
+          "editable_edges": 2048,
+          "median_ms": 0.225646,
+          "p90_ms": 0.24572
+        },
+        "unbounded_certificate": {
+          "setup_ms": 0.849042,
+          "fixed_edges": 10931,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2048,
+          "stable_edges": 1842,
+          "editable_edges": 2048,
+          "median_ms": 0.122104,
+          "p90_ms": 0.134304
+        },
+        "static_ranges": {
+          "setup_ms": 0.967708,
+          "fixed_edges": 11546,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1433,
+          "stable_edges": 260,
+          "editable_edges": 1810,
+          "median_ms": 0.088958,
+          "p90_ms": 0.096796
+        },
+        "all_ranges": {
+          "setup_ms": 2.995958,
+          "fixed_edges": 12694,
+          "fixed_editable_edges": 1148,
+          "active_vertices": 285,
+          "stable_edges": 260,
+          "editable_edges": 300,
+          "median_ms": 0.014584,
+          "p90_ms": 0.016291
+        }
+      }
+    },
+    {
+      "dataset": "ChicagoRegional",
+      "tntp_path": "chicago-regional/ChicagoRegional_net.tntp",
+      "vertices": 12982,
+      "edges": 20627,
+      "catalog": 2048,
+      "max_percent": 5,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 19081,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 0.983833,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.2285,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 12982,
+          "stable_edges": 12777,
+          "editable_edges": 2048,
+          "median_ms": 0.226459,
+          "p90_ms": 0.255733
+        },
+        "unbounded_certificate": {
+          "setup_ms": 0.859959,
+          "fixed_edges": 10930,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2049,
+          "stable_edges": 1847,
+          "editable_edges": 2048,
+          "median_ms": 0.120395,
+          "p90_ms": 0.137104
+        },
+        "static_ranges": {
+          "setup_ms": 0.990583,
+          "fixed_edges": 11572,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1407,
+          "stable_edges": 264,
+          "editable_edges": 1788,
+          "median_ms": 0.087125,
+          "p90_ms": 0.100321
+        },
+        "all_ranges": {
+          "setup_ms": 3.796958,
+          "fixed_edges": 12692,
+          "fixed_editable_edges": 1120,
+          "active_vertices": 287,
+          "stable_edges": 264,
+          "editable_edges": 303,
+          "median_ms": 0.014417,
+          "p90_ms": 0.015171
+        }
+      }
+    },
+    {
+      "dataset": "ChicagoRegional",
+      "tntp_path": "chicago-regional/ChicagoRegional_net.tntp",
+      "vertices": 12982,
+      "edges": 20627,
+      "catalog": 2048,
+      "max_percent": 50,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 8467,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 1.00175,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.229292,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 12982,
+          "stable_edges": 12773,
+          "editable_edges": 2048,
+          "median_ms": 0.234854,
+          "p90_ms": 0.257421
+        },
+        "unbounded_certificate": {
+          "setup_ms": 1.023834,
+          "fixed_edges": 10931,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2048,
+          "stable_edges": 1842,
+          "editable_edges": 2048,
+          "median_ms": 0.127,
+          "p90_ms": 0.141959
+        },
+        "static_ranges": {
+          "setup_ms": 1.128833,
+          "fixed_edges": 11027,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1952,
+          "stable_edges": 1148,
+          "editable_edges": 2031,
+          "median_ms": 0.117771,
+          "p90_ms": 0.130525
+        },
+        "all_ranges": {
+          "setup_ms": 3.056208,
+          "fixed_edges": 11743,
+          "fixed_editable_edges": 716,
+          "active_vertices": 1236,
+          "stable_edges": 1148,
+          "editable_edges": 1271,
+          "median_ms": 0.074666,
+          "p90_ms": 0.086109
+        }
+      }
+    },
+    {
+      "dataset": "ChicagoRegional",
+      "tntp_path": "chicago-regional/ChicagoRegional_net.tntp",
+      "vertices": 12982,
+      "edges": 20627,
+      "catalog": 2048,
+      "max_percent": 50,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 19081,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 0.987875,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.231125,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 12982,
+          "stable_edges": 12777,
+          "editable_edges": 2048,
+          "median_ms": 0.230458,
+          "p90_ms": 0.259683
+        },
+        "unbounded_certificate": {
+          "setup_ms": 0.933917,
+          "fixed_edges": 10930,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2049,
+          "stable_edges": 1847,
+          "editable_edges": 2048,
+          "median_ms": 0.123833,
+          "p90_ms": 0.139088
+        },
+        "static_ranges": {
+          "setup_ms": 1.095708,
+          "fixed_edges": 11018,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1961,
+          "stable_edges": 1190,
+          "editable_edges": 2027,
+          "median_ms": 0.114687,
+          "p90_ms": 0.128804
+        },
+        "all_ranges": {
+          "setup_ms": 2.996875,
+          "fixed_edges": 11713,
+          "fixed_editable_edges": 695,
+          "active_vertices": 1266,
+          "stable_edges": 1190,
+          "editable_edges": 1300,
+          "median_ms": 0.076375,
+          "p90_ms": 0.086133
+        }
+      }
+    },
+    {
+      "dataset": "Philadelphia",
+      "tntp_path": "Philadelphia/Philadelphia_net.tntp",
+      "vertices": 13389,
+      "edges": 21246,
+      "catalog": 2048,
+      "max_percent": 5,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 8467,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 0.946584,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.221542,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 13389,
+          "stable_edges": 13347,
+          "editable_edges": 2048,
+          "median_ms": 0.210479,
+          "p90_ms": 0.227296
+        },
+        "unbounded_certificate": {
+          "setup_ms": 0.794709,
+          "fixed_edges": 11340,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2049,
+          "stable_edges": 2007,
+          "editable_edges": 2048,
+          "median_ms": 0.1185,
+          "p90_ms": 0.131809
+        },
+        "static_ranges": {
+          "setup_ms": 0.89925,
+          "fixed_edges": 12009,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1380,
+          "stable_edges": 133,
+          "editable_edges": 1769,
+          "median_ms": 0.083687,
+          "p90_ms": 0.086754
+        },
+        "all_ranges": {
+          "setup_ms": 2.998709,
+          "fixed_edges": 13241,
+          "fixed_editable_edges": 1232,
+          "active_vertices": 148,
+          "stable_edges": 133,
+          "editable_edges": 155,
+          "median_ms": 0.006333,
+          "p90_ms": 0.006625
+        }
+      }
+    },
+    {
+      "dataset": "Philadelphia",
+      "tntp_path": "Philadelphia/Philadelphia_net.tntp",
+      "vertices": 13389,
+      "edges": 21246,
+      "catalog": 2048,
+      "max_percent": 5,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 19081,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 0.839875,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.205625,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 13389,
+          "stable_edges": 13339,
+          "editable_edges": 2048,
+          "median_ms": 0.211834,
+          "p90_ms": 0.231317
+        },
+        "unbounded_certificate": {
+          "setup_ms": 0.764292,
+          "fixed_edges": 11342,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2047,
+          "stable_edges": 1997,
+          "editable_edges": 2048,
+          "median_ms": 0.118271,
+          "p90_ms": 0.13048
+        },
+        "static_ranges": {
+          "setup_ms": 0.87575,
+          "fixed_edges": 12049,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1340,
+          "stable_edges": 151,
+          "editable_edges": 1755,
+          "median_ms": 0.084125,
+          "p90_ms": 0.088137
+        },
+        "all_ranges": {
+          "setup_ms": 3.000958,
+          "fixed_edges": 13223,
+          "fixed_editable_edges": 1174,
+          "active_vertices": 166,
+          "stable_edges": 151,
+          "editable_edges": 181,
+          "median_ms": 0.00775,
+          "p90_ms": 0.008129
+        }
+      }
+    },
+    {
+      "dataset": "Philadelphia",
+      "tntp_path": "Philadelphia/Philadelphia_net.tntp",
+      "vertices": 13389,
+      "edges": 21246,
+      "catalog": 2048,
+      "max_percent": 50,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 8467,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 0.8515,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.219,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 13389,
+          "stable_edges": 13347,
+          "editable_edges": 2048,
+          "median_ms": 0.217917,
+          "p90_ms": 0.24363
+        },
+        "unbounded_certificate": {
+          "setup_ms": 0.860708,
+          "fixed_edges": 11340,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2049,
+          "stable_edges": 2007,
+          "editable_edges": 2048,
+          "median_ms": 0.12025,
+          "p90_ms": 0.138208
+        },
+        "static_ranges": {
+          "setup_ms": 1.018292,
+          "fixed_edges": 11573,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1816,
+          "stable_edges": 877,
+          "editable_edges": 1979,
+          "median_ms": 0.10623,
+          "p90_ms": 0.121383
+        },
+        "all_ranges": {
+          "setup_ms": 3.164291,
+          "fixed_edges": 12444,
+          "fixed_editable_edges": 871,
+          "active_vertices": 945,
+          "stable_edges": 877,
+          "editable_edges": 993,
+          "median_ms": 0.054583,
+          "p90_ms": 0.056921
+        }
+      }
+    },
+    {
+      "dataset": "Philadelphia",
+      "tntp_path": "Philadelphia/Philadelphia_net.tntp",
+      "vertices": 13389,
+      "edges": 21246,
+      "catalog": 2048,
+      "max_percent": 50,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 19081,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 0.858084,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.221541,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 13389,
+          "stable_edges": 13339,
+          "editable_edges": 2048,
+          "median_ms": 0.217917,
+          "p90_ms": 0.239379
+        },
+        "unbounded_certificate": {
+          "setup_ms": 0.814791,
+          "fixed_edges": 11342,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2047,
+          "stable_edges": 1997,
+          "editable_edges": 2048,
+          "median_ms": 0.12075,
+          "p90_ms": 0.136379
+        },
+        "static_ranges": {
+          "setup_ms": 0.942,
+          "fixed_edges": 11576,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1813,
+          "stable_edges": 912,
+          "editable_edges": 1959,
+          "median_ms": 0.105291,
+          "p90_ms": 0.111934
+        },
+        "all_ranges": {
+          "setup_ms": 3.042917,
+          "fixed_edges": 12403,
+          "fixed_editable_edges": 827,
+          "active_vertices": 986,
+          "stable_edges": 912,
+          "editable_edges": 1038,
+          "median_ms": 0.05775,
+          "p90_ms": 0.068871
+        }
+      }
+    },
+    {
+      "dataset": "Sydney",
+      "tntp_path": "Sydney/Sydney_net.tntp",
+      "vertices": 33113,
+      "edges": 38962,
+      "catalog": 2048,
+      "max_percent": 5,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 8467,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 2.153625,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.382,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 33113,
+          "stable_edges": 32700,
+          "editable_edges": 2048,
+          "median_ms": 0.391583,
+          "p90_ms": 0.414699
+        },
+        "unbounded_certificate": {
+          "setup_ms": 1.603959,
+          "fixed_edges": 31053,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2054,
+          "stable_edges": 1647,
+          "editable_edges": 2048,
+          "median_ms": 0.113417,
+          "p90_ms": 0.121476
+        },
+        "static_ranges": {
+          "setup_ms": 1.791125,
+          "fixed_edges": 31351,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1756,
+          "stable_edges": 99,
+          "editable_edges": 1929,
+          "median_ms": 0.093791,
+          "p90_ms": 0.09573
+        },
+        "all_ranges": {
+          "setup_ms": 6.466041,
+          "fixed_edges": 32990,
+          "fixed_editable_edges": 1639,
+          "active_vertices": 114,
+          "stable_edges": 99,
+          "editable_edges": 113,
+          "median_ms": 0.004542,
+          "p90_ms": 0.004834
+        }
+      }
+    },
+    {
+      "dataset": "Sydney",
+      "tntp_path": "Sydney/Sydney_net.tntp",
+      "vertices": 33113,
+      "edges": 38962,
+      "catalog": 2048,
+      "max_percent": 5,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 19081,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 2.234875,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.410458,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 33113,
+          "stable_edges": 32691,
+          "editable_edges": 2048,
+          "median_ms": 0.386958,
+          "p90_ms": 0.410529
+        },
+        "unbounded_certificate": {
+          "setup_ms": 1.722416,
+          "fixed_edges": 31053,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2054,
+          "stable_edges": 1638,
+          "editable_edges": 2048,
+          "median_ms": 0.114063,
+          "p90_ms": 0.123466
+        },
+        "static_ranges": {
+          "setup_ms": 1.966708,
+          "fixed_edges": 31335,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1772,
+          "stable_edges": 90,
+          "editable_edges": 1933,
+          "median_ms": 0.093209,
+          "p90_ms": 0.099583
+        },
+        "all_ranges": {
+          "setup_ms": 6.328458,
+          "fixed_edges": 33006,
+          "fixed_editable_edges": 1671,
+          "active_vertices": 98,
+          "stable_edges": 90,
+          "editable_edges": 100,
+          "median_ms": 0.004,
+          "p90_ms": 0.004375
+        }
+      }
+    },
+    {
+      "dataset": "Sydney",
+      "tntp_path": "Sydney/Sydney_net.tntp",
+      "vertices": 33113,
+      "edges": 38962,
+      "catalog": 2048,
+      "max_percent": 50,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 8467,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 2.238458,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.419125,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 33113,
+          "stable_edges": 32700,
+          "editable_edges": 2048,
+          "median_ms": 0.3945,
+          "p90_ms": 0.426226
+        },
+        "unbounded_certificate": {
+          "setup_ms": 1.592,
+          "fixed_edges": 31053,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2054,
+          "stable_edges": 1647,
+          "editable_edges": 2048,
+          "median_ms": 0.116125,
+          "p90_ms": 0.133212
+        },
+        "static_ranges": {
+          "setup_ms": 1.774916,
+          "fixed_edges": 31112,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1995,
+          "stable_edges": 570,
+          "editable_edges": 2032,
+          "median_ms": 0.106125,
+          "p90_ms": 0.118096
+        },
+        "all_ranges": {
+          "setup_ms": 6.365875,
+          "fixed_edges": 32486,
+          "fixed_editable_edges": 1374,
+          "active_vertices": 619,
+          "stable_edges": 570,
+          "editable_edges": 625,
+          "median_ms": 0.03175,
+          "p90_ms": 0.033587
+        }
+      }
+    },
+    {
+      "dataset": "Sydney",
+      "tntp_path": "Sydney/Sydney_net.tntp",
+      "vertices": 33113,
+      "edges": 38962,
+      "catalog": 2048,
+      "max_percent": 50,
+      "optional_percent": 2,
+      "queries": 128,
+      "trials": 5,
+      "seed": 19081,
+      "full_kruskal_edge_identity_checks": 3,
+      "small_scenarios": 2880,
+      "shared_sort_ms": 2.169125,
+      "methods": {
+        "stable_forest_merge": {
+          "setup_ms": 0.40275,
+          "fixed_edges": 0,
+          "fixed_editable_edges": 0,
+          "active_vertices": 33113,
+          "stable_edges": 32691,
+          "editable_edges": 2048,
+          "median_ms": 0.394937,
+          "p90_ms": 0.416924
+        },
+        "unbounded_certificate": {
+          "setup_ms": 1.644208,
+          "fixed_edges": 31053,
+          "fixed_editable_edges": 0,
+          "active_vertices": 2054,
+          "stable_edges": 1638,
+          "editable_edges": 2048,
+          "median_ms": 0.116083,
+          "p90_ms": 0.125625
+        },
+        "static_ranges": {
+          "setup_ms": 1.859333,
+          "fixed_edges": 31133,
+          "fixed_editable_edges": 0,
+          "active_vertices": 1974,
+          "stable_edges": 551,
+          "editable_edges": 2024,
+          "median_ms": 0.105708,
+          "p90_ms": 0.108679
+        },
+        "all_ranges": {
+          "setup_ms": 6.740417,
+          "fixed_edges": 32502,
+          "fixed_editable_edges": 1369,
+          "active_vertices": 602,
+          "stable_edges": 551,
+          "editable_edges": 611,
+          "median_ms": 0.031666,
+          "p90_ms": 0.032459
+        }
+      }
+    }
+  ]
+}

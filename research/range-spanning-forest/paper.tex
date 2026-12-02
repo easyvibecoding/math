@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Minimum Spanning Forests Under Repeated Bounded Price Changes}
+\newcommand{\PaperShortTitle}{Minimum forests under price changes}
+\newcommand{\PaperDate}{December 2, 2026}
+\input{../paper-style.tex}
+\begin{document}
+\paperheading
+\begin{papersummary}
+For repeated minimum spanning forest queries with independent edge
+weight intervals and optional presence, two extreme scenarios
+classify edges as always, sometimes, or never selected. Preprocessing
+contracts the first class and removes the last. On three transport
+networks with 2,048 varying edges and five-percent price ranges, the
+recorded speedups over the strongest tested baseline are \(6.04\)
+to \(23.30\) times.
+\end{papersummary}
+
+\section{Two extreme scenarios}
+Order edges by their weight and then by a unique fixed edge ID.
+For each edge \(e\), the endpoints of its closed interval induce
+keys \(L_e\le H_e\). Some edges may be absent. A required edge
+is present in every scenario. The intervals and absence choices
+can be used independently. For a present edge \(e\), Kruskal
+selects it exactly when its endpoints are disconnected in the
+graph of present edges with keys earlier than \(e\).
+
+\begin{theorem}
+An edge is selected in some admissible scenario exactly when it is
+selected with its key set to \(L_e\), all other keys set to their
+upper endpoints, and all other optional edges removed. An edge is
+selected in every admissible scenario exactly when it is required
+and it is selected with its key set to \(H_e\), all other keys set
+to their lower endpoints, and all edges present.
+\end{theorem}
+\begin{proof}
+The predecessor graph in the first extreme is contained in the
+predecessor graph of every scenario in which \(e\) is present.
+That graph in turn is contained in the predecessor graph of the
+second extreme. Reachability is monotone under these inclusions.
+Both extremes are admissible, and an optional \(e\) can be absent.
+This proves both equivalences. For a workload that uses a subset
+of the independent scenarios, the two safe classifications still
+apply throughout the workload.
+\end{proof}
+
+Both extremes can be evaluated for all edges using common
+preprocessing. For possible selection, sort required edges by
+their upper keys and sweep prior to each lower-key threshold.
+For necessary selection, consider the all-present forest at the
+lower keys. An edge that can survive its worst scenario belongs to
+that forest. Remove such a tree edge \(e\) and let \(r_e\) be
+the least key among other edges crossing its fundamental cut.
+Any path avoiding \(e\) crosses the cut. The tree paths on
+either side of a least crossing edge have no key later than
+\(r_e\), by the Kruskal cycle property. Thus \(e\) survives
+the worst scenario exactly when \(H_e<r_e\), with
+\(r_e=+\infty\) if the cut has no replacement. Process nontree
+edges in lower-key order and assign each tree edge the first
+replacement that covers it. Lowest common ancestors and a
+disjoint-set structure that skips assigned edges give
+\(O((|V|+|E|)\log(|V|+|E|))\) preprocessing.
+
+\section{Reduced queries}
+Delete the never-selected edges and contract the mandatory forest.
+Every admissible Kruskal forest contains the contracted edges, so
+the remaining scan uses the original keys and returns the same
+selected IDs after lifting. Adding the current weights of the
+mandatory edges yields the full weight.
+
+Let \(K\) count all edges whose weight or presence can vary.
+Fixed edges selected after putting all \(K\) variable edges
+first are mandatory. Fixed edges rejected in the fixed-only scan
+are always rejected. The first fixed-edge forest is a subset of
+the second, as witnessed by the predecessor graphs. The rank
+of the forest with all variable edges present is at least the
+fixed-only rank, and at most \(K\) of its edges are variable.
+The difference in fixed-edge counts is at most \(K\). Including
+the \(K\) variable edges leaves at most \(2K\) undecided edges
+even before tightening with finite intervals.
+
+\section{Measurements and scope}
+Free-flow travel times come from three pinned TNTP networks
+converted to undirected graphs. Each workload includes 128 price
+scenarios with about two percent optional catalogue edges. For
+\(\pm5\%\), the retained varying edges range from 300 to 303
+on Chicago Regional, 155 to 181 on Philadelphia, and 100 to 113
+on Sydney over two seeds. Speedups over the fastest of three
+preprocessing-aware baselines are \(6.04\)--\(6.10\),
+\(10.85\)--\(13.21\), and \(20.65\)--\(23.30\) times, respectively.
+For \(\pm50\%\) the corresponding ranges are \(1.50\)--\(1.58\),
+\(1.82\)--\(1.95\), and \(3.33\)--\(3.34\).
+
+All queries check forest weight and component count, with edge
+identity checked in three configurations of each workload and
+2,880 small scenarios. Lean checks both extreme equivalences
+using Kruskal's predecessor-connectivity characterization as
+the selection rule. The replacement indexing and native
+implementation are covered by the written argument and the
+reference checks. Offline MST algorithms previously used
+deletion and contraction, and uncertainty models study how
+many weights one must reveal.
+\href{https://ics.uci.edu/~eppstein/pubs/Epp-TR-92-04.pdf}{Offline MST}
+\quad\href{https://arxiv.org/abs/0802.2855}{MST with uncertainty}
+\par\artifact{range-spanning-forest}
+\end{document}

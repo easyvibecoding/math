@@ -51,6 +51,7 @@ import CoupledAttention
 import AttentionMinimum
 import CertifiedEditDistance
 import OptionalCycles
+import RangeSpanningForest
 import CraigDobrushin
 import OnsiteQuartic
 import CraigGeometry
@@ -79,6 +80,7 @@ elab "#audit_research" : command => do
     `CoupledAttention, `AttentionMinimum,
     `CertifiedEditDistance,
     `OptionalCycles,
+    `RangeSpanningForest,
     `CraigDobrushin, `OnsiteQuartic, `CraigGeometry]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let owners := env.header.moduleNames.map fun module =>
