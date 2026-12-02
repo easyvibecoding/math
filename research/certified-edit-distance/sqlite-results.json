@@ -1,0 +1,216 @@
+{
+  "environment": {
+    "platform": "macOS 27.2.1 arm64",
+    "compiler": "Apple clang 21 (clang-2100.3.34.2)",
+    "flags": [
+      "-std=c++20",
+      "-O3"
+    ]
+  },
+  "edlib_revision": "0ddc23ea06abd95ab6227442acb4c27bd7607b68",
+  "rapidfuzz_cpp_revision": "194bcb34134a96e831e7eda2d6400e50c4390e46",
+  "repo": "https://github.com/sqlite/sqlite.git",
+  "ref": "b50e52db7f4868c376e276b06f63f30627cbdc21",
+  "limit": 40,
+  "trials": 5,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.8",
+  "checks": {
+    "oracle_cases": 501,
+    "nontrivially_certified_cases": 250
+  },
+  "files": [
+    {
+      "path": "src/vdbe.c",
+      "revisions": 40,
+      "first_revision": "6166c2ee488444efc43484691ef0f0f9bee20f59",
+      "last_revision": "2821eab33876c8b2aadf495f8a4ef323aa7ce5b9",
+      "omitted": {
+        "unchanged": 0,
+        "above_budget": 1
+      },
+      "patch_validation_ms": 564.254707,
+      "cases": {
+        "all_pairs": {
+          "pairs": 38,
+          "pairs_with_cut": 10,
+          "certified_cuts": 16,
+          "source_bytes": 24785393,
+          "local_distance_bytes": 77041,
+          "max_upper": 1641,
+          "median_ms": {
+            "edlib_full": 1077.03975,
+            "rapidfuzz_full": 33.329208,
+            "certified": 4.390833,
+            "edlib_with_bound": 53.474083,
+            "rapidfuzz_with_bound": 19.64725
+          },
+          "fastest_full_method": "rapidfuzz_with_bound",
+          "ratio_over_fastest_full": 4.475
+        },
+        "distant_edits": {
+          "pairs": 10,
+          "pairs_with_cut": 10,
+          "certified_cuts": 16,
+          "source_bytes": 6527916,
+          "local_distance_bytes": 19371,
+          "max_upper": 821,
+          "median_ms": {
+            "edlib_full": 288.564333,
+            "rapidfuzz_full": 27.209583,
+            "certified": 3.179834,
+            "edlib_with_bound": 51.695375,
+            "rapidfuzz_with_bound": 18.557417
+          },
+          "fastest_full_method": "rapidfuzz_with_bound",
+          "ratio_over_fastest_full": 5.836
+        },
+        "no_candidate_gap": {
+          "pairs": 28,
+          "pairs_with_cut": 0,
+          "certified_cuts": 0,
+          "source_bytes": 18257477,
+          "local_distance_bytes": 57670,
+          "max_upper": 1641,
+          "median_ms": {
+            "edlib_full": 788.309333,
+            "rapidfuzz_full": 5.81525,
+            "certified": 1.150708,
+            "edlib_with_bound": 2.026042,
+            "rapidfuzz_with_bound": 1.134417
+          },
+          "fastest_full_method": "rapidfuzz_with_bound",
+          "ratio_over_fastest_full": 0.986
+        }
+      }
+    },
+    {
+      "path": "src/select.c",
+      "revisions": 40,
+      "first_revision": "681d217d498b26b34123adb1ec57e0c7922ccb0b",
+      "last_revision": "3068666d10763ecb4a2e37109aea1c7356aa535a",
+      "omitted": {
+        "unchanged": 0,
+        "above_budget": 1
+      },
+      "patch_validation_ms": 578.881292,
+      "cases": {
+        "all_pairs": {
+          "pairs": 38,
+          "pairs_with_cut": 11,
+          "certified_cuts": 12,
+          "source_bytes": 26072717,
+          "local_distance_bytes": 164689,
+          "max_upper": 1937,
+          "median_ms": {
+            "edlib_full": 1192.609917,
+            "rapidfuzz_full": 113.228333,
+            "certified": 18.208667,
+            "edlib_with_bound": 119.026166,
+            "rapidfuzz_with_bound": 66.746791
+          },
+          "fastest_full_method": "rapidfuzz_with_bound",
+          "ratio_over_fastest_full": 3.666
+        },
+        "distant_edits": {
+          "pairs": 13,
+          "pairs_with_cut": 11,
+          "certified_cuts": 12,
+          "source_bytes": 8923142,
+          "local_distance_bytes": 125322,
+          "max_upper": 1937,
+          "median_ms": {
+            "edlib_full": 491.397834,
+            "rapidfuzz_full": 108.398458,
+            "certified": 17.597083,
+            "edlib_with_bound": 117.970875,
+            "rapidfuzz_with_bound": 66.156125
+          },
+          "fastest_full_method": "rapidfuzz_with_bound",
+          "ratio_over_fastest_full": 3.759
+        },
+        "no_candidate_gap": {
+          "pairs": 25,
+          "pairs_with_cut": 0,
+          "certified_cuts": 0,
+          "source_bytes": 17149575,
+          "local_distance_bytes": 39367,
+          "max_upper": 1066,
+          "median_ms": {
+            "edlib_full": 702.048917,
+            "rapidfuzz_full": 4.589792,
+            "certified": 0.465792,
+            "edlib_with_bound": 1.128625,
+            "rapidfuzz_with_bound": 0.422
+          },
+          "fastest_full_method": "rapidfuzz_with_bound",
+          "ratio_over_fastest_full": 0.906
+        }
+      }
+    },
+    {
+      "path": "src/where.c",
+      "revisions": 40,
+      "first_revision": "6f1110ce0518a8bb066c31526635b0d41c842e5f",
+      "last_revision": "8ff8b39a7b2ebfb07045191c8f799aafe60e0e65",
+      "omitted": {
+        "unchanged": 0,
+        "above_budget": 0
+      },
+      "patch_validation_ms": 568.230832,
+      "cases": {
+        "all_pairs": {
+          "pairs": 39,
+          "pairs_with_cut": 8,
+          "certified_cuts": 16,
+          "source_bytes": 23621036,
+          "local_distance_bytes": 218775,
+          "max_upper": 2130,
+          "median_ms": {
+            "edlib_full": 1268.728,
+            "rapidfuzz_full": 46.277041,
+            "certified": 11.586292,
+            "edlib_with_bound": 58.005834,
+            "rapidfuzz_with_bound": 19.397667
+          },
+          "fastest_full_method": "rapidfuzz_with_bound",
+          "ratio_over_fastest_full": 1.674
+        },
+        "distant_edits": {
+          "pairs": 9,
+          "pairs_with_cut": 8,
+          "certified_cuts": 16,
+          "source_bytes": 5462562,
+          "local_distance_bytes": 94781,
+          "max_upper": 1359,
+          "median_ms": {
+            "edlib_full": 266.951,
+            "rapidfuzz_full": 35.515625,
+            "certified": 8.917667,
+            "edlib_with_bound": 53.200792,
+            "rapidfuzz_with_bound": 17.035708
+          },
+          "fastest_full_method": "rapidfuzz_with_bound",
+          "ratio_over_fastest_full": 1.91
+        },
+        "no_candidate_gap": {
+          "pairs": 30,
+          "pairs_with_cut": 0,
+          "certified_cuts": 0,
+          "source_bytes": 18158474,
+          "local_distance_bytes": 123994,
+          "max_upper": 2130,
+          "median_ms": {
+            "edlib_full": 1003.833209,
+            "rapidfuzz_full": 10.599875,
+            "certified": 2.658542,
+            "edlib_with_bound": 4.770791,
+            "rapidfuzz_with_bound": 2.571667
+          },
+          "fastest_full_method": "rapidfuzz_with_bound",
+          "ratio_over_fastest_full": 0.967
+        }
+      }
+    }
+  ]
+}

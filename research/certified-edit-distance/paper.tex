@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Certified Split Points for Exact Edit Distance Between Revisions}
+\newcommand{\PaperShortTitle}{Certified edit-distance split points}
+\newcommand{\PaperDate}{December 2, 2026}
+\input{../paper-style.tex}
+\begin{document}
+\paperheading
+\begin{papersummary}
+Existing change records identify long equal runs between two revisions.
+We certify which runs can separate an exact Levenshtein calculation into
+independent problems. The certificate checks the uniqueness of disjoint
+eight-byte blocks inside a displacement band. Across 221 CPython and
+SQLite revision pairs, all distances agree with four reference
+configurations. For six per-file batches, the recorded speedup over the
+fastest reference ranges from \(1.67\) to \(4.48\).
+\end{papersummary}
+
+\section{Certified cuts}
+Write \(A,B\) for the input byte strings. A validated change record is
+a list of paired, ordered, nonoverlapping intervals in the two strings.
+The pieces between paired intervals, and the exterior pieces, match
+at their supplied alignments. Edits have unit insertion, deletion, and
+substitution costs. Summing the exact distances of the paired
+intervals gives a feasible total cost \(U\) by concatenation.
+
+At an edit-path state \((i,j)\), put \(d=j-i\) and
+\(\Delta=|B|-|A|\). An insertion or deletion changes displacement by
+one, and the other operations preserve it. A path of cost at most
+\(U\) therefore satisfies \(|d|+|\Delta-d|\le U\) at every state.
+For a block beginning at position \(p\) in an equal run, compare its
+bytes with every candidate start \(q\) allowed by the band with
+\(d=q-p\). A block passes if the only match is at its aligned start.
+
+\begin{theorem}
+An equal run containing \(U+1\) pairwise disjoint passing blocks can
+be cut at any aligned boundary within the run. The sum of the two
+resulting Levenshtein distances equals the full distance.
+\end{theorem}
+\begin{proof}
+Take an optimal path. A paid substitution or deletion disrupts at
+most one disjoint block of \(A\); an insertion disrupts a block only
+when it breaks its consecutive matches. At least one passing block
+survives intact. Its start is reached within the band, so the path
+meets the known alignment. The optimal path supplies a lower bound
+by the sum of the two distances at this meeting point, and
+concatenating optimal subpaths gives the opposite inequality.
+
+Moving the boundary along the matched run adds a common prefix to
+one subproblem and removes a common suffix from the other, or the
+reverse. For a common first symbol \(c\), matching \(c\) to itself in
+the edit recurrence gives the candidate \(D(A,B)\) for
+\(D(cA,cB)\). The other two candidates are \(1+D(A,cB)\) and
+\(1+D(cA,B)\). Each is at least \(D(A,B)\) by the triangle inequality
+and the cost of inserting or removing \(c\).
+Reversal gives the suffix identity. Thus both subproblem distances
+are invariant along the run. With several certified runs, the same
+optimal path meets every run in order, so the argument applies to
+all adjacent pieces.
+\end{proof}
+
+The program first obtains the interval cost bound. It compares bytes
+directly and keeps adjacent intervals together wherever a certified
+cut is unavailable. It sends the residual groups to RapidFuzz.
+For a control, take two identical strings made of 150 repetitions
+of \texttt{ab}. A change record can delete \texttt{ab} at the front
+and insert it at the end. The offset-two alignment forces a cost
+of at least four through such a cut, whereas the true distance is
+zero. The uniqueness test does not certify this alignment.
+
+\section{Measurements and verification}
+The two pinned first-parent histories provide the latest 40 versions
+per file. The experiment retains adjacent nonidentical revisions
+with at most 16,000 changed bytes and \(U\le 2,400\). The baseline
+uses the fastest of four full-file or trimmed Edlib and RapidFuzz
+configurations. The timed certificate includes constructing \(U\),
+verifying blocks, and solving the groups. It starts with validated
+change records.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+File & Pairs & Pairs with a cut & Baseline (ms) & Split (ms)\\
+\midrule
+CPython \texttt{configure} & 33 & 12 & 139.47 & 34.37\\
+CPython \texttt{bytecodes.c} & 36 & 8 & 33.61 & 8.36\\
+CPython \texttt{unicodeobject.c} & 37 & 13 & 70.03 & 26.21\\
+SQLite \texttt{vdbe.c} & 38 & 10 & 19.65 & 4.39\\
+SQLite \texttt{select.c} & 38 & 11 & 66.75 & 18.21\\
+SQLite \texttt{where.c} & 39 & 8 & 19.40 & 11.59\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are median batch wall times from five repetitions on the
+recorded macOS arm64 host. Producing and verifying the change records
+with Git costs an additional 564--666 ms per file. The standalone
+reference test uses dynamic programming on 501 small cases, including
+250 with a nontrivial certificate. Lean checks the displacement bound
+and the cut argument given the disjoint disruption, byte uniqueness,
+and equal-run cost premises. The mathematical proof above supplies
+these premises for the edit model. The C++ backend is checked by the
+reference comparisons. Exact seed-based alignment provides a related
+use of shared matches in sequence alignment.
+\href{https://doi.org/10.1093/bioinformatics/btae032}{A*PA}
+\par\artifact{certified-edit-distance}
+\end{document}
