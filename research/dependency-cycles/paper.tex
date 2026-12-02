@@ -10,7 +10,7 @@ For a fixed directed acyclic graph and a catalogue of optional edges,
 reachability through the fixed graph suffices to reduce each cycle
 query to the enabled optional edges. The reduction reports whether
 each enabled edge is on a cycle. On two citation graphs, indexing
-improves median query time by \(35.0\) to \(87.9\) times over the
+improves median query time by \(35.9\) to \(86.3\) times over the
 fastest tested baseline. A large patent graph gives the opposite
 ordering after shared component filtering.
 \end{papersummary}
@@ -79,10 +79,10 @@ HEP-PH. Every edited-edge mask is compared with full-graph SCC.
 \toprule
 Data & Scenario & Fastest baseline (ms) & Index (ms) & Speedup\\
 \midrule
-HEP-TH & Mixed & 0.396 & 0.00917 & \(43.2\times\)\\
-HEP-TH & Screened & 0.355 & 0.00404 & \(87.9\times\)\\
-HEP-PH & Mixed & 0.305 & 0.00871 & \(35.0\times\)\\
-HEP-PH & Screened & 0.270 & 0.00354 & \(76.4\times\)\\
+HEP-TH & Mixed & 0.39825 & 0.00904 & \(44.04\times\)\\
+HEP-TH & Screened & 0.35617 & 0.00413 & \(86.34\times\)\\
+HEP-PH & Mixed & 0.30942 & 0.00863 & \(35.87\times\)\\
+HEP-PH & Screened & 0.27813 & 0.00358 & \(77.62\times\)\\
 US patents & Screened & 0.00300 & 0.00379 & \(0.79\times\)\\
 \bottomrule
 \end{tabular}

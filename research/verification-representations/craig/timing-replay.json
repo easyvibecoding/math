@@ -1,0 +1,36 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "compiler_flags": [
+    "-O3",
+    "-std=c++20",
+    "-ffp-contract=off",
+    "-ffp-model=strict"
+  ],
+  "method_order": "one warmup per method, then alternating interval and midpoint",
+  "compilation_s": 0.8362020840868354,
+  "sine_table_s": 0.9136772078927606,
+  "methods": {
+    "Directed interval": {
+      "samples_s": [
+        1.8324415830429643,
+        1.8500059170182794,
+        1.841619708109647,
+        1.8427596669644117
+      ],
+      "median_s": 1.8421896875370294,
+      "mad_s": 0.004193104454316199
+    },
+    "Uncertified midpoint": {
+      "samples_s": [
+        0.8308977920096368,
+        0.8362901250366122,
+        1.0104262090753764,
+        0.8384988748002797
+      ],
+      "median_s": 0.837394499918446,
+      "mad_s": 0.0038005413953214884
+    }
+  }
+}

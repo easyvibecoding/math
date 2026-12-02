@@ -34,16 +34,16 @@ $$
 
 This follows by substituting $u=a+(b-a)s$ and expressing each $s^j$ in the degree-$d$ Bernstein basis. The basis is nonnegative on $s\in[0,1]$. The direct multivariate checker applies the transformation on each axis of the tensor.
 
-Each cell below gives **states / median wall milliseconds / peak traced Python bytes / certificate bytes**. Time includes certificate generation and JSON encoding, with three samples per method. Peak is from a separate run under Python's tracemalloc. A certificate's size is its compact JSON encoding. Direct counts power and Bernstein coefficient slots, intervals count pairs of bounds, and the partition counts local Bernstein coefficients plus factor references. The interval artifacts record valid enclosures and an unresolved decision.
+Each cell below gives **states / median wall milliseconds / peak traced Python bytes / certificate bytes**. Time includes certificate generation and JSON encoding, with six rotated samples per method after one warmup. Peak is from a separate run under Python's tracemalloc. A certificate's size is its compact JSON encoding. Direct counts power and Bernstein coefficient slots, intervals count pairs of bounds, and the partition counts local Bernstein coefficients plus factor references. The interval artifacts record valid enclosures and an unresolved decision.
 
 | Family | Size | Direct expansion · proved | Interval propagation · unresolved | Partition · proved |
 |---|---:|---:|---:|---:|
-| Shared attention | 3 | 14 / 0.861 / 4,376 / 275 | 5 / 0.044 / 2,434 / 277 | 9 / 0.217 / 2,108 / 421 |
-| Shared attention | 6 | 26 / 4.493 / 15,896 / 415 | 8 / 0.047 / 2,972 / 347 | 12 / 0.212 / 2,062 / 429 |
-| Shared attention | 9 | 38 / 16.443 / 42,072 / 650 | 11 / 0.093 / 3,862 / 432 | 15 / 0.263 / 2,089 / 438 |
-| Independent sigmoid | 3 | 54 / 0.252 / 2,008 / 395 | 12 / 0.088 / 4,011 / 391 | 21 / 0.601 / 3,200 / 803 |
-| Independent sigmoid | 6 | 1,458 / 4.840 / 55,090 / 7,564 | 24 / 0.167 / 7,205 / 611 | 42 / 1.442 / 5,185 / 1,377 |
-| Independent sigmoid | 9 | 39,366 / 221.526 / 1,885,274 / 274,332 | 36 / 0.163 / 11,357 / 861 | 63 / 1.507 / 7,348 / 1,951 |
+| Shared attention | 3 | 14 / 0.413 / 4,376 / 275 | 5 / 0.017 / 2,330 / 277 | 9 / 0.106 / 2,036 / 421 |
+| Shared attention | 6 | 26 / 2.088 / 15,928 / 415 | 8 / 0.022 / 2,972 / 347 | 12 / 0.102 / 2,062 / 429 |
+| Shared attention | 9 | 38 / 5.796 / 42,104 / 650 | 11 / 0.023 / 3,862 / 432 | 15 / 0.092 / 2,281 / 438 |
+| Independent sigmoid | 3 | 54 / 0.084 / 2,008 / 395 | 12 / 0.029 / 4,011 / 391 | 21 / 0.261 / 3,392 / 803 |
+| Independent sigmoid | 6 | 1,458 / 2.020 / 55,162 / 7,564 | 24 / 0.057 / 7,821 / 611 | 42 / 0.503 / 5,353 / 1,377 |
+| Independent sigmoid | 9 | 39,366 / 81.845 / 1,885,346 / 274,332 | 36 / 0.318 / 12,645 / 861 | 63 / 0.805 / 7,796 / 1,951 |
 
 The compact certificate has overhead on the smallest sigmoid case, where direct expansion ran faster and used fewer bytes. The measured timings depend on the implementation and host. [Results and environment](results.json)
 
@@ -56,7 +56,7 @@ $$
 -\prod_{i=1}^{n}(1+2u_i+u_i^2).
 $$
 
-For each exponent vector in $\{0,1,2\}^n$, let $s$ count its ones. The coefficient is $2^n-1$ when $s=0$, and $-2^s$ when $s>0$. For $n\ge1$ every coefficient is nonzero. This proves the $3^n$ growth of the fully expanded representation. The partition stores six local coefficients per independent input and $n$ factor references. At $n=16$ the expanded polynomial has $43{,}046{,}721$ nonzero terms. The direct method hit its configured 200,000-slot cutoff before allocation. A packed four-byte-per-coefficient array alone would occupy 172,186,884 bytes. The partitioned run proved the $n=16$ query with 112 states, a 3,303-byte certificate, and a 12,860-byte traced peak.
+For each exponent vector in $\{0,1,2\}^n$, let $s$ count its ones. The coefficient is $2^n-1$ when $s=0$, and $-2^s$ when $s>0$. For $n\ge1$ every coefficient is nonzero. This proves the $3^n$ growth of the fully expanded representation. The partition stores six local coefficients per independent input and $n$ factor references. At $n=16$ the expanded polynomial has $43{,}046{,}721$ nonzero terms. The direct method hit its configured 200,000-slot cutoff before allocation. A packed four-byte-per-coefficient array alone would occupy 172,186,884 bytes. The partitioned run proved the $n=16$ query with 112 states, a 3,303-byte certificate, and a 13,028-byte traced peak.
 
 Interval failure also occurs for one tied attention head. On $t\in[0,\log 2]$, relaxing the logits independently admits scores $(1,1,1/2)$, which yield $3/5$. The true minimum is $2/3$. Every nontrivial interval touching the equality point has an analogous loss of dependence. [Proof of the local failure](exact.md#a-zero-margin-regression-case)
 
@@ -67,7 +67,7 @@ The general softmax example checks the third probability for logits $(-7/10,1/5,
 Run from the repository root with Python 3.10 or newer and the pinned Lean toolchain on the executable search path.
 
 ~~~bash
-python3 -B research/verification-representations/neural/verify.py \
+python3 -B research/verification-representations/neural/verify.py --repeats 6 \
   --certificates /tmp/math-neural-certificates
 lake env lean -DwarningAsError=true \
   research/verification-representations/neural/ActivationCertificates.lean

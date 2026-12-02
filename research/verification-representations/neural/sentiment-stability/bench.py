@@ -47,15 +47,18 @@ METHODS = {
 
 
 def measure(query, runtime, budget, repeats, *, reverse=False):
-    names = tuple(METHODS)
+    names = tuple(reversed(METHODS)) if reverse else tuple(METHODS)
     snapshots = {}
     times = {name: [] for name in names}
-    for repetition in range(repeats):
-        order = tuple(reversed(names)) if bool(repetition % 2) != reverse else names
+    for repetition in range(-1, repeats):
+        offset = repetition % len(names)
+        order = names[offset:] + names[:offset]
         for name in order:
             start = perf_counter()
             result = examine(query, runtime, budget=budget, complete=True, **METHODS[name])
-            times[name].append((perf_counter() - start) * 1000)
+            elapsed = (perf_counter() - start) * 1000
+            if repetition >= 0:
+                times[name].append(elapsed)
             if snapshots.setdefault(name, result) != result:
                 raise RuntimeError(f"{name} gave inconsistent decisions or logits across repeats")
     return {
@@ -63,6 +66,7 @@ def measure(query, runtime, budget, repeats, *, reverse=False):
             **snapshots[name],
             "milliseconds": times[name],
             "median_ms": median(times[name]),
+            "mad_ms": median(abs(x - median(times[name])) for x in times[name]),
         }
         for name in names
     }
@@ -110,6 +114,7 @@ def main():
         "protocol": {
             "repeats": args.repeats, "model_startup_ms_excluding_interpreter": startup_ms,
             "scan_window": SCAN_WINDOW,
+            "method_order": "one full warmup per method, then cyclic rotation; alternating base order by case",
             "timed": "plan, candidate generation, tokenization, fixed-shape CPU inference and result assembly",
             "full_scan_within_budget": True,
             "packed_schedule": "reference with dense fixed-size batches and no canonical slot routing",

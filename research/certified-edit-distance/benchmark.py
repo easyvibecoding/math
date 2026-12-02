@@ -147,16 +147,23 @@ def read_pairs(reader, repo, ref, path, limit, counter):
 
 def measure(counter, pairs, trials, rng):
     results = [[] for _ in METHODS]
-    for _ in range(trials):
-        methods = list(range(len(METHODS)))
-        rng.shuffle(methods)
+    base_order = list(range(len(METHODS)))
+    rng.shuffle(base_order)
+    orders = []
+    for trial in range(-1, trials):
+        offset = trial % len(METHODS)
+        methods = base_order[offset:] + base_order[:offset]
+        if trial >= 0:
+            orders.append([METHODS[i] for i in methods])
         for method in methods:
             started = perf_counter_ns()
             for a, b, edits, expected, stats, _ in pairs:
                 got = counter.count(a, b, edits, method, stats.upper)[0]
                 if got != expected:
                     raise ValueError(f"{METHODS[method]} returned {got}, expected {expected}")
-            results[method].append((perf_counter_ns() - started) / 1e6)
+            elapsed = (perf_counter_ns() - started) / 1e6
+            if trial >= 0:
+                results[method].append(elapsed)
     times = {method: round(median(values), 6) for method, values in zip(METHODS, results)}
     fastest = min((value, name) for name, value in times.items() if name != "certified")
     return {
@@ -167,6 +174,10 @@ def measure(counter, pairs, trials, rng):
         "local_distance_bytes": sum(stats.local_bytes for _, _, _, _, stats, _ in pairs),
         "max_upper": max(p[4].upper for p in pairs),
         "median_ms": times, "fastest_full_method": fastest[1],
+        "samples_ms": dict(zip(METHODS, results)),
+        "mad_ms": {method: median(abs(x - median(values)) for x in values)
+                   for method, values in zip(METHODS, results)},
+        "timed_method_order": orders,
         "ratio_over_fastest_full": round(fastest[0] / times["certified"], 3),
     }
 

@@ -1,14 +1,4 @@
 {
-  "environment": {
-    "platform": "macOS 27.2.1 arm64",
-    "compiler": "Apple clang 21 (clang-2100.3.34.2)",
-    "flags": [
-      "-std=c++20",
-      "-O3"
-    ]
-  },
-  "edlib_revision": "0ddc23ea06abd95ab6227442acb4c27bd7607b68",
-  "rapidfuzz_cpp_revision": "194bcb34134a96e831e7eda2d6400e50c4390e46",
   "repo": "https://github.com/python/cpython.git",
   "ref": "a32f37ed99a37d188897b6071020007ec91cdb29",
   "limit": 40,
@@ -29,7 +19,7 @@
         "unchanged": 0,
         "above_budget": 6
       },
-      "patch_validation_ms": 665.517378,
+      "patch_validation_ms": 674.685168,
       "cases": {
         "all_pairs": {
           "pairs": 33,
@@ -39,14 +29,95 @@
           "local_distance_bytes": 341518,
           "max_upper": 2374,
           "median_ms": {
-            "edlib_full": 3930.715459,
-            "rapidfuzz_full": 230.613292,
-            "certified": 34.371833,
-            "edlib_with_bound": 293.286667,
-            "rapidfuzz_with_bound": 139.466167
+            "edlib_full": 3930.534125,
+            "rapidfuzz_full": 229.410833,
+            "certified": 34.56025,
+            "edlib_with_bound": 294.394834,
+            "rapidfuzz_with_bound": 138.172083
           },
           "fastest_full_method": "rapidfuzz_with_bound",
-          "ratio_over_fastest_full": 4.058
+          "samples_ms": {
+            "edlib_full": [
+              3941.757541,
+              3923.958458,
+              3930.072291,
+              4051.862125,
+              3930.534125
+            ],
+            "rapidfuzz_full": [
+              229.410833,
+              228.886416,
+              228.754584,
+              230.533083,
+              231.321125
+            ],
+            "certified": [
+              34.233,
+              34.54675,
+              34.660292,
+              34.56025,
+              34.649458
+            ],
+            "edlib_with_bound": [
+              292.559375,
+              294.922458,
+              293.3095,
+              294.394834,
+              295.291584
+            ],
+            "rapidfuzz_with_bound": [
+              141.940083,
+              138.172083,
+              136.777791,
+              144.899333,
+              138.015917
+            ]
+          },
+          "mad_ms": {
+            "edlib_full": 6.575667000000067,
+            "rapidfuzz_full": 0.6562490000000025,
+            "certified": 0.08920799999999929,
+            "edlib_with_bound": 0.8967499999999973,
+            "rapidfuzz_with_bound": 1.3942919999999788
+          },
+          "timed_method_order": [
+            [
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "certified",
+              "rapidfuzz_full"
+            ],
+            [
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "certified",
+              "rapidfuzz_full",
+              "edlib_with_bound"
+            ],
+            [
+              "edlib_full",
+              "certified",
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound"
+            ],
+            [
+              "certified",
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "edlib_full"
+            ],
+            [
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "certified"
+            ]
+          ],
+          "ratio_over_fastest_full": 3.998
         },
         "distant_edits": {
           "pairs": 12,
@@ -56,14 +127,95 @@
           "local_distance_bytes": 163755,
           "max_upper": 1648,
           "median_ms": {
-            "edlib_full": 1266.596541,
-            "rapidfuzz_full": 202.910125,
-            "certified": 26.276417,
-            "edlib_with_bound": 285.113917,
-            "rapidfuzz_with_bound": 129.499917
+            "edlib_full": 1267.691292,
+            "rapidfuzz_full": 205.033209,
+            "certified": 26.292083,
+            "edlib_with_bound": 288.137917,
+            "rapidfuzz_with_bound": 130.032542
           },
           "fastest_full_method": "rapidfuzz_with_bound",
-          "ratio_over_fastest_full": 4.928
+          "samples_ms": {
+            "edlib_full": [
+              1267.691292,
+              1271.088125,
+              1277.082375,
+              1267.336125,
+              1266.753
+            ],
+            "rapidfuzz_full": [
+              205.033209,
+              206.36575,
+              205.229667,
+              204.68125,
+              201.9895
+            ],
+            "certified": [
+              26.45175,
+              26.292083,
+              27.131458,
+              26.062584,
+              26.137458
+            ],
+            "edlib_with_bound": [
+              289.142667,
+              295.203375,
+              286.951375,
+              285.85825,
+              288.137917
+            ],
+            "rapidfuzz_with_bound": [
+              129.567209,
+              133.653667,
+              130.496208,
+              130.032542,
+              128.941291
+            ]
+          },
+          "mad_ms": {
+            "edlib_full": 0.9382920000000468,
+            "rapidfuzz_full": 0.3519589999999937,
+            "certified": 0.1596669999999989,
+            "edlib_with_bound": 1.1865420000000313,
+            "rapidfuzz_with_bound": 0.4653330000000153
+          },
+          "timed_method_order": [
+            [
+              "rapidfuzz_with_bound",
+              "rapidfuzz_full",
+              "certified",
+              "edlib_full",
+              "edlib_with_bound"
+            ],
+            [
+              "rapidfuzz_full",
+              "certified",
+              "edlib_full",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound"
+            ],
+            [
+              "certified",
+              "edlib_full",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "rapidfuzz_full"
+            ],
+            [
+              "edlib_full",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "rapidfuzz_full",
+              "certified"
+            ],
+            [
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "rapidfuzz_full",
+              "certified",
+              "edlib_full"
+            ]
+          ],
+          "ratio_over_fastest_full": 4.946
         },
         "no_candidate_gap": {
           "pairs": 21,
@@ -73,14 +225,95 @@
           "local_distance_bytes": 177763,
           "max_upper": 2374,
           "median_ms": {
-            "edlib_full": 2678.14425,
-            "rapidfuzz_full": 25.881,
-            "certified": 7.932042,
-            "edlib_with_bound": 7.43925,
-            "rapidfuzz_with_bound": 8.106708
+            "edlib_full": 2666.923375,
+            "rapidfuzz_full": 25.972292,
+            "certified": 8.2465,
+            "edlib_with_bound": 7.595666,
+            "rapidfuzz_with_bound": 8.045625
           },
           "fastest_full_method": "edlib_with_bound",
-          "ratio_over_fastest_full": 0.938
+          "samples_ms": {
+            "edlib_full": [
+              2668.162375,
+              2666.103625,
+              2666.923375,
+              2667.633875,
+              2664.595042
+            ],
+            "rapidfuzz_full": [
+              25.650833,
+              26.139666,
+              26.021042,
+              25.972292,
+              25.895875
+            ],
+            "certified": [
+              7.9285,
+              8.520709,
+              8.2465,
+              8.081834,
+              8.276833
+            ],
+            "edlib_with_bound": [
+              7.343333,
+              7.935875,
+              8.291083,
+              7.550167,
+              7.595666
+            ],
+            "rapidfuzz_with_bound": [
+              8.173583,
+              7.88725,
+              8.247709,
+              8.045625,
+              7.908083
+            ]
+          },
+          "mad_ms": {
+            "edlib_full": 0.819749999999658,
+            "rapidfuzz_full": 0.07641699999999929,
+            "certified": 0.16466599999999865,
+            "edlib_with_bound": 0.25233299999999925,
+            "rapidfuzz_with_bound": 0.13754199999999894
+          },
+          "timed_method_order": [
+            [
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "certified",
+              "rapidfuzz_full",
+              "edlib_with_bound"
+            ],
+            [
+              "edlib_full",
+              "certified",
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound"
+            ],
+            [
+              "certified",
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "edlib_full"
+            ],
+            [
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "certified"
+            ],
+            [
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "certified",
+              "rapidfuzz_full"
+            ]
+          ],
+          "ratio_over_fastest_full": 0.921
         }
       }
     },
@@ -93,7 +326,7 @@
         "unchanged": 0,
         "above_budget": 3
       },
-      "patch_validation_ms": 625.141163,
+      "patch_validation_ms": 639.932499,
       "cases": {
         "all_pairs": {
           "pairs": 36,
@@ -103,14 +336,95 @@
           "local_distance_bytes": 99928,
           "max_upper": 1146,
           "median_ms": {
-            "edlib_full": 815.928042,
-            "rapidfuzz_full": 50.266417,
-            "certified": 8.363042,
-            "edlib_with_bound": 83.517708,
-            "rapidfuzz_with_bound": 33.610209
+            "edlib_full": 814.700875,
+            "rapidfuzz_full": 49.864208,
+            "certified": 8.521708,
+            "edlib_with_bound": 83.545042,
+            "rapidfuzz_with_bound": 33.963
           },
           "fastest_full_method": "rapidfuzz_with_bound",
-          "ratio_over_fastest_full": 4.019
+          "samples_ms": {
+            "edlib_full": [
+              811.606792,
+              816.79,
+              820.7815,
+              814.700875,
+              814.107333
+            ],
+            "rapidfuzz_full": [
+              49.864208,
+              49.744292,
+              50.6395,
+              50.308958,
+              49.604166
+            ],
+            "certified": [
+              8.594333,
+              8.521708,
+              8.08025,
+              8.364958,
+              8.590584
+            ],
+            "edlib_with_bound": [
+              84.269917,
+              83.714334,
+              82.963916,
+              83.382666,
+              83.545042
+            ],
+            "rapidfuzz_with_bound": [
+              33.963,
+              33.693417,
+              33.527833,
+              34.149166,
+              34.675042
+            ]
+          },
+          "mad_ms": {
+            "edlib_full": 2.0891249999999673,
+            "rapidfuzz_full": 0.26004199999999855,
+            "certified": 0.07262500000000038,
+            "edlib_with_bound": 0.16929199999999867,
+            "rapidfuzz_with_bound": 0.26958300000000435
+          },
+          "timed_method_order": [
+            [
+              "certified",
+              "edlib_full",
+              "edlib_with_bound",
+              "rapidfuzz_full",
+              "rapidfuzz_with_bound"
+            ],
+            [
+              "edlib_full",
+              "edlib_with_bound",
+              "rapidfuzz_full",
+              "rapidfuzz_with_bound",
+              "certified"
+            ],
+            [
+              "edlib_with_bound",
+              "rapidfuzz_full",
+              "rapidfuzz_with_bound",
+              "certified",
+              "edlib_full"
+            ],
+            [
+              "rapidfuzz_full",
+              "rapidfuzz_with_bound",
+              "certified",
+              "edlib_full",
+              "edlib_with_bound"
+            ],
+            [
+              "rapidfuzz_with_bound",
+              "certified",
+              "edlib_full",
+              "edlib_with_bound",
+              "rapidfuzz_full"
+            ]
+          ],
+          "ratio_over_fastest_full": 3.985
         },
         "distant_edits": {
           "pairs": 8,
@@ -120,14 +434,95 @@
           "local_distance_bytes": 44055,
           "max_upper": 643,
           "median_ms": {
-            "edlib_full": 185.802208,
-            "rapidfuzz_full": 45.981958,
-            "certified": 7.668583,
-            "edlib_with_bound": 81.251333,
-            "rapidfuzz_with_bound": 32.934542
+            "edlib_full": 186.875292,
+            "rapidfuzz_full": 46.218916,
+            "certified": 7.574542,
+            "edlib_with_bound": 82.893625,
+            "rapidfuzz_with_bound": 33.770958
           },
           "fastest_full_method": "rapidfuzz_with_bound",
-          "ratio_over_fastest_full": 4.295
+          "samples_ms": {
+            "edlib_full": [
+              185.617583,
+              186.875292,
+              186.017791,
+              192.749375,
+              192.335375
+            ],
+            "rapidfuzz_full": [
+              46.155125,
+              45.8475,
+              46.218916,
+              47.582917,
+              49.931541
+            ],
+            "certified": [
+              7.399458,
+              7.787416,
+              7.355084,
+              7.608666,
+              7.574542
+            ],
+            "edlib_with_bound": [
+              81.261417,
+              82.893625,
+              82.248917,
+              84.91625,
+              83.730416
+            ],
+            "rapidfuzz_with_bound": [
+              33.091083,
+              33.583083,
+              33.770958,
+              34.490958,
+              36.1415
+            ]
+          },
+          "mad_ms": {
+            "edlib_full": 1.2577090000000055,
+            "rapidfuzz_full": 0.3714160000000035,
+            "certified": 0.17508400000000002,
+            "edlib_with_bound": 0.8367910000000052,
+            "rapidfuzz_with_bound": 0.6798750000000027
+          },
+          "timed_method_order": [
+            [
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "rapidfuzz_full",
+              "certified"
+            ],
+            [
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "rapidfuzz_full",
+              "certified",
+              "edlib_with_bound"
+            ],
+            [
+              "edlib_full",
+              "rapidfuzz_full",
+              "certified",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound"
+            ],
+            [
+              "rapidfuzz_full",
+              "certified",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "edlib_full"
+            ],
+            [
+              "certified",
+              "edlib_with_bound",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "rapidfuzz_full"
+            ]
+          ],
+          "ratio_over_fastest_full": 4.458
         },
         "no_candidate_gap": {
           "pairs": 28,
@@ -137,14 +532,95 @@
           "local_distance_bytes": 55873,
           "max_upper": 1146,
           "median_ms": {
-            "edlib_full": 628.291291,
-            "rapidfuzz_full": 4.145292,
-            "certified": 0.595,
-            "edlib_with_bound": 1.478834,
-            "rapidfuzz_with_bound": 0.555375
+            "edlib_full": 642.063042,
+            "rapidfuzz_full": 4.430792,
+            "certified": 0.840167,
+            "edlib_with_bound": 1.552542,
+            "rapidfuzz_with_bound": 0.638041
           },
           "fastest_full_method": "rapidfuzz_with_bound",
-          "ratio_over_fastest_full": 0.933
+          "samples_ms": {
+            "edlib_full": [
+              632.717,
+              636.674458,
+              642.063042,
+              646.669958,
+              658.326375
+            ],
+            "rapidfuzz_full": [
+              4.274834,
+              4.04975,
+              4.587584,
+              4.773458,
+              4.430792
+            ],
+            "certified": [
+              1.214041,
+              1.001709,
+              0.665708,
+              0.840167,
+              0.789625
+            ],
+            "edlib_with_bound": [
+              1.498375,
+              1.552542,
+              1.641791,
+              1.55125,
+              1.594625
+            ],
+            "rapidfuzz_with_bound": [
+              0.5535,
+              0.595125,
+              0.850708,
+              0.638041,
+              1.059959
+            ]
+          },
+          "mad_ms": {
+            "edlib_full": 5.388584000000037,
+            "rapidfuzz_full": 0.15679199999999938,
+            "certified": 0.16154199999999996,
+            "edlib_with_bound": 0.04208299999999987,
+            "rapidfuzz_with_bound": 0.08454099999999998
+          },
+          "timed_method_order": [
+            [
+              "certified",
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "edlib_full",
+              "rapidfuzz_with_bound"
+            ],
+            [
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "edlib_full",
+              "rapidfuzz_with_bound",
+              "certified"
+            ],
+            [
+              "edlib_with_bound",
+              "edlib_full",
+              "rapidfuzz_with_bound",
+              "certified",
+              "rapidfuzz_full"
+            ],
+            [
+              "edlib_full",
+              "rapidfuzz_with_bound",
+              "certified",
+              "rapidfuzz_full",
+              "edlib_with_bound"
+            ],
+            [
+              "rapidfuzz_with_bound",
+              "certified",
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "edlib_full"
+            ]
+          ],
+          "ratio_over_fastest_full": 0.759
         }
       }
     },
@@ -157,7 +633,7 @@
         "unchanged": 0,
         "above_budget": 2
       },
-      "patch_validation_ms": 630.248207,
+      "patch_validation_ms": 738.163293,
       "cases": {
         "all_pairs": {
           "pairs": 37,
@@ -167,14 +643,95 @@
           "local_distance_bytes": 290511,
           "max_upper": 1863,
           "median_ms": {
-            "edlib_full": 1587.893542,
-            "rapidfuzz_full": 115.395084,
-            "certified": 26.207667,
-            "edlib_with_bound": 163.303958,
-            "rapidfuzz_with_bound": 70.026417
+            "edlib_full": 1655.480834,
+            "rapidfuzz_full": 121.263209,
+            "certified": 26.728,
+            "edlib_with_bound": 178.228459,
+            "rapidfuzz_with_bound": 77.165042
           },
           "fastest_full_method": "rapidfuzz_with_bound",
-          "ratio_over_fastest_full": 2.672
+          "samples_ms": {
+            "edlib_full": [
+              1655.480834,
+              1670.320542,
+              1594.618833,
+              1626.602042,
+              2037.859667
+            ],
+            "rapidfuzz_full": [
+              124.681791,
+              121.263209,
+              114.516292,
+              115.65775,
+              126.096542
+            ],
+            "certified": [
+              28.326459,
+              26.728,
+              26.389084,
+              26.651833,
+              43.291917
+            ],
+            "edlib_with_bound": [
+              173.69725,
+              178.444083,
+              173.928958,
+              178.228459,
+              205.21375
+            ],
+            "rapidfuzz_with_bound": [
+              77.031292,
+              79.454292,
+              69.558209,
+              77.165042,
+              312.324417
+            ]
+          },
+          "mad_ms": {
+            "edlib_full": 28.878791999999976,
+            "rapidfuzz_full": 4.833332999999996,
+            "certified": 0.3389160000000011,
+            "edlib_with_bound": 4.299500999999992,
+            "rapidfuzz_with_bound": 2.2892499999999956
+          },
+          "timed_method_order": [
+            [
+              "certified",
+              "rapidfuzz_with_bound",
+              "edlib_with_bound",
+              "edlib_full",
+              "rapidfuzz_full"
+            ],
+            [
+              "rapidfuzz_with_bound",
+              "edlib_with_bound",
+              "edlib_full",
+              "rapidfuzz_full",
+              "certified"
+            ],
+            [
+              "edlib_with_bound",
+              "edlib_full",
+              "rapidfuzz_full",
+              "certified",
+              "rapidfuzz_with_bound"
+            ],
+            [
+              "edlib_full",
+              "rapidfuzz_full",
+              "certified",
+              "rapidfuzz_with_bound",
+              "edlib_with_bound"
+            ],
+            [
+              "rapidfuzz_full",
+              "certified",
+              "rapidfuzz_with_bound",
+              "edlib_with_bound",
+              "edlib_full"
+            ]
+          ],
+          "ratio_over_fastest_full": 2.887
         },
         "distant_edits": {
           "pairs": 13,
@@ -184,14 +741,95 @@
           "local_distance_bytes": 206795,
           "max_upper": 1382,
           "median_ms": {
-            "edlib_full": 603.674709,
-            "rapidfuzz_full": 107.693542,
-            "certified": 23.705417,
-            "edlib_with_bound": 159.722584,
-            "rapidfuzz_with_bound": 67.957625
+            "edlib_full": 609.044083,
+            "rapidfuzz_full": 109.385833,
+            "certified": 24.096791,
+            "edlib_with_bound": 160.854083,
+            "rapidfuzz_with_bound": 68.178209
           },
           "fastest_full_method": "rapidfuzz_with_bound",
-          "ratio_over_fastest_full": 2.867
+          "samples_ms": {
+            "edlib_full": [
+              606.678375,
+              607.291875,
+              609.377375,
+              609.044083,
+              609.838167
+            ],
+            "rapidfuzz_full": [
+              129.731,
+              107.698,
+              112.668,
+              108.779542,
+              109.385833
+            ],
+            "certified": [
+              24.199334,
+              23.43075,
+              24.096791,
+              24.105125,
+              23.574875
+            ],
+            "edlib_with_bound": [
+              194.244083,
+              160.258667,
+              160.854083,
+              160.4025,
+              160.887
+            ],
+            "rapidfuzz_with_bound": [
+              73.864917,
+              68.178209,
+              68.554917,
+              67.953458,
+              67.68925
+            ]
+          },
+          "mad_ms": {
+            "edlib_full": 0.794083999999998,
+            "rapidfuzz_full": 1.687833000000012,
+            "certified": 0.10254300000000072,
+            "edlib_with_bound": 0.4515829999999994,
+            "rapidfuzz_with_bound": 0.3767080000000078
+          },
+          "timed_method_order": [
+            [
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "certified",
+              "rapidfuzz_with_bound",
+              "edlib_full"
+            ],
+            [
+              "edlib_with_bound",
+              "certified",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "rapidfuzz_full"
+            ],
+            [
+              "certified",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "rapidfuzz_full",
+              "edlib_with_bound"
+            ],
+            [
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "certified"
+            ],
+            [
+              "edlib_full",
+              "rapidfuzz_full",
+              "edlib_with_bound",
+              "certified",
+              "rapidfuzz_with_bound"
+            ]
+          ],
+          "ratio_over_fastest_full": 2.829
         },
         "no_candidate_gap": {
           "pairs": 24,
@@ -201,16 +839,107 @@
           "local_distance_bytes": 83716,
           "max_upper": 1863,
           "median_ms": {
-            "edlib_full": 975.135292,
-            "rapidfuzz_full": 8.221417,
-            "certified": 2.647584,
-            "edlib_with_bound": 3.923958,
-            "rapidfuzz_with_bound": 2.782125
+            "edlib_full": 998.769042,
+            "rapidfuzz_full": 8.280208,
+            "certified": 2.647417,
+            "edlib_with_bound": 3.896792,
+            "rapidfuzz_with_bound": 2.639458
           },
           "fastest_full_method": "rapidfuzz_with_bound",
-          "ratio_over_fastest_full": 1.051
+          "samples_ms": {
+            "edlib_full": [
+              1165.637958,
+              983.240625,
+              984.2135,
+              1012.555958,
+              998.769042
+            ],
+            "rapidfuzz_full": [
+              8.474792,
+              8.280208,
+              8.486875,
+              7.970125,
+              7.972417
+            ],
+            "certified": [
+              2.647417,
+              2.660042,
+              2.563,
+              2.70675,
+              2.636041
+            ],
+            "edlib_with_bound": [
+              3.810667,
+              3.896792,
+              3.814208,
+              3.963583,
+              4.351667
+            ],
+            "rapidfuzz_with_bound": [
+              2.761041,
+              2.639458,
+              2.592917,
+              2.588958,
+              2.640208
+            ]
+          },
+          "mad_ms": {
+            "edlib_full": 14.55554200000006,
+            "rapidfuzz_full": 0.2066669999999995,
+            "certified": 0.012624999999999886,
+            "edlib_with_bound": 0.08258400000000021,
+            "rapidfuzz_with_bound": 0.046540999999999944
+          },
+          "timed_method_order": [
+            [
+              "certified",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "edlib_with_bound",
+              "rapidfuzz_full"
+            ],
+            [
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "edlib_with_bound",
+              "rapidfuzz_full",
+              "certified"
+            ],
+            [
+              "edlib_full",
+              "edlib_with_bound",
+              "rapidfuzz_full",
+              "certified",
+              "rapidfuzz_with_bound"
+            ],
+            [
+              "edlib_with_bound",
+              "rapidfuzz_full",
+              "certified",
+              "rapidfuzz_with_bound",
+              "edlib_full"
+            ],
+            [
+              "rapidfuzz_full",
+              "certified",
+              "rapidfuzz_with_bound",
+              "edlib_full",
+              "edlib_with_bound"
+            ]
+          ],
+          "ratio_over_fastest_full": 0.997
         }
       }
     }
-  ]
+  ],
+  "environment": {
+    "platform": "macOS 27.2.1 arm64",
+    "compiler": "Apple clang 21 (clang-2100.3.34.2)",
+    "flags": [
+      "-std=c++20",
+      "-O3"
+    ]
+  },
+  "edlib_revision": "0ddc23ea06abd95ab6227442acb4c27bd7607b68",
+  "rapidfuzz_cpp_revision": "194bcb34134a96e831e7eda2d6400e50c4390e46"
 }

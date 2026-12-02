@@ -81,9 +81,9 @@ For \(p=(\pi,3t,3t,3t)\), \(t=2\arctan(1/18)\), \(s=31/64\),
 exact arithmetic over \(\Q(\sqrt 3)\) gives negative inertia 162 and 164
 at shifts \(0.45270\) and \(0.45272\), respectively, and no nullity.
 The count difference proves \(g_*<0.45272\). The interval sweep took
-3.62 seconds and its midpoint control took 1.41 seconds on the same
-machine, excluding compilation and 1.59 seconds to build the certified
-sine table. The value \(0.452694514\) is only a numerical candidate.
+a median of 1.84 seconds and its midpoint control took 0.84 seconds
+on the same machine. Compilation and the 0.91-second certified sine table
+build are reported separately. The value \(0.452694514\) is only a numerical candidate.
 
 \paragraph{The separate comparison estimate.}
 For the reconstructed \(SU(5)\) fields in Craig B.3, the oriented Wilson
@@ -164,12 +164,12 @@ Traced Python memory and full timing samples are in the raw JSON.
 \toprule
 Family & \(n\) & Expansion & Interval & Partition\\
 \midrule
-Shared attention & 3 & \(14/.861/275\) & \(5/.044/277\) & \(9/.217/421\)\\
- & 6 & \(26/4.493/415\) & \(8/.047/347\) & \(12/.212/429\)\\
- & 9 & \(38/16.443/650\) & \(11/.093/432\) & \(15/.263/438\)\\
-Independent sigmoid & 3 & \(54/.252/395\) & \(12/.088/391\) & \(21/.601/803\)\\
- & 6 & \(1458/4.840/7564\) & \(24/.167/611\) & \(42/1.442/1377\)\\
- & 9 & \(39366/221.526/274332\) & \(36/.163/861\) & \(63/1.507/1951\)\\
+Shared attention & 3 & \(14/0.413/275\) & \(5/0.017/277\) & \(9/0.106/421\)\\
+ & 6 & \(26/2.088/415\) & \(8/0.022/347\) & \(12/0.102/429\)\\
+ & 9 & \(38/5.796/650\) & \(11/0.023/432\) & \(15/0.092/438\)\\
+Independent sigmoid & 3 & \(54/0.084/395\) & \(12/0.029/391\) & \(21/0.261/803\)\\
+ & 6 & \(1458/2.020/7564\) & \(24/0.057/611\) & \(42/0.503/1377\)\\
+ & 9 & \(39366/81.845/274332\) & \(36/0.318/861\) & \(63/0.805/1951\)\\
 \bottomrule
 \end{tabular}\par}
 \smallskip
@@ -246,10 +246,10 @@ We compared 120 requests against fresh SuperLU factorization, each using
 eight sources and eight targets. Selected maximum absolute disagreement
 was \(1.94\times10^{-16}\). Twelve independent rational checks had maximum
 certified upper bound \(7.43\times10^{-15}\). On the \(96^2\) grid with
-one defect, solve times were 0.150 ms selected versus 34.906 ms direct,
-and the first query check took 0.378 ms after a one-time 159 ms check.
-At \(16^2\) and 256 defects the selected solve was 3.987 ms versus
-0.576 ms direct, excluding a 71.9 ms check. This is a measured crossover,
+one defect, solve times were 0.098 ms selected versus 22.172 ms direct,
+and the first query check took 0.175 ms after a one-time 98 ms check.
+At \(16^2\) and 256 defects the selected solve was 2.308 ms versus
+0.331 ms direct, excluding a 40.8 ms check. This is a measured crossover,
 not a general asymptotic benchmark. In a \(4^2\) weak-ground test at
 \(\mu=2^{-58}\), putting the constant mode in the binary64 lookup erased
 all four returned voltages. Separating the mode reduced the maximum

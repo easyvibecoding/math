@@ -12,7 +12,7 @@ independent problems. The certificate checks the uniqueness of disjoint
 eight-byte blocks inside a displacement band. Across 221 CPython and
 SQLite revision pairs, all distances agree with four reference
 configurations. For six per-file batches, the recorded speedup over the
-fastest reference ranges from \(1.67\) to \(4.48\).
+fastest reference ranges from \(1.66\) to \(4.37\).
 \end{papersummary}
 
 \section{Certified cuts}
@@ -82,19 +82,19 @@ change records.
 \toprule
 File & Pairs & Pairs with a cut & Baseline (ms) & Split (ms)\\
 \midrule
-CPython \texttt{configure} & 33 & 12 & 139.47 & 34.37\\
-CPython \texttt{bytecodes.c} & 36 & 8 & 33.61 & 8.36\\
-CPython \texttt{unicodeobject.c} & 37 & 13 & 70.03 & 26.21\\
-SQLite \texttt{vdbe.c} & 38 & 10 & 19.65 & 4.39\\
-SQLite \texttt{select.c} & 38 & 11 & 66.75 & 18.21\\
-SQLite \texttt{where.c} & 39 & 8 & 19.40 & 11.59\\
+CPython \texttt{configure} & 33 & 12 & 138.17 & 34.56\\
+CPython \texttt{bytecodes.c} & 36 & 8 & 33.96 & 8.52\\
+CPython \texttt{unicodeobject.c} & 37 & 13 & 77.17 & 26.73\\
+SQLite \texttt{vdbe.c} & 38 & 10 & 19.61 & 4.48\\
+SQLite \texttt{select.c} & 38 & 11 & 66.83 & 18.22\\
+SQLite \texttt{where.c} & 39 & 8 & 19.52 & 11.79\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 These are median batch wall times from five repetitions on the
 recorded macOS arm64 host. Producing and verifying the change records
-with Git costs an additional 564--666 ms per file. The standalone
+with Git costs an additional 564--738 ms per file. The standalone
 reference test uses dynamic programming on 501 small cases, including
 250 with a nontrivial certificate. Lean checks the displacement bound
 and the cut argument given the disjoint disruption, byte uniqueness,

@@ -30,13 +30,13 @@ The strongest baseline reuses components of the graph with all optional edges en
 
 | DAG | Component vertices | Scenario | Fastest baseline | Indexed query | Speedup |
 |---|---:|---|---:|---:|---:|
-| HEP-TH | 20,086 | Mixed | 0.396 ms | 0.00917 ms | 43.2× |
-| HEP-TH | 20,086 | Screened | 0.355 ms | 0.00404 ms | 87.9× |
-| HEP-PH | 21,608 | Mixed | 0.305 ms | 0.00871 ms | 35.0× |
-| HEP-PH | 21,608 | Screened | 0.270 ms | 0.00354 ms | 76.4× |
+| HEP-TH | 20,086 | Mixed | 0.39825 ms | 0.00904 ms | 44.04× |
+| HEP-TH | 20,086 | Screened | 0.35617 ms | 0.00413 ms | 86.34× |
+| HEP-PH | 21,608 | Mixed | 0.30942 ms | 0.00863 ms | 35.87× |
+| HEP-PH | 21,608 | Screened | 0.27813 ms | 0.00358 ms | 77.62× |
 | US patents | 3,774,768 | Screened | 0.00300 ms | 0.00379 ms | 0.79× |
 
-The bit tables for the two arXiv graphs took about 58 KiB and 0.77–1.04 ms to build, in addition to the shared component preprocessing. On the patent graph, the component filter already restricted return-path searches to small components, so the per-edge search was fastest. The resulting component structure determines whether the index is worthwhile. Every query was checked edge by edge against full-graph SCC. An independent DFS also checked 3,200 small-graph cases. [Timing, index construction, and controls](results.json)
+The bit tables for the two arXiv graphs took about 58 KiB and 0.77–1.09 ms to build, in addition to the shared component preprocessing. On the patent graph, the component filter already restricted return-path searches to small components, so the per-edge search was fastest. The resulting component structure determines whether the index is worthwhile. Every query was checked edge by edge against full-graph SCC. An independent DFS also checked 3,200 small-graph cases. [Timing, index construction, and controls](results.json)
 
 ## Reproduce
 

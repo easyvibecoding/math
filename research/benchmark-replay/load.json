@@ -1,0 +1,1687 @@
+{
+  "historical_commit": "0d09c26a98c2d3d6aebe3422797b1fab7cfb0178",
+  "sampling": {
+    "interval_s": 1,
+    "consecutive_idle_samples_before": 2,
+    "min_idle_before_percent": 85,
+    "retry_if_both_post_samples_below_percent": 80
+  },
+  "native_compilation_before_timing": [
+    {
+      "topic": "distance.so",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+      "elapsed_s": 1.1931766669731587
+    },
+    {
+      "topic": "cycles",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+      "elapsed_s": 1.4677060001995414
+    },
+    {
+      "topic": "forest",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+      "elapsed_s": 1.3467339158523828
+    }
+  ],
+  "runs": [
+    {
+      "label": "activation",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 6.053,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:04:49+00:00",
+          "idle_percent": 86.289,
+          "load_average": [
+            1.53271484375,
+            2.8486328125,
+            6.65087890625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:04:50+00:00",
+          "idle_percent": 85.088,
+          "load_average": [
+            1.48974609375,
+            2.81787109375,
+            6.61767578125
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:04:50+00:00",
+        "idle_percent": 85.088,
+        "load_average": [
+          1.48974609375,
+          2.81787109375,
+          6.61767578125
+        ]
+      },
+      "elapsed_s_including_process_startup": 1.5608307078946382,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:04:52+00:00",
+          "idle_percent": 87.86,
+          "load_average": [
+            1.48974609375,
+            2.81787109375,
+            6.61767578125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:04:53+00:00",
+          "idle_percent": 59.176,
+          "load_average": [
+            1.48974609375,
+            2.81787109375,
+            6.61767578125
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": false,
+      "exclusion": "diagnostic run used Python 3.12.8 rather than historical 3.15.2"
+    },
+    {
+      "label": "activation-matched",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "cores": 8,
+      "idle_threshold_percent": 85,
+      "wait_s": 6.054,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:16:19+00:00",
+          "idle_percent": 85.268,
+          "load_average": [
+            2.0166015625,
+            2.37353515625,
+            4.28759765625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:16:20+00:00",
+          "idle_percent": 85.482,
+          "load_average": [
+            2.0166015625,
+            2.37353515625,
+            4.28759765625
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:16:20+00:00",
+        "idle_percent": 85.482,
+        "load_average": [
+          2.0166015625,
+          2.37353515625,
+          4.28759765625
+        ]
+      },
+      "elapsed_s_including_process_startup": 1.2643318341579288,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:16:23+00:00",
+          "idle_percent": 85.213,
+          "load_average": [
+            2.17529296875,
+            2.400390625,
+            4.28564453125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:16:24+00:00",
+          "idle_percent": 84.085,
+          "load_average": [
+            2.17529296875,
+            2.400390625,
+            4.28564453125
+          ]
+        }
+      ],
+      "status": "ran",
+      "accepted": true,
+      "attempt": 2,
+      "python": "3.15.2"
+    },
+    {
+      "label": "coupled",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 21.21,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:05:14+00:00",
+          "idle_percent": 85.732,
+          "load_average": [
+            1.984375,
+            2.8447265625,
+            6.53857421875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:05:15+00:00",
+          "idle_percent": 85.088,
+          "load_average": [
+            1.8251953125,
+            2.79736328125,
+            6.5
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:05:15+00:00",
+        "idle_percent": 85.088,
+        "load_average": [
+          1.8251953125,
+          2.79736328125,
+          6.5
+        ]
+      },
+      "elapsed_s_including_process_startup": 19.875944499857724,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:05:36+00:00",
+          "idle_percent": 81.92,
+          "load_average": [
+            1.98583984375,
+            2.775390625,
+            6.40625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:05:37+00:00",
+          "idle_percent": 82.522,
+          "load_average": [
+            1.98583984375,
+            2.775390625,
+            6.40625
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "minimum",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 11.077,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:05:47+00:00",
+          "idle_percent": 85.445,
+          "load_average": [
+            1.9814453125,
+            2.7490234375,
+            6.3544921875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:05:48+00:00",
+          "idle_percent": 85.679,
+          "load_average": [
+            1.9814453125,
+            2.7490234375,
+            6.3544921875
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:05:48+00:00",
+        "idle_percent": 85.679,
+        "load_average": [
+          1.9814453125,
+          2.7490234375,
+          6.3544921875
+        ]
+      },
+      "elapsed_s_including_process_startup": 27.561129875015467,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:06:16+00:00",
+          "idle_percent": 86.658,
+          "load_average": [
+            2.091796875,
+            2.70654296875,
+            6.21337890625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:06:17+00:00",
+          "idle_percent": 83.208,
+          "load_average": [
+            2.091796875,
+            2.70654296875,
+            6.21337890625
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "fourier",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 3.043,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:06:19+00:00",
+          "idle_percent": 86.859,
+          "load_average": [
+            2.091796875,
+            2.70654296875,
+            6.21337890625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:06:20+00:00",
+          "idle_percent": 86.625,
+          "load_average": [
+            2.083984375,
+            2.6943359375,
+            6.1884765625
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:06:20+00:00",
+        "idle_percent": 86.625,
+        "load_average": [
+          2.083984375,
+          2.6943359375,
+          6.1884765625
+        ]
+      },
+      "elapsed_s_including_process_startup": 2.8070189168211073,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:06:24+00:00",
+          "idle_percent": 86.875,
+          "load_average": [
+            2.083984375,
+            2.6943359375,
+            6.1884765625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:06:25+00:00",
+          "idle_percent": 85.037,
+          "load_average": [
+            2.1572265625,
+            2.69921875,
+            6.16943359375
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "craig",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 2.035,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:06:26+00:00",
+          "idle_percent": 86.017,
+          "load_average": [
+            2.1572265625,
+            2.69921875,
+            6.16943359375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:06:27+00:00",
+          "idle_percent": 85.037,
+          "load_average": [
+            2.1572265625,
+            2.69921875,
+            6.16943359375
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:06:27+00:00",
+        "idle_percent": 85.037,
+        "load_average": [
+          2.1572265625,
+          2.69921875,
+          6.16943359375
+        ]
+      },
+      "elapsed_s_including_process_startup": 15.935718292137608,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:06:44+00:00",
+          "idle_percent": 85.732,
+          "load_average": [
+            2.13427734375,
+            2.6650390625,
+            6.095703125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:06:45+00:00",
+          "idle_percent": 85.75,
+          "load_average": [
+            2.04296875,
+            2.63720703125,
+            6.0654296875
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": false,
+      "exclusion": "diagnostic run used Python 3.12.8 rather than historical 3.15.2"
+    },
+    {
+      "label": "craig-matched",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "cores": 8,
+      "idle_threshold_percent": 85,
+      "wait_s": 4.042,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:16:27+00:00",
+          "idle_percent": 85.536,
+          "load_average": [
+            2.0810546875,
+            2.376953125,
+            4.26611328125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:16:28+00:00",
+          "idle_percent": 86.267,
+          "load_average": [
+            2.0810546875,
+            2.376953125,
+            4.26611328125
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:16:28+00:00",
+        "idle_percent": 86.267,
+        "load_average": [
+          2.0810546875,
+          2.376953125,
+          4.26611328125
+        ]
+      },
+      "elapsed_s_including_process_startup": 16.23962966701947,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:16:45+00:00",
+          "idle_percent": 86.358,
+          "load_average": [
+            2.3701171875,
+            2.423828125,
+            4.2490234375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:16:46+00:00",
+          "idle_percent": 85.411,
+          "load_average": [
+            2.3701171875,
+            2.423828125,
+            4.2490234375
+          ]
+        }
+      ],
+      "status": "ran",
+      "accepted": true,
+      "attempt": 2,
+      "python": "3.15.2"
+    },
+    {
+      "label": "sentiment",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 2.034,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:06:46+00:00",
+          "idle_percent": 85.411,
+          "load_average": [
+            2.04296875,
+            2.63720703125,
+            6.0654296875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:06:47+00:00",
+          "idle_percent": 86.466,
+          "load_average": [
+            2.04296875,
+            2.63720703125,
+            6.0654296875
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:06:47+00:00",
+        "idle_percent": 86.466,
+        "load_average": [
+          2.04296875,
+          2.63720703125,
+          6.0654296875
+        ]
+      },
+      "elapsed_s_including_process_startup": 31.690031749894843,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:07:20+00:00",
+          "idle_percent": 83.563,
+          "load_average": [
+            2.185546875,
+            2.611328125,
+            5.9169921875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:07:21+00:00",
+          "idle_percent": 75.594,
+          "load_average": [
+            2.185546875,
+            2.611328125,
+            5.9169921875
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "cpython",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 4.045,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:07:24+00:00",
+          "idle_percent": 86.891,
+          "load_average": [
+            2.185546875,
+            2.611328125,
+            5.9169921875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:07:25+00:00",
+          "idle_percent": 85.518,
+          "load_average": [
+            2.33056640625,
+            2.63427734375,
+            5.9052734375
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:07:25+00:00",
+        "idle_percent": 85.518,
+        "load_average": [
+          2.33056640625,
+          2.63427734375,
+          5.9052734375
+        ]
+      },
+      "elapsed_s_including_process_startup": 100.19951325003058,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:09:06+00:00",
+          "idle_percent": 67.25,
+          "load_average": [
+            3.2705078125,
+            2.93310546875,
+            5.6591796875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:09:07+00:00",
+          "idle_percent": 85.893,
+          "load_average": [
+            3.2705078125,
+            2.93310546875,
+            5.6591796875
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "sqlite",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 22.102,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:09:29+00:00",
+          "idle_percent": 85.411,
+          "load_average": [
+            2.544921875,
+            2.79052734375,
+            5.54443359375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:09:30+00:00",
+          "idle_percent": 86.375,
+          "load_average": [
+            2.544921875,
+            2.79052734375,
+            5.54443359375
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:09:30+00:00",
+        "idle_percent": 86.375,
+        "load_average": [
+          2.544921875,
+          2.79052734375,
+          5.54443359375
+        ]
+      },
+      "elapsed_s_including_process_startup": 53.48745095799677,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:10:24+00:00",
+          "idle_percent": 86.052,
+          "load_average": [
+            2.73681640625,
+            2.794921875,
+            5.37109375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:10:25+00:00",
+          "idle_percent": 85.268,
+          "load_average": [
+            2.73681640625,
+            2.794921875,
+            5.37109375
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "cycles-0",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 8.055,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:10:32+00:00",
+          "idle_percent": 86.483,
+          "load_average": [
+            2.86328125,
+            2.81787109375,
+            5.3486328125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:10:33+00:00",
+          "idle_percent": 86.967,
+          "load_average": [
+            2.86328125,
+            2.81787109375,
+            5.3486328125
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:10:33+00:00",
+        "idle_percent": 86.967,
+        "load_average": [
+          2.86328125,
+          2.81787109375,
+          5.3486328125
+        ]
+      },
+      "elapsed_s_including_process_startup": 1.8825959579553455,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:10:36+00:00",
+          "idle_percent": 81.932,
+          "load_average": [
+            2.6337890625,
+            2.77099609375,
+            5.31689453125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:10:37+00:00",
+          "idle_percent": 82.915,
+          "load_average": [
+            2.6337890625,
+            2.77099609375,
+            5.31689453125
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "cycles-1",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 4.042,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:10:40+00:00",
+          "idle_percent": 85.213,
+          "load_average": [
+            2.6337890625,
+            2.77099609375,
+            5.31689453125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:10:41+00:00",
+          "idle_percent": 85.91,
+          "load_average": [
+            2.5830078125,
+            2.7578125,
+            5.29736328125
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:10:41+00:00",
+        "idle_percent": 85.91,
+        "load_average": [
+          2.5830078125,
+          2.7578125,
+          5.29736328125
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.9021714169066399,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:10:43+00:00",
+          "idle_percent": 84.769,
+          "load_average": [
+            2.5830078125,
+            2.7578125,
+            5.29736328125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:10:44+00:00",
+          "idle_percent": 84.962,
+          "load_average": [
+            2.5830078125,
+            2.7578125,
+            5.29736328125
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "cycles-2",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 7.058,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:10:50+00:00",
+          "idle_percent": 85.25,
+          "load_average": [
+            2.4560546875,
+            2.728515625,
+            5.27197265625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:10:51+00:00",
+          "idle_percent": 85.162,
+          "load_average": [
+            2.33935546875,
+            2.69970703125,
+            5.24658203125
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:10:51+00:00",
+        "idle_percent": 85.162,
+        "load_average": [
+          2.33935546875,
+          2.69970703125,
+          5.24658203125
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.8784257499501109,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:10:53+00:00",
+          "idle_percent": 85.268,
+          "load_average": [
+            2.33935546875,
+            2.69970703125,
+            5.24658203125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:10:54+00:00",
+          "idle_percent": 84.105,
+          "load_average": [
+            2.33935546875,
+            2.69970703125,
+            5.24658203125
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "cycles-3",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 5.047,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:10:58+00:00",
+          "idle_percent": 85.019,
+          "load_average": [
+            2.39208984375,
+            2.70458984375,
+            5.2333984375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:10:59+00:00",
+          "idle_percent": 85.144,
+          "load_average": [
+            2.39208984375,
+            2.70458984375,
+            5.2333984375
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:10:59+00:00",
+        "idle_percent": 85.144,
+        "load_average": [
+          2.39208984375,
+          2.70458984375,
+          5.2333984375
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.8261502499226481,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:11:01+00:00",
+          "idle_percent": 84.913,
+          "load_average": [
+            2.2802734375,
+            2.67626953125,
+            5.20849609375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:11:02+00:00",
+          "idle_percent": 68.024,
+          "load_average": [
+            2.2802734375,
+            2.67626953125,
+            5.20849609375
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "cycles-4",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 4.038,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:11:05+00:00",
+          "idle_percent": 86.125,
+          "load_average": [
+            2.2802734375,
+            2.67626953125,
+            5.20849609375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:11:06+00:00",
+          "idle_percent": 85.893,
+          "load_average": [
+            2.337890625,
+            2.681640625,
+            5.1953125
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:11:06+00:00",
+        "idle_percent": 85.893,
+        "load_average": [
+          2.337890625,
+          2.681640625,
+          5.1953125
+        ]
+      },
+      "elapsed_s_including_process_startup": 54.17670399998315,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:12:01+00:00",
+          "idle_percent": 85.732,
+          "load_average": [
+            2.486328125,
+            2.64501953125,
+            5.021484375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:12:02+00:00",
+          "idle_percent": 86.108,
+          "load_average": [
+            2.486328125,
+            2.64501953125,
+            5.021484375
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-0",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 21.119,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:12:23+00:00",
+          "idle_percent": 85.982,
+          "load_average": [
+            2.60107421875,
+            2.666015625,
+            4.97265625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:12:24+00:00",
+          "idle_percent": 85.536,
+          "load_average": [
+            2.60107421875,
+            2.666015625,
+            4.97265625
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:12:24+00:00",
+        "idle_percent": 85.536,
+        "load_average": [
+          2.60107421875,
+          2.666015625,
+          4.97265625
+        ]
+      },
+      "elapsed_s_including_process_startup": 1.2123605839442462,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:12:26+00:00",
+          "idle_percent": 85.697,
+          "load_average": [
+            2.47265625,
+            2.63818359375,
+            4.94921875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:12:27+00:00",
+          "idle_percent": 85.804,
+          "load_average": [
+            2.47265625,
+            2.63818359375,
+            4.94921875
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-1",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 25.12,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:12:51+00:00",
+          "idle_percent": 85.32,
+          "load_average": [
+            2.75634765625,
+            2.70947265625,
+            4.908203125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:12:52+00:00",
+          "idle_percent": 85.125,
+          "load_average": [
+            2.75634765625,
+            2.70947265625,
+            4.908203125
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:12:52+00:00",
+        "idle_percent": 85.125,
+        "load_average": [
+          2.75634765625,
+          2.70947265625,
+          4.908203125
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.3733614170923829,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:12:53+00:00",
+          "idle_percent": 85.32,
+          "load_average": [
+            2.75634765625,
+            2.70947265625,
+            4.908203125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:12:54+00:00",
+          "idle_percent": 84.932,
+          "load_average": [
+            2.75634765625,
+            2.70947265625,
+            4.908203125
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-2",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 2.036,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:12:56+00:00",
+          "idle_percent": 85.536,
+          "load_average": [
+            2.615234375,
+            2.6806640625,
+            4.88525390625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:12:57+00:00",
+          "idle_percent": 85.302,
+          "load_average": [
+            2.615234375,
+            2.6806640625,
+            4.88525390625
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:12:57+00:00",
+        "idle_percent": 85.302,
+        "load_average": [
+          2.615234375,
+          2.6806640625,
+          4.88525390625
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.4465946250129491,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:12:58+00:00",
+          "idle_percent": 84.894,
+          "load_average": [
+            2.615234375,
+            2.6806640625,
+            4.88525390625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:12:59+00:00",
+          "idle_percent": 85.965,
+          "load_average": [
+            2.615234375,
+            2.6806640625,
+            4.88525390625
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-3",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 8.055,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:13:06+00:00",
+          "idle_percent": 85.607,
+          "load_average": [
+            2.51416015625,
+            2.6572265625,
+            4.85107421875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:07+00:00",
+          "idle_percent": 86.125,
+          "load_average": [
+            2.51416015625,
+            2.6572265625,
+            4.85107421875
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:13:07+00:00",
+        "idle_percent": 86.125,
+        "load_average": [
+          2.51416015625,
+          2.6572265625,
+          4.85107421875
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.44509249995462596,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:13:09+00:00",
+          "idle_percent": 85.554,
+          "load_average": [
+            2.51416015625,
+            2.6572265625,
+            4.85107421875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:10+00:00",
+          "idle_percent": 84.731,
+          "load_average": [
+            2.51416015625,
+            2.6572265625,
+            4.85107421875
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-4",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 14.084,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:13:23+00:00",
+          "idle_percent": 85.661,
+          "load_average": [
+            2.263671875,
+            2.59228515625,
+            4.7890625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:24+00:00",
+          "idle_percent": 85.714,
+          "load_average": [
+            2.263671875,
+            2.59228515625,
+            4.7890625
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:13:24+00:00",
+        "idle_percent": 85.714,
+        "load_average": [
+          2.263671875,
+          2.59228515625,
+          4.7890625
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.3578969999216497,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:13:25+00:00",
+          "idle_percent": 82.613,
+          "load_average": [
+            2.263671875,
+            2.59228515625,
+            4.7890625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:26+00:00",
+          "idle_percent": 84.75,
+          "load_average": [
+            2.322265625,
+            2.5986328125,
+            4.7783203125
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-5",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 6.047,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:13:31+00:00",
+          "idle_percent": 85.32,
+          "load_average": [
+            2.21630859375,
+            2.57177734375,
+            4.755859375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:32+00:00",
+          "idle_percent": 86.575,
+          "load_average": [
+            2.21630859375,
+            2.57177734375,
+            4.755859375
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:13:32+00:00",
+        "idle_percent": 86.575,
+        "load_average": [
+          2.21630859375,
+          2.57177734375,
+          4.755859375
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.36120833293534815,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:13:34+00:00",
+          "idle_percent": 86.767,
+          "load_average": [
+            2.21630859375,
+            2.57177734375,
+            4.755859375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:35+00:00",
+          "idle_percent": 83.645,
+          "load_average": [
+            2.21630859375,
+            2.57177734375,
+            4.755859375
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-6",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 5.044,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:13:39+00:00",
+          "idle_percent": 86.177,
+          "load_average": [
+            2.11865234375,
+            2.54541015625,
+            4.7333984375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:40+00:00",
+          "idle_percent": 85.194,
+          "load_average": [
+            2.11865234375,
+            2.54541015625,
+            4.7333984375
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:13:40+00:00",
+        "idle_percent": 85.194,
+        "load_average": [
+          2.11865234375,
+          2.54541015625,
+          4.7333984375
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.4079510828014463,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:13:41+00:00",
+          "idle_percent": 84.701,
+          "load_average": [
+            2.18896484375,
+            2.552734375,
+            4.72314453125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:42+00:00",
+          "idle_percent": 85.088,
+          "load_average": [
+            2.18896484375,
+            2.552734375,
+            4.72314453125
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-7",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 13.077,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:13:54+00:00",
+          "idle_percent": 85.393,
+          "load_average": [
+            2.4736328125,
+            2.60009765625,
+            4.71435546875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:55+00:00",
+          "idle_percent": 85.232,
+          "load_average": [
+            2.4736328125,
+            2.60009765625,
+            4.71435546875
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:13:55+00:00",
+        "idle_percent": 85.232,
+        "load_average": [
+          2.4736328125,
+          2.60009765625,
+          4.71435546875
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.4083436250220984,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:13:57+00:00",
+          "idle_percent": 85.678,
+          "load_average": [
+            2.435546875,
+            2.58984375,
+            4.6982421875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:13:58+00:00",
+          "idle_percent": 82.228,
+          "load_average": [
+            2.435546875,
+            2.58984375,
+            4.6982421875
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-8",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 2.037,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:13:59+00:00",
+          "idle_percent": 87.032,
+          "load_average": [
+            2.435546875,
+            2.58984375,
+            4.6982421875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:14:00+00:00",
+          "idle_percent": 85.91,
+          "load_average": [
+            2.435546875,
+            2.58984375,
+            4.6982421875
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:14:00+00:00",
+        "idle_percent": 85.91,
+        "load_average": [
+          2.435546875,
+          2.58984375,
+          4.6982421875
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.5247182499151677,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:14:01+00:00",
+          "idle_percent": 85.75,
+          "load_average": [
+            2.3203125,
+            2.56298828125,
+            4.67626953125
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:14:02+00:00",
+          "idle_percent": 85.536,
+          "load_average": [
+            2.3203125,
+            2.56298828125,
+            4.67626953125
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-9",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 17.092,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:14:18+00:00",
+          "idle_percent": 86.0,
+          "load_average": [
+            2.11328125,
+            2.50244140625,
+            4.6171875
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:14:19+00:00",
+          "idle_percent": 85.696,
+          "load_average": [
+            2.11328125,
+            2.50244140625,
+            4.6171875
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:14:19+00:00",
+        "idle_percent": 85.696,
+        "load_average": [
+          2.11328125,
+          2.50244140625,
+          4.6171875
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.5294012080412358,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:14:21+00:00",
+          "idle_percent": 84.981,
+          "load_average": [
+            2.50439453125,
+            2.57666015625,
+            4.630859375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:14:22+00:00",
+          "idle_percent": 72.18,
+          "load_average": [
+            2.50439453125,
+            2.57666015625,
+            4.630859375
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-10",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 3.039,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:14:24+00:00",
+          "idle_percent": 85.357,
+          "load_average": [
+            2.50439453125,
+            2.57666015625,
+            4.630859375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:14:25+00:00",
+          "idle_percent": 85.357,
+          "load_average": [
+            2.50439453125,
+            2.57666015625,
+            4.630859375
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:14:25+00:00",
+        "idle_percent": 85.357,
+        "load_average": [
+          2.50439453125,
+          2.57666015625,
+          4.630859375
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.5541322501376271,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:14:27+00:00",
+          "idle_percent": 86.358,
+          "load_average": [
+            2.4638671875,
+            2.56689453125,
+            4.615234375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:14:28+00:00",
+          "idle_percent": 83.835,
+          "load_average": [
+            2.4638671875,
+            2.56689453125,
+            4.615234375
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    },
+    {
+      "label": "forest-11",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "cores": 8,
+      "idle_threshold_percent": 85.0,
+      "wait_s": 8.057,
+      "sample_before": [
+        {
+          "utc": "2026-12-02T02:14:35+00:00",
+          "idle_percent": 85.05,
+          "load_average": [
+            2.34619140625,
+            2.54052734375,
+            4.59375
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:14:36+00:00",
+          "idle_percent": 86.177,
+          "load_average": [
+            2.23828125,
+            2.5146484375,
+            4.572265625
+          ]
+        }
+      ],
+      "last_wait_sample": {
+        "utc": "2026-12-02T02:14:36+00:00",
+        "idle_percent": 86.177,
+        "load_average": [
+          2.23828125,
+          2.5146484375,
+          4.572265625
+        ]
+      },
+      "elapsed_s_including_process_startup": 0.5544212500099093,
+      "return_code": 0,
+      "sample_after": [
+        {
+          "utc": "2026-12-02T02:14:37+00:00",
+          "idle_percent": 84.375,
+          "load_average": [
+            2.23828125,
+            2.5146484375,
+            4.572265625
+          ]
+        },
+        {
+          "utc": "2026-12-02T02:14:38+00:00",
+          "idle_percent": 85.287,
+          "load_average": [
+            2.23828125,
+            2.5146484375,
+            4.572265625
+          ]
+        }
+      ],
+      "status": "ran",
+      "attempt": 1,
+      "accepted": true
+    }
+  ],
+  "input_archive_sha256": {
+    "cit-HepTh.txt.gz": "7df944b502bd7b687b0e7e94ba9b0a87f202693254558ae5f8ea45657697eb32",
+    "cit-HepPh.txt.gz": "917e77b3344aed33fd2d849443c9512b7c528b9dc87251d4245fb3777bbe4128",
+    "cit-Patents.txt.gz": "9d05955aa997fbc84953c9eb7786675af80336a356404e75dc18aaa90d3553b0",
+    "ChicagoRegional.tntp": "5134323ddb0a664d0265e45226250a55c6ce45055f7b4dd85638a7a1847bb0c2",
+    "Philadelphia.tntp": "5e4fecbfcf93dc9e7d99fd708a545c148a7fd8a9f0c4a48ae105c33f779172a3",
+    "Sydney.tntp": "cf7162f01eb9518b246e7a761f7bb02b3c154577f9a4514fed419fd957c08923"
+  }
+}

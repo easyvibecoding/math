@@ -35,11 +35,11 @@ The three baselines reuse the fixed-edge minimum forest and sorting, apply contr
 
 | Dataset | Vertices | Undirected edges | Varying edges retained at ±5% | Speedup at ±5% | Speedup at ±50% |
 |---|---:|---:|---:|---:|---:|
-| Chicago Regional | 12,982 | 20,627 | 300–303 | 6.04–6.10× | 1.50–1.58× |
-| Philadelphia | 13,389 | 21,246 | 155–181 | 10.85–13.21× | 1.82–1.95× |
-| Sydney | 33,113 | 38,962 | 100–113 | 20.65–23.30× | 3.33–3.34× |
+| Chicago Regional | 12,982 | 20,627 | 300–303 | 6.18–6.19× | 1.50–1.55× |
+| Philadelphia | 13,389 | 21,246 | 155–181 | 10.86–13.19× | 1.83–1.93× |
+| Sydney | 33,113 | 38,962 | 100–113 | 21.13–23.66× | 3.26–3.33× |
 
-At ±5%, the added preprocessing to classify varying edges pays for itself after about 28–53 queries. This divides the added preprocessing time by the difference between the two fastest median per-query times. Total weight and component count agreed in every scenario. In each real-data workload, three configurations were also checked edge by edge against full Kruskal. Another 2,880 small scenarios received edge-by-edge checks, and full Kruskal verified the extreme cases for each varying edge. [Raw measurements and settings](results.json)
+At ±5%, the added preprocessing to classify varying edges pays for itself after about 31–58 queries. This divides the added preprocessing time by the difference between the two fastest median per-query times. Total weight and component count agreed in every scenario. In each real-data workload, three configurations were also checked edge by edge against full Kruskal. Another 2,880 small scenarios received edge-by-edge checks, and full Kruskal verified the extreme cases for each varying edge. [Raw measurements and settings](results.json)
 
 ## Reproduce
 

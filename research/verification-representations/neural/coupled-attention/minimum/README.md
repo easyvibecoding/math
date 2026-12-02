@@ -21,13 +21,13 @@ Each threshold is $0.557842260433-2^{-j}$. The actual margin lies between $2^{-j
 | 24 | 279 | ≥2,097,152 | Lower bound |
 | 26 | 299 | ≥8,388,608 | Lower bound |
 
-Both methods use the same Taylor lower bound. The uniform checker proves the minimum resolution for the completed grids. At larger resolutions a failed cell excludes each earlier level, giving a lower bound even with a 4,096-leaf cap on full uniform checks. At $j=14$ both methods finish, with median wall times of 147 ms and 2,658 ms. The capped rows contain counts for the uniform checker and timings for its probes. The two-dimensional instance and its arithmetic precision delimit these results.
+Both methods use the same Taylor lower bound. The uniform checker proves the minimum resolution for the completed grids. At larger resolutions a failed cell excludes each earlier level, giving a lower bound even with a 4,096-leaf cap on full uniform checks. At $j=14$ both methods finish, with median wall times of 151 ms and 2,670 ms. The capped rows contain counts for the uniform checker and timings for its probes. The two-dimensional instance and its arithmetic precision delimit these results.
 
 ## Reproduce
 
 ~~~bash
 topic=research/verification-representations/neural/coupled-attention/minimum
-python3 -B "$topic/sweep.py" --repeats 1 --check "$topic/results.json" > /tmp/attention-minimum-replay.json
+python3 -B "$topic/sweep.py" --repeats 4 --check "$topic/results.json" > /tmp/attention-minimum-replay.json
 lake build AttentionMinimum
 lake env lean -DwarningAsError=true research/ProofAudit.lean
 ~~~

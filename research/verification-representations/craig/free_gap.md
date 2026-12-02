@@ -9,7 +9,8 @@ The prescribed interpolation estimate gives the requested lower bound \(0.4502\)
 From the repository root, use Python 3.9+ and a C++20 Clang or GCC compiler.
 
 ~~~sh
-python3 -B research/verification-representations/craig/replay_lower.py --compare-floating
+python3 -B research/verification-representations/craig/replay_lower.py \
+  --compare-floating --repeats 4 --timing-json /tmp/craig-timing.json
 python3 -B research/verification-representations/craig/upper_witness.py
 ~~~
 
@@ -29,7 +30,7 @@ At each node the noncentral 80 blocks have strictly positive shifted denominator
 
 The sine input uses \(\pi=16\arctan(1/5)-4\arctan(1/239)\) and consecutive alternating arctangent partial sums. This identity follows since \(\tan(2\arctan(1/5))=5/12\), \(\tan(4\arctan(1/5))=120/119\), and subtracting \(\arctan(1/239)\) gives the tangent of \(\pi/4\) in the first-quadrant branch. Monotonicity and alternating rational sine sums enclose each first-quadrant sine. Symmetry gives the remaining sines. The table rounds the enclosure endpoints outward to exact multiples of \(2^{-52}\). The C++ checker represents \([l,u]\) by \((-l,u)\) and rounds endpoint operations upward. It takes products of the relevant corners and uses only positive denominator intervals for division. Each strict inequality compares a lower endpoint to an upper endpoint of the threshold.
 
-On Apple silicon with macOS 27.2.1, Apple Clang 21 and Python 3.15.2, the rational table took 1.59 s. The outward-rounded sweep took 3.62 s and the midpoint control took 1.41 s, with compilation excluded. Both evaluate 1,713,981 distinct corners summed across the three layers. Eliminating 80 four-spinor blocks reduces each dense 324-dimensional inertia problem to scalar signs derived from an eight-dimensional retained border and a sum of 80 resolvent contributions.
+On Apple silicon with macOS 27.2.1, Apple Clang 21 and Python 3.15.2, the rational table took 0.91 s. The outward-rounded sweep had median 1.84 s and the midpoint control had median 0.84 s. Each method ran four timed sweeps after a warmup. Compilation and table generation are separate. [Timing samples and setup](timing-replay.json) Both evaluate 1,713,981 distinct corners summed across the three layers. Eliminating 80 four-spinor blocks reduces each dense 324-dimensional inertia problem to scalar signs derived from an eight-dimensional retained border and a sum of 80 resolvent contributions.
 
 The first layer's initial failed box has lower indices \((0,0,0,84,112)\). The adaptive sweep refines it. A separate failure of the full diagonal inverse occurs at \(p=0,s=1/2\). The center diagonal block is zero there, while the complete comparison acts on it as \(-\gamma_5\).
 

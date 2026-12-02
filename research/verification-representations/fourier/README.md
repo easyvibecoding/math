@@ -100,27 +100,27 @@ measured separately. [Benchmark and complete measurements](benchmark-results.jso
 
 | Grid | Bonds edited | FFT selected | FFT full field | SuperLU direct | Direct ÷ selected |
 |---|---:|---:|---:|---:|---:|
-| 16 × 16 | 1 | 113 | 133 | 538 | 4.78× |
-| 16 × 16 | 8 | 122 | 136 | 542 | 4.43× |
-| 16 × 16 | 32 | 209 | 218 | 571 | 2.73× |
-| 16 × 16 | 256 | 3,987 | 3,843 | 576 | 0.14× |
-| 48 × 48 | 1 | 121 | 159 | 7,165 | 59.09× |
-| 48 × 48 | 8 | 127 | 163 | 7,193 | 56.67× |
-| 48 × 48 | 32 | 219 | 246 | 7,311 | 33.34× |
-| 48 × 48 | 256 | 4,152 | 4,042 | 7,366 | 1.77× |
-| 96 × 96 | 1 | 150 | 272 | 34,906 | 232.29× |
-| 96 × 96 | 8 | 166 | 367 | 35,209 | 212.16× |
-| 96 × 96 | 32 | 267 | 375 | 35,414 | 132.65× |
-| 96 × 96 | 256 | 4,583 | 4,449 | 37,030 | 8.08× |
+| 16 × 16 | 1 | 68 | 79 | 324 | 4.73× |
+| 16 × 16 | 8 | 70 | 82 | 326 | 4.66× |
+| 16 × 16 | 32 | 123 | 133 | 314 | 2.56× |
+| 16 × 16 | 256 | 2,308 | 2,297 | 331 | 0.14× |
+| 48 × 48 | 1 | 70 | 100 | 4,400 | 62.80× |
+| 48 × 48 | 8 | 76 | 102 | 4,586 | 60.53× |
+| 48 × 48 | 32 | 136 | 160 | 4,509 | 33.14× |
+| 48 × 48 | 256 | 2,425 | 2,474 | 4,515 | 1.86× |
+| 96 × 96 | 1 | 98 | 194 | 22,172 | 227.02× |
+| 96 × 96 | 8 | 100 | 192 | 22,198 | 222.86× |
+| 96 × 96 | 32 | 175 | 234 | 22,418 | 128.09× |
+| 96 × 96 | 256 | 2,765 | 2,703 | 21,901 | 7.92× |
 
 Across all 120 requests the maximum selected absolute error against SuperLU
 was `1.94e−16`. Maximum full-field absolute error was `1.78e−15` and
 maximum full-field relative infinity-norm error was `1.85e−15`. The
 rational checker certified the first timed request of each row, with a
 largest selected error **upper bound** of `7.43e−15`, independent of the LU
-answer. In the `96 × 96` series, FFT table setup was 0.122 ms and one-column
-rational checking took 159 ms. Across the 12 certified requests, query
-checking itself took 0.378–74.6 ms. This cost is separate from the table's
+answer. In the `96 × 96` series, FFT table setup was 0.072 ms and one-column
+rational checking took 98 ms. Across the 12 certified requests, query
+checking itself took 0.175–43.3 ms. This cost is separate from the table's
 floating-point solve time.
 
 On the `96 × 96` grid, the resident kernel and Fourier arrays occupy
@@ -140,7 +140,7 @@ temporary lookups and solver workspaces.
   bond-scale information. The four computed outputs are all zero and the
   largest error against exact rational voltages is 0.39118. Keeping the
   constant mode separate reduces the error to `5.55e−17`.
-- On the smallest grid, 256 edits make the selected solve about 6.93 times
+- On the smallest grid, 256 edits make the selected solve about 6.97 times
   slower than fresh SuperLU. A high-rank update loses the computational
   benefit even when the reference remains periodic.
 

@@ -14,6 +14,7 @@
   "parameters": {
     "seed": 41932,
     "trials_per_case_after_one_warmup": 10,
+    "method_order": "shared warmup request, then cyclic rotations of sparse direct, selected FFT, full FFT",
     "sides": [
       16,
       48,
@@ -37,23 +38,23 @@
   "preprocessing": [
     {
       "side": 16,
-      "shared_edges_us": 87.0,
-      "fft_green_us": 630.708,
-      "verify_translated_green_columns_us": 4488.0,
+      "shared_edges_us": 74.916,
+      "fft_green_us": 190.417,
+      "verify_translated_green_columns_us": 2765.208,
       "one_column_exact_residual_inf": "69/576460752303423488"
     },
     {
       "side": 48,
-      "shared_edges_us": 68.75,
-      "fft_green_us": 69.5,
-      "verify_translated_green_columns_us": 39782.875,
+      "shared_edges_us": 46.5,
+      "fft_green_us": 42.542,
+      "verify_translated_green_columns_us": 23369.167,
       "one_column_exact_residual_inf": "107/648518346341351424"
     },
     {
       "side": 96,
-      "shared_edges_us": 379.25,
-      "fft_green_us": 122.042,
-      "verify_translated_green_columns_us": 159401.708,
+      "shared_edges_us": 62.0,
+      "fft_green_us": 71.666,
+      "verify_translated_green_columns_us": 98467.792,
       "one_column_exact_residual_inf": "229/1297036692682702848"
     }
   ],
@@ -65,15 +66,97 @@
       "patch_side": 2,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 112.729,
-        "fft_full": 133.39600000000002,
-        "sparse_assembly": 108.5625,
-        "sparse_factorization": 412.14599999999996,
-        "sparse_solve": 17.8125,
-        "sparse_direct": 538.312
+        "fft_selected": 68.396,
+        "fft_full": 79.3335,
+        "sparse_assembly": 63.604,
+        "sparse_factorization": 249.33350000000002,
+        "sparse_solve": 10.729,
+        "sparse_direct": 323.72900000000004
       },
-      "speedup_selected_vs_sparse_direct": 4.775275217557151,
-      "speedup_full_vs_sparse_direct": 4.035443341629434,
+      "samples_us": {
+        "fft_selected": [
+          76.042,
+          74.833,
+          71.417,
+          71.292,
+          67.25,
+          68.917,
+          67.875,
+          65.917,
+          64.083,
+          64.292
+        ],
+        "fft_full": [
+          93.208,
+          86.375,
+          89.042,
+          80.75,
+          77.375,
+          79.334,
+          79.333,
+          74.959,
+          76.166,
+          74.5
+        ],
+        "sparse_assembly": [
+          91.75,
+          73.041,
+          68.75,
+          64.125,
+          66.375,
+          63.083,
+          62.25,
+          62.875,
+          58.666,
+          58.333
+        ],
+        "sparse_factorization": [
+          275.917,
+          283.209,
+          257.792,
+          247.375,
+          253.625,
+          251.292,
+          245.708,
+          240.5,
+          230.125,
+          234.625
+        ],
+        "sparse_solve": [
+          11.625,
+          11.583,
+          11.042,
+          10.875,
+          10.75,
+          10.708,
+          10.542,
+          10.375,
+          10.0,
+          10.042
+        ],
+        "sparse_direct": [
+          379.292,
+          367.833,
+          337.584,
+          322.375,
+          330.75,
+          325.083,
+          318.5,
+          313.75,
+          298.791,
+          303.0
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 2.958500000000001,
+        "fft_full": 3.771000000000001,
+        "sparse_assembly": 3.8545000000000016,
+        "sparse_factorization": 8.645999999999987,
+        "sparse_solve": 0.3334999999999999,
+        "sparse_direct": 11.917000000000002
+      },
+      "speedup_selected_vs_sparse_direct": 4.7331569097608055,
+      "speedup_full_vs_sparse_direct": 4.080609074350685,
       "max_error": {
         "selected_absolute_inf": 9.020562075079397e-17,
         "full_absolute_inf": 2.220446049250313e-16,
@@ -88,7 +171,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "6883029253419981534069/2658455991569831745807614120560689152",
         "selected_inf_absolute_error_upper_bound": 2.5891078412607153e-15,
-        "check_us": 439.75,
+        "check_us": 206.667,
+        "check_us_samples": [
+          216.791,
+          206.667,
+          202.667
+        ],
+        "check_us_mad": 4.0,
         "corrected_source_support": 10,
         "inspected_output_and_endpoint_vertices": 10
       }
@@ -100,15 +189,97 @@
       "patch_side": 3,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 122.2495,
-        "fft_full": 136.25,
-        "sparse_assembly": 106.229,
-        "sparse_factorization": 420.188,
-        "sparse_solve": 17.75,
-        "sparse_direct": 541.5205000000001
+        "fft_selected": 69.896,
+        "fft_full": 82.1875,
+        "sparse_assembly": 62.854,
+        "sparse_factorization": 251.47899999999998,
+        "sparse_solve": 10.125,
+        "sparse_direct": 326.02049999999997
       },
-      "speedup_selected_vs_sparse_direct": 4.429633659033371,
-      "speedup_full_vs_sparse_direct": 3.9744623853211016,
+      "samples_us": {
+        "fft_selected": [
+          70.167,
+          109.167,
+          75.25,
+          72.708,
+          82.916,
+          68.959,
+          69.625,
+          68.041,
+          68.833,
+          68.75
+        ],
+        "fft_full": [
+          77.959,
+          112.416,
+          99.708,
+          85.5,
+          83.75,
+          85.209,
+          79.042,
+          76.5,
+          80.625,
+          76.375
+        ],
+        "sparse_assembly": [
+          59.167,
+          113.875,
+          72.625,
+          63.833,
+          63.791,
+          60.417,
+          58.0,
+          61.917,
+          64.75,
+          58.375
+        ],
+        "sparse_factorization": [
+          272.083,
+          377.584,
+          257.125,
+          262.625,
+          252.542,
+          232.666,
+          242.459,
+          227.542,
+          250.416,
+          246.458
+        ],
+        "sparse_solve": [
+          10.125,
+          12.541,
+          10.959,
+          10.417,
+          10.667,
+          10.042,
+          10.125,
+          9.958,
+          9.875,
+          10.042
+        ],
+        "sparse_direct": [
+          341.375,
+          504.0,
+          340.709,
+          336.875,
+          327.0,
+          303.125,
+          310.584,
+          299.417,
+          325.041,
+          314.875
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 1.5005000000000024,
+        "fft_full": 3.7704999999999984,
+        "sparse_assembly": 3.0619999999999976,
+        "sparse_factorization": 10.082999999999998,
+        "sparse_solve": 0.2084999999999999,
+        "sparse_direct": 15.021500000000032
+      },
+      "speedup_selected_vs_sparse_direct": 4.664365628934417,
+      "speedup_full_vs_sparse_direct": 3.966789353612167,
       "max_error": {
         "selected_absolute_inf": 1.942890293094024e-16,
         "full_absolute_inf": 2.220446049250313e-16,
@@ -123,7 +294,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "139520652493783973654403/85070591730234615865843651857942052864",
         "selected_inf_absolute_error_upper_bound": 1.6400573882948256e-15,
-        "check_us": 1010.0,
+        "check_us": 553.459,
+        "check_us_samples": [
+          540.542,
+          553.459,
+          573.917
+        ],
+        "check_us_mad": 12.916999999999916,
         "corrected_source_support": 17,
         "inspected_output_and_endpoint_vertices": 15
       }
@@ -135,15 +312,97 @@
       "patch_side": 5,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 209.1035,
-        "fft_full": 218.25,
-        "sparse_assembly": 111.7085,
-        "sparse_factorization": 442.04200000000003,
-        "sparse_solve": 19.2085,
-        "sparse_direct": 571.2085
+        "fft_selected": 122.8335,
+        "fft_full": 132.916,
+        "sparse_assembly": 62.562,
+        "sparse_factorization": 240.89600000000002,
+        "sparse_solve": 10.2295,
+        "sparse_direct": 313.8755
       },
-      "speedup_selected_vs_sparse_direct": 2.731702243147532,
-      "speedup_full_vs_sparse_direct": 2.6172210767468496,
+      "samples_us": {
+        "fft_selected": [
+          119.042,
+          124.833,
+          132.833,
+          154.041,
+          122.875,
+          123.583,
+          122.792,
+          119.292,
+          119.833,
+          120.292
+        ],
+        "fft_full": [
+          130.75,
+          132.791,
+          132.417,
+          153.25,
+          133.792,
+          139.958,
+          133.041,
+          128.083,
+          135.875,
+          129.417
+        ],
+        "sparse_assembly": [
+          60.083,
+          63.541,
+          61.583,
+          86.084,
+          70.666,
+          65.375,
+          60.125,
+          63.792,
+          60.667,
+          61.458
+        ],
+        "sparse_factorization": [
+          233.667,
+          252.959,
+          247.709,
+          355.5,
+          255.584,
+          239.375,
+          242.417,
+          226.583,
+          227.5,
+          221.625
+        ],
+        "sparse_solve": [
+          9.875,
+          10.375,
+          10.375,
+          12.5,
+          10.958,
+          10.209,
+          10.25,
+          10.209,
+          9.833,
+          9.959
+        ],
+        "sparse_direct": [
+          303.625,
+          326.875,
+          319.667,
+          454.084,
+          337.208,
+          314.959,
+          312.792,
+          300.584,
+          298.0,
+          293.042
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 2.771000000000001,
+        "fft_full": 2.5625,
+        "sparse_assembly": 2.165999999999997,
+        "sparse_factorization": 12.729500000000002,
+        "sparse_solve": 0.20800000000000018,
+        "sparse_direct": 13.145499999999998
+      },
+      "speedup_selected_vs_sparse_direct": 2.5552923266047127,
+      "speedup_full_vs_sparse_direct": 2.361457612326582,
       "max_error": {
         "selected_absolute_inf": 1.1102230246251565e-16,
         "full_absolute_inf": 2.7755575615628914e-16,
@@ -158,7 +417,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "9245141880505869204983/2658455991569831745807614120560689152",
         "selected_inf_absolute_error_upper_bound": 3.4776358569872603e-15,
-        "check_us": 3296.334,
+        "check_us": 1842.333,
+        "check_us_samples": [
+          1853.667,
+          1842.333,
+          1838.125
+        ],
+        "check_us_mad": 4.208000000000084,
         "corrected_source_support": 31,
         "inspected_output_and_endpoint_vertices": 31
       }
@@ -170,15 +435,97 @@
       "patch_side": 12,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 3986.813,
-        "fft_full": 3842.7084999999997,
-        "sparse_assembly": 119.396,
-        "sparse_factorization": 435.854,
-        "sparse_solve": 18.875500000000002,
-        "sparse_direct": 575.604
+        "fft_selected": 2307.6875,
+        "fft_full": 2296.938,
+        "sparse_assembly": 66.9585,
+        "sparse_factorization": 253.08350000000002,
+        "sparse_solve": 10.729,
+        "sparse_direct": 331.1465
       },
-      "speedup_selected_vs_sparse_direct": 0.14437697479164435,
-      "speedup_full_vs_sparse_direct": 0.14979122147828805,
+      "samples_us": {
+        "fft_selected": [
+          2305.0,
+          2501.542,
+          2303.583,
+          2310.375,
+          2536.5,
+          2344.875,
+          2283.667,
+          2332.042,
+          2257.584,
+          2267.542
+        ],
+        "fft_full": [
+          2430.25,
+          2233.708,
+          2311.584,
+          2282.292,
+          2200.333,
+          2316.916,
+          2209.708,
+          2413.791,
+          2325.084,
+          2186.291
+        ],
+        "sparse_assembly": [
+          67.25,
+          95.542,
+          84.542,
+          62.167,
+          67.542,
+          61.833,
+          59.209,
+          89.084,
+          66.667,
+          63.25
+        ],
+        "sparse_factorization": [
+          255.792,
+          313.708,
+          256.833,
+          266.5,
+          250.375,
+          244.458,
+          244.833,
+          312.416,
+          249.875,
+          235.459
+        ],
+        "sparse_solve": [
+          10.792,
+          12.708,
+          10.792,
+          10.666,
+          10.542,
+          10.25,
+          10.292,
+          12.209,
+          10.958,
+          10.333
+        ],
+        "sparse_direct": [
+          333.834,
+          421.958,
+          352.167,
+          339.333,
+          328.459,
+          316.541,
+          314.334,
+          413.709,
+          327.5,
+          309.042
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 30.770999999999958,
+        "fft_full": 75.23000000000002,
+        "sparse_assembly": 4.958500000000001,
+        "sparse_factorization": 8.438000000000017,
+        "sparse_solve": 0.3125,
+        "sparse_direct": 15.709000000000003
+      },
+      "speedup_selected_vs_sparse_direct": 0.14349711561899087,
+      "speedup_full_vs_sparse_direct": 0.14416867150963586,
       "max_error": {
         "selected_absolute_inf": 1.6653345369377348e-16,
         "full_absolute_inf": 6.661338147750939e-16,
@@ -193,7 +540,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "315984370234526453515501/42535295865117307932921825928971026432",
         "selected_inf_absolute_error_upper_bound": 7.42875684317648e-15,
-        "check_us": 71869.042,
+        "check_us": 40847.042,
+        "check_us_samples": [
+          41008.167,
+          40665.334,
+          40847.042
+        ],
+        "check_us_mad": 161.125,
         "corrected_source_support": 148,
         "inspected_output_and_endpoint_vertices": 150
       }
@@ -205,15 +558,97 @@
       "patch_side": 2,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 121.271,
-        "fft_full": 158.8125,
-        "sparse_assembly": 266.0625,
-        "sparse_factorization": 6753.125,
-        "sparse_solve": 141.6875,
-        "sparse_direct": 7165.396
+        "fft_selected": 70.062,
+        "fft_full": 100.2505,
+        "sparse_assembly": 161.4375,
+        "sparse_factorization": 4143.312,
+        "sparse_solve": 91.938,
+        "sparse_direct": 4399.5835
       },
-      "speedup_selected_vs_sparse_direct": 59.0858160648465,
-      "speedup_full_vs_sparse_direct": 45.11858953168044,
+      "samples_us": {
+        "fft_selected": [
+          77.709,
+          69.167,
+          70.584,
+          70.541,
+          64.375,
+          74.792,
+          73.333,
+          66.125,
+          69.5,
+          69.583
+        ],
+        "fft_full": [
+          117.5,
+          96.125,
+          102.5,
+          95.041,
+          100.667,
+          114.959,
+          98.458,
+          102.542,
+          99.834,
+          92.875
+        ],
+        "sparse_assembly": [
+          165.292,
+          153.917,
+          171.417,
+          154.0,
+          202.167,
+          219.083,
+          157.583,
+          186.208,
+          155.958,
+          154.709
+        ],
+        "sparse_factorization": [
+          4137.333,
+          4390.208,
+          4136.958,
+          4080.708,
+          4253.25,
+          4255.458,
+          4096.584,
+          4332.125,
+          4097.625,
+          4149.291
+        ],
+        "sparse_solve": [
+          96.083,
+          94.0,
+          92.084,
+          91.792,
+          95.416,
+          91.125,
+          90.916,
+          93.834,
+          89.667,
+          90.084
+        ],
+        "sparse_direct": [
+          4398.708,
+          4638.125,
+          4400.459,
+          4326.5,
+          4550.833,
+          4565.666,
+          4345.083,
+          4612.167,
+          4343.25,
+          4394.084
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 2.0829999999999984,
+        "fft_full": 3.208500000000001,
+        "sparse_assembly": 7.478999999999999,
+        "sparse_factorization": 54.66599999999994,
+        "sparse_solve": 1.875,
+        "sparse_direct": 64.70849999999973
+      },
+      "speedup_selected_vs_sparse_direct": 62.79557392024207,
+      "speedup_full_vs_sparse_direct": 43.88590081844978,
       "max_error": {
         "selected_absolute_inf": 3.469446951953614e-17,
         "full_absolute_inf": 7.771561172376096e-16,
@@ -228,7 +663,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "363609554445584732975165/191408831393027885698148216680369618944",
         "selected_inf_absolute_error_upper_bound": 1.8996487873590836e-15,
-        "check_us": 412.0,
+        "check_us": 203.959,
+        "check_us_samples": [
+          203.5,
+          203.959,
+          205.209
+        ],
+        "check_us_mad": 0.4590000000000032,
         "corrected_source_support": 10,
         "inspected_output_and_endpoint_vertices": 10
       }
@@ -240,15 +681,97 @@
       "patch_side": 3,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 126.9375,
-        "fft_full": 162.875,
-        "sparse_assembly": 273.66650000000004,
-        "sparse_factorization": 6773.75,
-        "sparse_solve": 141.8955,
-        "sparse_direct": 7193.271000000001
+        "fft_selected": 75.771,
+        "fft_full": 102.3755,
+        "sparse_assembly": 196.7295,
+        "sparse_factorization": 4283.6245,
+        "sparse_solve": 93.042,
+        "sparse_direct": 4586.375
       },
-      "speedup_selected_vs_sparse_direct": 56.66781683899558,
-      "speedup_full_vs_sparse_direct": 44.16436531082119,
+      "samples_us": {
+        "fft_selected": [
+          81.25,
+          75.666,
+          75.75,
+          73.75,
+          69.25,
+          94.125,
+          93.292,
+          71.417,
+          76.917,
+          75.792
+        ],
+        "fft_full": [
+          102.167,
+          111.833,
+          114.875,
+          98.25,
+          94.833,
+          102.584,
+          114.0,
+          95.834,
+          109.667,
+          98.792
+        ],
+        "sparse_assembly": [
+          327.625,
+          152.959,
+          232.25,
+          146.5,
+          159.166,
+          152.958,
+          206.208,
+          281.375,
+          193.709,
+          199.75
+        ],
+        "sparse_factorization": [
+          4287.083,
+          4321.291,
+          4280.166,
+          4123.417,
+          4125.709,
+          4828.292,
+          4317.542,
+          4297.584,
+          4186.166,
+          4113.209
+        ],
+        "sparse_solve": [
+          92.083,
+          92.125,
+          93.959,
+          89.458,
+          90.333,
+          101.708,
+          97.916,
+          95.666,
+          104.584,
+          90.375
+        ],
+        "sparse_direct": [
+          4706.791,
+          4566.375,
+          4606.375,
+          4359.375,
+          4375.208,
+          5082.958,
+          4621.666,
+          4674.625,
+          4484.459,
+          4403.334
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 3.1875,
+        "fft_full": 6.916499999999999,
+        "sparse_assembly": 40.667,
+        "sparse_factorization": 67.5625,
+        "sparse_solve": 2.6880000000000024,
+        "sparse_direct": 111.16600000000017
+      },
+      "speedup_selected_vs_sparse_direct": 60.529424186034234,
+      "speedup_full_vs_sparse_direct": 44.7995369985983,
       "max_error": {
         "selected_absolute_inf": 4.5102810375396984e-17,
         "full_absolute_inf": 4.440892098500626e-16,
@@ -263,7 +786,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "52630077027006530893874243/24500330418307569369362971735087311224832",
         "selected_inf_absolute_error_upper_bound": 2.1481374384926398e-15,
-        "check_us": 1049.875,
+        "check_us": 562.166,
+        "check_us_samples": [
+          562.166,
+          551.959,
+          562.25
+        ],
+        "check_us_mad": 0.08399999999994634,
         "corrected_source_support": 16,
         "inspected_output_and_endpoint_vertices": 17
       }
@@ -275,15 +804,97 @@
       "patch_side": 5,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 219.2705,
-        "fft_full": 246.4995,
-        "sparse_assembly": 288.375,
-        "sparse_factorization": 6825.6044999999995,
-        "sparse_solve": 148.875,
-        "sparse_direct": 7310.978999999999
+        "fft_selected": 136.04149999999998,
+        "fft_full": 159.7505,
+        "sparse_assembly": 166.6455,
+        "sparse_factorization": 4225.958500000001,
+        "sparse_solve": 95.4375,
+        "sparse_direct": 4508.8955
       },
-      "speedup_selected_vs_sparse_direct": 33.342282705607914,
-      "speedup_full_vs_sparse_direct": 29.659204176884735,
+      "samples_us": {
+        "fft_selected": [
+          127.042,
+          135.541,
+          142.958,
+          133.916,
+          241.084,
+          138.75,
+          136.542,
+          121.292,
+          139.166,
+          124.916
+        ],
+        "fft_full": [
+          152.458,
+          159.667,
+          168.5,
+          174.292,
+          216.333,
+          160.292,
+          156.583,
+          145.833,
+          154.0,
+          159.834
+        ],
+        "sparse_assembly": [
+          160.792,
+          198.708,
+          172.291,
+          268.625,
+          200.583,
+          158.791,
+          312.208,
+          158.375,
+          154.584,
+          161.0
+        ],
+        "sparse_factorization": [
+          4113.083,
+          4321.917,
+          4237.25,
+          4242.584,
+          4214.667,
+          4177.25,
+          4313.209,
+          4151.833,
+          4384.958,
+          4122.958
+        ],
+        "sparse_solve": [
+          92.125,
+          96.625,
+          100.042,
+          111.083,
+          92.958,
+          95.625,
+          95.25,
+          91.417,
+          101.25,
+          90.917
+        ],
+        "sparse_direct": [
+          4366.0,
+          4617.25,
+          4509.583,
+          4622.292,
+          4508.208,
+          4431.666,
+          4720.667,
+          4401.625,
+          4640.792,
+          4374.875
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 5.020500000000013,
+        "fft_full": 6.521499999999989,
+        "sparse_assembly": 10.165999999999997,
+        "sparse_factorization": 80.6880000000001,
+        "sparse_solve": 3.666499999999999,
+        "sparse_direct": 110.87550000000056
+      },
+      "speedup_selected_vs_sparse_direct": 33.14352973173627,
+      "speedup_full_vs_sparse_direct": 28.224609625634976,
       "max_error": {
         "selected_absolute_inf": 4.163336342344337e-17,
         "full_absolute_inf": 2.498001805406602e-16,
@@ -298,7 +909,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "41290295109565392462530147/12250165209153784684681485867543655612416",
         "selected_inf_absolute_error_upper_bound": 3.370590878130503e-15,
-        "check_us": 3836.375,
+        "check_us": 2152.666,
+        "check_us_samples": [
+          2177.584,
+          2141.125,
+          2152.666
+        ],
+        "check_us_mad": 11.541000000000167,
         "corrected_source_support": 33,
         "inspected_output_and_endpoint_vertices": 33
       }
@@ -310,15 +927,97 @@
       "patch_side": 12,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 4152.209,
-        "fft_full": 4041.7505,
-        "sparse_assembly": 278.9375,
-        "sparse_factorization": 6916.687,
-        "sparse_solve": 146.667,
-        "sparse_direct": 7365.646
+        "fft_selected": 2424.5834999999997,
+        "fft_full": 2473.875,
+        "sparse_assembly": 171.52100000000002,
+        "sparse_factorization": 4234.021,
+        "sparse_solve": 92.6875,
+        "sparse_direct": 4514.708500000001
       },
-      "speedup_selected_vs_sparse_direct": 1.7739102246539131,
-      "speedup_full_vs_sparse_direct": 1.822390075785232,
+      "samples_us": {
+        "fft_selected": [
+          2513.041,
+          3178.959,
+          2362.708,
+          2438.667,
+          2410.5,
+          2442.791,
+          2299.959,
+          2376.5,
+          2377.958,
+          2501.625
+        ],
+        "fft_full": [
+          2344.209,
+          2525.166,
+          2488.625,
+          2490.875,
+          2681.209,
+          2459.125,
+          2261.042,
+          2302.667,
+          2635.458,
+          2394.291
+        ],
+        "sparse_assembly": [
+          208.583,
+          189.166,
+          171.084,
+          157.166,
+          159.083,
+          169.375,
+          213.583,
+          185.083,
+          168.792,
+          171.958
+        ],
+        "sparse_factorization": [
+          4244.334,
+          4163.875,
+          4291.583,
+          4143.25,
+          4120.833,
+          4089.875,
+          4248.125,
+          4361.792,
+          4223.708,
+          4373.292
+        ],
+        "sparse_solve": [
+          91.458,
+          96.584,
+          96.792,
+          92.209,
+          90.459,
+          92.833,
+          90.167,
+          96.083,
+          92.542,
+          96.166
+        ],
+        "sparse_direct": [
+          4544.375,
+          4449.625,
+          4559.459,
+          4392.625,
+          4370.375,
+          4352.083,
+          4551.875,
+          4642.958,
+          4485.042,
+          4641.416
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 54.97949999999969,
+        "fft_full": 104.625,
+        "sparse_assembly": 13.0,
+        "sparse_factorization": 80.45849999999973,
+        "sparse_solve": 2.3744999999999976,
+        "sparse_direct": 93.58350000000064
+      },
+      "speedup_selected_vs_sparse_direct": 1.8620552767104128,
+      "speedup_full_vs_sparse_direct": 1.8249541710878685,
       "max_error": {
         "selected_absolute_inf": 6.245004513516506e-17,
         "full_absolute_inf": 4.440892098500626e-16,
@@ -333,7 +1032,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "25239783835103556063137802817/6272084587086737758556920764182351673556992",
         "selected_inf_absolute_error_upper_bound": 4.024145957321495e-15,
-        "check_us": 73079.583,
+        "check_us": 42854.5,
+        "check_us_samples": [
+          42854.5,
+          43150.917,
+          42688.042
+        ],
+        "check_us_mad": 166.45799999999872,
         "corrected_source_support": 150,
         "inspected_output_and_endpoint_vertices": 151
       }
@@ -345,15 +1050,97 @@
       "patch_side": 2,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 150.27100000000002,
-        "fft_full": 272.27049999999997,
-        "sparse_assembly": 926.542,
-        "sparse_factorization": 33336.3125,
-        "sparse_solve": 611.9165,
-        "sparse_direct": 34906.104
+        "fft_selected": 97.6665,
+        "fft_full": 193.875,
+        "sparse_assembly": 591.2915,
+        "sparse_factorization": 21177.1665,
+        "sparse_solve": 401.938,
+        "sparse_direct": 22171.771
       },
-      "speedup_selected_vs_sparse_direct": 232.28769356695568,
-      "speedup_full_vs_sparse_direct": 128.20376794401156,
+      "samples_us": {
+        "fft_selected": [
+          158.708,
+          79.125,
+          105.75,
+          100.708,
+          77.459,
+          98.708,
+          95.792,
+          76.417,
+          96.625,
+          99.917
+        ],
+        "fft_full": [
+          220.0,
+          226.958,
+          194.917,
+          296.041,
+          217.041,
+          192.833,
+          165.375,
+          149.875,
+          166.25,
+          161.958
+        ],
+        "sparse_assembly": [
+          590.292,
+          591.708,
+          644.292,
+          590.875,
+          578.75,
+          605.083,
+          602.292,
+          519.25,
+          587.334,
+          596.458
+        ],
+        "sparse_factorization": [
+          21624.583,
+          21174.333,
+          21543.792,
+          20886.458,
+          21304.584,
+          20901.458,
+          21180.0,
+          20847.25,
+          20994.416,
+          21400.25
+        ],
+        "sparse_solve": [
+          725.417,
+          404.584,
+          417.166,
+          394.542,
+          421.5,
+          399.292,
+          390.625,
+          393.0,
+          437.5,
+          398.0
+        ],
+        "sparse_direct": [
+          22940.292,
+          22170.625,
+          22605.25,
+          21871.875,
+          22304.834,
+          21905.833,
+          22172.917,
+          21759.5,
+          22019.25,
+          22394.708
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 5.5625,
+        "fft_full": 28.0625,
+        "sparse_assembly": 8.083499999999958,
+        "sparse_factorization": 249.39600000000064,
+        "sparse_solve": 10.125499999999988,
+        "sparse_direct": 244.4375
+      },
+      "speedup_selected_vs_sparse_direct": 227.01510753431322,
+      "speedup_full_vs_sparse_direct": 114.36116569954868,
       "max_error": {
         "selected_absolute_inf": 2.0816681711721685e-17,
         "full_absolute_inf": 3.3306690738754696e-16,
@@ -368,7 +1155,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "15504460143793333320488471605/6272084587086737758556920764182351673556992",
         "selected_inf_absolute_error_upper_bound": 2.471978802026147e-15,
-        "check_us": 377.584,
+        "check_us": 175.167,
+        "check_us_samples": [
+          180.583,
+          173.167,
+          175.167
+        ],
+        "check_us_mad": 2.0,
         "corrected_source_support": 8,
         "inspected_output_and_endpoint_vertices": 10
       }
@@ -380,15 +1173,97 @@
       "patch_side": 3,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 165.958,
-        "fft_full": 367.062,
-        "sparse_assembly": 954.687,
-        "sparse_factorization": 33576.729,
-        "sparse_solve": 633.2915,
-        "sparse_direct": 35209.4375
+        "fft_selected": 99.604,
+        "fft_full": 192.25,
+        "sparse_assembly": 580.8330000000001,
+        "sparse_factorization": 21146.6045,
+        "sparse_solve": 402.39599999999996,
+        "sparse_direct": 22198.021
       },
-      "speedup_selected_vs_sparse_direct": 212.1587238939973,
-      "speedup_full_vs_sparse_direct": 95.9223169382829,
+      "samples_us": {
+        "fft_selected": [
+          99.958,
+          84.459,
+          101.625,
+          108.375,
+          79.042,
+          99.25,
+          102.208,
+          78.542,
+          91.166,
+          133.833
+        ],
+        "fft_full": [
+          176.75,
+          250.0,
+          200.875,
+          167.416,
+          148.458,
+          199.375,
+          165.291,
+          260.958,
+          196.125,
+          188.375
+        ],
+        "sparse_assembly": [
+          578.875,
+          599.417,
+          604.625,
+          582.791,
+          555.041,
+          665.458,
+          522.458,
+          554.334,
+          582.917,
+          545.458
+        ],
+        "sparse_factorization": [
+          21245.875,
+          21344.458,
+          20895.375,
+          21556.209,
+          20916.125,
+          21176.084,
+          20701.334,
+          21333.208,
+          20831.167,
+          21117.125
+        ],
+        "sparse_solve": [
+          599.25,
+          395.125,
+          398.834,
+          399.625,
+          405.167,
+          513.333,
+          604.208,
+          487.833,
+          383.916,
+          394.459
+        ],
+        "sparse_direct": [
+          22424.0,
+          22339.0,
+          21898.834,
+          22538.625,
+          21876.333,
+          22354.875,
+          21828.0,
+          22375.375,
+          21798.0,
+          22057.042
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 8.604500000000002,
+        "fft_full": 20.167,
+        "sparse_assembly": 24.791999999999973,
+        "sparse_factorization": 214.16649999999936,
+        "sparse_solve": 13.208499999999958,
+        "sparse_direct": 262.58300000000054
+      },
+      "speedup_selected_vs_sparse_direct": 222.86274647604515,
+      "speedup_full_vs_sparse_direct": 115.46434850455137,
       "max_error": {
         "selected_absolute_inf": 2.785383143751041e-17,
         "full_absolute_inf": 2.7755575615628914e-16,
@@ -403,7 +1278,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "93058669260139580477183246449/25088338348346951034227683056729406694227968",
         "selected_inf_absolute_error_upper_bound": 3.709240044838248e-15,
-        "check_us": 1017.625,
+        "check_us": 529.667,
+        "check_us_samples": [
+          536.167,
+          529.667,
+          515.125
+        ],
+        "check_us_mad": 6.5,
         "corrected_source_support": 16,
         "inspected_output_and_endpoint_vertices": 16
       }
@@ -415,15 +1296,97 @@
       "patch_side": 5,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 266.97950000000003,
-        "fft_full": 375.375,
-        "sparse_assembly": 956.6255,
-        "sparse_factorization": 33710.437,
-        "sparse_solve": 634.125,
-        "sparse_direct": 35414.3545
+        "fft_selected": 175.02100000000002,
+        "fft_full": 234.41649999999998,
+        "sparse_assembly": 645.687,
+        "sparse_factorization": 21325.625,
+        "sparse_solve": 429.22950000000003,
+        "sparse_direct": 22417.5835
       },
-      "speedup_selected_vs_sparse_direct": 132.6482164360934,
-      "speedup_full_vs_sparse_direct": 94.34393473193474,
+      "samples_us": {
+        "fft_selected": [
+          246.333,
+          152.791,
+          191.25,
+          190.125,
+          137.666,
+          190.292,
+          182.25,
+          143.0,
+          167.792,
+          161.334
+        ],
+        "fft_full": [
+          270.5,
+          218.042,
+          261.167,
+          227.375,
+          211.875,
+          422.708,
+          241.458,
+          217.459,
+          394.125,
+          217.042
+        ],
+        "sparse_assembly": [
+          876.5,
+          608.917,
+          618.375,
+          658.166,
+          680.458,
+          757.584,
+          588.916,
+          633.208,
+          563.709,
+          704.625
+        ],
+        "sparse_factorization": [
+          22801.917,
+          22130.541,
+          21987.792,
+          22312.584,
+          20886.917,
+          21293.791,
+          21357.459,
+          21233.709,
+          21065.083,
+          20978.541
+        ],
+        "sparse_solve": [
+          455.25,
+          424.584,
+          694.292,
+          438.625,
+          422.541,
+          403.542,
+          433.875,
+          417.083,
+          443.583,
+          393.584
+        ],
+        "sparse_direct": [
+          24133.667,
+          23164.042,
+          23300.459,
+          23409.375,
+          21989.916,
+          22454.917,
+          22380.25,
+          22284.0,
+          22072.375,
+          22076.75
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 15.749999999999986,
+        "fft_full": 19.957999999999984,
+        "sparse_assembly": 46.77049999999997,
+        "sparse_factorization": 392.8959999999988,
+        "sparse_solve": 13.25,
+        "sparse_direct": 386.4380000000001
+      },
+      "speedup_selected_vs_sparse_direct": 128.08510693002555,
+      "speedup_full_vs_sparse_direct": 95.63142312934457,
       "max_error": {
         "selected_absolute_inf": 2.42861286636753e-17,
         "full_absolute_inf": 4.996003610813204e-16,
@@ -438,7 +1401,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "3230691092456190605865155789/1045347431181122959759486794030391945592832",
         "selected_inf_absolute_error_upper_bound": 3.090542910509551e-15,
-        "check_us": 3781.959,
+        "check_us": 2185.083,
+        "check_us_samples": [
+          2192.916,
+          2185.083,
+          2181.125
+        ],
+        "check_us_mad": 3.9580000000000837,
         "corrected_source_support": 33,
         "inspected_output_and_endpoint_vertices": 33
       }
@@ -450,15 +1419,97 @@
       "patch_side": 12,
       "timed_requests": 10,
       "median_us": {
-        "fft_selected": 4583.354,
-        "fft_full": 4449.3955000000005,
-        "sparse_assembly": 976.667,
-        "sparse_factorization": 35244.354,
-        "sparse_solve": 667.8335,
-        "sparse_direct": 37029.709
+        "fft_selected": 2765.25,
+        "fft_full": 2702.8334999999997,
+        "sparse_assembly": 567.5419999999999,
+        "sparse_factorization": 20850.604,
+        "sparse_solve": 434.313,
+        "sparse_direct": 21901.3125
       },
-      "speedup_selected_vs_sparse_direct": 8.079172806638981,
-      "speedup_full_vs_sparse_direct": 8.322413460435243,
+      "samples_us": {
+        "fft_selected": [
+          2721.0,
+          2734.25,
+          3120.25,
+          2845.75,
+          2504.666,
+          2700.792,
+          2644.875,
+          2867.5,
+          2796.25,
+          2847.709
+        ],
+        "fft_full": [
+          2746.334,
+          2594.875,
+          2463.375,
+          2639.042,
+          2684.083,
+          2721.584,
+          2828.875,
+          2561.583,
+          3062.958,
+          2857.708
+        ],
+        "sparse_assembly": [
+          571.834,
+          543.792,
+          572.0,
+          550.667,
+          580.792,
+          563.25,
+          637.5,
+          511.875,
+          572.042,
+          538.125
+        ],
+        "sparse_factorization": [
+          21113.5,
+          21734.75,
+          20719.916,
+          20644.375,
+          20621.041,
+          21322.25,
+          20819.208,
+          20854.083,
+          20847.125,
+          20980.708
+        ],
+        "sparse_solve": [
+          397.833,
+          451.416,
+          395.334,
+          388.958,
+          423.084,
+          621.458,
+          445.542,
+          396.709,
+          481.208,
+          616.667
+        ],
+        "sparse_direct": [
+          22083.167,
+          22729.958,
+          21687.25,
+          21584.0,
+          21624.917,
+          22506.958,
+          21902.25,
+          21762.667,
+          21900.375,
+          22135.5
+        ]
+      },
+      "mad_us": {
+        "fft_selected": 81.47949999999992,
+        "fft_full": 117.0,
+        "sparse_assembly": 15.0625,
+        "sparse_factorization": 168.45849999999882,
+        "sparse_solve": 38.291499999999985,
+        "sparse_direct": 224.125
+      },
+      "speedup_selected_vs_sparse_direct": 7.920192568483862,
+      "speedup_full_vs_sparse_direct": 8.10309347579124,
       "max_error": {
         "selected_absolute_inf": 2.0816681711721685e-17,
         "full_absolute_inf": 1.7763568394002505e-15,
@@ -473,7 +1524,13 @@
       "first_timed_request_exact_residual_certificate": {
         "selected_inf_absolute_error_upper_bound_exact": "174664452389181459097062327475/50176676696693902068455366113458813388455936",
         "selected_inf_absolute_error_upper_bound": 3.4809888555391304e-15,
-        "check_us": 74560.417,
+        "check_us": 43260.25,
+        "check_us_samples": [
+          42948.041,
+          43488.5,
+          43260.25
+        ],
+        "check_us_mad": 228.25,
         "corrected_source_support": 152,
         "inspected_output_and_endpoint_vertices": 152
       }

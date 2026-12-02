@@ -273,15 +273,15 @@ bounds the foreground and background totals independently.
 & & & \multicolumn{2}{c}{Local} & \multicolumn{2}{c}{Sparse \(LDL^\top\)}\\
 Graph & \(n\) & edges & Build ms & Check ms & Build ms & Check ms\\
 \midrule
-Chain & 16 & 15   & .039 & .070 & .063 & .093\\
-Chain & 36 & 35   & .090 & .129 & .137 & .200\\
-Chain & 64 & 63   & .155 & .235 & .242 & .348\\
-Grid  & 16 & 24   & .054 & .074 & .251 & .324\\
-Grid  & 36 & 60   & .121 & .164 & 1.461 & 1.802\\
-Grid  & 64 & 112  & .232 & .317 & 6.178 & 6.977\\
-Dense & 16 & 120  & .197 & .217 & 1.123 & 1.273\\
-Dense & 36 & 630  & .980 & 1.058 & 16.747 & 17.527\\
-Dense & 64 & 2016 & 2.929 & 2.998 & 140.239 & 145.441\\
+Chain & 16 & 15 & 0.037 & 0.057 & 0.057 & 0.085\\
+Chain & 36 & 35 & 0.084 & 0.129 & 0.130 & 0.197\\
+Chain & 64 & 63 & 0.146 & 0.227 & 0.228 & 0.355\\
+Grid & 16 & 24 & 0.051 & 0.074 & 0.236 & 0.318\\
+Grid & 36 & 60 & 0.123 & 0.172 & 1.545 & 1.812\\
+Grid & 64 & 112 & 0.250 & 0.303 & 5.939 & 6.722\\
+Dense & 16 & 120 & 0.193 & 0.210 & 1.059 & 1.176\\
+Dense & 36 & 630 & 0.947 & 1.007 & 16.307 & 17.116\\
+Dense & 64 & 2016 & 3.053 & 3.035 & 140.762 & 145.712\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -294,8 +294,8 @@ transcripts have 63, 455 and 2016 off-diagonal entries, versus
 the grid. The dense input already has quadratic size. In the
 64-variable dense scaled case the input occupies 27,696 bytes;
 the local and matrix certificates occupy 428 and 274,607 bytes.
-Construction traces peak at 7,037 and 1,060,314 bytes respectively.
-The interval enclosure for this case builds in 0.834 ms and
+Construction traces peak at 7,037 and 1,060,506 bytes respectively.
+The interval enclosure for this case builds in 0.839 ms and
 has 188 bytes. Its verdict is unknown.
 
 The seeded QK set uses seeds 0--11, two shared input coordinates,
@@ -319,8 +319,8 @@ Box budget per query & Independent interval & Shared Taylor\\
 \end{center}
 At budget 127 the two methods visit 431 and 255 boxes respectively.
 The sums of median construction times across the 36 queries are
-245 and 266 ms. The worst measured construction peaks are
-862 and 572 kB. The shared root residual interval is strictly
+260 and 277 ms. The worst measured construction peaks are
+878 and 584 kB. The shared root residual interval is strictly
 narrower in six queries and its largest reduction is \(8.26\%\)
 after rounding upward. Seed 8 at \(7/20\) needs 39 boxes by
 interval and five by Taylor. Seed 1 at \(1/2\) is still unknown
@@ -330,7 +330,7 @@ budget 127. We replayed the 31- and 63-box runs with those caps.
 All timings come from Apple arm64 macOS 27.2.1 and Python 3.12.8.
 Construction includes compact JSON encoding and checking includes
 parsing and validation from the input. Each timing is a median
-of three cold-cache calls. Peaks are traced in separate Python
+of six calls in rotating order after one warmup per method. Peaks are traced in separate Python
 runs and exclude prebuilt inputs. The machine receipt stores the
 per-invocation measurements, verification peaks, certificate lengths,
 graph input hashes, and all sampled QK parameters. These timings

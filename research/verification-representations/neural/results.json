@@ -5,11 +5,12 @@
     "python": "3.15.2"
   },
   "experiment": {
-    "repeats": 3,
+    "repeats": 6,
     "exp_coordinate_domain": [
       "1/2",
       "2"
     ],
+    "method_order": "one warmup, then cyclic rotations of direct, interval, partition",
     "independent_parameters": "one per sigmoid stage",
     "shared_parameters": "one for all attention heads"
   },
@@ -72,6 +73,24 @@
       "architecture": "shared_attention_heads",
       "gates": 3,
       "methods": {
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 2,
+          "local_bernstein_states": 6,
+          "state_count": 9,
+          "certificate_bytes": 421,
+          "peak_traced_python_bytes": 2036,
+          "wall_ms_median": 0.106333,
+          "wall_ms_samples": [
+            0.111958,
+            0.10625,
+            0.106291,
+            0.106375,
+            0.105,
+            0.109208
+          ],
+          "wall_ms_mad": 0.0007080000000000003
+        },
         "direct": {
           "status": "proved",
           "expanded_power_states": 7,
@@ -80,12 +99,16 @@
           "state_count": 14,
           "certificate_bytes": 275,
           "peak_traced_python_bytes": 4376,
-          "wall_ms_median": 0.860875,
+          "wall_ms_median": 0.413354,
           "wall_ms_samples": [
-            0.936875,
-            0.860875,
-            0.829041
-          ]
+            0.4285,
+            0.415417,
+            0.411958,
+            0.413625,
+            0.412333,
+            0.413083
+          ],
+          "wall_ms_mad": 0.0012085000000000012
         },
         "interval": {
           "status": "unresolved",
@@ -93,27 +116,17 @@
           "output_upper": "64/125",
           "state_count": 5,
           "certificate_bytes": 277,
-          "peak_traced_python_bytes": 2434,
-          "wall_ms_median": 0.044042,
+          "peak_traced_python_bytes": 2330,
+          "wall_ms_median": 0.017146,
           "wall_ms_samples": [
-            0.075792,
-            0.044042,
-            0.035084
-          ]
-        },
-        "partition": {
-          "status": "proved",
-          "partition_cells_checked": 2,
-          "local_bernstein_states": 6,
-          "state_count": 9,
-          "certificate_bytes": 421,
-          "peak_traced_python_bytes": 2108,
-          "wall_ms_median": 0.21675,
-          "wall_ms_samples": [
-            0.238833,
-            0.21675,
-            0.208458
-          ]
+            0.021125,
+            0.019,
+            0.01775,
+            0.016458,
+            0.015791,
+            0.016542
+          ],
+          "wall_ms_mad": 0.0010215000000000016
         }
       }
     },
@@ -121,6 +134,24 @@
       "architecture": "shared_attention_heads",
       "gates": 6,
       "methods": {
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 2,
+          "local_bernstein_states": 6,
+          "state_count": 12,
+          "certificate_bytes": 429,
+          "peak_traced_python_bytes": 2062,
+          "wall_ms_median": 0.102334,
+          "wall_ms_samples": [
+            0.112708,
+            0.103834,
+            0.105458,
+            0.100834,
+            0.097625,
+            0.096875
+          ],
+          "wall_ms_mad": 0.003916499999999996
+        },
         "direct": {
           "status": "proved",
           "expanded_power_states": 13,
@@ -128,13 +159,17 @@
           "bernstein_states": 13,
           "state_count": 26,
           "certificate_bytes": 415,
-          "peak_traced_python_bytes": 15896,
-          "wall_ms_median": 4.492625,
+          "peak_traced_python_bytes": 15928,
+          "wall_ms_median": 2.088251,
           "wall_ms_samples": [
-            4.492625,
-            4.645833,
-            4.4285
-          ]
+            2.217333,
+            2.177459,
+            2.089834,
+            2.077667,
+            2.086667,
+            2.059416
+          ],
+          "wall_ms_mad": 0.019708999999999977
         },
         "interval": {
           "status": "unresolved",
@@ -143,26 +178,16 @@
           "state_count": 8,
           "certificate_bytes": 347,
           "peak_traced_python_bytes": 2972,
-          "wall_ms_median": 0.046625,
+          "wall_ms_median": 0.021833,
           "wall_ms_samples": [
-            0.0715,
-            0.046625,
-            0.03975
-          ]
-        },
-        "partition": {
-          "status": "proved",
-          "partition_cells_checked": 2,
-          "local_bernstein_states": 6,
-          "state_count": 12,
-          "certificate_bytes": 429,
-          "peak_traced_python_bytes": 2062,
-          "wall_ms_median": 0.212292,
-          "wall_ms_samples": [
-            0.235917,
-            0.212292,
-            0.208542
-          ]
+            0.032375,
+            0.026584,
+            0.0225,
+            0.021167,
+            0.019958,
+            0.020209
+          ],
+          "wall_ms_mad": 0.001749999999999998
         }
       }
     },
@@ -170,6 +195,24 @@
       "architecture": "shared_attention_heads",
       "gates": 9,
       "methods": {
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 2,
+          "local_bernstein_states": 6,
+          "state_count": 15,
+          "certificate_bytes": 438,
+          "peak_traced_python_bytes": 2281,
+          "wall_ms_median": 0.091625,
+          "wall_ms_samples": [
+            0.093375,
+            0.089667,
+            0.092875,
+            0.09125,
+            0.08975,
+            0.092
+          ],
+          "wall_ms_mad": 0.0015000000000000013
+        },
         "direct": {
           "status": "proved",
           "expanded_power_states": 19,
@@ -177,13 +220,17 @@
           "bernstein_states": 19,
           "state_count": 38,
           "certificate_bytes": 650,
-          "peak_traced_python_bytes": 42072,
-          "wall_ms_median": 16.443167,
+          "peak_traced_python_bytes": 42104,
+          "wall_ms_median": 5.795521,
           "wall_ms_samples": [
-            14.875208,
-            16.443167,
-            16.627167
-          ]
+            5.790916,
+            5.840834,
+            5.6985,
+            5.800125,
+            5.853167,
+            5.754
+          ],
+          "wall_ms_mad": 0.04341700000000026
         },
         "interval": {
           "status": "unresolved",
@@ -192,26 +239,16 @@
           "state_count": 11,
           "certificate_bytes": 432,
           "peak_traced_python_bytes": 3862,
-          "wall_ms_median": 0.093208,
+          "wall_ms_median": 0.023208,
           "wall_ms_samples": [
-            0.12,
-            0.093208,
-            0.063209
-          ]
-        },
-        "partition": {
-          "status": "proved",
-          "partition_cells_checked": 2,
-          "local_bernstein_states": 6,
-          "state_count": 15,
-          "certificate_bytes": 438,
-          "peak_traced_python_bytes": 2089,
-          "wall_ms_median": 0.262792,
-          "wall_ms_samples": [
-            0.304375,
-            0.262792,
-            0.256833
-          ]
+            0.024458,
+            0.022458,
+            0.023917,
+            0.022917,
+            0.02175,
+            0.0235
+          ],
+          "wall_ms_mad": 0.000729500000000001
         }
       }
     },
@@ -219,6 +256,24 @@
       "architecture": "independent_sigmoid_cascade",
       "gates": 3,
       "methods": {
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 6,
+          "local_bernstein_states": 18,
+          "state_count": 21,
+          "certificate_bytes": 803,
+          "peak_traced_python_bytes": 3392,
+          "wall_ms_median": 0.261417,
+          "wall_ms_samples": [
+            0.261584,
+            0.256375,
+            0.254916,
+            0.271125,
+            0.26125,
+            0.272375
+          ],
+          "wall_ms_mad": 0.005771500000000013
+        },
         "direct": {
           "status": "proved",
           "expanded_power_states": 27,
@@ -227,12 +282,16 @@
           "state_count": 54,
           "certificate_bytes": 395,
           "peak_traced_python_bytes": 2008,
-          "wall_ms_median": 0.251709,
+          "wall_ms_median": 0.083542,
           "wall_ms_samples": [
-            0.295542,
-            0.251709,
-            0.238
-          ]
+            0.087584,
+            0.085208,
+            0.08175,
+            0.081875,
+            0.087041,
+            0.080542
+          ],
+          "wall_ms_mad": 0.002395500000000002
         },
         "interval": {
           "status": "unresolved",
@@ -241,26 +300,16 @@
           "state_count": 12,
           "certificate_bytes": 391,
           "peak_traced_python_bytes": 4011,
-          "wall_ms_median": 0.087667,
+          "wall_ms_median": 0.028833,
           "wall_ms_samples": [
-            0.1135,
-            0.087667,
-            0.083458
-          ]
-        },
-        "partition": {
-          "status": "proved",
-          "partition_cells_checked": 6,
-          "local_bernstein_states": 18,
-          "state_count": 21,
-          "certificate_bytes": 803,
-          "peak_traced_python_bytes": 3200,
-          "wall_ms_median": 0.601208,
-          "wall_ms_samples": [
-            0.689834,
-            0.601208,
-            0.597709
-          ]
+            0.030458,
+            0.030417,
+            0.028916,
+            0.027792,
+            0.027917,
+            0.02875
+          ],
+          "wall_ms_mad": 0.0009785000000000002
         }
       }
     },
@@ -268,6 +317,24 @@
       "architecture": "independent_sigmoid_cascade",
       "gates": 6,
       "methods": {
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 12,
+          "local_bernstein_states": 36,
+          "state_count": 42,
+          "certificate_bytes": 1377,
+          "peak_traced_python_bytes": 5353,
+          "wall_ms_median": 0.502958,
+          "wall_ms_samples": [
+            0.490958,
+            0.491916,
+            0.507041,
+            0.506791,
+            0.499875,
+            0.506042
+          ],
+          "wall_ms_mad": 0.003957500000000003
+        },
         "direct": {
           "status": "proved",
           "expanded_power_states": 729,
@@ -275,13 +342,17 @@
           "bernstein_states": 729,
           "state_count": 1458,
           "certificate_bytes": 7564,
-          "peak_traced_python_bytes": 55090,
-          "wall_ms_median": 4.840417,
+          "peak_traced_python_bytes": 55162,
+          "wall_ms_median": 2.020062,
           "wall_ms_samples": [
-            4.840417,
-            4.86575,
-            4.766667
-          ]
+            1.979958,
+            2.173667,
+            2.004833,
+            2.030625,
+            2.051458,
+            2.0095
+          ],
+          "wall_ms_mad": 0.023312499999999847
         },
         "interval": {
           "status": "unresolved",
@@ -289,27 +360,17 @@
           "output_upper": "262144/531441",
           "state_count": 24,
           "certificate_bytes": 611,
-          "peak_traced_python_bytes": 7205,
-          "wall_ms_median": 0.167417,
+          "peak_traced_python_bytes": 7821,
+          "wall_ms_median": 0.056979,
           "wall_ms_samples": [
-            0.248916,
-            0.167417,
-            0.152166
-          ]
-        },
-        "partition": {
-          "status": "proved",
-          "partition_cells_checked": 12,
-          "local_bernstein_states": 36,
-          "state_count": 42,
-          "certificate_bytes": 1377,
-          "peak_traced_python_bytes": 5185,
-          "wall_ms_median": 1.442417,
-          "wall_ms_samples": [
-            1.499042,
-            1.442417,
-            1.433125
-          ]
+            0.057375,
+            0.052791,
+            0.058458,
+            0.056583,
+            0.052584,
+            0.057583
+          ],
+          "wall_ms_mad": 0.0010415000000000008
         }
       }
     },
@@ -317,6 +378,24 @@
       "architecture": "independent_sigmoid_cascade",
       "gates": 9,
       "methods": {
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 18,
+          "local_bernstein_states": 54,
+          "state_count": 63,
+          "certificate_bytes": 1951,
+          "peak_traced_python_bytes": 7796,
+          "wall_ms_median": 0.805333,
+          "wall_ms_samples": [
+            0.781167,
+            0.755833,
+            0.988875,
+            0.8295,
+            0.762625,
+            0.993667
+          ],
+          "wall_ms_mad": 0.04610449999999994
+        },
         "direct": {
           "status": "proved",
           "expanded_power_states": 19683,
@@ -324,13 +403,17 @@
           "bernstein_states": 19683,
           "state_count": 39366,
           "certificate_bytes": 274332,
-          "peak_traced_python_bytes": 1885274,
-          "wall_ms_median": 221.526417,
+          "peak_traced_python_bytes": 1885346,
+          "wall_ms_median": 81.844958,
           "wall_ms_samples": [
-            221.526417,
-            212.376625,
-            225.905166
-          ]
+            81.43375,
+            81.716917,
+            81.511167,
+            82.116667,
+            82.247708,
+            81.973
+          ],
+          "wall_ms_mad": 0.3027500000000032
         },
         "interval": {
           "status": "unresolved",
@@ -338,27 +421,17 @@
           "output_upper": "134217728/387420489",
           "state_count": 36,
           "certificate_bytes": 861,
-          "peak_traced_python_bytes": 11357,
-          "wall_ms_median": 0.163458,
+          "peak_traced_python_bytes": 12645,
+          "wall_ms_median": 0.317542,
           "wall_ms_samples": [
-            0.222417,
-            0.163458,
-            0.15375
-          ]
-        },
-        "partition": {
-          "status": "proved",
-          "partition_cells_checked": 18,
-          "local_bernstein_states": 54,
-          "state_count": 63,
-          "certificate_bytes": 1951,
-          "peak_traced_python_bytes": 7348,
-          "wall_ms_median": 1.506917,
-          "wall_ms_samples": [
-            1.548042,
-            1.506917,
-            1.495833
-          ]
+            0.328125,
+            0.081625,
+            0.306958,
+            0.370167,
+            0.081375,
+            0.342042
+          ],
+          "wall_ms_mad": 0.038562999999999986
         }
       }
     }
@@ -369,18 +442,40 @@
     "exact_nonzero_expanded_terms": 43046721,
     "packed_32bit_coefficients_only_bytes": 172186884,
     "methods": {
+      "partition": {
+        "status": "proved",
+        "partition_cells_checked": 32,
+        "local_bernstein_states": 96,
+        "state_count": 112,
+        "certificate_bytes": 3303,
+        "peak_traced_python_bytes": 13028,
+        "wall_ms_median": 1.442396,
+        "wall_ms_samples": [
+          1.343333,
+          1.536958,
+          1.431458,
+          1.385167,
+          1.605542,
+          1.453334
+        ],
+        "wall_ms_mad": 0.0758955
+      },
       "direct": {
         "status": "state_cap_exceeded",
         "projected_power_states": 43046721,
         "power_state_cap": 200000,
         "certificate_bytes": 0,
         "peak_traced_python_bytes": 0,
-        "wall_ms_median": 0.000834,
+        "wall_ms_median": 0.002792,
         "wall_ms_samples": [
-          0.001625,
-          0.000834,
-          0.000458
-        ]
+          0.002292,
+          0.004083,
+          0.003042,
+          0.0025,
+          0.0035,
+          0.002542
+        ],
+        "wall_ms_mad": 0.0003960000000000001
       },
       "interval": {
         "status": "unresolved",
@@ -389,26 +484,16 @@
         "state_count": 64,
         "certificate_bytes": 1561,
         "peak_traced_python_bytes": 23363,
-        "wall_ms_median": 0.265958,
+        "wall_ms_median": 0.138979,
         "wall_ms_samples": [
-          0.304125,
-          0.265958,
-          0.258917
-        ]
-      },
-      "partition": {
-        "status": "proved",
-        "partition_cells_checked": 32,
-        "local_bernstein_states": 96,
-        "state_count": 112,
-        "certificate_bytes": 3303,
-        "peak_traced_python_bytes": 12860,
-        "wall_ms_median": 2.680958,
-        "wall_ms_samples": [
-          2.705875,
-          2.680958,
-          2.674125
-        ]
+          0.131875,
+          0.133583,
+          0.156583,
+          0.140917,
+          0.145917,
+          0.137041
+        ],
+        "wall_ms_mad": 0.006166999999999992
       }
     }
   }

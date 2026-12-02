@@ -34,18 +34,18 @@ The four baselines are full-file solves with Edlib or RapidFuzz, and a single so
 
 ## Measurements
 
-All 221 revision pairs agreed with all four baselines. The table uses every eligible pair per file and reports median batch time across five runs. RapidFuzz with the precomputed upper bound was the fastest baseline in each of these six batches.
+All 221 revision pairs agreed with all four baselines. The table uses every eligible pair per file and reports median batch time across five runs. The baseline column uses the fastest of the four per-file median times.
 
 | File | Revision pairs | With a safe split | Fastest baseline | Certified splits | Speedup |
 |---|---:|---:|---:|---:|---:|
-| CPython `configure` | 33 | 12 | 139.47 ms | 34.37 ms | 4.06× |
-| CPython `Python/bytecodes.c` | 36 | 8 | 33.61 ms | 8.36 ms | 4.02× |
-| CPython `Objects/unicodeobject.c` | 37 | 13 | 70.03 ms | 26.21 ms | 2.67× |
-| SQLite `src/vdbe.c` | 38 | 10 | 19.65 ms | 4.39 ms | 4.48× |
-| SQLite `src/select.c` | 38 | 11 | 66.75 ms | 18.21 ms | 3.67× |
-| SQLite `src/where.c` | 39 | 8 | 19.40 ms | 11.59 ms | 1.67× |
+| CPython `configure` | 33 | 12 | 138.17 ms | 34.56 ms | 4.00× |
+| CPython `Python/bytecodes.c` | 36 | 8 | 33.96 ms | 8.52 ms | 3.98× |
+| CPython `Objects/unicodeobject.c` | 37 | 13 | 77.17 ms | 26.73 ms | 2.89× |
+| SQLite `src/vdbe.c` | 38 | 10 | 19.61 ms | 4.48 ms | 4.37× |
+| SQLite `src/select.c` | 38 | 11 | 66.83 ms | 18.22 ms | 3.67× |
+| SQLite `src/where.c` | 39 | 8 | 19.52 ms | 11.79 ms | 1.66× |
 
-Batches with candidate splits were 1.91–5.84× faster. Batches without candidates ran at 0.91–1.05× the speed of the best baseline. Producing and verifying the change intervals for every pair with Git took about 564–666 ms per file, exceeding the savings in one batch of distance computations. The observed gains therefore apply mainly when change records are already available, as in versioning tools that already have a patch. Loading the past revisions from Git is outside the timed methods. The results record patch verification time separately. A small verification suite checks 501 cases against traditional dynamic programming, with certificates found in 250 cases. [CPython measurements](cpython-results.json) · [SQLite measurements](sqlite-results.json)
+Batches with candidate splits were 1.90–5.57× faster. Batches without candidates ran at 0.76–1.10× the speed of the best baseline. Producing and verifying the change intervals for every pair with Git took about 564–738 ms per file, exceeding the savings in one batch of distance computations. The observed gains therefore apply mainly when change records are already available, as in versioning tools that already have a patch. Loading the past revisions from Git is outside the timed methods. The results record patch verification time separately. A small verification suite checks 501 cases against traditional dynamic programming, with certificates found in 250 cases. [CPython measurements](cpython-results.json) · [SQLite measurements](sqlite-results.json)
 
 ## Reproduce
 

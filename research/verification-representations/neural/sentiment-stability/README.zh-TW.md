@@ -46,15 +46,15 @@ python -B "$topic/check.py"
 
 批次窮舉先查改一處，再查改兩處，依此類推。連續碰到只能大小寫互換的選項時，固定 tokenizer 會讀成同樣的輸入。對只含可列印 ASCII 且沒有方括號的查詢，程式依每個位置的小寫結果分組。每組只算改動最少的一句，再把它的結果套到同組所有選項。遇到其他字元或沒有可合併的選項時，就用窮舉。
 
-下表為 Apple M2、macOS 27.2.1、Python 3.12.8 的三次中位數。耗時包含建立搜尋、分詞、模型推論與組裝結果，模型載入已先完成。額外的緊密批次基準會盡量填滿每個 batch，在六組查詢上的判定與固定位置的窮舉相同。
+下表為 Apple M2、macOS 27.2.1、Python 3.12.8 的六次中位數，各方法溫機一次再輪替。耗時包含建立搜尋、分詞、模型推論與組裝結果，模型載入已先完成。額外的緊密批次基準會盡量填滿每個 batch，在六組查詢上的判定與固定位置的窮舉相同。
 
 | 同一組輸入 | 緊密批次窮舉 | 本機工具自動選擇 | 窮舉／自動覆蓋 |
 |---|---:|---:|---|
-| 256 種小寫後仍相異 | 299.51 ms | 495.00 ms，同樣窮舉 | 256／256 種 |
-| 1,296 種，刻意含大量大小寫變體 | 1,375.27 ms | 63.42 ms，只推論 16 句 | 皆覆蓋 1,296 種 |
-| 同上，預算只推論 15 個替換代表 | 21.77 ms | 50.97 ms | 16 種／1,296 種 |
+| 256 種小寫後仍相異 | 118.78 ms | 204.99 ms，同樣窮舉 | 256／256 種 |
+| 1,296 種，刻意含大量大小寫變體 | 583.07 ms | 23.96 ms，只推論 16 句 | 皆覆蓋 1,296 種 |
+| 同上，預算只推論 15 個替換代表 | 10.73 ms | 24.28 ms | 16 種／1,296 種 |
 
-大量大小寫變體那組，比緊密批次窮舉快 **21.7 倍**。256 個輸入在小寫後仍各自不同，工具沒有省下推論，固定 batch 位置也讓它比緊密批次基準慢。適用範圍是 tokenizer 讀成相同輸入的選項。 [完整對照與每次計時](results.json)
+大量大小寫變體那組，比緊密批次窮舉快 **24.3 倍**。256 個輸入在小寫後仍各自不同，工具沒有省下推論，固定 batch 位置的窮舉為 204.99 ms，緊密批次基準為 118.78 ms。加速適用於 tokenizer 讀成相同輸入的選項。 [完整對照與每次計時](results.json)
 
 ## 重跑驗證
 
@@ -62,5 +62,5 @@ python -B "$topic/check.py"
 topic=research/verification-representations/neural/sentiment-stability
 python3.12 -B -m unittest discover -s "$topic" -v
 python3.12 -B "$topic/check.py" --demo flip --json
-python3.12 -B "$topic/bench.py" --repeats 3 --output /tmp/sentiment-stability-results.json
+python3.12 -B "$topic/bench.py" --repeats 6 --output /tmp/sentiment-stability-results.json
 ~~~

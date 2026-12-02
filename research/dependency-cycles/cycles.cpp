@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <charconv>
 #include <chrono>
+#include <cmath>
 #include <cstdint>
 #include <fstream>
 #include <iomanip>
@@ -462,14 +463,10 @@ int main(int argc, char** argv) try {
     std::vector<Mask> expected;
     std::vector<std::vector<double>> timings(4);
     int cyclic = 0, joint_edits = 0, joint_only_queries = 0;
-    constexpr int trials = 3;
-    for (int trial = 0; trial < trials; ++trial) {
+    constexpr int trials = 4;
+    for (int trial = -1; trial < trials; ++trial) {
         std::vector<int> methods{0,1,2,3};
-        std::shuffle(methods.begin(), methods.end(), rng);
-        if (trial == 0) {
-            // Populate the reference in its first timed trial.
-            std::rotate(methods.begin(), std::find(methods.begin(), methods.end(), 0), methods.end());
-        }
+        if (trial >= 0) std::rotate(methods.begin(), methods.begin() + trial, methods.end());
         for (int method : methods) {
             for (int i = 0; i < queries; ++i) {
                 start = Clock::now();
@@ -481,7 +478,7 @@ int main(int argc, char** argv) try {
                 else if (method == 0) answer = full(graph, edits, workload[i], active);
                 else answer = index.solve(workload[i], active, static_cast<Index::Method>(method-1));
                 const double elapsed = milliseconds(start);
-                if (method == 0 && trial == 0) {
+                if (method == 0 && trial == -1) {
                     bool has_cycle = false, single = false;
                     for (int edge : workload[i]) {
                         if (!answer[edge]) continue;
@@ -494,7 +491,7 @@ int main(int argc, char** argv) try {
                     expected.push_back(std::move(answer));
                 } else if (expected[i] != answer)
                     throw std::runtime_error("cycle diagnosis methods disagree");
-                timings[method].push_back(elapsed);
+                if (trial >= 0) timings[method].push_back(elapsed);
             }
         }
     }
@@ -505,6 +502,7 @@ int main(int argc, char** argv) try {
               << ",\"workload\":\"" << mode << "\",\"individually_safe_pairs\":" << pairs.size()
               << ",\"catalog\":" << k << ",\"active\":" << active_count << ",\"queries\":" << queries
               << ",\"seed\":" << seed << ",\"trials\":" << trials << ",\"small_oracle_queries\":" << checked
+              << ",\"method_order\":\"one warmup, then cyclic rotations in listed method order\""
               << ",\"cyclic_queries\":" << cyclic << ",\"cooperative_culprits\":" << joint_edits
               << ",\"queries_with_only_cooperative_cycles\":" << joint_only_queries
               << ",\"shared_graph_ms\":" << shared_ms << ",\"upper_scc_ms\":" << components_ms
@@ -514,8 +512,16 @@ int main(int argc, char** argv) try {
     std::cout << ",\"methods\":{";
     for (std::size_t i = 0; i < timings.size(); ++i) {
         if (i) std::cout << ',';
-        std::cout << '"' << names[i] << "\":{\"median_ms\":" << quantile(timings[i],0.5)
-                  << ",\"p90_ms\":" << quantile(timings[i],0.9) << '}';
+        const double middle = quantile(timings[i], 0.5);
+        std::vector<double> deviations;
+        std::cout << '"' << names[i] << "\":{\"median_ms\":" << middle
+                  << ",\"p90_ms\":" << quantile(timings[i],0.9) << ",\"samples_ms\":[";
+        for (std::size_t j = 0; j < timings[i].size(); ++j) {
+            if (j) std::cout << ',';
+            std::cout << timings[i][j];
+            deviations.push_back(std::abs(timings[i][j] - middle));
+        }
+        std::cout << "],\"mad_ms\":" << quantile(deviations,0.5) << '}';
     }
     std::cout << "}}\n";
 } catch (const std::exception& e) {

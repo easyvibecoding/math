@@ -53,22 +53,22 @@ All app runs place a token sequence into a deterministic slot in the fixed-shape
 
 ## Tested cost
 
-These are median query wall times in milliseconds from three repetitions on an Apple M2, macOS 27.2.1, Python 3.12.8, single-thread CPU. Times include building the search, tokenization, inference and assembling the result after model startup. The recorded startup took 11.1 seconds. The collision-heavy case systematically adds case variants to four positions.
+These are median query wall times in milliseconds from six rotated repetitions after one warmup per method on an Apple M2, macOS 27.2.1, Python 3.12.8, single-thread CPU. Times include building the search, tokenization, inference and assembling the result after model startup. The recorded startup took 6.9 seconds. The collision-heavy case systematically adds case variants to four positions.
 
 | Same query | Exhaustive fixed slots | Exhaustive packed | Auto | Covered by packed / auto |
 |---|---:|---:|---:|---:|
-| Stable demo | 156.50 ms | 78.10 ms | 117.15 ms | 27 / 27 |
-| Flip demo | 17.53 ms | 19.82 ms | 18.07 ms | 4 / 4 |
-| Unknown demo | 16.40 ms | 19.87 ms | 19.34 ms | 2 / 2 of 4 |
-| 256 case-distinct assignments | 551.11 ms | 299.51 ms | 495.00 ms | 256 / 256 |
-| 1,296 case-rich assignments | 5,224.35 ms | 1,375.27 ms | 63.42 ms | 1,296 / 1,296 |
-| Same case, budget 15 beyond original | 50.42 ms | 21.77 ms | 50.97 ms | 16 / 1,296 |
+| Stable demo | 28.11 ms | 17.85 ms | 28.36 ms | 27 / 27 |
+| Flip demo | 6.86 ms | 6.83 ms | 6.82 ms | 4 / 4 |
+| Unknown demo | 6.99 ms | 6.87 ms | 6.79 ms | 2 / 2 of 4 |
+| 256 case-distinct assignments | 204.16 ms | 118.78 ms | 204.99 ms | 256 / 256 |
+| 1,296 case-rich assignments | 2,149.74 ms | 583.07 ms | 23.96 ms | 1,296 / 1,296 |
+| Same case, budget 15 beyond original | 24.29 ms | 10.73 ms | 24.28 ms | 16 / 1,296 |
 
-In the case-rich full run, 16 representative predictions covered 1,296 assignments. The median query was 21.7 times faster than packed exhaustive evaluation. With room for 15 representative predictions beyond the original, packed enumeration returned unknown and the partition covered the complete family. The 256 case-distinct inputs used the same 256 predictions in both exhaustive and auto modes. The optimization therefore helps when supplied options collapse under the tokenizer rule. [Raw timing samples, coverage and margins](results.json)
+In the case-rich full run, 16 representative predictions covered 1,296 assignments. The median query was 24.3 times faster than packed exhaustive evaluation. With room for 15 representative predictions beyond the original, packed enumeration returned unknown and the partition covered the complete family. The 256 case-distinct inputs used the same 256 predictions in both exhaustive and auto modes. The optimization therefore helps when supplied options collapse under the tokenizer rule. [Raw timing samples, coverage and margins](results.json)
 
 ~~~bash
 topic=research/verification-representations/neural/sentiment-stability
 python3.12 -B -m unittest discover -s "$topic" -v
 python3.12 -B "$topic/check.py" --demo flip --json
-python3.12 -B "$topic/bench.py" --repeats 3 --output /tmp/sentiment-stability-results.json
+python3.12 -B "$topic/bench.py" --repeats 6 --output /tmp/sentiment-stability-results.json
 ~~~

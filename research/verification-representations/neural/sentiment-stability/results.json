@@ -31,9 +31,10 @@
     }
   },
   "protocol": {
-    "repeats": 3,
-    "model_startup_ms_excluding_interpreter": 11135.631458833814,
+    "repeats": 6,
+    "model_startup_ms_excluding_interpreter": 6920.715583022684,
     "scan_window": 32,
+    "method_order": "one full warmup per method, then cyclic rotation; alternating base order by case",
     "timed": "plan, candidate generation, tokenization, fixed-shape CPU inference and result assembly",
     "full_scan_within_budget": true,
     "packed_schedule": "reference with dense fixed-size batches and no canonical slot routing"
@@ -119,11 +120,15 @@
         "method": "exhaustive",
         "method_reason": "requested_enumeration",
         "milliseconds": [
-          156.50033298879862,
-          97.72050008177757,
-          261.7903749924153
+          29.77912500500679,
+          27.98675000667572,
+          27.752915862947702,
+          28.235499979928136,
+          27.402125066146255,
+          28.515041107311845
         ],
-        "median_ms": 156.50033298879862
+        "median_ms": 28.111124993301928,
+        "mad_ms": 0.3810626221820712
       },
       "packed_exhaustive": {
         "status": "stable",
@@ -204,11 +209,15 @@
         "method": "exhaustive",
         "method_reason": "requested_enumeration",
         "milliseconds": [
-          78.10125011019409,
-          64.02204185724258,
-          225.16887495294213
+          18.243292113766074,
+          17.937416909262538,
+          17.383416881784797,
+          17.762457951903343,
+          17.446500016376376,
+          18.069999990984797
         ],
-        "median_ms": 78.10125011019409
+        "median_ms": 17.84993743058294,
+        "mad_ms": 0.30670862179249525
       },
       "case_partition_when_eligible": {
         "status": "stable",
@@ -289,15 +298,19 @@
         "method": "exhaustive",
         "method_reason": "no_case_merges",
         "milliseconds": [
-          117.14841704815626,
-          103.95304090343416,
-          173.33458294160664
+          28.66512513719499,
+          29.032499995082617,
+          28.046084102243185,
+          27.814917033538222,
+          27.412458090111613,
+          29.156084172427654
         ],
-        "median_ms": 117.14841704815626
+        "median_ms": 28.355604619719088,
+        "mad_ms": 0.6087914807721972
       }
     },
     "flip": {
-      "exhaustive": {
+      "case_partition_when_eligible": {
         "status": "flip",
         "query": {
           "sentence": "The movie was good and fun.",
@@ -388,13 +401,17 @@
         },
         "lowest_checked_margin_for_original_label": -3.3006703853607178,
         "method": "exhaustive",
-        "method_reason": "requested_enumeration",
+        "method_reason": "no_case_merges",
         "milliseconds": [
-          17.53033301793039,
-          19.050499889999628,
-          16.51854207739234
+          6.824624957516789,
+          6.819000001996756,
+          6.8220829125493765,
+          6.692458875477314,
+          6.727125030010939,
+          7.106208009645343
         ],
-        "median_ms": 17.53033301793039
+        "median_ms": 6.820541457273066,
+        "mad_ms": 0.048749963752925396
       },
       "packed_exhaustive": {
         "status": "flip",
@@ -489,13 +506,17 @@
         "method": "exhaustive",
         "method_reason": "requested_enumeration",
         "milliseconds": [
-          19.82108294032514,
-          16.279749805107713,
-          26.489125099033117
+          7.1573329623788595,
+          6.874582963064313,
+          6.820666836574674,
+          6.741124903783202,
+          6.837249966338277,
+          6.701332982629538
         ],
-        "median_ms": 19.82108294032514
+        "median_ms": 6.828958401456475,
+        "mad_ms": 0.06672902964055538
       },
-      "case_partition_when_eligible": {
+      "exhaustive": {
         "status": "flip",
         "query": {
           "sentence": "The movie was good and fun.",
@@ -586,13 +607,17 @@
         },
         "lowest_checked_margin_for_original_label": -3.3006703853607178,
         "method": "exhaustive",
-        "method_reason": "no_case_merges",
+        "method_reason": "requested_enumeration",
         "milliseconds": [
-          35.6667919550091,
-          16.812332905828953,
-          18.066291930153966
+          6.860875058919191,
+          6.808332866057754,
+          6.971125025302172,
+          7.091375067830086,
+          6.868083029985428,
+          6.770249921828508
         ],
-        "median_ms": 18.066291930153966
+        "median_ms": 6.86447904445231,
+        "mad_ms": 0.07518765050917864
       }
     },
     "unknown": {
@@ -665,11 +690,15 @@
         "method": "exhaustive",
         "method_reason": "requested_enumeration",
         "milliseconds": [
-          22.845292231068015,
-          14.45445790886879,
-          16.396458027884364
+          7.102874806150794,
+          6.795082939788699,
+          6.856041960418224,
+          7.0431658532470465,
+          6.990124937146902,
+          6.98683294467628
         ],
-        "median_ms": 16.396458027884364
+        "median_ms": 6.988478940911591,
+        "mad_ms": 0.0845413887873292
       },
       "packed_exhaustive": {
         "status": "unknown",
@@ -740,11 +769,15 @@
         "method": "exhaustive",
         "method_reason": "requested_enumeration",
         "milliseconds": [
-          19.87004093825817,
-          26.155791943892837,
-          18.32383289001882
+          6.718083983287215,
+          6.800832925364375,
+          6.9783751387149096,
+          6.669916911050677,
+          6.944290827959776,
+          7.022166159003973
         ],
-        "median_ms": 19.87004093825817
+        "median_ms": 6.8725618766620755,
+        "mad_ms": 0.12770877219736576
       },
       "case_partition_when_eligible": {
         "status": "unknown",
@@ -815,15 +848,19 @@
         "method": "exhaustive",
         "method_reason": "no_case_merges",
         "milliseconds": [
-          19.33745783753693,
-          14.230542117729783,
-          19.97620821930468
+          7.120708003640175,
+          7.172041106969118,
+          6.728874985128641,
+          6.725624902173877,
+          6.8423328921198845,
+          6.70566619373858
         ],
-        "median_ms": 19.33745783753693
+        "median_ms": 6.785603938624263,
+        "mad_ms": 0.06995839066803455
       }
     },
     "distinct-256": {
-      "exhaustive": {
+      "case_partition_when_eligible": {
         "status": "stable",
         "query": {
           "sentence": "The movie was excellent and genuinely enjoyable.",
@@ -912,13 +949,17 @@
         "witness": null,
         "lowest_checked_margin_for_original_label": 3.9158496856689453,
         "method": "exhaustive",
-        "method_reason": "requested_enumeration",
+        "method_reason": "no_case_merges",
         "milliseconds": [
-          700.4700829274952,
-          551.107499981299,
-          506.2968749552965
+          206.98870811611414,
+          209.93262506090105,
+          203.0665830243379,
+          205.92595892958343,
+          204.04558395966887,
+          203.55074992403388
         ],
-        "median_ms": 551.107499981299
+        "median_ms": 204.98577144462615,
+        "mad_ms": 1.6771049704402685
       },
       "packed_exhaustive": {
         "status": "stable",
@@ -1011,13 +1052,17 @@
         "method": "exhaustive",
         "method_reason": "requested_enumeration",
         "milliseconds": [
-          421.957875136286,
-          268.1257501244545,
-          299.5104589499533
+          118.30558278597891,
+          117.08112503401935,
+          117.37341713160276,
+          119.24504209309816,
+          123.39950003661215,
+          119.71308314241469
         ],
-        "median_ms": 299.5104589499533
+        "median_ms": 118.77531243953854,
+        "mad_ms": 1.1698330054059625
       },
-      "case_partition_when_eligible": {
+      "exhaustive": {
         "status": "stable",
         "query": {
           "sentence": "The movie was excellent and genuinely enjoyable.",
@@ -1106,13 +1151,17 @@
         "witness": null,
         "lowest_checked_margin_for_original_label": 3.9158496856689453,
         "method": "exhaustive",
-        "method_reason": "no_case_merges",
+        "method_reason": "requested_enumeration",
         "milliseconds": [
-          1443.6175001319498,
-          484.86495902761817,
-          495.00474985688925
+          204.20787506736815,
+          200.61099994927645,
+          205.92320803552866,
+          205.36283310502768,
+          204.05241614207625,
+          204.1150419972837
         ],
-        "median_ms": 495.00474985688925
+        "median_ms": 204.16145853232592,
+        "mad_ms": 0.6552084814757109
       }
     },
     "case-rich-1296": {
@@ -1215,11 +1264,15 @@
         "method": "exhaustive",
         "method_reason": "requested_enumeration",
         "milliseconds": [
-          6199.333125026897,
-          4944.009583210573,
-          5224.348957883194
+          2202.3939578793943,
+          2152.0085830707103,
+          2138.6626248713583,
+          2147.0220829360187,
+          2147.464874899015,
+          2154.050665907562
         ],
-        "median_ms": 5224.348957883194
+        "median_ms": 2149.7367289848626,
+        "mad_ms": 3.514291485771537
       },
       "packed_exhaustive": {
         "status": "stable",
@@ -1320,11 +1373,15 @@
         "method": "exhaustive",
         "method_reason": "requested_enumeration",
         "milliseconds": [
-          3663.357458077371,
-          1375.273915939033,
-          1287.0360419619828
+          583.6679171770811,
+          580.9420419391245,
+          590.1861668098718,
+          579.4977499172091,
+          582.473874790594,
+          591.8122080620378
         ],
-        "median_ms": 1375.273915939033
+        "median_ms": 583.0708959838375,
+        "mad_ms": 2.851000055670738
       },
       "case_partition_when_eligible": {
         "status": "stable",
@@ -1425,16 +1482,20 @@
         "method": "case-partition",
         "method_reason": "tokenizer_case_equivalence",
         "milliseconds": [
-          63.41604213230312,
-          70.9209581837058,
-          57.963583152741194
+          23.85095809586346,
+          23.71529210358858,
+          24.54099990427494,
+          25.90841706842184,
+          24.072166066616774,
+          23.788833059370518
         ],
-        "median_ms": 63.41604213230312
+        "median_ms": 23.961562081240118,
+        "mad_ms": 0.20949949976056814
       }
     },
     "case-rich-budget15": {
-      "exhaustive": {
-        "status": "unknown",
+      "case_partition_when_eligible": {
+        "status": "stable",
         "query": {
           "sentence": "The movie was excellent and genuinely enjoyable.",
           "sites": [
@@ -1520,23 +1581,27 @@
           "logit_margin": 3.937861442565918
         },
         "coverage": {
-          "checked_assignments": 16,
+          "checked_assignments": 1296,
           "total_assignments": 1296,
           "checked_representatives": 16,
-          "total_representatives": 1296,
+          "total_representatives": 16,
           "forward_calls_including_original": 7,
           "budget_nonbase_representatives": 15
         },
         "witness": null,
-        "lowest_checked_margin_for_original_label": 3.9350826740264893,
-        "method": "exhaustive",
-        "method_reason": "requested_enumeration",
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "case-partition",
+        "method_reason": "tokenizer_case_equivalence",
         "milliseconds": [
-          42.6577921025455,
-          60.06929208524525,
-          50.419416977092624
+          24.26016703248024,
+          24.29695799946785,
+          24.20354215428233,
+          23.888375144451857,
+          24.479500018060207,
+          24.45754106156528
         ],
-        "median_ms": 50.419416977092624
+        "median_ms": 24.278562515974045,
+        "mad_ms": 0.12699945364147425
       },
       "packed_exhaustive": {
         "status": "unknown",
@@ -1637,14 +1702,18 @@
         "method": "exhaustive",
         "method_reason": "requested_enumeration",
         "milliseconds": [
-          20.774666918441653,
-          21.765416022390127,
-          22.323250072076917
+          10.670084040611982,
+          10.531374951824546,
+          10.787667008116841,
+          10.85758418776095,
+          11.098333168774843,
+          10.398500133305788
         ],
-        "median_ms": 21.765416022390127
+        "median_ms": 10.728875524364412,
+        "mad_ms": 0.16310461796820164
       },
-      "case_partition_when_eligible": {
-        "status": "stable",
+      "exhaustive": {
+        "status": "unknown",
         "query": {
           "sentence": "The movie was excellent and genuinely enjoyable.",
           "sites": [
@@ -1730,23 +1799,27 @@
           "logit_margin": 3.937861442565918
         },
         "coverage": {
-          "checked_assignments": 1296,
+          "checked_assignments": 16,
           "total_assignments": 1296,
           "checked_representatives": 16,
-          "total_representatives": 16,
+          "total_representatives": 1296,
           "forward_calls_including_original": 7,
           "budget_nonbase_representatives": 15
         },
         "witness": null,
-        "lowest_checked_margin_for_original_label": 3.9158496856689453,
-        "method": "case-partition",
-        "method_reason": "tokenizer_case_equivalence",
+        "lowest_checked_margin_for_original_label": 3.9350826740264893,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
         "milliseconds": [
-          50.97374995239079,
-          46.07079108245671,
-          59.72191598266363
+          23.86795822530985,
+          24.404583033174276,
+          25.310249999165535,
+          24.17508396320045,
+          24.666958022862673,
+          24.012750014662743
         ],
-        "median_ms": 50.97374995239079
+        "median_ms": 24.289833498187363,
+        "mad_ms": 0.3271040040999651
       }
     }
   }

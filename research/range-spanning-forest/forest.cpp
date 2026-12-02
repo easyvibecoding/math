@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <bit>
 #include <chrono>
+#include <cmath>
 #include <cstdint>
 #include <fstream>
 #include <iomanip>
@@ -506,17 +507,17 @@ int main(int argc, char** argv) try {
             if (ids != real) throw std::logic_error("edge identity mismatch");
         }
     }
-    constexpr int trials = 5;
-    for (int trial = 0; trial < trials; ++trial) {
+    constexpr int trials = 4;
+    for (int trial = -1; trial < trials; ++trial) {
         std::vector<int> order{0, 1, 2, 3};
-        std::shuffle(order.begin(), order.end(), rng);
+        if (trial >= 0) std::rotate(order.begin(), order.begin() + trial, order.end());
         for (int method : order) {
             for (int j = 0; j < queries; ++j) {
                 started = Clock::now();
                 const auto answer = solve(study, methods[method], workload[j]);
                 const double elapsed = ms(started);
                 if (answer != expected[j]) throw std::logic_error("scenario disagreement");
-                stats[method].times.push_back(elapsed);
+                if (trial >= 0) stats[method].times.push_back(elapsed);
             }
         }
     }
@@ -525,6 +526,7 @@ int main(int argc, char** argv) try {
               << ",\"catalog\":" << edits << ",\"max_percent\":" << percent
               << ",\"optional_percent\":" << optional << ",\"queries\":" << queries
               << ",\"trials\":" << trials << ",\"seed\":" << seed
+              << ",\"method_order\":\"one warmup, then cyclic rotations in listed method order\""
               << ",\"full_kruskal_edge_identity_checks\":" << strong_checks
               << ",\"small_scenarios\":" << small << ",\"shared_sort_ms\":" << shared_ms
               << ",\"methods\":{";
@@ -532,11 +534,20 @@ int main(int argc, char** argv) try {
     for (int i = 0; i < method_count; ++i) {
         const auto& p = methods[i];
         const auto& s = stats[i];
+        const double middle = quantile(s.times, 0.5);
+        std::vector<double> deviations;
         if (i) std::cout << ',';
         std::cout << '"' << names[i] << "\":{\"setup_ms\":" << s.setup_ms
                   << ",\"fixed_edges\":" << p.fixed.size() << ",\"fixed_editable_edges\":" << p.fixed_slots.size() << ",\"active_vertices\":" << p.vertices
                   << ",\"stable_edges\":" << p.stable.size() << ",\"editable_edges\":" << p.edited.size()
-                  << ",\"median_ms\":" << quantile(s.times, 0.5) << ",\"p90_ms\":" << quantile(s.times, 0.9) << '}';
+                  << ",\"median_ms\":" << middle << ",\"p90_ms\":" << quantile(s.times, 0.9)
+                  << ",\"samples_ms\":[";
+        for (std::size_t j = 0; j < s.times.size(); ++j) {
+            if (j) std::cout << ',';
+            std::cout << s.times[j];
+            deviations.push_back(std::abs(s.times[j] - middle));
+        }
+        std::cout << "],\"mad_ms\":" << quantile(deviations,0.5) << '}';
     }
     std::cout << "}}\n";
 } catch (const std::exception& e) {

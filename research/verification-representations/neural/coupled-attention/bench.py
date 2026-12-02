@@ -116,37 +116,62 @@ def encoded(obj):
                       sort_keys=True).encode("utf-8")
 
 
-def samples(operation, repeats):
-    timings = []
-    result = None
-    for _ in range(repeats):
-        exp_point.cache_clear()
-        start = perf_counter_ns()
-        result = operation()
-        timings.append(perf_counter_ns() - start)
-    exp_point.cache_clear()
-    tracemalloc.start()
-    try:
-        operation()
-        _, peak = tracemalloc.get_traced_memory()
-    finally:
-        tracemalloc.stop()
-    return result, {"sample_ns": timings, "median_ns": median(timings), "peak_bytes": peak}
+def sample_grid(operations, repeats, *, trace=True):
+    names = tuple(operations)
+    times = {name: [] for name in names}
+    outputs = {}
+    for trial in range(-1, repeats):
+        if not names:
+            break
+        offset = trial % len(names)
+        for name in names[offset:] + names[:offset]:
+            exp_point.cache_clear()
+            started = perf_counter_ns()
+            value = operations[name]()
+            elapsed = perf_counter_ns() - started
+            if trial >= 0:
+                times[name].append(elapsed)
+            assert outputs.setdefault(name, value) == value, name
+
+    results = {}
+    for name in names:
+        readings = times[name]
+        middle = median(readings)
+        metrics = {"sample_ns": readings, "median_ns": middle,
+                   "mad_ns": median(abs(t - middle) for t in readings)}
+        if trace:
+            exp_point.cache_clear()
+            tracemalloc.start()
+            try:
+                operations[name]()
+                metrics["peak_bytes"] = tracemalloc.get_traced_memory()[1]
+            finally:
+                tracemalloc.stop()
+        results[name] = outputs[name], metrics
+    return results
 
 
-def measured(build, verify, repeats, directory, name):
-    certificate_bytes, built = samples(lambda: encoded(build()), repeats)
-    certificate = json.loads(certificate_bytes)
-    checked = None
-    if verify is not None and not (certificate.get("verdict") == "unknown"
-                                   and "frontier" in certificate):
-        ok, checked = samples(lambda: verify(json.loads(certificate_bytes)), repeats)
-        assert ok, name
-    if directory:
-        (directory / f"{name}.json").write_bytes(certificate_bytes + b"\n")
-    return certificate, {"construct": built, "verify": checked,
-                         "certificate_bytes": len(certificate_bytes),
-                         "certificate_sha256": sha256(certificate_bytes).hexdigest()}
+def measured(systems, repeats, directory, prefix):
+    built = sample_grid(
+        {name: (lambda build=build: encoded(build())) for name, build, _ in systems}, repeats)
+    certificates = {name: json.loads(pair[0]) for name, pair in built.items()}
+    verification = {
+        name: (lambda name=name, verify=verify: verify(json.loads(built[name][0])))
+        for name, _, verify in systems
+        if verify is not None and not (certificates[name].get("verdict") == "unknown"
+                                       and "frontier" in certificates[name])
+    }
+    checked = sample_grid(verification, repeats)
+    assert all(ok for ok, _ in checked.values()), prefix
+    result = {}
+    for name, (payload, construction) in built.items():
+        if directory:
+            (directory / f"{prefix}-{name}.json").write_bytes(payload + b"\n")
+        result[name] = certificates[name], {
+            "construct": construction, "verify": checked[name][1] if name in checked else None,
+            "certificate_bytes": len(payload), "certificate_sha256": sha256(payload).hexdigest(),
+        }
+    return result
 
 
 def graph_benchmarks(sizes, repeats, directory):
@@ -179,9 +204,8 @@ def graph_benchmarks(sizes, repeats, directory):
                        "negative_witness": [str(x) for x in candidate] if energy < 0 else None,
                        "strictly_non_dd_rows": sum(x < 0 for x in unweighted_balance),
                        "methods": {}}
-                for name, build, verify in systems:
-                    cert, perf = measured(build, verify, repeats, directory,
-                                          f"graph-{family}-{n}-{scenario}-{name}")
+                measurements = measured(systems, repeats, directory, f"graph-{family}-{n}-{scenario}")
+                for name, (cert, perf) in measurements.items():
                     if name == "ldl":
                         expected = "indefinite" if energy < 0 else "psd"
                         assert cert["global_verdict"] == expected
@@ -225,14 +249,14 @@ def qk_benchmarks(seeds, budget, repeats, directory):
         model, parameters = seeded_attention(seed)
         weights.append(parameters)
         for threshold in THRESHOLDS:
-            results = {}
-            for method in ("interval", "taylor"):
-                cert, timing = measured(
-                    lambda: search(model, threshold, DOMAIN, method, budget),
-                    lambda certificate: verify_search(model, threshold, DOMAIN, certificate),
-                    repeats, directory, f"qk-{seed}-{threshold.numerator}-{threshold.denominator}-{method}",
-                )
-                results[method] = {**cert, **timing}
+            systems = tuple(
+                (method, lambda method=method: search(model, threshold, DOMAIN, method, budget),
+                 lambda certificate: verify_search(model, threshold, DOMAIN, certificate))
+                for method in ("interval", "taylor")
+            )
+            measurements = measured(systems, repeats, directory,
+                                    f"qk-{seed}-{threshold.numerator}-{threshold.denominator}")
+            results = {method: {**cert, **timing} for method, (cert, timing) in measurements.items()}
             assert not {entry["verdict"] for entry in results.values()} >= {"proved", "refuted"}
             if results["interval"]["verdict"] != "unknown":
                 assert results["taylor"]["verdict"] == results["interval"]["verdict"]
@@ -275,6 +299,7 @@ def main():
             "graph_logit_domain": [-1, 1], "qk_input_box": [x.json() for x in DOMAIN],
             "exp_bits": EXP_BITS, "exp_taylor_order": EXP_ORDER,
             "timing_repeats": args.repeats, "timer": "perf_counter_ns",
+            "method_order": "one per-method warmup, then cyclic rotations within each build or check phase",
             "memory": "separate tracemalloc peak, excluding prebuilt inputs",
         }
         receipt["graph"] = graph_benchmarks((16,) if args.quick else (16, 36, 64),

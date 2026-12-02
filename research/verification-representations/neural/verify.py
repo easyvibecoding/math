@@ -249,14 +249,7 @@ def encode(certificate):
     return json.dumps(certificate, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
-def measure(method, architecture, gates, args):
-    timings = []
-    for _ in range(args.repeats):
-        start = perf_counter_ns()
-        certificate, stats = method(architecture, gates, args.direct_state_cap)
-        payload = encode(certificate)
-        timings.append((perf_counter_ns() - start) / 1_000_000)
-    del certificate
+def trace(method, architecture, gates, args, payload, stats):
     tracemalloc.start()
     try:
         traced_certificate, traced_stats = method(architecture, gates, args.direct_state_cap)
@@ -268,8 +261,33 @@ def measure(method, architecture, gates, args):
     if args.certificates and payload:
         path = args.certificates / f"{architecture}-{gates}-{method.__name__}.json"
         path.write_bytes(payload)
-    return {**stats, "certificate_bytes": len(payload), "peak_traced_python_bytes": peak,
-            "wall_ms_median": round(median(timings), 6), "wall_ms_samples": timings}
+    return peak
+
+
+def measure(methods, architecture, gates, args):
+    timings = {method: [] for method in methods}
+    snapshots = {}
+    for trial in range(-1, args.repeats):
+        shift = trial % len(methods)
+        for method in methods[shift:] + methods[:shift]:
+            start = perf_counter_ns()
+            certificate, stats = method(architecture, gates, args.direct_state_cap)
+            payload = encode(certificate)
+            elapsed = (perf_counter_ns() - start) / 1_000_000
+            if trial >= 0:
+                timings[method].append(elapsed)
+            assert snapshots.setdefault(method, (payload, stats)) == (payload, stats)
+    results = {}
+    for method, (payload, stats) in snapshots.items():
+        samples = timings[method]
+        middle = median(samples)
+        results[method.__name__] = {
+            **stats, "certificate_bytes": len(payload),
+            "peak_traced_python_bytes": trace(method, architecture, gates, args, payload, stats),
+            "wall_ms_median": round(middle, 6), "wall_ms_samples": samples,
+            "wall_ms_mad": median(abs(x - middle) for x in samples),
+        }
+    return results
 
 
 def main():
@@ -287,14 +305,15 @@ def main():
     for architecture in (ATTENTION, SIGMOID):
         for gates in SCALES:
             grid.append({"architecture": architecture, "gates": gates,
-                         "methods": {m.__name__: measure(m, architecture, gates, args) for m in methods}})
+                         "methods": measure(methods, architecture, gates, args)})
     gates = 16
     explosion = {"architecture": SIGMOID, "gates": gates, "exact_nonzero_expanded_terms": 3**gates,
                  "packed_32bit_coefficients_only_bytes": 4 * 3**gates,
-                 "methods": {m.__name__: measure(m, SIGMOID, gates, args) for m in methods}}
+                 "methods": measure(methods, SIGMOID, gates, args)}
     print(json.dumps({"environment": {"platform": platform.platform(), "machine": platform.machine(),
                                      "python": sys.version.split()[0]},
                       "experiment": {"repeats": args.repeats, "exp_coordinate_domain": ["1/2", "2"],
+                                     "method_order": "one warmup, then cyclic rotations of direct, interval, partition",
                                      "independent_parameters": "one per sigmoid stage",
                                      "shared_parameters": "one for all attention heads"},
                       "exact_examples": exact_examples(), "benchmarks": grid,

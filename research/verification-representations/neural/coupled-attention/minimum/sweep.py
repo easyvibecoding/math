@@ -7,12 +7,11 @@ import json
 from math import isqrt
 from pathlib import Path
 import platform
-from statistics import median
-from time import perf_counter_ns
 
 from certificate import (DOMAIN, GROWTH, MASS_LOWER, SEED, TRIAL, VALUE,
                          certify_minimum, envelope_constants, seeded_attention)
-from bounds import Interval, exp_point, search, verify_search
+from bounds import Interval, search, verify_search
+from bench import sample_grid
 
 
 GAP_EXPONENTS = (4, 8, 12, 14, 16, 20, 24, 26)
@@ -113,17 +112,6 @@ def depth_from_error(c, epsilon, gap):
     return depth
 
 
-def run_timed(thunk, repeats):
-    times = []
-    result = None
-    for _ in range(repeats):
-        exp_point.cache_clear()
-        start = perf_counter_ns()
-        result = thunk()
-        times.append(perf_counter_ns() - start)
-    return result, {"sample_ns": times, "median_ns": median(times)}
-
-
 def measure_sweep(model, band, c, epsilon, repeats, grid_limit):
     radius_ratio = ceil_sqrt(2 * c / (MASS_LOWER * GROWTH))
     parent_limit = (2 * radius_ratio + 2)**2
@@ -134,15 +122,17 @@ def measure_sweep(model, band, c, epsilon, repeats, grid_limit):
         assert band.lo <= theta <= band.hi
         assert 2 * epsilon <= MASS_LOWER * gap
         depth_upper = depth_from_error(c, epsilon, gap)
-        adaptive, adaptive_time = run_timed(
-            lambda: search(model, theta, DOMAIN, "taylor", ADAPTIVE_LIMIT), repeats)
+        measurements = sample_grid({
+            "adaptive": lambda: search(model, theta, DOMAIN, "taylor", ADAPTIVE_LIMIT),
+            "uniform": lambda: necessary_depths(model, theta, grid_limit, depth_upper),
+        }, repeats, trace=False)
+        adaptive, adaptive_time = measurements["adaptive"]
         assert adaptive["verdict"] == "proved"
         assert verify_search(model, theta, DOMAIN, adaptive)
         depth = max(map(len, adaptive["leaves"]))
         assert depth <= depth_upper
         assert adaptive["visits"] <= 1 + 2 * parent_limit * depth_upper
-        uniform, uniform_time = run_timed(
-            lambda: necessary_depths(model, theta, grid_limit, depth_upper), repeats)
+        uniform, uniform_time = measurements["uniform"]
         assert verify_uniform(model, theta, uniform, grid_limit)
         cases.append({
             "exponent": exponent,
@@ -181,7 +171,8 @@ def main():
     band, c, epsilon, envelope = envelope_constants(model)
     receipt = {
         "environment": {"python": platform.python_version(), "system": platform.platform(),
-                        "timer": "perf_counter_ns", "repeats": args.repeats},
+                        "timer": "perf_counter_ns", "repeats": args.repeats,
+                        "method_order": "one warmup per method, then alternating order at every gap"},
         "model": weights, "domain": [axis.json() for axis in DOMAIN],
         "minimum": minimum, "envelope": envelope,
         "sweep": measure_sweep(model, band, c, epsilon, args.repeats, args.grid_limit),

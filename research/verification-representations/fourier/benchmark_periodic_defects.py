@@ -160,31 +160,31 @@ def run_case(network, edit_count, trials, rng, green, verifier, edges):
         rhs = right_hand_side(network, request)
         # Query descriptors and RHS construction are shared across methods.
         elapsed = {}
-        t0 = perf_counter_ns()
-        revised = weights.copy()
-        revised[request.edited] = request.replacements
-        matrix = assemble(network, start, end, revised)
-        t1 = perf_counter_ns()
-        factor = splu(matrix, permc_spec="MMD_AT_PLUS_A")
-        t2 = perf_counter_ns()
-        direct = factor.solve(rhs)
-        t3 = perf_counter_ns()
-        elapsed["sparse_assembly"] = t1 - t0
-        elapsed["sparse_factorization"] = t2 - t1
-        elapsed["sparse_solve"] = t3 - t2
-        elapsed["sparse_direct"] = t3 - t0
-
-        t0 = perf_counter_ns()
-        edited_start, edited_end = start[request.edited], end[request.edited]
-        delta = request.replacements - weights[request.edited]
-        selected, coefficients = green.selected(request, edited_start, edited_end, delta)
-        elapsed["fft_selected"] = perf_counter_ns() - t0
-
-        t0 = perf_counter_ns()
-        edited_start, edited_end = start[request.edited], end[request.edited]
-        delta = request.replacements - weights[request.edited]
-        full = green.full(request, edited_start, edited_end, delta, rhs)
-        elapsed["fft_full"] = perf_counter_ns() - t0
+        methods = ("sparse_direct", "fft_selected", "fft_full")
+        offset = (index - 1) % len(methods)
+        for method in methods[offset:] + methods[:offset]:
+            t0 = perf_counter_ns()
+            if method == "sparse_direct":
+                revised = weights.copy()
+                revised[request.edited] = request.replacements
+                matrix = assemble(network, start, end, revised)
+                t1 = perf_counter_ns()
+                factor = splu(matrix, permc_spec="MMD_AT_PLUS_A")
+                t2 = perf_counter_ns()
+                direct = factor.solve(rhs)
+                t3 = perf_counter_ns()
+                elapsed["sparse_assembly"] = t1 - t0
+                elapsed["sparse_factorization"] = t2 - t1
+                elapsed["sparse_solve"] = t3 - t2
+                elapsed["sparse_direct"] = t3 - t0
+            else:
+                edited_start, edited_end = start[request.edited], end[request.edited]
+                delta = request.replacements - weights[request.edited]
+                if method == "fft_selected":
+                    selected, coefficients = green.selected(request, edited_start, edited_end, delta)
+                else:
+                    full = green.full(request, edited_start, edited_end, delta, rhs)
+                elapsed[method] = perf_counter_ns() - t0
 
         observed_direct = direct[request.targets]
         selected_difference = absolute_inf(selected - observed_direct)
@@ -200,17 +200,24 @@ def run_case(network, edit_count, trials, rng, green, verifier, edges):
         np.testing.assert_allclose(full, direct, rtol=1e-10, atol=2e-12)
         assert errors["full_residual_inf_divided_by_rhs_inf"] < 1e-10
         if index == 1:
-            certificate_start = perf_counter_ns()
-            bound, sources, inspected = verifier.query(
-                request.sources, request.currents, edited_start, edited_end,
-                weights[request.edited], request.replacements, coefficients, request.targets, selected,
-            )
-            certificate_elapsed = (perf_counter_ns() - certificate_start) / 1000
+            checks = []
+            for trial in range(-1, 3):
+                certificate_start = perf_counter_ns()
+                bound, sources, inspected = verifier.query(
+                    request.sources, request.currents, edited_start, edited_end,
+                    weights[request.edited], request.replacements, coefficients, request.targets, selected,
+                )
+                elapsed_check = (perf_counter_ns() - certificate_start) / 1000
+                if trial >= 0:
+                    checks.append(elapsed_check)
+            certificate_elapsed = median(checks)
             assert bound < Fraction(1, 10**10)
             certificate = {
                 "selected_inf_absolute_error_upper_bound_exact": str(bound),
                 "selected_inf_absolute_error_upper_bound": float(bound),
                 "check_us": certificate_elapsed,
+                "check_us_samples": checks,
+                "check_us_mad": median(abs(x - certificate_elapsed) for x in checks),
                 "corrected_source_support": sources,
                 "inspected_output_and_endpoint_vertices": inspected,
             }
@@ -231,6 +238,9 @@ def run_case(network, edit_count, trials, rng, green, verifier, edges):
         "patch_side": width,
         "timed_requests": trials,
         "median_us": medians,
+        "samples_us": times,
+        "mad_us": {name: median(abs(x - medians[name]) for x in values)
+                   for name, values in times.items()},
         "speedup_selected_vs_sparse_direct": medians["sparse_direct"] / medians["fft_selected"],
         "speedup_full_vs_sparse_direct": medians["sparse_direct"] / medians["fft_full"],
         "max_error": max_error,
@@ -334,6 +344,7 @@ def main():
         "parameters": {
             "seed": args.seed,
             "trials_per_case_after_one_warmup": args.trials,
+            "method_order": "shared warmup request, then cyclic rotations of sparse direct, selected FFT, full FFT",
             "sides": args.sides,
             "edit_counts": args.edits,
             "baseline_axis_conductances": Torus(3).conductances,

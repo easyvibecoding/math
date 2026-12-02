@@ -7,8 +7,8 @@ At the half threshold, nonnegative edge weights turn a fixed-value graph attenti
 ## Three experiments
 
 1. **Exact checks.** Shared affine logits yield two squares. In the input-dependent QK fixture the three foreground logits sum to zero and give a global lower bound of $3/4$. One key edit gives an exact counterexample at $(1/16,0)$ to that threshold, while preserving a box lower bound of $95/127>187/250$. Independent intervals leave all four queries unknown on the same box.
-2. **Coupled graphs.** Three sizes each of chains, square grids, and complete graphs use both degree diagonals and nonconstant positive scales. A heavier edge at a fixed diagonal gives a rational quadratic-form witness for each of nine edited cases. On the dense scaled case with 64 variables, the local certificate built and checked in 2.929 and 2.998 ms, with 428 bytes of certificate data. The natural-order rational sparse $LDL^\top$ transcript took 140.239 and 145.441 ms, with 274,607 bytes. These timings include encoding and decoding and assume the local checker receives the scaling vector. The graph input has 2,016 edges and consumes 27,696 bytes before either method constructs a certificate.
-3. **Seeded QK heads.** The same 36 queries use fixed values, rational affine Q and K maps, the box $[-1,1]^2$, and the same directed exponential enclosures. At 127 visits per query both methods obtain 10 proofs and 26 witnesses. The shared Taylor intersection uses 255 visits in total versus 431. Total median construction time summed across queries is 266 ms versus 245 ms. At the lower budget, the two methods preserve their unresolved cases separately.
+2. **Coupled graphs.** Three sizes each of chains, square grids, and complete graphs use both degree diagonals and nonconstant positive scales. A heavier edge at a fixed diagonal gives a rational quadratic-form witness for each of nine edited cases. On the dense scaled case with 64 variables, the local certificate built and checked in 3.053 and 3.035 ms, with 428 bytes of certificate data. The natural-order rational sparse $LDL^\top$ transcript took 140.762 and 145.712 ms, with 274,607 bytes. These timings include encoding and decoding and assume the local checker receives the scaling vector. The graph input has 2,016 edges and consumes 27,696 bytes before either method constructs a certificate.
+3. **Seeded QK heads.** The same 36 queries use fixed values, rational affine Q and K maps, the box $[-1,1]^2$, and the same directed exponential enclosures. At 127 visits per query both methods obtain 10 proofs and 26 witnesses. The shared Taylor intersection uses 255 visits in total versus 431. Total median construction time summed across queries is 277 ms versus 260 ms. At the lower budget, the two methods preserve their unresolved cases separately.
 
 ## Where the methods apply
 
@@ -27,7 +27,7 @@ Run from the repository root with Python 3.10 or newer and Lean 4.19.0. The scri
 
 ~~~bash
 topic=research/verification-representations/neural/coupled-attention
-python3 -B "$topic/bench.py" --check "$topic/results.json" > /tmp/coupled-attention.json
+python3 -B "$topic/bench.py" --repeats 6 --check "$topic/results.json" > /tmp/coupled-attention.json
 python3 -B "$topic/bench.py" --budget 31 --repeats 1 > /tmp/coupled-attention-budget31.json
 lake build CoupledAttention
 lake env lean -DwarningAsError=true research/ProofAudit.lean
