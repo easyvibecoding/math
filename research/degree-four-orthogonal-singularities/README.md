@@ -1,6 +1,6 @@
 # Degree Four and Real Orthogonal Realization Spaces
 
-English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [LaTeX](paper.tex)
+English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [LaTeX](paper.tex) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24756443)
 
 How much algebra can be encoded if each direction is perpendicular to at most four others? Finite connected bipartite graphs without four-cycles already give universality for pointed real germs of schemes of finite type over ℤ or ℚ. Near the chosen faithful realization, the local scheme is an open chart of the input germ times a smooth factor. In particular, the construction preserves nilpotents. For connected graphs of maximum degree three, the local equations reduce to at most one equation in a smooth chart, so this universality cannot hold at degree three.
 

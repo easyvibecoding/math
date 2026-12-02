@@ -1,6 +1,6 @@
 # B–F 軌延伸研究
 
-[English](README.md) · 繁體中文
+[English](README.md) · 繁體中文 · [Zenodo 合輯 DOI](https://doi.org/10.5281/zenodo.24756519)
 
 2026 年 12 月研究批次的五篇工作稿。各軌附適用範圍、證明、精確重跑及 Lean 4 核驗範圍。
 

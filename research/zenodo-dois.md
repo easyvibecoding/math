@@ -4,6 +4,8 @@ Each DOI identifies a specific version archived on Zenodo. The GitHub links open
 
 | Manuscript or software | DOI |
 | --- | --- |
+| [Degree Four and Real Orthogonal Realization Spaces (v1)](https://github.com/easyvibecoding/math/blob/8761e6500e3ac1bb9cc87956ad72d8d7a879f73d/research/degree-four-orthogonal-singularities/paper.pdf) | [10.5281/zenodo.24756443](https://doi.org/10.5281/zenodo.24756443) |
+| [December 2026 Research Follow-ups (five working notes, v1)](https://github.com/easyvibecoding/math/tree/a033adfbb50c6fa62ee3759ffce06fe3bb650575/research/six-track-followups-2026-12-03) | [10.5281/zenodo.24756519](https://doi.org/10.5281/zenodo.24756519) |
 | [The Degree-Four Threshold for Rank-Three Positive Semidefinite Completion at Zero Edges](https://github.com/easyvibecoding/math/blob/7ea966642d990731ca0bcf60fe374308d228fc4e/research/degree-four-psd/paper.pdf) | [10.5281/zenodo.24746617](https://doi.org/10.5281/zenodo.24746617) |
 | [Strong Satisfiability for Complex Qutrit Projections](https://github.com/easyvibecoding/math/blob/8147fcea85133b351e5f3beee2d08028446b3865/research/qutrit-satisfiability/paper.pdf) | [10.5281/zenodo.24746047](https://doi.org/10.5281/zenodo.24746047) |
 | [An Input-Domain Separation for Width-Two ReLU Verification (v2)](https://github.com/easyvibecoding/math/blob/16bf7aa6c6fd0ab4cd50a04dbd300140f728e267/research/width-two-relu/paper.pdf) | [10.5281/zenodo.24747196](https://doi.org/10.5281/zenodo.24747196) |

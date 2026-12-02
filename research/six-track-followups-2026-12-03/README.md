@@ -1,6 +1,6 @@
 # Research follow-ups B–F
 
-English · [繁體中文](README.zh-TW.md)
+English · [繁體中文](README.zh-TW.md) · [Zenodo collection DOI](https://doi.org/10.5281/zenodo.24756519)
 
 Five working notes from the December 2026 research round. Each topic
 includes its own scope, proof, exact replay and Lean 4 coverage.

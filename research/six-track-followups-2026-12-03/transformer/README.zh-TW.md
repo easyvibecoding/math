@@ -1,6 +1,6 @@
 # 兩次 LayerNorm 後的精確修改門檻
 
-[English](README.md) · 繁體中文
+[English](README.md) · 繁體中文 · [Zenodo 合輯 DOI](https://doi.org/10.5281/zenodo.24756519)
 
 [前一輪雙頭 attention](../../six-track-screening-2026-12-03/transformer-stability/README.zh-TW.md)
 接上第二組殘差混合與第二次 LayerNorm。只修改第二次正規化前的一個座標時，
