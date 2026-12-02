@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ER}{\exists\mathbb R}
+\newcommand{\Ort}{\mathsf{Ort}}
+\newcommand{\Ctx}{\mathsf{Basis}}
+\newcommand{\SAT}{\mathrm{SAT}^{=1}}
+\title{Strong Satisfiability for Complex Qutrit Projections}
+\author{Chia Chuan Hsu}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Strong Satisfiability for Complex Qutrit Projections},pdfauthor={Chia Chuan Hsu}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Strong satisfiability in the partial Boolean algebra of orthogonal projections
+on \(\C^3\) is \(\ER\)-complete. Hardness holds for conjunctions of negative
+two-literal clauses and positive three-literal clauses. The reduction uses an
+explicit 117-variable basis constraint system that forces its designated
+projection to have rank one and extends every rank-one projection at that
+position. One Hermitian constraint per scalar, together with projective
+addition and multiplication, then restricts complex chart coordinates to
+the reals. The construction is a direct reduction from bounded real arithmetic.
+\end{abstract}
+
+\section{Statement and semantics}
+
+Let \(\mathbf P(\C^3)\) be the Hermitian idempotents on \(\C^3\). Two
+projections are compatible when they commute. At compatible pairs, conjunction
+is \(PQ\), disjunction is \(P+Q-PQ\), and negation is \(I-P\).
+An assignment is meaningful if each binary subformula is evaluated on
+a compatible pair. It is strongly satisfying if the value of the entire formula
+is \(I\). This is the domain and satisfaction convention of
+Dawar and Shah \cite[Definition 2.4 and Section 3]{dawar}.
+
+\begin{theorem}\label{thm:main}
+Deciding strong satisfiability in \(\mathbf P(\C^3)\) is \(\ER\)-complete
+under polynomial-time many-one reductions. For hardness, the formula can be
+a conjunction of clauses of the forms \(\neg p\vee\neg q\) and
+\(p\vee q\vee r\).
+\end{theorem}
+
+Dawar and Shah give the upper bound for every fixed complex dimension in
+Proposition~6.11 and state the strong-satisfiability hardness result for
+complex dimensions \(d\ge 4\) in Theorem~6.16 \cite{dawar}.
+The reductions here start instead from bounded real arithmetic in dimension
+three. Herrmann and Ziegler \cite{herrmann} study total subspace lattice
+operations. Higuchi \cite{higuchi} compares three satisfiability semantics,
+including the local compatibility condition relevant here.
+
+We use two kinds of constraint. The pair constraint \(\Ort(P,Q)\) is the
+clause \(\neg p\vee\neg q\), whose strong satisfaction is equivalent to
+\(PQ=0\). The basis constraint \(\Ctx(P,Q,R)\) consists of all three pair
+constraints together with \(p\vee q\vee r\), with the join bracketed on the
+left. The pairs enforce mutual orthogonality and therefore define the join.
+The positive clause requires \(P+Q+R=I\). Both kinds of constraint can be
+expressed using the ranges of the projections. In particular a basis
+constraint asserts that these ranges are an orthogonal decomposition of
+\(\C^3\), and permits zero subspaces. At a meaningful conjunction whose value
+is \(I\), each constituent has value \(I\), since a product of commuting
+projections projects onto the intersection of their ranges. Conversely if
+each clause is defined and has value \(I\), every enclosing conjunction is
+defined and has value \(I\). Thus no compatibility is required between
+nonadjacent variables by the conjunction of these clauses.
+
+\section{A finite constraint forcing rank one}
+
+\paragraph{Guarded subspaces.}
+Write \(C_0(A,B)\) for \(A\perp B\). For \(k\ge 1\), \(C_k(A,B)\)
+introduces two private triples \(S_i,T_i,N_i\) for \(i=1,2\). Each triple
+is a basis constraint. Add \(A\perp S_i,\ B\perp T_i\) and
+\(C_{k-1}(N_1,N_2)\). There are \(6k\) private variables. On rank-one
+projections the construction is the nested Clifton orthogonality graph
+\cite[Theorem 4]{ramanathan}. We use its forward extension bound.
+Any two real unit vectors \(a,b\) with
+\[
+   |\langle a,b\rangle|\le \frac{k}{k+2}
+\]
+extend to real rays on this graph. The real construction in \cite{embeddability}
+gives the stated closed bound and handles vanishing projections in the
+auxiliary triangles. Using the same real vectors in \(\C^3\) and taking their
+complex spans gives rank-one witnesses. Each triple of pairwise orthogonal
+nonzero rays then spans the ambient three-dimensional space.
+
+\begin{lemma}\label{lem:disjoint}
+If \(C_k(A,B)\) holds for subspaces of arbitrary ranks, then \(A\cap B=0\).
+\end{lemma}
+\begin{proof}
+The statement follows by induction. Every vector in \(A\cap B\) is
+orthogonal to \(S_i\) and \(T_i\), and hence is in \(N_i=(S_i+T_i)^\perp\)
+for both arms. At depth zero orthogonal subspaces intersect in zero.
+\end{proof}
+
+\paragraph{A rank cap.}
+Use one common auxiliary \(B\), a path of labels \(A_0=A,A_1,\ldots,A_4\)
+and auxiliary labels \(D_0,\ldots,D_3\). Require \(A_0\perp B\), and for
+\(j=0,\ldots,3\) require \(\Ctx(B,D_j,A_{j+1})\) and \(C_1(A_j,D_j)\).
+Finally require \(C_1(A_0,A_4)\). The role of each step is described in
+Figure~\ref{fig:path}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[draw,rounded corners] (a) at (0,0) {\(A_j\)};
+  \node[draw,rounded corners] (d) at (3,0) {\(D_j\)};
+  \node[draw,rounded corners] (b) at (1.5,1.3) {\(B\)};
+  \node[draw,rounded corners] (c) at (6,0.65) {\(A_{j+1}\)};
+  \draw[dashed,thick] (a) -- node[below] {\(C_1\)} (d);
+  \draw (a) -- node[left] {\(\perp\)} (b);
+  \draw[->] (d) -- (c);
+  \draw[->] (b) -- node[above] {basis with \(D_j\)} (c);
+\end{tikzpicture}
+\caption{One step of the rank cap. The shared \(B\) is perpendicular to
+\(A_j\). The guard makes \(A_j\) disjoint from \(D_j\). Inside \(B^\perp\),
+projection onto \(A_{j+1}\) therefore preserves the dimension of \(A_j\).}
+\label{fig:path}
+\end{figure}
+
+Indeed, \(B^\perp=D_j\oplus A_{j+1}\) and \(A_j\subseteq B^\perp\).
+The ordinary projection onto \(A_{j+1}\), restricted to \(A_j\), has
+kernel \(A_j\cap D_j=0\) by Lemma~\ref{lem:disjoint}. Thus
+\(\dim A_j\le\dim A_{j+1}\). The closing guard requires
+\(A_0\cap A_4=0\), so \(2\dim A_0\le\dim A_0+\dim A_4\le3\).
+This proves the rank cap.
+
+For a satisfying example with a rank-one anchor, take \(B\) to be the
+third coordinate ray and use the real planar directions represented by
+the Gaussian integers \((3+i)^j\) for \(A_j\). Take \(D_j\) to be the
+planar perpendicular to \(A_{j+1}\). Here Gaussian integers describe
+two real coordinates in the plane. Each step connects ray directions with
+normalized absolute overlap \(1/\sqrt{10}\le 1/3\), since successive
+directions differ by \(\arg(3+i)\). The closing overlap equals \(7/25\),
+since \((3+i)^4=28+96i\). All five \(C_1\) instances therefore extend by
+the forward bound. Unitary conjugation of the resulting projections
+extends any prescribed rank-one anchor. When \(B\) is supplied, the private variables consist
+of eight chain labels and \(5\cdot 6\) guard variables.
+
+\begin{lemma}\label{lem:rankone}
+A fixed conjunction of the two clause types in Theorem~\ref{thm:main}
+has a distinguished projection \(A\) that must have rank one.
+Every prescribed rank-one projection at \(A\) extends to a satisfying
+assignment.
+\end{lemma}
+\begin{proof}
+Require a basis constraint on \(A,A',A''\), and attach independent rank
+caps to all three variables. For each cap use the next member of the
+same basis as its shared \(B\), in cyclic order. Their ranks sum to
+three and each rank is at
+most one. Conversely an arbitrary rank-one anchor completes to an
+orthonormal basis. For each cap, a unitary can send its initial
+ray and shared perpendicular to the two prescribed basis rays,
+so the remaining variables in the three caps extend independently.
+The system has \(3+3\cdot38=117\) variables including the anchor,
+204 distinct pair clauses and 43 positive basis joins.
+\end{proof}
+
+This rank constraint uses subspace geometry. A check using only
+pairwise rank sums at most three and basis rank sums equal to three
+would also permit assignments with a rank-two anchor. Finite
+Gleason-type arguments yield a related existence proof by forcing
+\(\{0,\tfrac13,\tfrac23,1\}\)-valued frame states to be constant on a
+finite set \cite[Section 1]{hrushovski}. An explicit generalization
+of Kochen--Specker in \cite{finitealphabet} excludes other four-point
+alphabets and identifies the exceptional value \(1/3\). The finite
+basis construction here specifies the variables and clauses and uses
+only the guard at depth one for its rank cap.
+
+\section{Encoding real arithmetic with complex rays}
+
+We reduce from \textsc{ETR-INV} of Abrahamsen, Adamaszek and Miltzow
+\cite[Definition 5 and Theorem 7]{gallery}. Its variables must be in
+\([1/2,2]\), and its atoms are \(x=1\), \(x+y=z\), and \(xy=1\).
+Repeated variables are allowed. We describe the incidence construction
+and then impose reality of the scalar points.
+
+\paragraph{The projective chart.}
+Attach Lemma~\ref{lem:rankone} to all point and line labels, including
+the frame. In \(\C^3\), a point is a ray \([p]\) and a line has a normal
+ray \([n]\). Incidence is \(n^*p=0\) and is enforced by \(\Ort\).
+A join is a new normal orthogonal to its two defining points. A meet is
+a new ray orthogonal to its two defining normals. The operations have
+unique outputs when the defining rays are different.
+
+Start with a frame basis on \(O,X_\infty,Y_\infty\) and use them also
+as normals for the line at infinity, the \(y\)-axis and the \(x\)-axis,
+respectively. Place \(I\) on the \(x\)-axis and \(J\) on the \(y\)-axis.
+Use private \(C_{20}\) guards to keep each of \(I,J\) distinct from the
+two endpoints of its axis. A unitary change of coordinates sends the
+three frame rays to the coordinate axes. In this physical frame
+\(I=(u,0,1)\), \(J=(0,v,1)\) with \(uv\ne0\).
+For reading the incidence constraints, apply
+\(D=\operatorname{diag}(u^{-1},v^{-1},1)\) to point coordinates and
+\(D^{-*}\) to line normals. The incidence expressions are unchanged,
+and the three frame axes retain their directions in both roles.
+The normalized chart therefore has \(I=(1,0,1), J=(0,1,1)\). In this
+chart scalar \(t\) is the finite point \(P(t)=(t,0,1)\).
+In the physical frame the same point has representative \((ut,0,1)\).
+
+Every scalar label lies on the \(x\)-axis, and \(C_{40}\) to
+\(X_\infty\) guarantees its finiteness. Lemma~\ref{lem:disjoint}
+shows that the guards work for this purpose without any rank
+requirement on their private variables. These guards are only used
+for their distinctness conclusion when reading the normalized chart.
+
+\paragraph{Field operations.}
+The ray of the direction of the line \(JP(y)\) is \((y,-1,0)\).
+To add \(x,y\), lift \(P(x)\) to the point \((x,1,1)\) by taking its
+vertical line and the horizontal line through \(J\).
+The line from \((x,1,1)\) in direction \((y,-1,0)\) meets the \(x\)-axis
+at \(P(x+y)\). To multiply, first intersect the \(y\)-axis with the
+line through \(P(x)\) parallel to \(IJ\), giving \((0,x,1)\).
+The line from that point in direction \((y,-1,0)\) meets the \(x\)-axis
+at \(P(xy)\). In both operations the private joins pair a finite
+point with a point at infinity, or two points whose affine \(y\)
+coordinates differ by \(1\). The intersections producing the outputs
+are unique because the vertical component of \((y,-1,0)\) is \(-1\).
+For the first multiplication intersection the direction of \(IJ\)
+has nonzero horizontal component. The vertical and horizontal frame
+lines meet uniquely. These facts hold over \(\C\), also for zero inputs
+and identified input or output labels. A constant-one atom uses
+incidence with the vertical line through \(I\).
+
+\paragraph{Reality.}
+Create a scalar \(N=-1\) by \(1+N=0\), and add the physical edge \(IN\).
+It gives \(1-|u|^2=0\). For any scalar \(t\) to be restricted to the reals,
+create \(y=t+1\) and \(z\) with \(yz=-1\) by the incidence operations.
+Add the physical edge between \(P(y)\) and \(P(z)\). Their Hermitian inner
+product gives
+\[
+  \langle(uy,0,1),(uz,0,1)\rangle=1+|u|^2\overline y z=0.
+\]
+Since \(|u|^2=1\), this and \(yz=-1\) imply \(\overline y=y\) and hence
+\(t\in\R\). The physical edge is essential to this implication. For
+example \(y=1+i,\ z=(-1+i)/2\) satisfy \(yz=-1\), but the physical
+inner product is \(1+i\) at unit scale.
+
+\paragraph{Bounds and correctness.}
+Fix scalar constants \(1/2\) and \(2\) by \(1/2+1/2=1\) and \(1+1=2\).
+For each input \(x\), impose \(x=1/2+s^2\) and \(2=x+t^2\) with private
+auxiliaries \(s,t\). Apply the reality test to \(x,s,t\). In particular,
+requiring only \(x\) to be real would permit \(x=33/16,\ s=5/4,\ t=i/4\).
+All input atoms and the required interval now follow in every satisfying
+assignment.
+
+Conversely a real solution supplies real coordinates for all operations.
+Take nonnegative square roots in the range equations, and choose the
+physical frame with \(u=v=1\). For each reality test the corresponding
+\(y\) is in \([1,3]\) and \(z=-1/y\), so its physical edge is satisfied.
+All finite scalars needed by the construction have absolute value at
+most \(3\). The \(C_{40}\) guards extend because
+\(3/\sqrt{10}<40/42\). The original frame guards extend because
+\(1/\sqrt2<20/22\). Assign real unit rays to the guards and attach
+independent copies of the rank-one template to the point and line
+labels. This satisfies every prescribed constraint.
+
+We allocate only variables used by the clause list, since an unused
+variable can take value \(1\). Each atom and each input range check adds a constant number of labels
+and constraints. The guards have fixed depths, and the 117-variable
+template also has fixed size. The output has \(O(n+m)\) symbols before
+writing variable indices, which take \(O(\log(n+m+2))\) bits. The
+coordinates appear in the correctness proof only. The output consists
+solely of clauses on projection variables.
+
+\paragraph{Upper bound.}
+For each variable and subformula introduce a \(3\times3\) matrix of
+complex variables and write its entries as pairs of reals. Require
+Hermitian idempotence. For every binary operation require the children
+to commute, and impose the corresponding matrix formula for its
+value. Impose the complement equations at negations, \(I\) at constants
+\(\top\), and \(I\) at the root. These are polynomial equations with
+integer coefficients and size linear in the parse tree for fixed
+dimension. Their solutions are exactly the strongly satisfying
+assignments. This is the encoding of \cite[Proposition 6.11]{dawar}
+in dimension three and completes the proof of Theorem~\ref{thm:main}.
+
+\section{Verification and provenance}
+
+The Lean 4 development checks disjointness of the guard terminals,
+rank monotonicity along each step, the four-step rank cap, and
+rank-one forcing. It also checks the pair-clause semantics and the frame normalization and the
+conjugation identity for real scalar coordinates. The extension of
+real guards uses the previously formalized real construction
+\cite{embeddability}. The repository includes a formula generator
+and exact checks for the finite template layout, scalar operations,
+and a complex range counterexample. The argument for the full
+complexity classification, including the assembly of the generated
+clauses, is given in the paper.
+
+\paragraph{AI use.}
+GPT-6.2 Sol assisted with derivation, software, formalization and writing.
+An independent model review checked the two directions of the reduction
+and tested the explicit rank construction with exact arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{dawar}
+A.~Dawar and N.~Shah, \emph{Complexity of Satisfiability in Kochen-Specker
+Partial Boolean Algebras}, LICS 2026.
+\href{https://doi.org/10.4230/LIPIcs.LICS.2026.37}{doi:10.4230/LIPIcs.LICS.2026.37}.
+\bibitem{herrmann}
+C.~Herrmann and M.~Ziegler, \emph{Computational Complexity of Quantum
+Satisfiability}, J.~ACM 63(2), 2016.
+\href{https://doi.org/10.1145/2869073}{doi:10.1145/2869073}.
+\bibitem{higuchi}
+M.~Higuchi, \emph{Three Fixed-Dimension Satisfiability Semantics for
+Quantum Logic: Implications and an Explicit Separator}, 2026.
+\href{https://arxiv.org/abs/2603.06736}{arXiv:2603.06736}.
+\bibitem{ramanathan}
+R.~Ramanathan, M.~Rosicka, K.~Horodecki, S.~Pironio, M.~Horodecki,
+and P.~Horodecki, \emph{Gadget structures in proofs of the
+Kochen-Specker theorem}, Quantum 4, 308, 2020.
+\href{https://doi.org/10.22331/q-2020-08-14-308}{doi:10.22331/q-2020-08-14-308}.
+\bibitem{embeddability}
+C.~C.~Hsu, \emph{Three-Dimensional Orthogonal Embeddability Is
+\(\ER\)-Complete}, version 2, 2026.
+\href{https://doi.org/10.5281/zenodo.24738458}{doi:10.5281/zenodo.24738458}.
+\bibitem{hrushovski}
+E.~Hrushovski and I.~Pitowsky, \emph{Generalizations of Kochen and
+Specker's Theorem and the Effectiveness of Gleason's Theorem},
+Stud.~Hist.~Phil.~Mod.~Phys.~35, 2004, pp.~177--194.
+\href{https://arxiv.org/abs/quant-ph/0307139}{arXiv:quant-ph/0307139}.
+\bibitem{finitealphabet}
+R.~Ramanathan, \emph{Generalised Kochen--Specker theorem for finite
+non-deterministic outcome assignments}, npj Quantum Inf.~10, 99, 2024.
+\href{https://doi.org/10.1038/s41534-024-00895-w}{doi:10.1038/s41534-024-00895-w}.
+\bibitem{gallery}
+M.~Abrahamsen, A.~Adamaszek and T.~Miltzow, \emph{The Art Gallery
+Problem is \(\ER\)-complete}, J.~ACM 69(1), 2022.
+\href{https://arxiv.org/abs/1704.06969}{arXiv:1704.06969}.
+\end{thebibliography}
+\end{document}

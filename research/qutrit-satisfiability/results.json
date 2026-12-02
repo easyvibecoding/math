@@ -1,0 +1,31 @@
+{
+  "compiler": {
+    "feasible_example_variables": 25083,
+    "infeasible_example_variables": 14721
+  },
+  "gaussian_rational_incidence_pairs": 49,
+  "rank_template": {
+    "basis_joins": 43,
+    "negative_pairs": 204,
+    "spurious_integer_anchor_rank": 2,
+    "squared_overlaps": [
+      "1/10",
+      "1/10",
+      "1/10",
+      "1/10",
+      "49/625"
+    ],
+    "variables": 117
+  },
+  "realness": {
+    "hermitian_residual": [
+      "2/17",
+      "8/17"
+    ],
+    "out_of_range_real_inputs": [
+      "7/16",
+      "33/16"
+    ],
+    "rejected_square_root": "i/4"
+  }
+}

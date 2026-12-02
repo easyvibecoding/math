@@ -10,6 +10,8 @@ cc=${CC:-cc}
 
 python3 -B research/width-two-relu/check.py
 python3 -B research/width-two-relu/check_discrete.py
+python3 -B research/qutrit-satisfiability/check.py > "$build/qutrit.json"
+diff -u research/qutrit-satisfiability/results.json "$build/qutrit.json"
 
 "$cc" -std=c17 -Wall -Wextra -Werror -fsyntax-only research/path-solve/patch_decisions.c
 
