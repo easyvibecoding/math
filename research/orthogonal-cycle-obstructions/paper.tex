@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,pdftitle={Arbitrarily Large Planar Obstructions to Three-Dimensional Orthogonal Realization},
+    pdfauthor={Chia Chuan Hsu}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ringdrawing}[1]{%
+  \begin{tikzpicture}[scale=.88,every node/.style={inner sep=1pt,font=\small}]
+    \foreach \i in {0,...,6} {
+      \pgfmathsetmacro{\arg}{90-360*\i/7}
+      \pgfmathsetmacro{\mid}{90-360*(\i+.5)/7}
+      \coordinate (a\i) at (\arg:2.8);
+      \coordinate (p\i) at (\mid:1.96);
+      \coordinate (b\i) at (\mid:1.09);
+    }
+    \foreach \i in {0,...,6} {
+      \pgfmathtruncatemacro{\j}{mod(\i+1,7)}
+      \draw[black!60] (a\i)--(p\i)--(a\j);
+      \draw[black!60] (a\i)--(a\j) (p\i)--(b\i);
+      \ifnum#1=1
+        \ifnum\i=6
+          \draw[orange!78!black,thick,densely dashed,shorten <=3pt,shorten >=3pt] (b\i)--(b\j);
+        \else
+          \draw[blue!65!black,very thick] (b\i)--(b\j);
+        \fi
+      \else
+        \draw[blue!65!black,very thick] (b\i)--(b\j);
+      \fi
+    }
+    \foreach \i in {0,...,6} {
+      \fill[black!82] (a\i) circle (2pt);
+      \draw[black!70,fill=white] (p\i) circle (2pt);
+      \fill[blue!65!black] (b\i) circle (2pt);
+    }
+    \node[above=3pt] at (a0) {$a_0$};
+    \node[above right=2pt] at (p0) {$p_0$};
+    \node[below left=1pt] at (b0) {$b_0$};
+    \node[below=1pt] at (b6) {$b_6$};
+  \end{tikzpicture}%
+}
+
+\title{Arbitrarily Large Planar Obstructions to Three-Dimensional Orthogonal Realization}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every \(m\geq5\) we construct a planar, three-colourable graph
+on \(3m\) vertices, with maximum degree four and pathwidth at most
+five, that has no direction-injective orthogonal realization in
+\(\mathbb R^3\) or \(\mathbb C^3\).
+Deleting any edge of its designated inner cycle gives a realization
+by distinct rational rays. In consequence, every nonrealizable
+subgraph contains all \(m\) edges of that cycle. Thus no finite
+forbidden-subgraph list characterizes direction-injective orthogonal
+realizability even within the indicated planar graph class. The
+exclusion follows from a product identity for squared inner
+products. The equality case forces a coincidence of rays.
+\end{abstract}
+
+\section{A graph with two cycles}
+
+Let \(\FF=\mathbb R\) or \(\mathbb C\), using the usual Euclidean or
+Hermitian inner product. An \emph{orthogonal realization} of a graph
+assigns a distinct one-dimensional subspace of \(\FF^3\) to each
+vertex and makes the endpoints of each edge orthogonal. Extra
+orthogonalities are allowed. The convention agrees with
+embeddability in the real Kochen--Specker (KS) search
+\cite{arends,uijlen,li2024,li2026}. A realization is rational if
+all rays have nonzero representatives in \(\mathbb Q^3\). The
+same representatives also define an orthogonal realization over
+\(\mathbb C\).
+
+Use indices modulo \(m\). Put a triangle on each successive pair
+\(a_i,a_{i+1}\) by adjoining a vertex \(p_i\). Attach \(p_i\) to
+the \(i\)-th vertex \(b_i\) of a second cycle. Write \(D_m\) for the
+graph with vertices \(a_i,p_i,b_i\) and edges
+\[
+ a_i a_{i+1},\qquad a_i p_i,\qquad a_{i+1}p_i,\qquad
+ p_i b_i,\qquad b_i b_{i+1}.
+\]
+All \(3m\) vertices are distinct. Figure~\ref{fig:cycles} shows
+the construction and an opened inner cycle.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{@{}cc@{}}
+  \ringdrawing{0} & \ringdrawing{1}\\[-1ex]
+  Closed \(D_7\) & After deleting \(b_6b_0\)
+\end{tabular}
+\caption{The outer triangles transfer a squared overlap along the inner
+cycle. The dashed edge is omitted in the graph on the right.}
+\label{fig:cycles}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+For every \(m\geq5\), \(D_m\) has no orthogonal realization over
+\(\mathbb R\) or \(\mathbb C\). Deleting any one of the edges
+\(b_i b_{i+1}\) gives a rational realization. Moreover \(D_m\) is
+planar, three-connected, three-colourable, square-free, has maximum
+degree four and has pathwidth at most five.
+\end{theorem}
+
+The proof uses only the prescribed positive edge constraints.
+In particular, \(D_m\) can be used as a subgraph obstruction in the
+KS search. Its only triangles are the outer ones. Selecting all
+\(p_i\) gives a \(010\)-colouring, which means the graph itself is
+colourable under the KS rule.
+
+\section{The squared overlap along the inner cycle}
+
+The elementary rank-one projection identity in a three-dimensional
+orthonormal frame has been used in other nonrealizability proofs
+\cite[Eq.~(12)]{svozil}. Here it supplies an inequality along every
+inner edge, including when no triangle contains that edge.
+
+\begin{lemma}\label{lem:square}
+Let \(a,c,p\) be an orthonormal basis. Let \(b,d\) be unit vectors
+with \(b\perp p\) and \(d\perp b\). Then
+\[
+ |\ip{c}{d}|^2=|\ip{a}{b}|^2\bigl(1-|\ip{p}{d}|^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Complete the orthonormal pair \(b,p\) by a unit vector \(t\).
+The expansion of \(c\) has zero \(p\)-component. The expansion
+of \(d\) has zero \(b\)-component. Therefore
+\(\lvert\ip{c}{d}\rvert^2=\lvert\ip{c}{t}\rvert^2
+\lvert\ip{t}{d}\rvert^2\).
+The unit vector \(b\), in the basis \(a,c,p\), gives
+\(\lvert\ip{a}{b}\rvert^2=1-\lvert\ip{c}{b}\rvert^2
+=\lvert\ip{c}{t}\rvert^2\).
+The expansion of \(d\) gives the other factor.
+\end{proof}
+
+Suppose \(D_m\) is realized and choose unit representatives. As
+\(b_i\) is perpendicular to \(p_i\), its representative belongs
+to \(\operatorname{span}(a_i,a_{i+1})\). If it were also
+perpendicular to \(a_i\), it would represent the ray of \(a_{i+1}\).
+Thus \(s_i=|\ip{a_i}{b_i}|^2>0\). Lemma~\ref{lem:square} gives
+\[
+ s_{i+1}=s_i\bigl(1-|\ip{p_i}{b_{i+1}}|^2\bigr)\leq s_i.
+\]
+All the inequalities in a finite cyclic sequence of this form
+are equalities. Positivity now forces \(b_{i+1}\perp p_i\).
+Both \(a_{i+1}\) and \(b_{i+1}\) are perpendicular to \(p_i\)
+and \(p_{i+1}\). The latter two are distinct rays, so their common
+perpendicular is one-dimensional. This identifies two different
+vertices, as required.
+
+\section{Rational realization after opening the inner cycle}
+
+We first construct the outer cycle and the \(p_i\), and then choose
+one parameter for the entire open inner path. A projective line
+over \(\mathbb Q\) has infinitely many rational points. A nonconstant
+rational map on it assumes any fixed projective value at only
+finitely many points, since a coordinate of the cross product
+with that value is a nonzero polynomial.
+
+\begin{lemma}\label{lem:rail}
+For each \(m\geq5\), the outer cycle can be represented by distinct
+rational rays \(a_i\), perpendicular exactly when consecutive.
+The rays \(p_i=[a_i\times a_{i+1}]\) are all distinct from one another
+and from the \(a_j\). Consecutive \(p_i,p_{i+1}\) have nonzero inner
+product.
+\end{lemma}
+
+\begin{proof}
+Start with an open path \(a_0,\ldots,a_{m-3}\), extending one vertex
+at a time. Choose the next ray in the plane perpendicular to the last
+one. Earlier rays are distinct from the last ray, so undesired
+orthogonality excludes at most one direction per earlier ray.
+Avoid repeated rays and make the new cross-product normal distinct
+from all earlier normals. The map from the perpendicular plane to
+itself given by cross product with its normal is invertible, so these
+exclusions remove finitely many rational directions. A cap cannot
+coincide with an outer ray, since that would give a triangle among the
+outer rays or make an endpoint perpendicular to itself.
+
+Set \(A=a_0\) and \(B=a_{m-3}\). Their distance in the open path is
+at least two, so \(A\) and \(B\) are distinct and \(A\cdot B\ne0\).
+Choose \(x\in B^\perp\) and put \(y=x\times A\). This adds the
+edges \(Bx,xy,yA\). The linear map \(x\mapsto x\times A\) is an
+isomorphism from \(B^\perp\) onto \(A^\perp\). Its kernel on
+\(\mathbb Q^3\) is the line of \(A\), which has trivial
+intersection with \(B^\perp\). Keeping all earlier rays and choosing
+a generic rational \(x\) therefore avoids unintended outer
+orthogonalities and repetitions. The only required incidences
+between new and old outer rays are \(x\perp B\) and \(y\perp A\).
+
+The three new normals are \(B\times x\), \(x\times(x\times A)\)
+and \(y\times A\). The first and third vary by linear isomorphisms
+on the relevant two-dimensional spaces. The middle direction
+varies because
+\[
+ x\times(x\times A)=(x\cdot A)x-(x\cdot x)A.
+\]
+It is parallel to \(A\) if \(x\perp A\), and is not parallel to
+\(A\) if \(x\cdot A\ne0\). Both cases occur on \(B^\perp\),
+since \(A\) is neither parallel nor perpendicular to \(B\).
+Thus repetitions with earlier normals exclude finitely many
+directions. Adjacent new normals could coincide only if the
+two other endpoints of those edges coincided, because a common
+normal and the common endpoint determine a unique perpendicular
+ray. The first and third new normals can coincide only along
+the fixed line of \(B\times A\), another finite exclusion.
+Since the outer cycle is triangle-free, every new normal is also
+distinct from every outer ray. Take any rational direction left.
+
+Finally the cross-product identity
+\[
+(a_i\times a_{i+1})\cdot(a_{i+1}\times a_{i+2})
+=-\|a_{i+1}\|^2(a_i\cdot a_{i+2})
+\]
+gives the nonvanishing. Distance-two outer vertices are
+nonconsecutive for \(m\geq5\).
+\end{proof}
+
+Fix the outer realization from Lemma~\ref{lem:rail}. Delete an edge
+of the inner cycle, and start at one endpoint of the resulting
+path, in the plane \(p_i^\perp\). In path order set
+\[
+ b_{i+1}=[p_{i+1}\times b_i].
+\]
+The cross-product map from \(p_i^\perp\) to \(p_{i+1}^\perp\)
+is an isomorphism. Its kernel would require \(p_{i+1}\) to lie
+in \(p_i^\perp\), contrary to the lemma. Consequently the start
+parameter maps bijectively onto the projective line
+\(\mathbb P(p_j^\perp)\) for every \(j\) in the path. It is
+also immediate that this propagation satisfies every prescribed
+inner edge and every spoke.
+
+For each \(b_j\), coinciding with an already fixed outer or
+triangle ray excludes at most one start direction. For two
+different \(b_j,b_k\), coinciding requires both to lie on the
+one-dimensional intersection \(p_j^\perp\cap p_k^\perp\).
+Already requiring \(b_j\) to lie on that line excludes at most one
+start direction. As there are finitely many pairs, a rational
+choice of the start avoids all coincidences. Every plane
+and cross product is defined over \(\mathbb Q\), so rational
+representatives propagate along the whole path.
+
+\section{Sparsity and forbidden subgraphs}
+
+Place the \(a_i\) on an outer regular polygon and the \(b_i\) on a
+concentric inner polygon. Shift the inner polygon by half a step so
+its vertices sit on the sector bisectors between consecutive
+outer vertices. Put \(p_i\) between \(b_i\) and the middle of
+\(a_i a_{i+1}\) on that bisector. Straight edges in each sector
+and along the polygon boundaries do not cross. This gives
+planarity. Both cycles are connected after deleting at most one
+vertex of each. With at most two deletions there is always an
+intact spoke and outer triangle linking surviving vertices of
+the two cycles in this case. If both deleted vertices belong to
+one cycle, every component of its remainder is joined to the
+other cycle. Every surviving \(p_i\) has a surviving neighbour,
+so the graph is three-connected.
+
+The degrees of \(a_i,p_i,b_i\) are respectively \(4,3,3\).
+Properly colour the outer cycle in three colours, copy the
+colour of \(a_i\) to \(b_i\), and give \(p_i\) the third colour
+of its outer triangle. A four-cycle cannot be realized in three
+dimensions, since two opposite rays have a unique common
+perpendicular ray. Any four-cycle of \(D_m\) would survive deleting
+at least one of the \(m\) inner edges, contradicting
+Theorem~\ref{thm:main}'s realization assertion. Thus \(D_m\)
+is square-free.
+
+For pathwidth, keep \(a_0,b_0\) in every bag. At step \(i\) use
+the consecutive bags
+\[
+ \{a_0,b_0,a_i,a_{i+1},p_i,b_i\},\qquad
+ \{a_0,b_0,a_{i+1},b_i,b_{i+1}\}.
+\]
+They cover every edge, and the bags containing a given vertex
+form a contiguous interval. The largest size is at most six.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:forbidden}
+There exist arbitrarily large inclusion-minimal obstruction
+subgraphs among planar, three-colourable, square-free graphs of
+maximum degree at most four and pathwidth at most five. For
+graphs in this class, there is no finite forbidden-subgraph
+characterization of direction-injective orthogonal realization
+over \(\mathbb R\) or \(\mathbb C\).
+\end{corollary}
+
+\begin{proof}
+Every subgraph of \(D_m\) omitting any inner-cycle edge inherits
+a rational realization. Hence every obstructing subgraph contains
+all \(m\) such edges and at least \(m\) vertices. A minimal
+obstructing subgraph exists because \(D_m\) is finite. Planarity,
+three-colourability, square-freeness, and the two upper bounds
+on degree and pathwidth are inherited by subgraphs. Taking \(m\)
+larger than the order of every graph in a finite candidate list
+gives the assertion.
+\end{proof}
+
+\section{Relation to earlier obstructions and verification}
+
+Uijlen and Westerbaan give a fixed graph obstruction by composing
+cross products around a closed walk and bounding a scalar factor
+\cite[Prop.~22]{uijlen}. Existing minimum KS searches use
+nonrealizable subgraphs as finite exclusion libraries
+\cite{arends,li2024,siddique,li2026}. Our statement concerns the
+growth of the minimum size of a forbidden subgraph in planar
+graphs with bounded degree and pathwidth. In particular, it is
+stronger than the existence of an infinite family whose members
+contain the same fixed obstruction.
+
+Svozil gives fixed three-colourable obstructions to complex
+injective realization and an infinite family based on Isaacs's
+dot products of snarks \cite[Thm.~11 and Supplement S3.2.1]{svozil}.
+The dot-product extensions contain the same Petersen four-pole
+obstruction to injectivity. In the present planar family each
+forbidden subgraph has to contain an entire cycle of unbounded
+length. We make no claim about a minimum KS set or about
+representations that require nonedges to be nonorthogonal.
+
+Lean 4 verifies Lemma~\ref{lem:square} over the reals, the cyclic
+nonrealizability assertion for the defined \texttt{cycleGraph}, and
+the algebraic injectivity of one rational cross-product transfer.
+The rational choice of the outer cycle and of the initial inner
+ray, the complex extension, and the graph structure use the
+mathematical proofs above. The independent integer checker
+verifies explicit realizations after every inner edge deletion
+for the cycle lengths shown below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Inner cycle length & 5 & 6 & 7 & 8 & 11 & 17 & 31 & 64\\
+\midrule
+Checked deletions & 5 & 6 & 7 & 8 & 11 & 17 & 31 & 64\\
+Largest coordinate in bits & 4 & 8 & 15 & 19 & 36 & 79 & 232 & 605\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{AI disclosure.}
+GPT-6.2 Sol assisted in deriving the construction and its proof, writing
+the Lean formalization and exact checker, and preparing this manuscript.
+GPT-6.2 Astra independently reviewed the rational open-chain argument.
+
+\begin{thebibliography}{9}
+\bibitem{arends}
+F. Arends, J. Ouaknine, and C. W. Wampler.
+\newblock On searching for small Kochen--Specker vector systems.
+\newblock \emph{WG 2011}, pp.~23--34.
+\newblock \href{https://doi.org/10.1007/978-3-642-25870-1_4}{doi:10.1007/978-3-642-25870-1\_4}.
+
+\bibitem{uijlen}
+S. Uijlen and B. Westerbaan.
+\newblock A Kochen--Specker system has at least 22 vectors.
+\newblock \emph{EPTCS} 172 (2014), pp.~154--164.
+\newblock \href{https://arxiv.org/abs/1412.8544}{arXiv:1412.8544}.
+
+\bibitem{li2024}
+Z. Li, C. Bright, and V. Ganesh.
+\newblock A SAT solver + computer algebra attack on the
+minimum Kochen--Specker problem.
+\newblock \emph{IJCAI 2024}.
+\newblock \href{https://arxiv.org/abs/2306.13319}{arXiv:2306.13319}.
+
+\bibitem{siddique}
+S. Siddique and I. Mian.
+\newblock Machine-checked certificates for the geometric half of the
+minimum Kochen--Specker bound.
+\newblock 2026. \href{https://arxiv.org/abs/2607.26413}{arXiv:2607.26413}.
+
+\bibitem{li2026}
+Z. Li and V. Ganesh.
+\newblock Climbing the SkyLadder. A certified lower bound of 25 for
+Kochen--Specker sets in \(\mathbb R^3\).
+\newblock 2026. \href{https://arxiv.org/abs/2611.35799}{arXiv:2611.35799}.
+
+\bibitem{svozil}
+K. Svozil.
+\newblock Strong colorings of orthogonality hypergraphs as
+noncontextual eigenvalue assignments.
+\newblock 2026. \href{https://arxiv.org/abs/2607.04289v3}{arXiv:2607.04289v3}.
+\end{thebibliography}
+\end{document}

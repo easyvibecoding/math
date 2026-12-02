@@ -321,3 +321,8 @@ roots = ["DegreeFourPSD"]
 name = "BasisBound"
 srcDir = "research/real-ks-basis-bound"
 leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "OrthogonalCycleObstructions"
+srcDir = "research/orthogonal-cycle-obstructions"
+leanOptions = { warningAsError = true }

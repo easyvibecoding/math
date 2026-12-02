@@ -46,6 +46,7 @@ import HermitianOrthogonality
 import QutritContexts
 import QutritSatisfiability
 import BasisBound
+import OrthogonalCycleObstructions
 import DegreeFourPSD
 import VerificationBounds
 import RankTwoTheta
@@ -84,6 +85,7 @@ elab "#audit_research" : command => do
     `CountableOrthogonality, `OrthogonalChain, `DegreeFourChain, `BoundedArithmetic, `DegreeFourCells,
     `IncidenceCompilation, `SharedIncidenceGeometry, `OrthogonalGluing, `SquareFreeCanonicity,
     `HermitianOrthogonality, `QutritContexts, `QutritSatisfiability, `BasisBound, `DegreeFourPSD,
+    `OrthogonalCycleObstructions,
     `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `WidthTwoReLU, `CollisionFloor, `SyntheticAxis,
     `GroundedResidual,
     `CoupledAttention, `AttentionMinimum,

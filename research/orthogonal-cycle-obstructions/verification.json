@@ -1,0 +1,66 @@
+[
+  {
+    "inner_cycle_length": 5,
+    "vertices": 15,
+    "edges": 25,
+    "verified_edge_deletions": 5,
+    "faithful_witnesses": 1,
+    "largest_coordinate_bits": 4
+  },
+  {
+    "inner_cycle_length": 6,
+    "vertices": 18,
+    "edges": 30,
+    "verified_edge_deletions": 6,
+    "faithful_witnesses": 3,
+    "largest_coordinate_bits": 8
+  },
+  {
+    "inner_cycle_length": 7,
+    "vertices": 21,
+    "edges": 35,
+    "verified_edge_deletions": 7,
+    "faithful_witnesses": 5,
+    "largest_coordinate_bits": 15
+  },
+  {
+    "inner_cycle_length": 8,
+    "vertices": 24,
+    "edges": 40,
+    "verified_edge_deletions": 8,
+    "faithful_witnesses": 6,
+    "largest_coordinate_bits": 19
+  },
+  {
+    "inner_cycle_length": 11,
+    "vertices": 33,
+    "edges": 55,
+    "verified_edge_deletions": 11,
+    "faithful_witnesses": 9,
+    "largest_coordinate_bits": 36
+  },
+  {
+    "inner_cycle_length": 17,
+    "vertices": 51,
+    "edges": 85,
+    "verified_edge_deletions": 17,
+    "faithful_witnesses": 15,
+    "largest_coordinate_bits": 79
+  },
+  {
+    "inner_cycle_length": 31,
+    "vertices": 93,
+    "edges": 155,
+    "verified_edge_deletions": 31,
+    "faithful_witnesses": 29,
+    "largest_coordinate_bits": 232
+  },
+  {
+    "inner_cycle_length": 64,
+    "vertices": 192,
+    "edges": 320,
+    "verified_edge_deletions": 64,
+    "faithful_witnesses": 62,
+    "largest_coordinate_bits": 605
+  }
+]
