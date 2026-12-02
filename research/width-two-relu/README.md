@@ -30,8 +30,9 @@ The JSON verifier uses the full interval $[0,1]$. Each hidden row and the output
 
 The planar follow-up compares 240 exact cases with exhaustive mask refinement. On a triangle with a coupled linear constraint, replacing the triangle by its coordinate box invents a zero. The earlier checks use seed 20261202 where applicable. They compare the reachable set at every layer of 640 networks, check 1,555 encoded Subset Sum assignments and compare 1,600 interval queries with exact enumeration. The binary-length stress tests use $n=10^{100}$. The gap example has exact range $[1/4,3/4]$. Local replay used macOS 27.2.1 on arm64 with Python 3.15.2 and Lean 4.19.0.
 
-Lean verifies the carrier bound, continuity and preconnectedness, the quadratic $m\le k^2$ bound for normalized closed pieces on $k$ carriers, and the digit update and full accumulator identities, and the decomposition at the first clipping layer. The paper supplies the sharper bound, bit complexity, and binary-$n$ certificate argument.
+Lean verifies the carrier bound, continuity and preconnectedness, the quadratic $m\le k^2$ bound for normalized closed pieces on $k$ carriers, the digit update and full accumulator identities, and the decomposition at the first clipping layer. The paper supplies the sharper bound, linear programming reduction, bit complexity, and binary-$n$ certificate argument.
 
 ## Zenodo
 
-Version v1, December 2, 2026 · [10.5281/zenodo.24745254](https://doi.org/10.5281/zenodo.24745254)
+- [v2, December 2, 2026](https://doi.org/10.5281/zenodo.24747196)
+- [v1, December 2, 2026](https://doi.org/10.5281/zenodo.24745254)
