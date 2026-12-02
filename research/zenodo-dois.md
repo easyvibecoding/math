@@ -4,6 +4,7 @@ Each DOI identifies a specific version archived on Zenodo. The GitHub links open
 
 | Manuscript or software | DOI |
 | --- | --- |
+| [An Input-Domain Separation for Width-Two ReLU Verification](https://github.com/easyvibecoding/math/blob/213bd07cb1da5d1965cd3e88ff0378ba359213ab/research/width-two-relu/paper.pdf) | [10.5281/zenodo.24745254](https://doi.org/10.5281/zenodo.24745254) |
 | [Verifying through Smaller Representations](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/verification-representations/report.pdf) | [10.5281/zenodo.24736070](https://doi.org/10.5281/zenodo.24736070) |
 | [Verifying Coupled Attention with Graph and Taylor Certificates](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/verification-representations/neural/coupled-attention/paper.pdf) | [10.5281/zenodo.24736111](https://doi.org/10.5281/zenodo.24736111) |
 | [A Certified Quadratic Minimum in a Seeded Attention Head](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/verification-representations/neural/coupled-attention/minimum/paper.pdf) | [10.5281/zenodo.24736128](https://doi.org/10.5281/zenodo.24736128) |
