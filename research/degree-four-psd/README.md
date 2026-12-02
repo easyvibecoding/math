@@ -1,6 +1,6 @@
 # The Degree-Four Threshold for Rank-Three PSD Completion at Zero Edges
 
-[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Lean 4](DegreeFourPSD.lean) · [Exact replay](results.json)
+[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Lean 4](DegreeFourPSD.lean) · [Exact replay](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24746617)
 
 The matrix has unit diagonal, zero entries on specified edges, and free entries on nonedges. For maximum degree at most three, a real positive semidefinite completion of rank at most three exists exactly when there is no $K_4$ component. On connected 4-regular graphs with clique number three, deciding feasibility is $\exists\mathbb R$-complete. The same hardness holds for exact rank three.
 

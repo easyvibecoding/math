@@ -1,6 +1,6 @@
 # 零邊秩三 PSD 補全的度數四分界
 
-[English](README.md) · [論文](paper.pdf) · [Lean 4](DegreeFourPSD.lean) · [精確重跑結果](results.json)
+[English](README.md) · [論文](paper.pdf) · [Lean 4](DegreeFourPSD.lean) · [精確重跑結果](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24746617)
 
 矩陣對角固定為 1，指定邊的數值全是 0，非邊數值自由。最大度數至多三時，只要沒有 $K_4$ 分量，就存在秩至多三的實數半正定補全。在連通、最大團大小為三的四正則圖上，判定是否有解則是 $\exists\mathbb R$ 完全。要求秩恰為三也有同樣的困難度。
 
