@@ -1,0 +1,243 @@
+{
+  "environment": {
+    "platform": "macOS 27.2.1 arm64",
+    "compiler": "Apple clang 21 (clang-2100.3.34.2)",
+    "flags": [
+      "-std=c++20",
+      "-O3"
+    ]
+  },
+  "preparation": "SCC quotient of the source citation graph with duplicate cross-component arcs removed",
+  "cases": [
+    {
+      "dataset": "HepTh",
+      "source": "https://snap.stanford.edu/data/cit-HepTh.txt.gz",
+      "vertices": 20086,
+      "dag_arcs": 130469,
+      "source_vertices": 27770,
+      "source_arcs": 352807,
+      "arcs_internal_to_source_sccs": 116952,
+      "workload": "mixed",
+      "individually_safe_pairs": 23,
+      "catalog": 1024,
+      "active": 48,
+      "queries": 96,
+      "seed": 6389,
+      "trials": 3,
+      "small_oracle_queries": 3200,
+      "cyclic_queries": 96,
+      "cooperative_culprits": 622,
+      "queries_with_only_cooperative_cycles": 0,
+      "shared_graph_ms": 0.678125,
+      "upper_scc_ms": 1.899833,
+      "return_index_ms": 1.038833,
+      "upper_components": 41,
+      "relevant_vertices": 7369,
+      "relevant_arcs": 61086,
+      "relevant_edits": 718,
+      "index_bytes": 59824,
+      "methods": {
+        "whole_graph_scc": {
+          "median_ms": 0.947167,
+          "p90_ms": 0.996083
+        },
+        "pruned_scc": {
+          "median_ms": 0.396,
+          "p90_ms": 0.428917
+        },
+        "pruned_path_search": {
+          "median_ms": 0.656583,
+          "p90_ms": 0.920084
+        },
+        "indexed_edit_graph": {
+          "median_ms": 0.009167,
+          "p90_ms": 0.011375
+        }
+      }
+    },
+    {
+      "dataset": "HepTh",
+      "source": "https://snap.stanford.edu/data/cit-HepTh.txt.gz",
+      "vertices": 20086,
+      "dag_arcs": 130469,
+      "source_vertices": 27770,
+      "source_arcs": 352807,
+      "arcs_internal_to_source_sccs": 116952,
+      "workload": "screened",
+      "individually_safe_pairs": 23,
+      "catalog": 1024,
+      "active": 48,
+      "queries": 96,
+      "seed": 6389,
+      "trials": 3,
+      "small_oracle_queries": 3200,
+      "cyclic_queries": 59,
+      "cooperative_culprits": 174,
+      "queries_with_only_cooperative_cycles": 59,
+      "shared_graph_ms": 0.726042,
+      "upper_scc_ms": 1.863584,
+      "return_index_ms": 1.031458,
+      "upper_components": 41,
+      "relevant_vertices": 7369,
+      "relevant_arcs": 61086,
+      "relevant_edits": 718,
+      "index_bytes": 59824,
+      "methods": {
+        "whole_graph_scc": {
+          "median_ms": 0.900667,
+          "p90_ms": 0.956375
+        },
+        "pruned_scc": {
+          "median_ms": 0.355208,
+          "p90_ms": 0.390167
+        },
+        "pruned_path_search": {
+          "median_ms": 0.4115,
+          "p90_ms": 0.614041
+        },
+        "indexed_edit_graph": {
+          "median_ms": 0.004042,
+          "p90_ms": 0.005292
+        }
+      }
+    },
+    {
+      "dataset": "HepPh",
+      "source": "https://snap.stanford.edu/data/cit-HepPh.txt.gz",
+      "vertices": 21608,
+      "dag_arcs": 116805,
+      "source_vertices": 34546,
+      "source_arcs": 421578,
+      "arcs_internal_to_source_sccs": 140548,
+      "workload": "mixed",
+      "individually_safe_pairs": 17,
+      "catalog": 1024,
+      "active": 48,
+      "queries": 96,
+      "seed": 6389,
+      "trials": 3,
+      "small_oracle_queries": 3200,
+      "cyclic_queries": 96,
+      "cooperative_culprits": 172,
+      "queries_with_only_cooperative_cycles": 0,
+      "shared_graph_ms": 0.586959,
+      "upper_scc_ms": 1.67775,
+      "return_index_ms": 0.794584,
+      "upper_components": 31,
+      "relevant_vertices": 7841,
+      "relevant_arcs": 40471,
+      "relevant_edits": 706,
+      "index_bytes": 59488,
+      "methods": {
+        "whole_graph_scc": {
+          "median_ms": 0.933084,
+          "p90_ms": 1.003042
+        },
+        "pruned_scc": {
+          "median_ms": 0.33775,
+          "p90_ms": 0.360667
+        },
+        "pruned_path_search": {
+          "median_ms": 0.305208,
+          "p90_ms": 0.489917
+        },
+        "indexed_edit_graph": {
+          "median_ms": 0.008709,
+          "p90_ms": 0.010792
+        }
+      }
+    },
+    {
+      "dataset": "HepPh",
+      "source": "https://snap.stanford.edu/data/cit-HepPh.txt.gz",
+      "vertices": 21608,
+      "dag_arcs": 116805,
+      "source_vertices": 34546,
+      "source_arcs": 421578,
+      "arcs_internal_to_source_sccs": 140548,
+      "workload": "screened",
+      "individually_safe_pairs": 17,
+      "catalog": 1024,
+      "active": 48,
+      "queries": 96,
+      "seed": 6389,
+      "trials": 3,
+      "small_oracle_queries": 3200,
+      "cyclic_queries": 51,
+      "cooperative_culprits": 116,
+      "queries_with_only_cooperative_cycles": 51,
+      "shared_graph_ms": 0.598208,
+      "upper_scc_ms": 1.710166,
+      "return_index_ms": 0.771625,
+      "upper_components": 31,
+      "relevant_vertices": 7841,
+      "relevant_arcs": 40471,
+      "relevant_edits": 706,
+      "index_bytes": 59488,
+      "methods": {
+        "whole_graph_scc": {
+          "median_ms": 0.896791,
+          "p90_ms": 0.950459
+        },
+        "pruned_scc": {
+          "median_ms": 0.312834,
+          "p90_ms": 0.342042
+        },
+        "pruned_path_search": {
+          "median_ms": 0.270416,
+          "p90_ms": 0.393792
+        },
+        "indexed_edit_graph": {
+          "median_ms": 0.003541,
+          "p90_ms": 0.004542
+        }
+      }
+    },
+    {
+      "dataset": "Patents",
+      "source": "https://snap.stanford.edu/data/cit-Patents.txt.gz",
+      "vertices": 3774768,
+      "dag_arcs": 16518947,
+      "source_vertices": 3774768,
+      "source_arcs": 16518948,
+      "arcs_internal_to_source_sccs": 1,
+      "workload": "screened",
+      "individually_safe_pairs": 192,
+      "catalog": 1536,
+      "active": 48,
+      "queries": 24,
+      "seed": 6389,
+      "trials": 3,
+      "small_oracle_queries": 3200,
+      "cyclic_queries": 15,
+      "cooperative_culprits": 36,
+      "queries_with_only_cooperative_cycles": 15,
+      "shared_graph_ms": 181.448209,
+      "upper_scc_ms": 408.607916,
+      "return_index_ms": 0.052792,
+      "upper_components": 553,
+      "relevant_vertices": 3439,
+      "relevant_arcs": 5631,
+      "relevant_edits": 770,
+      "index_bytes": 6160,
+      "methods": {
+        "whole_graph_scc": {
+          "median_ms": 399.164416,
+          "p90_ms": 411.017709
+        },
+        "pruned_scc": {
+          "median_ms": 0.010083,
+          "p90_ms": 0.01725
+        },
+        "pruned_path_search": {
+          "median_ms": 0.003,
+          "p90_ms": 0.004625
+        },
+        "indexed_edit_graph": {
+          "median_ms": 0.003792,
+          "p90_ms": 0.004459
+        }
+      }
+    }
+  ]
+}

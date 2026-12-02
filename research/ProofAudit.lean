@@ -50,6 +50,7 @@ import GroundedResidual
 import CoupledAttention
 import AttentionMinimum
 import CertifiedEditDistance
+import OptionalCycles
 import CraigDobrushin
 import OnsiteQuartic
 import CraigGeometry
@@ -77,6 +78,7 @@ elab "#audit_research" : command => do
     `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `GroundedResidual,
     `CoupledAttention, `AttentionMinimum,
     `CertifiedEditDistance,
+    `OptionalCycles,
     `CraigDobrushin, `OnsiteQuartic, `CraigGeometry]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let owners := env.header.moduleNames.map fun module =>

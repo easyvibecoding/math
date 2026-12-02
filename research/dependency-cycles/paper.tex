@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Repeated Cycle Checks on Graphs with Optional Dependencies}
+\newcommand{\PaperShortTitle}{Repeated dependency-cycle checks}
+\newcommand{\PaperDate}{December 2, 2026}
+\input{../paper-style.tex}
+\begin{document}
+\paperheading
+\begin{papersummary}
+For a fixed directed acyclic graph and a catalogue of optional edges,
+reachability through the fixed graph suffices to reduce each cycle
+query to the enabled optional edges. The reduction reports whether
+each enabled edge is on a cycle. On two citation graphs, indexing
+improves median query time by \(35.0\) to \(87.9\) times over the
+fastest tested baseline. A large patent graph gives the opposite
+ordering after shared component filtering.
+\end{papersummary}
+
+\section{The optional-edge graph}
+Let \(D=(V,F)\) consist of the fixed arcs. Label the optional edges
+\(e_i=(u_i,v_i)\), and let \(S\) be the enabled labels. Define an
+auxiliary digraph on \(S\) by adding \(i\to j\) if \(v_i\) can
+reach \(u_j\) through zero or more fixed arcs in \(D\).
+
+\begin{theorem}
+For each \(i\in S\), \(e_i\) is on a directed cycle of
+\(D+\{e_j:j\in S\}\) if and only if \(i\) is on a directed cycle
+of the auxiliary graph.
+\end{theorem}
+\begin{proof}
+Cycle membership of the labelled edge is equivalent to a return
+path from \(v_i\) to \(u_i\). Segment such a path at each optional
+edge. The fixed segments give auxiliary arcs from \(i\) through the
+optional labels of the path and back to \(i\), possibly as a single
+self-loop. In reverse, expand each arc of a nonempty auxiliary
+return walk to a fixed path, traversing the intervening enabled
+edges. This gives a return walk in the original graph. Repeated
+vertices of a finite return walk can be removed until it is a
+path, which closes the indicated edge. The auxiliary criterion is
+also equivalent to a nonempty return walk by the same simplification.
+\end{proof}
+
+This equivalence holds for each optional edge even if the fixed
+graph has cycles. The assumption that the fixed graph is a DAG
+also makes the optional report a test for the presence of any
+cycle and permits topological propagation in preprocessing.
+The Lean file proves the two return-walk implications using
+reflexive transitive and nonempty transitive closure.
+
+\section{Preprocessing and queries}
+Enable the entire catalogue and find its strongly connected
+components. An edge between two components is on no cycle of any
+configuration. Every fixed path between vertices of the same
+component stays inside it. Within component \(i\), pack the optional
+sources into batches of 64 bits and propagate reachability masks in
+reverse fixed topological order. This takes
+\[
+O\!\left(\left\lceil K_i/64\right\rceil(n_i+m_i+K_i)\right)
+\]
+time and stores the fixed reachability relation between the
+\(K_i\) optional labels. For a query, inspect only arcs between the
+\(a_i\) enabled labels and compute their strongly connected
+components. The time is \(O(K+\sum_i a_i^2)\), including the
+output mask for all \(K\) catalogue entries. Testing a return path
+per optional edge offers a baseline that can use the same
+component preprocessing.
+
+\section{Measurements}
+The experiment contracts the original strongly connected
+components of each citation graph to a DAG before providing
+reproducible optional edits. The mixed scenario samples 48
+catalogue edges per query. The screened scenario excludes edits
+that can close a cycle alone and sometimes inserts a cooperative
+pair. It yields 59 and 51 cyclic queries out of 96 on HEP-TH and
+HEP-PH. Every edited-edge mask is compared with full-graph SCC.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Data & Scenario & Fastest baseline (ms) & Index (ms) & Speedup\\
+\midrule
+HEP-TH & Mixed & 0.396 & 0.00917 & \(43.2\times\)\\
+HEP-TH & Screened & 0.355 & 0.00404 & \(87.9\times\)\\
+HEP-PH & Mixed & 0.305 & 0.00871 & \(35.0\times\)\\
+HEP-PH & Screened & 0.270 & 0.00354 & \(76.4\times\)\\
+US patents & Screened & 0.00300 & 0.00379 & \(0.79\times\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The numbers are per-query medians with shared preparation reported
+separately. In the patent graph the retained components are small
+enough that the per-edge return search is faster. The native test
+also compares 3,200 small queries against independent DFS.
+Batch sensitivity oracles study more general update and reachability
+queries. Our fixed catalogue exposes the complete cycle membership
+mask on each configuration.
+\href{https://arxiv.org/abs/1907.07982}{Sensitive reachability oracles}
+\par\artifact{dependency-cycles}
+\end{document}
