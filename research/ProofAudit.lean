@@ -44,6 +44,9 @@ import SquareFreeCanonicity
 import HermitianOrthogonality
 import QutritContexts
 import VerificationBounds
+import RankTwoTheta
+import ActivationCertificates
+import GroundedResidual
 import CraigDobrushin
 import OnsiteQuartic
 import CraigGeometry
@@ -68,7 +71,8 @@ elab "#audit_research" : command => do
     `CountableOrthogonality, `OrthogonalChain, `DegreeFourChain, `BoundedArithmetic, `DegreeFourCells,
     `IncidenceCompilation, `SharedIncidenceGeometry, `OrthogonalGluing, `SquareFreeCanonicity,
     `HermitianOrthogonality, `QutritContexts,
-    `VerificationBounds, `CraigDobrushin, `OnsiteQuartic, `CraigGeometry]
+    `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `GroundedResidual,
+    `CraigDobrushin, `OnsiteQuartic, `CraigGeometry]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let owners := env.header.moduleNames.map fun module =>
     libraries.findIdx? (·.isPrefixOf module)

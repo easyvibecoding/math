@@ -1,0 +1,146 @@
+{
+  "k4": {
+    "independent_cycle_signings_in_traversal_order": {
+      "012": [
+        1,
+        1,
+        1
+      ],
+      "013": [
+        1,
+        1,
+        1
+      ],
+      "023": [
+        1,
+        1,
+        1
+      ],
+      "123": [
+        1,
+        1,
+        1
+      ],
+      "0123": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "0132": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "0213": [
+        1,
+        1,
+        -1,
+        -1
+      ]
+    },
+    "global_signings_checked": 64,
+    "global_signings_accepted": 0,
+    "ones_quadratic_form": "-2"
+  },
+  "theta": {
+    "endpoint_dot_options": [
+      [
+        "7/25",
+        "1"
+      ],
+      [
+        "-7/25",
+        "7/25"
+      ],
+      [
+        "-7/25",
+        "1"
+      ]
+    ],
+    "combined_rank_exactly": 3,
+    "rational_psd_completion": [
+      [
+        "1",
+        "7/25",
+        "4/5",
+        "0",
+        "3/5"
+      ],
+      [
+        "7/25",
+        "1",
+        "4/5",
+        "24/25",
+        "3/5"
+      ],
+      [
+        "4/5",
+        "4/5",
+        "1",
+        "3/5",
+        "3/4"
+      ],
+      [
+        "0",
+        "24/25",
+        "3/5",
+        "1",
+        "9/20"
+      ],
+      [
+        "3/5",
+        "3/5",
+        "3/4",
+        "9/20",
+        "1"
+      ]
+    ],
+    "costs": [
+      {
+        "paths": 16,
+        "simple_cycles": 120,
+        "terminal_candidate_comparisons": 45,
+        "obstruction_path_indices": [
+          0,
+          14,
+          15
+        ]
+      },
+      {
+        "paths": 128,
+        "simple_cycles": 8128,
+        "terminal_candidate_comparisons": 381,
+        "obstruction_path_indices": [
+          0,
+          126,
+          127
+        ]
+      },
+      {
+        "paths": 1024,
+        "simple_cycles": 523776,
+        "terminal_candidate_comparisons": 3069,
+        "obstruction_path_indices": [
+          0,
+          1022,
+          1023
+        ]
+      }
+    ]
+  },
+  "irrational_terminal": {
+    "center_radicand_sign": [
+      "0",
+      "8/9",
+      -1
+    ],
+    "comparisons": 3
+  },
+  "nonidentity_near_identity": {
+    "real": "999999/1000001",
+    "imaginary": "2000/1000001",
+    "distance_to_identity_squared": "4/1000001"
+  }
+}

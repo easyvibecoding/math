@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Verifying through Smaller Representations}
+\newcommand{\PaperShortTitle}{Verifying through Smaller Representations}
+\newcommand{\PaperDate}{December 2, 2026}
+\input{../paper-style.tex}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+\paperheading
+\begin{papersummary}
+We examine three instances where a smaller representation preserves what must be
+verified. For Craig's four-dimensional free lattice interpolation, a retained
+central block gives a pole-free certificate of \(0.4504<g_*<0.45272\).
+A separate localization estimate certifies an interacting comparison gap of
+\(0.225\) under a plaquette bound of \(1.12\times10^{-8}\). For synthetic
+neural circuits, exact threshold certificates exploit shared logits and local
+positive factorizations. Finally, a three-path example separates individual
+cycle feasibility from global rank-two positive semidefinite completion, and
+a verified Green column provides a reusable residual certificate for selected
+voltages after local changes in a periodic circuit. The source tree contains
+the full derivations, independent replay code, raw measurements, and Lean 4
+checks for specified components.
+\end{papersummary}
+
+\section{Free interpolation and gauge-field comparison}
+We use the free \(324\)-dimensional symbol in Craig's (179)--(185)~\cite{craig}.
+For each shift \(\pm q\) with \(0<q<1/2\), the 80 noncentral four-spinor blocks
+are invertible. Indeed, writing \(T=\sum_\mu t_\mu\),
+\(t_\mu=1-\cos k_\mu\), and \(h_0=1-s\), their squared mass is
+\[
+h_0^2\sum_\mu t_\mu(2-t_\mu)+(1+h_0(T-2))^2\ \ge\ 1/4 .
+\]
+At least one \(t_\mu\) is at least \(1/2\). For \(T\ge2\) the second term is
+already at least one. Otherwise \(\sum_\mu t_\mu^2\le T^2\) and
+\(h_0(1-h_0)\le1/4\) give a lower bound of \(T/2\).
+
+Eliminate these blocks while retaining the center \(u\cdot\Gamma-qI\).
+Use \(aI+b\cdot\Gamma\) for the noncentral projected resolvent,
+\(c\cdot\Gamma\) for the coarse correction, \(K=|c|^2\),
+\(r=|u|^2-q^2\), and \(w\) for the squared inclusion weight.
+The cleared factor of the bordered Schur test is
+\begin{align*}
+F={}&r[1+2s\,b\cdot c+s^2K(|b|^2-a^2)]
+  +2sw\,u\cdot c+2s^2wK(b\cdot u-aq)+s^2w^2K.
+\end{align*}
+At every accepted corner, \(F>10^{-4}\), and either
+\(r>10^{-8}\) or \(ar+wq>10^{-5}\). The Clifford eigenvalue pairs
+give balanced inertia in the retained border at both shifts. Computing only
+the determinant sign would not establish this. At \(r=0\) the retained border
+continues to apply. For example, \(p=0,s=1/2\) makes the center diagonal block
+zero although the full symbol acts there as \(-\gamma_5\).
+
+The starting widths are \(h=\pi/24\) on the four momentum axes and
+\(k=1/64\) on the interpolation axis. A failed box is bisected on every axis.
+We check all 32 corners and quotient the boxes by momentum permutations.
+Alternating rational series enclose the trigonometric inputs. Directed
+rounding propagates these enclosures in the C++ verifier.
+
+\smallskip
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Layer & \(q\) & Boxes & Distinct corners & Failed boxes\\
+\midrule
+1 & .4840 & 1,123,200 & 1,330,875 & 3,160\\
+2 & .4590 & 85,928 & 133,140 & 5,787\\
+3 & .4524 & 165,928 & 249,966 & 0\\
+\bottomrule
+\end{tabular}\par
+\raggedright
+
+\newpage
+Multilinear interpolation of the symbol incurs \(h^2/2\) in operator norm.
+The loss in averaging squared norms is at most \(h^2+25k^2\) with the
+conservative derivative bound, or \(h^2+16k^2\) using
+\(\norm{\partial_s H}\le8\).
+With the widths at each layer and \(\pi<22/7\), the first bound already
+proves \(g_*>0.4502\). The second proves \(g_*>0.4504\) on the same cover.
+For \(p=(\pi,3t,3t,3t)\), \(t=2\arctan(1/18)\), \(s=31/64\),
+exact arithmetic over \(\Q(\sqrt 3)\) gives negative inertia 162 and 164
+at shifts \(0.45270\) and \(0.45272\), respectively, and no nullity.
+The count difference proves \(g_*<0.45272\). The interval sweep took
+3.62 seconds and its midpoint control took 1.41 seconds on the same
+machine, excluding compilation and 1.59 seconds to build the certified
+sine table. The value \(0.452694514\) is only a numerical candidate.
+
+\paragraph{The separate comparison estimate.}
+For the reconstructed \(SU(5)\) fields in Craig B.3, the oriented Wilson
+hops on a common axis have
+orthogonal spin sectors, including after the \(-\gamma_5\) action.
+Use Craig's triangular window with \(d=6/(2L^2+1)\), and write \(A_\mu\)
+for the paired off-parent hop on axis \(\mu\), \(B=\sum_\mu A_\mu\).
+The adjacent overlap is \(1-d/2\) and cross-axis covariance is \(d^2/4\).
+Consequently
+\[
+\sum_b\norm{[H,\chi_b]v}^2=(d-d^2/4)\sum_\mu\norm{A_\mu v}^2
++(d^2/4)\norm{Bv}^2
+\ \le\ 4(d+3d^2/4)\norm{v}^2.
+\]
+Keeping the cross term instead of discarding it yields
+\[
+\sum_b\norm{H\chi_bv}^2=\norm{Hv-(d/2)Bv}^2+
+(d-d^2/4)\sum_\mu\norm{A_\mu v}^2.
+\]
+Thus, with local gap \(a_L=g_0-C_{\rm loc}\varepsilon(L+1)>0\),
+the global ratio \(e=\norm{Hv}/\norm{v}\) satisfies
+\(a_L^2\le(e+2d)^2+4d-d^2\).
+The companion derivation compares short paths by at most 108 plaquette
+swaps in the reconstruction neighborhood, controls reconstructed curvature by \(168(109\varepsilon)\),
+then compares the local transports and pairs the Wilson spin sectors.
+It yields \(C_{\rm loc}=659232\). The \(n=0\) comparison includes the
+unit-scale original-edge transport bound before pairing.
+With \(g_0=.4502\), \(L=19\), and \(\varepsilon=1.12\times10^{-8}\),
+the exact margin at \(e=.225\) is
+\(6673864181951/221561431884765625>0\).
+The commutator bound alone also certifies the prescribed
+\(L=31,\ C_{\rm loc}=288000000,\ \varepsilon=1.2\times10^{-11}\).
+These are sufficient conditions for the comparison operator
+in (194)--(203), not physical tolerance estimates or a proof of the
+full measure construction.
+
+\section{Retaining dependence in neural thresholds}
+The exact ReLU benchmark is \(y=s^2,\ y-t=r^2,\ sr=0\).
+Ranking softmax outputs preserves the ranking of logits.
+Binary softmax is the sigmoid of the logit difference, and a fixed
+sigmoid threshold in \((0,1)\) corresponds to one fixed logit threshold.
+For softmax attention~\cite[(1)]{vaswani} with logits \((t,0,-t)\)
+and values \((1,0,1)\), put \(u=e^t\). Then
+\[
+\frac{1+u^2}{1+u+u^2}-\frac23=\frac{(u-1)^2}{3(1+u+u^2)} .
+\]
+Integer multiples of a shared logit give a Laurent polynomial after
+clearing the positive softmax denominator. A common power of \(u>0\)
+removes negative exponents. An effective exact check still requires
+representable exponential bias coefficients. The unrestricted sigmoid
+graph, even locally, is not semialgebraic. An algebraic relation on
+an open interval would give a polynomial exponential identity by analytic
+continuation, which is impossible by comparing exponential growth rates.
+For general softmax on a bounded box, the rational Taylor envelope proves
+the class-three threshold \(2/3\) throughout
+\((-0.7,0.2,1.3)+[-0.01,0.01]^3\), with lower bound about \(0.67674348\).
+
+\newpage
+For two synthetic families we compare explicit expansion and a Bernstein
+check, interval propagation, and local partition certificates.
+The shared-attention family multiplies \(n\) copies of the factor above.
+The independent cascade multiplies \(n\) factors
+\((1+u_i^2)/(1+u_i)^2\), each with threshold \(1/2\).
+Every factor has a nonnegative square margin and positive denominator.
+The factored check uses two local intervals and multiplies the thresholds.
+The interval method alone loses dependence and is inconclusive in all
+six runs. It can allow an impossible triple of scores \((1,1,1/2)\)
+in the first attention example, reducing the relaxed minimum to at most
+\(3/5\), whereas the actual minimum is \(2/3\).
+
+\smallskip
+Each entry gives states, median milliseconds, and certificate bytes.
+Traced Python memory and full timing samples are in the raw JSON.
+\smallskip
+
+{\small\centering
+\begin{tabular}{llrrr}
+\toprule
+Family & \(n\) & Expansion & Interval & Partition\\
+\midrule
+Shared attention & 3 & \(14/.861/275\) & \(5/.044/277\) & \(9/.217/421\)\\
+ & 6 & \(26/4.493/415\) & \(8/.047/347\) & \(12/.212/429\)\\
+ & 9 & \(38/16.443/650\) & \(11/.093/432\) & \(15/.263/438\)\\
+Independent sigmoid & 3 & \(54/.252/395\) & \(12/.088/391\) & \(21/.601/803\)\\
+ & 6 & \(1458/4.840/7564\) & \(24/.167/611\) & \(42/1.442/1377\)\\
+ & 9 & \(39366/221.526/274332\) & \(36/.163/861\) & \(63/1.507/1951\)\\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+At \(n=16\) the independent threshold polynomial has exactly
+\(3^{16}=43{,}046{,}721\) nonzero terms. The expansion is refused
+before allocation under the 200,000-state budget. The factored
+check completes in 112 states with a 3,303-byte certificate.
+At small \(n\) factorization may lose on runtime or certificate size.
+The examples do not establish a scaling law for general networks.
+
+\section{Shared phases and periodic Green columns}
+In rank-two PSD completion, directed unit edge phases multiply around
+cycles, and reversal conjugates the phase. The signs must satisfy all
+fundamental cycles \emph{jointly}~\cite[Lemma 3.2 and (12)]{env}.
+For \(K_4\) with diagonal 1 and specified correlations \(-1/2\),
+all seven simple cycles pass individually. No joint sign assignment
+does, and the all-ones quadratic form rules out any PSD completion.
+
+\paragraph{A stronger three-path example.}
+Let three internally disjoint paths of length two share terminal vertices.
+A middle unit vector gives the two planar terminal options
+\(ab\pm\sqrt{(1-a^2)(1-b^2)}\) for edge correlations \(a,b\).
+These are sufficient because two ordered unit pairs with equal
+dot product are isometric. For correlations
+\((4/5,4/5)\), \((0,24/25)\), \((3/5,3/5)\), the terminal sets are
+\(\{7/25,1\}\), \(\{-7/25,7/25\}\), \(\{-7/25,1\}\).
+Each simple cycle is planar, but all three paths are not.
+There is a rank-three witness with terminals
+\((1,0,0),(7/25,24/25,0)\) and interiors
+\((4/5,3/5,0),(0,1,0),(3/5,9/20,\sqrt7/4)\).
+In a family of length-two paths, a certificate of nonrealizability
+uses at most three paths, since the first leaves at most two candidates
+and each can be eliminated by one more path. The example is sharp.
+For 1,024 paths we used 3,069 comparisons rather than separately
+testing 523,776 cycles. The comparison with Craig's \(U(1)\) phases
+keeps the full complex values and orientation per edge. For a primitive
+cube root \(z\), \((z,z,z)\) and \((\bar z,z,z)\) have the same edge
+real parts and different holonomies. Small nonzero curvature does not
+equal flatness.
+
+\newpage
+\paragraph{Local defects of a periodic circuit.}
+On a square torus, let \(A_0\) be the reference Laplacian with uniform
+grounding \(\mu>0\). For axis weights \(g_x,g_y\) and side \(m\), its
+Fourier eigenvalue at \((a,b)\) is
+\(\mu+4g_x\sin^2(\pi a/m)+4g_y\sin^2(\pi b/m)\).
+Every column of \(G=A_0^{-1}\) is a translation of the origin column.
+Edge defects give \(A=A_0+BDB^\top\) for incidence columns \(B\) and
+signed diagonal changes \(D\). Without inverting \(D\),
+\[
+(I+DB^\top GB)y=DB^\top Gb,\qquad x=G(b-By).
+\]
+Multiplication by \(A\) proves the formula. If \(A\) is invertible,
+any reduced-kernel element would satisfy \(AGBz=0\), hence \(GBz=0\)
+and \(z=0\). The constant mode \(11^\top/(\mu N)\) is kept separate
+from the Fourier-derived table.
+
+For a rounded zero-mode-free Green column \(\hat h\), verify once that
+\(\rho=\norm{e_0-\mathbf1/N-A_0\hat h}_\infty\).
+For the rounded reduced solve \(\hat y\), let
+\(w=b-B\hat y\), \(\hat x=\hat G w\) with the exact constant mode,
+and \(\eta=\hat y-DB^\top\hat x\). Then
+\[
+\norm{b-A\hat x}_\infty\le \rho\norm{w}_1+\norm{B\eta}_\infty .
+\]
+The first term follows by translation. To bound voltage error, sign
+the error at a vertex of largest absolute error. At that vertex every
+nonnegative edge weight contributes a nonnegative term. Therefore
+\(\norm{x-\hat x}_\infty\le\norm{b-A\hat x}_\infty/\mu\).
+Only the sparse corrected source, defect endpoints, and selected outputs
+are inspected after the reusable check. Output rounding is added separately.
+
+We compared 120 requests against fresh SuperLU factorization, each using
+eight sources and eight targets. Selected maximum absolute disagreement
+was \(1.94\times10^{-16}\). Twelve independent rational checks had maximum
+certified upper bound \(7.43\times10^{-15}\). On the \(96^2\) grid with
+one defect, solve times were 0.150 ms selected versus 34.906 ms direct,
+and the first query check took 0.378 ms after a one-time 159 ms check.
+At \(16^2\) and 256 defects the selected solve was 3.987 ms versus
+0.576 ms direct, excluding a 71.9 ms check. This is a measured crossover,
+not a general asymptotic benchmark. In a \(4^2\) weak-ground test at
+\(\mu=2^{-58}\), putting the constant mode in the binary64 lookup erased
+all four returned voltages. Separating the mode reduced the maximum
+error from 0.39118 to \(5.55\times10^{-17}\) against exact voltages.
+
+\paragraph{What to pursue next.}
+The strongest single direction is certified local updates near weak
+grounding. Measure the amortized crossover with certification included,
+against a reusable sparse baseline. The comparison gap is still limited
+to a small sufficient tolerance, and the neural evidence so far depends
+on synthetic factored networks. The periodic setting already has a useful
+regime and falsifiable failure cases. Lean checks the translated residual
+and grounded maximum principle, the planar obstruction, selected neural
+identities, and scalar Craig bounds. It does not verify the complete
+numerical pipeline.
+
+\begin{thebibliography}{9}\small
+\bibitem{craig} N. Craig.
+\href{https://arxiv.org/abs/2610.09093}{A gauge-invariant measure for lattice chiral fermions}.
+arXiv:2610.09093 v1, Appendices A--B.
+\bibitem{vaswani} A. Vaswani et al.
+\href{https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}{Attention Is All You Need}.
+NeurIPS, 2017.
+\bibitem{env} M. Eisenberg-Nagy, M. Laurent and A. Varvitsiotis.
+\href{https://optimization-online.org/wp-content/uploads/2012/03/3413.pdf}{Complexity of the positive semidefinite matrix completion problem with a rank constraint}.
+2013.
+\end{thebibliography}
+\end{document}

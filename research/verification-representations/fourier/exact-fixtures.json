@@ -1,0 +1,80 @@
+{
+  "grounded": [
+    {
+      "shape": [
+        3,
+        4
+      ],
+      "edge_count": 24,
+      "shunt_count": 12,
+      "horizontal_weight": "5/4",
+      "vertical_weight": "3/2",
+      "ground_weight": "1/3",
+      "base_entries_checked": 144,
+      "cases": [
+        {
+          "case": "baseline",
+          "reduced_order": 0,
+          "voltage_at_origin": "304874343/536218760",
+          "all_voltages_match_exactly": true
+        },
+        {
+          "case": "mixed_sign_and_edge_deletion",
+          "reduced_order": 4,
+          "voltage_at_origin": "2136849463142882379/3464098749118858816",
+          "all_voltages_match_exactly": true
+        },
+        {
+          "case": "reversed_repeated_and_zero_edits",
+          "reduced_order": 5,
+          "voltage_at_origin": "52282071079683/92429636317480",
+          "all_voltages_match_exactly": true
+        }
+      ]
+    },
+    {
+      "shape": [
+        4,
+        4
+      ],
+      "edge_count": 32,
+      "shunt_count": 16,
+      "horizontal_weight": "5/4",
+      "vertical_weight": "3/2",
+      "ground_weight": "1/3",
+      "base_entries_checked": 256,
+      "cases": [
+        {
+          "case": "baseline",
+          "reduced_order": 0,
+          "voltage_at_origin": "779600979/1533862400",
+          "all_voltages_match_exactly": true
+        },
+        {
+          "case": "mixed_sign_and_edge_deletion",
+          "reduced_order": 4,
+          "voltage_at_origin": "1099087945284989688894/1942487930664218026075",
+          "all_voltages_match_exactly": true
+        },
+        {
+          "case": "reversed_repeated_and_zero_edits",
+          "reduced_order": 5,
+          "voltage_at_origin": "133899512537433/265095003585440",
+          "all_voltages_match_exactly": true
+        }
+      ]
+    }
+  ],
+  "ungauged": {
+    "shape": [
+      3,
+      4
+    ],
+    "projected_base_entries_checked": 144,
+    "connected_deletion_mean_zero_matches_exactly": true,
+    "connected_deletion_voltage_at_origin": "292/1025",
+    "isolating_edit_count": 4,
+    "isolated_component_net_current": "1",
+    "isolated_update_reduced_system_singular": true
+  }
+}

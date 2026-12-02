@@ -1,0 +1,415 @@
+{
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "python": "3.15.2"
+  },
+  "experiment": {
+    "repeats": 3,
+    "exp_coordinate_domain": [
+      "1/2",
+      "2"
+    ],
+    "independent_parameters": "one per sigmoid stage",
+    "shared_parameters": "one for all attention heads"
+  },
+  "exact_examples": {
+    "relu_exact_witnesses": 3,
+    "softmax_sample": {
+      "logits": [
+        "-7/10",
+        "1/5",
+        "13/10"
+      ],
+      "exp_taylor_degree": 12,
+      "class": 2,
+      "lower": "217248754037425755358541396147076750399630951/318966004034934656425658945024649387850333799",
+      "upper": "2532469779027794227107924210637219899609659661/3718188253637122256232612251485148723252865293",
+      "width": "376472708923754532548580262754017172151223356969937529145009672823542203118698496/1185975649512264981296714128635312055377137616548040867710733175976821566389633973231938107",
+      "width_decimal": 3.174371321018098e-10,
+      "certified_strict_threshold": "2/3",
+      "numerical_crosscheck": "0.68110316268944590290971692253291359677092148712143",
+      "box": {
+        "logit_intervals": [
+          [
+            "-71/100",
+            "-69/100"
+          ],
+          [
+            "19/100",
+            "21/100"
+          ],
+          [
+            "129/100",
+            "131/100"
+          ]
+        ],
+        "output_lower": "72073237865152561448986774402861411440713345986367262565149284489/106500083991368539728178880754290339151436197348669101613813895836",
+        "output_upper": "492971814406206973522386302667157143643114870372889354448576439535849306101/719213962076807902368518873808471059338869619925477302715147231084618672788",
+        "output_lower_decimal": 0.676743483798509,
+        "output_upper_decimal": 0.6854313742501573
+      },
+      "uniform": {
+        "absolute_logit_bound": "2",
+        "exp_envelope_lower_bound": "18243225/134800213",
+        "exp_envelope_width_bound": "4/2606175",
+        "point_softmax_envelope_width_bound": "539200852/47545036914375"
+      }
+    },
+    "lost_dependence": {
+      "actual_domain": "t in [0, log 2] and logits (t,0,-t)",
+      "relaxed_corner_scores": [
+        "1",
+        "1",
+        "1/2"
+      ],
+      "relaxed_output": "3/5",
+      "actual_minimum": "2/3"
+    }
+  },
+  "benchmarks": [
+    {
+      "architecture": "shared_attention_heads",
+      "gates": 3,
+      "methods": {
+        "direct": {
+          "status": "proved",
+          "expanded_power_states": 7,
+          "nonzero_power_coefficients": 7,
+          "bernstein_states": 7,
+          "state_count": 14,
+          "certificate_bytes": 275,
+          "peak_traced_python_bytes": 4376,
+          "wall_ms_median": 0.860875,
+          "wall_ms_samples": [
+            0.936875,
+            0.860875,
+            0.829041
+          ]
+        },
+        "interval": {
+          "status": "unresolved",
+          "output_lower": "1/8",
+          "output_upper": "64/125",
+          "state_count": 5,
+          "certificate_bytes": 277,
+          "peak_traced_python_bytes": 2434,
+          "wall_ms_median": 0.044042,
+          "wall_ms_samples": [
+            0.075792,
+            0.044042,
+            0.035084
+          ]
+        },
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 2,
+          "local_bernstein_states": 6,
+          "state_count": 9,
+          "certificate_bytes": 421,
+          "peak_traced_python_bytes": 2108,
+          "wall_ms_median": 0.21675,
+          "wall_ms_samples": [
+            0.238833,
+            0.21675,
+            0.208458
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "shared_attention_heads",
+      "gates": 6,
+      "methods": {
+        "direct": {
+          "status": "proved",
+          "expanded_power_states": 13,
+          "nonzero_power_coefficients": 13,
+          "bernstein_states": 13,
+          "state_count": 26,
+          "certificate_bytes": 415,
+          "peak_traced_python_bytes": 15896,
+          "wall_ms_median": 4.492625,
+          "wall_ms_samples": [
+            4.492625,
+            4.645833,
+            4.4285
+          ]
+        },
+        "interval": {
+          "status": "unresolved",
+          "output_lower": "1/64",
+          "output_upper": "4096/15625",
+          "state_count": 8,
+          "certificate_bytes": 347,
+          "peak_traced_python_bytes": 2972,
+          "wall_ms_median": 0.046625,
+          "wall_ms_samples": [
+            0.0715,
+            0.046625,
+            0.03975
+          ]
+        },
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 2,
+          "local_bernstein_states": 6,
+          "state_count": 12,
+          "certificate_bytes": 429,
+          "peak_traced_python_bytes": 2062,
+          "wall_ms_median": 0.212292,
+          "wall_ms_samples": [
+            0.235917,
+            0.212292,
+            0.208542
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "shared_attention_heads",
+      "gates": 9,
+      "methods": {
+        "direct": {
+          "status": "proved",
+          "expanded_power_states": 19,
+          "nonzero_power_coefficients": 19,
+          "bernstein_states": 19,
+          "state_count": 38,
+          "certificate_bytes": 650,
+          "peak_traced_python_bytes": 42072,
+          "wall_ms_median": 16.443167,
+          "wall_ms_samples": [
+            14.875208,
+            16.443167,
+            16.627167
+          ]
+        },
+        "interval": {
+          "status": "unresolved",
+          "output_lower": "1/512",
+          "output_upper": "262144/1953125",
+          "state_count": 11,
+          "certificate_bytes": 432,
+          "peak_traced_python_bytes": 3862,
+          "wall_ms_median": 0.093208,
+          "wall_ms_samples": [
+            0.12,
+            0.093208,
+            0.063209
+          ]
+        },
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 2,
+          "local_bernstein_states": 6,
+          "state_count": 15,
+          "certificate_bytes": 438,
+          "peak_traced_python_bytes": 2089,
+          "wall_ms_median": 0.262792,
+          "wall_ms_samples": [
+            0.304375,
+            0.262792,
+            0.256833
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "independent_sigmoid_cascade",
+      "gates": 3,
+      "methods": {
+        "direct": {
+          "status": "proved",
+          "expanded_power_states": 27,
+          "nonzero_power_coefficients": 27,
+          "bernstein_states": 27,
+          "state_count": 54,
+          "certificate_bytes": 395,
+          "peak_traced_python_bytes": 2008,
+          "wall_ms_median": 0.251709,
+          "wall_ms_samples": [
+            0.295542,
+            0.251709,
+            0.238
+          ]
+        },
+        "interval": {
+          "status": "unresolved",
+          "output_lower": "8/729",
+          "output_upper": "512/729",
+          "state_count": 12,
+          "certificate_bytes": 391,
+          "peak_traced_python_bytes": 4011,
+          "wall_ms_median": 0.087667,
+          "wall_ms_samples": [
+            0.1135,
+            0.087667,
+            0.083458
+          ]
+        },
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 6,
+          "local_bernstein_states": 18,
+          "state_count": 21,
+          "certificate_bytes": 803,
+          "peak_traced_python_bytes": 3200,
+          "wall_ms_median": 0.601208,
+          "wall_ms_samples": [
+            0.689834,
+            0.601208,
+            0.597709
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "independent_sigmoid_cascade",
+      "gates": 6,
+      "methods": {
+        "direct": {
+          "status": "proved",
+          "expanded_power_states": 729,
+          "nonzero_power_coefficients": 729,
+          "bernstein_states": 729,
+          "state_count": 1458,
+          "certificate_bytes": 7564,
+          "peak_traced_python_bytes": 55090,
+          "wall_ms_median": 4.840417,
+          "wall_ms_samples": [
+            4.840417,
+            4.86575,
+            4.766667
+          ]
+        },
+        "interval": {
+          "status": "unresolved",
+          "output_lower": "64/531441",
+          "output_upper": "262144/531441",
+          "state_count": 24,
+          "certificate_bytes": 611,
+          "peak_traced_python_bytes": 7205,
+          "wall_ms_median": 0.167417,
+          "wall_ms_samples": [
+            0.248916,
+            0.167417,
+            0.152166
+          ]
+        },
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 12,
+          "local_bernstein_states": 36,
+          "state_count": 42,
+          "certificate_bytes": 1377,
+          "peak_traced_python_bytes": 5185,
+          "wall_ms_median": 1.442417,
+          "wall_ms_samples": [
+            1.499042,
+            1.442417,
+            1.433125
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "independent_sigmoid_cascade",
+      "gates": 9,
+      "methods": {
+        "direct": {
+          "status": "proved",
+          "expanded_power_states": 19683,
+          "nonzero_power_coefficients": 19683,
+          "bernstein_states": 19683,
+          "state_count": 39366,
+          "certificate_bytes": 274332,
+          "peak_traced_python_bytes": 1885274,
+          "wall_ms_median": 221.526417,
+          "wall_ms_samples": [
+            221.526417,
+            212.376625,
+            225.905166
+          ]
+        },
+        "interval": {
+          "status": "unresolved",
+          "output_lower": "512/387420489",
+          "output_upper": "134217728/387420489",
+          "state_count": 36,
+          "certificate_bytes": 861,
+          "peak_traced_python_bytes": 11357,
+          "wall_ms_median": 0.163458,
+          "wall_ms_samples": [
+            0.222417,
+            0.163458,
+            0.15375
+          ]
+        },
+        "partition": {
+          "status": "proved",
+          "partition_cells_checked": 18,
+          "local_bernstein_states": 54,
+          "state_count": 63,
+          "certificate_bytes": 1951,
+          "peak_traced_python_bytes": 7348,
+          "wall_ms_median": 1.506917,
+          "wall_ms_samples": [
+            1.548042,
+            1.506917,
+            1.495833
+          ]
+        }
+      }
+    }
+  ],
+  "expanded_failure": {
+    "architecture": "independent_sigmoid_cascade",
+    "gates": 16,
+    "exact_nonzero_expanded_terms": 43046721,
+    "packed_32bit_coefficients_only_bytes": 172186884,
+    "methods": {
+      "direct": {
+        "status": "state_cap_exceeded",
+        "projected_power_states": 43046721,
+        "power_state_cap": 200000,
+        "certificate_bytes": 0,
+        "peak_traced_python_bytes": 0,
+        "wall_ms_median": 0.000834,
+        "wall_ms_samples": [
+          0.001625,
+          0.000834,
+          0.000458
+        ]
+      },
+      "interval": {
+        "status": "unresolved",
+        "output_lower": "65536/1853020188851841",
+        "output_upper": "281474976710656/1853020188851841",
+        "state_count": 64,
+        "certificate_bytes": 1561,
+        "peak_traced_python_bytes": 23363,
+        "wall_ms_median": 0.265958,
+        "wall_ms_samples": [
+          0.304125,
+          0.265958,
+          0.258917
+        ]
+      },
+      "partition": {
+        "status": "proved",
+        "partition_cells_checked": 32,
+        "local_bernstein_states": 96,
+        "state_count": 112,
+        "certificate_bytes": 3303,
+        "peak_traced_python_bytes": 12860,
+        "wall_ms_median": 2.680958,
+        "wall_ms_samples": [
+          2.705875,
+          2.680958,
+          2.674125
+        ]
+      }
+    }
+  }
+}

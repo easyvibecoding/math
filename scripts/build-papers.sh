@@ -65,6 +65,7 @@ compile_paper "$repo/research/orthogonal-gluing" paper.tex orthogonal-gluing
 compile_paper "$repo/research/square-free-canonicity" paper.tex square-free-canonicity
 compile_paper "$repo/research/hermitian-orthogonality" paper.tex hermitian-orthogonality
 
+compile_paper "$repo/research/verification-representations" report.tex verification-representations
 compile_paper "$repo/research/verification-representations/dobrushin" paper.tex craig-dobrushin
 compile_paper "$repo/research/verification-representations/dobrushin/onsite" paper.tex craig-onsite-quartic
 compile_paper "$repo/research/verification-representations/dobrushin/geometry" paper.tex craig-geometry
