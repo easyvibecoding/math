@@ -1,6 +1,6 @@
 # 單環秩二 Gram 補全的加性誤差證書
 
-[English](README.md) · 繁體中文 · [Zenodo 合輯 DOI](https://doi.org/10.5281/zenodo.24756519)
+[English](README.md) · 繁體中文 · [Zenodo 版本 DOI](https://doi.org/10.5281/zenodo.24756713)
 
 給定單環的有理相關係數及單位對角，問每條邊最多要改多少，才能用平面單位向量實現。對任何指定誤差 \(\varepsilon\)，程式會用精確有理算術給出寬度至多 \(\varepsilon\) 的答案區間，並輸出可直接驗算的平面向量。比較次數對固定精度隨環長線性增加，整個方法無須先知道高斯生成元。
 

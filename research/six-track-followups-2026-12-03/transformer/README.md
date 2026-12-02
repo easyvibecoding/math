@@ -1,6 +1,6 @@
 # A sharp edit threshold after two LayerNorms
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo collection DOI](https://doi.org/10.5281/zenodo.24756519)
+English · [繁體中文](README.zh-TW.md) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24756690)
 
 The [two-head fixture](../../six-track-screening-2026-12-03/transformer-stability/README.md)
 extends through a second residual sublayer and a second LayerNorm. A

@@ -1,6 +1,6 @@
 # How many edge failures reveal a hidden weight?
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo collection DOI](https://doi.org/10.5281/zenodo.24756519)
+English · [繁體中文](README.zh-TW.md) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24756725)
 
 For every threshold \(k\ge2\), there is a family on one public planar
 topology with \(n\) independently chosen hidden weights. Queries are

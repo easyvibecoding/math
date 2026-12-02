@@ -1,6 +1,6 @@
 # Exact minimum in the 165-ray qutrit menu
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo collection DOI](https://doi.org/10.5281/zenodo.24756519)
+English · [繁體中文](README.zh-TW.md) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24756721)
 
 **The minimum is 50 complete contexts, and the minimum number of used rays is 69**, among all subcollections of the 130 complete bases in the fixed 165-ray qutrit menu. Core rays and contexts may be omitted. Both objectives have the same three labeled minimizers, the previously published 69-ray lineages. The new certificate is the lower bound and equality classification for this specific menu. [Working note](note.pdf) · [Machine-readable receipt](certificate.json)
 

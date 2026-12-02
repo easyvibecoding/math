@@ -1,6 +1,6 @@
 # Certified entrywise approximation for rank-two Gram cycles
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo collection DOI](https://doi.org/10.5281/zenodo.24756519)
+English · [繁體中文](README.zh-TW.md) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24756713)
 
 For a cycle with rational correlations and unit diagonal, let \(D(c)\)
 be the smallest maximum change in a specified entry needed to admit a
