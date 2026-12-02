@@ -6,6 +6,8 @@ Threshold verification for a shared-logit attention head reduces to the square $
 
 The [coupled attention follow-up](coupled-attention/README.md) uses connected graph logits and input-dependent QK with shared Taylor bounds.
 
+The [local text classification checker](sentiment-stability/README.md) applies finite coverage and input equivalence to a trained Tiny BERT sentiment model.
+
 ## Benchmark queries
 
 Both families use $u=e^t\in[1/2,2]$. The readout multiplies $n$ positive factors and must stay at or above the product of the local thresholds. The script uses $n=3,6,9$ for both families.

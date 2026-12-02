@@ -1,0 +1,1753 @@
+{
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.8",
+    "runtime": {
+      "model": "Facececersek/bedrock-sentiment-tiny",
+      "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+      "artifacts_sha256": {
+        "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+        "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+        "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+        "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+      },
+      "dtype": "float32",
+      "device": "cpu",
+      "torch_threads": 1,
+      "attention": "eager",
+      "batch_size": 8,
+      "sequence_length": 64,
+      "padding": "right",
+      "truncate": false,
+      "tie_label": "NEGATIVE",
+      "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+      "packages": {
+        "torch": "2.7.1",
+        "transformers": "4.57.1",
+        "tokenizers": "0.22.1",
+        "safetensors": "0.6.2",
+        "huggingface-hub": "0.35.0"
+      }
+    }
+  },
+  "protocol": {
+    "repeats": 3,
+    "model_startup_ms_excluding_interpreter": 11135.631458833814,
+    "scan_window": 32,
+    "timed": "plan, candidate generation, tokenization, fixed-shape CPU inference and result assembly",
+    "full_scan_within_budget": true,
+    "packed_schedule": "reference with dense fixed-size batches and no canonical slot routing"
+  },
+  "cases": {
+    "stable": {
+      "exhaustive": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "This",
+                "That"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "film",
+                "feature"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "really",
+                "truly"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 27,
+          "total_assignments": 27,
+          "checked_representatives": 27,
+          "total_representatives": 27,
+          "forward_calls_including_original": 8,
+          "budget_nonbase_representatives": null
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          156.50033298879862,
+          97.72050008177757,
+          261.7903749924153
+        ],
+        "median_ms": 156.50033298879862
+      },
+      "packed_exhaustive": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "This",
+                "That"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "film",
+                "feature"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "really",
+                "truly"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "packed in input order",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 27,
+          "total_assignments": 27,
+          "checked_representatives": 27,
+          "total_representatives": 27,
+          "forward_calls_including_original": 5,
+          "budget_nonbase_representatives": null
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          78.10125011019409,
+          64.02204185724258,
+          225.16887495294213
+        ],
+        "median_ms": 78.10125011019409
+      },
+      "case_partition_when_eligible": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "This",
+                "That"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "film",
+                "feature"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "really",
+                "truly"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 27,
+          "total_assignments": 27,
+          "checked_representatives": 27,
+          "total_representatives": 27,
+          "forward_calls_including_original": 8,
+          "budget_nonbase_representatives": null
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "exhaustive",
+        "method_reason": "no_case_merges",
+        "milliseconds": [
+          117.14841704815626,
+          103.95304090343416,
+          173.33458294160664
+        ],
+        "median_ms": 117.14841704815626
+      }
+    },
+    "flip": {
+      "exhaustive": {
+        "status": "flip",
+        "query": {
+          "sentence": "The movie was good and fun.",
+          "sites": [
+            {
+              "position": 4,
+              "original": "good",
+              "alternatives": [
+                "uneven"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "fun.",
+              "alternatives": [
+                "slow."
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8434762954711914,
+            "POSITIVE": 2.023932695388794
+          },
+          "logit_margin": 3.8674089908599854
+        },
+        "coverage": {
+          "checked_assignments": 4,
+          "total_assignments": 4,
+          "checked_representatives": 4,
+          "total_representatives": 4,
+          "forward_calls_including_original": 2,
+          "budget_nonbase_representatives": null
+        },
+        "witness": {
+          "text": "The movie was uneven and slow.",
+          "changes": [
+            {
+              "position": 4,
+              "before": "good",
+              "after": "uneven"
+            },
+            {
+              "position": 6,
+              "before": "fun.",
+              "after": "slow."
+            }
+          ],
+          "score": {
+            "label": "NEGATIVE",
+            "logits": {
+              "NEGATIVE": 1.5502697229385376,
+              "POSITIVE": -1.7504006624221802
+            },
+            "logit_margin": 3.3006703853607178
+          },
+          "minimum_changed_positions": 2,
+          "smaller_assignments_verified": 3
+        },
+        "lowest_checked_margin_for_original_label": -3.3006703853607178,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          17.53033301793039,
+          19.050499889999628,
+          16.51854207739234
+        ],
+        "median_ms": 17.53033301793039
+      },
+      "packed_exhaustive": {
+        "status": "flip",
+        "query": {
+          "sentence": "The movie was good and fun.",
+          "sites": [
+            {
+              "position": 4,
+              "original": "good",
+              "alternatives": [
+                "uneven"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "fun.",
+              "alternatives": [
+                "slow."
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "packed in input order",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8434762954711914,
+            "POSITIVE": 2.023932695388794
+          },
+          "logit_margin": 3.8674089908599854
+        },
+        "coverage": {
+          "checked_assignments": 4,
+          "total_assignments": 4,
+          "checked_representatives": 4,
+          "total_representatives": 4,
+          "forward_calls_including_original": 2,
+          "budget_nonbase_representatives": null
+        },
+        "witness": {
+          "text": "The movie was uneven and slow.",
+          "changes": [
+            {
+              "position": 4,
+              "before": "good",
+              "after": "uneven"
+            },
+            {
+              "position": 6,
+              "before": "fun.",
+              "after": "slow."
+            }
+          ],
+          "score": {
+            "label": "NEGATIVE",
+            "logits": {
+              "NEGATIVE": 1.5502697229385376,
+              "POSITIVE": -1.7504006624221802
+            },
+            "logit_margin": 3.3006703853607178
+          },
+          "minimum_changed_positions": 2,
+          "smaller_assignments_verified": 3
+        },
+        "lowest_checked_margin_for_original_label": -3.3006703853607178,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          19.82108294032514,
+          16.279749805107713,
+          26.489125099033117
+        ],
+        "median_ms": 19.82108294032514
+      },
+      "case_partition_when_eligible": {
+        "status": "flip",
+        "query": {
+          "sentence": "The movie was good and fun.",
+          "sites": [
+            {
+              "position": 4,
+              "original": "good",
+              "alternatives": [
+                "uneven"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "fun.",
+              "alternatives": [
+                "slow."
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8434762954711914,
+            "POSITIVE": 2.023932695388794
+          },
+          "logit_margin": 3.8674089908599854
+        },
+        "coverage": {
+          "checked_assignments": 4,
+          "total_assignments": 4,
+          "checked_representatives": 4,
+          "total_representatives": 4,
+          "forward_calls_including_original": 2,
+          "budget_nonbase_representatives": null
+        },
+        "witness": {
+          "text": "The movie was uneven and slow.",
+          "changes": [
+            {
+              "position": 4,
+              "before": "good",
+              "after": "uneven"
+            },
+            {
+              "position": 6,
+              "before": "fun.",
+              "after": "slow."
+            }
+          ],
+          "score": {
+            "label": "NEGATIVE",
+            "logits": {
+              "NEGATIVE": 1.5502697229385376,
+              "POSITIVE": -1.7504006624221802
+            },
+            "logit_margin": 3.3006703853607178
+          },
+          "minimum_changed_positions": 2,
+          "smaller_assignments_verified": 3
+        },
+        "lowest_checked_margin_for_original_label": -3.3006703853607178,
+        "method": "exhaustive",
+        "method_reason": "no_case_merges",
+        "milliseconds": [
+          35.6667919550091,
+          16.812332905828953,
+          18.066291930153966
+        ],
+        "median_ms": 18.066291930153966
+      }
+    },
+    "unknown": {
+      "exhaustive": {
+        "status": "unknown",
+        "query": {
+          "sentence": "The movie was good and fun.",
+          "sites": [
+            {
+              "position": 4,
+              "original": "good",
+              "alternatives": [
+                "uneven"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "fun.",
+              "alternatives": [
+                "slow."
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8434762954711914,
+            "POSITIVE": 2.023932695388794
+          },
+          "logit_margin": 3.8674089908599854
+        },
+        "coverage": {
+          "checked_assignments": 2,
+          "total_assignments": 4,
+          "checked_representatives": 2,
+          "total_representatives": 4,
+          "forward_calls_including_original": 2,
+          "budget_nonbase_representatives": 1
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 1.8803319334983826,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          22.845292231068015,
+          14.45445790886879,
+          16.396458027884364
+        ],
+        "median_ms": 16.396458027884364
+      },
+      "packed_exhaustive": {
+        "status": "unknown",
+        "query": {
+          "sentence": "The movie was good and fun.",
+          "sites": [
+            {
+              "position": 4,
+              "original": "good",
+              "alternatives": [
+                "uneven"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "fun.",
+              "alternatives": [
+                "slow."
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "packed in input order",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8434762954711914,
+            "POSITIVE": 2.023932695388794
+          },
+          "logit_margin": 3.8674089908599854
+        },
+        "coverage": {
+          "checked_assignments": 2,
+          "total_assignments": 4,
+          "checked_representatives": 2,
+          "total_representatives": 4,
+          "forward_calls_including_original": 2,
+          "budget_nonbase_representatives": 1
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 1.8803319334983826,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          19.87004093825817,
+          26.155791943892837,
+          18.32383289001882
+        ],
+        "median_ms": 19.87004093825817
+      },
+      "case_partition_when_eligible": {
+        "status": "unknown",
+        "query": {
+          "sentence": "The movie was good and fun.",
+          "sites": [
+            {
+              "position": 4,
+              "original": "good",
+              "alternatives": [
+                "uneven"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "fun.",
+              "alternatives": [
+                "slow."
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8434762954711914,
+            "POSITIVE": 2.023932695388794
+          },
+          "logit_margin": 3.8674089908599854
+        },
+        "coverage": {
+          "checked_assignments": 2,
+          "total_assignments": 4,
+          "checked_representatives": 2,
+          "total_representatives": 4,
+          "forward_calls_including_original": 2,
+          "budget_nonbase_representatives": 1
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 1.8803319334983826,
+        "method": "exhaustive",
+        "method_reason": "no_case_merges",
+        "milliseconds": [
+          19.33745783753693,
+          14.230542117729783,
+          19.97620821930468
+        ],
+        "median_ms": 19.33745783753693
+      }
+    },
+    "distinct-256": {
+      "exhaustive": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "This",
+                "That",
+                "Our"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "film",
+                "feature",
+                "picture"
+              ]
+            },
+            {
+              "position": 4,
+              "original": "excellent",
+              "alternatives": [
+                "wonderful",
+                "outstanding",
+                "brilliant"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "really",
+                "truly",
+                "thoroughly"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 256,
+          "total_assignments": 256,
+          "checked_representatives": 256,
+          "total_representatives": 256,
+          "forward_calls_including_original": 58,
+          "budget_nonbase_representatives": null
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          700.4700829274952,
+          551.107499981299,
+          506.2968749552965
+        ],
+        "median_ms": 551.107499981299
+      },
+      "packed_exhaustive": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "This",
+                "That",
+                "Our"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "film",
+                "feature",
+                "picture"
+              ]
+            },
+            {
+              "position": 4,
+              "original": "excellent",
+              "alternatives": [
+                "wonderful",
+                "outstanding",
+                "brilliant"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "really",
+                "truly",
+                "thoroughly"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "packed in input order",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 256,
+          "total_assignments": 256,
+          "checked_representatives": 256,
+          "total_representatives": 256,
+          "forward_calls_including_original": 33,
+          "budget_nonbase_representatives": null
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          421.957875136286,
+          268.1257501244545,
+          299.5104589499533
+        ],
+        "median_ms": 299.5104589499533
+      },
+      "case_partition_when_eligible": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "This",
+                "That",
+                "Our"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "film",
+                "feature",
+                "picture"
+              ]
+            },
+            {
+              "position": 4,
+              "original": "excellent",
+              "alternatives": [
+                "wonderful",
+                "outstanding",
+                "brilliant"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "really",
+                "truly",
+                "thoroughly"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 256,
+          "total_assignments": 256,
+          "checked_representatives": 256,
+          "total_representatives": 256,
+          "forward_calls_including_original": 58,
+          "budget_nonbase_representatives": null
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "exhaustive",
+        "method_reason": "no_case_merges",
+        "milliseconds": [
+          1443.6175001319498,
+          484.86495902761817,
+          495.00474985688925
+        ],
+        "median_ms": 495.00474985688925
+      }
+    },
+    "case-rich-1296": {
+      "exhaustive": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "THE",
+                "the",
+                "This",
+                "THIS",
+                "this"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "MOVIE",
+                "Movie",
+                "film",
+                "FILM",
+                "Film"
+              ]
+            },
+            {
+              "position": 4,
+              "original": "excellent",
+              "alternatives": [
+                "EXCELLENT",
+                "Excellent",
+                "wonderful",
+                "WONDERFUL",
+                "Wonderful"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "GENUINELY",
+                "Genuinely",
+                "really",
+                "REALLY",
+                "Really"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 1296,
+          "total_assignments": 1296,
+          "checked_representatives": 1296,
+          "total_representatives": 1296,
+          "forward_calls_including_original": 621,
+          "budget_nonbase_representatives": null
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          6199.333125026897,
+          4944.009583210573,
+          5224.348957883194
+        ],
+        "median_ms": 5224.348957883194
+      },
+      "packed_exhaustive": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "THE",
+                "the",
+                "This",
+                "THIS",
+                "this"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "MOVIE",
+                "Movie",
+                "film",
+                "FILM",
+                "Film"
+              ]
+            },
+            {
+              "position": 4,
+              "original": "excellent",
+              "alternatives": [
+                "EXCELLENT",
+                "Excellent",
+                "wonderful",
+                "WONDERFUL",
+                "Wonderful"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "GENUINELY",
+                "Genuinely",
+                "really",
+                "REALLY",
+                "Really"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "packed in input order",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 1296,
+          "total_assignments": 1296,
+          "checked_representatives": 1296,
+          "total_representatives": 1296,
+          "forward_calls_including_original": 163,
+          "budget_nonbase_representatives": null
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          3663.357458077371,
+          1375.273915939033,
+          1287.0360419619828
+        ],
+        "median_ms": 1375.273915939033
+      },
+      "case_partition_when_eligible": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "THE",
+                "the",
+                "This",
+                "THIS",
+                "this"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "MOVIE",
+                "Movie",
+                "film",
+                "FILM",
+                "Film"
+              ]
+            },
+            {
+              "position": 4,
+              "original": "excellent",
+              "alternatives": [
+                "EXCELLENT",
+                "Excellent",
+                "wonderful",
+                "WONDERFUL",
+                "Wonderful"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "GENUINELY",
+                "Genuinely",
+                "really",
+                "REALLY",
+                "Really"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 1296,
+          "total_assignments": 1296,
+          "checked_representatives": 16,
+          "total_representatives": 16,
+          "forward_calls_including_original": 7,
+          "budget_nonbase_representatives": null
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "case-partition",
+        "method_reason": "tokenizer_case_equivalence",
+        "milliseconds": [
+          63.41604213230312,
+          70.9209581837058,
+          57.963583152741194
+        ],
+        "median_ms": 63.41604213230312
+      }
+    },
+    "case-rich-budget15": {
+      "exhaustive": {
+        "status": "unknown",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "THE",
+                "the",
+                "This",
+                "THIS",
+                "this"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "MOVIE",
+                "Movie",
+                "film",
+                "FILM",
+                "Film"
+              ]
+            },
+            {
+              "position": 4,
+              "original": "excellent",
+              "alternatives": [
+                "EXCELLENT",
+                "Excellent",
+                "wonderful",
+                "WONDERFUL",
+                "Wonderful"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "GENUINELY",
+                "Genuinely",
+                "really",
+                "REALLY",
+                "Really"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 16,
+          "total_assignments": 1296,
+          "checked_representatives": 16,
+          "total_representatives": 1296,
+          "forward_calls_including_original": 7,
+          "budget_nonbase_representatives": 15
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9350826740264893,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          42.6577921025455,
+          60.06929208524525,
+          50.419416977092624
+        ],
+        "median_ms": 50.419416977092624
+      },
+      "packed_exhaustive": {
+        "status": "unknown",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "THE",
+                "the",
+                "This",
+                "THIS",
+                "this"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "MOVIE",
+                "Movie",
+                "film",
+                "FILM",
+                "Film"
+              ]
+            },
+            {
+              "position": 4,
+              "original": "excellent",
+              "alternatives": [
+                "EXCELLENT",
+                "Excellent",
+                "wonderful",
+                "WONDERFUL",
+                "Wonderful"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "GENUINELY",
+                "Genuinely",
+                "really",
+                "REALLY",
+                "Really"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "packed in input order",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 16,
+          "total_assignments": 1296,
+          "checked_representatives": 16,
+          "total_representatives": 1296,
+          "forward_calls_including_original": 3,
+          "budget_nonbase_representatives": 15
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9350826740264893,
+        "method": "exhaustive",
+        "method_reason": "requested_enumeration",
+        "milliseconds": [
+          20.774666918441653,
+          21.765416022390127,
+          22.323250072076917
+        ],
+        "median_ms": 21.765416022390127
+      },
+      "case_partition_when_eligible": {
+        "status": "stable",
+        "query": {
+          "sentence": "The movie was excellent and genuinely enjoyable.",
+          "sites": [
+            {
+              "position": 1,
+              "original": "The",
+              "alternatives": [
+                "THE",
+                "the",
+                "This",
+                "THIS",
+                "this"
+              ]
+            },
+            {
+              "position": 2,
+              "original": "movie",
+              "alternatives": [
+                "MOVIE",
+                "Movie",
+                "film",
+                "FILM",
+                "Film"
+              ]
+            },
+            {
+              "position": 4,
+              "original": "excellent",
+              "alternatives": [
+                "EXCELLENT",
+                "Excellent",
+                "wonderful",
+                "WONDERFUL",
+                "Wonderful"
+              ]
+            },
+            {
+              "position": 6,
+              "original": "genuinely",
+              "alternatives": [
+                "GENUINELY",
+                "Genuinely",
+                "really",
+                "REALLY",
+                "Really"
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "model": "Facececersek/bedrock-sentiment-tiny",
+          "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+          "artifacts_sha256": {
+            "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+            "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+            "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+            "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+          },
+          "dtype": "float32",
+          "device": "cpu",
+          "torch_threads": 1,
+          "attention": "eager",
+          "batch_size": 8,
+          "sequence_length": 64,
+          "padding": "right",
+          "truncate": false,
+          "tie_label": "NEGATIVE",
+          "batch_slot": "sum((i+1)*token_id for i,token_id in enumerate(ids)) mod batch_size",
+          "packages": {
+            "torch": "2.7.1",
+            "transformers": "4.57.1",
+            "tokenizers": "0.22.1",
+            "safetensors": "0.6.2",
+            "huggingface-hub": "0.35.0"
+          }
+        },
+        "original": {
+          "label": "POSITIVE",
+          "logits": {
+            "NEGATIVE": -1.8825902938842773,
+            "POSITIVE": 2.0552711486816406
+          },
+          "logit_margin": 3.937861442565918
+        },
+        "coverage": {
+          "checked_assignments": 1296,
+          "total_assignments": 1296,
+          "checked_representatives": 16,
+          "total_representatives": 16,
+          "forward_calls_including_original": 7,
+          "budget_nonbase_representatives": 15
+        },
+        "witness": null,
+        "lowest_checked_margin_for_original_label": 3.9158496856689453,
+        "method": "case-partition",
+        "method_reason": "tokenizer_case_equivalence",
+        "milliseconds": [
+          50.97374995239079,
+          46.07079108245671,
+          59.72191598266363
+        ],
+        "median_ms": 50.97374995239079
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@
 
 | 題目 | 成果與驗證 |
 |---|---|
+| [文字分類穩定性檢查器](research/verification-representations/neural/sentiment-stability/README.zh-TW.md) | 用本機 Tiny BERT 檢查指定的影評替換，找出使分類翻轉的最少改動，並在預算用完時回報覆蓋範圍。 |
 | [可驗證的耦合 attention](research/verification-representations/neural/coupled-attention/README.zh-TW.md) | 邊權圖可用精確矩陣與逐邊證書，保留共享關係的 Taylor 包絡在每題 31 盒內判定 36 題中的 34 題。 [論文](research/verification-representations/neural/coupled-attention/paper.pdf) · [Lean 4](research/verification-representations/neural/coupled-attention/CoupledAttention.lean) · [唯一最小值證書](research/verification-representations/neural/coupled-attention/minimum/README.zh-TW.md) |
 | [弱交互作用 Craig 插值的幾何穩定性](research/verification-representations/dobrushin/geometry/README.zh-TW.md) | 對可容許 $SU(5)$ 背景上的指定規範不變四次作用，耦合維持固定時，反覆細化的 Berry 比較電流仍絕對收斂。 [論文](research/verification-representations/dobrushin/geometry/paper.pdf) · [Lean 4](research/verification-representations/dobrushin/geometry/CraigGeometry.lean) · [自由譜隙證書](research/verification-representations/craig/free_gap.md) |
 | [把難驗證的問題換成驗得完的表示](research/verification-representations/README.zh-TW.md) | 重現並收緊 Craig 自由譜隙，實測神經門檻證書，並驗證週期電路局部修改後的指定電壓。 [研究報告](research/verification-representations/report.pdf) · [Dobrushin 延伸](research/verification-representations/dobrushin/README.zh-TW.md) · [單點四次作用](research/verification-representations/dobrushin/onsite/README.zh-TW.md) · [幾何穩定性](research/verification-representations/dobrushin/geometry/README.zh-TW.md) |

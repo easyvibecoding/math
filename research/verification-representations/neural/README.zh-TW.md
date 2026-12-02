@@ -6,6 +6,8 @@
 
 [耦合 attention 的後續研究](coupled-attention/README.zh-TW.md)以聯通圖 logits 和真正隨輸入變化的 QK 比較圖證書及共享 Taylor 包絡。
 
+[本機文字分類穩定性檢查器](sentiment-stability/README.zh-TW.md)用已訓練的 Tiny BERT 檢查明列的替換組合，並利用 tokenizer 讀到的相同輸入減少推論。
+
 ## 架構與驗證目標
 
 兩組實驗均以 $u=e^t\in[1/2,2]$ 為輸入座標，對 $n=3,6,9$ 比較架構內相同的門檻問題。
