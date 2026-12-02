@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ER}{\exists\mathbb R}
+\title{The Degree-Four Threshold for Rank-Three\\
+  Positive Semidefinite Completion at Zero Edges}
+\author{Chia Chuan Hsu}
+\date{December 2, 2026}
+\hypersetup{pdftitle={The Degree-Four Threshold for Rank-Three Positive Semidefinite Completion at Zero Edges},pdfauthor={Chia Chuan Hsu}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Prescribe unit diagonal and zero entries on the edges of a finite simple
+graph, with the other entries free. We prove that deciding real positive
+semidefinite completion of rank at most three is \(\ER\)-complete even
+on connected \(4\)-regular graphs with clique number three. The same
+reduction works for exact rank three. For maximum degree at most three,
+completion of rank at most three exists exactly when no component is
+\(K_4\). The degree reduction uses a chain of five-vertex blocks that copy
+unit-vector directions. An octahedral graph with a single edge deleted
+fills pairs of degree deficits for arbitrary unit vectors at the two
+attachment sites.
+\end{abstract}
+
+\section{The zero-edge completion problem}
+
+Given a simple graph \(G=(V,E)\), prescribe a real symmetric matrix \(M\)
+with \(M_{ii}=1\) and \(M_{ij}=0\) for \(ij\in E\). Nonedge entries are free.
+The problem asks if these data have a positive semidefinite completion of
+rank at most three, with real entries in the completed matrix. We write
+\(\mathsf{ZeroGram}_3(G)\) for this decision problem.
+By Gram factorization, it is equivalent to assigning unit vectors
+\(v_i\in\R^3\) with \(v_i^\top v_j=0\) for every edge.
+Any Gram factor of smaller dimension can be zero-padded to three.
+
+\begin{theorem}\label{thm:main}
+On connected \(4\)-regular graphs with clique number three,
+\(\mathsf{ZeroGram}_3\) is \(\ER\)-complete. Hardness also holds with
+the requirement of rank exactly three.
+
+On graphs of maximum degree at most three, \(\mathsf{ZeroGram}_3(G)\)
+holds if and only if \(G\) has no \(K_4\) component.
+\end{theorem}
+
+Eisenberg--Nagy, Laurent and Varvitsiotis study membership in the elliptope
+with a rank constraint \cite{env}. Their Theorem~3.1, citing Peeters
+\cite{peeters}, gives NP-hardness at rank three with the same fixed
+entries on planar graphs. Haviv and Rabinovich study kernelization for
+the related orthogonality dimension \cite{haviv}. For graph 3-coloring,
+chains of color-copying blocks give bounded-degree reductions
+\cite[Theorem 2.3]{gjs}, and planar \(4\)-regular inputs already give
+NP-hardness \cite{dailey}. Our blocks copy arbitrary real directions.
+We use the
+\(\ER\)-completeness of weak real unit-vector orthogonality from the
+guarded arithmetic reduction in \cite{embeddability}, and keep the
+unit diagonal and zero edge entries throughout the degree reduction.
+
+\section{Reducing the degree}
+
+First make a nonempty source graph connected. Choose a vertex in each
+component and join it to a fresh hub by a path of length two. Every
+realization of the original graph extends, by choosing an arbitrary
+unit hub vector and a unit vector perpendicular to the hub and the
+chosen representative for each path's middle vertex. Two vectors in
+\(\R^3\) always have a common nonzero perpendicular, including when
+they are parallel. The reverse implication follows by restriction.
+The resulting connected graph has no isolated vertices. If the
+source graph is empty, it is a yes-instance and may be mapped to
+\(K_{2,2,2}\).
+
+\begin{lemma}\label{lem:split}
+There is a linear-size reduction from weak real unit-vector
+orthogonality in dimension three to the same problem on connected
+\(K_4\)-free graphs of maximum degree four that contain a triangle.
+\end{lemma}
+\begin{proof}
+Work with the connected graph just obtained. A block consists of an
+edge on two private vertices, each joined to three independent
+terminal vertices. The block is \(K_2\vee\overline{K_3}\).
+The two adjacent private unit vectors span a plane. All three
+terminals are perpendicular to that plane and have the same direction.
+Conversely, for any common direction the block is realizable with
+an orthonormal basis of its perpendicular plane at the private pair.
+
+For each vertex of degree \(d\), take \(d\) blocks in order. Give block
+\(j\) its own port \(p_j\) and terminals \(\ell_{j-1},\ell_j\), for
+\(j=1,\ldots,d\). Take the two private vertices of every block to be
+fresh. Adjacent blocks share just a link terminal. Reconnect each
+original edge between the two corresponding ports, using one port
+per incident edge. Figure~\ref{fig:chain} shows the terminal labels.
+All ports of one chain represent a single ray. Choosing a unit
+representative of that ray at each original vertex therefore recovers
+a realization. A realization of the input assigns its unit vector
+to every terminal in the corresponding chain. Each block extends
+independently. The reconnected edges then have the required dot products.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  term/.style={circle,draw,minimum size=6mm,inner sep=0pt},
+  core/.style={circle,fill=black,inner sep=1.4pt}]
+  \node[term] (l) at (0,0) {\(\ell_0\)};
+  \node[term] (m) at (3.3,0) {\(\ell_1\)};
+  \node[term] (r) at (6.6,0) {\(\ell_2\)};
+  \node[term] (p) at (1.65,2) {\(p_1\)};
+  \node[term] (q) at (4.95,2) {\(p_2\)};
+  \node[core] (a) at (1.15,0.85) {};
+  \node[core] (b) at (2.15,0.85) {};
+  \node[core] (c) at (4.45,0.85) {};
+  \node[core] (d) at (5.45,0.85) {};
+  \draw (a)--(b) (a)--(l) (a)--(m) (a)--(p) (b)--(l) (b)--(m) (b)--(p);
+  \draw (c)--(d) (c)--(m) (c)--(r) (c)--(q) (d)--(m) (d)--(r) (d)--(q);
+\end{tikzpicture}
+\caption{Two consecutive copy blocks. The shared terminal \(\ell_1\)
+propagates the common ray. Ports \(p_1,p_2\) are reserved for distinct
+input edges.}
+\label{fig:chain}
+\end{figure}
+
+Each private vertex has degree four. Internal links have degree four,
+outer links have degree two, and ports have degree three. The external
+edges form a matching and join different chains. A triangle can use
+at most one external edge, as any two edges of a triangle meet. A
+triangle using exactly one external edge would also require a two-edge
+internal path between different chains, which is impossible. Every
+triangle inside a chain has a private vertex, so it is contained in that
+vertex's block. A \(K_4\) would have a triangle and an extra vertex
+adjacent to its private vertex. All such neighbors lie in one block,
+whose clique number is three. Each block contains a triangle and is
+connected. The chain replacements preserve connectivity.
+
+If \(n,m\) are the numbers of vertices and edges after making the source
+connected, the chains have \(n+8m\) vertices and \(15m\) edges.
+Each vertex of degree \(d\) uses \(4d+1\) vertices and \(7d\) internal
+edges. The reconnected edges add \(m\) to the internal edge count.
+The connectedness step adds a linear number of vertices and edges.
+\end{proof}
+
+\section{Filling the degree deficits}
+
+\begin{lemma}\label{lem:regular}
+Let \(H\) be a connected \(K_4\)-free graph with maximum degree four and
+a triangle. In linear output size, it extends to a connected \(4\)-regular
+\(K_4\)-free graph \(H'\) with the same weak real dimension-three
+orthogonality feasibility.
+\end{lemma}
+\begin{proof}
+Make \(4-\deg_H(v)\) slots at each vertex \(v\). The total number of slots
+is even. Pair the slots arbitrarily. For a pair at vertices \(u,v\), use
+a fresh \(K_{2,2,2}\) with one edge \(pq\) removed, where \(p,q\) are in
+different parts. Join \(u\) to \(p\) and \(v\) to \(q\). The two vertices
+of the filler that lost a neighbor regain degree four, and all
+slots in \(H\) are filled. The construction also works if \(u=v\);
+the new neighbors are distinct.
+
+For the forward implication, let \(x_u,x_v\) be the old assigned unit
+vectors. Choose a unit \(a\perp x_u\), then a unit \(b\perp a,x_v\).
+Take a unit \(c\perp a,b\). Use \(a,b,c\) on the three parts of the
+filler with \(p\) assigned \(a\) and \(q\) assigned \(b\). These vectors
+meet all old-to-filler and filler-internal edge conditions. The reverse
+implication again follows by restriction.
+
+The filler is connected and has clique number three. There is no
+triangle meeting both the filler and \(H\). With two old vertices it
+would need one filler vertex adjacent to both, which is impossible.
+With one old vertex it would use \(p,q\) from the same filler and
+would need the missing edge \(pq\). Distinct fillers have no edges
+between them. The old triangle persists and \(H'\) remains connected
+and \(K_4\)-free.
+
+For the output of Lemma~\ref{lem:split}, the total deficit is
+\(2m+4n\), hence there are \(m+2n\) fillers. The final size is
+\(14m+13n\) vertices and \(28m+26n\) edges.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemmas~\ref{lem:split} and~\ref{lem:regular} to the weak real
+unit-vector feasibility problem from \cite{embeddability}.
+The output graph determines rational partial matrix entries \(0,1\).
+In any feasible Gram representation, its triangle supplies three
+mutually orthogonal unit vectors. Thus rank at most three and rank
+exactly three are equivalent for the reduction outputs. Membership
+in \(\ER\) uses three real variables per unit vector and quadratic
+equations for its norm and prescribed dot products. For the exact-rank
+problem one may require a nonzero determinant on some triple of
+vectors, using a polynomial-size disjunction.
+
+For maximum degree at most three, Brooks' theorem \cite{brooks} gives a
+proper coloring with at most three colors on each connected component
+other than \(K_4\). Odd cycles and complete graphs with fewer than four
+vertices also have such a coloring. Assigning three orthonormal basis
+vectors to the colors gives the desired Gram completion. A \(K_4\)
+component would require four pairwise orthogonal unit vectors. This
+proves the stated obstruction. It can be detected in linear time
+by finding the graph's components and checking for \(K_4\).
+\end{proof}
+
+\section{Small feasible and infeasible instances}
+
+The octahedral graph \(K_{2,2,2}\) is feasible by using the three
+coordinate directions on the three parts. The complement of the
+seven-cycle, \(\overline{C_7}\), is infeasible. For vertices 0 and 1, the
+common neighbors 3 and 5 are adjacent, so the two vectors at 0 and 1
+share a direction. Vertices 1 and 2 share a direction by the same
+argument with common neighbors 4 and 6. But vertices 0 and 2 are
+adjacent in \(\overline{C_7}\), a contradiction. This graph is connected
+and \(4\)-regular. Its clique number is three, since an independent set
+of \(C_7\) has at most three vertices, and one of size three exists.
+It is a smallest \(4\)-regular \(K_4\)-free infeasible graph
+by vertex count. The only \(4\)-regular graph on five vertices is \(K_5\), and the
+only one on six vertices is the complement of a perfect matching,
+\(K_{2,2,2}\).
+
+\section{Scope and verification}
+
+The degree is the degree of the graph of specified off-diagonal entries.
+The threshold at degree four applies to off-diagonal entries all equal
+to zero. If prescribed \(1\) entries are also admitted, they can
+enforce equality between unit vectors directly. A path of equality
+edges can copy a variable with one original incident constraint per
+path vertex. This yields a degree-three hardness reduction for the
+broader alphabet \(\{0,1\}\) from the same unrestricted source.
+
+Lean 4 verifies the rank-three Gram equivalence, propagation through
+copy blocks, the existence of a filler witness for arbitrary unit
+boundary vectors, and infeasibility of \(\overline{C_7}\). The manuscript proves the
+graph degree and clique counts and the complexity reduction. The replay generates the graph
+after each reduction step and tests exact dot products on explicit
+witnesses, including the case of both filler slots at the same vertex.
+
+\paragraph{AI use.}
+GPT-6.2 Sol assisted with the proofs, software, formalization and writing.
+An independent model review checked the graph reductions and the rank
+and degree bounds.
+
+\begin{thebibliography}{9}
+\bibitem{env}
+M.~Eisenberg--Nagy, M.~Laurent and A.~Varvitsiotis,
+\emph{Complexity of the positive semidefinite matrix completion problem
+with a rank constraint}, Fields Institute Communications 69, 105--120, 2013.
+\href{https://arxiv.org/abs/1203.6602}{arXiv:1203.6602}.
+\bibitem{peeters}
+R.~Peeters, \emph{Ranks and Structure of Graphs}, PhD thesis,
+Tilburg University, 1995.
+\bibitem{haviv}
+I.~Haviv and D.~Rabinovich, \emph{Kernelization for Orthogonality Dimension}.
+\href{https://arxiv.org/abs/2408.08380}{arXiv:2408.08380}.
+\bibitem{gjs}
+M.~R.~Garey, D.~S.~Johnson and L.~Stockmeyer,
+\emph{Some simplified NP-complete graph problems}, Theoretical Computer
+Science 1, 237--267, 1976.
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{doi:10.1016/0304-3975(76)90059-1}.
+\bibitem{dailey}
+D.~P.~Dailey, \emph{Uniqueness of colorability and colorability of planar
+4-regular graphs are NP-complete}, Discrete Mathematics 30, 289--293, 1980.
+\href{https://doi.org/10.1016/0012-365X(80)90236-8}{doi:10.1016/0012-365X(80)90236-8}.
+\bibitem{embeddability}
+C.~C.~Hsu, \emph{Three-Dimensional Orthogonal Embeddability Is
+\(\ER\)-Complete}, version 2, 2026.
+\href{https://doi.org/10.5281/zenodo.24738458}{doi:10.5281/zenodo.24738458}.
+\bibitem{brooks}
+R.~L.~Brooks, \emph{On colouring the nodes of a network}, Proceedings of the
+Cambridge Philosophical Society 37, 194--197, 1941.
+\href{https://doi.org/10.1017/S030500410002168X}{doi:10.1017/S030500410002168X}.
+\end{thebibliography}
+\end{document}

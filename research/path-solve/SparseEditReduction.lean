@@ -297,7 +297,8 @@ def HasPSDCompletion [Fintype ι] (w : ι → n → ℝ) (h : n → ℝ)
     (∀ i, P none (some i) = dotProduct (w i) h) ∧
     ∀ s, allows s → ∀ i ∈ s, ∀ j ∈ s, P (some i) (some j) = dotProduct (w i) (w j)
 
-private theorem psd_rank_vectors {σ : Type*} [Fintype σ] [DecidableEq σ]
+/-- A real PSD matrix is the Gram matrix of vectors in its rank dimension. -/
+theorem psd_rank_vectors {σ : Type*} [Fintype σ] [DecidableEq σ]
     (P : Matrix σ σ ℝ) (psd : P.PosSemidef) :
     ∃ v : σ → Fin P.rank → ℝ, ∀ i j, dotProduct (v i) (v j) = P i j := by
   classical

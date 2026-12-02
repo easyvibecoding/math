@@ -13,6 +13,7 @@
 | 題目 | 成果與驗證 |
 |---|---|
 | [三維複數投影的強滿足性](research/qutrit-satisfiability/README.zh-TW.md) | 三能階投影的強滿足性為 $\exists\mathbb R$ 完全。歸約使用顯式秩一模板與 Hermitian 實數檢查。[論文](research/qutrit-satisfiability/paper.pdf) · [Lean 4](research/qutrit-satisfiability/QutritSatisfiability.lean) |
+| [零邊秩三 PSD 補全的度數四分界](research/degree-four-psd/README.zh-TW.md) | 度數至多三時，只有 $K_4$ 分量會阻止補全。在連通且最大團大小為三的四正則圖上，問題為 $\exists\mathbb R$ 完全。[論文](research/degree-four-psd/paper.pdf) · [Lean 4](research/degree-four-psd/DegreeFourPSD.lean) |
 | [寬度二 ReLU 驗證的輸入域分界](research/width-two-relu/README.zh-TW.md) | 整段有理端點閉區間上的零點判定在 P，有限四進位數字域則為 NP-complete。[論文](research/width-two-relu/paper.pdf) · [Lean 4](research/width-two-relu/WidthTwoReLU.lean) |
 | [文字分類穩定性檢查器](research/verification-representations/neural/sentiment-stability/README.zh-TW.md) | 用本機 Tiny BERT 檢查指定的影評替換，找出使分類翻轉的最少改動，並在預算用完時回報覆蓋範圍。 |
 | [可驗證的耦合 attention](research/verification-representations/neural/coupled-attention/README.zh-TW.md) | 邊權圖可用精確矩陣與逐邊證書，保留共享關係的 Taylor 包絡在每題 31 盒內判定 36 題中的 34 題。 [論文](research/verification-representations/neural/coupled-attention/paper.pdf) · [Lean 4](research/verification-representations/neural/coupled-attention/CoupledAttention.lean) · [唯一最小值證書](research/verification-representations/neural/coupled-attention/minimum/README.zh-TW.md) |
