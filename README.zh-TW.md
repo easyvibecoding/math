@@ -12,6 +12,7 @@
 
 | 題目 | 成果與驗證 |
 |---|---|
+| [寬度二 ReLU 驗證的輸入域分界](research/width-two-relu/README.zh-TW.md) | 整段有理端點閉區間上的零點判定在 P，有限四進位數字域則為 NP-complete。[論文](research/width-two-relu/paper.pdf) · [Lean 4](research/width-two-relu/WidthTwoReLU.lean) |
 | [文字分類穩定性檢查器](research/verification-representations/neural/sentiment-stability/README.zh-TW.md) | 用本機 Tiny BERT 檢查指定的影評替換，找出使分類翻轉的最少改動，並在預算用完時回報覆蓋範圍。 |
 | [可驗證的耦合 attention](research/verification-representations/neural/coupled-attention/README.zh-TW.md) | 邊權圖可用精確矩陣與逐邊證書，保留共享關係的 Taylor 包絡在每題 31 盒內判定 36 題中的 34 題。 [論文](research/verification-representations/neural/coupled-attention/paper.pdf) · [Lean 4](research/verification-representations/neural/coupled-attention/CoupledAttention.lean) · [唯一最小值證書](research/verification-representations/neural/coupled-attention/minimum/README.zh-TW.md) |
 | [弱交互作用 Craig 插值的幾何穩定性](research/verification-representations/dobrushin/geometry/README.zh-TW.md) | 對可容許 $SU(5)$ 背景上的指定規範不變四次作用，耦合維持固定時，反覆細化的 Berry 比較電流仍絕對收斂。 [論文](research/verification-representations/dobrushin/geometry/paper.pdf) · [Lean 4](research/verification-representations/dobrushin/geometry/CraigGeometry.lean) · [自由譜隙證書](research/verification-representations/craig/free_gap.md) |

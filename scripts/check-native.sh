@@ -8,6 +8,9 @@ trap 'rm -r "$build"' EXIT
 cxx=${CXX:-c++}
 cc=${CC:-cc}
 
+python3 -B research/width-two-relu/check.py
+python3 -B research/width-two-relu/check_discrete.py
+
 "$cc" -std=c17 -Wall -Wextra -Werror -fsyntax-only research/path-solve/patch_decisions.c
 
 "$cxx" -std=c++20 -O3 -fPIC -shared research/revision-search/matcher.cpp -o "$build/literal.so"

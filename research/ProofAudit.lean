@@ -47,6 +47,7 @@ import QutritContexts
 import VerificationBounds
 import RankTwoTheta
 import ActivationCertificates
+import WidthTwoReLU
 import GroundedResidual
 import CoupledAttention
 import AttentionMinimum
@@ -78,7 +79,7 @@ elab "#audit_research" : command => do
     `CountableOrthogonality, `OrthogonalChain, `DegreeFourChain, `BoundedArithmetic, `DegreeFourCells,
     `IncidenceCompilation, `SharedIncidenceGeometry, `OrthogonalGluing, `SquareFreeCanonicity,
     `HermitianOrthogonality, `QutritContexts,
-    `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `GroundedResidual,
+    `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `WidthTwoReLU, `GroundedResidual,
     `CoupledAttention, `AttentionMinimum,
     `CertifiedEditDistance,
     `OptionalCycles,
