@@ -4,6 +4,7 @@ Each DOI identifies a specific version archived on Zenodo. The GitHub links open
 
 | Manuscript or software | DOI |
 | --- | --- |
+| [Strong Satisfiability for Complex Qutrit Projections](https://github.com/easyvibecoding/math/blob/8147fcea85133b351e5f3beee2d08028446b3865/research/qutrit-satisfiability/paper.pdf) | [10.5281/zenodo.24746047](https://doi.org/10.5281/zenodo.24746047) |
 | [An Input-Domain Separation for Width-Two ReLU Verification](https://github.com/easyvibecoding/math/blob/213bd07cb1da5d1965cd3e88ff0378ba359213ab/research/width-two-relu/paper.pdf) | [10.5281/zenodo.24745254](https://doi.org/10.5281/zenodo.24745254) |
 | [Verifying through Smaller Representations](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/verification-representations/report.pdf) | [10.5281/zenodo.24736070](https://doi.org/10.5281/zenodo.24736070) |
 | [Verifying Coupled Attention with Graph and Taylor Certificates](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/verification-representations/neural/coupled-attention/paper.pdf) | [10.5281/zenodo.24736111](https://doi.org/10.5281/zenodo.24736111) |

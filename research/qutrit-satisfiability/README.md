@@ -1,6 +1,6 @@
 # Strong Satisfiability for Complex Qutrit Projections
 
-[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Lean 4](QutritSatisfiability.lean) · [Exact replay](results.json)
+[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Lean 4](QutritSatisfiability.lean) · [Exact replay](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24746047)
 
 Can compatible tests on a single three-level quantum system encode arbitrary real polynomial feasibility? In the partial Boolean algebra of projections on $\mathbb C^3$, deciding whether a meaningful assignment gives a formula the value $I$ is $\exists\mathbb R$-complete. The hardness construction uses only clauses of the forms $\neg p\vee\neg q$ and $p\vee q\vee r$.
 

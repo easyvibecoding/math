@@ -1,6 +1,6 @@
 # 三維複數投影的強滿足性
 
-[English](README.md) · [論文](paper.pdf) · [Lean 4](QutritSatisfiability.lean) · [精確重跑結果](results.json)
+[English](README.md) · [論文](paper.pdf) · [Lean 4](QutritSatisfiability.lean) · [精確重跑結果](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24746047)
 
 只用一個三能階量子系統的相容測試，能否編碼一般實數多項式的可行性？在 $\mathbb C^3$ 的投影偏布林代數中，判斷一個公式能否在每步運算都有定義的情況下求值為恆等投影 $I$，是 $\exists\mathbb R$ 完全。困難度歸約只使用 $\neg p\vee\neg q$ 和 $p\vee q\vee r$ 兩種子句。
 
