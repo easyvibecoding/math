@@ -1,6 +1,6 @@
 # A certified quadratic minimum in a seeded attention head
 
-English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](AttentionMinimum.lean) · [Exact results](results.json)
+English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](AttentionMinimum.lean) · [Exact results](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736128)
 
 Seed 18 of the coupled-attention generator has a unique interior global minimizer on $[-1,1]^2$. Its minimum is in $(0.557842260433,0.557842260435)$, and the minimizer is within Euclidean distance $10^{-8}$ of $(-0.560541950,0.310911553)$. On the whole square the output rises by at least $\|z-z_*\|_2^2/250$ above the minimum. At $(3/4,3/4)$ the same head has $F_{yy}<-1/50$.
 

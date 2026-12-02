@@ -1,6 +1,6 @@
 # Text classification stability checker
 
-English · [繁體中文](README.zh-TW.md) · [Raw results](results.json)
+English · [繁體中文](README.zh-TW.md) · [Raw results](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736147)
 
 Enter an English movie review, pick positions, and list the edits the model should check. The local CLI reports the original class and the winning logit minus the other logit. It shows either complete stability over the listed choices, a flip with the fewest changed positions, or how much it covered before the budget ran out.
 

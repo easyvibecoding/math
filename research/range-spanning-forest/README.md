@@ -1,6 +1,6 @@
 # Minimum spanning forests under repeated price changes
 
-English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [Lean 4](RangeSpanningForest.lean)
+English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [Lean 4](RangeSpanningForest.lean) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736144)
 
 When a fixed graph is evaluated under many price scenarios, preprocessing can identify the edges that always enter the minimum spanning forest and those that never enter. Each query runs Kruskal only on the remaining edges. The classification covers edges whose own prices vary, and a fixed edge ID breaks ties in weight.
 

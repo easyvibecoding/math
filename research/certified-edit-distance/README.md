@@ -1,6 +1,6 @@
 # Certified split points for exact edit distance between revisions
 
-English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [Lean 4](CertifiedEditDistance.lean)
+English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [Lean 4](CertifiedEditDistance.lean) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736137)
 
 When two long texts differ in only a few places, edits that are far apart can be solved separately. First, a shortest edit path has to be shown to pass through a split point. Repeated text can make a split based on an arbitrary shared substring give the wrong answer. This project certifies splits by comparing bytes directly and computes Levenshtein distance with unit costs for substitutions, insertions, and deletions.
 

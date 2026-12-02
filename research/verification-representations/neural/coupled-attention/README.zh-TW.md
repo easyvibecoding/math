@@ -1,6 +1,6 @@
 # 用圖與 Taylor 證書驗證耦合 attention
 
-[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](CoupledAttention.lean) · [原始數據](results.json)
+[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](CoupledAttention.lean) · [原始數據](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736111)
 
 保留 logits 的共同來源有兩種收穫。有指定圖結構時，驗證可以改成逐邊核對；對一般的小型 QK，保留共同變數能減少要切的盒子，但每盒要做更多運算。
 

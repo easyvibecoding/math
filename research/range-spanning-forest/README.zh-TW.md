@@ -1,6 +1,6 @@
 # 反覆改價時的最小生成森林
 
-[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4](RangeSpanningForest.lean)
+[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4](RangeSpanningForest.lean) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736144)
 
 同一張加權圖要反覆評估不同報價時，可以先找出哪些邊每次都會入選、哪些邊任何一次都不會入選。每輪只對其餘邊跑 Kruskal。判定也涵蓋本身有浮動報價的邊，並用固定邊 ID 打破同權重平手。
 

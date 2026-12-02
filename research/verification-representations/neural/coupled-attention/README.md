@@ -1,6 +1,6 @@
 # Verifying coupled attention with graph and Taylor certificates
 
-English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](CoupledAttention.lean) · [Raw results](results.json)
+English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](CoupledAttention.lean) · [Raw results](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736111)
 
 At the half threshold, nonnegative edge weights turn a fixed-value graph attention head into an exact PSD test. A supplied positive scale turns that test into a certificate checked in one pass over the vertices and edges. For a seeded set of small quadratic QK heads, a shared Taylor enclosure closed 34 of 36 queries within 31 visits per query. Independent intervals closed 31.
 

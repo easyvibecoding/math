@@ -1,6 +1,6 @@
 # 證明一個 attention head 的唯一最小值
 
-[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](AttentionMinimum.lean) · [精確數據](results.json)
+[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](AttentionMinimum.lean) · [精確數據](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736128)
 
 同一套權重生成器的 seed 18 在 $[-1,1]^2$ 上有唯一的內部最小點。最小值介於 **0.557842260433** 與 **0.557842260435**，最小點距 $(-0.560541950,0.310911553)$ 小於 $10^{-8}$。整個正方形上都證得
 

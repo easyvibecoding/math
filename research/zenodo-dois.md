@@ -1,9 +1,16 @@
 # Zenodo DOI index
 
-Each DOI identifies an archived preprint version. Each manuscript link opens the GitHub version deposited under that DOI.
+Each DOI identifies a specific version archived on Zenodo. The GitHub links open the corresponding PDFs or software source.
 
-| Manuscript | DOI |
+| Manuscript or software | DOI |
 | --- | --- |
+| [Verifying through Smaller Representations](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/verification-representations/report.pdf) | [10.5281/zenodo.24736070](https://doi.org/10.5281/zenodo.24736070) |
+| [Verifying Coupled Attention with Graph and Taylor Certificates](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/verification-representations/neural/coupled-attention/paper.pdf) | [10.5281/zenodo.24736111](https://doi.org/10.5281/zenodo.24736111) |
+| [A Certified Quadratic Minimum in a Seeded Attention Head](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/verification-representations/neural/coupled-attention/minimum/paper.pdf) | [10.5281/zenodo.24736128](https://doi.org/10.5281/zenodo.24736128) |
+| [Certified Split Points for Exact Edit Distance Between Revisions](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/certified-edit-distance/paper.pdf) | [10.5281/zenodo.24736137](https://doi.org/10.5281/zenodo.24736137) |
+| [Repeated Cycle Checks on Graphs with Optional Dependencies](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/dependency-cycles/paper.pdf) | [10.5281/zenodo.24736142](https://doi.org/10.5281/zenodo.24736142) |
+| [Minimum Spanning Forests Under Repeated Bounded Price Changes](https://github.com/easyvibecoding/math/blob/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/range-spanning-forest/paper.pdf) | [10.5281/zenodo.24736144](https://doi.org/10.5281/zenodo.24736144) |
+| [Text Classification Stability Checker (software)](https://github.com/easyvibecoding/math/tree/50c861981b1fd0e2451022f6df1d05354f55c2ee/research/verification-representations/neural/sentiment-stability) | [10.5281/zenodo.24736147](https://doi.org/10.5281/zenodo.24736147) |
 | [One-Query Maximum-Matching Counting in Biconnected High-Girth Graphs](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/graph-counting/biconnected-counting.pdf) | [10.5281/zenodo.24682389](https://doi.org/10.5281/zenodo.24682389) |
 | [Counting Maximum Matchings in High-Girth Planar Graphs with One Query](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/graph-counting/one-query.pdf) | [10.5281/zenodo.24682406](https://doi.org/10.5281/zenodo.24682406) |
 | [Exact Counting in Planar Graphs of Growing Girth](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/graph-counting/planar-counting.pdf) | [10.5281/zenodo.24682419](https://doi.org/10.5281/zenodo.24682419) |

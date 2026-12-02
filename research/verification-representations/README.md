@@ -1,6 +1,6 @@
 # Verifying through Smaller Representations
 
-English · [完整繁體中文研究摘要](README.zh-TW.md) · [Research report PDF](report.pdf) · [LaTeX source](report.tex)
+English · [完整繁體中文研究摘要](README.zh-TW.md) · [Research report PDF](report.pdf) · [LaTeX source](report.tex) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736070)
 
 For periodic circuits, a single verified Green column gives certified selected voltages after a few bond changes. Related certificates retain the central block in Craig's free spectrum and shared inputs in neural thresholds. The rank-two phase study shows when configurations that work on individual cycles can be combined.
 

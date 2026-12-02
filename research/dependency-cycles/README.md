@@ -1,6 +1,6 @@
 # Repeated cycle checks on large dependency graphs
 
-English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [Lean 4](OptionalCycles.lean)
+English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [Lean 4](OptionalCycles.lean) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736142)
 
 When many configurations of the same dependency graph toggle a known set of optional dependencies, rerunning a topological sort or a strongly connected component computation revisits the entire graph. Preprocessing can record the connections between optional edges. Each query then identifies the enabled dependencies that lie on cycles.
 

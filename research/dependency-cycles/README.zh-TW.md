@@ -1,6 +1,6 @@
 # 大型依賴圖的反覆循環檢查
 
-[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4](OptionalCycles.lean)
+[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4](OptionalCycles.lean) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736142)
 
 當同一張依賴圖有很多配置，例如只能切換已知的可選依賴，每次重跑拓樸排序或強連通分量會重訪整張圖。可以在前處理時保留可選邊之間的關係，之後直接找出哪些已啟用的依賴落在循環裡。
 

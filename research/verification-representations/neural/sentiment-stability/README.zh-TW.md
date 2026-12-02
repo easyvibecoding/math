@@ -1,6 +1,6 @@
 # 文字分類穩定性檢查器
 
-[English](README.md) · 繁體中文 · [原始實驗資料](results.json)
+[English](README.md) · 繁體中文 · [原始實驗資料](results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736147)
 
 輸入一句英文影評，再指定可以替換哪些位置。檢查器會顯示原本的正面或負面分類、兩類的 logit 分數差，以及這些替換是否會讓分類翻轉。找到翻轉時，它會在核對過改動更少的所有可能後，回報最少要改幾處。
 
