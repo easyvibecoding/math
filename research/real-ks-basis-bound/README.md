@@ -2,6 +2,8 @@
 
 English · [繁體中文](README.zh-TW.md)
 
+[Zenodo v1 DOI](https://doi.org/10.5281/zenodo.24760724)
+
 Every finite set of distinct real rays in three dimensions with at most nine complete orthogonal bases has a \(010\)-colouring. The proof chooses one high-scoring ray per basis from a random spherical direction. Two rays that belong only to the same basis cannot both be selected, so their edge needs no conflict check. Counting the remaining checks and bounding their probability leaves a positive chance of obtaining a valid colouring.
 
 A real KS set with exactly ten bases also requires \(e+30-A\geq69\), where \(e\) is the number of orthogonal pairs after removing rays in no base and \(A\) counts the basis edges with two private endpoints. The global minimum in **rays** is still in \([25,31]\). The certified lower bound on rays and the earlier bound of nine complete bases are in [Li and Ganesh](https://arxiv.org/html/2611.35799v1). The [coordinate witness](ck31.json) comes from [Kernaghan's public data](https://github.com/michaelkernaghan/contextuality/blob/3f1bd3d695757775c4e5c3d676bbdb8a0f6336fa/results/two_symbol_theorem.json).

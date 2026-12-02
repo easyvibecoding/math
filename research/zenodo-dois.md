@@ -4,6 +4,7 @@ Each DOI identifies a specific version archived on Zenodo. The GitHub links open
 
 | Manuscript or software | DOI |
 | --- | --- |
+| [At Least Ten Complete Bases in Real Three-Dimensional Kochen–Specker Sets (v1)](https://github.com/easyvibecoding/math/blob/4582008f4b3bea986523a130d791476671a1777e/research/real-ks-basis-bound/paper.pdf) | [10.5281/zenodo.24760724](https://doi.org/10.5281/zenodo.24760724) |
 | [Degree Four and Real Orthogonal Realization Spaces (v1)](https://github.com/easyvibecoding/math/blob/8761e6500e3ac1bb9cc87956ad72d8d7a879f73d/research/degree-four-orthogonal-singularities/paper.pdf) | [10.5281/zenodo.24756443](https://doi.org/10.5281/zenodo.24756443) |
 | [A Sharp Edit Threshold After Two LayerNorms (v1)](https://github.com/easyvibecoding/math/blob/a033adfbb50c6fa62ee3759ffce06fe3bb650575/research/six-track-followups-2026-12-03/transformer/note.pdf) | [10.5281/zenodo.24756690](https://doi.org/10.5281/zenodo.24756690) |
 | [Certified Additive Approximation for Rank-Two Gram Cycles (v1)](https://github.com/easyvibecoding/math/blob/a033adfbb50c6fa62ee3759ffce06fe3bb650575/research/six-track-followups-2026-12-03/gram/note.pdf) | [10.5281/zenodo.24756713](https://doi.org/10.5281/zenodo.24756713) |
