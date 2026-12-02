@@ -1,0 +1,40 @@
+{
+  "assumptions": "fixed original torus and inherited comparator, patch, and tree estimates",
+  "profiles": [
+    {
+      "center_profile_sup_cap": "71/200000000",
+      "centered_shift_tree_ratio": "227/250000",
+      "complex_profile_shift_radius": "1/10000000000000000",
+      "max_radius_for_this_scalar_bound": "73377/363200111342600000000",
+      "patch_tree_budget": "1/100",
+      "quadratic_coefficient_norm": "1/150000000000000000",
+      "quartic_tree_ratio": "1976331150556713/2000000000000000",
+      "rate": "1/200",
+      "strict_slack": "1852849443287/2000000000000000",
+      "total_tree_ratio": "1998147150556713/2000000000000000"
+    },
+    {
+      "center_profile_sup_cap": "1/2000000",
+      "centered_shift_tree_ratio": "91/25000",
+      "complex_profile_shift_radius": "1/1000000000000000",
+      "max_radius_for_this_scalar_bound": "3803/3640001982394000000",
+      "patch_tree_budget": "1/200",
+      "quadratic_coefficient_norm": "1/15000000000000000",
+      "quartic_tree_ratio": "495598500991197/500000000000000",
+      "rate": "1/1000",
+      "strict_slack": "81499008803/500000000000000",
+      "total_tree_ratio": "499918500991197/500000000000000"
+    }
+  ],
+  "shrinking_disk_counterexample_arithmetic": {
+    "difference_quotient_lower_bounds": {
+      "1": "17/8",
+      "10": "334611/8",
+      "2": "51/8",
+      "20": "19758444939/8",
+      "5": "1377/8"
+    },
+    "retained_amplitude": "17/24",
+    "tail_factor": "1/8"
+  }
+}

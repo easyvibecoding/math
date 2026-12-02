@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdftitle={A Sharp Edit Threshold After Two LayerNorms},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\LN}{LN}
+\title{A Sharp Edit Threshold After Two LayerNorms\\[4pt]
+\large Shared-input stability in a small attention block}
+\author{Chia Chuan Hsu}
+\date{3 December 2026 \quad\textit{Working note}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compose a two-head cross-attention fixture with two residual
+sublayers and two variance-dependent LayerNorms. A shared input range
+admits an exact threshold for an intervening additive edit, attained
+at a specific endpoint. A fixed edit of \(1/5\) leaves both
+classification margins strictly above \(1/78\). The product of the
+separately exact numerator and denominator ranges admits a spurious
+losing point at this same edit. Lean checks the exact threshold and
+the composed margins. Rational arithmetic checks a decimal enclosure
+of the threshold and a genuine losing edit of \(11/50\).
+\end{abstract}
+
+\section{Model and threshold}
+
+Let \(\sigma(t)=e^t/(1+e^t)\), \(c=1/16\), \(d=3/64\),
+\(|t|\le1\), and \(1\le a\le2\). In the existing fixture, the query
+is \((1/4,0,c)\) and the two memory vectors are \((t,1,0)\) and zero.
+Both heads use scalar query one and use memory coordinate one as value.
+Their keys have slopes \(1\) and \(a\) on memory coordinate zero.
+Subtracting the head outputs along residual coordinate zero gives
+\[
+ z=\tfrac14+\sigma(t)-\sigma(at),\qquad x=(z,0,c).
+\]
+Both normalizations use population variance, gain one, zero bias, and
+epsilon \(1/16\). If \(y=\LN(x)\), apply the residual mixing
+\[
+  v=\left(y_0,\frac{3y_1+y_2}{4},\frac{y_1+3y_2}{4}+\kappa\right)
+\]
+and take \(\LN(v)\) as the three logits. The linear residual branch
+can be implemented as a width-six ReLU feed-forward layer by splitting
+positive and negative coordinate parts. The parameter \(\kappa\)
+is an additive edit on coordinate two before the second normalization.
+
+Let \(z_*=\tfrac14+\sigma(1)-\sigma(2)\) and
+\[
+ r(z)=\sqrt{\tfrac29(z^2-cz+c^2)+\tfrac1{16}},\qquad
+ \phi(z)=\frac{z-d}{r(z)}.
+\]
+
+\begin{theorem}
+Class zero has both logit margins strictly positive for every allowed
+shared input if and only if \(\kappa<\phi(z_*)\). At \((t,a)=(1,2)\),
+the second competitor ties at equality and wins above the threshold.
+An exact rational enclosure is
+\(0.21068<\phi(z_*)<0.21069\).
+\end{theorem}
+
+\begin{proof}
+The mixing matrix has row sums one. Shift invariance of the second
+LayerNorm permits the input representative
+\[
+w=\left(\frac z{r(z)},\frac c{4r(z)},\frac d{r(z)}+\kappa\right).
+\]
+The margins have numerators \((z-c/4)/r(z)\) and
+\(\phi(z)-\kappa\), with the same positive second denominator.
+
+For \(s\in[0,1]\) set \(u=2\sigma(s)-1\). Since \(e<11/4\),
+\(0\le u\le7/15\) and \(\sigma(2s)-\sigma(s)=g(u)\) for
+\(g(u)=u(1-u^2)/(2(1+u^2))\). For \(0\le u\le v\le7/15\), the
+numerator of \(g(v)-g(u)\) over its positive common denominator is
+\((v-u)(1-(u+v)^2-(uv)^2)\ge0\). Monotonicity in \(a\) for
+positive input and the identity \(\sigma(-s)=1-\sigma(s)\) give the
+exact extrema \(z_*\) and \(1/2-z_*\) at opposite endpoints.
+
+Substituting \(s=z-d\) gives
+\(r(z)^2=P(s)=\tfrac29s^2+\tfrac1{144}s+\tfrac{1165}{18432}\).
+For \(P(s)=A s^2+B s+C\) the difference
+\[
+  v^2P(u)-u^2P(v)=(v-u)(Buv+C(u+v))
+\]
+is nonnegative when \(0\le u\le v\). Hence \(\phi\) is monotone on
+the realized interval, given \(z_*>1/10>d\). The first competitor
+has a positive numerator there and the minimum second competitor
+numerator is \(\phi(z_*)-\kappa\). The rational enclosure follows
+by bounding \(e\) by its degree-twelve Taylor sum and a geometric
+majorant of its tail, then comparing squares for the square root.
+\end{proof}
+
+\section{Margin and exact abstraction failure}
+
+For the whole edit range \(0\le\kappa\le1/5\), the first bound
+\(r(1/10)<51/200\) yields \(\phi(z)>5/24\). The first normalized
+variance is at most \(17/50\), by \(z\le2/5\). Put
+\(V=\Var(z,0,c)\). In the reduced input to the second LayerNorm,
+\[
+  \Var(w)=\frac{V-c^2/8}{r(z)^2}
+       +\frac29\kappa^2+\frac29\frac{\kappa(5c/4-z)}{r(z)}.
+\]
+The final term is nonpositive, since \(z>1/10>5c/4\).
+The second denominator is less than \(13/20\), so both final
+margins are strictly greater than
+\((5/24-1/5)/(13/20)=1/78\).
+
+The separate exact ranges of \(z-d\) and \(r(z)\) have extrema
+\(z_*-d\) and \(r(1/2-z_*)\), attained at opposite inputs.
+Taking the independently allowed combination gives a ratio below
+\(1/5\). At the fixed edit \(1/5\), its competitor-2 numerator is
+negative. This abstract point cannot be attained jointly.
+In the actual edited network, \(\kappa=11/50>\phi(z_*)\)
+does give a negative competitor-2 margin at \((1,2)\).
+
+\section{Evidence and scope}
+
+The companion exact checker uses the Python standard library to audit
+the rational comparisons, normalizer bounds, and two losing
+comparisons. The Lean proof gives the model identity, the exact
+threshold, the quantitative margin, the box failure and the true
+edit. This scope is a specified real network with two actual
+normalizations and one additive edit location. Prior work develops
+general dependency-aware Transformer abstractions
+\cite{shi,bonaert}. The fixture isolates a precise correlation that
+survives across normalization and has a closed-form attained boundary.
+
+\paragraph{AI use.}
+OpenAI Codex agents assisted in derivation, implementation,
+formalization, checking and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{shi} Z. Shi, H. Zhang, K.-W. Chang, M. Huang, and C.-J. Hsieh.
+\emph{Robustness Verification for Transformers}. ICLR, 2020.
+\href{https://arxiv.org/abs/2002.06622}{arXiv:2002.06622}.
+\bibitem{bonaert} G. Bonaert, D. I. Dimitrov, M. Baader, and M. Vechev.
+\emph{Fast and Precise Certification of Transformers}. PLDI, 2021.
+\href{https://doi.org/10.1145/3453483.3454056}{DOI 10.1145/3453483.3454056}.
+\end{thebibliography}
+\end{document}

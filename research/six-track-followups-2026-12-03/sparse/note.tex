@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdftitle={A Failure Threshold for Hidden Weights in Planar Graphs},pdfauthor={Chia Chuan Hsu}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{A Failure Threshold for Hidden Weights in Planar Graphs\\[4pt]
+\large Exact storage for fixed-terminal routes and spanning forests}
+\author{Chia Chuan Hsu}
+\date{3 December 2026 \quad\textit{Working note}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each \(k\ge2\), we construct a public planar graph topology on
+which \(n\) independently chosen hidden weights are invisible to every
+fixed-terminal distance and minimum spanning forest weight query under
+fewer than \(k\) arbitrary edge deletions. At \(k\) deletions either
+numerical interface recovers all \(n\) weights, giving exactly \(W^n\)
+response classes over an alphabet of size \(W\). We give a matching
+deterministic additive-error storage bound through failure budget
+\(2k-1\). On the same family, canonical edge identifiers require no
+hidden-weight information even with unrestricted deletions.
+\end{abstract}
+
+\section{Query model and public topology}
+
+The family, edge identifiers and fixed terminals are public.
+An encoder sees the hidden weight vector and produces a fixed-length
+bit string. A fixed decoder sees only that string and a deletion set
+\(F\) of at most \(B\) named edges. Each query starts from the same
+base graph. All edges are eligible. The decoder may use the public
+topology and computation time is a separate resource. The answers
+are either the terminal distance with an unreachability marker, or
+the total minimum spanning forest (MSF) weight and component count.
+For approximate queries a finite scalar may be estimated to within
+additive error \(\varepsilon\ge0\), with unreachability and component
+count preserved exactly.
+
+For \(n,W\ge1\) and \(k\ge2\), form \(n\) disjoint cells. Each has
+poles \(u_i,v_i\) joined by \(k\) internally disjoint length-two
+branches with unit edge weights. Add edge \(u_iv_i\) of hidden
+weight \(w_i\in\{3,\dots,W+2\}\). Mark two distinct middle vertices
+as ports \(a_i,b_i\). Join \(b_i\) to \(a_{i+1}\) by one unit
+bridge. The terminals are \(a_1,b_n\). Write \(N=n(k+2)\) for the
+number of vertices. The graph is simple, planar, and has maximum
+degree \(k+1\).
+
+\section{Exact failure threshold}
+
+Call a surviving hidden edge \emph{exposed} if all \(k\) of its
+public branches are hit by the deletion set. Every surviving
+unexposed hidden edge has a two-edge public replacement path and
+is strictly more expensive. A shortest path avoids it. In the MSF
+the unit edges already join its endpoints, so Kruskal excludes it.
+Every exposed edge is a bridge in the remaining graph, since its
+cell's public routes between poles are gone and the serial bridges
+give no way around the cell. Whether these edges are exposed
+depends on topology and deletions alone. Exposure consumes at least
+\(k\) deleted public edges in that cell.
+
+\begin{theorem}
+If \(B<k\), the full table of responses is independent of the hidden
+weights. If \(B\ge k\), either numerical interface has exactly \(W^n\)
+response classes on this topology and needs exactly
+\(\lceil n\log_2 W\rceil\) private bits.
+\end{theorem}
+
+\begin{proof}
+If \(B<k\) there are no exposed edges. Removing all hidden edges
+preserves both answers. Otherwise, for a single cell \(i\), cut
+one edge per branch, leaving \(a_i\) attached to \(u_i\) and \(b_i\)
+attached to \(v_i\). This cut set leaves every middle vertex attached
+to one of its poles and keeps the rest of the graph intact. The
+terminal distance becomes \(3n-1+w_i\), and the MSF weight becomes
+\(N-2+w_i\) with component count one. Either response reveals \(w_i\).
+Thus distinct weight vectors cannot share an exact encoding. A radix
+\(W\) code for all \(n\) weights gives the matching upper bound.
+\end{proof}
+
+The theorem also has an all-degree-three planar realization for
+\(k=2\). At each of the two degree-two terminal vertices attach a
+unit bridge to the single degree-two vertex of a new \(K_4\) with
+one edge subdivided. This preserves planarity and gives three
+incident edges at every vertex. Such caps cannot shorten a route
+between the old terminals. Each cap contributes an entirely public
+forest weight and component correction even when its own edges or
+its attachment bridge fail. The same revelation queries within
+the original graph still distinguish every hidden vector.
+
+\section{Exact minimum for additive estimates}
+
+\begin{theorem}
+For \(k\le B<2k\), write \(d=\lfloor2\varepsilon\rfloor+1\) and
+\(L=\lceil W/d\rceil\). The minimum number of deterministic retained
+codes for real-valued estimates is \(L^n\), even when the same code
+must answer both query types. The fixed-length bit minimum is
+\(\lceil\log_2 L^n\rceil\). For integer-valued estimates the same
+statement uses \(d=2\lfloor\varepsilon\rfloor+1\).
+\end{theorem}
+
+\begin{proof}
+Choose the \(L\) weights spaced by \(d\) starting from \(3\), and
+consider their \(n\)-fold product. Any distinct pair differs in a
+coordinate. The single-cell revelation query for that coordinate
+has answers separated by at least \(d>2\varepsilon\) for real estimates.
+They cannot use one code. For integer estimates the admissible
+integer outputs lie within integer radius \(\lfloor\varepsilon\rfloor\).
+The same choice of packing then works with its adjusted spacing.
+
+Conversely, store one bin index per weight, using consecutive bins of
+width at most \(d\). Substitute the midpoint of each bin in the
+real-valued case, or a nearest integer midpoint when integer
+estimates are required. Branch budgets are disjoint across cells,
+so \(B<2k\) exposes at most one hidden edge. All finite answers
+are public constants or public constants plus its single weight.
+For the path, such a bridge is used exactly when its removal
+disconnects the fixed terminals. For the MSF every exposed bridge
+is included. In either case the midpoint replacement changes a
+finite answer by at most \(\varepsilon\). The public connectivity
+answers are exact.
+\end{proof}
+
+The bound can change at \(B=2k\). Let \(n=W=2\) and
+\(\varepsilon=1/2\) with real estimates. Both weights can now be
+exposed together. The vectors \((3,3)\) and \((4,4)\) differ by two
+in either numerical answer on that combined query, ruling out
+one code. Two codes suffice. Give \((4,4)\) its own code and group
+the other three vectors, which each add at most one to the
+\((3,3)\) answer on any query. Use the midpoint of the resulting
+scalar range for each query under the shared code.
+
+For general \(B\), put \(r=\min(n,\lfloor B/k\rfloor)\). Let \(T_r(z)\)
+sum the largest \(r\) positive entries, padding with zeros. For either
+numerical interface the maximum absolute difference over permitted queries
+between inputs \(x\) and \(y\) is
+\[
+    D_r(x,y)=\max\bigl(T_r(x-y),T_r(y-x)\bigr).
+\]
+Every finite answer has a public offset plus a sum over some subset
+of at most \(r\) exposed weights. Conversely, any such subset can be
+chosen by the \(k\)-edge revelation query in each selected cell.
+This gives equality. A deterministic real-additive code is thus
+exactly a coloring of the graph joining pairs with
+\(D_r(x,y)>2\varepsilon\). In one direction a code cannot contain
+such a pair. In the other direction each color class has answer
+range of width at most \(2\varepsilon\) for each query, so the
+midpoint of the range gives a common response. The product count
+solves the \(r=1\) instance of this characterization.
+
+\section{Edge identifiers and resource scope}
+
+For an arbitrary failure set, each surviving hidden edge is still
+either dominated or a bridge. Every feasible shortest terminal path
+avoids the dominated edges and traverses precisely the exposed
+bridges whose deletion would disconnect the terminals. This set is
+public. Comparing such paths reduces to comparing their number of
+unit edges, with equal costs settled by a fixed public edge-ID order.
+Hence the canonical terminal path's edge sequence is independent
+of all hidden weights. Likewise the MSF's selected unit edges can
+be chosen first in a fixed public tie order, and every exposed
+bridge is then selected. The set of MSF edge identifiers is
+independent of all weights even when several cells are exposed.
+These zero-bit statements concern the returned identifiers. A
+weight-sorted processing order can encode additional information.
+
+The finite codes price information about weights. They separate
+the storage requirement from the separate cost of decoding the
+radix representation or answering queries on a general graph.
+Fresh failure queries can be chosen adaptively, but no adaptive
+sequence below \(k\) distinguishes the hidden weights because the
+complete per-query table is already weight-independent.
+
+\paragraph{Prior work.}
+Demetrescu et al.\ recover hidden edge weights via failure distances
+while varying destinations \cite[\S8]{demetrescu}. Duan and Ren
+give an exact distance oracle for general graphs under multiple
+edge failures \cite{duan}. Bil\`o et al.\ give an MSF sensitivity
+oracle for changes in edge membership under simultaneous edits
+\cite{bilo}. The present result evaluates exact coding size on
+one public planar family and compares the numerical and identifier
+interfaces.
+
+\paragraph{Verification.}
+The Python replay compares the closed-form graph answers with
+Dijkstra and Kruskal, checks small midpoint packings, verifies
+the cubic caps, and enumerates unrestricted failure sets for the
+identifier property. Lean verifies the untouched-branch and disjoint
+budget lemmas, the two alphabet lower bounds, and the midpoint error
+inequality. The graph decomposition and numerical class count follow
+from the written proofs. See the bilingual README for commands.
+
+\paragraph{AI use.}
+OpenAI Codex agents assisted in deriving the statements, drafting
+this note, and implementing and checking the proof artifacts.
+
+\begin{thebibliography}{9}
+\bibitem{demetrescu} C.~Demetrescu, M.~Thorup, R.~A.~Chowdhury, and
+V.~Ramachandran. Oracles for distances avoiding a failed node or link.
+\emph{SIAM Journal on Computing} 37(5), 1299--1318, 2008.
+\href{https://doi.org/10.1137/S0097539705429847}{DOI}.
+\bibitem{duan} R.~Duan and H.~Ren. Maintaining exact distances under
+multiple edge failures. \emph{Proceedings of STOC}, 2022.
+\href{https://arxiv.org/abs/2111.03360}{arXiv:2111.03360}.
+\bibitem{bilo} D.~Bil\`o, L.~Gual\`a, S.~Leucci, and G.~Proietti.
+Multiple-edge-fault-tolerant approximate shortest-path trees.
+\emph{Proceedings of STACS}, 2016.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2016.18}{DOI}.
+\end{thebibliography}
+\end{document}

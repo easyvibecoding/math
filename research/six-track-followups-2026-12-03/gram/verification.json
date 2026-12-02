@@ -1,0 +1,58 @@
+{
+  "dense_oracle_comparisons": 500,
+  "examples": [
+    {
+      "accuracy": "1/16",
+      "correlations": [
+        "-1/2",
+        "-1/2",
+        "-1/2"
+      ],
+      "grid_lower": "0",
+      "lower": "0",
+      "mesh": 64,
+      "path": [
+        0,
+        164,
+        81
+      ],
+      "upper": "13/674"
+    },
+    {
+      "accuracy": "1/16",
+      "correlations": [
+        "0",
+        "0",
+        "0"
+      ],
+      "grid_lower": "1/2",
+      "lower": "15/32",
+      "mesh": 64,
+      "path": [
+        0,
+        80,
+        36
+      ],
+      "upper": "175/337"
+    },
+    {
+      "accuracy": "1/16",
+      "correlations": [
+        "1",
+        "1/2",
+        "1"
+      ],
+      "grid_lower": "507/5540",
+      "lower": "2671/44320",
+      "mesh": 64,
+      "path": [
+        0,
+        230,
+        13
+      ],
+      "upper": "169/1385"
+    }
+  ],
+  "invalid_certificates_rejected": 4,
+  "seed": 813
+}

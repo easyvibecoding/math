@@ -10,6 +10,8 @@
 
 [同機低負載效能重測](research/benchmark-replay/README.zh-TW.md)
 
+[B–F 軌延伸研究](research/six-track-followups-2026-12-03/README.zh-TW.md)
+
 | 題目 | 成果與驗證 |
 |---|---|
 | [最大度數四的三維正交實現空間](research/degree-four-orthogonal-singularities/README.zh-TW.md) | 24 與 143 頂點的有理交叉奇點。有限、連通、二分的度數四圖已具局部概形普適性，度數三不足。 [論文](research/degree-four-orthogonal-singularities/paper.pdf) · [Lean 4](research/degree-four-orthogonal-singularities/prior-matroid/MatroidNode.lean) |

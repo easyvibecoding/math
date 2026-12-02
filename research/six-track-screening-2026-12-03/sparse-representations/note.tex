@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,pdftitle={Exact Information Costs of Single-Edit Queries},pdfauthor={Chia Chuan Hsu}]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\title{Exact Information Costs of Single-Edit Queries\\[4pt]
+\large Two finite model families for joins and routing}
+\author{Chia Chuan Hsu}
+\date{3 December 2026 \quad\textit{Working note}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We count the exact minimum retained bits for two finite,
+nonadaptive interfaces whose decoder cannot reread the base input.
+For a cutoff equijoin, a single right-side insertion can make the
+locations of a hidden key recoverable although every unedited
+answer is fixed. For a chain of detours with fixed terminals,
+a single closure can expose one unknown edge weight. Both
+counts depend on which edits are public and allowed. These
+information bounds permit slow decoding.
+\end{abstract}
+
+\section{Response equivalence}
+
+Fix a public finite family of base inputs \(X\), a finite set \(T\)
+of allowed update/query pairs, and an exact answer \(F(x,t)\) for
+\(x\in X,\ t\in T\). A call applies its edit independently to the
+base input. The decoder takes a fixed-length \(b\)-bit
+\(E(x)\) and \(t\). All other accessible parameters are public and
+independent of \(x\). Define the response signature
+\(\sigma(x)=(F(x,t))_{t\in T}\). This uses the usual logarithmic
+measure of the number of discrete possibilities \cite{shannon}.
+
+\begin{lemma}
+The minimum \(b\) for a deterministic exact decoder is
+\(\lceil\log_2|\sigma(X)|\rceil\), provided \(X\) is nonempty.
+\end{lemma}
+\begin{proof}
+A shared encoding yields the same response to every \(t\),
+so it forces equal signatures. Thus \(2^b\ge|\sigma(X)|\).
+Conversely, a class index in a public enumeration of
+\(\sigma(X)\) can store and select the correct signature.
+This upper bound places no limit on preprocessing, temporary
+workspace, or query time.
+\end{proof}
+
+\section{One right-side insertion in a cutoff equijoin}
+
+Let the left side have \(n\ge 1\) public time buckets with one hidden
+key \(x_i\in[q]=\{0,\ldots,q-1\}\) in each. The public right relation
+has exactly one row per key and always uses the whole right window.
+A call counts matching pairs with any left interval of whole buckets
+after no edit or one additional right row of a key in a public
+\(H\subseteq[q]\). The inserted row is inside the right window.
+
+\begin{theorem}
+Put \(r=|H|+\mathbf1[H\ne[q]]\). The prefix or full contiguous-window
+interface has \(r^n\) response classes. The interface allowing only the
+whole left window has \(\binom{n+r-1}{r-1}\) classes.
+\end{theorem}
+\begin{proof}
+All unedited answers depend only on the window size. Inserting key \(k\)
+changes the prefix answer for the first \(t\) rows to
+\(t+\sum_{i<t}\mathbf1[x_i=k]\). Consecutive differences recover
+each such indicator. Thus the signature determines each key in \(H\)
+and identifies all noneditable keys at each position with a common
+residual symbol. This projected word also determines every interval
+answer. Every possible projected word occurs. With only the whole
+window, the recoverable data are exactly the counts of the projected
+symbols. All weak compositions of \(n\) over \(r\) bins occur, which
+gives the second formula.
+\end{proof}
+
+A radix-\(r\) code attains the first bit bound without accessing
+the left source. A rank among weak compositions attains the second.
+Prefix counters instead give two-address lookup for the change to one
+window. This special case uses a controlled edit interface similar to the
+single-record insertion identity in the shared-cutoff index \cite{window}.
+Factorized view maintenance addresses general repeated updates under
+its own materialization and time model \cite{fivm}.
+
+\section{One closure between fixed terminals}
+
+Put a direct edge of hidden weight \(w_i\in\{1,\ldots,W\}\) between each
+successive pair of vertices in a chain of \(n\ge1\) edges. Add
+a private two-edge bypass with weights \(1,W\) beside each direct edge.
+A call returns the exact endpoint distance after no edit or closing one
+direct edge of a public set \(H\) with \(h=|H|\). Unreachable is a
+distinguished answer if no route remains.
+
+\begin{theorem}
+The detoured chain has \(W^h\big((n-h)(W-1)+1\big)\) response classes.
+With identical direct-edge weights and permitted closures but no
+bypasses, the chain has \(n(W-1)+1\) response classes.
+\end{theorem}
+\begin{proof}
+Successive triangles meet only at chain vertices. A shortest path
+uses the shortest connection in each triangle. Its baseline length is
+\(S=\sum_i w_i\), and the distance under closure \(i\in H\) is
+\(S-w_i+W+1\). Thus the observations recover every \(w_i\) for \(i\in H\)
+and the sum of the other weights. All \(W^h\) configurations of the
+recovered weights are independent of the latter sum. The sum ranges
+over every integer from \(n-h\) to \((n-h)W\), proving the first count.
+Without bypasses every closure disconnects the endpoints, so the
+signature records only \(S\). Its range gives the second count.
+\end{proof}
+
+A mixed-radix code packs the recovered weights and one bounded remaining
+sum. If all direct edges are editable, the detoured chain requires
+\(\lceil n\log_2 W\rceil\) bits even though the topology, endpoints,
+bypass weights and closure budget are public. For \(n\ge2\) the same
+lower bound holds using only closure queries, since their sum is
+\((n-1)S+n(W+1)\). This workload is a fixed-terminal special case of
+distance sensitivity \cite{oracles} and of the edits in the routing
+study \cite{routes}. Storing the visible weights in individually
+addressable fields and keeping \(S\) buys direct lookup with extra bits.
+Section~8 of \cite{oracles} already uses failure queries to recover
+hidden weight bits with variable destinations. Here both terminals
+are fixed, and the count also tracks partial edit permissions.
+
+\section{Scope and verification}
+
+The Lean source checks the two arithmetic recovery equivalences.
+The graph argument, histograms, and exact class sizes are proved
+above. An independent Python script enumerates individual matching
+pairs for joins and runs Dijkstra on the original graphs. It records
+464,187 pair-count and 38,524 distance comparisons, including partial
+editable sets and the plain-path control. These small finite cases
+check the claimed decoder and the exact response counts.
+
+The local README records the no-reread contract and compares seven
+existing sparse-update studies. The information count here and the
+real-state order of an affine conductance realization are separate
+resource measures. Converting exact scalar measurements or
+real-state coefficients to storage requires a finite encoding or
+a stated accuracy contract.
+
+\paragraph{AI use.}
+OpenAI Codex agents assisted with the proof, Lean code, exact tests,
+and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{shannon}
+C. E. Shannon, A mathematical theory of communication,
+\emph{Bell System Technical Journal}, 27 (1948).
+\href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{DOI}.
+
+\bibitem{window}
+C. C. Hsu, An exact cutoff index for windowed equijoin counts.
+\href{https://doi.org/10.5281/zenodo.24682685}{Archived study}.
+
+\bibitem{fivm}
+A. Kara, M. Nikolic, D. Olteanu, and H. Zhang,
+F-IVM: analytics over relational databases under updates,
+\emph{The VLDB Journal}, 33 (2024).
+\href{https://doi.org/10.1007/s00778-023-00817-w}{DOI}.
+
+\bibitem{oracles}
+C. Demetrescu, M. Thorup, R. A. Chowdhury, and V. Ramachandran,
+Oracles for distances avoiding a failed node or link,
+\emph{SIAM Journal on Computing}, 37 (2008).
+\href{https://www.cs.utexas.edu/~vlr/papers/sicomp08.pdf}{Article}.
+
+\bibitem{routes}
+C. C. Hsu, Exact road routing under sparse closures and tolls.
+\href{https://doi.org/10.5281/zenodo.24682646}{Archived study}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "format": "shared-scalar-two-position-postnorm-v1",
+  "input": ["-1", "1"],
+  "key_scale": ["1", "2"],
+  "residual": ["1/4", "0", "1/16"],
+  "epsilon": "1/16",
+  "target_margin": "1/20",
+  "additive_coordinate_radius": "1/1000",
+  "series_degree": 8,
+  "independent_box": {
+    "first_input": "-1",
+    "second_input": "1",
+    "key_scale": "2",
+    "competitor": 1
+  },
+  "sparse_edit": {
+    "input": "-7/8",
+    "key_scale": "0",
+    "competitor": 2
+  }
+}

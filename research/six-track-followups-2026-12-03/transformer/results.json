@@ -1,0 +1,17 @@
+{
+  "decoupled_gap_upper": "-2477017604382894788990253511/112361889482071841701401571680",
+  "decoupled_interval": "inconclusive",
+  "genuine_flip": true,
+  "losing_edit_at_endpoint": "11/50",
+  "normalization_epsilon_both_layers": "1/16",
+  "safe_edit": "1/5",
+  "sharp_threshold_endpoint": {
+    "key_scale": 2,
+    "t": 1
+  },
+  "strict_margin_both_competitors": "1/78",
+  "threshold_rational_bracket": [
+    "5267/25000",
+    "21069/100000"
+  ]
+}

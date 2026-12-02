@@ -10,6 +10,8 @@ A workspace for ongoing mathematics research. Each topic has a directory with a 
 
 [Low-load benchmark replay](research/benchmark-replay/README.md)
 
+[Research follow-ups B–F](research/six-track-followups-2026-12-03/README.md)
+
 | Topic | Results and verification |
 |---|---|
 | [Degree four and real orthogonal realization spaces](research/degree-four-orthogonal-singularities/README.md) | Explicit rational nodes on 24 and 143 vertices. Finite connected bipartite graphs of maximum degree four realize pointed scheme germs up to a smooth factor, with a subcubic obstruction. [Paper](research/degree-four-orthogonal-singularities/paper.pdf) · [Lean 4](research/degree-four-orthogonal-singularities/prior-matroid/MatroidNode.lean) |

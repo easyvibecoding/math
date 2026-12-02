@@ -1,0 +1,18 @@
+{
+  "additive_coordinate_radius": "1/1000",
+  "box_spurious_numerator_upper": "-286635813/792182564",
+  "centered_gap_numerator_lower": [
+    "1/12",
+    "1/48"
+  ],
+  "edited_numerator_upper": "-96092886035/5255299560304",
+  "separate_heads": "inconclusive",
+  "squared_denominator_upper": "841/6912",
+  "strict_margin_both_competitors": "1/20",
+  "tampered_records_rejected": 6,
+  "with_additive_gap_numerator_lower": [
+    "61/750",
+    "113/6000"
+  ],
+  "with_additive_squared_denominator_upper": "13175233/108000000"
+}

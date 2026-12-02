@@ -1,0 +1,174 @@
+{
+  "active_counts_of_best_witness": [
+    24,
+    24,
+    24
+  ],
+  "completion_candidates": 108,
+  "core_contexts": 22,
+  "core_rays": 57,
+  "core_two_valued_states": 102036672,
+  "cost_patterns_not_pruned_initially": 52,
+  "fixed_axis_boundary_states": 64,
+  "full_menu_contexts": 130,
+  "full_menu_rays": 165,
+  "known_lineage_completed_contexts": 50,
+  "known_lineage_completed_rays": 69,
+  "known_lineage_core_contexts": 14,
+  "known_lineage_core_rays": 33,
+  "known_lineage_core_two_valued_states": 15552,
+  "max_excluded_active_budget": 23,
+  "min_positive_squared_overlap_on_93_ray_witness": "1/36",
+  "minimizing_family_contexts": 58,
+  "minimizing_family_rays": 93,
+  "minimum_completions": 36,
+  "model": "keep all unit-coordinate core rays, add rays only from one orthogonal-pair completion",
+  "projector_norm_error_below_this_recovers_orthogonality_graph": "1/144",
+  "search_nodes": 90766408,
+  "upper_bound_completion_pairs": [
+    [
+      2,
+      19
+    ],
+    [
+      2,
+      37
+    ],
+    [
+      3,
+      28
+    ],
+    [
+      3,
+      46
+    ],
+    [
+      4,
+      34
+    ],
+    [
+      4,
+      52
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      5,
+      40
+    ],
+    [
+      6,
+      25
+    ],
+    [
+      6,
+      49
+    ],
+    [
+      7,
+      31
+    ],
+    [
+      7,
+      55
+    ],
+    [
+      9,
+      19
+    ],
+    [
+      9,
+      40
+    ],
+    [
+      10,
+      34
+    ],
+    [
+      10,
+      55
+    ],
+    [
+      11,
+      28
+    ],
+    [
+      11,
+      49
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      12,
+      37
+    ],
+    [
+      13,
+      31
+    ],
+    [
+      13,
+      52
+    ],
+    [
+      14,
+      25
+    ],
+    [
+      14,
+      46
+    ],
+    [
+      15,
+      37
+    ],
+    [
+      15,
+      40
+    ],
+    [
+      16,
+      36
+    ],
+    [
+      19,
+      36
+    ],
+    [
+      22,
+      46
+    ],
+    [
+      22,
+      49
+    ],
+    [
+      25,
+      43
+    ],
+    [
+      28,
+      43
+    ],
+    [
+      29,
+      52
+    ],
+    [
+      29,
+      55
+    ],
+    [
+      31,
+      50
+    ],
+    [
+      34,
+      50
+    ]
+  ]
+}

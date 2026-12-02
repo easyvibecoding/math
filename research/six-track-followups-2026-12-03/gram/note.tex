@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdftitle={Certified Additive Approximation for Rank-Two Gram Cycles},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Certified Additive Approximation\\for Rank-Two Gram Cycles}
+\author{Chia Chuan Hsu}
+\date{3 December 2026 \quad\textit{Working note}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a cycle with rational edge correlations and unit diagonal, we bound
+the minimum maximum entry change that permits a positive semidefinite
+completion of rank at most two. For additive accuracy \(\varepsilon\)
+the algorithm returns an interval of width at most \(\varepsilon\)
+and a rational planar Gram witness at its upper endpoint. It uses
+\(O((n/\varepsilon)\log^2(2+1/\varepsilon))\) rational comparisons.
+There is also an exact formula for the distance in angular
+\(\ell_p\) metrics. The algorithm applies without a Gaussian phase
+catalogue and gives a polynomial-time promised-gap decision for
+inverse-polynomial gaps.
+\end{abstract}
+
+\section{Model and angular distance}
+
+Write \(c=(c_1,\ldots,c_n)\in[-1,1]^n\) for the specified entries of
+a simple cycle on \(n\ge3\) vertices. Let \(\mathcal R_n\) be the set of
+edge tuples admitting a real positive semidefinite completion of rank
+at most two with diagonal entries one. Equivalently,
+\(c'\in\mathcal R_n\) exactly when unit vectors \(u_1,\ldots,u_n\)
+in \(\mathbb R^2\) satisfy \(c'_j=u_j^\top u_{j+1}\), with
+\(u_{n+1}=u_1\). The set is compact.
+For \(\theta_j=\arccos c_j\) and \(1\le p\le\infty\), define
+\[
+ D_{p,\theta}(c)=\min_{c'\in\mathcal R_n}
+       \|\arccos(c')-\theta\|_p,\qquad
+ D(c)=\min_{c'\in\mathcal R_n}\|c'-c\|_\infty.
+\]
+The signed closure criterion of Eisenberg-Nagy, Laurent and
+Varvitsiotis gives \(\mathcal R_n\) in angular coordinates.
+Laurent, Mascarin and Telen express the same locus using the
+cycle polynomial and Lissajous varieties.
+[\href{https://arxiv.org/pdf/1203.6602}{Signed cycle criterion, Lemmas 2.1 and 3.2}]
+\enspace[\href{https://arxiv.org/html/2605.02484v1}{Lissajous description, Remark 2.7}]
+
+\begin{theorem}[Angular distance]
+Define \(\rho=\min_{\sigma\in\{-1,1\}^n}
+\operatorname{dist}(\sum_j\sigma_j\theta_j,2\pi\mathbb Z)\).
+Then \(D_{p,\theta}(c)=\rho/n^{1-1/p}\), with \(1/\infty=0\).
+In particular,
+\[
+ 1-\cos(\rho/n)\ \le\ D(c)\ \le\ 2\sin(\rho/(2n)).
+\]
+\end{theorem}
+
+\begin{proof}
+For any feasible edge tuple \(c'\), choose signs \(\sigma_j\) for
+which \(\sum_j\sigma_j\arccos(c'_j)\) is a multiple of \(2\pi\).
+By H\"older's inequality,
+\(\rho\le\sum_j|\theta_j-\arccos(c'_j)|
+\le n^{1-1/p}\|\theta-\arccos(c')\|_p\).
+For the upper bound, take an optimizing signing and write
+\(r=\sum_j\sigma_j\theta_j-2\pi k\) for its closest winding
+residual. Put \(b_j=\sigma_j\theta_j-r/n\).
+These signed angles sum to \(2\pi k\) and realize
+\(c'_j=\cos b_j\) by successive rotations. The map
+\(\arccos(\cos x)=\operatorname{dist}(x,2\pi\mathbb Z)\) is
+1-Lipschitz on \(\mathbb R\). Hence each angular deviation is at
+most \(|r|/n=\rho/n\), giving the formula.
+For two angles in \([0,\pi]\) separated by \(s\), their cosine
+difference in absolute value lies between \(1-\cos s\) and
+\(2\sin(s/2)\) by the product-to-sum identity. Apply that
+inequality to the largest angular deviation and to the
+achieving construction respectively.
+\end{proof}
+
+\section{Finite rational mesh}
+
+For an integer \(m\ge1\) use the \(4m\) points obtained by rotating
+\[
+ h(j/m)=
+ \left(\frac{1-(j/m)^2}{1+(j/m)^2},
+       \frac{2j/m}{1+(j/m)^2}\right),
+ \qquad 0\le j<m
+\]
+by each of the four rotations through multiples of \(\pi/2\).
+The points occur in this order around the circle. The last endpoint of
+one quadrant is the first point in the next quadrant. The identity
+\[
+ \|h(s)-h(t)\|^2=
+ \frac{4(s-t)^2}{(1+s^2)(1+t^2)}
+\]
+and coverage of the first quadrant by \(0\le t\le1\) give a chord
+net of radius \(1/m\). A common rotation normalizes the first vector to
+\((1,0)\), with no change in the edge correlations. Choose a nearest
+mesh point for each other vector. If \(u,v\) become \(u',v'\), then
+\[
+ |u^\top v-u'^\top v'|
+ \le \|u\|\,\|v-v'\|+\|u-u'\|\,\|v'\|
+ \le 2/m.
+\]
+Thus if \(D_m(c)\) is the optimum restricted to the mesh with the
+first vector pinned, then \(D(c)\le D_m(c)\le D(c)+2/m\).
+
+\paragraph{Exact feasibility.}
+For threshold \(T\ge0\), propagate the reachable mesh points from the
+pinned first vertex. Toward a mesh point \(v\), a predecessor \(u\)
+must be reachable and have \(u^\top v\in[c_j-T,c_j+T]\).
+Starting at \(v\) and walking in either direction to its antipode,
+these dot products decrease. The antipode is exactly halfway around
+the enumerated list. Two binary searches on each semicircle find its
+inclusive interval of legal predecessors. A next-reachable lookup
+table on the doubled list tests any such interval in constant time.
+The closing edge is checked against the pinned first vector.
+It takes \(O(nm\log(2m))\) rational comparisons. Recording predecessors
+recovers a rational witness in \(O(nm)\) discrete storage.
+
+\begin{theorem}[Certified entrywise additive approximation]
+For rational \(c_j\in[-1,1]\) and rational \(0<\varepsilon\le2\),
+one can compute rational \(L,U\) with \(L\le D(c)\le U\) and
+\(U-L\le\varepsilon\), plus rational unit coordinates attaining
+entry error \(U\). The number of comparisons is
+\(O((n/\varepsilon)\log^2(2+1/\varepsilon))\) and their operands
+have polynomial bit lengths.
+\end{theorem}
+
+\begin{proof}
+Take \(m=\lceil 4/\varepsilon\rceil\) and bisect the mesh optimum
+between zero and the actual error of the constant horizontal witness,
+which is at most two. On a feasible threshold the algorithm uses
+the new witness's actual error as its upper endpoint. This can
+only shrink the remaining interval faster than ordinary bisection.
+On an infeasible threshold it stores that threshold as a mesh lower
+bound \(\ell\). Stop when \(U-\ell\le\varepsilon/2\).
+The choice \(L=\max(0,\ell-2/m)\) gives the desired continuous bracket.
+The coordinates of the mesh points use \(O(\log m)\) bits.
+An accepted upper endpoint is a difference of an input correlation
+and a mesh dot product. Infeasible midpoints average previous
+endpoints over \(O(\log(2+1/\varepsilon))\) steps, giving
+polynomial-size rational operands and exact integer comparisons.
+\end{proof}
+
+For the promise \(D(c)\le a\) or \(D(c)\ge a+\delta\), use
+\(\varepsilon<\delta\) and compare the upper endpoint to \(a+\delta\).
+The running time is polynomial for fixed or inverse-polynomial
+\(\delta\). Exact cyclic feasibility has known hardness and
+arbitrarily small positive gaps are possible in the related explicit
+arithmetic family. The result concerns additive error on the
+specified entries and treats the diagonal constraint exactly.
+[\href{https://doi.org/10.5281/zenodo.24682208}{Explicit rational cycle reduction}]
+
+\section{Replay}
+
+The finite test compares 500 threshold decisions with an independent
+dense transition oracle and rejects four invalid certificates.
+The certificate exposes the rejected mesh threshold and a planar
+witness so one can independently replay the lower and upper bounds.
+The Lean lemmas check unit length, the squared chord bound, and the
+Gram entry perturbation bound. The angular formula, binary-search
+invariant, and bit-time bound are proved above.
+
+\paragraph{AI use.}
+OpenAI Codex assisted with formulation, implementation, verification,
+and drafting.
+\end{document}

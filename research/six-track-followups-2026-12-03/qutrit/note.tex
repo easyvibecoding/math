@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdftitle={Exact Context Minimum in the 165-Ray Qutrit Menu},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact Context Minimum in the 165-Ray Qutrit Menu\\[4pt]
+\large Classification of the 50-context subcollections}
+\author{Chia Chuan Hsu}
+\date{3 December 2026 \quad\textit{Working note}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify the smallest uncolorable subcollections of the 130 complete
+qutrit contexts in the known 165-ray inventory. The minimum context
+count is 50 and the minimum number of used rays is 69. The same three
+labeled subcollections attain both values. These are the previously
+published lineages. The certificate allows arbitrary core
+deletions. It combines a new lower bound of 14 on the core contexts
+with the lower bound of 36 on private completion contexts.
+\end{abstract}
+
+\section{Fixed geometry and constraints}
+
+Every ray has a shared Boolean value, and every retained complete
+orthogonal basis must contain precisely one ray of value one.
+Let \(\omega\) be a primitive third root of unity. As in the preceding
+Eisenstein replay, form all 57 projective rays represented by
+vectors over \(\{0,\pm1,\pm\omega,\pm\omega^2\}\).
+Add the common perpendicular of every orthogonal core pair that
+does not already complete a basis, obtaining 108 further rays.
+Exact arithmetic reconstructs the 165-ray, 130-context menu of
+Navara and Svozil's Tables II and III \cite{navara}.
+The core contexts are the coordinate basis, nine coordinate-plane
+bases, and twelve disjoint bases of fully supported rays. Each new
+ray occurs in just its own completion context, with a two-coordinate
+ray and a full-support ray.
+
+Navara and Svozil give three 69-ray uncolorable 50-context lineages.
+Their first version describes the nucleus as minimal. Our certificate
+tests every labeled subcollection of their full menu for the stated
+size bound and equality classification. Pavi\v{c}i\'c and Megill's
+earlier Table I lists three 69--50 minima in their 169-ray, 120-context
+master \cite{pavicic}. These are distinct finite menus.
+
+\begin{theorem}
+Every uncolorable subcollection of the specified 130 complete
+contexts contains at least 50 contexts and uses at least 69 rays.
+At equality for either bound it consists of
+the coordinate basis, all nine coordinate-plane bases, one of the
+three phase classes of four full-support bases, and the 36 private
+completion contexts touching those four bases.
+\end{theorem}
+
+\begin{proof}
+A selected private triple exists exactly when its two core endpoint
+values are not both one. The third value is determined by the first
+two. Without the coordinate basis, set all axes one, all
+two-coordinate rays zero, and choose one ray in every retained
+full-support basis. This extends to all selected triples.
+
+To bound core contexts, restore all private contexts and fix which
+axis is one. In each retained plane basis at either other axis,
+choose one of its two rays. Plane rays at the true axis, and the rays
+in every omitted plane basis, may be set to zero. Full-support rays
+in omitted full-support bases may also be set to zero. These choices
+can only relax at-most-one constraints. A full-support ray is
+available exactly when none of its incident two-coordinate endpoints
+is one. The fully supported bases are disjoint, so choices extend if
+and only if each retained full-support basis has an available ray.
+
+The exact checker computes, for each of the \(2^9\) choices of plane
+bases and each axis, a 64-bit mask for the blocked states of each
+full-support basis. The six nominal binary choices at the other two
+axes give the 64 positions. An omitted plane basis suppresses its
+values and creates redundant positions. A contradiction requires the
+union of the selected basis masks to cover all 64 positions for each
+of the three axes. Subset enumeration gives the following frontier.
+
+\begin{center}
+\begin{tabular}{r|rr}
+\toprule
+Plane bases retained & Feasible plane selections & Least full-support bases\\
+\midrule
+\(0\)--\(6\) & \(0\) & --\\
+\(7\) & \(9\) & \(12\)\\
+\(8\) & \(9\) & \(8\)\\
+\(9\) & \(1\) & \(4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus the least possible core count is \(1+9+4=14\). The three
+support quadruples at equality are exactly the three phase classes.
+
+To bound private contexts, restore all core contexts instead. The
+earlier exact boundary-state enumeration rules out covering all
+states with at most 23 live private contexts when one coordinate axis
+is true. The verifier replays that bound and checks the coordinate
+cycle symmetry and the two-axis incidence of every completion.
+There must therefore be at least \(3\cdot 24/2=36\) private contexts.
+
+Equality at \(14+36=50\) saturates both costs. Private contexts
+attached to omitted fully supported bases can be discarded without
+making an uncolorable subset colorable. Any assignment after that
+discarding can set the omitted full-support rays to zero and then
+extend to all those private triples. Consequently, the 36 retained
+private contexts at equality must all touch the twelve retained
+fully supported rays. There are exactly \(3\cdot12=36\) such contexts.
+The independent exactly-one verifier confirms that the three
+resulting subcollections are uncolorable, and that every one-context
+deletion is colorable.
+
+Finally, if \(p\) plane bases, \(f\) full-support bases, and \(d\)
+private contexts are retained, they and the coordinate basis use at
+least \(3+2p+3f+d\) different rays. The frontier and \(d\ge36\)
+give ray lower bounds \(89,79,69\) for \(p=7,8,9\) respectively.
+Equality at 69 forces \(p=9,f=4,d=36\), which is the 50-context case.
+\end{proof}
+
+\paragraph{Verification scope.}
+\texttt{check.py} recomputes both numerical bounds, all minimizing
+triples, and the 150 deletion checks using the earlier repository
+inventory verifier. \texttt{ContextBudget.lean} checks private-ray
+elimination, the per-axis count implication, and the context and
+ray budget implications.
+This concerns complete-context valuations within a fixed coordinate
+menu. Experimental robustness and minimality in larger menus require
+separate analyses.
+
+\paragraph{AI use.}
+OpenAI Codex assisted with the derivation, implementation, verification,
+and drafting of this working note.
+
+\begin{thebibliography}{9}
+\bibitem{navara}
+M.~Navara and K.~Svozil, \emph{Construction of Kochen--Specker Sets from
+Mutually Unbiased Bases}, Int.\ J.\ Theor.\ Phys.\ 65, 322 (2026).
+\href{https://doi.org/10.1007/s10773-026-06472-5}{DOI}
+\enspace\href{https://arxiv.org/html/2509.08636v3}{arXiv v3}.
+\bibitem{pavicic}
+M.~Pavi\v{c}i\'c and N.~D.~Megill, \emph{Automated Generation of
+Arbitrarily Many Kochen--Specker and Other Contextual Sets in Odd
+Dimensional Hilbert Spaces}, Phys.\ Rev.\ A 106, L060203 (2022).
+\href{https://doi.org/10.1103/PhysRevA.106.L060203}{DOI}
+\enspace\href{https://arxiv.org/html/2202.08197v4}{arXiv v4}.
+\end{thebibliography}
+\end{document}

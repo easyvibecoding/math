@@ -1,0 +1,188 @@
+{
+  "all_budget_pairwise_metric_comparisons": 432,
+  "approximate_packing": [
+    {
+      "codes": 25,
+      "epsilon": "0"
+    },
+    {
+      "codes": 9,
+      "epsilon": "1/2"
+    },
+    {
+      "codes": 4,
+      "epsilon": "1"
+    },
+    {
+      "codes": 4,
+      "epsilon": "3/2"
+    },
+    {
+      "codes": 1,
+      "epsilon": "2"
+    },
+    {
+      "codes": 1,
+      "epsilon": "7/3"
+    }
+  ],
+  "cubic_caps": {
+    "all_degrees_three": true,
+    "cases_checked": 3159,
+    "k_classes": 9
+  },
+  "format": "all-edges-failure-depth-v1",
+  "graph_cases": [
+    {
+      "W": 1,
+      "cases_checked": 17,
+      "cells": 1,
+      "k": 2,
+      "k_classes": 1,
+      "max_degree": 3
+    },
+    {
+      "W": 2,
+      "cases_checked": 34,
+      "cells": 1,
+      "k": 2,
+      "k_classes": 2,
+      "max_degree": 3
+    },
+    {
+      "W": 3,
+      "cases_checked": 51,
+      "cells": 1,
+      "k": 2,
+      "k_classes": 3,
+      "max_degree": 3
+    },
+    {
+      "W": 1,
+      "cases_checked": 65,
+      "cells": 1,
+      "k": 3,
+      "k_classes": 1,
+      "max_degree": 4
+    },
+    {
+      "W": 2,
+      "cases_checked": 130,
+      "cells": 1,
+      "k": 3,
+      "k_classes": 2,
+      "max_degree": 4
+    },
+    {
+      "W": 3,
+      "cases_checked": 195,
+      "cells": 1,
+      "k": 3,
+      "k_classes": 3,
+      "max_degree": 4
+    },
+    {
+      "W": 1,
+      "cases_checked": 69,
+      "cells": 2,
+      "k": 2,
+      "k_classes": 1,
+      "max_degree": 3
+    },
+    {
+      "W": 2,
+      "cases_checked": 276,
+      "cells": 2,
+      "k": 2,
+      "k_classes": 4,
+      "max_degree": 3
+    },
+    {
+      "W": 3,
+      "cases_checked": 621,
+      "cells": 2,
+      "k": 2,
+      "k_classes": 9,
+      "max_degree": 3
+    },
+    {
+      "W": 1,
+      "cases_checked": 578,
+      "cells": 2,
+      "k": 3,
+      "k_classes": 1,
+      "max_degree": 4
+    },
+    {
+      "W": 2,
+      "cases_checked": 2312,
+      "cells": 2,
+      "k": 3,
+      "k_classes": 4,
+      "max_degree": 4
+    },
+    {
+      "W": 3,
+      "cases_checked": 5202,
+      "cells": 2,
+      "k": 3,
+      "k_classes": 9,
+      "max_degree": 4
+    },
+    {
+      "W": 1,
+      "cases_checked": 157,
+      "cells": 3,
+      "k": 2,
+      "k_classes": 1,
+      "max_degree": 3
+    },
+    {
+      "W": 2,
+      "cases_checked": 1256,
+      "cells": 3,
+      "k": 2,
+      "k_classes": 8,
+      "max_degree": 3
+    },
+    {
+      "W": 3,
+      "cases_checked": 4239,
+      "cells": 3,
+      "k": 2,
+      "k_classes": 27,
+      "max_degree": 3
+    },
+    {
+      "W": 1,
+      "cases_checked": 2051,
+      "cells": 3,
+      "k": 3,
+      "k_classes": 1,
+      "max_degree": 4
+    },
+    {
+      "W": 2,
+      "cases_checked": 16408,
+      "cells": 3,
+      "k": 3,
+      "k_classes": 8,
+      "max_degree": 4
+    },
+    {
+      "W": 3,
+      "cases_checked": 55377,
+      "cells": 3,
+      "k": 3,
+      "k_classes": 27,
+      "max_degree": 4
+    }
+  ],
+  "shortest_path_and_forest_comparisons": 89038,
+  "two_active_cell_limit": {
+    "epsilon": "1/2",
+    "one_active_cell_codes": 1,
+    "two_active_cells_codes": 2
+  },
+  "unrestricted_edge_identifier_comparisons": 18432
+}

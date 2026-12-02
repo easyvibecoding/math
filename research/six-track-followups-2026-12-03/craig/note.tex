@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks,pdftitle={A Common Complex Coupling Radius for Craig Scale Derivatives},
+pdfauthor={Chia Chuan Hsu}]{hyperref}
+\title{A Common Complex Coupling Radius for Craig Scale Derivatives}
+\author{Chia Chuan Hsu}
+\date{3 December 2026 \quad\textit{Working note}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a centered chiral-density interaction in a fixed-original-torus
+Craig comparison, we extend the conditional continuous scale bound to
+every fixed coupling-profile derivative. Absorbing only the real
+quadratic center leaves a separate quadratic insertion when the coupling
+is varied in a complex direction. The two earlier mixed-tree profiles
+leave common coupling-shift radii \(10^{-16}\) and \(10^{-15}\).
+Color cancellation extends to these disks through holomorphic identity,
+and a normal-family argument supplies the real ground-state limit.
+The scale powers remain unchanged. A lacunary sine example shows why
+real-axis scale estimates and shrinking complex disks alone do not
+allow differentiation.
+\end{abstract}
+
+\section{Setting and result}
+Use the previously specified matched interaction \(V=\sum_{n,x}\lambda_{n,x}W_x\)
+at its ordinary levels and the fine/copied convex interpolation at each
+comparison. Here
+\[
+W_x=(2N_{x,+}/D-1)(2N_{x,-}/D-1), \qquad D=30.
+\]
+The sum notation denotes the profile across levels. Each Hamiltonian
+uses only the appropriate level or pair of adjacent levels. The
+choice of free Hamiltonian sign fills Craig's positive Wilson subspace.
+Work at a fixed original torus and in the same admissible interior as
+the continuous scale argument, including its radial reconstructions,
+margin for the identity-link reference, and color cancellation. The
+real comparison lower gap before absorption is \(9/40\). The
+finite-volume bounds used here retain the marked pointwise covariance,
+the active-slot and full-orbital row bounds, the determinant estimate,
+and the pairwise patch comparison from the earlier proof. These are
+the premises for the conditional extension.
+
+Let \(\lambda^0\) be a real profile bounded by the cap in
+Table~\ref{tab:rows}, and let \(a^1,\ldots,a^d\) be any finite list of
+fixed real directions with \(\norm{a^j}_\infty\le1\).
+The profiles and directions are independent of the link variables.
+Define \(\lambda(z)=\lambda^0+\sum_j z_j a^j\) and
+\(h_n=3^{-n}\), \(L_n=1+\log(1/h_n)\). For fixed bounded
+original-link test variations, the real ground-state mixed
+comparison coefficient \(B_n\) and the sampled gauge curvature
+coefficient \(F_n\) admit holomorphic extensions to
+\(\sum_j|z_j|<r\), with \(r\) independent of \(n\) and \(d\).
+The bounds on this set are
+\[
+ |B_n(z)|\le C_B h_n^4L_n^8,\qquad
+ |F_n(z)|\le C_F h_n^2L_n^7 .
+\tag{1}\label{eq:scales}
+\]
+The constants may depend on the fixed original torus, background
+bounds, test variations, and chosen profile row.
+
+In one coupling direction, the order-\(k\) derivative of either
+coefficient at the center is bounded by \(k!r^{-k}\) times its envelope
+in \eqref{eq:scales}. For a mixed derivative of total order \(k>0\),
+take one radius \(r\alpha_j/k\) for each nonzero entry \(\alpha_j\) of
+the multi-index. This gives multiplier
+\(\alpha!\,(k/r)^k/\prod_{j:\alpha_j>0}\alpha_j^{\alpha_j}\).
+The estimates use radii slightly smaller than the displayed values
+and then take their limit. The sum of mixed comparison coefficients is
+locally holomorphic, its derivatives can be summed termwise, and the
+curvature coefficients tend to zero in each of these coupling derivatives.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Decay rates \(m=\rho\)&Real profile cap&Radius \(r\)&Total tree ratio bound\\
+\midrule
+\(1/200\)&\(3.55\cdot10^{-7}\)&\(10^{-16}\)&\(0.9990735752783565\)\\
+\(1/1000\)&\(5\cdot10^{-7}\)&\(10^{-15}\)&\(0.999837001982394\)\\
+\bottomrule
+\end{tabular}
+\caption{Conditional common coupling-shift radii.}
+\label{tab:rows}
+\end{table}
+
+\section{Proof of the common tube}
+In the Hermitian reference absorb the quadratic coefficient of
+\(\lambda^0W_x\) only. At physical \(U\) this leaves the reference
+gap above \(2249/10000\). The paired hopping tilt is unchanged
+because the term is parent-onsite. At the identity-link patch center
+it is also color identity. The remaining quartic coefficient is
+proportional to \(\lambda(z)\). The quadratic displacement is
+\((\lambda(z)-\lambda^0)(-2/D)(N_{x,+}+N_{x,-})\). With a prescribed
+fine incoming slot the row or column sum of the density matrix is
+one. The copied matrix has entries \(1/81\) in its 81-child block and
+also has row and column sum one. The convex interpolation and the
+zero diameter of these parent-onsite terms therefore give weighted
+quadratic incoming norm at most \((2/D)r\).
+
+The mixed-tree bound follows by summing the Prüfer words for a tree
+with \(p\) internal vertices and two marked external roots. If the
+roots have \(k_A,k_B\) slots and internal vertex \(i\) has \(b_i\)
+slots remaining after its incoming slot, summing the falling factorial
+assignments and dividing by \(p!\) gives
+\[
+k_Ak_B[X^p](1+X)^{k_A+k_B-2+\sum_i b_i}.
+\]
+Bound the coefficient at \(X=1/2\) to pay
+\(2(3/2)^{b_i}\) per internal vertex. This is \(27/4\) for a quartic
+vertex and \(3\) for a quadratic vertex. If \(\alpha_4,\alpha_2\) are
+the active and full-orbital row bounds, \(q_{\mathrm{patch}}\) is the
+radial deformation budget, and \(\lambda_*\) the real cap, the combined
+ratio is bounded by
+\[
+  243\alpha_4(\lambda_*+r)+(\alpha_2/5)r+q_{\mathrm{patch}} .
+\]
+The factor 243 includes the normalization \(4\) and the copy cost 9.
+The first row uses \((\alpha_4,\alpha_2,q_{\mathrm{patch}})
+=(11455,45400000000000,1/100)\) and the second uses
+\((8158,18200000000000,1/200)\). Both ratios are strictly below
+one. The strict inequalities leave slack beyond the chosen radius.
+All complex displacements enter the numerator as interaction
+vertices, so the determinant bound still uses a Hermitian reference.
+Their absolute coefficient bounds leave the weighted path estimates
+and the polynomial factors in the marked two-point comparison
+unchanged. The tree expansion thus gives the finite-temperature
+two-point integrals and their patch discrepancy on the coupling tube,
+uniformly for positive inverse temperature.
+For local current insertions \(A,B\), use the analytically continued
+connected traces in the finite-temperature proxy
+\[
+\mathcal F_\beta(A,B)
+=i\int_0^{\beta/2} t\big(
+       \langle A(t);B\rangle_\beta-\langle B(t);A\rangle_\beta
+                      \big)\,dt .
+\]
+This is the antisymmetrized form of the inherited proxy. Its
+\(s\)-current includes the derivative of the full convex fine/copied
+interaction, including its unabsorbed quadratic displacement.
+These extra external coefficients are bounded on the tube and
+use color-identity bilinears.
+
+The checked row bounds use \(g=2249/10000\),
+\(\delta(\kappa)=4(\kappa+\kappa^2/[2(1-\kappa/3)])\), and
+\(v_j=\kappa_j-m\). The prior integrated covariance estimates and
+\(\coth(v)\le v^{-1}+v\) give sufficient rational bounds
+\[
+\alpha_4^2\ge
+\frac{27g(v_4^{-1}+v_4)^4}{120(g-\rho-\delta(\kappa_4))^3},
+\qquad
+\alpha_2\ge
+\frac{9720}{g-\rho-2\delta(\kappa_2)}
+\left(\frac{2+v_2}{v_2}\right)^4.
+\]
+The tilt pairs are \((41/1250,227/10000)\) and
+\((317/10000,111/5000)\). The replay checks all denominators
+and these two row inequalities.
+
+For fine levels take \(R=\lceil A\log(1/h_n)\rceil\) for a sufficiently
+large fixed \(A\). In the separate patch parameter
+\(u\), the same bounds hold out to \(S_n=c_0/[h_n^2(R+1)]\) with the
+prior patch budget. For real couplings the existing color trace
+argument cancels Taylor coefficients of the mixed response up
+through degree three in \(u\), and of the gauge curvature through
+degree two. Each coefficient is holomorphic in \(z\). The identity
+theorem, applied one coordinate at a time near the real center,
+extends these zero coefficients to the full coupling tube.
+Cauchy's bound at \(u=1\) gives \(O(S_n^{-4})\) and \(O(S_n^{-3})\).
+
+For the patch-versus-physical comparison at \(u=1\), re-expand
+using the real Hermitian patched one-particle operator with only
+the \(\lambda^0\) quadratic center absorbed. Its gap for sufficiently
+large levels follows from the identity-link margin and the
+\(O(h_n^2(R+1))\) perturbation in the radial patch. The physical and
+patched Hermitian references then have the same complex onsite
+vertices, including the displacement, so the earlier exponential
+covariance comparison applies with the same absolute bounds.
+The real-patch expansion and the identity-reference patch expansion
+at \(u=1\) represent the same finite-temperature proxy for real \(z\)
+near zero. Holomorphic uniqueness makes them agree on the tube.
+The connected estimate for partners beyond \(R/8\) gives an
+exponentially small tail per anchor. The same exponential absorbs
+the polynomial factors in the patch comparison by the choice of
+\(A\). The \(O(h_n^{-4})\) anchors and \(O(R^4)\) nearby partners
+now give \eqref{eq:scales} for the finite-temperature coefficients.
+The finitely many earlier levels are absorbed into \(C_B,C_F\).
+
+For each fixed level and real \(z\) near the center the uniform
+real gap argument still applies. Indeed one may absorb all of its
+real quadratic term for this purpose. The gap margin survives the
+shift \(r\), and the strictly subcritical quartic ratio holds along
+the real scaling path. The zero-temperature limit is the real
+Berry coefficient as in the earlier spectral argument. On the
+complex tube, the bounded finite-temperature family is normal.
+Every subsequential limit agrees with that real coefficient on an
+open set of the real slice. The identity theorem fixes it uniquely.
+This gives the required holomorphic extensions and retains the
+bounds. This argument uses no identification of a complex
+many-body ground state.
+
+\section{Shrinking-disk obstruction}
+Take
+\[
+ f_n(z)=9^{-n}\sin(27^n z), \qquad x_n=27^{-n}, \quad n\ge 1.
+\]
+Each term is entire and \(|f_n(x)|\le9^{-n}\) on the real axis.
+On the centered complex disk of radius \(27^{-n}\) its norm is
+at most \(e9^{-n}\). Write \(f=\sum_{n\ge1}f_n\). At \(x_n\)
+all lower-frequency terms are nonnegative, the \(n\)-th
+term is at least \((5/6)9^{-n}\), and the absolute sum of
+higher-frequency terms is at most \(9^{-n}/8\). Thus
+\[
+ \frac{f(x_n)-f(0)}{x_n}\ge\frac{17}{24}3^n.
+\]
+The uniformly convergent real sum is not differentiable at zero.
+More generally, if \(h_n^pL_n^\ell\) is a complex-disk envelope
+at each real center with radius at least \(c h_n^a L_n^{-b}\),
+Cauchy's estimate yields the derivative envelope
+\(O(h_n^{p-ak}L_n^{\ell+bk})\) and gives summability when
+\(p>ak\). A common positive radius is enough for every fixed order.
+
+\section{Scope and replay}
+Craig proves all-order locality estimates for the free projector
+current and original-link derivatives in Proposition 7.1 and
+Appendix C.5. The present result concerns coupling-profile derivatives
+of the auxiliary interacting response on a fixed original torus.
+Original-link derivative bounds for this interacting refinement, full
+volume-uniform locality norms, and identification of a physical
+interacting measure require further arguments.
+
+The Lean file \texttt{CouplingTube.lean} verifies the circle estimate,
+summability of each fixed derivative order under a common disk bound,
+and the two exact scalar inequalities. The Python checker recomputes
+the covariance majorants, tube budgets, and rational witness bounds.
+The physical expansion and zero-temperature identification are in
+the written proof.
+
+\paragraph{Prior work.}
+\href{https://arxiv.org/html/2610.09093v1}{Craig, Proposition 7.1 and Appendices B.3 and C.5}.
+\href{https://arxiv.org/html/1712.00977v2}{De Roeck--Salmhofer, Theorems 2 and 6 and section 4.1}.
+
+\paragraph{AI use.}
+OpenAI Codex assisted with the derivation, implementation, verification,
+and writing of this note.
+\end{document}

@@ -1,0 +1,1143 @@
+{
+  "dijkstra_oracle_checks": 38524,
+  "format": "finite-sparse-response-representations-v1",
+  "join_cases": [
+    {
+      "editable_keys": 0,
+      "keys": 1,
+      "n": 1,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 1,
+      "n": 1,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 0,
+      "keys": 2,
+      "n": 1,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 2,
+      "n": 1,
+      "whole_window_bits": 1,
+      "whole_window_classes": 2,
+      "window_bits": 1,
+      "window_classes": 2
+    },
+    {
+      "editable_keys": 2,
+      "keys": 2,
+      "n": 1,
+      "whole_window_bits": 1,
+      "whole_window_classes": 2,
+      "window_bits": 1,
+      "window_classes": 2
+    },
+    {
+      "editable_keys": 0,
+      "keys": 3,
+      "n": 1,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 3,
+      "n": 1,
+      "whole_window_bits": 1,
+      "whole_window_classes": 2,
+      "window_bits": 1,
+      "window_classes": 2
+    },
+    {
+      "editable_keys": 2,
+      "keys": 3,
+      "n": 1,
+      "whole_window_bits": 2,
+      "whole_window_classes": 3,
+      "window_bits": 2,
+      "window_classes": 3
+    },
+    {
+      "editable_keys": 3,
+      "keys": 3,
+      "n": 1,
+      "whole_window_bits": 2,
+      "whole_window_classes": 3,
+      "window_bits": 2,
+      "window_classes": 3
+    },
+    {
+      "editable_keys": 0,
+      "keys": 4,
+      "n": 1,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 4,
+      "n": 1,
+      "whole_window_bits": 1,
+      "whole_window_classes": 2,
+      "window_bits": 1,
+      "window_classes": 2
+    },
+    {
+      "editable_keys": 2,
+      "keys": 4,
+      "n": 1,
+      "whole_window_bits": 2,
+      "whole_window_classes": 3,
+      "window_bits": 2,
+      "window_classes": 3
+    },
+    {
+      "editable_keys": 3,
+      "keys": 4,
+      "n": 1,
+      "whole_window_bits": 2,
+      "whole_window_classes": 4,
+      "window_bits": 2,
+      "window_classes": 4
+    },
+    {
+      "editable_keys": 4,
+      "keys": 4,
+      "n": 1,
+      "whole_window_bits": 2,
+      "whole_window_classes": 4,
+      "window_bits": 2,
+      "window_classes": 4
+    },
+    {
+      "editable_keys": 0,
+      "keys": 1,
+      "n": 2,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 1,
+      "n": 2,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 0,
+      "keys": 2,
+      "n": 2,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 2,
+      "n": 2,
+      "whole_window_bits": 2,
+      "whole_window_classes": 3,
+      "window_bits": 2,
+      "window_classes": 4
+    },
+    {
+      "editable_keys": 2,
+      "keys": 2,
+      "n": 2,
+      "whole_window_bits": 2,
+      "whole_window_classes": 3,
+      "window_bits": 2,
+      "window_classes": 4
+    },
+    {
+      "editable_keys": 0,
+      "keys": 3,
+      "n": 2,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 3,
+      "n": 2,
+      "whole_window_bits": 2,
+      "whole_window_classes": 3,
+      "window_bits": 2,
+      "window_classes": 4
+    },
+    {
+      "editable_keys": 2,
+      "keys": 3,
+      "n": 2,
+      "whole_window_bits": 3,
+      "whole_window_classes": 6,
+      "window_bits": 4,
+      "window_classes": 9
+    },
+    {
+      "editable_keys": 3,
+      "keys": 3,
+      "n": 2,
+      "whole_window_bits": 3,
+      "whole_window_classes": 6,
+      "window_bits": 4,
+      "window_classes": 9
+    },
+    {
+      "editable_keys": 0,
+      "keys": 4,
+      "n": 2,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 4,
+      "n": 2,
+      "whole_window_bits": 2,
+      "whole_window_classes": 3,
+      "window_bits": 2,
+      "window_classes": 4
+    },
+    {
+      "editable_keys": 2,
+      "keys": 4,
+      "n": 2,
+      "whole_window_bits": 3,
+      "whole_window_classes": 6,
+      "window_bits": 4,
+      "window_classes": 9
+    },
+    {
+      "editable_keys": 3,
+      "keys": 4,
+      "n": 2,
+      "whole_window_bits": 4,
+      "whole_window_classes": 10,
+      "window_bits": 4,
+      "window_classes": 16
+    },
+    {
+      "editable_keys": 4,
+      "keys": 4,
+      "n": 2,
+      "whole_window_bits": 4,
+      "whole_window_classes": 10,
+      "window_bits": 4,
+      "window_classes": 16
+    },
+    {
+      "editable_keys": 0,
+      "keys": 1,
+      "n": 3,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 1,
+      "n": 3,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 0,
+      "keys": 2,
+      "n": 3,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 2,
+      "n": 3,
+      "whole_window_bits": 2,
+      "whole_window_classes": 4,
+      "window_bits": 3,
+      "window_classes": 8
+    },
+    {
+      "editable_keys": 2,
+      "keys": 2,
+      "n": 3,
+      "whole_window_bits": 2,
+      "whole_window_classes": 4,
+      "window_bits": 3,
+      "window_classes": 8
+    },
+    {
+      "editable_keys": 0,
+      "keys": 3,
+      "n": 3,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 3,
+      "n": 3,
+      "whole_window_bits": 2,
+      "whole_window_classes": 4,
+      "window_bits": 3,
+      "window_classes": 8
+    },
+    {
+      "editable_keys": 2,
+      "keys": 3,
+      "n": 3,
+      "whole_window_bits": 4,
+      "whole_window_classes": 10,
+      "window_bits": 5,
+      "window_classes": 27
+    },
+    {
+      "editable_keys": 3,
+      "keys": 3,
+      "n": 3,
+      "whole_window_bits": 4,
+      "whole_window_classes": 10,
+      "window_bits": 5,
+      "window_classes": 27
+    },
+    {
+      "editable_keys": 0,
+      "keys": 4,
+      "n": 3,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 4,
+      "n": 3,
+      "whole_window_bits": 2,
+      "whole_window_classes": 4,
+      "window_bits": 3,
+      "window_classes": 8
+    },
+    {
+      "editable_keys": 2,
+      "keys": 4,
+      "n": 3,
+      "whole_window_bits": 4,
+      "whole_window_classes": 10,
+      "window_bits": 5,
+      "window_classes": 27
+    },
+    {
+      "editable_keys": 3,
+      "keys": 4,
+      "n": 3,
+      "whole_window_bits": 5,
+      "whole_window_classes": 20,
+      "window_bits": 6,
+      "window_classes": 64
+    },
+    {
+      "editable_keys": 4,
+      "keys": 4,
+      "n": 3,
+      "whole_window_bits": 5,
+      "whole_window_classes": 20,
+      "window_bits": 6,
+      "window_classes": 64
+    },
+    {
+      "editable_keys": 0,
+      "keys": 1,
+      "n": 4,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 1,
+      "n": 4,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 0,
+      "keys": 2,
+      "n": 4,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 2,
+      "n": 4,
+      "whole_window_bits": 3,
+      "whole_window_classes": 5,
+      "window_bits": 4,
+      "window_classes": 16
+    },
+    {
+      "editable_keys": 2,
+      "keys": 2,
+      "n": 4,
+      "whole_window_bits": 3,
+      "whole_window_classes": 5,
+      "window_bits": 4,
+      "window_classes": 16
+    },
+    {
+      "editable_keys": 0,
+      "keys": 3,
+      "n": 4,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 3,
+      "n": 4,
+      "whole_window_bits": 3,
+      "whole_window_classes": 5,
+      "window_bits": 4,
+      "window_classes": 16
+    },
+    {
+      "editable_keys": 2,
+      "keys": 3,
+      "n": 4,
+      "whole_window_bits": 4,
+      "whole_window_classes": 15,
+      "window_bits": 7,
+      "window_classes": 81
+    },
+    {
+      "editable_keys": 3,
+      "keys": 3,
+      "n": 4,
+      "whole_window_bits": 4,
+      "whole_window_classes": 15,
+      "window_bits": 7,
+      "window_classes": 81
+    },
+    {
+      "editable_keys": 0,
+      "keys": 4,
+      "n": 4,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 4,
+      "n": 4,
+      "whole_window_bits": 3,
+      "whole_window_classes": 5,
+      "window_bits": 4,
+      "window_classes": 16
+    },
+    {
+      "editable_keys": 2,
+      "keys": 4,
+      "n": 4,
+      "whole_window_bits": 4,
+      "whole_window_classes": 15,
+      "window_bits": 7,
+      "window_classes": 81
+    },
+    {
+      "editable_keys": 3,
+      "keys": 4,
+      "n": 4,
+      "whole_window_bits": 6,
+      "whole_window_classes": 35,
+      "window_bits": 8,
+      "window_classes": 256
+    },
+    {
+      "editable_keys": 4,
+      "keys": 4,
+      "n": 4,
+      "whole_window_bits": 6,
+      "whole_window_classes": 35,
+      "window_bits": 8,
+      "window_classes": 256
+    },
+    {
+      "editable_keys": 0,
+      "keys": 1,
+      "n": 5,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 1,
+      "n": 5,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 0,
+      "keys": 2,
+      "n": 5,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 2,
+      "n": 5,
+      "whole_window_bits": 3,
+      "whole_window_classes": 6,
+      "window_bits": 5,
+      "window_classes": 32
+    },
+    {
+      "editable_keys": 2,
+      "keys": 2,
+      "n": 5,
+      "whole_window_bits": 3,
+      "whole_window_classes": 6,
+      "window_bits": 5,
+      "window_classes": 32
+    },
+    {
+      "editable_keys": 0,
+      "keys": 3,
+      "n": 5,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 3,
+      "n": 5,
+      "whole_window_bits": 3,
+      "whole_window_classes": 6,
+      "window_bits": 5,
+      "window_classes": 32
+    },
+    {
+      "editable_keys": 2,
+      "keys": 3,
+      "n": 5,
+      "whole_window_bits": 5,
+      "whole_window_classes": 21,
+      "window_bits": 8,
+      "window_classes": 243
+    },
+    {
+      "editable_keys": 3,
+      "keys": 3,
+      "n": 5,
+      "whole_window_bits": 5,
+      "whole_window_classes": 21,
+      "window_bits": 8,
+      "window_classes": 243
+    },
+    {
+      "editable_keys": 0,
+      "keys": 4,
+      "n": 5,
+      "whole_window_bits": 0,
+      "whole_window_classes": 1,
+      "window_bits": 0,
+      "window_classes": 1
+    },
+    {
+      "editable_keys": 1,
+      "keys": 4,
+      "n": 5,
+      "whole_window_bits": 3,
+      "whole_window_classes": 6,
+      "window_bits": 5,
+      "window_classes": 32
+    },
+    {
+      "editable_keys": 2,
+      "keys": 4,
+      "n": 5,
+      "whole_window_bits": 5,
+      "whole_window_classes": 21,
+      "window_bits": 8,
+      "window_classes": 243
+    },
+    {
+      "editable_keys": 3,
+      "keys": 4,
+      "n": 5,
+      "whole_window_bits": 6,
+      "whole_window_classes": 56,
+      "window_bits": 10,
+      "window_classes": 1024
+    },
+    {
+      "editable_keys": 4,
+      "keys": 4,
+      "n": 5,
+      "whole_window_bits": 6,
+      "whole_window_classes": 56,
+      "window_bits": 10,
+      "window_classes": 1024
+    }
+  ],
+  "pairwise_join_oracle_checks": 464187,
+  "route_cases": [
+    {
+      "editable_direct_edges": 0,
+      "n": 1,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 1,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 1,
+      "plain_path_bits": 1,
+      "plain_path_classes": 2,
+      "triangle_bits": 1,
+      "triangle_classes": 2,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 1,
+      "plain_path_bits": 1,
+      "plain_path_classes": 2,
+      "triangle_bits": 1,
+      "triangle_classes": 2,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 1,
+      "plain_path_bits": 2,
+      "plain_path_classes": 3,
+      "triangle_bits": 2,
+      "triangle_classes": 3,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 1,
+      "plain_path_bits": 2,
+      "plain_path_classes": 3,
+      "triangle_bits": 2,
+      "triangle_classes": 3,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 1,
+      "plain_path_bits": 2,
+      "plain_path_classes": 4,
+      "triangle_bits": 2,
+      "triangle_classes": 4,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 1,
+      "plain_path_bits": 2,
+      "plain_path_classes": 4,
+      "triangle_bits": 2,
+      "triangle_classes": 4,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 2,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 2,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 2,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 2,
+      "plain_path_bits": 2,
+      "plain_path_classes": 3,
+      "triangle_bits": 2,
+      "triangle_classes": 3,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 2,
+      "plain_path_bits": 2,
+      "plain_path_classes": 3,
+      "triangle_bits": 2,
+      "triangle_classes": 4,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 2,
+      "plain_path_bits": 2,
+      "plain_path_classes": 3,
+      "triangle_bits": 2,
+      "triangle_classes": 4,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 2,
+      "plain_path_bits": 3,
+      "plain_path_classes": 5,
+      "triangle_bits": 3,
+      "triangle_classes": 5,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 2,
+      "plain_path_bits": 3,
+      "plain_path_classes": 5,
+      "triangle_bits": 4,
+      "triangle_classes": 9,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 2,
+      "plain_path_bits": 3,
+      "plain_path_classes": 5,
+      "triangle_bits": 4,
+      "triangle_classes": 9,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 2,
+      "plain_path_bits": 3,
+      "plain_path_classes": 7,
+      "triangle_bits": 3,
+      "triangle_classes": 7,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 2,
+      "plain_path_bits": 3,
+      "plain_path_classes": 7,
+      "triangle_bits": 4,
+      "triangle_classes": 16,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 2,
+      "plain_path_bits": 3,
+      "plain_path_classes": 7,
+      "triangle_bits": 4,
+      "triangle_classes": 16,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 3,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 3,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 3,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 3,
+      "n": 3,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 3,
+      "plain_path_bits": 2,
+      "plain_path_classes": 4,
+      "triangle_bits": 2,
+      "triangle_classes": 4,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 3,
+      "plain_path_bits": 2,
+      "plain_path_classes": 4,
+      "triangle_bits": 3,
+      "triangle_classes": 6,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 3,
+      "plain_path_bits": 2,
+      "plain_path_classes": 4,
+      "triangle_bits": 3,
+      "triangle_classes": 8,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 3,
+      "n": 3,
+      "plain_path_bits": 2,
+      "plain_path_classes": 4,
+      "triangle_bits": 3,
+      "triangle_classes": 8,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 3,
+      "plain_path_bits": 3,
+      "plain_path_classes": 7,
+      "triangle_bits": 3,
+      "triangle_classes": 7,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 3,
+      "plain_path_bits": 3,
+      "plain_path_classes": 7,
+      "triangle_bits": 4,
+      "triangle_classes": 15,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 3,
+      "plain_path_bits": 3,
+      "plain_path_classes": 7,
+      "triangle_bits": 5,
+      "triangle_classes": 27,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 3,
+      "n": 3,
+      "plain_path_bits": 3,
+      "plain_path_classes": 7,
+      "triangle_bits": 5,
+      "triangle_classes": 27,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 3,
+      "plain_path_bits": 4,
+      "plain_path_classes": 10,
+      "triangle_bits": 4,
+      "triangle_classes": 10,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 3,
+      "plain_path_bits": 4,
+      "plain_path_classes": 10,
+      "triangle_bits": 5,
+      "triangle_classes": 28,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 3,
+      "plain_path_bits": 4,
+      "plain_path_classes": 10,
+      "triangle_bits": 6,
+      "triangle_classes": 64,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 3,
+      "n": 3,
+      "plain_path_bits": 4,
+      "plain_path_classes": 10,
+      "triangle_bits": 6,
+      "triangle_classes": 64,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 4,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 4,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 4,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 3,
+      "n": 4,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 4,
+      "n": 4,
+      "plain_path_bits": 0,
+      "plain_path_classes": 1,
+      "triangle_bits": 0,
+      "triangle_classes": 1,
+      "weight_values": 1
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 4,
+      "plain_path_bits": 3,
+      "plain_path_classes": 5,
+      "triangle_bits": 3,
+      "triangle_classes": 5,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 4,
+      "plain_path_bits": 3,
+      "plain_path_classes": 5,
+      "triangle_bits": 3,
+      "triangle_classes": 8,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 4,
+      "plain_path_bits": 3,
+      "plain_path_classes": 5,
+      "triangle_bits": 4,
+      "triangle_classes": 12,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 3,
+      "n": 4,
+      "plain_path_bits": 3,
+      "plain_path_classes": 5,
+      "triangle_bits": 4,
+      "triangle_classes": 16,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 4,
+      "n": 4,
+      "plain_path_bits": 3,
+      "plain_path_classes": 5,
+      "triangle_bits": 4,
+      "triangle_classes": 16,
+      "weight_values": 2
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 9,
+      "triangle_bits": 4,
+      "triangle_classes": 9,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 9,
+      "triangle_bits": 5,
+      "triangle_classes": 21,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 9,
+      "triangle_bits": 6,
+      "triangle_classes": 45,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 3,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 9,
+      "triangle_bits": 7,
+      "triangle_classes": 81,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 4,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 9,
+      "triangle_bits": 7,
+      "triangle_classes": 81,
+      "weight_values": 3
+    },
+    {
+      "editable_direct_edges": 0,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 13,
+      "triangle_bits": 4,
+      "triangle_classes": 13,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 1,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 13,
+      "triangle_bits": 6,
+      "triangle_classes": 40,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 2,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 13,
+      "triangle_bits": 7,
+      "triangle_classes": 112,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 3,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 13,
+      "triangle_bits": 8,
+      "triangle_classes": 256,
+      "weight_values": 4
+    },
+    {
+      "editable_direct_edges": 4,
+      "n": 4,
+      "plain_path_bits": 4,
+      "plain_path_classes": 13,
+      "triangle_bits": 8,
+      "triangle_classes": 256,
+      "weight_values": 4
+    }
+  ]
+}
