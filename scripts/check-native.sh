@@ -10,6 +10,7 @@ cc=${CC:-cc}
 
 python3 -B research/width-two-relu/check.py
 python3 -B research/width-two-relu/check_discrete.py
+python3 -B research/width-two-relu/check_polytope.py
 python3 -B research/qutrit-satisfiability/check.py > "$build/qutrit.json"
 diff -u research/qutrit-satisfiability/results.json "$build/qutrit.json"
 python3 -B research/degree-four-psd/check.py > "$build/degree-four-psd.json"

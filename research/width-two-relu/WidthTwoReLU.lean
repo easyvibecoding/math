@@ -145,6 +145,57 @@ theorem closed_piece_count {X I L : Type*} [TopologicalSpace X] [Fintype I]
     exact Set.disjoint_left.mp (apart i j ne first) hp (same.symm ▸ hq)
   simpa [Fintype.card_prod] using Fintype.card_le_of_injective f injective
 
+def AllActive (p : Point) : List AffineLayer → Prop
+  | [] => True
+  | A :: rest =>
+      0 ≤ (A.affine p).1 ∧ 0 ≤ (A.affine p).2 ∧ AllActive (A.affine p) rest
+
+theorem AllActive.affine_eval {p : Point} {layers : List AffineLayer}
+    (h : AllActive p layers) :
+    layers.foldl (fun q A => A.eval q) p = layers.foldl (fun q A => A.affine q) p := by
+  induction layers generalizing p with
+  | nil => rfl
+  | cons A rest ih =>
+    obtain ⟨h₁, h₂, hr⟩ := h
+    have heq : A.eval p = A.affine p := by
+      simp [AffineLayer.eval, relu, max_eq_right h₁, max_eq_right h₂]
+    simpa only [List.foldl_cons, heq] using ih hr
+
+/-- The first layer with a strictly negative raw coordinate is preceded
+by an affine branch. Earlier zero coordinates can be left active. -/
+theorem all_active_or_first_exit (p : Point) (layers : List AffineLayer) :
+    AllActive p layers ∨
+      ∃ pre A post, layers = pre ++ A :: post ∧ AllActive p pre ∧
+        (let q := A.affine (pre.foldl (fun y B => B.affine y) p)
+         q.1 < 0 ∨ q.2 < 0) := by
+  induction layers generalizing p with
+  | nil => exact Or.inl trivial
+  | cons A rest ih =>
+    by_cases h : 0 ≤ (A.affine p).1 ∧ 0 ≤ (A.affine p).2
+    · rcases ih (A.affine p) with hr | ⟨pre, B, post, eq, hp, hexit⟩
+      · exact Or.inl ⟨h.1, h.2, hr⟩
+      · exact Or.inr ⟨A :: pre, B, post, congrArg (List.cons A) eq, ⟨h.1, h.2, hp⟩, hexit⟩
+    · push_neg at h
+      have hexit : (A.affine p).1 < 0 ∨ (A.affine p).2 < 0 := by
+        by_cases h₁ : 0 ≤ (A.affine p).1
+        · exact Or.inr (h h₁)
+        · exact Or.inl (lt_of_not_ge h₁)
+      exact Or.inr ⟨[], A, rest, rfl, trivial, hexit⟩
+
+theorem run_through_first_exit (p : Point) (pre post : List AffineLayer)
+    (A : AffineLayer) (h : AllActive p pre) :
+    (pre ++ A :: post).foldl (fun q B => B.eval q) p =
+      post.foldl (fun q B => B.eval q) (A.eval (pre.foldl (fun q B => B.affine q) p)) := by
+  rw [List.foldl_append, h.affine_eval]
+  rfl
+
+theorem affineLayer_eval_on_axis {p : Point} {A : AffineLayer}
+    (h : (A.affine p).1 ≤ 0 ∨ (A.affine p).2 ≤ 0) :
+    (A.eval p).1 = 0 ∨ (A.eval p).2 = 0 := by
+  rcases h with h | h
+  · exact Or.inl (by simp [AffineLayer.eval, relu, max_eq_left h])
+  · exact Or.inr (by simp [AffineLayer.eval, relu, max_eq_left h])
+
 def clip (x : ℝ) : ℝ := min 1 (relu x)
 
 private theorem relu_sub_relu (x : ℝ) : relu x - relu (x - 1) = clip x := by

@@ -10,6 +10,8 @@ The discrete reduction uses four width-two layers per digit to accumulate a nonn
 
 The models and open questions are from Bournez, Cohen, Cohen and Wurm. General exact layerwise propagation predates this work. The proof bounds the representation after merging for this input dimension and hidden width. [Bournez et al., Sections 2, 4 and 6](https://arxiv.org/abs/2610.06092v1) · [Xiang, Tran and Johnson](https://arxiv.org/abs/1712.08163)
 
+Version 2 extends the continuous result to explicitly specified rational polyhedral input and output sets in arbitrary dimensions. The first layer that clips any coordinate sends each relevant branch to an interval on a coordinate axis. Exact LP gives its endpoints, and the interval verifier handles the suffix. The same proof gives polynomial-time bounded reachability with a unary horizon for iterations of a rational width-two self-map. For unrestricted input dimension with inequalities as input, polyhedral verification is P-complete under log-space reductions. [Iterated model, Section 6](https://arxiv.org/html/2611.02840v1#S6)
+
 ## Reproduce
 
 Run from the repository root with Python 3.10 or later and the pinned Lean version.
@@ -18,6 +20,7 @@ Run from the repository root with Python 3.10 or later and the pinned Lean versi
 python3 -B research/width-two-relu/verify.py research/width-two-relu/gap.json
 python3 -B research/width-two-relu/check.py
 python3 -B research/width-two-relu/check_discrete.py
+python3 -B research/width-two-relu/check_polytope.py
 python3 -B research/width-two-relu/discrete.py 1 2
 lake build WidthTwoReLU
 lake env lean -DwarningAsError=true research/ProofAudit.lean
@@ -25,9 +28,9 @@ lake env lean -DwarningAsError=true research/ProofAudit.lean
 
 The JSON verifier uses the full interval $[0,1]$. Each hidden row and the output row is `[weight_x, weight_y, bias]`. The optional `input_affine` has two rows `[slope, intercept]` and defaults to $x\mapsto(x,0)$. Use integers or exact rational strings such as `"1/4"`.
 
-The two checks use seed 20261202 where applicable. They compare the reachable set at every layer of 640 networks, check 1,555 encoded Subset Sum assignments and compare 1,600 interval queries with exact enumeration. The binary-length stress tests use $n=10^{100}$. The gap example has exact range $[1/4,3/4]$. Local replay used macOS 27.2.1 on arm64 with Python 3.15.2 and Lean 4.19.0.
+The planar follow-up compares 240 exact cases with exhaustive mask refinement. On a triangle with a coupled linear constraint, replacing the triangle by its coordinate box invents a zero. The earlier checks use seed 20261202 where applicable. They compare the reachable set at every layer of 640 networks, check 1,555 encoded Subset Sum assignments and compare 1,600 interval queries with exact enumeration. The binary-length stress tests use $n=10^{100}$. The gap example has exact range $[1/4,3/4]$. Local replay used macOS 27.2.1 on arm64 with Python 3.15.2 and Lean 4.19.0.
 
-Lean verifies the carrier bound, continuity and preconnectedness, the quadratic $m\le k^2$ bound for normalized closed pieces on $k$ carriers, and the digit update and full accumulator identities. The paper supplies the sharper bound, bit complexity, and binary-$n$ certificate argument.
+Lean verifies the carrier bound, continuity and preconnectedness, the quadratic $m\le k^2$ bound for normalized closed pieces on $k$ carriers, and the digit update and full accumulator identities, and the decomposition at the first clipping layer. The paper supplies the sharper bound, bit complexity, and binary-$n$ certificate argument.
 
 ## Zenodo
 

@@ -12,12 +12,12 @@
 \newcommand{\Pclass}{\mathrm P}
 \title{An Input-Domain Separation for\\ Width-Two ReLU Verification}
 \author{Chia Chuan Hsu}
-\date{December 2, 2026}
+\date{December 2, 2026 \\ Version 2}
 \hypersetup{pdfauthor={Chia Chuan Hsu},pdftitle={An Input-Domain Separation for Width-Two ReLU Verification}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study zero existence for explicitly encoded rational feedforward ReLU networks with one real input, one scalar output, and two neurons in each hidden layer. On a closed rational interval, the problem is in polynomial time. After \(L\) hidden layers, the exact image is a connected union of at most \(1+\binom{1+2L}{2}\) closed segments. Tracking that image avoids enumerating the input's activation regions. On the finite set of length-\(n\) radix-four words over \(\{1,3\}\), zero existence for the same architecture is NP-complete, including when \(n\) is given in binary. An explicit four-layer block reads one digit and incorporates its subset-sum contribution in a single scalar state. A short-prefix test gives NP membership even when a word itself would be too large to write down.
+We study zero existence for explicitly encoded rational feedforward ReLU networks with one real input, one scalar output, and two neurons in each hidden layer. On a closed rational interval, the problem is in polynomial time. After \(L\) hidden layers, the exact image is a connected union of at most \(1+\binom{1+2L}{2}\) closed segments. Tracking that image avoids enumerating the input's activation regions. The algorithm extends to explicit rational polyhedral input and output constraints in arbitrary dimension, and to unary-bounded iteration. On the finite set of length-\(n\) radix-four words over \(\{1,3\}\), zero existence for the same architecture is NP-complete, including when \(n\) is given in binary. An explicit four-layer block reads one digit and incorporates its subset-sum contribution in a single scalar state. A short-prefix test gives NP membership even when a word itself would be too large to write down.
 \end{abstract}
 
 \section{Model and statement}
@@ -154,6 +154,100 @@ in the hidden image at every positive depth.
 \label{fig:gap}
 \end{figure}
 
+\section{Polyhedral verification and unary-bounded iteration}\label{sec:polytope}
+
+Let the hidden layers have at most two ReLU units, with rational
+parameters and no skip connections. The first affine map can take an
+arbitrary number of input coordinates and the final affine map can
+produce an arbitrary number of output coordinates. The input domain
+\(P\) and output target \(Q\) are given by explicit rational linear
+inequalities on their respective coordinates.
+
+\begin{theorem}\label{thm:polytope}
+Deciding whether some input from \(P\) maps into \(Q\) is in \(\Pclass\).
+If the input dimension is part of the encoding, the problem is
+\(\Pclass\)-complete under log-space reductions, even with one hidden
+layer and a nonempty bounded input polytope.
+\end{theorem}
+
+\begin{proof}
+First assume \(P\) is bounded. Pad any width-one layer by a zero unit.
+There are at most \(3L+1\) branches. One branch uses the both-active mask
+in every layer. For each layer \(j\), the other three branches use the
+both-active mask before \(j\) and one of the masks \(00,01,10\) at \(j\).
+All active sign tests use \(\ge0\) and all inactive tests use \(\le0\).
+Every input belongs to a branch by considering the first strictly
+negative preactivation, if one occurs. Branches that meet at a zero
+preactivation agree on its output.
+
+Up to the start of layer \(j\), every state in a branch is affine in
+the input. In a linear program we can retain the two state variables
+per layer, linked by affine equations and the sign tests. Impose
+the two signs at layer \(j\) and discard the branch if infeasible.
+For mask \(00\) the state at \(j\) is the origin. Otherwise compute
+the minimum and maximum of the one active preactivation on the branch
+by exact rational linear programming. The branch domain is compact
+and convex. The extrema are attained, and every intermediate value
+is attained on the segment between two optimizing inputs. The resulting
+state set is exactly the corresponding closed interval on a coordinate
+axis. This argument includes singleton and lower-dimensional domains.
+
+Use the interval algorithm on the remaining suffix for each such
+interval. The reachable set after the suffix is a polynomial-size
+union of rational segments, and its final affine image preserves that
+description. Intersect each image segment with \(Q\) by imposing its
+inequalities on the single segment parameter. In the always-active
+branch there is just one linear feasibility problem with the full
+prefix and \(Q\). This branch's image can have dimension two.
+The case \(L=0\) uses a single LP, and an empty input is infeasible.
+A bounded input given by a vertex list is also supported by
+introducing nonnegative convex-combination weights summing to one.
+
+Each LP keeps a polynomial number of original-size rational
+coefficients. Finite optima have polynomial bit length by the
+basic-feasible-solution bound for rational LP, including for
+domains of lower affine dimension. The resulting rational interval
+endpoints therefore have polynomial bit length, so each suffix call
+takes polynomial time by the interval result.
+
+For unbounded \(P\), consider a feasible full mask in the same lifted
+LP formulation with the input and output constraints included.
+In this formulation the total number \(m\) of rows and an upper bound
+\(H\ge1\) on the integer coefficients after clearing row denominators
+are uniform in the mask, with \(\log H\) polynomial in the input
+description. Split signed variables into positive and negative
+parts and introduce nonnegative slacks. In the resulting system
+of linear equalities, a nonnegative solution with minimum support
+uses independent columns. Indeed a dependence permits motion
+in one sign until a positive coefficient becomes zero.
+A nonsingular minor and Cramer's rule then bound all chosen
+coordinates by \(m!H^m\). Consequently a feasible mask has an
+input with each coordinate bounded in magnitude by \(2m!H^m\).
+If there are no constraints one may take the zero input. Intersect \(P\) with
+this explicitly writable rational box and apply the bounded result.
+
+To see \(\Pclass\)-hardness, reduce from the monotone circuit value
+problem \cite{goldschlager}. Use one variable per gate, bound all
+variables in \([0,1]\), and fix input variables to their given bits.
+For an AND gate \(z=x\land y\), add \(z\le x,y\) and \(z\ge x+y-1\).
+For an OR gate add \(z\ge x,y\) and \(z\le x+y\). Induction in circuit
+order forces the unique Boolean gate assignment. The inequalities
+define a nonempty bounded singleton. Use one hidden layer with
+\((\Relu(z_{\rm out}),0)\) and test whether its first output equals \(1\).
+All rows and the network can be generated in logarithmic space.
+\end{proof}
+
+\paragraph{Unary-bounded iteration.}
+For a rational self-map given by such a feedforward network,
+unroll its first \(t\) iterates by concatenating \(t\) copies, merging
+each neighboring pair of affine maps at the copy boundary.
+This does not increase hidden width, and the encoding size remains
+polynomial in \(t\) and the original map size. Apply
+Theorem~\ref{thm:polytope} for each \(0\le t\le T\), including the
+identity case \(t=0\). This resolves the unary-horizon width-two case of
+the bounded reachability question in \cite[Section 6]{iterated}.
+Binary horizons require a different complexity argument.
+
 \section{NP-completeness on radix-four words}
 
 Reduce from nonnegative integer \textsc{Subset Sum}. Given \(a_1,\dots,a_n\) and target \(s\), set
@@ -260,17 +354,27 @@ reachable sets with the compressed sets after each layer. It agrees on 640
 seeded networks, including degenerate layers. Further checks compare 1,555
 exact evaluations of the Subset Sum construction against the corresponding
 subset totals. The prefix procedure is compared to enumeration for 1,600
-intervals and tested with \(n=10^{100}\).
+intervals and tested with \(n=10^{100}\). For the first-inactive-layer
+construction, an exact planar replay matches exhaustive mask refinement
+on 240 cases, including empty and degenerate inputs. The triangle
+\(x,y\ge0,\ x+y\le1\) gives output range \([-3/2,-1/2]\) for
+\(x+y-3/2\). Its coordinate box produces a spurious zero.
 These checks supplement the proofs. The Lean file proves carrier propagation,
 preconnectedness of interval images, the quadratic bound for normalized closed
 pieces under the line-intersection hypotheses, the four-layer gadget identities
-and the digit accumulator invariant. The bit-model complexity arguments and
+and the digit accumulator invariant. It also proves that every evaluation
+has either an affine prefix followed by a first clipping on a coordinate axis,
+or an entirely affine execution. The linear-programming reduction,
+bit-model complexity arguments and
 the Python implementation are proved and checked separately in the manuscript
 and replay scripts.
 
 \paragraph{AI use disclosure.}
 OpenAI Codex assisted with proof development, implementation, Lean formalization,
 and manuscript drafting. A separate Codex review checked the proof arguments.
+GPT-6.2 Sol assisted with the polyhedral extension in version 2. An independent
+model review checked the first-clipping reduction and compared 144 exact
+output-intersection queries with exhaustive mask feasibility.
 
 \begin{thebibliography}{9}
 \bibitem{bournez} O.~Bournez, J.~Cohen, L.~Cohen, and A.~Wurm.
@@ -284,6 +388,10 @@ Spaces and the Complexity of Verification}. arXiv:2611.02840v1 (2026).
 \emph{Reachable Set Computation and Safety Verification for Neural Networks
 with ReLU Activations}. arXiv:1712.08163 (2017).
 \url{https://arxiv.org/abs/1712.08163}.
+\bibitem{goldschlager} L.~M.~Goldschlager.
+\emph{The monotone and planar circuit value problems are log space complete
+for P}. ACM SIGACT News 9(2), 25--29, 1977.
+\href{https://doi.org/10.1145/1008354.1008356}{doi:10.1145/1008354.1008356}.
 \bibitem{aftd} AFTD project.
 \emph{Verification of Width-3 ReLU Networks on the Unit Interval Decides
 Nonnegative Integer Subset Sum}. OP-75, November 16, 2026.
