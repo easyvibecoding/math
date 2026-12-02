@@ -39,6 +39,7 @@ lake build
 lake env lean -DwarningAsError=true research/ProofAudit.lean
 ```
 
-## Zenodo DOI for the earlier version
+## Zenodo versions
 
-- Three-Dimensional Orthogonal Embeddability Is ∃ℝ-Complete · [10.5281/zenodo.24682369](https://doi.org/10.5281/zenodo.24682369)
+- v2 (December 2, 2026), revised manuscript · [10.5281/zenodo.24738458](https://doi.org/10.5281/zenodo.24738458)
+- v1 (November 30, 2026), original manuscript · [10.5281/zenodo.24682369](https://doi.org/10.5281/zenodo.24682369)
