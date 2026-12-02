@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "claims": [
+    {
+      "id": "RELU2.CARRIERS",
+      "scope": "lean",
+      "statement": "For a parametrized input line and L width-two affine-ReLU layers, every output lies on one of the 1+2L entries in the carrier list. The image of the closed unit parameter interval is preconnected. Under the stated closed-piece, carrier-intersection, and disjointness hypotheses, the number of pieces is at most k squared for k carriers.",
+      "coverage": "The four typed Lean declarations check carrier geometry under the stated abstract closed-piece hypotheses. The paper supplies the sharper 1+binomial(k,2) segment count and rational bit analysis.",
+      "anchor": "research/width-two-relu/README.md",
+      "source": "research/width-two-relu/WidthTwoReLU.lean",
+      "paper_label": null,
+      "lean": ["WidthTwoReLU.carrier_count", "WidthTwoReLU.evaluate_on_carrier", "WidthTwoReLU.interval_image_preconnected", "WidthTwoReLU.closed_piece_count"],
+      "depends_on": [],
+      "replay": [["lake", "env", "lean", "-DwarningAsError=true", "research/ClaimContracts.lean"]],
+      "artifacts": ["research/width-two-relu/paper.tex"]
+    },
+    {
+      "id": "RELU2.FIRST-EXIT",
+      "scope": "lean",
+      "statement": "For any initial real pair and finite list of width-two layers, either every layer is active or there is a first layer with a strictly negative preactivation after an all-active prefix. On that prefix affine evaluation equals ReLU evaluation. At a layer with a nonpositive preactivation some output coordinate is zero.",
+      "coverage": "The typed Lean declarations check the all-active-or-first-exit split, exact prefix/suffix evaluation across the split, and the axis conclusion. The polyhedral LP reduction and its complexity are separate.",
+      "anchor": "research/width-two-relu/README.md",
+      "source": "research/width-two-relu/WidthTwoReLU.lean",
+      "paper_label": null,
+      "lean": ["WidthTwoReLU.all_active_or_first_exit", "WidthTwoReLU.run_through_first_exit", "WidthTwoReLU.affineLayer_eval_on_axis"],
+      "depends_on": [],
+      "replay": [["lake", "env", "lean", "-DwarningAsError=true", "research/ClaimContracts.lean"]],
+      "artifacts": ["research/width-two-relu/paper.tex"]
+    },
+    {
+      "id": "RELU2.DIGIT-ACCUMULATOR",
+      "scope": "lean",
+      "statement": "For a list of selected or unselected nonnegative weights and a nonnegative initial charge with total budget at most one, the digit network returns the charge plus the selected sum. At zero initial charge the network has zero residual exactly when the selected sum equals the target.",
+      "coverage": "The Lean contracts check the real-arithmetic accumulator identity and zero-residual equivalence, including the nonnegativity and budget assumptions.",
+      "anchor": "research/width-two-relu/README.md",
+      "source": "research/width-two-relu/WidthTwoReLU.lean",
+      "paper_label": null,
+      "lean": ["WidthTwoReLU.runDigits_correct", "WidthTwoReLU.digit_zero_iff"],
+      "depends_on": [],
+      "replay": [["lake", "env", "lean", "-DwarningAsError=true", "research/ClaimContracts.lean"]],
+      "artifacts": ["research/width-two-relu/discrete.py"]
+    },
+    {
+      "id": "RELU2.DOMAIN-SEPARATION",
+      "scope": "paper",
+      "statement": "For the paper's explicitly listed single-input rational width-two ReLU networks, scalar zero existence on a rational closed interval is in P. Zero existence on finite radix-four words over {1,3} is NP-complete for either unary or binary-encoded word length.",
+      "coverage": "The manuscript proves the complexity classifications and bit costs. The linked Lean claims cover geometry and digit identities. Exact Python replays check finite interval and radix-four cases.",
+      "anchor": "research/width-two-relu/README.md",
+      "source": "research/width-two-relu/paper.tex",
+      "paper_label": "thm:separation",
+      "lean": [],
+      "depends_on": ["RELU2.CARRIERS", "RELU2.DIGIT-ACCUMULATOR"],
+      "replay": [["python3", "-B", "research/width-two-relu/check.py"], ["python3", "-B", "research/width-two-relu/check_discrete.py"]],
+      "artifacts": ["research/width-two-relu/paper.pdf", "research/width-two-relu/gap.json"]
+    },
+    {
+      "id": "RELU2.POLYHEDRAL",
+      "scope": "paper",
+      "statement": "For rational no-skip feedforward ReLU networks with at most two units per hidden layer and explicitly described rational input and target polyhedra, reachability is in P. With variable input dimension it is P-complete under log-space reductions even with one hidden layer and a nonempty bounded input polytope.",
+      "coverage": "The manuscript proves the LP reduction, bit bounds and hardness. Linked Lean contracts cover the first-exit and interval geometry. The exact planar replay and independent-certificate prototype cover finite instances. The implementation uses a rational simplex and its runs do not establish a polynomial worst-case implementation bound.",
+      "anchor": "research/width-two-relu/README.md",
+      "source": "research/width-two-relu/paper.tex",
+      "paper_label": "thm:polytope",
+      "lean": [],
+      "depends_on": ["RELU2.CARRIERS", "RELU2.FIRST-EXIT"],
+      "replay": [["python3", "-B", "research/width-two-relu/check_polytope.py"], ["python3", "-B", "research/width-two-relu/check_polyhedral.py"]],
+      "artifacts": ["research/width-two-relu/paper.pdf", "research/width-two-relu/polyhedral-verifier.md", "research/width-two-relu/check_certificate.py"]
+    },
+    {
+      "id": "QUANT.FLOOR",
+      "scope": "lean",
+      "statement": "For a finite set of codes with natural-number counts of two labels, every deterministic Boolean prediction rule makes at least the sum of the two counts' minimum in each code. Code-wise majority attains that count.",
+      "coverage": "Lean proves the exact empirical counting bound and the majority oracle equality. The oracle can use the evaluation labels in this mathematical statement.",
+      "anchor": "research/representation-quantization/README.md",
+      "source": "research/representation-quantization/CollisionFloor.lean",
+      "paper_label": null,
+      "lean": ["CollisionFloor.empirical_floor_le", "CollisionFloor.empirical_floor_attained"],
+      "depends_on": [],
+      "replay": [["lake", "env", "lean", "-DwarningAsError=true", "research/ClaimContracts.lean"]],
+      "artifacts": ["research/representation-quantization/note.tex"]
+    },
+    {
+      "id": "QUANT.COARSEN",
+      "scope": "lean",
+      "statement": "For a finite set of fine codes with natural label counts and any map to coarse codes, the sum of fine-code minima is at most the sum of coarse-code minima after accumulating the two counts along the map.",
+      "coverage": "Lean proves the finite code-merging inequality independently of the ReLU development. It applies to the empirical floor under nested coarsening.",
+      "anchor": "research/representation-quantization/README.md",
+      "source": "research/representation-quantization/CollisionFloor.lean",
+      "paper_label": null,
+      "lean": ["CollisionFloor.map_floor_le"],
+      "depends_on": [],
+      "replay": [["lake", "env", "lean", "-DwarningAsError=true", "research/ClaimContracts.lean"]],
+      "artifacts": ["research/representation-quantization/note.tex"]
+    },
+    {
+      "id": "QUANT.TINY-BERT",
+      "scope": "empirical",
+      "statement": "For the pinned Tiny BERT test split and fixed quantizers, the observations record the test-set size, the highest precisions up to 16 bits with a newly mixed-label code, and the PCA2 three-bit collision floor and refit error counts.",
+      "coverage": "The numerical replay recounts saved group membership, first witness bin codes, and deterministic predictions. The topic README gives a full pinned model replay. The mathematical counting and coarsening statements have separate Lean claims.",
+      "anchor": "research/representation-quantization/README.md",
+      "source": "research/representation-quantization/note.tex",
+      "paper_label": null,
+      "lean": [],
+      "depends_on": ["QUANT.FLOOR", "QUANT.COARSEN"],
+      "replay": [["python3", "-B", "research/representation-quantization/check_audit.py", "research/representation-quantization/results.json", "research/representation-quantization/audit.json"]],
+      "artifacts": ["research/representation-quantization/results.json", "research/representation-quantization/audit.json", "research/representation-quantization/extract_features.py", "research/representation-quantization/run_experiment.py"],
+      "observations": {
+        "file": "research/representation-quantization/results.json",
+        "checks": [
+          {"path": ["test_n"], "equals": 908},
+          {"path": ["spaces", "native", "highest_bit_depth_with_new_cross_label_collision"], "equals": 1},
+          {"path": ["spaces", "pca4", "highest_bit_depth_with_new_cross_label_collision"], "equals": 5},
+          {"path": ["spaces", "pca2", "highest_bit_depth_with_new_cross_label_collision"], "equals": 10},
+          {"path": ["spaces", "pca2", "head_sweep", "b03", "collision", "error_floor"], "equals": 186},
+          {"path": ["spaces", "pca2", "head_sweep", "b03", "heads", "affine_refit", "errors"], "equals": 186},
+          {"path": ["spaces", "pca2", "head_sweep", "b03", "heads", "nonlinear_refit", "errors"], "equals": 186}
+        ]
+      }
+    },
+    {
+      "id": "BRIDGE.AXIS-THRESHOLD",
+      "scope": "lean-and-exact",
+      "statement": "For 0≤r≤3/2 and u in [1-r,1+r], the synthetic three-layer width-two network from SyntheticAxis has a zero in its final first coordinate for some u exactly when r≥1.",
+      "coverage": "The typed Lean specialization applies the ReLU v2 first-exit theorem to a nonempty active prefix and evaluates the suffix on the retained axis. The existing rational verifier and its independent checker certify the exclusion just below one and a witness at one for the same layer coefficients.",
+      "anchor": "research/representation-quantization/README.md",
+      "source": "research/representation-quantization/SyntheticAxis.lean",
+      "paper_label": null,
+      "lean": ["SyntheticAxis.zero_reachable_iff"],
+      "depends_on": ["RELU2.FIRST-EXIT"],
+      "replay": [["lake", "env", "lean", "-DwarningAsError=true", "research/ClaimContracts.lean"], ["python3", "-B", "research/representation-quantization/synthetic_axis.py", "check", "research/representation-quantization/synthetic-certificates.json"]],
+      "artifacts": ["research/representation-quantization/synthetic-certificates.json", "research/width-two-relu/verify_polyhedral.py", "research/width-two-relu/check_certificate.py"]
+    }
+  ]
+}

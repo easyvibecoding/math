@@ -24,6 +24,10 @@ jobs:
           use-mathlib-cache: 'true'
       - name: Audit proof dependencies
         run: lake env lean -DwarningAsError=true research/ProofAudit.lean
+      - name: Check the research claim index
+        run: |
+          python3 -B scripts/check-claim-index.py
+          python3 -B scripts/test-claim-index.py
 
   native:
     name: Native correctness checks

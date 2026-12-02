@@ -12,6 +12,8 @@ The models and open questions are from Bournez, Cohen, Cohen and Wurm. General e
 
 Version 2 extends the continuous result to explicitly specified rational polyhedral input and output sets in arbitrary dimensions. The first layer that clips any coordinate sends each relevant branch to an interval on a coordinate axis. Exact LP gives its endpoints, and the interval verifier handles the suffix. The same proof gives polynomial-time bounded reachability with a unary horizon for iterations of a rational width-two self-map. For unrestricted input dimension with inequalities as input, polyhedral verification is P-complete under log-space reductions. [Iterated model, Section 6](https://arxiv.org/html/2611.02840v1#S6)
 
+For implementation and independent certificates, see the [exact polyhedral verifier](polyhedral-verifier.md).
+
 ## Reproduce
 
 Run from the repository root with Python 3.10 or later and the pinned Lean version.
@@ -36,3 +38,16 @@ Lean verifies the carrier bound, continuity and preconnectedness, the quadratic 
 
 - [v2, December 2, 2026](https://doi.org/10.5281/zenodo.24747196)
 - [v1, December 2, 2026](https://doi.org/10.5281/zenodo.24745254)
+
+## Proof-chain pilot
+
+The local manuscript and Lean source correspond to [v2](https://doi.org/10.5281/zenodo.24747196). The original single-input study is archived as [v1](https://doi.org/10.5281/zenodo.24745254). The [claim index](../claim-index.json) and [audit instructions](../claim-index.md) link each claim to its evidence.
+
+<!-- claim: RELU2.CARRIERS lean -->
+<!-- claim: RELU2.FIRST-EXIT lean -->
+<!-- claim: RELU2.DIGIT-ACCUMULATOR lean -->
+<!-- claim: RELU2.DOMAIN-SEPARATION paper -->
+<!-- claim: RELU2.POLYHEDRAL paper -->
+
+- `RELU2.CARRIERS`, `RELU2.FIRST-EXIT` and `RELU2.DIGIT-ACCUMULATOR` cover the stated geometric and accumulator lemmas in Lean.
+- `RELU2.DOMAIN-SEPARATION` and `RELU2.POLYHEDRAL` point to the complexity proofs in the manuscript and to exact replays on finite instances.

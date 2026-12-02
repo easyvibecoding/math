@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "DawarShahCounterexamples", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "QutritSatisfiability", "DegreeFourPSD", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "WidthTwoReLU", "GroundedResidual", "CoupledAttention", "AttentionMinimum", "CertifiedEditDistance", "OptionalCycles", "RangeSpanningForest", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "DawarShahCounterexamples", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "QutritSatisfiability", "DegreeFourPSD", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "WidthTwoReLU", "CollisionFloor", "SyntheticAxis", "GroundedResidual", "CoupledAttention", "AttentionMinimum", "CertifiedEditDistance", "OptionalCycles", "RangeSpanningForest", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry"]
 
 [[require]]
 name = "mathlib"
@@ -267,6 +267,14 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "WidthTwoReLU"
 srcDir = "research/width-two-relu"
+
+[[lean_lib]]
+name = "CollisionFloor"
+srcDir = "research/representation-quantization"
+
+[[lean_lib]]
+name = "SyntheticAxis"
+srcDir = "research/representation-quantization"
 leanOptions = { warningAsError = true }
 
 [[lean_lib]]

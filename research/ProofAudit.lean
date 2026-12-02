@@ -50,6 +50,8 @@ import VerificationBounds
 import RankTwoTheta
 import ActivationCertificates
 import WidthTwoReLU
+import CollisionFloor
+import SyntheticAxis
 import GroundedResidual
 import CoupledAttention
 import AttentionMinimum
@@ -81,7 +83,8 @@ elab "#audit_research" : command => do
     `CountableOrthogonality, `OrthogonalChain, `DegreeFourChain, `BoundedArithmetic, `DegreeFourCells,
     `IncidenceCompilation, `SharedIncidenceGeometry, `OrthogonalGluing, `SquareFreeCanonicity,
     `HermitianOrthogonality, `QutritContexts, `QutritSatisfiability, `DegreeFourPSD,
-    `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `WidthTwoReLU, `GroundedResidual,
+    `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `WidthTwoReLU, `CollisionFloor, `SyntheticAxis,
+    `GroundedResidual,
     `CoupledAttention, `AttentionMinimum,
     `CertifiedEditDistance,
     `OptionalCycles,
