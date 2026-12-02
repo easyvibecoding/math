@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usepackage[hidelinks,pdftitle={At Least Ten Complete Bases in Real Three-Dimensional Kochen--Specker Sets},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Prob}{\mathbb P}
+\title{At Least Ten Complete Bases in Real Three-Dimensional Kochen--Specker Sets}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite set of distinct rays in $\mathbb R^3$ with at most nine complete
+orthogonal bases admits a Kochen--Specker $010$-colouring. We select
+one high-scoring ray per base using a random direction on the sphere.
+Two rays private to the same base can never both be selected. This
+observation, together with an edge bound for square-free graphs, gives
+a failure probability at most $249/250$ with a rationally certified
+threshold. The argument excludes all real configurations with at most
+nine bases, including this branch of the search at 25 rays.
+\end{abstract}
+
+\section{Statement}
+
+A ray is a one-dimensional linear subspace of $\mathbb R^3$. For a finite
+set $V$ of distinct rays write $G=(V,E)$ for the graph of perpendicularity
+and $\mathcal B$ for the set of its triangles. Each $B\in\mathcal B$ is a
+complete orthogonal basis. A $010$-colouring is an independent set in $G$
+that meets every $B$. The remaining vertices receive zero. A
+Kochen--Specker (KS) set has no such colouring.
+
+\begin{theorem}\label{thm:nine}
+Every finite real three-dimensional ray set with at most nine complete
+orthogonal bases has a $010$-colouring.
+\end{theorem}
+
+Li and Ganesh \cite[Appendix D]{li} use a spherical argument to show that
+a KS set needs at least nine complete bases. They select all directions
+whose squared inner product with a sampled unit vector exceeds $1/2$.
+That threshold guarantees independence immediately. We allow a lower
+threshold and choose separately inside each basis. The perpendicular
+pairs that can survive this choice are then handled with a probability bound.
+Related measure arguments for subsets of the sphere appear in
+Williams and Constantin \cite{williams}. Cabello's 14-basis construction
+\cite{cabello} is a distinct upper-bound result for three-dimensional
+complex projectors.
+
+\section{A bound using the edges of the orthogonality graph}
+
+We may first remove rays in no complete basis and colour them zero.
+For the remaining graph let $n=|V|$, $e=|E|$, and $b=|\mathcal B|$, so
+$n\leq 3b$. Call a ray private if it belongs to exactly one basis. Let
+$A$ count the edges of bases that have two private endpoints, and put
+\[
+ C=3b+e-A.
+\]
+An edge belongs to at most one basis, since two distinct orthogonal
+rays have a unique line perpendicular to both.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[every node/.style={circle,inner sep=2.6pt,draw=black!58,fill=white},
+ line width=0.9pt]
+ \node[fill=black!12] (s) at (0,1) {$s$};
+ \node (a) at (-1.8,0) {$a$};
+ \node (b) at (-0.65,0) {$b$};
+ \node (c) at (0.65,0) {$c$};
+ \node (d) at (1.8,0) {$d$};
+ \node (x) at (3.35,0) {$x$};
+ \node (y) at (4.5,0) {$y$};
+ \node (w) at (3.925,1) {$w$};
+ \draw[black!45] (s)--(a) (s)--(b) (s)--(c) (s)--(d);
+ \draw[blue!65!black,very thick] (a)--(b) (c)--(d) (w)--(x)--(y)--(w);
+ \draw[orange!75!black,dashed] (d)--(x);
+\end{tikzpicture}
+\caption{If only $s$ is shared, the blue edges require no conflict
+check when each triangle selects one ray. A possible cross edge, shown
+dashed, still requires a check.}
+\label{fig:private}
+\end{figure}
+
+Let $z$ be uniform on the unit sphere and use unit representatives for
+the rays. Write $r_v=|z\cdot v|^2$. Fix $1/3<t<1/2$ and call $v$ high
+if $r_v>t$. In each basis with at least one high ray choose one such ray,
+for example its highest-scoring ray with a fixed tie rule. Declare a ray
+selected if any basis chose it. For a basis edge with private endpoints,
+only that basis can choose either endpoint. Hence the two endpoints
+cannot both be selected.
+
+For a unit ray the probability of being high is $1-\sqrt t$.
+Let $q(t)$ be the probability that two given perpendicular rays are
+both high. Rotation invariance makes this a function of $t$ alone.
+Three rays of a basis cannot all be high, since their scores sum to
+one. Inclusion--exclusion therefore gives the chance that a basis
+has no high ray as $3\sqrt t-2+3q(t)$. A union bound over missed
+bases and the $e-A$ edges still requiring a check yields
+\begin{equation}\label{eq:union}
+ \Prob(\text{missed basis or perpendicular selected pair})
+ \leq b(3\sqrt t-2)+Cq(t).
+\end{equation}
+If the right hand side is less than one, some sample selects an
+independent set meeting every basis. This criterion applies to
+individual configurations for any number of bases.
+
+\section{Bounding the number of checks}
+
+The two-dimensional perpendicular spaces of two distinct rays intersect
+in exactly one line. Thus any two vertices have at most one common
+neighbour. If $d_v$ is the degree of $v$, counting two-edge paths by their
+middle vertex gives
+\[
+ \sum_v \binom{d_v}{2}\leq\binom n2 .
+\]
+For every nonnegative integer $d$ we have $\binom d2\geq 5d-15$, with
+difference $(d-5)(d-6)/2$. The degree sum is $2e$, so
+\begin{equation}\label{eq:edges}
+ 20e\leq n(n+29).
+\end{equation}
+
+For each $v$ let $m_v$ be its number of bases. Summing incidences gives
+$\sum_v m_v=3b$ and $\sum_v(m_v-1)=3b-n$. For a shared ray,
+$m_v\geq2$ implies $m_v\leq2(m_v-1)$. Each incidence with a shared
+ray touches two edges of its basis. Counting these with multiplicity
+gives $3b-A\leq 4(3b-n)$. The trivial bound $3b-A\leq3b$ still applies,
+so
+\begin{equation}\label{eq:budget}
+ C\leq e+\min\{3b,\ 4(3b-n)\}.
+\end{equation}
+
+For $b\leq9$ we have $n\leq27$. If $n\leq20$, \eqref{eq:edges}
+gives $e\leq49$, and hence $C\leq49+27=76$. If $21\leq n\leq27$,
+\[
+ C\leq \frac{n(n+29)}{20}+4(27-n)
+   = 108-\frac{n(51-n)}{20}\leq 76.5.
+\]
+The last inequality follows from
+$n(51-n)-630=(n-21)(30-n)\geq0$. Since $C$ is an integer,
+this again gives $C\leq76$.
+
+\section{The spherical bound with rational constants}
+
+Use coordinates in which the two perpendicular rays are the first
+two axes. Write the sample as
+\[
+ (\sqrt{1-z_3^2}\cos\theta,\ \sqrt{1-z_3^2}\sin\theta,\ z_3).
+\]
+The area element in these coordinates is $d\theta\,dz_3$, obtained by
+taking the norm of the cross product of the two partial derivatives.
+Thus $\theta$ is uniform modulo $2\pi$ and $z_3$ uniform on $[-1,1]$.
+This also gives the one-ray probability $1-\sqrt{t}$ above.
+Put $\delta=1-2t$. The two axes can both be high only when
+$|z_3|<\sqrt\delta$. In the first quadrant the allowable angles run
+from $\arcsin\sqrt{t/(1-z_3^2)}$ to its complement in $\pi/2$.
+The other three quadrants have the same interval length. It follows that
+\begin{equation}\label{eq:area}
+ q(t)=\frac{2}{\pi}\int_0^{\sqrt\delta}
+ \arcsin\!\left(\frac{\delta-u^2}{1-u^2}\right)\,du .
+\end{equation}
+Indeed $\pi/2-2\arcsin x=\arcsin(1-2x^2)$ on the range in question.
+
+The argument of $\arcsin$ lies in $[0,\delta]$. On this interval the
+derivative of $\arcsin$ is at most $(1-\delta^2)^{-1/2}$. Using
+$1-u^2\geq1-\delta$ in \eqref{eq:area} gives
+\[
+ q(t)\leq
+ \frac{4\delta^{3/2}}{3\pi(1-\delta)\sqrt{1-\delta^2}} .
+\]
+At $t=12/25$ we have $\delta=1/25$. The inequalities $\pi>3$
+and $\sqrt{1-1/625}>99/100$ give
+\[
+ q(12/25) < \frac{10}{2673} < \frac{3}{800}.
+\]
+Also $\sqrt{12/25}<693/1000$, since the square of the rational number
+is larger than $12/25$. In particular $3\sqrt{12/25}-2<79/1000$.
+By \eqref{eq:union}, for at most nine bases the failure probability
+is at most
+\[
+ 9\cdot\frac{79}{1000}+76\cdot\frac{3}{800}
+ =\frac{249}{250}<1 .
+\]
+This proves Theorem~\ref{thm:nine}.
+
+\begin{corollary}\label{cor:ten}
+If a real KS set has ten complete bases, then $e+30-A\geq69$
+after removing the rays outside the bases.
+\end{corollary}
+\begin{proof}
+For $0\leq u\leq\sqrt\delta$, use
+$(1-u^2)^{-1}\leq1+u^2/(1-\delta)$ in \eqref{eq:area}. Integrating
+the resulting polynomial bound on the integrand gives
+\[
+ q(t)\leq
+ \frac{4\delta^{3/2}}{3\pi\sqrt{1-\delta^2}}
+ \left(1+\frac{\delta}{5(1-\delta)}\right).
+\]
+At $t=47/100$ we have $\delta=3/50$.
+We use $\sqrt\delta<49/200$, $(1-\delta^2)^{-1/2}<501/500$,
+$\pi>6283/2000$, and $\sqrt t<68557/100000$.
+The first, second, and fourth inequalities follow by squaring.
+The resulting bounds are $q(t)<317/50000$ and
+$3\sqrt t-2<5671/100000$.
+For $b=10$ and $C\leq68$, \eqref{eq:union} is therefore at most
+$49911/50000<1$.
+\end{proof}
+
+\section{Scope and verification}
+
+The new bound counts complete bases. The public interval for the minimum
+number of rays remains $[25,31]$, using the certified 24-ray exclusion
+of Li and Ganesh \cite{li} and the Conway--Kochen example recorded by
+Peres \cite{peres}. Any search at 25 rays can start with ten bases.
+The estimate \eqref{eq:union} uses the actual count of checked edges.
+In particular Corollary~\ref{cor:ten} imposes a density condition
+on the next basis-count branch.
+
+The companion Lean~4 file checks the edge bound from common-neighbour
+uniqueness, the shared-incidence inequality, the one-ray estimate,
+the upper bound on the pair integral at $12/25$, and the implication
+from the event bounds to a $010$-colouring.
+The derivation of the uniform spherical sampling bounds and the
+translation from ray geometry to the finite inputs of these lemmas are
+given in the text. A rational replay checks the constants in the
+ten-basis corollary. The integer-coordinate replay reconstructs the
+$(31,71,17)$ counts of the Conway--Kochen example from the data in
+\cite{kernaghan} and checks its \(010\)-uncolourability and the colourability
+of all its single-ray deletions.
+
+\paragraph{AI use.}
+GPT-6.2 Sol assisted with literature lookup, deriving and checking the
+proof, writing the Lean and Python files, and drafting the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{li}
+Z. Li and V. Ganesh.
+\emph{Climbing the SkyLadder. A Certified Lower Bound of 25 for
+Kochen--Specker Sets in $\mathbb R^3$}.
+Preprint, 2026. \href{https://arxiv.org/abs/2611.35799}{arXiv:2611.35799}.
+
+\bibitem{williams}
+T. Williams and A. Constantin.
+\emph{Maximal non-Kochen--Specker sets and a lower bound on the size of
+Kochen--Specker sets}.
+\href{https://arxiv.org/abs/2403.05230}{arXiv:2403.05230}.
+
+\bibitem{cabello}
+A. Cabello.
+\emph{Simplest Kochen--Specker Set}.
+Physical Review Letters 135, 190203 (2025).
+\href{https://doi.org/10.1103/fx9d-488z}{doi:10.1103/fx9d-488z}.
+
+\bibitem{peres}
+A. Peres.
+\emph{Quantum Theory. Concepts and Methods}.
+Kluwer Academic Publishers, 1993, plate II.
+\href{https://doi.org/10.1007/0-306-47120-5}{doi:10.1007/0-306-47120-5}.
+
+\bibitem{kernaghan}
+M. Kernaghan.
+\emph{The Algebraic Landscape of Kochen--Specker Sets in Dimension Three}.
+Preprint, 2026. \href{https://arxiv.org/abs/2603.16988}{arXiv:2603.16988}.
+\end{thebibliography}
+
+\end{document}

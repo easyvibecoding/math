@@ -14,6 +14,7 @@
 
 | 題目 | 成果與驗證 |
 |---|---|
+| [實三維 Kochen–Specker 集的基底下界](research/real-ks-basis-bound/README.zh-TW.md) | 球面選取法證明任何實三維 KS 集至少需要十組完整基底，恰好十組時還須滿足正交邊數條件。[論文](research/real-ks-basis-bound/paper.pdf) · [Lean 4](research/real-ks-basis-bound/BasisBound.lean) |
 | [最大度數四的三維正交實現空間](research/degree-four-orthogonal-singularities/README.zh-TW.md) | 24 與 143 頂點的有理交叉奇點。有限、連通、二分的度數四圖已具局部概形普適性，度數三不足。 [論文](research/degree-four-orthogonal-singularities/paper.pdf) · [Lean 4](research/degree-four-orthogonal-singularities/prior-matroid/MatroidNode.lean) |
 | [三維複數投影的強滿足性](research/qutrit-satisfiability/README.zh-TW.md) | 三能階投影的強滿足性為 $\exists\mathbb R$ 完全。歸約使用顯式秩一模板與 Hermitian 實數檢查。[論文](research/qutrit-satisfiability/paper.pdf) · [Lean 4](research/qutrit-satisfiability/QutritSatisfiability.lean) |
 | [零邊秩三 PSD 補全的度數四分界](research/degree-four-psd/README.zh-TW.md) | 度數至多三時，只有 $K_4$ 分量會阻止補全。在連通且最大團大小為三的四正則圖上，問題為 $\exists\mathbb R$ 完全。[論文](research/degree-four-psd/paper.pdf) · [Lean 4](research/degree-four-psd/DegreeFourPSD.lean) |

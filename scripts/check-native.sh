@@ -15,6 +15,10 @@ python3 -B research/qutrit-satisfiability/check.py > "$build/qutrit.json"
 diff -u research/qutrit-satisfiability/results.json "$build/qutrit.json"
 python3 -B research/degree-four-psd/check.py > "$build/degree-four-psd.json"
 diff -u research/degree-four-psd/results.json "$build/degree-four-psd.json"
+python3 -B research/real-ks-basis-bound/verify.py > "$build/real-ks.json"
+diff -u research/real-ks-basis-bound/verification.json "$build/real-ks.json"
+python3 -B research/real-ks-basis-bound/ten_bases.py > "$build/real-ks-ten-bases.json"
+diff -u research/real-ks-basis-bound/ten-bases-counts.json "$build/real-ks-ten-bases.json"
 
 "$cc" -std=c17 -Wall -Wextra -Werror -fsyntax-only research/path-solve/patch_decisions.c
 

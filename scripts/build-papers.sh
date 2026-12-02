@@ -67,6 +67,7 @@ compile_paper "$repo/research/orthogonal-gluing" paper.tex orthogonal-gluing
 compile_paper "$repo/research/square-free-canonicity" paper.tex square-free-canonicity
 compile_paper "$repo/research/hermitian-orthogonality" paper.tex hermitian-orthogonality
 compile_paper "$repo/research/qutrit-satisfiability" paper.tex qutrit-satisfiability
+compile_paper "$repo/research/real-ks-basis-bound" paper.tex real-ks-basis-bound
 compile_paper "$repo/research/degree-four-psd" paper.tex degree-four-psd
 
 compile_paper "$repo/research/verification-representations" report.tex verification-representations
