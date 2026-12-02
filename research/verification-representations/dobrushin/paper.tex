@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Quantitative Dobrushin Bounds for the Craig Free Interpolation}
+\newcommand{\PaperShortTitle}{Dobrushin Bounds for the Craig Interpolation}
+\newcommand{\PaperDate}{December 2, 2026}
+\input{../../paper-style.tex}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\begin{document}
+\paperheading
+\begin{papersummary}
+We turn the gapped free Wilson interpolation of Craig into a nearest-neighbor
+Majorana Hamiltonian on the parent lattice. The conversion preserves the
+certified one-particle lower gap \(0.4504\). An explicit cutoff and finite-range
+propagation estimate verify the smallness hypothesis of the quantum Dobrushin
+comparison theorem for parity-even onsite and nearest-neighbor interactions.
+We obtain an all-temperature uniqueness interval, stretched-exponential bounds
+on the influence of defects and on bulk correlations, and a ground-state gap
+of at least \(0.4\). The constants are sufficient and highly conservative.
+For quadratic defects a separate resolvent bound gives more quantitative
+information on the Majorana two-point matrix.
+\end{papersummary}
+
+\section{Statement and the Majorana conversion}
+Use the parent metric \(d(x,y)=\norm{x-y}_1\) on \(\Gamma=\mathbb Z^4\).
+Let \(H_s,\ 0\le s\le1\), be the translation-invariant operator of
+Craig's (179), with identity gauge links. The certified interval in the
+companion free-gap note gives
+\(\sigma(H_s)\cap(-g,g)=\varnothing\) with \(g=563/1250=0.4504\).
+We work either with \(r=324\) complex modes at each parent site
+(81 children times 4 spin components), or with \(r=4860\) after restoring
+all 15 identical color copies. We allow the local interaction to mix colors.
+\cite[(172), (177), (179)--(180)]{craig}
+
+Write \(H_s=A+\mathrm{i}B\) in the real-space site basis, so
+\(A^\top=A\), \(B^\top=-B\). With Majoranas
+\(\gamma_1=c+c^\dagger,\ \gamma_2=\mathrm{i}(c^\dagger-c)\) on each mode,
+set
+\[
+h=\mathrm{i}\begin{pmatrix}B&A\\-A&B\end{pmatrix},\qquad
+U=\frac1{\sqrt2}\begin{pmatrix}I&\mathrm{i}I\\ I&-\mathrm{i}I\end{pmatrix}.
+\]
+The blocks respect the site decomposition. Direct multiplication gives
+\(h^*=h,\ \bar h=-h,\ UhU^*=H_s\oplus(-\overline{H_s})\).
+In finite volume \(\frac14\sum_{uv}h_{uv}\gamma_u\gamma_v\)
+equals \(d\Gamma(H_s)-\frac12\operatorname{Tr}H_s\); the equality follows
+by expanding the Majoranas and using the canonical anticommutation relations.
+In one mode the contribution is \(E(c^\dagger c-\frac12)\).
+The scalar has no effect on the dynamics. This is the Majorana convention
+of Becker, Singh and Teufel (BST), (3), (6), and (7). \cite{bst}
+
+By (177), the Wilson norm is at most \(7\). The lifted coarse endpoint
+is an orthogonal direct sum of the coarse Wilson operator and \(\gamma_5\);
+convex interpolation preserves the norm bound. In the parent basis
+one directional hopping block of the fine endpoint is a seam partial
+shift times a Wilson spin projector and a unitary \(-\gamma_5\).
+The coarse block is the same directional Wilson hopping embedded by the
+site isometry \(I\). Both have norm at most one. There are eight
+neighbors, so the offsite block row and column sums are at most eight.
+
+\begin{theorem}
+Take even self-adjoint terms \(V(Z)\) which vanish unless \(Z\) is a
+singleton or a nearest-neighbor pair. Let
+\(J=\sup_x\sum_{Z\ni x}\norm{V(Z)}<\infty\).
+For \(\Phi=\Phi_h+\lambda V\) set \(u=|\lambda|J\).
+The following constants are uniform in \(s\) and inverse temperature
+\(\beta>0\).
+\[
+\begin{array}{c|c|c|c|c}
+r & u\text{ at most} & b & C_{\rm loc} & C_{\rm cov}\\ \hline
+324  & 2^{-1460} & 1/128000 & 2^{380} & 2^{174}\\
+4860 & 2^{-1580} & 1/448000 & 2^{400} & 2^{178}
+\end{array}
+\]
+There is one bulk KMS state at each \(\beta>0\) and one bulk ground state
+with a many-body GNS gap at least \(0.4\).
+Let \(\Psi\) be any even self-adjoint interaction with
+\(\sup_x\sum_{Z\ni x}|Z|\norm{\Psi(Z)}<\infty\), and put
+\(S=\bigcup_{\Psi(Z)\ne0}Z\), with \(d(y,\varnothing)=\infty\).
+For every perturbed \(\beta\)-KMS state \(\rho\) and local observable \(O\)
+supported in \(Y\), the corresponding bulk state \(\omega_{\beta,\lambda}\)
+satisfies
+\[
+\big|\rho(O)-\omega_{\beta,\lambda}(O)\big|
+\le C_{\rm loc}\norm{O}\sum_{y\in Y}e^{-b\sqrt{d(y,S)}}.
+\]
+Without a defect, observables \(O_1,O_2\) supported in \(X,Y\) have
+\[
+\big|\operatorname{Cov}_{\omega_{\beta,\lambda}}(O_1,O_2)\big|
+\le C_{\rm cov}\norm{O_1}\norm{O_2}\min(|X|,|Y|)
+e^{-b\sqrt{d(X,Y)}}.
+\]
+\end{theorem}
+
+\section{Explicit input to the comparison theorem}
+\paragraph{Interaction bounds.}
+The onsite quadratic energy norm is at most \(7r/2\) by the centered
+second quantization of its single-site block. A bond term has norm
+at most \(r\): the corresponding two-site one-particle matrix has
+eigenvalues equal to the positive and negative singular values of the
+hopping block. Thus the unweighted site sum of all bulk term norms
+is at most \(7r/2+8r+u\le B_0:=16r\) for \(u\le1\).
+BST's input norm with \(\mu=\theta_{\rm in}=1\) is
+\(\sup_x\sum_{Z\ni x}|Z|e^{\operatorname{diam} Z}\norm{\Phi(Z)}\).
+By (10) it is at most \(2r(7+8e)+2eu\), and twice this number is below
+\(v:=12B_0\). The interaction hypotheses of regime (A) follow. For example,
+\(V(\{x\})=n_{x,1}n_{x,2}\) at every site has \(J=1\);
+using one norm-one density product on every bond gives \(J=8\).
+
+\paragraph{Thermal and ground-state kernels.}
+Let \(\widehat f\) be the indicator of \([-8,-21/50]\) convolved with
+the infinite product convolution of uniform probability measures on
+\([-a_j,a_j]\), where \(a_j=1/(100j^2)\). Their radii sum to less
+than \(1/50\). The indicator remains one on \([-7,-g]\), and the whole
+support lies strictly below \(-2/5\).
+Taking derivatives on the first \(k\) boxes gives
+\(\norm{\widehat f^{(k)}}_1\le 8\cdot100^k(k!)^2\).
+This follows from the variation \(1/a_j\) of the derivative of the
+\(j\)-th uniform density. The next box gives an \(L^1\) density, and
+using more boxes for higher orders gives a smooth compactly supported
+function. The shifted branch \(e^{\beta\omega/2}\widehat f(\omega)\)
+obeys
+\(\norm{(e^{\beta\omega/2}\widehat f)^{(k)}}_1\le8\cdot128^k(k!)^2\)
+since \(x^\ell e^{-(2/5)x}\le (5/2)^\ell\ell!\) for \(x=\beta/2\).
+Fourier inversion and integration by parts give, for both
+\(k_\beta=f_\beta=f+\overline{f(\cdot+\mathrm{i}\beta/2)}\) and \(k_\infty=f\),
+\[
+|k_\beta(t)|\le 16e^{-\sqrt{|t|}/20},\qquad
+\int |k_\beta|\le 25600,\qquad
+\int |t k_\beta(t)|\,dt\le 61440000.
+\]
+Indeed, for \(j=\lfloor\sqrt{|t|/512}\rfloor\) the derivative bound
+yields \(4^{-j}\) times \(16/(2\pi)\), and \(\log(4)/\sqrt{512}>1/20\).
+The moments follow by substituting \(t=y^2\) on both half lines.
+The compact support and the detailed-balance symmetry give the analytic
+elements and thermal annihilation identity of BST (36)--(39) and
+Propositions 5.1 and 5.5(i). The plateau on the actual spectral band yields
+the free reference coefficients of (29). For the ground family use
+(48)--(50) with the same plateau and the negative support.
+
+\paragraph{Weighted reference coefficients.}
+Let \(P_\pm\) be the positive/negative spectral projections of \(h\),
+\(a_\beta(z)=(1+e^{-\beta z})^{-1/2}\), and
+\(R_\beta=a_\beta(|h|)\). Use the positive contour with real sides
+\(1/4,8\) and imaginary sides \(\pm1/8\), and its reflected negative
+contour. Each has length 16 and distance at least \(1/8\) from the spectrum.
+On the positive contour \(|a_\beta(z)|,|a_\beta(-z)|\le2\).
+For \(\beta\le4\), the real part of \(e^{-\beta z}\) is nonnegative,
+and for \(\beta>4\) its magnitude is below \(1/2\). Use
+\(a_\beta(-z)=e^{-\beta z/2}a_\beta(z)\) in the right half plane.
+Conjugation by the bounded site multiplier \(e^{f(x)/200}\) for
+any bounded 1-Lipschitz \(f\) changes \(h\) by at most
+\(8(e^{1/200}-1)\le8/199\).
+The resolvent norm on the contour after conjugation is below 16.
+Taking truncated distance functions and using Cauchy's formula,
+each band contribution has block bound \(100e^{-d/200}\).
+This bounds \(a_\beta(\pm h),R_\beta,P_\pm\) by \(200e^{-d/200}\)
+including both bands. Also, \(a_\beta(\pm h)\) use
+two bands with each analytic factor bounded by \(\sqrt2\), and the
+conjugated inverse is below 12 since \(1/8-8/199>1/12\).
+Their bound after multiplication by \(\sqrt2\) is then
+\(2(16/(2\pi))\,2\,12\,e^{-d/200}<200e^{-d/200}\).
+The same bound covers the \(\sqrt2 P_\pm\) coefficients and the identity
+normalizer at zero temperature.
+
+Set \(n=2r\), the number of complex modes in the doubled algebra, and
+\(W(D)=e^{b\sqrt D}\), with \(b\) from the table.
+Since \(b\sqrt j\le j/400\) for integer \(j\ge1\),
+the normalizer's entrywise weighted Schur norm is at most
+\(M=200n\,2^{54}\). Indeed the number of sites at distance \(j\)
+is at most \((2j+1)^4\) and
+\(\sum_{j\ge0}(2j+1)^4e^{-j/400}\le 2^4\,4!\,401^5<2^{54}\).
+The two copies contribute at most \(2M\) to the free reference coefficient
+norm in Hypothesis 4.6(i), so \(C_0=2^{80}\) suffices in both cases.
+The Parseval relation of the free family follows from (29)--(31) and
+the zero-temperature limit in BST Remark 5.2.
+
+\section{Filtered shell bounds and consequences}
+\paragraph{Truncating the dynamics.}
+Write \(N_R=(2R+1)^4\ge|B_R(x)|\).
+Use the local approximation bound in BST \S8.3 (from \cite{teufel})
+on the dynamics restricted to the ball. A crossing bond commutes with
+the trace conditional expectation to \(B_{R-1}\). For \(R\ge1\) its
+commutator with an evolved Majorana at the center is at most
+\(4\norm{\Phi(Z)}e^{v|t|-(R-1)}\).
+The sum of crossing norms is at most \(B_0N_R\).
+Duhamel integration, with \(4eB_0/v<1\), yields a full versus restricted
+evolution error bounded by \(\min(2,N_Re^{v|t|-R})\) on a Majorana.
+For \(R=0\) the same estimate follows from the direct commutator bound.
+If every defect term is outside the ball, the same estimate applies to
+the defective dynamics. Only the bulk terms coupling the ball to its
+complement occur in Duhamel, since the exterior even interaction
+commutes with the algebra of the ball. The argument holds in finite
+volumes first and passes to the thermodynamic dynamics of BST
+Proposition B.1.
+
+Let \(a=8b\). In the two rows \(40\sqrt{2v}<1/a\).
+Splitting the filter integral at \(|t|=R/(2v)\) bounds the integrated
+truncation error by \(250000 N_R e^{-a\sqrt R}\).
+The early part is at most \(25600 N_R e^{-R/2}\).
+For the tail, \(2\int_{|t|\ge T}|k_\beta(t)|dt
+\le204800e^{-\sqrt T/40}\) by using half the exponential for integration.
+
+\paragraph{Smallness of the interaction.}
+Telescope the difference between the two filtered dynamics
+(coupling \(\lambda\) and zero) through successive radii about the
+input site \(y\). Let \(\Delta_R\) denote one such filtered shell,
+including \(R=0\) as the onsite term. Finite-volume Duhamel gives
+\(\norm{\Delta_R}\le4(61440000)uN_R\). Using the two truncation
+errors for each dynamics gives independently
+\(\norm{\Delta_R}\le 2\cdot10^6N_Re^{-a\sqrt R}\) for \(R\ge1\),
+since \(\sqrt R-\sqrt{R-1}\le1\) and \(e^a<2\).
+At \(R=0\) use the integral bound \(2(25600)\).
+Taking the geometric mean gives
+\[
+\norm{\Delta_R}\le 3\cdot10^7 N_R\sqrt u\,e^{-a\sqrt R/2}.
+\]
+To incorporate the thermal normalization in (39), associate its matrix
+entry from \(y\) to \(x\) with \(Z=B_R(y)\cup\{x\}\). Then
+\(|Z|\le2N_R\) and \(W(\operatorname{diam}Z)\le W(d(x,y))e^{2b\sqrt R}\).
+For a fixed site \(z\), memberships \(z\in B_R(y)\) sum over at
+most \(N_R\) centers \(y\), each with \(n\) labels, followed by the
+weighted column sum of the normalizer. Membership \(z=x\) sums over
+the \(n\) labels at \(z\) followed by its weighted row sum.
+The two copies give at most another factor of two. Combining the
+terms with equal supports by the triangle inequality proves that the
+left hand side of BST Hypothesis 4.6(ii) is bounded by
+\[
+8nM(3\cdot10^7)\sqrt u
+\sum_{R\ge0}(2R+1)^{12}e^{-(a/4)\sqrt R}.
+\]
+For integer \(p\ge0\),
+\(\sum_{R\ge0}(2R+1)^p e^{-c\sqrt R}
+\le2^{p+1}(2p+1)!(1+1/c)^{2p+2}\).
+Group radii by \(\lfloor\sqrt R\rfloor\), use
+\(e^{-c}\le(1+c)^{-1}\), and sum the binomial generating function.
+The sum for \(p=12\) is below \(2^{513}\) and \(2^{565}\), respectively.
+The corrections are bounded by \(2^{623}\sqrt u\) and \(2^{683}\sqrt u\).
+The stated smallness conditions imply the required
+\(\varepsilon\le[32n(1+C_0)]^{-1}\) in Lemma 4.8. Thus
+\(\norm{\mathsf K}^{\rm Sch}_W\le1/2\) and
+\(\norm{\mathsf T}^{\rm Sch}_W\le1+C_0\).
+Thermal annihilation and Theorem 4.9 imply uniqueness at every positive
+temperature. The same bound applies to the ground-state family.
+The product extension of each ground state is annihilated by this family,
+so Theorem 4.9 fixes the ground-state expectations as well.
+Its negative frequency support below \(-0.4\) annihilates the spectral
+subspace \([0,0.4]\) on the doubled ground-state GNS space by the energy
+transfer argument of BST Proposition 5.8(i).
+Applying Theorem 4.9 to a vector in this subspace orthogonal to the
+vacuum and restricting to the first copy as in \S6.4 proves the gap.
+
+\paragraph{Defects and correlations.}
+At a site \(y\) of distance \(D\ge1\) from \(S\), truncate to the common
+ball of radius \(D-1\). The filtered difference is at most
+\(10^6(2D+1)^4e^{-a\sqrt D}\), also valid at \(D=0\) by the trivial
+bound. After multiplication by \(W(D)\) take the supremum bounded by
+the sum for \(p=4\) and \(c=a/4\), then apply the two-copy
+normalizer bound \(2M\). Lemma 4.12 doubles the resulting bound on
+the annihilation error. Thus \(C_S\le 2^{278}\) and \(2^{302}\) in
+Corollary 4.11, which has prefactor \(4n(1+C_0)C_S\).
+For the clean covariance, Corollary 4.13 gives prefactor
+\(8n\norm{\mathsf T}^{\rm Sch}_W\norm{\mathsf L}^{\rm Sch}_W
+\le4n(1+C_0)^2\). These yield the stated table entries.
+
+\section{An exponential two-point estimate for quadratic changes}
+The two oriented Wilson contributions on an axis have orthogonal input
+and output spin sectors, including in the lifted coarse block.
+For a bounded 1-Lipschitz distance function \(f\), the weighted difference
+on that axis has norm at most \(e^\alpha-1\); triangle inequality across
+the four axes gives \(4(e^\alpha-1)\). This also holds after the
+sitewise Majorana conversion. Take \(\alpha=\log(1+g/16)\) so the
+norm difference is \(g/4\). The conjugated resolvents at \(\pm\mathrm{i}\omega\)
+have norm at most \((\sqrt{g^2+\omega^2}-g/4)^{-1}\).
+
+For \(x\ne y\), the Majorana covariance block is the corresponding block
+of \(\tanh(\beta h/2)\), by BST \S2.3. The Matsubara expansion is
+\(\tanh(\beta h/2)=\frac4\beta\sum_{j\ge0}h(h^2+\omega_j^2)^{-1}\),
+where \(\omega_j=\pi(2j+1)/\beta\). Bounding \(h\) after conjugation
+by \(7+g/4\) and using the two resolvents gives
+\[
+\big\|[\tanh(\beta h/2)]_{xy}\big\|
+\le\frac{16(7+g/4)}{9g}\,e^{-\alpha d(x,y)}.
+\]
+For a quadratic perturbation \(Q=P_S QP_S=Q^*\) with \(\bar Q=-Q\),
+take \(S\) finite and \(q=\norm{Q}\le g/2=0.2252\).
+For either resolvent, the difference factors as
+\(-R Q(1+RQ)^{-1}R\) with the middle factor supported on \(S\).
+Its middle norm is at most \(q/(1-q/g)\).
+Conjugation of the two exterior legs uses the two distances to \(S\);
+the Matsubara sum of \((g^2+\omega_j^2)^{-1}\), multiplied by \(4/\beta\),
+is at most \(1/g\). Consequently
+\[
+\big\|[\tanh(\beta(h+Q)/2)-\tanh(\beta h/2)]_{xy}\big\|
+\le\frac{16q}{9(g-q)}
+e^{-\alpha(d(x,S)+d(y,S))}.
+\]
+This gives an explicit bound for a different interaction class with the
+same free input. The many-body comparison covers quartic terms and arbitrary
+local observables. The two-point result uses the quadratic structure and
+gives exponential spatial decay. Both constants are uniform in temperature.
+
+\paragraph{A quartic endpoint check.}
+At \(s=1\), the copied coarse space and its orthogonal complement decouple.
+Every complement site has flat modes of energies \(+1\) and \(-1\).
+Choose two of energy \(+1\) and add
+\(\lambda n_{x,1}n_{x,2}\) on each site. These two modes have local
+energies \(0,1,1,2+\lambda\), and the remaining flat and coarse modes
+retain their free gap of one. Hence for \(\lambda>-2\) the bulk ground
+state is unique and the gap is exactly \(\min(1,2+\lambda)\).
+The Gibbs state factorizes between the coarse sector and the site
+factors of the flat sector. This example exhibits how much slack a
+universal sufficient estimate can have for a particular interaction.
+
+\begin{thebibliography}{9}\small
+\bibitem{craig} N. Craig. \href{https://arxiv.org/html/2610.09093v1#A2}
+{A gauge-invariant measure for lattice chiral fermions}. arXiv:2610.09093v1.
+\bibitem{bst} L. Becker, H. P. Singh, and S. Teufel.
+\href{https://arxiv.org/html/2611.27873v2}{Quantum Dobrushin comparison and
+locality of fermionic equilibrium states}. arXiv:2611.27873v2.
+\bibitem{teufel} S. Teufel.
+\href{https://arxiv.org/abs/2611.03441}{Lossless propagation bounds for
+long-range fermionic interactions}. arXiv:2611.03441v1, Theorem 2.9.
+\end{thebibliography}
+\end{document}

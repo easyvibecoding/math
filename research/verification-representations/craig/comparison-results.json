@@ -1,0 +1,41 @@
+{
+  "geometric_constants": {
+    "epsilon_for_geometry": "1/1000000",
+    "maximum_plaquette_swaps": 108,
+    "short_transport_per_epsilon": 109,
+    "su5_curvature_per_epsilon": 18312,
+    "original_edge_consistency_per_epsilon": 40439,
+    "local_operator_error_per_epsilon_times_L_plus_1": 659232
+  },
+  "requested_replay": {
+    "method": "triangle inequality",
+    "free_lower_bound": "2251/5000",
+    "window_width": 31,
+    "window_difference": "2/641",
+    "comparison_constant": 288000000,
+    "epsilon": "3/250000000000",
+    "comparison_gap": "9/40",
+    "squared_margin": "1003591139289/1605003906250000"
+  },
+  "squared_localization_with_given_constant": {
+    "method": "squared identity",
+    "free_lower_bound": "2251/5000",
+    "window_width": 19,
+    "window_difference": "2/241",
+    "comparison_constant": 288000000,
+    "epsilon": "1/39062500000",
+    "comparison_gap": "9/40",
+    "squared_margin": "4492800967/28359863281250"
+  },
+  "refined_geometry_and_squared_localization": {
+    "method": "squared identity",
+    "free_lower_bound": "2251/5000",
+    "window_width": 19,
+    "window_difference": "2/241",
+    "comparison_constant": 659232,
+    "epsilon": "7/625000000",
+    "comparison_gap": "9/40",
+    "squared_margin": "6673864181951/221561431884765625"
+  },
+  "failure_check": "Equation (202) at L=31 fails the target even with zero local error."
+}

@@ -43,6 +43,10 @@ import OrthogonalGluing
 import SquareFreeCanonicity
 import HermitianOrthogonality
 import QutritContexts
+import VerificationBounds
+import CraigDobrushin
+import OnsiteQuartic
+import CraigGeometry
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -63,7 +67,8 @@ elab "#audit_research" : command => do
     `MatroidOrthogonality, `OrthogonalConventions, `OrthogonalRealizationSpaces,
     `CountableOrthogonality, `OrthogonalChain, `DegreeFourChain, `BoundedArithmetic, `DegreeFourCells,
     `IncidenceCompilation, `SharedIncidenceGeometry, `OrthogonalGluing, `SquareFreeCanonicity,
-    `HermitianOrthogonality, `QutritContexts]
+    `HermitianOrthogonality, `QutritContexts,
+    `VerificationBounds, `CraigDobrushin, `OnsiteQuartic, `CraigGeometry]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let owners := env.header.moduleNames.map fun module =>
     libraries.findIdx? (·.isPrefixOf module)

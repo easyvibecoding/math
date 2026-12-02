@@ -1,0 +1,541 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Locality and Geometric Stability of Weakly Interacting Craig Interpolations in Admissible Gauge Backgrounds}
+\newcommand{\PaperShortTitle}{Geometric Stability of Craig Interpolations}
+\newcommand{\PaperDate}{December 2, 2026}
+\input{../../../paper-style.tex}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\begin{document}
+\paperheading
+\begin{papersummary}
+We study six extensions of the weakly interacting Craig interpolation.
+Normalized total-color densities give a gauge-invariant quartic model
+with explicit temperature-uniform exponential clustering and a uniform
+finite-torus many-body gap on globally admissible \(SU(5)\) backgrounds.
+The imaginary-time estimates imply a quantitative locality bound for
+the ground-line Berry curvature. A coupling--refinement rectangle
+gives an exact boundary-corrected transgression. For a compatible
+centered chiral-density interaction, conjugate-color cancellation
+gives an absolutely convergent bare refinement current at fixed
+weak coupling on a fixed original torus. A type-dependent tree majorant captures
+active-orbital information, and the flat coarse endpoint supplies exact
+strong-coupling crossings that also force finite-torus gap closings
+for interpolations sufficiently close to that endpoint.
+\end{papersummary}
+
+Craig's free comparison constructs a local chiral measure current
+from a sequence of one-particle projectors. De Roeck and Salmhofer
+provide the fermionic perturbation expansion used here. Quantum
+Dobrushin comparison gives positive-temperature uniqueness and
+stability to distant defects for weak perturbations of gapped
+quadratic systems. Our fixed-coupling result concerns the geometric
+limit under repeated refinement of a specified gauge-invariant
+interaction. \cite{craig,drs,bst}
+
+L\"uscher's construction concerns a Weyl Grassmann measure.
+Nonperturbative anomaly cancellation has also been studied for
+lattice models coupled to noncompact \(U(1)\) fields.
+Here the gauge field is a fixed external \(SU(5)\) background
+and the object being refined is an auxiliary ground line.
+\cite{luscher,mastropietro,bmp}
+
+\section{Gauge-invariant weak interactions}
+Let \(H_{n,s}(U)\) be Craig's Hermitian Wilson comparison operator,
+and use \(R=\mathbf{10}\oplus\overline{\mathbf5}\), of dimension 15.
+The parent spacing is \(h_n=3^{-n}\). For a globally admissible
+original gauge field with \(\sup_p\norm{1-U(p)}\le1.12\times10^{-8}\),
+the B.3 certificate gives a one-particle absolute gap of \(9/40\).
+This uses the existing identity-link lower gap \(0.4504\).
+The torus has original periods at least three. All subsequent bounds
+apply to its prescribed fermion boundary conditions and every \(s\in[0,1]\).
+\cite[Proposition 6.1 and Appendix B.3]{craig}
+
+In transported parent frames the gauge group acts identically on the
+color factors of all 81 children of a parent, at its original ancestor.
+Choose two orthonormal child-spin directions \(a,b\).
+The number operator \(N_{x,a}=d\Gamma(|a\rangle\langle a|\otimes I_R)\)
+is gauge invariant. With \(\nu_{x,a}=N_{x,a}/15\), the interaction
+\(V_x=\nu_{x,a}\nu_{x,b}\) has norm one. The second quantization
+\(\mathbb H=d\Gamma(\pm H_{n,s})+\sum_x\lambda_x V_x\)
+is gauge covariant in either sign convention.
+The globally admissible class includes a nonflat example. Put
+\(\operatorname{diag}(e^{\mathrm{i}\theta},e^{-\mathrm{i}\theta},1,1,1)\)
+on one original link and identity elsewhere, with \(\theta=10^{-9}\).
+Its nonidentity plaquette eigenvalues cannot be removed by conjugation.
+
+Paired Wilson hops on each axis are contractions on orthogonal spin
+sectors, including after the coarse inclusion. Weighting by \(e^{\kappa f}\)
+for a site 1-Lipschitz \(f\) changes \(H_{n,s}\) by at most
+\(4(e^\kappa-1)\) in norm. The free covariance is the
+antiperiodic Green operator of \(\partial_t\pm H_{n,s}\).
+For a unit input slot its time \(L^2\) norm is at most \(1/\sqrt{2g}\),
+with \(g=9/40\). Combining the spatial tilt with an exponential time
+tilt gives the integrated active-edge bound
+\[
+\alpha^2 \le
+\frac{27g}{4\cdot15\,(g-\delta-\rho)^3}\coth(\kappa-m)^4,\qquad
+\delta=4\left(\kappa+\frac{\kappa^2}{2(1-\kappa/3)}\right).
+\]
+The square-root spatial counting cost uses 30 possible incoming
+orbital-color labels. Once one label is chosen, summing the other
+color in \(V_x\) costs \(15/225=1/15\). These two factors explain
+the \(15\) in the denominator. The fixed-endpoint weighted covariance
+bound is \(K\le(g-\rho)/(g-\rho-8m/(1-m))\).
+The remaining three slots of each inserted monomial give tree ratio
+\(q=(27/4)\alpha\sup_x|\lambda_x|\).
+\cite[Theorem 6]{drs}
+
+With \(\rho=1/200\), the following uniform bounds hold for two
+normalized color densities at parent distance \(D\) and circular
+imaginary-time distance \(d_\beta(t)\).
+\[
+\begin{array}{c|c|c|c|c}
+\sup|\lambda_x| & m & \bar\alpha & q \text{ at threshold} &
+ C_{\rm dd}\\ \hline
+10^{-5}&1/400&13600&459/500&124\\
+8\times10^{-6}&1/200&16300&4401/5000&94\\
+5\times10^{-6}&1/100&23700&6399/8000&72
+\end{array}
+\]
+The last column is the prefactor multiplying \(e^{-mD-\rho d_\beta(t)}\).
+For general local observables the prefactor is
+\(K\mathcal B(A)\mathcal B(B)/(1-q)\), where a normal-ordered
+monomial of degree \(k\) contributes its absolute coefficient
+times \(k(3/2)^{k-1}\) to \(\mathcal B\).
+The determinant on the unused tree slots has magnitude at most one
+by a Gram replica and chronological Schatten H\"older.
+Cutting the edge into the second fixed insertion uses \(K\) rather than
+an integral on that edge. The finite-torus ground state starts simple
+at zero coupling. Exponential imaginary-time decay of matrix-unit
+correlations gives a gap of at least \(1/200\) wherever it is simple.
+Spectral continuity then gives simplicity and the same gap throughout
+the real coupling segment. The constants use parent cells as units of
+distance and apply uniformly to the auxiliary Hamiltonian.
+
+A second gauge-invariant example uses both spin components in each
+chiral sector, with normalized interaction
+\(W_x=(2N_{x,+}/30-1)(2N_{x,-}/30-1)\).
+At \(\sup|\lambda_x|\le 2.5\times10^{-6}\) its chiral density bound is
+\(52e^{-D/200-d_\beta(t)/200}\), with gap \(1/200\).
+The endpoint-matched version uses this coupling divided by nine.
+Centering makes the product invariant under the particle--hole part of
+the orientation-reversing symmetry, since both affine densities
+change sign. The conjugate-color argument below uses a separate,
+number-preserving spin antiunitary.
+
+\section{Berry locality and topology}
+For a smooth gapped family with ground projection \(\Pi\), use
+\(F(X,Y)=\mathrm{i}\operatorname{Tr}\Pi[\partial_X\Pi,\partial_Y\Pi]\).
+If \(J_X=\partial_X\mathbb H\) and \(J_Y=\partial_Y\mathbb H\),
+the reduced resolvent formula for \(\partial\Pi\) gives
+\[
+ F(X,Y)=-2\operatorname{Im}\int_0^\infty
+ t\,\langle J_X(t);J_Y\rangle_0\,dt .
+\]
+Indeed the derivative off the ground line is
+\(-(\mathbb H-E_0)_{\perp}^{-1}(1-\Pi)J_X\Pi\) plus its adjoint.
+Each positive excitation of energy \(E\) contributes \(1/E^2\),
+which is the Laplace integral above. The sign follows from
+\(\mathrm i(z-\bar z)=-2\operatorname{Im}z\).
+\cite{bbdf}
+
+For currents on supports \(X,Y\) the cluster estimate therefore gives
+\[
+|F(X,Y)|\le
+\frac{2K\mathcal B(J_X)\mathcal B(J_Y)}{\rho^2(1-q)}
+e^{-m d(X,Y)}.
+\]
+In the middle row \(K\le5/4\), so the factor outside the two
+\(\mathcal B\)'s is at most \(834725\). When the currents are fixed
+as the onsite coupling changes, the order \(p\) term differs by at
+most \(p\lambda_*^{p-1}\norm{\Delta\lambda}_\infty\) times its
+coefficient bound. The resulting curvature Lipschitz constant is
+obtained by multiplying the preceding factor by
+\((27/4)\bar\alpha/(1-q)\). The affected tree can also be required to
+reach the support of \(\Delta\lambda\). The path and marked-edge
+distances can thus be bounded by their maximum in the spatial exponent.
+This gives localized sensitivity to the weak onsite interaction.
+
+With \(+d\Gamma(H)\) the free vacuum fills the negative band and its
+curvature is the negative of Craig's positive-band curvature.
+Use \(-d\Gamma(H)\) to match Craig's occupied projector.
+Along a gapped coupling homotopy the ground lines are isomorphic,
+including their equivariant class when the homotopy is equivariant.
+Closed-surface Chern numbers are therefore fixed. This leaves local
+curvature and individual loop holonomies free to vary. The companion
+Berry note gives an exact two-state example.
+
+The prefactor is expressed in terms of the actual local currents.
+The derivative with respect to one original gauge link can contain
+\(O(h_n^{-4})\) constituent parent currents. A pointwise bound on one
+constituent is uniform in \(n\). Summing the constituents requires
+geometric information about the original gauge support.
+
+\section{Compatible endpoints and relative transgression}
+An interaction chosen separately in arbitrary parent orbitals need
+not match across refinement. Use instead a hierarchy of site
+interactions \(V_{n,x}\) on two fixed spin directions and all colors,
+and interpolate on the fine space by
+\[
+(1-s)\sum_y\lambda_{n+1,y}V_{n+1,y}
++s\sum_x\lambda_{n,x}\iota_n(V_{n,x}) .
+\]
+Here \(\iota_n\) is the even CAR inclusion induced by \(I_n\).
+Each incoming fine-family orbital fixes its child slot, and the
+integrated active-channel norm increases at most by \(\sqrt{81}=9\).
+The copied-family norm has the original bound. For
+\(|\lambda_{n,x}|\le8\times10^{-6}/9\) the middle row gives a gap
+at every endpoint and along the interpolation and coupling homotopy.
+At \(s=0\) the Hamiltonian is exactly the fine-level Hamiltonian.
+At \(s=1\) it splits into the coarse interacting Hamiltonian and
+the free flat complement. The complement contributes the same
+ground line for all coupling values.
+
+Use the sign that fills the positive Wilson band and let \(r\) scale
+the chosen interaction from zero to its final value. Write
+\(B_n^r(\eta)=\int_0^1 F_{n,s,r}(\partial_s,\eta)\,ds\).
+Let \(A_n(\eta)\) be the coupling-direction integral of the endpoint
+curvature at level \(n\), with the same coupling interval.
+Use \(C_n=\int\!\int F_{n,s,r}(\partial_s,\partial_r)\,ds\,dr\),
+with the same orientations. Closedness of the Berry form on the
+three parameter directions gives
+\[
+ B_n^\lambda-B_n^0=A_n-A_{n+1}+d C_n.
+\]
+In particular, for every cutoff \(N\),
+\[
+ \sum_{n=0}^{N-1}(B_n^\lambda-d C_n)+A_N
+  =\sum_{n=0}^{N-1}B_n^0+A_0 .
+\]
+This is an exact boundary-corrected relative current. Smooth
+Kato transport in the coupling parameter identifies the original
+finite-resolution ground-line bundles equivariantly. This supplies
+the relative holonomy of that line using Craig's free section on
+its original measure domain. At the original level, each fixed
+order of link differentiation of \(A_0\) has an exponential
+tree-length bound on that domain. Differentiating the local
+currents yields local insertions, and differentiating the Gibbs
+correlation adds marked vertices to the connected expansion.
+The number of marked slots grows polynomially in the expansion
+order at each fixed derivative order. The same spatial weights
+and reserved temporal weights control the sums and integrals.
+The comparison describes an auxiliary
+gapped many-body ground line. The Grassmann path-integral measure
+with a physical interaction has additional identification and
+anomaly requirements.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=9mm,y=7mm,>=Latex]
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (8,0);
+  \coordinate (c) at (8,3);
+  \coordinate (d) at (0,3);
+  \fill[softteal] (a) rectangle (c);
+  \draw[thick,teal,->] (a) -- node[below] {$B_n^0$} (b);
+  \draw[thick,teal,->] (d) -- node[above] {$B_n^\lambda$} (c);
+  \draw[thick,rust,->] (a) -- node[left] {$A_{n+1}$} (d);
+  \draw[thick,rust,->] (b) -- node[right] {$A_n$} (c);
+  \node at (4,1.5) {$dC_n$};
+  \node[anchor=east] at (-2,-.55) {Fine};
+  \node[anchor=west] at (10,-.55) {Coarse};
+  \node at (4,-1.17) {$s\in[0,1]$};
+\end{tikzpicture}
+\caption{The coupling--refinement rectangle at one step. The top
+and bottom give the interacting and free comparison currents. The
+vertical sides are the endpoint coupling transports.}
+\end{figure}
+
+\begin{samepage}
+\section{Refinement-scale estimates}
+\begin{theorem}[Fixed-coupling geometric convergence]
+Fix an original torus and the common smooth interior of Craig's
+admissible measure domain, further restricted to the B.3 gap domain
+above. Use the endpoint-matched chiral interaction \(W_x\) with real
+gauge-independent couplings \(\sup_{n,x}|\lambda_{n,x}|\le2.5\times10^{-7}\).
+Put \(L_n=1+\log(1/h_n)\). For original-link variations in a bounded
+set, the mixed comparison current and the pulled-back ordinary
+fine-level curvature satisfy
+\[
+ |B_{n,\lambda}(\eta)|=O(h_n^4 L_n^8),\qquad
+ |F_{h_n,\lambda}(\eta,\zeta)|=O(h_n^2 L_n^7).
+\]
+The bare comparison sum converges absolutely in \(C^0\) at fixed
+original volume. Its line integrals reproduce the auxiliary
+interacting ground-line holonomy on the common measure domain.
+On each connected component the original relative ground line
+admits a unit \(C^1\) gauge-equivariant section whose connection
+one-form is the bare sum.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Absorb the centered quadratic part into the one-particle operator.
+Its norm is at most \(2\sup|\lambda_{n,x}|/30\) and it is onsite
+and color identity. The absolute one-particle gap stays above
+\(0.2249\). As in Section 1, the remaining quartic term has an
+effective coupling \(4\sup|\lambda_{n,x}|\), the centered incoming
+bound \(11600\), and the matching factor nine. This gives the
+quartic tree ratio \(q_4\le 7047/10000\) at
+\(m=\rho=1/200\). The real comparators use the same absorbed term.
+Their many-body gap holds after continuation from the absorbed
+quadratic reference by the remaining quartic interaction.
+Derivatives in \(s\) or in coupling retain the external quadratic
+contribution.
+
+Around each parent current place a radial patch of radius \(R\) in
+parent units. The local potential is \(O(h_n R)\); a coefficient
+path of length \(O(h_n)\) supplies a factor \(O(h_n^2(R+1))\) per
+background generator. Keep transports inside the patch, replace the
+rest by identity, and analytically scale the patch potential by
+\(u\). On a disk of radius \(c/[h_n^2(R+1)]\), the resulting
+quadratic insertions add at most \(1/8\) to the tree ratio
+by choosing \(c\) small using a full-orbital covariance row bound.
+The mixed expansion uses the relevant family bound at each
+incoming vertex and hence has ratio at most \(8297/10000\).
+The marked finite-temperature correlation integral is therefore
+bounded holomorphically, uniformly in inverse temperature.
+At real \(u=1\) it tends to the patched ground-state Berry curvature.
+
+In a Taylor coefficient at \(u=0\), every color factor is a product
+of ordered generator traces. The interaction bilinears have identity
+color matrices, as do the unperturbed propagators. Craig's ordered
+traces for \(\mathbf{10}\oplus\overline{\mathbf5}\) and its conjugate
+agree through degree four. A number-preserving antiunitary on the
+spin and color fields reverses the Berry form between these two
+representations and preserves each chiral density.
+Thus all coefficients with at most four total generators vanish.
+The prescribed mixed current supplies one generator and a pair of
+gauge currents supplies two. Cauchy's estimate bounds the two patched
+responses by \(O(h_n^8(R+1)^4)\) and \(O(h_n^6(R+1)^3)\).
+\cite[\S7.2--7.4, (69), (80) and Appendix C.4]{craig}
+
+A convolution resolvent identity gives exponential spatial tails
+for the free covariance difference between the physical and patched
+operators inside the patch. In each connected tree an outside vertex
+costs an exponentially long path. For interior vertices, mark a
+changed tree edge or determinant entry and use the covariance
+difference. Uniform determinant bounds survive the interpolation
+of the two covariances by their direct-sum Gram representation.
+Polynomial marking factors are summable against the tree ratio.
+Taking \(R\) a sufficiently large multiple of \(L_n\) suppresses
+these errors. There are \(O(R^4)\) nearby partners and
+\(O(h_n^{-4})\) first anchors. This gives the displayed exponents.
+
+The same one-generator estimate applies to a mixed curvature
+with a coupling derivative at an ordinary fine endpoint. Integrate
+over the coupling cylinder of an original-link loop. The difference
+of interacting and free fine endpoint phases tends to zero.
+Craig's free fine phase tends to one on the common measure domain.
+Taking the limit in the finite comparison identities proves the
+claimed holonomy equality. The gauge moment uses the same
+one-generator argument with one external root. Each root contributes
+\(O(h_n^8L_n^4)\), and there are \(O(h_n^{-4})\) roots.
+The fine gauge moment is therefore \(O(h_n^4L_n^4)\);
+the filled reference has zero moment by tracelessness.
+For a gauge vector \(v_\omega\), the finite Ward identity gives
+\(B_{n,\lambda}(v_\omega)=\mu_n(\omega)-\mu_{n+1}(\omega)\).
+Summing gives \(B(v_\omega)=\mu_0(\omega)\) for
+\(B=\sum_n B_{n,\lambda}\).
+The Berry connection \(\nabla\) has holonomy \(\exp(i\oint B)\),
+so the continuous connection \(\nabla+iB\) has trivial holonomy.
+Path transport defines a unit \(C^1\) section on each component.
+Along a gauge orbit the derivative of a gauge-translated vector is
+\(-i\mu_0(\omega)\) times that vector in the Berry connection.
+The Ward identity makes that vector parallel in the corrected
+connection, and the finite lattice gauge group is connected.
+This proves equivariance. The fixed-volume bound controls continuous
+currents. Original-link derivative estimates and a volume-uniform
+locality norm for the full sum require additional arguments.
+\end{proof}
+
+For interactions lacking this cancellation, a different sufficient
+condition follows directly from the local Berry estimate.
+The support and derivative bounds for reconstructed links in
+Craig's (169)--(170) are in original units. For a fixed original
+link variation \(\eta\), the current \(\partial_\eta\mathbb H\)
+decomposes into \(O(h_n^{-4})\) uniformly bounded parent terms.
+The parent sum of \(e^{-m d}\) is bounded by a product of
+geometric sums. At fixed \(n\), the curvature comparison estimate
+of Section 2 applied to \(\partial_s\mathbb H\) and
+\(\partial_\eta\mathbb H\), and the explicit
+\(\partial_s V\) term of the matching interpolation, therefore give
+\[
+ |B_n^\lambda(\eta)-B_n^0(\eta)|
+ \ \le\ C_\eta h_n^{-4}
+      \max(\sup_x|\lambda_{n,x}|,\sup_y|\lambda_{n+1,y}|).
+\]
+Thus, on a fixed original torus, a hierarchy with
+\(\sup_x|\lambda_{n,x}|=O(h_n^{4+\sigma})\) for any \(\sigma>0\)
+has absolutely summable bare current corrections.
+When two original-link
+variations have supports farther apart than twice the original
+reconstruction neighborhood radius, their pairwise fine response
+is bounded by \(O(h_n^{-8}e^{-c/h_n})\) for some \(c>0\), and is
+summable even at fixed coupling.
+For independent two-mode cells a uniform spectral gap can coexist
+with a mixed Berry current proportional to \(h_n^{-4}\).
+The scale note gives an explicit quartic example.
+
+\section{A type-dependent tree criterion}
+Use finite types \(a\) for orbital fields, including their
+creation or annihilation sign. Let \(C_{ab}\) be a spacetime-weighted
+one-period absolute contraction sum from a fixed type-\(a\) slot
+to an integrated type-\(b\) slot. For interaction monomial \(j\)
+with absolute coefficient \(w_j\) and labeled slot types \(t_{j,k}\),
+define the nonnegative polynomial
+\[
+ \Phi_a(F)=\sum_j w_j\sum_{\ell} C_{a,t_{j,\ell}}
+       \prod_{k\ne\ell} F_{t_{j,k}} .
+\]
+The root slot can be empty or attach an internal vertex at its
+incoming slot \(\ell\). Thus its tree sum is the minimal fixed point
+of \(F=\mathbf1+\Phi(F)\). A strict barrier
+\(R>\mathbf1+\Phi(R)\) bounds the finite-depth iterates, also
+after a sufficiently small common increase of \(w_j\).
+Marking a fixed second insertion replaces its incoming integral
+by a pointwise propagator and differentiates the rooted series.
+At the controlled fixed point the marked series is bounded since
+\[
+ D\Phi(F)(R-F)\le\Phi(R)-\Phi(F)<R-F .
+\]
+In particular the corresponding nonnegative Jacobian has
+spectral radius below one. A sufficient computable check can use
+\(D\Phi(R)\) in a weighted sup norm.
+The empty-tree linearization is insufficient: for
+\(\Phi(F)=F^3/5\) its derivative at 1 is \(3/5\), but the
+equation has no solution \(F\ge1\), since \((F-1)/F^3\le4/27\).
+
+For two onsite energies \(11/10\) and \(10001/10\), using time
+rate \(1/10\) gives integrated bounds 1 and \(1/1000\).
+The single density-pair coupling \(\lambda=3/4\) leads to
+\(\Phi_a(x,y)=3xy^2/4,\ \Phi_b(x,y)=3yx^2/4000\).
+The barrier \((5,103/100)\) is strict, with both weighted Jacobian
+rows below \(24/25\) for weights \((1,1/50)\).
+This is a strict gain over the scalar test that uses the larger
+row for both types.
+
+There is also a quantitative gain on the actual identity-link
+interpolation near \(s=1\). Choose two positive-energy modes
+in the onsite flat complement. At \(s=1\) each of their propagator
+columns is supported on a single site and orbital, with one-period
+weighted integral at most \(100/99\) at time rate \(1/100\).
+For \(1-s\le10^{-5}\), the endpoint resolvent identity and
+spatial Cauchy--Schwarz with \(\kappa=3/40\), \(m=1/100\),
+bound the integrated active column sum by \(33/25\).
+The pointwise bound is \(K\le11/10\).
+With \(|\lambda|\le1/10\) the ratio is at most \(891/1000\), and
+the active density covariance is bounded by
+\(91e^{-D/100-d_\beta(t)/100}\).
+The full derivation and exact constants are in the channel note.
+
+\section{Strong-coupling crossings from the flat complement}
+At \(s=1\) choose two positive flat color multiplets of dimension
+\(d=15\) in the complement of \(I_n\), using \(+d\Gamma(H)\).
+They interact independently at every parent. In the occupation
+sector \((k,l)\) their local energy for the norm-one uncentered
+interaction is
+\[
+ E(k,l)=k+l+\lambda kl/d^2,\qquad 0\le k,l\le d .
+\]
+The empty and full local configurations cross at \(\lambda=-2d\).
+At the crossing both are minimizers. The number-conserving ground
+sectors differ by \(2d\) particles per cell. For the centered
+interaction, the local energy is
+\(k+l+\lambda(2k/d-1)(2l/d-1)\).
+At \(\lambda=d/2\) every sector with \(k=0\) or \(l=0\)
+minimizes the energy. The local ground multiplicity is
+\(2^{d+1}-1\). These give the exact values \(-30\) and \(7.5\)
+with the stated normalization. The positive-temperature
+partition function of the flat sector is a finite onsite sum
+and is analytic in the real coupling.
+At the uncentered crossing, the normalized density commutes with
+the Hamiltonian and converges in distribution to equal mass at
+0 and 1 as \(\beta\to\infty\).
+Its connected autocorrelation at time \(\beta/2\) tends to \(1/4\),
+which rules out a positive imaginary-time decay rate uniform in
+temperature at that coupling.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=8mm,y=7mm,>=Latex]
+  \begin{scope}
+    \draw[->,ink] (-3.6,0) -- (1.6,0) node[right] {$\lambda/d$};
+    \draw[->,ink] (0,-1.7) -- (0,1.15) node[above] {$E_{\min}/d$};
+    \draw[very thick,teal] (-3.5,-1.5) -- (-2,0) -- (1.45,0);
+    \fill[teal] (-2,0) circle (1.7pt);
+    \node[above left,teal] at (-2,0) {$-2$};
+    \node[ink] at (-1.25,-2.2) {Uncentered density};
+  \end{scope}
+  \begin{scope}[xshift=88mm]
+    \draw[->,ink] (-1.7,0) -- (2.65,0) node[right] {$\lambda/d$};
+    \draw[->,ink] (0,-1.7) -- (0,1.15) node[above] {$E_{\min}/d$};
+    \draw[very thick,rust] (-1.5,-1.5) -- (.5,.5) -- (2.5,-1.5);
+    \fill[rust] (.5,.5) circle (1.7pt);
+    \node[above right,rust] at (.5,.5) {$1/2$};
+    \node[ink] at (.4,-2.2) {Centered density};
+  \end{scope}
+\end{tikzpicture}
+\caption{Exact flat-endpoint ground energy per color of the two active
+multiplets. The cusps give the two level crossings.}
+\end{figure}
+
+Charge conservation also forces a finite-torus crossing for
+\(s<1\) sufficiently close to 1, uniformly in volume. Compare
+the two ends of a coupling interval where the flat reference
+ground charges are separated by a fixed multiple of volume.
+At \(s=1\) the energy cost of a different charge bounds its
+distance from the reference charge. The centered Fock norm of
+the change \(H_s-H_1\) is \(O((1-s)|\Lambda|)\);
+using the paired-hop norm gives disjoint charge intervals
+for the two ends. A continuous number-conserving Hamiltonian
+with a simple ground state has constant ground charge along
+the interval. The disjoint charge intervals force at least
+one degeneracy. In the identity-link model this applies to
+both interaction examples for \(1-s<1/5184\).
+The crossing coupling on this interval may depend on volume.
+The endpoint cusp is exact in the thermodynamic energy density.
+For the flat uncentered model and a specified set of separated child
+orbitals, the crossing on each fixed torus occurs in a window
+\(\lambda=-30-60(1-s)+O_\Lambda((1-s)^2)\).
+In that fixture equal-charge empty/full configurations must differ
+at two or more cells. Each quadratic insertion changes at most one
+active local count, so the first 59 orders of off-diagonal tunneling
+vanish. The strong-coupling note gives the child coordinates and
+the Feshbach estimate. On the fully periodic identity-link torus
+with two parents on each axis, the quadratic coefficient of the
+crossing in \(1-s\) is \(85/216\). On one periodic parent it is
+zero. These finite-size Fourier examples use the periodic
+spatial choice allowed by Craig's operator.
+A common thermodynamic crossing for fixed \(s<1\) remains open.
+
+\section{Verification and scope}
+The accompanying technical notes give the proof details for all six
+directions. Exact arithmetic replays the gauge rows, Berry constants,
+scale smallness, type supersolutions, and finite-cell spectra.
+Lean checks the monotone barrier, scalar obstruction, exact channel
+constants, and the passage from the eventual scale majorants to
+summability and the infinite Ward identity.
+The scale majorants and levelwise Ward identity are inputs to those
+Lean statements. Their analytic derivation, including the
+tree--determinant expansion, is given in the manuscript and notes.
+
+\begin{thebibliography}{9}\small
+\bibitem{craig} N. Craig.
+\href{https://arxiv.org/abs/2610.09093}{A gauge-invariant measure for lattice chiral fermions}.
+arXiv:2610.09093v1.
+\bibitem{drs} W. De Roeck and M. Salmhofer.
+\href{https://arxiv.org/abs/1712.00977}{Persistence of exponential decay and spectral gaps for interacting fermions}.
+Commun. Math. Phys. 365 (2019), 773--796.
+\bibitem{bbdf} S. Bachmann, A. Bols, W. De Roeck, and M. Fraas.
+\href{https://arxiv.org/abs/1811.08699}{Note on linear response for interacting Hall insulators}.
+\bibitem{bst} L. Becker, H. P. Singh, and S. Teufel.
+\href{https://arxiv.org/abs/2611.27873}{Quantum Dobrushin comparison and locality of fermionic equilibrium states}.
+arXiv:2611.27873v2.
+\bibitem{luscher} M. L\"uscher.
+\href{https://arxiv.org/abs/hep-lat/9811032}{Abelian chiral gauge theories on the lattice with exact gauge invariance}.
+\bibitem{mastropietro} V. Mastropietro.
+\href{https://arxiv.org/abs/2303.02790}{Vanishing of the anomaly in lattice chiral gauge theory}.
+\bibitem{bmp} M. Bianchessi, V. Mastropietro, and M. Porta.
+\href{https://arxiv.org/abs/2609.19917}{Nonperturbative Chiral Anomaly Cancellation and Irrelevant Operators}.
+\end{thebibliography}
+\end{document}

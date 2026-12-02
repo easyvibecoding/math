@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry"]
 
 [[require]]
 name = "mathlib"
@@ -227,4 +227,24 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "DegreeFourCells"
 srcDir = "research/bounded-degree-orthogonality"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "VerificationBounds"
+srcDir = "research/verification-representations"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "CraigDobrushin"
+srcDir = "research/verification-representations/dobrushin"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "OnsiteQuartic"
+srcDir = "research/verification-representations/dobrushin/onsite"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "CraigGeometry"
+srcDir = "research/verification-representations/dobrushin/geometry"
 leanOptions = { warningAsError = true }

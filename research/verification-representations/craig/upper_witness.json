@@ -1,0 +1,56 @@
+{
+  "source": "https://arxiv.org/html/2610.09093v1#A2",
+  "field": "Q(sqrt(3))",
+  "t": "2 arctan(1/18)",
+  "coarse_momentum": [
+    "pi",
+    "3t",
+    "3t",
+    "3t"
+  ],
+  "s": "31/64",
+  "inertia_order": [
+    "negative",
+    "zero",
+    "positive"
+  ],
+  "endpoint_checks": [
+    {
+      "threshold": "4527/10000",
+      "diagonal_denominator_sign_counts": {
+        "negative": 0,
+        "positive": 81
+      },
+      "diagonal_negative": 162,
+      "border_scalar_sign": -1,
+      "border_determinant_factor_sign": -1,
+      "border_negative": 2,
+      "shifted_inertia": [
+        162,
+        0,
+        162
+      ]
+    },
+    {
+      "threshold": "5659/12500",
+      "diagonal_denominator_sign_counts": {
+        "negative": 0,
+        "positive": 81
+      },
+      "diagonal_negative": 162,
+      "border_scalar_sign": -1,
+      "border_determinant_factor_sign": 1,
+      "border_negative": 4,
+      "shifted_inertia": [
+        164,
+        0,
+        160
+      ]
+    }
+  ],
+  "open_eigenvalue_interval": [
+    "0.45270",
+    "0.45272"
+  ],
+  "eigenvalue_count_in_interval": 2
+}

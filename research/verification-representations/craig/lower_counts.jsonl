@@ -1,0 +1,3 @@
+{"stage":1,"q_numerator_over_10000":4840,"boxes":1123200,"unique_nodes":1330875,"rejected_nodes":2686,"rejected_boxes":3160,"children_before_permutation_deduplication":101120,"children":85928,"first_rejected_box_lower_indices":[0,0,0,84,112]}
+{"stage":2,"q_numerator_over_10000":4590,"boxes":85928,"unique_nodes":133140,"rejected_nodes":4288,"rejected_boxes":5787,"children_before_permutation_deduplication":185184,"children":165928,"first_rejected_box_lower_indices":[0,0,10,90,122]}
+{"stage":3,"q_numerator_over_10000":4524,"boxes":165928,"unique_nodes":249966,"rejected_nodes":0,"rejected_boxes":0,"children_before_permutation_deduplication":0,"children":0}

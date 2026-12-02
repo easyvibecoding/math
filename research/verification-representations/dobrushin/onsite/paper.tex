@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Uniform Exponential Clustering for Onsite Quartic Craig Interpolations}
+\newcommand{\PaperShortTitle}{Onsite Quartic Craig Interpolations}
+\newcommand{\PaperDate}{December 2, 2026}
+\input{../../../paper-style.tex}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\begin{document}
+\paperheading
+\begin{papersummary}
+We add one density--density interaction per parent cell of Craig's free
+Wilson interpolation. A spatially conjugated antiperiodic Green operator
+and an \(L^2\) imaginary-time estimate bound the integrated free
+propagator summed over the two interacting orbitals. Rooted tree
+counting then gives explicit uniform positive-temperature exponential
+clustering and stability under changes of weak onsite couplings.
+One certified regime is \(\sup_x|\lambda_x|\le 1.5\times10^{-5}\)
+with density covariance at most \(67e^{-d/100}\) at equal times.
+The bounds pass to the periodic thermodynamic Gibbs limit and hold
+throughout the interpolation, with or without the fifteen color copies.
+For constant coupling, pressure differentiability gives uniqueness
+among translation-invariant KMS states.
+\end{papersummary}
+
+\section{Setting and results}
+Work on the four-dimensional parent torus of side \(L\ge3\) with its
+shortest-path \(\ell_1\) distance \(d\). The infinite parent lattice
+is \(\mathbb Z^4\). Let \(H_s\) be Craig's one-particle free interpolation
+(179) at identity gauge links, with \(s\in[0,1]\). Its Bloch matrix has
+324 child and spin components before the color factor. The earlier
+interval certificate proves
+\[
+\sigma(H_s)\cap(-g,g)=\varnothing,\qquad g=563/1250=0.4504
+\]
+uniformly, including at the discrete torus momenta. The same estimate
+holds for \(H_s\otimes I_{15}\).
+Pair the two oriented hops on each axis by their orthogonal input and
+output spin projectors. For any real 1-Lipschitz site function \(f\),
+the conjugate \(H_s^{(\kappa)}=e^{\kappa f}H_s e^{-\kappa f}\)
+satisfies \(\norm{H_s^{(\kappa)}-H_s}\le4(e^\kappa-1)\).
+Each direction along an axis is a contraction followed by a scalar
+weight error of magnitude at most \(e^\kappa-1\). Orthogonality combines
+the two directions on the same axis with the same bound. The onsite
+part commutes with the weight. These identities apply to the two
+interpolation endpoints and then to their convex combination.
+\cite[Appendix B, (172), (177), (179)--(180)]{craig}
+
+Fix two distinct complex orbitals \(a,b\) in each cell and use the
+number-conserving many-body Hamiltonian
+\[
+\mathbb H_{s,\lambda}=d\Gamma(H_s)+\sum_x\lambda_x V_x,
+\qquad V_x=n_{x,a}n_{x,b},\qquad n_{x,a}=c^\dagger_{x,a}c_{x,a}.
+\]
+Here \(\lambda_x\) is real, \(\norm{V_x}=1\), and
+\(\lambda_*=\sup_x|\lambda_x|\). The estimates also allow the same
+interaction on two chosen orbitals in the full-color Hamiltonian.
+
+For a local operator \(A\), write a canonical normal-ordered expansion
+\(A=\sum_j w_j M_j\), with one term per ordered pair of distinct
+creation and annihilation index sets. The scalar term has degree 0.
+Denote by \(k_j\) the total field degree of each other monomial and set
+\[
+\mathcal B(A)=\sum_{k_j>0}|w_j| k_j(3/2)^{k_j-1}.
+\]
+For a single-orbital density \(\mathcal B(n)=3\).
+For the interaction \(\mathcal B(V_x)=27/2\).
+Write \(d_\beta(t)=\min(t,\beta-t)\) for \(0\le t\le\beta\).
+
+\begin{theorem}
+For each row of the table, at every \(s\in[0,1]\), every \(\beta>0\),
+and all tori with \(L\ge3\), two local densities satisfy
+\[
+|\langle n_{x,i}(t);n_{y,j}\rangle_\beta|
+\le C_{\rm dd}\exp[-m d(x,y)-d_\beta(t)/100].
+\]
+The indices \(i,j\) may be any orbitals. The brackets are the connected
+imaginary-time expectation, with equal-time covariance at \(t=0\).
+\[
+\begin{array}{c|c|c|c|c}
+\lambda_*\text{ at most}&m&\bar\alpha&\bar K&C_{\rm dd}\\ \hline
+2\times10^{-5}&1/200&6900&9/8&148\\
+1.5\times10^{-5}&1/100&8200&5/4&67\\
+10^{-5}&1/50&13000&8/5&118
+\end{array}
+\]
+For general local observables \(A,B\) supported in \(X,Y\), a prefactor
+is \(\bar K\mathcal B(A)\mathcal B(B)/(1-q)\) where
+\(q=(27/4)\bar\alpha\lambda_*\). The constants pass to the periodic
+thermodynamic limit, which for constant coupling is the unique
+translation-invariant KMS state. Each finite torus also has a simple
+ground state with a many-body gap of at least \(1/100\).
+\end{theorem}
+
+\section{Imaginary-time covariance with explicit summability}
+Write \(H=H_s\). Up to the overall sign convention for the contraction,
+its free fermion covariance on \(0<t<\beta\) is
+\(G_H(t)=e^{-tH}(1+e^{-\beta H})^{-1}\).
+It extends antiperiodically and has a unit jump at \(t=0\). Thus it is the
+antiperiodic Green kernel of \(\partial_t+H\). The usual distance on
+the time circle, also denoted \(d_\beta\), obeys the triangle inequality.
+The operator norm and the column \(L^2\) norm satisfy
+\[
+\norm{G_H(t)}\le e^{-g d_\beta(t)},\qquad
+\int_0^\beta\norm{G_H(t)e_i}^2dt
+=\left\langle e_i,\frac{\tanh(\beta |H|/2)}{2|H|}e_i\right\rangle
+\le\frac1{2g}.
+\]
+The first estimate follows from the two signs of the free spectrum.
+The second follows by integrating the squared scalar propagator.
+Antiperiodic Fourier modes give \(\norm{(\partial_t+H)^{-1}}_{2\to2}\le1/g\)
+since \(H\) is self-adjoint and \(|H|\ge g\).
+
+\paragraph{Integrated weighted bound.}
+Use a site distance \(f(x)=d(x,x_i)\) from the cell of the input mode.
+Let \(E=e^{\kappa f}He^{-\kappa f}-H\) and \(\delta\ge\norm E\).
+Then \(G_{H+E}(t)=e^{\kappa f}G_H(t)e^{-\kappa f}\).
+For \(z>0\) let \(v(t)=e^{z d_\beta(t)}G_{H+E}(t)e_i\).
+Its jump is unchanged at \(t=0\), because the time weight equals one
+there. The weak antiperiodic equation is
+\[
+(\partial_t+H)v=\delta_0 e_i+\bigl(-E+z\,d_\beta'(t)\bigr)v .
+\]
+Multiplying a distribution by the Lipschitz weight is justified by
+the piecewise differentiable formula and the single jump. When
+\(\delta+z<g\), the free inverse bound gives
+\(\norm v_{L^2}\le\sqrt{g/2}/(g-\delta-z)\).
+Choose a requested time rate \(\rho=1/100\), write
+\(R=g-\delta-\rho>0\) and take \(z=\rho+R/3\).
+Cauchy--Schwarz with
+\(\int_0^\beta e^{-2(z-\rho)d_\beta(t)}dt\le1/(z-\rho)\)
+then gives
+\[
+\int_0^\beta e^{\rho d_\beta(t)}
+ \norm{G_{H+E}(t)e_i}dt\le \sqrt{\frac{27g}{8R^3}} .
+\]
+For \(\kappa>m>0\), Cauchy--Schwarz over the two interacting
+orbital labels and all cells bounds their \(e^{md}\)-weighted
+column sum by \(\sqrt2\coth(\kappa-m)^2\norm{G_{H+E}(t)e_i}\).
+In fact the spatial \(\ell_2\) sum of \(e^{-(\kappa-m)d}\) has
+square \(\sum_y e^{-2(\kappa-m)d(y,x_i)}\), at most
+\(\coth(\kappa-m)^4\) by taking one nearest lift per torus site and
+summing the four product geometric series on \(\mathbb Z^4\).
+The column estimate also holds for rows since the free covariance at
+fixed time is a real-valued function of a Hermitian matrix. Thus the
+maximum integrated row or column norm of active endpoints, allowing
+an arbitrary fixed input orbital, is bounded by
+\[
+\alpha \ \le\  \sqrt2\,\coth(\kappa-m)^2\sqrt{\frac{27g}{8(g-\delta-\rho)^3}}.
+\]
+
+\paragraph{Weighted pointwise bound.}
+For two fixed endpoints use the smaller spatial tilt \(\kappa=m\).
+On the antiperiodic circle \(G_{H+E}=G_H-G_H*(EG_{H+E})\),
+where the unnormalized convolution integrates over one period.
+The formula follows from the inverse identity for \(\partial_t+H\);
+the two antiperiodic factors make the integrand periodic in the
+integration variable. Weighted Young bounds follow from the circle
+triangle inequality. The weighted free \(L^1\) norm is at most
+\(2/(g-\rho)\) and the weighted free sup norm at most one.
+Consequently
+\[
+K:=\sup_{i,j,t} e^{m d(x_i,x_j)+\rho d_\beta(t)}
+            |G_H(t)_{ij}|
+\le\frac{g-\rho}{g-\rho-2\delta}
+\]
+if \(2\delta<g-\rho\). This bound applies at either one-sided value at
+the time jump.
+
+For the three rows use \(\kappa=3/50,\ 13/200,\ 3/50\), respectively,
+in the integrated bound. To check the numbers with rational arithmetic,
+use \(e^x-1\le x+x^2/[2(1-x/3)]\) for these positive \(x<1\),
+since \(n!\ge2\cdot3^{n-2}\) for \(n\ge2\).
+Also use \(\coth h\le 1/h+h\), which follows from
+\(e^{2h}-1\ge2h+2h^2\). Square the integrated inequality.
+For the fixed-endpoint bound one can use
+\(e^m-1\le m/(1-m)\).
+These checks give \(\alpha<\bar\alpha\) and \(K<\bar K\) as tabulated.
+
+\section{Connected tree estimate}
+Use the fermionic tree--determinant identity of
+De Roeck and Salmhofer, Theorem 6 and the finite-volume expansion
+in Section 4.1. A coefficient of order \(p\) in the covariance of
+two fixed external monomials has \(p\) integrated interaction
+vertices and two external vertices. Each tree edge joins a creation
+slot and an annihilation slot. Different incident edges use
+different slots. Passing from antisymmetric kernels in (43) to a
+fixed ordered monomial cancels the factorials for the unused slots:
+for each injection of incident labeled edges, there are
+\((k_+-d_+)!(k_--d_-)!\) permutations of the unused creation and
+annihilation slots, canceled by the two remaining factorials in
+(43). Thus one sums decorations of the ordered tree with overall
+weight \(1/p!\). The fermionic signs have modulus one.
+\cite[Theorem 6, (43)--(46), (62)]{drs}
+
+The determinant on unused slots has modulus at most one.
+For the positive semidefinite tree weakening matrix with diagonal
+one, choose unit Gram vectors for its vertices. Tensor the one-body
+space with the Gram-vector space and take the free operator \(H\otimes I\).
+Wick's rule identifies the weakened determinant with the
+time-ordered Gibbs trace of the corresponding field operators.
+In chronological order the trace alternates those operators with
+positive Gibbs factors \(e^{-\Delta t\,d\Gamma(H\otimes I)}\);
+the nonnegative intervals sum to \(\beta\).
+Schatten H\"older gives the product of the field norms times the
+partition function, since the exponents for the Gibbs factors are
+\(\beta/\Delta t\). Each field has norm one and the trace is
+normalized. Coincident times follow from the ordering convention
+or its one-sided limit. Compare the determinant bounds of Bru and
+de Siqueira Pedra. \cite{bp}
+
+Root the full tree at the first external monomial \(A\).
+On its path to the other external monomial \(B\), cut the edge
+entering \(B\) and bound its propagator by \(K\) with its weight.
+The remaining forest consists of two components anchored at the
+fixed external coordinates and times. Integrate and sum from the
+leaves toward these roots. Each internal vertex is an onsite
+quartic. A fixed parent field requires the opposite type of
+incoming field at the child. The sum over its two possible orbital
+labels, site, and time is already included in \(\alpha\).
+Once the incoming slot is fixed, a vertex of degree \(d_v\)
+has at most \((3)_{d_v-1}\) assignments of its outgoing edges,
+including a possible edge cut to \(B\). Here \((k)_j\) is the
+falling factorial. The external choices are at most
+\((k_A)_{d_A}\) and \(k_B(k_B-1)_{d_B-1}\) for monomial degrees \(k_A,k_B\).
+The product of weights on the original path dominates
+\(e^{m d(X,Y)+\rho d_\beta(t)}\) by the two triangle inequalities,
+since every internal vertex is onsite. Integrating the uncut
+edges uses exactly \(p\) factors \(\alpha\). This distinction
+matters already at \(p=0\): the covariance of one density with
+itself tends to \(1/4\) at high temperature while an integrated
+propagator on a fixed finite lattice tends to zero.
+
+For the tree degree sequence the Pr\"ufer count is
+\(p!/\prod_v(d_v-1)!\). Thus the number after the above weighted
+decoration bound and division by \(p!\) is at most
+\[
+k_A k_B\,[z^p](1+z)^{3p+k_A+k_B-2}
+=k_A k_B\binom{3p+k_A+k_B-2}{p}.
+\]
+Evaluate the nonnegative series at \(z=1/2\).
+The order \(p\) term is bounded by
+\[
+K k_A k_B (3/2)^{k_A+k_B-2}
+\bigl((27/4)\alpha\lambda_*\bigr)^p
+e^{-m d(X,Y)-\rho d_\beta(t)} .
+\]
+Summation proves the claimed prefactor. The series describes the
+finite-volume Gibbs covariance: first use its Taylor coefficients
+near zero, then scale all real couplings by one real parameter and
+continue along the interval of convergence. Self-adjointness
+ensures that the finite-volume partition function is positive
+on this interval. Taking the sum over normal-ordered monomials gives
+the result for general observables. The entire argument is unchanged
+by an inhomogeneous profile \(\lambda_x\) in the same norm bound.
+
+\section{Thermodynamic limit and response to weak edits}
+For one external monomial of degree \(k\), all \(p\) edges of its
+anchored connected tree use \(\alpha\). The same count gives
+\((k/p)\binom{3p+k-1}{p-1}\) for \(p\ge1\), since a tree on \(p+1\)
+vertices has a Pr\"ufer sequence of length \(p-1\).
+The coefficients are again dominated by a geometric series with
+ratio \(q\). At a fixed order, a vertex outside a radius \(R_0\)
+from the external support costs a factor \(e^{-mR_0}\) along
+its anchored path. Sum over the finitely many choices of this
+vertex at that order. On the remaining finite ball the free
+torus kernels converge by the Bloch Riemann sums for any fixed
+\(\beta\), and the time integrals are bounded on \([0,\beta]^p\).
+This proves convergence of the local expectations, and the
+two-point estimates pass to the limiting state. For inhomogeneous
+couplings use the restriction of the profile to successively
+larger centered tori. Finite-range dynamics converge on local
+observables uniformly for times in compact intervals, so the
+limit satisfies the KMS boundary condition. Imaginary-time
+correlations in this limit denote the limiting KMS strip functions.
+The strip functions are uniformly bounded by \(\norm A\norm B\)
+by the Gibbs trace H\"older bound. Their real-time boundaries
+converge to those of the limiting state, fixing the strip limit.
+Compare the
+finite-volume dynamics construction in BST, Appendix B. \cite{bst}
+
+To compare two weak fields \(\lambda,\lambda'\) in the same row,
+interpolate their couplings linearly. Use the endpoint maximum for \(q\),
+namely \((27/4)\bar\alpha\max(\sup_x|\lambda_x|,\sup_x|\lambda'_x|)\).
+Duhamel differentiation
+inserts the connected correlation of \(A\) with \(V_z\), integrated
+over one period, and multiplies it by \(\lambda'_z-\lambda_z\).
+The integral of \(e^{-\rho d_\beta(t)}\) is at most \(2/\rho\).
+Consequently
+\[
+|\omega_{\lambda'}(A)-\omega_{\lambda}(A)|
+\le \frac{2\bar K\,\mathcal B(A)\mathcal B(V_0)}{\rho(1-q)}
+     \sum_z|\lambda'_z-\lambda_z|e^{-m d(X,z)} .
+\]
+The estimate applies in finite volume and in the above thermodynamic
+limits. The middle row gives a prefactor below 60000 for one density.
+Both profiles in this comparison belong to the same coupling interval.
+
+For the finite-torus ground-state statement, first consider a point
+on the real coupling line where the ground state is simple.
+Take \(\beta\to\infty\) with fixed \(t>0\).
+Matrix units between the unique vacuum and any excited state are
+local operators on the finite torus and have finite
+\(\mathcal B\) norms. Inserting these operators and taking
+\(t\to\infty\) shows that each positive excitation energy is
+at least \(\rho\). At zero coupling the filled negative band
+gives a simple ground state. Continuity of the finite-dimensional
+ordered eigenvalues makes the set of points with a simple ground
+state and gap at least \(\rho\) closed, and the simple-state
+argument makes it relatively open along the coupling line.
+This proves the threshold all the way to its endpoint, as in the
+continuation argument of De Roeck and Salmhofer. \cite[Theorem 3]{drs}
+
+\input{translation-invariant.tex}
+
+\begin{thebibliography}{9}\small
+\bibitem{craig} N. Craig.
+\href{https://arxiv.org/html/2610.09093v1#A2}
+{A gauge-invariant measure for lattice chiral fermions}.
+arXiv:2610.09093v1.
+\bibitem{drs} W. De Roeck and M. Salmhofer.
+\href{https://arxiv.org/abs/1712.00977}
+{Persistence of exponential decay and spectral gaps for interacting fermions}.
+Commun. Math. Phys. 365 (2019), 773--796.
+\bibitem{bp} J.-B. Bru and W. de Siqueira Pedra.
+\href{https://arxiv.org/abs/1705.11149}
+{Universal bounds for large determinants from non-commutative H\"older inequalities in fermionic constructive quantum field theory}.
+\bibitem{bst} L. Becker, H. P. Singh, and S. Teufel.
+\href{https://arxiv.org/html/2611.27873v2}{Quantum Dobrushin comparison and locality of fermionic equilibrium states}.
+arXiv:2611.27873v2.
+\bibitem{am} H. Araki and H. Moriya.
+\href{https://arxiv.org/abs/math-ph/0211016}{Equilibrium statistical mechanics of fermion lattice systems}.
+Rev. Math. Phys. 15 (2003), 93--198.
+\end{thebibliography}
+\end{document}

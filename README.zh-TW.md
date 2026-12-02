@@ -10,6 +10,7 @@
 
 | 題目 | 成果與驗證 |
 |---|---|
+| [弱交互作用 Craig 插值的幾何穩定性](research/verification-representations/dobrushin/geometry/README.zh-TW.md) | 對可容許 $SU(5)$ 背景上的指定規範不變四次作用，耦合維持固定時，反覆細化的 Berry 比較電流仍絕對收斂。 [論文](research/verification-representations/dobrushin/geometry/paper.pdf) · [Lean 4](research/verification-representations/dobrushin/geometry/CraigGeometry.lean) · [自由譜隙證書](research/verification-representations/craig/free_gap.md) |
 | [用編輯區間更新多關鍵詞搜尋](research/revision-search/README.zh-TW.md) | 已有編輯紀錄時，對 SQLite 與 CPython 六個檔案做精確重疊計數，48 個樣式比最快的完整掃描快 24.1–42.5 倍。 [論文](research/revision-search/paper.pdf) · [Lean 4 證明](research/revision-search/RevisionSearch.lean) |
 | [有臨時封路時的精確最短路](research/road-routing/README.zh-TW.md) | 對三張原始路網比較使用相同地標的雙向 ALT。在每輪改動 32 條道路的工作量上快 2.92–3.62 倍。 [論文](research/road-routing/paper.pdf) · [Lean 4 證明](research/road-routing/RoadRouting.lean) |
 | [用固定切點加速 SQL 等值連接計數](research/window-joins/README.zh-TW.md) | Divvy 真實紀錄上的共用切點查詢，含建表相較最快原生基準快 1.76–6.19 倍，另有 DuckDB 逐項核對。 [論文](research/window-joins/paper.pdf) · [Lean 4 證明](research/window-joins/WindowJoins.lean) |
