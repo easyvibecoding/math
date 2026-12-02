@@ -47,6 +47,8 @@ import VerificationBounds
 import RankTwoTheta
 import ActivationCertificates
 import GroundedResidual
+import CoupledAttention
+import AttentionMinimum
 import CraigDobrushin
 import OnsiteQuartic
 import CraigGeometry
@@ -72,6 +74,7 @@ elab "#audit_research" : command => do
     `IncidenceCompilation, `SharedIncidenceGeometry, `OrthogonalGluing, `SquareFreeCanonicity,
     `HermitianOrthogonality, `QutritContexts,
     `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `GroundedResidual,
+    `CoupledAttention, `AttentionMinimum,
     `CraigDobrushin, `OnsiteQuartic, `CraigGeometry]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let owners := env.header.moduleNames.map fun module =>

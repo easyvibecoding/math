@@ -4,6 +4,8 @@ English · [繁體中文](README.zh-TW.md)
 
 Threshold verification for a shared-logit attention head reduces to the square $(e^t-1)^2$. Two synthetic networks show how this local relation can remain compact through repeated composition. The mathematical note also gives exact sigmoid and softmax comparisons, the obstruction to a finite semialgebraic sigmoid graph, and rational enclosures for general softmax on bounded logit domains. [Derivations](exact.md) · [Lean 4](ActivationCertificates.lean) · [Measured results](results.json)
 
+The [coupled attention follow-up](coupled-attention/README.md) uses connected graph logits and input-dependent QK with shared Taylor bounds.
+
 ## Benchmark queries
 
 Both families use $u=e^t\in[1/2,2]$. The readout multiplies $n$ positive factors and must stay at or above the product of the local thresholds. The script uses $n=3,6,9$ for both families.

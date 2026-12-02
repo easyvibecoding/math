@@ -4,6 +4,8 @@
 
 共用 logit 的注意力門檻可以化為平方 $(e^t-1)^2$。兩組合成網路用這個關係比較逐項展開、區間傳播和分區精確驗證。完整推導包含 ReLU、多類別排序與門檻、sigmoid 的半代數障礙，以及有界 logits 上的 softmax 有理包絡。 [繁中推導](exact.zh-TW.md) · [Lean 4](ActivationCertificates.lean) · [實驗資料](results.json)
 
+[耦合 attention 的後續研究](coupled-attention/README.zh-TW.md)以聯通圖 logits 和真正隨輸入變化的 QK 比較圖證書及共享 Taylor 包絡。
+
 ## 架構與驗證目標
 
 兩組實驗均以 $u=e^t\in[1/2,2]$ 為輸入座標，對 $n=3,6,9$ 比較架構內相同的門檻問題。

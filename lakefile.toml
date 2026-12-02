@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "GroundedResidual", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "GroundedResidual", "CoupledAttention", "AttentionMinimum", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry"]
 
 [[require]]
 name = "mathlib"
@@ -262,4 +262,14 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "GroundedResidual"
 srcDir = "research/verification-representations/fourier"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "CoupledAttention"
+srcDir = "research/verification-representations/neural/coupled-attention"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "AttentionMinimum"
+srcDir = "research/verification-representations/neural/coupled-attention/minimum"
 leanOptions = { warningAsError = true }

@@ -66,6 +66,8 @@ compile_paper "$repo/research/square-free-canonicity" paper.tex square-free-cano
 compile_paper "$repo/research/hermitian-orthogonality" paper.tex hermitian-orthogonality
 
 compile_paper "$repo/research/verification-representations" report.tex verification-representations
+compile_paper "$repo/research/verification-representations/neural/coupled-attention" paper.tex coupled-attention
+compile_paper "$repo/research/verification-representations/neural/coupled-attention/minimum" paper.tex attention-minimum
 compile_paper "$repo/research/verification-representations/dobrushin" paper.tex craig-dobrushin
 compile_paper "$repo/research/verification-representations/dobrushin/onsite" paper.tex craig-onsite-quartic
 compile_paper "$repo/research/verification-representations/dobrushin/geometry" paper.tex craig-geometry

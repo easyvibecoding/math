@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{Verifying Coupled Attention with Graph and Taylor Certificates}
+\newcommand{\PaperShortTitle}{Coupled Attention Certificates}
+\newcommand{\PaperDate}{December 2, 2026}
+\input{../../../paper-style.tex}
+\begin{document}
+\paperheading
+\begin{papersummary}
+Threshold tests for a fixed-value attention head are signs of sums of
+exponentials. Shared logits can make such tests easier. We give exact
+affine and input-dependent query--key regressions, including a small
+key edit that refutes a global threshold while preserving a nearby
+threshold on a prescribed box. For an edge-based architecture with
+nonnegative weights, a global threshold test is equivalent to positive
+semidefiniteness. A supplied positive scaling gives a certificate
+with one number per vertex. For general seeded quadratic logits,
+collecting the signed low-order terms before bounding them reduces
+box visits in a rational branch-and-bound experiment. We separate
+algebraic proofs, directed numerical enclosures, and host timings.
+\end{papersummary}
+
+\section{Attention thresholds}
+For real inputs \(z\), fixed scalar values \(v_i\), and logits \(\ell_i(z)\),
+define
+\[
+ F(z)=\frac{\sum_i v_i e^{\ell_i(z)}}{Z(z)},\quad
+ Z(z)=\sum_i e^{\ell_i(z)},\qquad
+ G_\theta(z)=\sum_i(v_i-\theta)e^{\ell_i(z)} .
+\]
+Since \(Z>0\), \(F\ge\theta\) is equivalent to \(G_\theta\ge0\).
+The input-dependent examples use affine queries and affine keys,
+so their dot products are quadratic. The temperature is one.
+Across positions, the same input coordinates feed multiple logits.
+The certificate can retain these relationships either in an exact
+identity or in a shared affine part on each subbox.
+
+Transformer robustness verification already uses symbolic bounds to
+retain dependencies, and there are convex and concave bounds for
+softmax in broader network verification settings. The experiments
+here focus on threshold tests for fixed-value single heads with
+explicit graph structure or a small rational input domain.
+\cite{shi,wei}
+
+\section{Exact fixtures}
+\paragraph{Shared affine logits.}
+Take logits \((2t,2u,2t+2u,0,t+u)\) and values
+\((9/16,9/16,9/16,9/16,1/4)\).
+Put \(x=e^t\) and \(y=e^u\). Clearing the same positive denominator gives
+\[
+ F-\tfrac12=\frac{x^2+y^2+x^2y^2+1-4xy}{16Z}
+           =\frac{(x-y)^2+(xy-1)^2}{16Z}.
+\]
+Equality holds precisely at \(x=y=1\), hence \(t=u=0\).
+
+\paragraph{Input-dependent keys.}
+Take \(q=(x,y)\), \(k_1=(y,x)\), \(k_2=(x,-y)\),
+\(k_3=-k_1-k_2\), \(k_4=0\) and values \((1,1,1,0)\).
+The first three logits are \(2xy,x^2-y^2,-2xy-x^2+y^2\).
+Writing \(S=\sum_{i=1}^3e^{\ell_i}\) gives \(F=S/(1+S)\).
+The product of the three exponentials is one, so \(S\ge3\)
+by AM--GM. Equality forces \(xy=0\) and \(x^2=y^2\), hence the origin.
+
+Now replace \(k_3\) by \(k_3-q/64\). At \((1/16,0)\) the
+first three logits are \(0,1/256,-65/16384\).
+Using \(e^r\le1+r+r^2\) for \(|r|\le1\) gives
+\[
+ S-3\le -8063/268435456<0.
+\]
+On the whole box \([-1,1]^2\), the mean of the first three
+logits is \(-(x^2+y^2)/192\ge-1/96\). Jensen's inequality and
+\(e^{-1/96}\ge95/96\) give \(S\ge95/32\), so
+\[
+ F\ge95/127=187/250+1/31750 .
+\]
+The same key edit therefore has both a witnessed failure and a
+strictly certified threshold, depending on the requested threshold.
+
+\begin{center}
+\small
+\begin{tabular}{lcll}
+\toprule
+Query on \([-1,1]^2\)& Threshold & Independent output box & Coupled decision\\
+\midrule
+Shared affine & \(1/2\) & \([.29641,.56191]\) & Proved\\
+Zero-sum QK & \(3/4\) & \([.35608,.96795]\) & Proved\\
+Edited QK & \(3/4\) & \([.35576,.96762]\) & Refuted at \((1/16,0)\)\\
+Edited QK & \(187/250\) & \([.35576,.96762]\) & Proved\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed boxes are rounded outward for readability.
+The independent method leaves each of these four queries unknown.
+For this comparison the two groups of equal values are combined
+after enclosing their logits, and their common domain is the same.
+
+\section{Exact graph certificates}
+Let \(d_i>0\), let \(w_{ij}=w_{ji}\ge0\) for distinct \(i,j\), and put
+\(w_{ii}=0\). With \(x_i=e^{t_i}\), use value-one logits
+\(2t_i+\log d_i\) and one value-zero logit \(t_i+t_j+\log(2w_{ij})\)
+per nonzero unordered edge. The foreground mass is \(x^\top D x\)
+with \(D=\mathrm{diag}(d)\) and the background mass is \(x^\top W x\).
+\begin{theorem}[Global graph threshold]
+For \(0<\theta<1\) the readout obeys \(F(t)\ge\theta\) for every
+\(t\in\mathbb R^n\) exactly when \(M_\theta=(1-\theta)D-\theta W\)
+is positive semidefinite. At \(\theta=1/2\) one can test \(D-W\).
+\end{theorem}
+\begin{proof}
+The denominator is positive and \(G_\theta=x^\top M_\theta x\).
+The exponential ranges over all strictly positive vectors.
+By continuity a lower bound there extends to nonnegative vectors.
+For arbitrary \(x\), the diagonal terms are unchanged under
+absolute value and each nonpositive off-diagonal term can only
+decrease. Therefore \(|x|^\top M_\theta|x|\le x^\top M_\theta x\).
+This gives all directions. The converse follows by evaluating
+the quadratic form at \(x=e^t\).
+\end{proof}
+
+This also gives an exact spectral formula for the infimum,
+\[
+ \inf_{t\in\mathbb R^n}F(t)
+    =\frac{1}{1+\lambda_{\max}(D^{-1/2} W D^{-1/2})}.
+\]
+Indeed the preceding PSD test is equivalent, by diagonal congruence,
+to \(1-\theta\ge\theta\lambda_{\max}\).
+For a connected graph with positive edge weights, a nonnegative
+maximizing eigenvector can be obtained by taking absolute values.
+Any zero coordinate would force all adjacent coordinates zero.
+Consequently a maximizing direction is strictly positive and
+the infimum is attained by taking the logarithm after rescaling by
+\(D^{-1/2}\). With all weights zero the readout is identically one.
+
+\begin{proposition}[Positive scaling certificate]
+For \(M=D-W\) and \(a_i>0\),
+\[
+x^\top M x=
+ \sum_i \frac{(Ma)_i}{a_i}x_i^2+
+ \sum_{\{i,j\}} w_{ij}a_i a_j\big(x_i/a_i-x_j/a_j\big)^2 .
+\]
+Thus \(Ma\ge0\) is sufficient. For connected graphs with rational
+weights and diagonals, every positive semidefinite \(M\) has a
+positive rational certificate of this kind.
+\end{proposition}
+\begin{proof}
+Expanding the edge squares collects
+\(\sum_jw_{ij}a_j/a_i\) in row \(i\), proving the identity.
+If \(M\) is positive definite, the minimizer of
+\(x^\top Mx/2-\sum_i x_i\) is the unique vector \(a=M^{-1}{\bf1}\).
+Taking absolute values weakly decreases the objective, so uniqueness
+gives \(a\ge0\). A zero coordinate would contradict
+\((Ma)_i=1\), since the off-diagonal entries are nonpositive.
+If \(M\) is singular, take a nonzero rational kernel vector.
+Its absolute value still has form zero by the absolute-value
+inequality and positive semidefiniteness, so it lies in the kernel.
+A zero coordinate propagates to all neighbors and then to the
+whole connected graph. In both cases \(a\) is rational.
+\end{proof}
+The identity is a scaled diagonal-dominance decomposition into
+terms supported on vertices and edges, within the known factor-width-two
+setting. Here it gives an explicit certificate for an attention
+threshold. It costs \(O(n+|E|)\) rational operations to check a
+supplied \(a\). Finding \(a\) when the input lacks a supplied scaling
+can require a linear solve or a nullspace computation. \cite{boman}
+
+There are three graph fixtures. With \(a={\bf1}\), use the weighted
+degree on the diagonal. With nonconstant positive rational \(a\),
+set \(d_i=\sum_j w_{ij}a_j/a_i\), making
+\(\mathrm{diag}(a)M\mathrm{diag}(a)\) a Laplacian with
+weights \(w_{ij}a_i a_j\). For the third fixture increase one edge
+weight by \(\delta=1/32\) and keep the diagonal. At the same \(a\)
+the form is \(-2\delta a_i a_j<0\). Every supplied \(a\) in these
+experiments lies in \([1/2,2]^n\), so \(t=\log a\) is an in-box
+witness for the common domain \([-1,1]^n\).
+
+On a prescribed bounded logit box, PSD remains sufficient.
+For two vertices with \(d=(1,100)\) and \(w=101/10\), write
+\(r=x_1/x_2\). On \([-1,1]^2\), \(r\le e^2<8\) and
+\(r^2-(101/5)r+100\ge12/5\). At \(r=10\) this polynomial
+is \(-2\). Thus this bounded query holds although the corresponding
+global query fails. The bound \(e^2<8\) is also replayed with the
+directed exponential enclosure.
+
+\section{Enclosures for general quadratic logits}
+We use rational coefficients for all model parameters.
+At a rational argument, reduce the positive absolute value to
+\([0,1/2]\) by powers of two. There the degree-12 Taylor sum
+is a lower bound. The first omitted term divided by
+\(1-r/14\) bounds the remaining tail for \(0\le r\le1/2\).
+Round down and up on a grid of step \(2^{-40}\), square the
+endpoints outward for each range-reduction step, and use exact
+reciprocals for negative arguments. Monotonicity yields a bound
+on any interval. The grid specifies the rounding at each step.
+It allows absolute interval widths to grow with the exponent.
+All verdicts are determined with exact rational arithmetic.
+A separate 60-digit decimal spot check at seven points is recorded
+in the results.
+
+\paragraph{Independent interval.}
+Bound each quadratic logit separately using interval products and
+exact square intervals, exponentiate each range, and add the signed
+intervals in \(G_\theta\). This baseline receives the same collected
+quadratic logits as the shared method.
+
+\paragraph{Shared Taylor.}
+On a box with center \(z_0\) write
+\(\ell_i(z_0+u)=L_i+g_i\cdot u+Q_i(u)\).
+The exponential remainder relative to its scalar linear approximation
+satisfies
+\[
+0\le e^{L_i+d_i}-e^{L_i}(1+d_i)
+    \le \tfrac12 e^{\max(L_i,L_i+d_i)} d_i^2,
+\quad d_i=g_i\cdot u+Q_i(u).
+\]
+Collect the interval coefficients of
+\(\sum_i(v_i-\theta)e^{L_i}(1+g_i\cdot u+Q_i(u))\) before
+bounding the common variables. Add the signed remainder intervals.
+Intersect the result with the independent interval. The intersection
+preserves each bound already available to the independent method.
+Repeat longest-side bisection in breadth-first order, with the same
+tie rule and box budget in both methods. A proof consists of verified
+leaves covering the input box. A refutation is a rational in-box
+point whose residual upper endpoint is negative. A nonempty
+unresolved frontier at the budget yields an unknown result.
+
+\begin{samepage}
+\begin{proposition}[Quadratic envelope error]
+Let \(r\) be the maximum coordinate radius of a box. If \(C r^2\)
+bounds the magnitude of the Taylor remainder after the exact shared
+affine part, and the interval contribution used to lower-bound that
+remainder is at least \(-Cr^2\), then the lower envelope satisfies
+\[
+ \mathrm{LB}\ \ge\ \min_{\rm box}G_\theta-2Cr^2-\epsilon .
+\]
+Here \(\epsilon\) bounds the loss in the affine minimum from the
+enclosed coefficients.
+\end{proposition}
+\end{samepage}
+For quadratic logits on a bounded domain such a \(C\) is
+finite. With \(\bar E_i\) a uniform certified exponential upper
+bound, the quadratic interval and the scalar remainder together
+are bounded by the sum of
+\(|v_i-\theta|\bar E_i(\|Q_i\|_{\rm coeff}+\bar L_i^2/2)r^2\).
+Here \(\|Q_i\|_{\rm coeff}\) is the sum of absolute quadratic
+coefficients and \(\bar L_i r\) bounds the centered interval for
+\(|d_i|\). The affine rounding loss can use the sum of the interval
+widths of its coefficients, weighted by one for the constant and
+the coordinate radii for the linear coefficients.
+At the point minimizing the exact affine part, the true value
+is at most that affine minimum plus \(Cr^2\).
+The stated bound follows by subtracting the enclosure allowances.
+A strict margin \(\gamma>\epsilon\) can therefore be certified on
+boxes with \(2Cr^2\le\gamma-\epsilon\). This estimate gives a
+radius criterion. The measured box counts below also depend
+on the placement of low-margin regions.
+
+\section{Measured comparisons}
+The graphs have \(n=16,36,64\) variables. The grids are
+\(4\times4,6\times6,8\times8\). Every graph is connected.
+The dense graphs are complete. The fixture generator and all
+weights are reproducible. The local method checks the supplied
+scaling, whereas the matrix method constructs its own natural-order
+sparse rational \(LDL^\top\) transcript. Its verifier checks each
+pivot and row in the Schur complement. Positive pivots may be
+eliminated, and a zero pivot is permitted when the rest of the row
+vanishes. A negative pivot or a zero pivot with a nonzero coupling
+certifies failure of PSD. The common-box failure uses the
+separately checked \(a\) witness. The direct interval baseline
+bounds the foreground and background totals independently.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& & & \multicolumn{2}{c}{Local} & \multicolumn{2}{c}{Sparse \(LDL^\top\)}\\
+Graph & \(n\) & edges & Build ms & Check ms & Build ms & Check ms\\
+\midrule
+Chain & 16 & 15   & .039 & .070 & .063 & .093\\
+Chain & 36 & 35   & .090 & .129 & .137 & .200\\
+Chain & 64 & 63   & .155 & .235 & .242 & .348\\
+Grid  & 16 & 24   & .054 & .074 & .251 & .324\\
+Grid  & 36 & 60   & .121 & .164 & 1.461 & 1.802\\
+Grid  & 64 & 112  & .232 & .317 & 6.178 & 6.977\\
+Dense & 16 & 120  & .197 & .217 & 1.123 & 1.273\\
+Dense & 36 & 630  & .980 & 1.058 & 16.747 & 17.527\\
+Dense & 64 & 2016 & 2.929 & 2.998 & 140.239 & 145.441\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the scaled cases. All 18 positive graph cases were
+certified and all 9 edited cases refuted by the algebraic tests and
+their matching witnesses. All 27 direct interval queries were
+unknown. At \(n=64\), the chain, grid and dense matrix
+transcripts have 63, 455 and 2016 off-diagonal entries, versus
+63, 112 and 2016 input edges. Matrix elimination creates fill on
+the grid. The dense input already has quadratic size. In the
+64-variable dense scaled case the input occupies 27,696 bytes;
+the local and matrix certificates occupy 428 and 274,607 bytes.
+Construction traces peak at 7,037 and 1,060,314 bytes respectively.
+The interval enclosure for this case builds in 0.834 ms and
+has 188 bytes. Its verdict is unknown.
+
+The seeded QK set uses seeds 0--11, two shared input coordinates,
+one width-three affine query and five width-three affine keys.
+Every coefficient is sampled from integer multiples of \(1/8\)
+between \(-6/8\) and \(6/8\). Each fixed value is sampled from
+\(1/8,\ldots,7/8\). On \([-1,1]^2\) we test
+\(7/20,1/2,13/20\) for every seed. Each row below reports
+proved, refuted and unknown, in that order.
+\begin{center}
+\small
+\begin{tabular}{rcc}
+\toprule
+Box budget per query & Independent interval & Shared Taylor\\
+\midrule
+31  & \(8,\ 23,\ 5\) & \(10,\ 24,\ 2\)\\
+63  & \(9,\ 25,\ 2\) & \(10,\ 25,\ 1\)\\
+127 & \(10,\ 26,\ 0\) & \(10,\ 26,\ 0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At budget 127 the two methods visit 431 and 255 boxes respectively.
+The sums of median construction times across the 36 queries are
+245 and 266 ms. The worst measured construction peaks are
+862 and 572 kB. The shared root residual interval is strictly
+narrower in six queries and its largest reduction is \(8.26\%\)
+after rounding upward. Seed 8 at \(7/20\) needs 39 boxes by
+interval and five by Taylor. Seed 1 at \(1/2\) is still unknown
+for both methods at budget 63 and has a rigorous point witness at
+budget 127. We replayed the 31- and 63-box runs with those caps.
+
+All timings come from Apple arm64 macOS 27.2.1 and Python 3.12.8.
+Construction includes compact JSON encoding and checking includes
+parsing and validation from the input. Each timing is a median
+of three cold-cache calls. Peaks are traced in separate Python
+runs and exclude prebuilt inputs. The machine receipt stores the
+per-invocation measurements, verification peaks, certificate lengths,
+graph input hashes, and all sampled QK parameters. These timings
+compare the stated Python implementations on the recorded input
+families.
+
+\section{Scope and verification}
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}X@{}}
+\toprule
+Method & Conditions and limitations\\
+\midrule
+Exact identities & Shared affine scores or a known mean relation on
+QK scores. A small change to a single key can split two thresholds.\\
+Graph PSD and scaling & Nonnegative edge weights and global logit
+domain give equivalence. A bounded domain admits extra positive cases.
+The inexpensive checker receives a candidate scaling.\\
+Independent intervals & Cheap certified enclosures. At an equality
+threshold or under strong cancellation their sign can stay unknown.\\
+Shared Taylor & Bounded quadratic logits and fixed values. A narrower
+box budget can improve decisions, with extra arithmetic per visited box.\\
+\bottomrule
+\end{tabularx}
+
+Lean verifies the affine identity, the two exact QK thresholds
+and the counterexample, the global graph equivalence at \(1/2\),
+the scaling certificate, and the scalar envelope comparison.
+The implementation, its rounding policy, and the timing
+protocol are independently replayable.
+The next concrete question is whether a seeded head admits a
+certified isolated minimum and quadratic growth away from it.
+Such a bound would let us count the subboxes intersecting the
+low-margin region instead of bounding all subboxes at its finest
+resolution.
+
+\begin{thebibliography}{9}\small
+\bibitem{shi} Z. Shi, H. Zhang, K.-W. Chang, M. Huang, and C.-J. Hsieh.
+\href{https://arxiv.org/abs/2002.06622}{Robustness verification for transformers}.
+ICLR, 2020.
+\bibitem{wei} D. Wei, H. Wu, M. Wu, P.-Y. Chen, C. Barrett, and E. Farchi.
+\href{https://proceedings.mlr.press/v206/wei23c.html}{Convex bounds on the softmax function with applications to robustness verification}.
+PMLR 206, 6853--6878, 2023.
+\bibitem{boman} E. G. Boman, D. Chen, O. Parekh, and S. Toledo.
+\href{https://doi.org/10.1016/j.laa.2005.03.029}{On factor width and symmetric H-matrices}.
+Linear Algebra Appl. 405, 239--248, 2005.
+\end{thebibliography}
+\end{document}

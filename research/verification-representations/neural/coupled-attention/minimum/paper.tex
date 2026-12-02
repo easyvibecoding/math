@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\newcommand{\PaperTitle}{A Certified Quadratic Minimum in a Seeded Attention Head}
+\newcommand{\PaperShortTitle}{A Certified Attention Minimum}
+\newcommand{\PaperDate}{December 2, 2026}
+\input{../../../../paper-style.tex}
+\begin{document}
+\paperheading
+\begin{papersummary}
+We certify the unique global minimum of a fixed-value attention head
+with input-dependent queries and keys. The proof encloses the
+minimum value in an interval of width \(2\times 10^{-12}\) and gives
+a quadratic growth bound on the entire input square. The head
+also has negative curvature at a separate interior point.
+We use the certified growth and the finite-precision Taylor error to
+bound how many dyadic boxes can fail a near-threshold test at each depth.
+A gap sweep compares adaptive subdivision with the same Taylor
+enclosure applied on uniform grids.
+\end{papersummary}
+
+\section{The seeded head}
+On \(X=[-1,1]^2\) set \(\widehat z=(1,x,y)^\top\).
+The query is \(Q\widehat z\), each key is \(K_i\widehat z\),
+the logits are \(\ell_i=(Q\widehat z)^\top K_i\widehat z\),
+and the temperature is one. With \(v=(5,3,7,3,5)/8\), put
+\[
+ Z(z)=\sum_i e^{\ell_i(z)},\qquad
+ F(z)=\frac{\sum_i v_i e^{\ell_i(z)}}{Z(z)},\qquad
+ G_\theta(z)=\sum_i (v_i-\theta)e^{\ell_i(z)}.
+\]
+The signed residual satisfies \(G_\theta=Z(F-\theta)\).
+For reproducibility, the integer arrays for \(8Q,8K_1,\ldots,8K_5\)
+are
+\[
+\begin{gathered}
+ \begin{pmatrix}-4&-5&4\\1&-1&-3\\-3&1&4\end{pmatrix}\quad
+ \begin{pmatrix}1&-4&1\\-2&1&-2\\-3&-2&5\end{pmatrix}\quad
+ \begin{pmatrix}-5&-1&2\\4&6&6\\-4&6&-3\end{pmatrix}\\[5pt]
+ \begin{pmatrix}-4&-3&-3\\5&-1&3\\2&-3&6\end{pmatrix}\quad
+ \begin{pmatrix}4&6&1\\-3&5&-2\\-2&-6&-1\end{pmatrix}\quad
+ \begin{pmatrix}0&-3&6\\5&0&2\\-1&3&3\end{pmatrix}.
+\end{gathered}
+\]
+These arrays come from seed 18 of the preceding coupled-attention
+generator, selected by an exploratory search for an interior
+minimizer. The certificate below uses the fixed rational arrays.
+
+\begin{theorem}[Seed 18]
+There is a unique minimizer \(z_*\) on \(X\), and it is interior.
+For \(m=F(z_*)\) and \(p=(-0.560541950,0.310911553)\),
+\[
+ \begin{split}
+ 0.557842260433&<m<0.557842260435,\\
+ \|z_*-p\|_2&<10^{-8},\\
+ F(z)&\ge m+\tfrac1{250}\|z-z_*\|_2^2\qquad(z\in X).
+ \end{split}
+\]
+The head has \(\partial_y^2F(3/4,3/4)<-1/50\).
+\end{theorem}
+
+\section{The minimum certificate}
+All interval decisions use rational arithmetic. The exponential
+routine reduces nonnegative arguments to \([0,1/2]\), applies a degree-12
+Taylor sum with a geometric tail bound, then squares with outward
+rounding on a grid of step \(2^{-40}\). Negative arguments use
+reciprocal endpoints. The exact point \(p\) is used only after
+its residual and gradient are enclosed.
+
+\paragraph{Isolate an interior minimizer.}
+Write \(L=0.557842260433\), \(U=0.557842260435\),
+\[
+ B=[-11/16,-7/16]\times[3/16,7/16].
+\]
+At \(p\), the upper endpoint of \(G_U(p)\) is below
+\(-4.7\times 10^{-12}\). The exterior is covered by four closed
+rectangles, including the boundary of \(B\). In these rectangles
+the shared Taylor test certifies \(F\ge279/500>U\).
+The test evaluates 29, 47, 17 and 17 boxes respectively. A global
+minimum exists by compactness, and every minimizer is interior to \(B\).
+
+\paragraph{Certify curvature and the value.}
+For \(i=1,\ldots,5\), define \(g_i=\nabla\ell_i\) and
+\(H_i=\nabla^2\ell_i\). Direct differentiation gives
+\[
+ \nabla^2 G_\theta=\sum_i(v_i-\theta)e^{\ell_i}
+                                  (H_i+g_i g_i^\top).
+\]
+On each of eight dyadic cells covering \(B\), bound the entries
+simultaneously for \(\theta\in[0.5578,0.5579]\).
+For an enclosing matrix with diagonal lower endpoints \(d_1,d_2\)
+and an off-diagonal absolute upper endpoint \(b\), the Hessian is
+bounded below by \((\min(d_1,d_2)-b)I\).
+The smallest of the eight row bounds exceeds \(0.0578\),
+so we retain \(h=11/200=0.055\).
+For the lower value bound, along any segment from \(p\) to \(z\in B\),
+integrating the second derivative yields
+\[
+ G_L(z)\ge G_L(p)+\nabla G_L(p)\cdot(z-p)+\tfrac h2\|z-p\|_2^2
+         \ge G_L(p)-\frac{\|\nabla G_L(p)\|_2^2}{2h}.
+\]
+The point residual has lower endpoint above \(5.1\times10^{-12}\),
+and the subtracted term is below \(3\times10^{-19}\).
+This proves \(L<m<U\) and allows the same Hessian bound for \(G_m\).
+The entire calculation is exact including the enclosure endpoints.
+
+\paragraph{Locate and bound the growth.}
+At a minimizer in the interior, \(G_m=0\) and \(\nabla G_m=0\).
+Integrating the Hessian on \(B\) gives \(G_m(z)\ge
+h\|z-z_*\|_2^2/2\). This yields uniqueness and, since \(Z\le13/2\)
+on \(B\), gives the required quadratic coefficient on \(B\).
+The gradient bound at \(p\), with \(\theta\in[L,U]\), implies
+\[
+ h\|p-z_*\|_2\le\|\nabla G_m(p)\|_2 < h\,10^{-8}.
+\]
+To prove this, take the inner product of the gradient difference
+with \(p-z_*\), use the Hessian bound on the segment again, and
+apply Cauchy--Schwarz.
+
+It remains to compare points outside \(B\) to the same minimizer.
+In an exterior cell \(J\), let
+\[
+ R_J^2=\sum_{k=1}^2
+ \left(\max\{|J_k^{\rm lo}-p_k|,\ |J_k^{\rm hi}-p_k|\}+10^{-8}\right)^2.
+\]
+Thus \(R_J^2\) bounds \(\|z-z_*\|_2^2\) for every \(z\in J\).
+Certify \(G_{U+R_J^2/250}\ge0\) on \(J\), subdividing if the
+lower endpoint is negative. The four exterior proof trees use
+41, 67, 19 and 29 boxes. Their leaves cover the exterior and give
+the global growth bound. The threshold is recomputed for each cell.
+
+For the curvature counterexample, differentiate \(ZF=\sum_i
+v_i e^{\ell_i}\) twice at \(z=(3/4,3/4)\).
+With the residual derivatives taken at the fixed value \(\theta=F(z)\),
+\[
+ F_{yy} = \frac{(G_\theta)_{yy}}{Z}
+           -\frac{2(G_\theta)_yZ_y}{Z^2}.
+\]
+Enclosing \(F(z)\) and the right-hand side gives an upper endpoint
+below \(-0.02025\), which establishes negative curvature inside \(X\).
+
+\section{A bound on near-threshold subdivision}
+For a box of maximum half-width \(r\), the verifier collects the
+shared affine and quadratic coefficients of the residual for
+\(\theta\in[12/25,3/5]\) before bounding the common variables,
+and then intersects with the independent interval.
+Its certified lower endpoint \(b_J\) satisfies
+\[
+ b_J\ge\min_J G_\theta-2Cr^2-\epsilon,
+ \qquad C=40,\quad \epsilon=10^{-8}.
+ \tag{1}
+\]
+To verify the constants, write
+\(\ell_i(z_0+u)=L_i+g_i(z_0)\cdot u+Q_i(u)\).
+Let \(M_i\) bound \(\|g_i\|_1\) on \(X\), \(T_i\) be the sum
+of the absolute monomial coefficients of \(Q_i\), and \(E_i\)
+bound the exponential upper endpoints on the corresponding
+logit range. With \(r\le1\), the difference from the center is
+bounded by \((M_i+T_i)r\). Taylor's scalar remainder has
+magnitude at most \(E_i(M_i+T_i)^2 r^2/2\), and the
+contribution from \(Q_i\) is bounded by \(E_iT_i r^2\).
+Summing these with factors \(|v_i-\theta|\) gives a bound less
+than 35. This bounds both the true Taylor remainder after the
+shared affine part and the adverse interval error used in the lower
+endpoint. Take the affine minimizer in the box to compare its affine
+value with \(\min_J G_\theta\), giving the factor of two in (1).
+
+The rounding allowance in (1) accounts for enclosing the affine
+coefficients. With \(u=2^{-40}\), if an exponential interval has
+upper endpoint bounded by \(H\) and width \(W\), its outward
+square has upper endpoint at most \(H^2+u\) and width at most
+\(2HW+2u\). Initialize the width by the maximum Taylor tail
+plus \(2u\). The positive reduced bounds have lower endpoint at
+least one, so reciprocation also preserves the width bound.
+If the final width bound is \(W_{\max}\), the affine rounding loss
+is at most \(W_{\max}\sum_i|v_i-\theta|(1+M_i)\).
+For this head the certified loss bound is below \(2.46\times10^{-9}\).
+Thus the constants in (1) hold for the shared Taylor implementation,
+including its finite arithmetic precision.
+
+\begin{theorem}[Rejected boxes lie near the minimizer]
+Suppose \(Z\ge\zeta>0\), \(F(z)\ge m+\beta\|z-z_*\|_2^2\), and (1)
+holds. For a threshold with \(\gamma=m-\theta>0\) and
+\(\epsilon\le\zeta\gamma\), every box with \(b_J<0\) meets the ball
+of radius \(Kr\) centered at \(z_*\), where
+\(K=\sqrt{2C/(\zeta\beta)}\).
+On the square with longest-side dyadic subdivision, at most
+\((2\lceil K\rceil+2)^2\) boxes at each depth can be rejected.
+If \(\epsilon<\zeta\gamma\), all boxes are accepted once
+\(2Cr^2\le\zeta\gamma-\epsilon\).
+\end{theorem}
+\begin{proof}
+The residual satisfies
+\(G_\theta(z)\ge\zeta(\gamma+\beta\|z-z_*\|^2)\).
+At a minimizing point in a rejected box, (1) therefore implies
+\(\zeta(\gamma+\beta\|z-z_*\|^2)<2Cr^2+\epsilon\).
+At any depth on the square all cells have the same shape, with
+side lengths between \(r\) and \(2r\). On each axis the interval
+of length \(2Kr\) touches at most \(2\lceil K\rceil+2\)
+such tiles. Multiplying the two counts bounds the number of
+boxes. Finally the global lower bound
+\(G_\theta\ge\zeta\gamma\) and (1) give the stopping condition.
+\end{proof}
+
+Here \(\zeta=7/4\), \(\beta=1/250\), and \(K<107\). The bound on
+rejected boxes per level is 46,656, a deliberately conservative
+constant. At depth \(d\), the maximum radius is
+\(2^{-\lfloor d/2\rfloor}\). Starting with one box and evaluating
+at most two children per rejected box gives
+\(O(\log(1/\gamma))\) total evaluations when
+\(\epsilon\le\zeta\gamma/2\). A uniform grid at the sufficient
+quadratic resolution has \(O(1/\gamma)\) leaves in dimension two.
+The latter is a sufficient size estimate. The experiment below
+also establishes finite lower bounds for the specified uniform
+checker. The proof retains the rounding floor, so an asymptotic
+statement as \(\gamma\to0\) requires reducing the enclosure error.
+
+The geometry behind this argument is related to the cluster
+analysis for interval branch-and-bound and the packing of
+near-optimal states in deterministic optimistic optimization.
+The calculation here supplies explicit certificates for the
+growth, enclosure error, and uniform-grid comparison in a
+particular attention head. \cite{du,munos}
+
+\section{Gap sweep}
+Use \(\theta=L-2^{-j}\), so the actual gap lies in
+\([2^{-j},2^{-j}+2\times10^{-12}]\).
+Both methods start with the same square and certify the sign with the
+same Taylor interval. The minimum certificate serves to select the
+queries. The uniform checker may probe cells near \(p\) first,
+then enumerates all cells of the current depth if the probes pass
+and the grid has at most 4,096 leaves. A negative lower endpoint
+shows that this enclosure cannot finish at that depth.
+For deeper levels only such probes are used. Once a level has
+no failed probe and exceeds the cap, its leaf count is a lower
+bound on the minimum uniform size, since each earlier level has
+its own verified failed cell. A failed enclosure is a statement
+about the certificate's resolution.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrl}
+\toprule
+ \(j\) & Adaptive box tests & Adaptive leaves & Uniform leaves & Uniform result\\
+\midrule
+  4 &   9 &   5 & 8 & Verified\\
+  8 &  43 &  22 & 64 & Verified\\
+ 12 &  89 &  45 & 256 & Verified\\
+ 14 & 133 &  67 & 2,048 & Verified\\
+ 16 & 159 &  80 & \(\ge 8{,}192\) & Capped, lower bound\\
+ 20 & 219 & 110 & \(\ge 131{,}072\) & Capped, lower bound\\
+ 24 & 279 & 140 & \(\ge 2{,}097{,}152\) & Capped, lower bound\\
+ 26 & 299 & 150 & \(\ge 8{,}388{,}608\) & Capped, lower bound\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=5mm,y=2.4mm,>=Latex]
+\draw[->,ink] (3,0) -- (27,0) node[below] {\(j\)};
+\draw[->,ink] (3,0) -- (3,25) node[left] {\(\log_2\) count};
+\foreach \x in {4,8,12,14,16,20,24,26}{
+  \draw[ink] (\x,0) -- ++(0,-.45) node[below] {\small \x};
+}
+\foreach \y in {0,4,8,12,16,20,24}{
+  \draw[ink] (3,\y) -- ++(-.30,0) node[left] {\small \y};
+}
+\draw[thick,teal] plot coordinates
+  {(4,3.17) (8,5.43) (12,6.48) (14,7.06) (16,7.31) (20,7.77) (24,8.12) (26,8.22)};
+\foreach \x/\y in {4/3.17,8/5.43,12/6.48,14/7.06,16/7.31,20/7.77,24/8.12,26/8.22}
+  \fill[teal] (\x,\y) circle (1.6pt);
+\draw[thick,rust] plot coordinates {(4,3) (8,6) (12,8) (14,11)};
+\foreach \x/\y in {4/3,8/6,12/8,14/11} \fill[rust] (\x,\y) circle (1.6pt);
+\draw[thick,rust,dashed] plot coordinates {(14,11) (16,13) (20,17) (24,21) (26,23)};
+\foreach \x/\y in {16/13,20/17,24/21,26/23}
+  \draw[->,rust] (\x,\y) -- ++(0,1.1);
+\draw[thick,teal] (6.5,22) -- (8,22) node[right] {\small Adaptive box tests};
+\draw[thick,rust] (6.5,19.9) -- (8,19.9) node[right] {\small Uniform leaves};
+\end{tikzpicture}
+\caption{Certified box counts as the threshold approaches the minimum.
+The arrows mark lower bounds from failed cells at earlier depths.}
+\end{figure}
+
+At \(j=14\) both runs finish. The measured median wall times on the
+recorded host are 147 ms for adaptive subdivision and 2,658 ms for
+the uniform checker with probes. At \(j=26\) the 299 adaptive
+tests finish. The uniform lower bound is established by exact
+failure cells at depths 0 through 22, with a proof cap of 4,096
+uniform leaves. The lower bound is a count; it carries no runtime
+estimate for completing that grid.
+
+\section{Verification scope}
+The Python artifacts save the exact model constants, cover leaves,
+Hessian row bounds, value and location enclosures, uniform failure
+cells, and host timings. The deterministic read-back checks the
+certificates again. Lean proves the second-derivative identity,
+the directional Taylor lower bound, the row test, the pointwise
+gradient estimate, the growth implication, and the rejected-box
+and total-visit inequalities. The numerical interval inputs to
+these mathematical steps are checked by the separate rational code.
+The recorded head has two real input coordinates and fixed values.
+The minimum enclosure also directly answers repeated thresholds
+strictly below its lower endpoint.
+
+\begin{thebibliography}{9}\small
+\bibitem{du} K. Du and R. B. Kearfott.
+\href{https://interval.louisiana.edu/preprints/multcluster.pdf}{The cluster problem in multivariate global optimization}.
+J. Global Optim. 5, 253--265, 1994.
+\bibitem{munos} R. Munos.
+\href{https://proceedings.neurips.cc/paper_files/paper/2011/hash/7e889fb76e0e07c11733550f2a6c7a5a-Abstract.html}{Optimistic optimization of a deterministic function without the knowledge of its smoothness}.
+NeurIPS 24, 2011.
+\end{thebibliography}
+\end{document}
