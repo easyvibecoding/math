@@ -1,6 +1,6 @@
 # Locality and Geometric Stability of Weakly Interacting Craig Interpolations in Admissible Gauge Backgrounds
 
-English · [繁體中文](README.zh-TW.md) · [Research paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](CraigGeometry.lean)
+English · [繁體中文](README.zh-TW.md) · [Research paper PDF](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24734098) · [LaTeX](paper.tex) · [Lean 4](CraigGeometry.lean)
 
 Normalized total-color densities turn the onsite interaction into an $SU(5)$ singlet. On globally admissible, possibly nonflat backgrounds, one certified row has $\sup_x|\lambda_x|\le 10^{-5}$, density covariance bounded by $124e^{-D/400-d_\beta(t)/200}$, and a finite-torus many-body gap at least $1/200$. The resulting spacetime estimate controls the Berry curvature of local gauge variations. All distances in this estimate are in parent steps at the chosen comparison. [Craig, Proposition 6.1 and Appendix B.3](https://arxiv.org/html/2610.09093v1#A2.SS3)
 
