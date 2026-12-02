@@ -12,6 +12,7 @@
 
 | 題目 | 成果與驗證 |
 |---|---|
+| [最大度數四的三維正交實現空間](research/degree-four-orthogonal-singularities/README.zh-TW.md) | 24 與 143 頂點的有理交叉奇點。有限、連通、二分的度數四圖已具局部概形普適性，度數三不足。 [論文](research/degree-four-orthogonal-singularities/paper.pdf) · [Lean 4](research/degree-four-orthogonal-singularities/prior-matroid/MatroidNode.lean) |
 | [三維複數投影的強滿足性](research/qutrit-satisfiability/README.zh-TW.md) | 三能階投影的強滿足性為 $\exists\mathbb R$ 完全。歸約使用顯式秩一模板與 Hermitian 實數檢查。[論文](research/qutrit-satisfiability/paper.pdf) · [Lean 4](research/qutrit-satisfiability/QutritSatisfiability.lean) |
 | [零邊秩三 PSD 補全的度數四分界](research/degree-four-psd/README.zh-TW.md) | 度數至多三時，只有 $K_4$ 分量會阻止補全。在連通且最大團大小為三的四正則圖上，問題為 $\exists\mathbb R$ 完全。[論文](research/degree-four-psd/paper.pdf) · [Lean 4](research/degree-four-psd/DegreeFourPSD.lean) |
 | [寬度二 ReLU 驗證的輸入域分界](research/width-two-relu/README.zh-TW.md) | 在有理多面體輸入域上的精確驗證在 P，有限四進位數字域上的零點判定則為 NP-complete。[論文](research/width-two-relu/paper.pdf) · [Lean 4](research/width-two-relu/WidthTwoReLU.lean) |

@@ -1,0 +1,235 @@
+\section{Degree-four universality over a real point}\label{sec:universal}
+
+\paragraph{Scope.}
+Let \(X\) be a scheme of finite type over \(\mathbb Z\) or
+\(\mathbb Q\), and let \(x\in X(\mathbb R)\). There is a finite
+connected bipartite graph \(G\) of maximum degree four, without a
+four-cycle, with a faithful realization \(v\) by pairwise distinct
+directions in \(\mathbb{RP}^{2}\), such that
+\[
+  \widehat{\mathcal O}_{\mathcal O_G^{\mathrm{faith}},v}
+    \cong \widehat{\mathcal O}_{X_{\mathbb R},x}
+          [[z_1,\ldots,z_D]]
+\]
+for some finite \(D\). In fact there is a chart which is open in the
+product of a neighborhood of \(x\) with affine \(D\)-space over
+\(\mathbb R\). If \(x\) comes from a rational point, the chart and \(v\)
+can be chosen over \(\mathbb Q\). Here \(\mathcal O_G^{\mathrm{faith}}\)
+is the incidence-equation scheme with the distinctness and faithfulness
+open conditions. In particular, its local scheme keeps any nilpotents
+of the prescribed singularity.
+
+\paragraph{Positive arithmetic at the chosen point.}
+Take an affine neighborhood of the image of \(x\) and a finite list of
+polynomial equations presenting it, with denominators cleared over
+\(\mathbb Q\) if needed. Translate each variable by an integer so that
+its new value is greater than \(1\) at \(x\). Multiply an equation by
+\(2\) and move negative monomials to the other side. Add \(2\) to
+both sides. Every nonzero coefficient on either side is a positive
+even integer, and each side is computed by additions and
+multiplications from variables and the constant \(2\). Constant
+terms use positive even integers, all built from the same constant
+gate \(2\). At \(x\), every input and
+intermediate value of this program is greater than \(1\). The circuit
+scheme uses variables for intermediate values and equates the
+two output values for each original polynomial equation. Its
+projection to the original variables is an isomorphism, since
+intermediate values are defined recursively by equations monic
+and linear in the output. Multiplication of the original equations
+by \(2\) does not change the ideal over \(\mathbb R\) or \(\mathbb Q\).
+A free variable with no gate can be hosted by a copy cell.
+
+\paragraph{Cell coordinates as local isomorphisms.}
+We use the marked incidence cells, degree accounting and generic
+placement from the earlier bounded-degree arithmetic construction
+\href{https://github.com/easyvibecoding/math/tree/main/research/bounded-degree-orthogonality}
+{[bounded-degree arithmetic, Sections 4--5]}.
+Each port carries ordered marks \(0,\infty,1,s\), with
+\(s\notin\{0,1,\infty\}\). Each geometric calculation below is made
+on projective affine charts and with the indicated minors inverted.
+Thus the inverse calculations apply over local rings as well as to
+field-valued points. In particular, the unit-minor calculation solves
+the two incidence equations for joins and meets over these rings.
+
+\begin{enumerate}
+\item A multiplication cell uses a noncollinear triangle and a
+reference line meeting each side away from the vertices. These data
+are uniquely the projective transform of the coordinate triangle
+and a fixed reference line. Indeed, after taking a homogeneous
+basis from the vertices, the nonzero coefficients of the reference
+line fix the three relative rescalings. These frame data give an
+eight-dimensional open coordinate patch of \(\operatorname{PGL}_3\).
+In that frame the variable pins are
+\([0:1:s], [t:0:1], [u:-1:0]\). The last line is the join of the
+first two variable pins. Incidence of the third pin gives exactly
+\(u=st\), by the \(3\times3\) determinant. The cell chart is the
+product of the scalar multiplication scheme and the frame patch,
+with the declared open conditions.
+
+\item In the constant-two cell, the projective frame \(O,E,N,T\)
+is free near the specified placement. The other labels are recovered
+by joins and meets from this frame, using the incidence rows of the
+existing construction. In particular, the auxiliary points are
+\(I=OE\cap NT\), \(J=ON\cap ET\), \(D=EN\cap IJ\), and
+\(B=OE\cap TD\), where juxtaposition denotes a join. The remaining mark reads \(2\) identically.
+This gives an eight-dimensional frame patch over the constant
+scalar condition.
+
+\item In a copy cell, choose the center, the three marked lines
+of its pencil, and the three carriers. The three marked lines are
+distinct and give a projective coordinate on the pencil. The value
+line is the member with coordinate \(s\). Every pin is its indicated
+pencil line's intersection with its carrier. Conversely the frame
+and \(s\) are recovered from the center, carrier and line labels.
+Thus the scalar condition is equality of the three port values.
+The free coordinates have dimensions \(2\), \(3\) and \(6\),
+respectively, for the center, pencil marks and carriers. After
+trivializing the pencil over an affine center chart the smooth
+factor is open in affine \(11\)-space.
+\end{enumerate}
+
+An addition gate is implemented by two multiplication cells and a
+fresh scalar \(a\), with equations
+\[
+       s=ua,\qquad t=u(1-a).
+\]
+The second occurrence of the \(a\)-wire exchanges the \(0\) and \(1\)
+marks. At the chosen scalar point \(u=s+t>0\), \(a=s/u\) and
+\(1-a=t/u\) are both strictly between zero and one. Inverting the unit
+\(u\), elimination of \(a\) gives precisely \(u=s+t\) over the
+local coordinate ring. Hence this replacement preserves the
+addition scheme in the chart.
+
+\paragraph{The wire chart and its inverse.}
+Suppose the two ports have carriers \(L,R\). Work in the open set
+where the carriers are distinct and their pins avoid their mutual
+intersection. The wire has two centers \(P,S\), its middle carrier
+\(M\), four middle pins and eight joining lines. On the open set
+where the centers avoid their adjacent carriers, both projections
+are isomorphisms of projective lines. Their composition matches the
+four ordered pins. With \(0,\infty,1\) used as a frame on each
+carrier, the unique projectivity matching the first three is the
+identity in those coordinates. Consequently matching the fourth
+gives equality of the two scalars. These are identities for the
+projective-line automorphisms over the open base. For example, an
+invertible \(2\times 2\) matrix fixing \(0,\infty,1\) has off-diagonal
+entries zero and equal diagonal entries after these chart
+normalizations.
+
+Over the endpoint equality scheme, choose a common affine parameter
+\(t\) having the four matched marks and the two intersections with the middle
+carrier finite near the reference placement. A fixed change of
+parameter avoids this finite set at infinity. Choose compatible
+homogeneous representatives \(p(t)=p_0+tp_1\) and
+\(q(t)=q_0+tq_1\) for \(L\) and \(R\). Unit minors choose these
+representatives regularly near the marked endpoint frames. For
+three free parameters \(a,b,\lambda\), use
+\[
+\begin{split}
+ M&=\operatorname{join}(p(a),q(b)),\\
+ P&=p(b)+\lambda q(b),\qquad
+ S=p(a)+\lambda q(a),\\
+ r(t)&=(b-t)p(a)-\lambda(t-a)q(b).
+\end{split}
+\]
+Away from the degenerate loci in the placement, the middle points
+are \(r(t_i)\), where the \(t_i\) are the common pin parameters.
+The identities
+\[
+    r(t)=(b-a)p(t)-(t-a)P
+        =(b-t)S-\lambda(b-a)q(t)
+\]
+prove all wire incidences over the coordinate ring. The eight line
+labels are recovered as joins with the corresponding centers.
+
+Conversely, recover \(a,b\) from \(L\cap M=p(a)\) and
+\(R\cap M=q(b)\). The second projection fixes \(q(b)\), so the
+first sends \(p(b)\) to \(q(b)\), by the composition in the matched
+coordinate. Thus \(P\) lies on their joining line. Both coefficients
+in this basis are units near the chosen placement, because
+\(P\) avoids the adjacent carriers. Normalize the coefficient of
+\(p(b)\) to one and read \(\lambda\) as the other coefficient.
+The first projection then determines each middle pin by a meet.
+The second center is the intersection of the joins of two distinct
+middle pins with their mates. The joining lines are distinct
+because otherwise they would contain both middle pins and their
+mates, forcing the distinct carriers \(M,R\) to coincide. The
+displayed formula for \(S\) satisfies those two incidences, so it
+agrees with the recovered center. The inverse uses unit minors
+throughout. This identifies the wire chart with an open of affine
+three-space over the endpoint equality scheme. Matched marks
+remain at distinct projective rays on different carriers.
+
+\paragraph{Assembly and degrees.}
+For each real scalar name, place its occurrences on separate cells
+and join them using a chain of three-port copy relays, one
+occurrence per relay. Each relay uses at most one port to the
+predecessor, one to the successor and one to the occurrence.
+Repeated arguments use separate occurrences. The equality equations
+on a chain eliminate all corresponding scalar copies from the
+local coordinate ring. Equality of circuit output values is
+implemented by one shared scalar name. Replace each addition by
+the two multiplication cells described above. If needed, include a
+constant-two cell to ensure that the graph attains degree four,
+and use the finite connecting rail from the existing construction.
+Each rail point is free in its projective plane chart, and each rail
+line is the join of two specified points.
+
+The only shared pins of two distinct ports in one base cell are
+triangle vertices, which have two internal incidences and get at
+most two connector lines. A designated rail attachment is a pin
+with two internal incidences and at most one connector line. The
+two other heavily incident marks in the constant-two cell have
+three internal incidences and at most one connector line. Each
+copy center has four internal incidences. Middle wire carriers
+and the two wire centers have four incidences each. Each wire
+line has three. Rail point degrees are at most three. This gives
+the claimed maximum degree, and the rail makes the graph connected.
+
+At the specified admissible scalar values, independently placed
+base cells can be moved by projective transformations to avoid
+each other. The prior wire placement lemma excludes a finite union
+of proper polynomial zero sets in \(a,b,\lambda\) and preserves
+the already placed cells, including when the wiring has cycles.
+Its formulas apply here in the same port charts. Choose the rail points outside old lines and the lines joining an
+attachment to any other old point. When placing successive rail
+points, also exclude the lines that would make a new rail line hit
+an unintended old point or a previously placed rail point. Thus there is an exact incidence placement
+where every chart used above applies. For rational scalar values
+these choices are rational, since a nonempty open of affine space
+over an infinite field has rational points over that field.
+The exact incidence graph is bipartite and has no four-cycle,
+because two distinct lines cannot contain the same two distinct
+points.
+
+A point of the plane is represented by its homogeneous vector and
+a line by the vector of coefficients of its equation. Their
+incidence is their dot product being zero. A projective change
+acts on the point vectors and the line coefficient vectors by
+inverse-transpose matrices relative to one another. The existing
+\href{https://github.com/easyvibecoding/math/tree/main/research/orthogonal-realization-spaces}
+{dual shear} makes every same-family pair
+nonorthogonal and avoids all point/line ray coincidences, while
+leaving precisely the intended mixed incidences. This change
+can be rational at rational data. Faithfulness and ray
+distinctness then impose open conditions on the graph's
+incidence scheme. The chart above therefore survives at a
+faithful point of the orthogonal realization scheme.
+
+\paragraph{Local product.}
+The cell charts may be taken over the product of the scalar records
+before wire assembly. Each wire introduces an open affine
+three-dimensional factor over the scalar equality it enforces.
+After eliminating copies, addition auxiliaries and ordinary gate
+outputs, the scalar equations are exactly those of \(X\), with
+localization at the admissible point. All auxiliary factors remain
+open conditions in a product with affine space. If
+\(N_\times,N_2,N_{\mathrm{copy}},N_{\mathrm{wire}},N_{\mathrm{rail}}\)
+count multiplication cells, constant cells, copy cells, wires and
+rail points, respectively, the dimension of the free factor is
+\[
+ D=8N_\times+8N_2+11N_{\mathrm{copy}}
+   +3N_{\mathrm{wire}}+2N_{\mathrm{rail}}.
+\]
+The product describes the full local equation scheme and yields
+the asserted isomorphism of completed local rings.

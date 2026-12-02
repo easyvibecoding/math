@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,pdftitle={Degree Four and Real Orthogonal Realization Spaces},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+
+\title{Degree Four and Real Orthogonal Realization Spaces\\[3pt]
+\large Nodal examples and universality of pointed schemes}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study finite graphs whose vertices are labelled by pairwise
+distinct directions in \(\mathbb{RP}^2\), with perpendicularity
+required exactly at edges. We exhibit real transverse nodes at
+maximum degree four, including an explicit rational point of a
+24-vertex graph derived from a published rank-three matroid
+catalogue. We also prove that at maximum degree four, finite
+connected bipartite graphs without four-cycles realize every
+pointed real germ of a scheme of finite type over \(\mathbb Z\) or
+\(\mathbb Q\), up to a smooth factor. The proof identifies reversible
+local coordinate charts in bounded-degree arithmetic incidence
+cells and their two-center wires. For connected subcubic graphs,
+the local equations can be reduced to at most one equation on a
+smooth chart. Exact rational evidence and Lean 4 address specified
+parts of the constructions.
+\end{abstract}
+
+\section{Setting and related results}
+
+For a finite simple graph \(G\), let \(\mathcal O_G^{\mathrm{faith}}\)
+be the open in the edge-equation subscheme of
+\((\mathbb P^2)^{V(G)}\) where no two labelled directions coincide
+and \(v_i^\top v_j\) is nonzero for each nonedge with distinct
+endpoints. These are scheme opens. They do not change the local
+ring at a faithful point. With real coefficients this is the
+scheme of exact orthogonality for real projective directions.
+The unquotiented space includes changes of projective frame acting
+contragrediently on the two parts of a bipartite incidence graph.
+
+Lee and Vakil give scheme-theoretic incidence universality without
+the degree restriction used here \cite{lv}. Our earlier
+orthogonal-realization argument transfers incidence germs to
+faithful orthogonality without a maximum-degree bound \cite{ortho}.
+Our bounded-degree arithmetic construction establishes a realizability
+reduction in the countable setting \cite{bd}. The present local
+coordinate proof accounts for the scheme structures of finite
+compiled instances, including their nilpotents. This supplies the
+maximum-degree bound in the pointed characteristic-zero setting
+stated in Section~\ref{sec:universal}.
+
+Corey and Luber classify singular rank-three matroid realization
+spaces on twelve elements over \(\mathbb C\) and provide data
+\cite{coreyluber}. Section~\ref{sec:prior-node} uses their catalogue.
+Its exact rational point and local chart keep the small example
+separate from the new transfer theorem. Berman et al.\ study the
+projective incidence Jacobian and stresses, including classical
+Pappus dependencies and the distinction between rigidity and
+infinitesimal rigidity \cite{projective}. A redundant incidence
+can give a row dependence at a smooth point. We use reversible local
+coordinates to verify the actual singularities below.
+
+\input{prior-matroid/chart.tex}
+
+\section{An independent node from the arithmetic cells}\label{sec:circuit-node}
+
+Take two multiplication cells reading \(X,1-X,U\) and
+\(Y,1-Y,V\), respectively, with their intended relations
+\(U=X(1-X)\), \(V=Y(1-Y)\). Each of the two named quantities \(X,Y\)
+has one copy cell feeding the two input ports of its multiplication
+cell. One wire for each input pair exchanges the zero and one marks.
+A fifth wire equates the two output scalars. At
+\(X=Y=1/2\) the output is \(1/4\). All used marks avoid \(0,1,\infty\),
+and the supplied rational certificate checks the required chart units.
+
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 14mm,
+  box/.style={draw, rounded corners, inner sep=5pt, align=center},
+  wire/.style={-{Latex[length=2mm]}}]
+ \node[box] (X) {Copy \(X\)};
+ \node[box,below=of X] (Y) {Copy \(Y\)};
+ \node[box,right=32mm of X] (F) {\(U=X(1-X)\)};
+ \node[box,right=32mm of Y] (G) {\(V=Y(1-Y)\)};
+ \draw[wire] (X.east) to[out=15,in=165] node[above] {\(X\)} (F.west);
+ \draw[wire] (X.east) to[out=-15,in=195] node[below] {\(1-X\)} (F.west);
+ \draw[wire] (Y.east) to[out=15,in=165] node[above] {\(Y\)} (G.west);
+ \draw[wire] (Y.east) to[out=-15,in=195] node[below] {\(1-Y\)} (G.west);
+ \draw[wire] (F.east) to[out=20,in=-20,looseness=1.4]
+     node[right] {\(U=V\)} (G.east);
+\end{tikzpicture}
+\end{center}
+
+Using the charts in Section~\ref{sec:universal}, the scalar
+equation is exactly
+\[
+ X(1-X)-Y(1-Y)=(X-Y)(1-X-Y)=0.
+\]
+With \(u=X-Y\), \(v=1-X-Y\), the inverse is
+\(X=(1+u-v)/2\), \(Y=(1-u-v)/2\). The two multiplication
+frames contribute \(16\) free coordinates, the two copy cells \(22\),
+and the five wires \(15\). Thus the germ is a node times a smooth
+53-dimensional factor. It has dimension \(54\) and embedding
+dimension \(55\). Each branch is present and its tangent velocity
+has one of the two independent axial directions. Their sum is
+not a tangent velocity of any differentiable arc in the node.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Vertices & 143\\
+Edges & 232\\
+Maximum degree & 4\\
+Ambient projective dimension & 286\\
+Local dimension & 54\\
+Tangent dimension & 55\\
+Jacobian rank & 231\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The rational checker rebuilds the named cells and wires, verifies
+every incidence and nonincidence, and checks the projective chart
+units before and after the dual shear. Rank \(231\) over each of two
+prime fields gives an independent lower bound on the rational
+Jacobian rank. The local isomorphism establishes equality with
+that bound and proves singularity.
+
+\input{universality/charts.tex}
+
+\section{The degree threshold for connected graphs}
+
+At a real realization choose unit representatives \(p_v\).
+A linear dependence among rows of the edge-equation Jacobian
+assigns coefficients \(\lambda_{vu}\) to edges such that
+\[
+         \sum_{u\sim v}\lambda_{vu}p_u=0\quad\text{for each vertex }v .
+\]
+The sum belongs to the tangent plane \(p_v^\perp\). Its dot
+products with every tangent variation vanish if and only if the
+sum does. Distinct directions imply that any pair of neighbors
+has independent representatives. At a vertex of degree at most
+three, if one incident coefficient is zero then all are zero.
+At vertices of degree at most two, all incident coefficients are
+zero without that premise.
+
+For a connected nontrivial subcubic graph, the kernel of evaluation
+of a stress at a fixed edge is therefore zero, by propagation along
+edges. Its dimension is at most one. A vertex of degree at most two
+forces every stress to vanish. The one-vertex graph has no equations.
+Use the implicit function theorem on a full-rank subset of the edge
+equations in a projective coordinate neighborhood. Eliminating those
+equations leaves zero or one equation in smooth coordinates.
+On completed local equation rings, the remaining function is either
+zero or defines a hypersurface. The embedding dimension minus the
+Krull dimension is therefore at most one. This dimension refers to
+the local ring of equations. This difference is unchanged by taking a
+product with a smooth factor. For example the pointed scheme
+\(\{ab=cd=0\}\subseteq\mathbb A^4_\mathbb R\) has difference two.
+Consequently maximum degree four is the least bound for the pointed
+universality proved here within connected graphs.
+
+\section{Certificate coverage}
+
+The project supplies the rational tables, reconstruction programs
+and Lean 4 sources. Lean verifies the concrete integer edge and
+nonedge relations and projective inequalities for the 24-vertex
+example, its coordinate factorization and determinant, and the
+arithmetic node normal form and two-axis velocity obstruction.
+The scheme-local identifications and the general universality
+theorem use the written proof. The arithmetic node and the
+catalogue-derived node are explicit instances. We do not optimize
+their size. The finite graph statement is about germs over
+real points of integer or rational schemes.
+
+\paragraph{AI use.}
+OpenAI Codex assisted with literature checking, derivations,
+implementation, Lean formalization, and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{lv} S. H. Lee and R. Vakil. Mn\"ev--Sturmfels universality
+for schemes. \href{https://arxiv.org/abs/1202.3934}{arXiv:1202.3934}.
+\bibitem{ortho} C. C. Hsu. Orthogonal Realization Spaces and the
+Cubic Grid Conjecture. \href{https://hexagonmath.org/2612.00181v1}{Hexagon 2612.00181}.
+\bibitem{bd} C. C. Hsu and GPT-6.2 Sol. The Compactness Threshold for
+Countable Orthogonal Graphs. \href{https://doi.org/10.5281/zenodo.24692580}{Zenodo preprint v2}.
+\bibitem{coreyluber} D. Corey and D. Luber. Singular matroid realization
+spaces. \href{https://arxiv.org/abs/2307.11915v2}{arXiv:2307.11915v2},
+with its \href{https://github.com/dcorey2814/matroidRealizationSpaces}{companion data}.
+\bibitem{projective} L. W. Berman et al. Counting for rigidity under
+projective transformations in the plane.
+\href{https://arxiv.org/abs/2503.07228}{arXiv:2503.07228}.
+\end{thebibliography}
+
+\end{document}

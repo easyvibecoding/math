@@ -1,0 +1,96 @@
+\section{A rational node from the matroid catalogue}\label{sec:prior-node}
+
+Take the rank-three matroid in row 67 of the public Corey--Luber
+\href{https://github.com/dcorey2814/matroidRealizationSpaces/blob/9b1a60a9785a7be75819091c550df44ac64b6557/d3n12/singular_3_12.dat\#L67}{catalogue} \cite{coreyluber}.
+Rows encode bases in reverse lexicographic order by the largest, middle,
+then smallest member of a triple. The bipartite graph has one vertex per
+point and one per maximal line with at least three points. Its incidence
+supports, in order, are
+\[
+\begin{array}{c|rrrrrr}
+ &L_1&L_2&L_3&L_4&L_5&L_6\\
+\text{points}&1234&156&257&358&459&2,6,10\\[2pt]
+\hline
+ &L_7&L_8&L_9&L_{10}&L_{11}&L_{12}\\
+\text{points}&7,8,10,12&6,7,11&8,9,11&1,10,11&3,9,12&4,11,12
+\end{array}
+\]
+The graph has 24 vertices, 38 edges and maximum degree four. It is connected,
+and no two line supports share two points, so there is no four-cycle.
+We derive a real rational node explicitly below. The underlying matroid
+and its classification as singular over the complex numbers are due to
+Corey and Luber.
+
+\paragraph{Reversible chart.}
+Near the specified witness, points \((P_1,P_2,P_7,P_{10})\) form an
+ordered projective frame. Normalize them to
+\(e_1,e_2,e_3,(1,1,1)\), respectively. Let
+\(P_5=(0,-x,1)\), \(P_3=(-y,1,0)\) and \(P_4=(-z,1,0)\). Their one
+incidence per point is with \(L_3,L_1,L_1\), respectively. The other
+positions are determined by the cross products below, read from left to
+right and then from top to bottom. A cross product of points is the normal
+of their join and a cross product of line normals is their intersection.
+\[
+\begin{array}{lll}
+L_1=P_1\times P_2 & L_3=P_2\times P_7 & L_6=P_2\times P_{10}\\
+L_7=P_7\times P_{10} & L_{10}=P_1\times P_{10} & L_2=P_1\times P_5\\
+P_6=L_2\times L_6 & L_8=P_6\times P_7 & P_{11}=L_8\times L_{10}\\
+L_4=P_3\times P_5 & P_8=L_4\times L_7 & L_9=P_8\times P_{11}\\
+L_5=P_4\times P_5 & P_9=L_5\times L_9 & L_{11}=P_3\times P_9\\
+P_{12}=L_7\times L_{11} & L_{12}=P_4\times P_{11} &
+\end{array}
+\]
+At the witness the inputs of each cross product are distinct projective
+directions, so at least one corresponding minor is a unit on the chart.
+Each cross product therefore solves exactly the two declared incidence
+equations for its output, including over the localized coordinate ring.
+The three free-point formulas solve the one remaining defining incidence
+per free point, with the last coordinate of \(P_5\) and the second
+coordinates of \(P_3,P_4\) nonzero. These steps exhaust 37 incidence
+equations. The remaining one is
+\[
+\begin{aligned}
+P_{12}^{\top}L_{12}&=A(x,y,z)B(x,y,z),\\
+C&=-x(x+1)yz+y+1,\\
+A&=C-x(x+2)z+xy, & B&=C-x(x+1)y.
+\end{aligned}
+\]
+The Lean module verifies the identity for the raw cross products as
+displayed, with no omitted factor.
+
+\paragraph{Faithful rational witness and local dimensions.}
+Take \((x,y,z)=(-2,-1/3,-2)\). Apply the matrix
+\[
+T=\begin{pmatrix}-1&-1&0\\-1&-1&-1\\0&-1&-1\end{pmatrix}
+\]
+to the point representatives and \(T^{-\top}\) to the line normals.
+The transformed rays have these primitive integer representatives.
+\begin{center}
+\begin{tabular}{rll@{\qquad}rll}
+\toprule
+\(i\)&\(P_i\)&\(L_i\)&\(i\)&\(P_i\)&\(L_i\)\\
+\midrule
+1&\((1,1,0)\)&\((1,-1,0)\)&7&\((0,1,1)\)&\((1,-2,2)\)\\
+2&\((1,1,1)\)&\((3,-3,1)\)&8&\((2,1,0)\)&\((1,-3,3)\)\\
+3&\((4,4,3)\)&\((0,1,-1)\)&9&\((5,6,4)\)&\((4,-8,7)\)\\
+4&\((3,3,1)\)&\((3,-6,4)\)&10&\((2,3,2)\)&\((2,-2,1)\)\\
+5&\((2,3,3)\)&\((6,-7,3)\)&11&\((3,5,4)\)&\((2,1,-4)\)\\
+6&\((3,4,3)\)&\((1,0,-1)\)&12&\((6,8,5)\)&\((7,-9,6)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rational certificate checks all 276 pairs for nonproportionality and
+orthogonality exactly at the declared edges. The faithful realization
+space is open inside the edge-equation scheme, so these additional
+inequalities survive on a neighborhood. The matrix transformation and
+projective-frame normalization preserve incidence equations.
+
+Both \(A\) and \(B\) vanish at the witness, where \(A_y=B_y=3\).
+The difference \(A-B=x(x+2)(y-z)\) has \(x\)-derivative \(-10/3\)
+there. Hence the map \((x,y,z)\mapsto (A,B,z+2)\) has determinant
+\(-10\) and gives real analytic coordinates by the inverse function
+theorem. The normalized germ is \(ab=0\) times a smooth one-dimensional
+factor. Restoring the eight projective-frame coordinates gives a
+transverse node times a smooth nine-dimensional factor. The unquotiented
+local dimension is ten and the embedding dimension is eleven. Both real
+branches pass through a realization with all constraints faithful.
