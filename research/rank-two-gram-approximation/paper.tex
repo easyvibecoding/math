@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator\Rea{Re}
+\newcommand\eps{\varepsilon}
+\newcommand\Z{\mathbb Z}
+\newcommand\Q{\mathbb Q}
+\newcommand\C{\mathbb C}
+\newcommand\R{\mathbb R}
+\title{Certified Entrywise Approximation for Rank-Two Gram Completion}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+\hypersetup{pdftitle={Certified Entrywise Approximation for Rank-Two Gram Completion},pdfauthor={Chia Chuan Hsu}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the minimum maximum change in a specified edge correlation
+needed for a unit-diagonal positive semidefinite completion of rank at
+most two. For a supplied two-terminal series--parallel expression, an
+additive \(\eps\)-approximation has a rational upper witness and a
+replayable lower certificate in
+\(\widetilde O(|E|(B+1)/\eps)\) bit operations for \(0<\eps\le1\), where
+\(B\) bounds the input bit length per rational. On general graphs it
+is NP-hard to distinguish exact feasibility from distance greater
+than \(1/10\), even at girth at least seven and with a supplied rational
+rank-three completion. A smaller constant gap is NP-hard already at
+maximum degree three with any fixed girth lower bound. Maximum degree
+two admits a polynomial-time algorithm at every fixed additive
+precision. The algorithm keeps terminal differences and uses exact
+modular convolution. The reductions round relative phases around
+short closed walks.
+\end{abstract}
+
+\section{The entrywise distance}
+
+Let \(G=(V,E)\) be a finite graph, \(c\in\Q^E\), and write
+\[
+D_G(c)=\min_{w\in(S^1)^V}\;\max_{uv\in E}
+     |\Rea(\overline{w_u}w_v)-c_{uv}|.
+\]
+The empty maximum is zero. The minimum is attained by compactness.
+The real and imaginary parts of the \(w_v\) are planar unit vectors,
+so their real Gram matrix is PSD of rank at most two. Conversely,
+factoring a PSD matrix of rank at most two and unit diagonal
+gives planar unit vectors. Parallel edges in a network expression
+can carry different measurements and each is tested independently.
+An original partial matrix with one measurement per edge is a
+special case.
+
+Eisenberg-Nagy, Laurent and Varvitsiotis give the signed cycle
+criterion and NP-hardness of exact rational-data rank-constrained
+completion \cite[Lemmas~2.1 and 3.2]{env}. Laurent, Mascarin and
+Telen describe the related Lissajous zero set of the cycle polynomial
+\cite[Remark~2.7]{lmt}. Shu's work studies perturbation to unrestricted
+PSD completability from locally PSD data \cite{shu}.
+Saxe's fixed-tolerance hardness proof for Euclidean linkages also
+uses short cycles \cite[Section~5]{saxe}. The Gram objective here
+fixes the diagonal and the rank cap. The hardness construction
+below controls the maximum degree, girth, and rank-three feasibility
+promise at the same time.
+Our earlier work gives an explicit bit-polynomial reduction on one
+cycle \cite{ranktwo} and an additive approximation for that graph
+class \cite{cycleapprox}.
+
+\section{Difference sets on a finite circle}
+
+A two-terminal series--parallel expression starts with oriented
+edges. A series node identifies the right terminal of its first child
+with the left terminal of its second child. A parallel node identifies
+both corresponding terminals. There are no other identifications.
+Assignments of a finite uniform circle take labels in \(\Z/M\Z\).
+Give each edge \(e\) an allowed set \(A_e\) of terminal differences.
+For each subexpression \(H\), let \(A_H\) be the attainable differences
+between its two terminals. Then
+\[
+A_{H_1\,\mathrm{series}\,H_2}=A_{H_1}+A_{H_2},
+\qquad
+A_{H_1\,\mathrm{parallel}\,H_2}=A_{H_1}\cap A_{H_2},
+\tag{1}
+\]
+where the sum is modulo \(M\). In a series composition, align the
+two child witnesses at their shared terminal by adding a constant label
+to all vertices of one child. In a parallel composition, align the
+first terminal by the same rule. Equal differences then align the
+other terminal. Restricting any witness to its children proves both
+converses. Related forced-set recurrences appear in
+Cho, Choi, Park and Siggers for homomorphisms to odd cycles \cite{ccps}.
+
+The support of the cyclic convolution of two indicator vectors
+is their sumset. Form their polynomials with \(0,1\) coefficients,
+multiply them over the integers and fold exponents modulo \(M\).
+With radix greater than \(M\), ordinary integer multiplication of
+their packed coefficient strings has no carries between coefficients.
+The strings have \(O(M\log M)\) bits. Using a quasi-linear
+integer multiplication algorithm gives \(\widetilde O(M)\) bit
+operations per series node \cite{integer}. A parallel table is a
+bitwise intersection. Witness reconstruction reads the two
+child tables from an allowed output residue, scanning for one
+allowed split at a series node.
+
+\section{Rational approximation and replayable bounds}
+
+\begin{theorem}\label{thm:ttsp}
+For \(0<\eps\le1\) rational, there is an algorithm on a supplied
+two-terminal series--parallel expression that returns
+\(L\le D_G(c)\le U\) with \(U-L\le\eps\), explicit rational planar
+unit vectors with maximum error \(U\), and a lower-bound replay.
+Its bit cost is \(\widetilde O(|E|(B+1)/\eps)\), where \(B\) is the
+maximum bit length of each rational edge measurement and of \(\eps\).
+\end{theorem}
+
+\begin{proof}
+Put \(\eta=\eps/16\), and take the least power of two \(M\ge32/\eps\).
+Write \(\zeta_j=\exp(2\pi i j/M)\). Construct rational unit
+\(p_j\) with \(|p_j-\zeta_j|\le\eta\), and put \(q_j=\Rea p_j\).
+To do so, use the first quadrant and rotate by exact quarter turns.
+At \(\theta=2\pi j/M\in[0,\pi/2)\), approximate \(\sin\theta,\cos\theta\)
+by rational numbers to error at most \(2\tau\), where \(\tau=\eta/32\).
+An interval for \(\pi\) of width \(\tau\) comes from
+\(\pi/4=4\arctan(1/5)-\arctan(1/239)\) and the alternating series.
+Evaluate the alternating sine and cosine series at the angle using
+the lower endpoint for \(\pi\), truncating each below error \(\tau\).
+The angle displacement is at most \(\tau\), and each trigonometric
+function is \(1\)-Lipschitz. The tangent half-angle is
+\(t=\sin\theta/(1+\cos\theta)\in[0,1]\). The corresponding rational
+ratio differs from it by at most \(8\tau\), since the rational
+denominator is at least \(1/2\). Round the ratio down to a dyadic mesh
+of step at most \(\eta/4\). For
+\(P(t)=(1-t^2+2it)/(1+t^2)\),
+\[
+|P(t)-P(s)|=
+\frac{2|t-s|}{\sqrt{(1+t^2)(1+s^2)}}\le 2|t-s|.
+\]
+Thus the resulting representative has error at most \(\eta\).
+All series require \(O(\log(1/\eps)+1)\) terms, with rationals
+of polylogarithmic bit length. This gives an exact-arithmetic
+construction with \(\widetilde O(M(B+1))\) bit cost and allows a
+deterministic replay.
+
+For a test threshold \(T\) set
+\[
+A_e(T)=\{j\in\Z/M\Z:|q_j-c_e|\le T\}.
+\]
+Equation~(1) tests the resulting finite instance. Round an arbitrary
+assignment of unit vectors to the nearest \(\zeta_j\), with
+displacement at most \(\pi/M\) per endpoint. The original and
+rounded dot products differ by at most \(2\pi/M\). Therefore
+the threshold required after rounding and using the surrogate
+\(q_j\) is at most \(D_G(c)+8/M+\eta\). If the root table is empty at
+\(T_-\), then \(D_G(c)>T_--8/M-\eta\). Conversely, for any discrete
+witness at \(T_+\), use the rational representatives \(p_j\).
+Each replacement \(\zeta_j\mapsto p_j\) changes an edge dot product
+by at most \(2\eta\), and its surrogate by at most \(\eta\).
+The resulting exact error \(U\) thus satisfies \(U\le T_++3\eta\).
+
+The floor \(B_0=\max\{0,\max_e (|c_e|-1)\}\) bounds the error
+from below, and \(B_0+2\) is a feasible surrogate threshold.
+If \(B_0\) itself is surrogate-feasible we take \(L=B_0\).
+Otherwise bisection produces a rejected \(T_-\) and a feasible
+\(T_+\) with \(T_+-T_-\le\eps/4\). Use
+\(L=\max(B_0,T_--8/M-\eta)\). Then
+\[
+U-L\le(T_+-T_-)+8/M+4\eta\le 3\eps/4 .
+\]
+A verifier rebuilds the mesh, checks the rational witness directly,
+and checks the rejected threshold by replaying Equation~(1).
+It can use packed convolution or an independent direct sumset
+computation. Edge comparisons use \(B+\mathrm{polylog}(1/\eps)\) bits.
+There are \(O(1+\log(1/\eps))\) bisection rounds. The convolution
+and reconstruction bounds prove the time claim.
+\end{proof}
+
+\begin{corollary}
+For a width-\(k\) tree decomposition with \(b\) bags, the same
+additive certificate can be constructed with
+\(\widetilde O((b(k+1)^2+|E|)(B+1)M^k)\) bit
+operations, up to an additional linear term in the input length.
+The graph is finite with a supplied decomposition.
+\end{corollary}
+
+\begin{proof}
+Anchor one label of each nonempty bag to zero. A bag of
+size at most \(k+1\) has at most \(M^k\) normalized assignments.
+For a child table, project onto its intersection with the parent
+bag and normalize again at any shared vertex. Check the parent
+assignment's projection against the child projection sets and check
+its own edge constraints. Empty separators require only child
+feasibility. For a nonempty separator, rotate the child assignment
+by a constant to align the shared labels. The running intersection
+property allows these assignments to be combined. The same mesh
+accuracy and bisection give the claim.
+\end{proof}
+
+If \(G\) is a cactus, there is an exact structural identity
+\(D_G(c)=\max_H D_H(c|_H)\) over blocks \(H\) that are simple
+cycles or bridges. The lower inequality follows by restriction.
+In the other direction, use block optima and rotate each new block
+to match its shared articulation vertex. Rotation by a ratio of
+two rational unit phases preserves rational witnesses and all
+edge errors. This gives a second route to a cactus approximation
+using the existing cycle algorithm. A bridge's continuous optimum
+is \(\max(0,|c_e|-1)\).
+
+The block argument needs separators of one vertex for choosing
+optima independently. A six-edge example with two terminals and
+three internally disjoint length-two paths illustrates the issue.
+Choose three rational unit phases
+\[
+u=(3+4i)/5,\qquad v=(5+12i)/13,\qquad w=(8+15i)/17.
+\]
+Use the ordered pairs \((u,v)\), \((v,w)\), and \((w,u)\).
+For the pair \((a,b)\), prescribe the real parts of \(ab\) and
+\(a\bar b\) on the corresponding path.
+That path has terminal phases \(\{a^{\pm2},b^{\pm2}\}\).
+These three sets meet pairwise and have empty common intersection.
+Each cycle individually has an exact completion. Their joint
+approximation requires positive error. The arithmetic replay
+gives \(D_G(c)\ge 3/512\).
+
+\section{A fixed precision gap with a rank-three witness}
+
+\begin{theorem}\label{thm:gap}
+It is NP-hard to distinguish \(D_G(c)=0\) from \(D_G(c)>1/10\),
+even on connected simple graphs of girth at least seven, all
+measurements in \(\{-1/2,0,1/2\}\), and with a supplied rational
+PSD completion of rank at most three.
+\end{theorem}
+
+\begin{proof}
+Reduce from graph Three-Colourability \cite{gj}. Add an anchor.
+Connect it to each original vertex by a separate two-edge path with
+measurements \((-1/2,-1/2)\). Replace every original edge with a
+three-edge path with measurements \((1/2,0,0)\), using fresh
+internal vertices throughout. Write
+\(\omega=\exp(2\pi i/3)\) and \(\xi=\exp(i\pi/3)\).
+An anchor path has attainable terminal phases \(1,\omega,\omega^2\).
+The edge replacement produces \(\{\pm\xi,\pm\overline\xi\}\).
+This set includes both nontrivial cube roots of unity and does
+not contain \(1\). A proper three-colouring gives an exact solution
+by assigning the corresponding roots to original vertices and choosing
+the internal phases on each path.
+
+Suppose the edge error is at most \(\eps=1/10\).
+For an oriented edge, let \(r\) be its actual relative phase and
+\(z\) the unit phase with real part \(c_e\) and with imaginary
+part of the same sign as that of \(r\).
+From \(|r.\mathrm{re}-c_e|\le\eps\) and \(|c_e|\le1/2\),
+both imaginary magnitudes are at least \(4/5\), and
+\[
+|r.\mathrm{im}-z.\mathrm{im}|=
+\frac{|(r.\mathrm{re})^2-c_e^2|}
+{|r.\mathrm{im}|+|z.\mathrm{im}|}\le\eps.
+\]
+Indeed the numerator is at most \((11/10)\eps\)
+and the denominator is at least \(8/5\).
+Thus \(|r-z|\le\sqrt{2}\eps\).
+Reversing the edge conjugates the two phases. Define a colour
+by the product of the two rounded phases along each anchor path.
+If an original edge has equal endpoint colours, take its
+seven-edge closed walk through the anchor and both endpoints.
+The product of actual relative phases is \(1\).
+The product of rounded phases belongs to
+\(\{\pm\xi,\pm\overline\xi\}\), so it has distance at least \(1\)
+from \(1\). But telescoping products of unit phases bounds
+their distance by \(7\sqrt2\eps<1\). This proves soundness.
+
+For the rank-three witness, put \(e_1\in\R^5\) at the anchor and all
+original vertices. Let
+\[
+u_- = \tfrac12(-1,1,1,1,0),\qquad
+u_+ = \tfrac12(1,1,1,1,0).
+\]
+Assign \(u_-\) to the anchor-path internal vertices. Assign
+\(u_+\) and \(e_5\) to the edge-replacement internal vertices, in
+that order. These rational unit vectors span a space of dimension
+at most three and meet all specified edge measurements. Their Gram matrix
+is the supplied witness. Internal vertices of every replacement path
+have degree two. A cycle through the anchor uses two anchor paths
+and at least one original edge path, of total length at least seven.
+A cycle avoiding the anchor uses at least three original edge paths.
+\end{proof}
+
+\section{The maximum-degree boundary}
+\begin{theorem}\label{thm:degree}
+For every fixed positive integer \(q\), distinguishing \(D_G(c)=0\)
+from \(D_G(c)>1/(1250q^2)\) is NP-hard even on connected simple graphs
+of maximum degree three and girth at least \(3q\). The measurements
+lie in \(\{-1/2,0,1/2,1\}\), and a rational PSD completion of rank at
+most three can be supplied. The output graph is bipartite when \(q\)
+is even. For graphs of maximum degree two, an additive certificate can be constructed in polynomial time at every
+fixed positive precision.
+\end{theorem}
+
+\begin{proof}
+Use a connected instance of Three-Colourability. Connectivity can be
+added by bridges between components, using a permutation of colours
+when joining two components.
+
+For each incidence \((v,e)\), make a local anchor \(a_{v,e}\) and a
+local vertex \(x_{v,e}\). The two vertices are joined by a fresh
+two-edge path with measurements \((-1/2,-1/2)\). Its directed relative
+phase has one of the three colours when the measurements hold
+exactly. Choose an arbitrary ordering of the incidences at each
+vertex. Between successive incidences join their two anchors and
+their two local vertices by edges of measurement \(1\). For an
+original edge \(e=uv\), also join \(a_{u,e}\) and \(a_{v,e}\) by an edge
+of measurement \(1\), and join \(x_{u,e}\) and \(x_{v,e}\) by a fresh
+three-edge path with measurements \((1/2,0,0)\).
+
+An exact colouring extends to this network by taking all anchors to
+\(1\) and taking the local vertices for a colour to its designated
+cube root of unity. The internal paths extend as in
+Theorem~\ref{thm:gap}. The rational rank-three witness also extends
+as in that theorem, putting \(e_1\) on every anchor and local vertex.
+In this witness both endpoints of every new measurement-\(1\) edge
+coincide.
+
+The network has maximum degree four. At each vertex of degree four,
+replace it by two adjacent copies, give each copy two old incident
+edges, and measure \(1\) on the new connecting edge. The resulting
+graph is simple and has maximum degree three. Finally, subdivide every
+edge into \(q\) edges, keeping the old measurement on the first edge
+and measuring \(1\) on the others. This yields girth at least \(3q\).
+When \(q\) is even all old vertices can be put on one side of a
+bipartition, with each path alternating between the two sides.
+The exact planar extension and the rational rank-three witness
+are preserved by repeating the vector at the split vertices and
+at the appropriate ends of subdivided edges.
+
+Suppose the final graph has maximum error \(\eps=1/(1250q^2)\).
+On a measured edge of value \(1\) round the relative phase to
+\(1\), with discrepancy at most \(\sqrt{2\eps}\).
+On the other edges use the sign-preserving phase from the previous
+proof, with discrepancy at most \(\sqrt{2}\eps\le\sqrt{2\eps}\).
+Choose one representative of every split vertex. Lift an oriented
+edge of the original local network to a path between its chosen
+representatives, using the split connecting edges if needed.
+After subdivision this path has at most \(3q\) edges. The product
+of its ideal phases still has the original specified real part.
+Reverse orientations use the conjugate ideal phase.
+
+For two successive incidences at a vertex, the two two-edge paths
+and the two measurement-\(1\) edges form a six-edge closed walk
+in the local network before splitting. If the two rounded colours
+differ, its ideal phase product is a nontrivial cube root, at distance
+\(\sqrt3\) from \(1\). For an original edge, the code paths, the
+three-edge route and the anchor edge form an eight-edge closed walk.
+If the two rounded colours coincide, its ideal product is one of
+\(\{\pm\xi,\pm\overline\xi\}\), at distance at least \(1\) from \(1\).
+Both walks lift to closed walks of at most \(24q\) factors.
+They have actual product \(1\). The telescoping upper bound
+\[
+24q\sqrt{2\eps}=24/25<1
+\]
+rules out each violation. The common colour of the incidences
+at every vertex now defines a proper three-colouring of the original
+graph. The number of graph operations and rational witness entries
+is polynomial for fixed \(q\).
+
+A simple graph of maximum degree at most two has path, cycle and
+isolated vertex components. Each path or cycle admits a two-terminal
+series--parallel expression. Apply Theorem~\ref{thm:ttsp} to each
+component and take the maximum of the lower bounds and the maximum
+of the upper bounds. This keeps the same additive gap.
+\end{proof}
+
+\section{Precision on a single cycle and evidence}
+
+On a cycle, if every input phase has a rational imaginary
+coordinate, choose rational unit phases \(z_e\) with real parts
+\(c_e\) and write each over a positive integer denominator \(d_e\).
+Set \(P=\prod_e d_e\) and let \(n\) be the cycle length.
+An exact infeasible instance has every signed phase product
+at distance at least \(1/P\) from \(1\), since a nonzero Gaussian
+integer has modulus at least one. If each entry is changed by
+at most \(\eps\le1\), one of the target phase signs differs
+from the new phase by at most \(\sqrt{3\eps}\). This uses
+\(|\sqrt{a}-\sqrt{b}|\le\sqrt{|a-b|}\) with
+\(a=1-c_e^2\) and \(b=1-(c_e')^2\).
+Telescoping on the cycle gives
+\[
+D_G(c)\ge\frac1{3n^2P^2}
+\quad\hbox{whenever }D_G(c)>0.
+\]
+The denominator has polynomial encoding length. The explicit
+single-cycle NP-hard family already has rational phases
+\cite{ranktwo}. An algorithm for this family polynomial in
+the input length and \(\log(1/\eps)\) would therefore decide an
+NP-hard exact problem. The approximation algorithm's dependence
+on the reciprocal accuracy is consistent with that barrier.
+
+The Python replay tests packed convolutions against direct
+sumsets, compares finite difference tables against an independent
+label enumeration, and rejects altered certificates. The additional
+arithmetic replay checks exact phase tables and the rank-three
+witnesses on labelled graphs up to five vertices. Lean 4 checks the
+group recurrence, the pointwise complex perturbation estimate,
+and the closed-walk inequalities for seven factors and up to
+\(24q\) factors. The graph constructions, rational mesh algorithm,
+and bit bounds are given in the text.
+
+\paragraph{AI use.} An OpenAI Codex agent assisted with deriving
+the phase-approximation bounds and reduction, coding the
+arithmetic replays, writing the Lean proof, and preparing this text.
+
+\begin{thebibliography}{9}
+\bibitem{env}
+M. Eisenberg-Nagy, M. Laurent and A. Varvitsiotis.
+Complexity of the positive semidefinite matrix completion problem
+with a rank constraint.
+\href{https://arxiv.org/abs/1203.6602}{arXiv:1203.6602}.
+
+\bibitem{lmt}
+M. Laurent, F. Mascarin and S. Telen.
+The Algebraic Boundary of Graph Elliptopes.
+\href{https://arxiv.org/html/2605.02484v1}{arXiv:2605.02484}.
+
+\bibitem{shu}
+K. Shu. Approximate PSD-Completion for Generalized Chordal Graphs.
+\href{https://arxiv.org/abs/2107.11436}{arXiv:2107.11436}.
+
+\bibitem{ccps}
+E.-K. Cho, I. Choi, B. Park and M. Siggers.
+Obstructions for Homomorphisms to Odd Cycles in Series-Parallel Graphs.
+\href{https://arxiv.org/abs/2503.19411}{arXiv:2503.19411}.
+
+\bibitem{integer}
+D. Harvey and J. van der Hoeven.
+Integer multiplication in time \(O(n\log n)\).
+\href{https://doi.org/10.4007/annals.2021.193.2.4}{Annals of Mathematics 193 (2021), 563--617}.
+
+\bibitem{saxe}
+J. B. Saxe. Embeddability of Weighted Graphs in \(k\)-Space Is
+Strongly NP-Hard. Allerton Conference, 1979.
+\href{https://citeseerx.ist.psu.edu/document?doi=40c783985abafb4ea653373c0ffbfd76f27ab7a5&repid=rep1&type=pdf}
+ {Collected technical-report version}.
+
+\bibitem{gj}
+M. R. Garey, D. S. Johnson and L. Stockmeyer.
+Some simplified NP-complete graph problems.
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}
+ {Theoretical Computer Science 1 (1976), 237--267}.
+
+\bibitem{ranktwo}
+C. C. Hsu. Rank-Two PSD Completion over Rational Data Is NP-Complete.
+\href{https://doi.org/10.5281/zenodo.24682208}{Zenodo version record}.
+
+\bibitem{cycleapprox}
+C. C. Hsu. Certified Additive Approximation for Rank-Two Gram Cycles.
+\href{https://doi.org/10.5281/zenodo.24756713}{Zenodo version record}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,47 @@
+{
+  "edge_residues": [
+    2,
+    4,
+    8,
+    10
+  ],
+  "finite_graphs_checked": 1099,
+  "k4_reduction": {
+    "edges": 26,
+    "girth": 7,
+    "vertices": 21
+  },
+  "label_residues": [
+    0,
+    4,
+    8
+  ],
+  "not_three_colourable": 67,
+  "phase_index_modulus": 12,
+  "relative_phase_contraction_bound": "24/25",
+  "squared_gap_proof_contraction": "49/50",
+  "subcubic_controls": [
+    {
+      "edges": 72,
+      "gap": "1/1250",
+      "girth": 6,
+      "q": 1,
+      "vertices": 56
+    },
+    {
+      "edges": 144,
+      "gap": "1/5000",
+      "girth": 12,
+      "q": 2,
+      "vertices": 128
+    },
+    {
+      "edges": 216,
+      "gap": "1/11250",
+      "girth": 18,
+      "q": 3,
+      "vertices": 200
+    }
+  ],
+  "three_colourable": 1032
+}

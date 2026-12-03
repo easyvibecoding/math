@@ -16,6 +16,7 @@
 |---|---|
 | [三維正交實現的平面障礙](research/orthogonal-cycle-obstructions/README.zh-TW.md) | 在最大度數至多四的平面圖上，實數與複數三維正交實現都有任意大的極小障礙。刪掉內圈任一邊即可用有理射線實現。[論文](research/orthogonal-cycle-obstructions/paper.pdf) · [Lean 4](research/orthogonal-cycle-obstructions/OrthogonalCycleObstructions.lean) |
 | [平面正交障礙的誤差下界](research/orthogonal-cycle-stability/README.zh-TW.md) | 固定射線分離度後，偶環的最小誤差是三次方量級，奇環是線性量級。Lean 核驗所有邊可擾動時的實三維三次方界。[論文](research/orthogonal-cycle-stability/paper.pdf) |
+| [秩二 Gram 補全的可驗證近似](research/rank-two-gram-approximation/README.zh-TW.md) | 固定精度下最大度數 2 可多項式近似，度數 3 已有 NP-hard 誤差空隙。串並聯圖有可驗上下界。 [論文](research/rank-two-gram-approximation/paper.pdf) |
 | [強制無理座標的十三頂點圖](research/perles-orthogonality/README.zh-TW.md) | 13 頂點構造的最小實數域度數是 4，二分圖的全域最小值是 18。 [論文](research/perles-orthogonality/paper.pdf) |
 | [25 射線的 KS 集至少需要十一組基底](research/real-ks-ten-bases/README.zh-TW.md) | 優先選共享射線，再算可用基底對，排除十基底的全部情形。 [論文](research/real-ks-ten-bases/paper.pdf) |
 | [二退化圖的有理正交實現空間](research/planar-orthogonal-elimination/README.zh-TW.md) | 非空實現空間光滑且有理，判定位於 RP，並精確檢查至 14 頂點的平面二分無四環圖。 [論文](research/planar-orthogonal-elimination/paper.pdf) |

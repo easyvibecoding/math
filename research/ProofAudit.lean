@@ -48,6 +48,7 @@ import QutritSatisfiability
 import BasisBound
 import OrthogonalCycleObstructions
 import OrthogonalCycleStability
+import GramGap
 import PerlesOrthogonality
 import PriorityCapacity
 import PlanarElimination
@@ -91,6 +92,7 @@ elab "#audit_research" : command => do
     `HermitianOrthogonality, `QutritContexts, `QutritSatisfiability, `BasisBound, `DegreeFourPSD,
     `OrthogonalCycleObstructions,
     `OrthogonalCycleStability,
+    `GramGap,
     `PerlesOrthogonality,
     `KSPriorityCapacity,
     `PlanarElimination,

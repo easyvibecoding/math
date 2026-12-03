@@ -1,0 +1,69 @@
+{
+  "altered_certificates_rejected": 5,
+  "brute_mesh_graph_checks": 100,
+  "certificates": {
+    "outside_box": {
+      "delta": "1/4",
+      "labels": [
+        0,
+        0
+      ],
+      "lower": "11",
+      "mesh_size": 128,
+      "rejected_threshold": null,
+      "upper": "11"
+    },
+    "path": {
+      "delta": "1/4",
+      "labels": [
+        0,
+        8,
+        102
+      ],
+      "lower": "0",
+      "mesh_size": 128,
+      "rejected_threshold": "0",
+      "upper": "10073/200715"
+    },
+    "theta": {
+      "delta": "1/32",
+      "labels": [
+        0,
+        326,
+        346,
+        364,
+        324
+      ],
+      "lower": "3/512",
+      "mesh_size": 1024,
+      "rejected_threshold": "1/64",
+      "upper": "7215884354/311005928545"
+    },
+    "zero_triangle": {
+      "delta": "1/8",
+      "labels": [
+        0,
+        42,
+        84
+      ],
+      "lower": "59/128",
+      "mesh_size": 256,
+      "rejected_threshold": "1/2",
+      "upper": "757512/1471537"
+    }
+  },
+  "sumset_cross_checks": 240,
+  "theta_tokens": [
+    "-33/65",
+    "63/65",
+    "S",
+    "-140/221",
+    "220/221",
+    "S",
+    "P",
+    "-36/85",
+    "84/85",
+    "S",
+    "P"
+  ]
+}

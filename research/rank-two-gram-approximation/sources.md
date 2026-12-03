@@ -1,0 +1,7 @@
+# Literature check
+
+- Eisenberg-Nagy, Laurent and Varvitsiotis, Lemmas 2.1 and 3.2, give exact real rank-two signed angle criteria. The known cycle-approximation baseline is the same entry objective. [Paper](https://arxiv.org/abs/1203.6602) · [Cycle approximation](https://doi.org/10.5281/zenodo.24756713)
+- Laurent, Mascarin and Telen give the cycle-polynomial and Lissajous description in Remark 2.7. This defines a target set for a distance. [Paper](https://arxiv.org/html/2605.02484v1)
+- Cho, Choi, Park and Siggers already use sums and intersections of forced sets for homomorphisms into odd cyclic graphs. The DP combines that recurrence with rational uniform-circle enclosure for the Gram objective. [Paper](https://arxiv.org/abs/2503.19411)
+- Saxe, Sections 4 and 5, proves exact and fixed-tolerance hardness of integer-weighted Euclidean linkage realizability via short cycles. The argument for a short-cycle precision gap predates this manuscript. Here the reductions also guarantee the subcubic graph, high fixed girth, and an explicit rank-three rational Gram completion for every input. [Collected technical report](https://citeseerx.ist.psu.edu/document?doi=40c783985abafb4ea653373c0ffbfd76f27ab7a5&repid=rep1&type=pdf)
+- Shu's completion approximation concerns unrestricted PSD rank and diagonal slack for locally PSD data. The objective here is edgewise perturbation with fixed unit diagonal and fixed rank. [Paper](https://arxiv.org/abs/2107.11436)
