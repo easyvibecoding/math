@@ -2,7 +2,7 @@
 
 Each DOI identifies a specific version archived on Zenodo. Paper records contain PDFs only, and the fixed GitHub links give access to the manuscripts and their supporting materials. [PDF-only archive audit and earlier DOIs](zenodo-pdf-only-audit.md)
 
-| Manuscript or software | DOI |
+| Manuscript or software | DOI and preprint links |
 | --- | --- |
 | [Single-Conflict Colouring and Adaptable Choosability of K6, K7, and K8 (v1)](https://github.com/easyvibecoding/math/blob/7c071757a4ab175c6da81cc0cf98f00390fbb83f/research/single-conflict-complete-graphs/paper.pdf) | [10.5281/zenodo.24773550](https://doi.org/10.5281/zenodo.24773550) |
 | [Math research manuscripts, 30 November 2026 snapshot (v2)](https://github.com/easyvibecoding/math/tree/7e2ff94fbaf39d5dc6533e3c63e3369661b9e72f/research) | [10.5281/zenodo.24766975](https://doi.org/10.5281/zenodo.24766975) |
@@ -41,7 +41,7 @@ Each DOI identifies a specific version archived on Zenodo. Paper records contain
 | [Pairwise Recovery of Joint Edits in Feedforward Circuits](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/neural-circuits/paper.pdf) | [10.5281/zenodo.24682432](https://doi.org/10.5281/zenodo.24682432) |
 | [Joint Weight Edits with Shared Parameters: Exact Recovery and Nonlinear Error](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/neural-circuits/shared-edits.pdf) | [10.5281/zenodo.24682444](https://doi.org/10.5281/zenodo.24682444) |
 | [Learning Silent Edits with Bounded-Support Queries](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/neural-circuits/silent-queries.pdf) | [10.5281/zenodo.24682485](https://doi.org/10.5281/zenodo.24682485) |
-| [Three-Dimensional Orthogonal Embeddability Is ∃ℝ-Complete (v2)](https://github.com/easyvibecoding/math/blob/0180bd0455db40334076edf4126dd5e961269d6d/research/orthogonal-embeddability/paper.pdf) | [10.5281/zenodo.24738458](https://doi.org/10.5281/zenodo.24738458) |
+| [Three-Dimensional Orthogonal Embeddability Is ∃ℝ-Complete (v2)](https://github.com/easyvibecoding/math/blob/0180bd0455db40334076edf4126dd5e961269d6d/research/orthogonal-embeddability/paper.pdf) | [10.5281/zenodo.24738458](https://doi.org/10.5281/zenodo.24738458) · [Hexagon 2612.00273v1](https://hexagonmath.org/abs/2612.00273v1) |
 | [Three-Dimensional Orthogonal Embeddability Is ∃ℝ-Complete (v1)](https://github.com/easyvibecoding/math/blob/5273999c00d0856cd1019426d57d7e2b346eb47a/research/orthogonal-embeddability/paper.pdf) | [10.5281/zenodo.24682369](https://doi.org/10.5281/zenodo.24682369) |
 | [Gluing Fixed Three-Dimensional Orthogonal Realizations](https://github.com/easyvibecoding/math/blob/664f2cbbc0f78c928287ea33e157f70a3bc990bd/research/orthogonal-gluing/paper.pdf) | [10.5281/zenodo.24686347](https://doi.org/10.5281/zenodo.24686347) |
 | [Lexicographic Canonicity Is coNP-Complete on Square-Free Graphs](https://github.com/easyvibecoding/math/blob/c591166f36b4e2d570bcd8d96514e66d7bd3a234/research/square-free-canonicity/paper.pdf) | [10.5281/zenodo.24687637](https://doi.org/10.5281/zenodo.24687637) |

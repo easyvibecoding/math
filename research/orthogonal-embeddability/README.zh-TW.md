@@ -41,5 +41,5 @@ lake env lean -DwarningAsError=true research/ProofAudit.lean
 
 ## Zenodo 版本
 
-- v2（2026 年 12 月 2 日），CG-Open16 補強稿 · [10.5281/zenodo.24738458](https://doi.org/10.5281/zenodo.24738458)
+- v2（2026 年 12 月 2 日），CG-Open16 補強稿 · [10.5281/zenodo.24738458](https://doi.org/10.5281/zenodo.24738458) · [Hexagon 2612.00273v1](https://hexagonmath.org/abs/2612.00273v1)
 - v1（2026 年 11 月 30 日），初稿 · [10.5281/zenodo.24682369](https://doi.org/10.5281/zenodo.24682369)
