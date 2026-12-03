@@ -98,7 +98,7 @@ elab "#audit_research" : command => do
     `WidthThreeFixedAlphabet,
     `GramGap,
     `PerlesOrthogonality,
-    `KSPriorityCapacity,
+    `PriorityCapacity,
     `PlanarElimination,
     `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `WidthTwoReLU, `CollisionFloor, `SyntheticAxis,
     `GroundedResidual,
