@@ -1,6 +1,6 @@
 # 秩二 Gram 補全的可驗證逐項近似
 
-[English](README.md) · 繁體中文
+[English](README.md) · 繁體中文 · [Zenodo v1](https://doi.org/10.5281/zenodo.24765625)
 
 [論文 PDF](paper.pdf) · [TeX 原稿](paper.tex) · [Lean 4](GramGap.lean) · [近似證書](verification.json) · [困難度重跑](gap-verification.json)
 

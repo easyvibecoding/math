@@ -1,6 +1,6 @@
 # Certified entrywise approximation for rank-two Gram completion
 
-English · [繁體中文](README.zh-TW.md)
+English · [繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24765625)
 
 [PDF](paper.pdf) · [TeX](paper.tex) · [Lean 4](GramGap.lean) · [Approximation replay](verification.json) · [Hardness replay](gap-verification.json)
 

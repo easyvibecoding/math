@@ -1,6 +1,6 @@
 # Rationality and randomized recognition of sparse orthogonal realization spaces
 
-[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [TeX](paper.tex) · [Lean 4](PlanarElimination.lean) · [Finite screen](screening.json)
+[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [TeX](paper.tex) · [Lean 4](PlanarElimination.lean) · [Finite screen](screening.json) · [Zenodo v1](https://doi.org/10.5281/zenodo.24765607)
 
 For every finite 2-degenerate graph, the space of distinct three-dimensional directions satisfying its edge constraints is empty or smooth, geometrically irreducible and rational. The same statement holds when the directions must be perpendicular exactly on the edges. Every nonempty space has dimension `2|V| − |E|`. Recognition in both models is in RP, by evaluation of a cross-product circuit modulo random integers with a polynomial bit bound.
 
