@@ -23,6 +23,7 @@ python3 -B research/orthogonal-cycle-obstructions/verify.py > "$build/orthogonal
 diff -u research/orthogonal-cycle-obstructions/verification.json "$build/orthogonal-cycle-obstructions.json"
 python3 -B research/orthogonal-cycle-stability/verify.py > "$build/orthogonal-cycle-stability.json"
 diff -u research/orthogonal-cycle-stability/verification.json "$build/orthogonal-cycle-stability.json"
+python3 -B research/real-ks-ten-bases/verify.py | diff -u research/real-ks-ten-bases/verification.json -
 python3 -B research/planar-orthogonal-elimination/verify.py --self-test
 
 "$cc" -std=c17 -Wall -Wextra -Werror -fsyntax-only research/path-solve/patch_decisions.c

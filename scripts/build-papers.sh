@@ -70,6 +70,7 @@ compile_paper "$repo/research/qutrit-satisfiability" paper.tex qutrit-satisfiabi
 compile_paper "$repo/research/real-ks-basis-bound" paper.tex real-ks-basis-bound
 compile_paper "$repo/research/orthogonal-cycle-obstructions" paper.tex orthogonal-cycle-obstructions
 compile_paper "$repo/research/orthogonal-cycle-stability" paper.tex orthogonal-cycle-stability
+compile_paper "$repo/research/real-ks-ten-bases" paper.tex real-ks-ten-bases
 compile_paper "$repo/research/planar-orthogonal-elimination" paper.tex planar-orthogonal-elimination
 compile_paper "$repo/research/degree-four-psd" paper.tex degree-four-psd
 

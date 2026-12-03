@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks,pdfauthor={Chia Chuan Hsu},pdftitle={A 25-Ray Kochen--Specker Set in Real Three-Space Requires at Least Eleven Complete Bases}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A 25-Ray Kochen--Specker Set in Real Three-Space\protect\\ Requires at Least Eleven Complete Bases}
+\author{Chia Chuan Hsu}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A hypothetical set of 25 distinct real projective rays in dimension three
+with no traditional 010-colouring must contain at least eleven complete
+orthogonal bases. We choose high-scoring shared rays before private ones
+and count available pairs of bases for the remaining perpendicular edges.
+These two bounds exclude every forest of ten bases at once. The unique
+cyclic pattern fails a five-versus-ten common-neighbour count. The result
+restricts the first open cardinality; it leaves the global interval $[25,31]$
+unchanged.
+\end{abstract}
+
+\section{The problem and the effective edge budget}
+An edge means actual perpendicularity of two distinct real rays. A basis
+is an unordered orthogonal triple. A 010-colouring selects an independent
+set meeting every basis. We call a ray private if it belongs to just one
+basis, and shared if it belongs to at least two. Li and Ganesh rule out KS
+sets on at most 24 rays under their stated certified-computation assumptions
+\cite{LG}. Thus in a 25-ray KS candidate every ray lies in a basis: rays
+outside all bases could be deleted and then coloured zero. Its graph is
+connected since a noncolourable component would otherwise be smaller.
+Every real KS set has at least ten bases \cite{ten}.
+\begin{theorem}\label{main}
+Every 25-ray KS set in $\mathbb R^3$ has at least eleven complete bases.
+\end{theorem}
+Write $n,b$ for the numbers of rays and bases, $m_v$ for basis multiplicity,
+$r$ for the number of edges outside bases and $S$ for the number of
+basis edges whose two endpoints are shared. A pair of distinct rays has
+a unique common perpendicular ray. In particular, a basis edge lies in
+only one basis and the orthogonality graph has no 4-cycle.
+
+Fix unit representatives and a uniform direction $z$. For
+$1/3<t<1/2$ call $v$ high when $|v\cdot z|^2>t$. In every non-missed
+basis choose one high ray, giving priority to a shared high ray whenever
+one exists. Select the union of the choices. If a private ray $u$ is
+selected, its unique basis $B$ selected $u$. If its neighbour $v\in B$
+is private, $B$ could not also select $v$. If $v$ is shared then $v$ was
+not high, for otherwise $B$ would have given it priority. Therefore the
+only conflict checks needed are the $r$ nonbasis edges and the $S$
+shared--shared basis edges.
+
+Let $q=q(t)$ denote the probability that two perpendicular rays are high.
+The probability of a missed basis is $3\sqrt t-2+3q$ by
+inclusion--exclusion. Three high rays in one basis are impossible.
+For any forest $T$ on bases, an indicator bound subtracts the intersections
+of misses along its edges: the number of missed vertices minus induced
+forest edges is at least one whenever at least one basis is missed.
+Thus if $C'=3b+r+S$, the failure probability is at most
+\[
+ b(3\sqrt t-2)+C'q-\sum_{BD\in T}\Pr(B,D\text{ both missed}).
+\tag{1}
+\]
+If this is strictly below one some choice of $z$ yields a colouring.
+
+\section{Counting available pairs of bases}
+Two disjoint bases support at most one cross edge. Two such edges with
+four endpoints create a 4-cycle via the two internal basis edges. If the
+two edges have a common endpoint, that ray is perpendicular to two members
+of the other basis and hence equals its third ray. Two bases sharing a ray
+cannot support a non-basis edge between their other members either: in
+the common perpendicular plane, the mate of each ray in a basis is its
+unique perpendicular line.
+\begin{lemma}\label{cap}
+If all $n$ rays lie in bases, then $C'\le n+\binom b2$.
+\end{lemma}
+\begin{proof}
+There are $L=\sum_v\binom{m_v}2$ pairs of bases sharing a ray; no pair
+can share two. A basis edge with a private endpoint contributes zero to the sum below.
+For each basis edge $uv$ with two shared endpoints in its unique basis
+$B$, choose $D\ne B$ through $u$ and $E\ne B$ through $v$. The bases $D,E$ are
+disjoint. If they shared a ray $w$, then $w\perp u,v$ and would be the
+third ray of $B$; $D$ would share two rays with $B$. The other possibilities
+$w=u,v$ would also identify two bases. Thus $D,E$ are disjoint and already
+occupied by their fixed cross edge $uv$. No different edge consumes the
+same pair, and $D,E$ determine which member contains $u$. This accounts
+for $W=\sum_{uv\text{ in a basis}}(m_u-1)(m_v-1)$ additional pairs.
+
+Each nonbasis edge can be assigned some pair of bases containing its
+endpoints. Those bases are distinct, disjoint and unoccupied, by the
+previous paragraph and the one-cross-edge property. Distinct nonbasis
+edges get different pairs. Consequently $r+L+W\le\binom b2$.
+Now $L\ge\sum_v(m_v-1)=3b-n$, and $W\ge S$. Substitution proves the
+claim.
+\end{proof}
+
+\section{Ten bases on 25 rays}
+The ray--basis incidence graph has $35$ vertices and $30$ edges, with
+$\sum_v(m_v-1)=5$. Its shortest cycle uses at least five bases. A
+two-basis cycle would share two rays. With three bases the shared rays
+are pairwise perpendicular, so uniqueness of the third perpendicular
+again identifies two bases. Four bases would give a 4-cycle on their
+shared rays. Any incidence cycle thus exhausts all five excess incidences:
+it has five shared rays of multiplicity two and five bases, with five
+further disjoint bases. If the incidence graph is a forest, it has five
+components. These arguments are independent of enumerating labelled
+graphs. The prior independent tree enumeration reports 45 forest types and one cyclic type in the
+\href{https://github.com/easyvibecoding/math/blob/64466c1e5d3bc6b9d5997f00244e57dc8492f707/research/real-ks-basis-bound/ten_bases.py}{companion enumeration script} for \cite{ten}. The present verifier checks the
+unlabelled types against the fixed 46 rows; the forest inequality below
+treats all 45 at once.
+
+\begin{lemma}\label{sphere}
+For a 25-ray KS candidate with ten bases, $C'\ge70$. For a forest
+incidence graph, $C'\ge71$.
+\end{lemma}
+\begin{proof}
+Join bases sharing a ray inside each incidence component by a spanning
+tree on its bases. Combined this yields at least four shared-ray edges;
+in the forest case it gives five. In that case also connect the five
+components with four edges between disjoint bases having a perpendicular
+cross pair. Such edges exist because the entire ray graph is connected.
+Let $s$ and $h$ be uniform lower bounds for the joint miss probabilities
+of shared-ray and cross-pair bases, respectively. The following directed
+rational bounds, derived in Appendix~\ref{numeric}, suffice in (1).
+\begin{center}\begin{tabular}{rrrrrrr}\toprule
+$t$ & $C'$ at most & shared & cross & $q$ upper & $s$ lower & $h$ lower\\\midrule
+$1893/4000$&69&4&0&.005311519&.001691265&0\\
+$951/2000$&70&5&4&.004651021&.002365092&.000210878\\\bottomrule
+\end{tabular}\end{center}
+The corresponding failure bounds are respectively $0.997680212$ and
+$0.999854882$ rounded upward, using the unrounded rational certificates.
+\end{proof}
+Lemma~\ref{cap} gives $C'\le70$, contradicting the forest case.
+It remains to consider the unique cyclic pattern, for which $S=5$,
+$L=5$ and $W=5$. Thus $C'=35+r$ and Lemmas~\ref{sphere} and
+\ref{cap} force $r=35$. All 35 available pairs must be occupied. They
+are precisely the 25 ring--isolated pairs and the ten pairs of isolated
+bases. Two consecutive ring bases share a ray; each pair of
+nonconsecutive ring bases is already crossed by a basis edge in the
+intervening ring basis. A nonbasis edge incident to a shared ring ray
+and an isolated basis would occupy two of the available pairs, reducing
+the maximum distinct-edge count below 35. Hence for each ring--isolated
+pair the cross edge starts at the unique private ray of the ring basis.
+Now fix an isolated basis. Its three vertices receive five edges from
+the five ring-private rays, producing at least two unordered pairs with
+a common neighbour. Across five isolated bases this needs at least ten
+pair occurrences. The five adjacent pairs of ring-private rays already
+have a common neighbour in their shared ring ray; none can acquire
+another. Each of the five nonadjacent pairs admits at most one common
+neighbour. This gives at most five occurrences, a contradiction.
+Together with the nine-basis exclusion this proves Theorem~\ref{main}.
+
+\section{A check at eleven bases}
+At $t=57/125$, the uncorrected right side of (1) for $b=11$, $C'\le63$
+is less than $0.996$. Therefore $C'\ge64$ is necessary for any
+25-ray, eleven-basis KS set. The stronger structure-dependent bound
+$r+L+W\le\binom b2$ and any checked cover of the allowable frame pairs
+may further reduce the search. These inequalities do not exclude all
+eleven-basis candidates.
+
+\appendix
+\section{Rational bounds used in Lemma~\ref{sphere}}\label{numeric}
+For two bases sharing an axis, condition on the absolute axial height
+$u$, uniform on $[0,1]$. For $0\le u\le\sqrt t$, the remaining four
+rays cover at most eight circular arcs of length
+$2\arccos\sqrt{t/(1-u^2)}$. Their complement gives
+\[
+ s\ge\int_0^{\sqrt t}\left[1-\tfrac8\pi
+ \arccos\sqrt{t/(1-u^2)}\right]_+du .
+\]
+For $h=j/8192$ the left endpoint is $\sqrt{\max(0,1-t/\cos^2(\pi(1-h)/8))}$.
+Round each endpoint up and $\sqrt t$ down for the horizontal sum.
+
+For disjoint bases with a perpendicular pair, take that pair as axes and
+write their squared sampled coordinates as $x,y$ and the remaining
+absolute coordinate as $H=\sqrt{1-x-y}$. In each perpendicular plane the
+other two basis vectors have rotation angle of absolute value at most
+$\pi/4$ after reordering and choosing signs. When $H\le D$, with
+$D=\sqrt{x}$ or $\sqrt y$, one choice of relative signs makes one rotated
+coordinate a difference of nonnegative terms with absolute value at most
+$D$; the other is at most $(D+H)/\sqrt2$, since
+$D\sin\theta+H\cos\theta$ increases on $[0,\pi/4]$. The signs for the
+two planes can be chosen independently. Both bases miss whenever
+$H\le\sqrt x,\sqrt y\le\sqrt t$ and
+$H+\max(\sqrt x,\sqrt y)\le\sqrt{2t}$ with these choices of signs.
+Restrict to $2/5\le x\le y\le t$, $y\ge11/25$ and
+$x\ge1-2t-2y+2\sqrt{2ty}$. Including the reflected patch, the two
+antipodal sign choices contribute at least the integral of
+$1/(4\pi\sqrt{xy(1-x-y)})$ there. The left endpoint decreases in $y$;
+128 strips each split into 24 subintervals of $x$ give rational lower
+bounds. The density is bounded below at each lower-left corner.
+
+For the pair probability use the spherical height formula of \cite{ten}.
+Put $d=1-2t$, $w=d(1-v^2)/(1-dv^2)$. Then
+$q=(2/\pi)\sqrt d\int_0^1\arcsin w\,dv$.
+An upper bound for the integrand is $w+w^3/6+w^5/(1-d^2)$.
+Expand the linear denominator through degree four in $dv^2$, adding
+$(dv^2)^5/(1-d)$ for the remainder. In the cubic and fifth terms
+bound the denominators below by $(1-d)^3$ and $(1-d)^5$.
+All polynomial moments are rational. The accompanying code encloses
+$\pi$ by the alternating series in Machin's identity, uses an
+alternating cosine bound through degree eight, and rounds square roots
+using integer square roots to a $10^{-14}$ grid. The geometry,
+quadratures and graph argument are written proofs; the supplementary
+Lean file checks the shared-first selection lemma, the indicated
+arithmetic implications and the finite cyclic packing contradiction
+from the five allowed pairs and disjointness. It does not formalize the entire theorem.
+
+\paragraph{AI use.} GPT-6.2 Astra assisted in deriving the shared-first rule,
+slot counting and cyclic argument, and in writing and checking the code,
+Lean lemmas and manuscript. The sphere estimates reuse calculations from
+the preceding research with GPT-6.2 Sol.
+
+\begin{thebibliography}{9}
+\bibitem{LG} Z. Li and V. Ganesh, \emph{Climbing the SkyLadder:
+A Certified Lower Bound of 25 for Kochen--Specker Sets in $\mathbb R^3$}
+(2026), \href{https://arxiv.org/abs/2611.35799}{arXiv:2611.35799v1}.
+\bibitem{ten} C. C. Hsu, \emph{At Least Ten Complete Bases in Real
+Three-Dimensional Kochen--Specker Sets} (2026),
+\href{https://doi.org/10.5281/zenodo.24760724}{doi:10.5281/zenodo.24760724}.
+\end{thebibliography}
+\end{document}
