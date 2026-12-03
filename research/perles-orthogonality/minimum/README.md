@@ -1,8 +1,8 @@
 # The Minimum Order of a Nonrational Orthogonality Graph
 
-English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Lean 4 identity](ForcedExtra.lean) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766618)
+English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Lean 4 identity](ForcedExtra.lean) · [Zenodo v3](https://doi.org/10.5281/zenodo.24766917)
 
-**The minimum is 13 vertices.** Every graph on at most 12 vertices with a real three-dimensional realization by distinct projective rays has a rational realization under the same convention. This holds both with orthogonality required on edges and with orthogonality exactly on edges. The 13-vertex construction and its Lean 4 proof are in the companion paper. [Companion paper, Zenodo v1](https://doi.org/10.5281/zenodo.24765617)
+**The minimum is 13 vertices.** Every graph on at most 12 vertices with a real three-dimensional realization by distinct projective rays has a rational realization under the same convention. This holds both with orthogonality required on edges and with orthogonality exactly on edges. The 13-vertex construction and its Lean 4 proof are in the companion paper. [Companion paper, Zenodo v3](https://doi.org/10.5281/zenodo.24766917)
 
 The lower bound identifies 71 square-free connected 3-cores. There are 41 faithful integer realizations, one edge-only integer realization with a forced extra perpendicular pair, and 29 exclusions by certified subgraphs. All 96 one-step and 648 ordered two-step rigid extensions of the smaller realizable cores have faithful integer realizations. Free extensions and empty cores are handled by the paper's rationalization argument.
 

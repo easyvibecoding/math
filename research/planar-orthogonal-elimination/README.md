@@ -1,6 +1,6 @@
 # Rationality and randomized recognition of sparse orthogonal realization spaces
 
-[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [TeX](paper.tex) · [Lean 4](PlanarElimination.lean) · [Finite screen](screening.json) · [Zenodo v1](https://doi.org/10.5281/zenodo.24765607)
+[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [TeX](paper.tex) · [Lean 4](PlanarElimination.lean) · [Finite screen](screening.json) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766944)
 
 For every finite 2-degenerate graph, the space of distinct three-dimensional directions satisfying its edge constraints is empty or smooth, geometrically irreducible and rational. The same statement holds when the directions must be perpendicular exactly on the edges. Every nonempty space has dimension `2|V| − |E|`. Recognition in both models is in RP, by evaluation of a cross-product circuit modulo random integers with a polynomial bit bound.
 
@@ -16,7 +16,7 @@ The possible line of the new vertex lies in the projectivization of the kernel, 
 
 For the planar consequence, suppose a planar graph of girth at least six contains a subgraph of minimum degree three. Take a connected component of that subgraph. Every facial boundary walk has no immediate backtracking and contains a cycle, so each has length at least six. If it has `n` vertices, `m` edges and `f` faces, then `2m ≥ 6f` and `n − m + f = 2` imply `m ≤ 3(n − 2)/2`. This contradicts `2m ≥ 3n`. The same argument applies to planar forests vacuously since no subgraph of a forest has minimum degree three. For bipartite planar graphs a four-cycle makes both schemas empty: the two opposite rays would be distinct and have two distinct common perpendicular rays in a one-dimensional common perpendicular.
 
-The conclusion excludes universality of pointed singularity types even when the degree cap is dropped on the planar bipartite class. It leaves the classification of planar nonbipartite graphs of maximum degree four open. Pathwidth at most two implies 2-degeneracy and lies in the same recognition upper bound. Earlier planar examples of pathwidth at most five still show that higher constant pathwidth alone does not make every instance realizable. [Previous degree-four universality](https://doi.org/10.5281/zenodo.24756443) · [Earlier planar obstruction family](https://doi.org/10.5281/zenodo.24762183)
+The conclusion excludes universality of pointed singularity types even when the degree cap is dropped on the planar bipartite class. It leaves the classification of planar nonbipartite graphs of maximum degree four open. Pathwidth at most two implies 2-degeneracy and lies in the same recognition upper bound. Earlier planar examples of pathwidth at most five still show that higher constant pathwidth alone does not make every instance realizable. [Previous degree-four universality](https://doi.org/10.5281/zenodo.24766932) · [Earlier planar obstruction family](https://doi.org/10.5281/zenodo.24766943)
 
 ## The certificate and randomized algorithm
 

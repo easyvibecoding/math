@@ -2,7 +2,7 @@
 
 [English](README.md) · 繁體中文
 
-[論文 PDF](paper.pdf) · [TeX 原稿](paper.tex) · [Lean 4](OrthogonalCycleObstructions.lean) · [精確坐標檢查器](verify.py) · [Zenodo v1](https://doi.org/10.5281/zenodo.24762183)
+[論文 PDF](paper.pdf) · [TeX 原稿](paper.tex) · [Lean 4](OrthogonalCycleObstructions.lean) · [精確坐標檢查器](verify.py) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766943)
 
 把兩個環與一列三角形接起來，對每個 `m >= 5` 得到一張有 `3m` 個頂點的平面圖。每個頂點最多接四條邊。若用相異的三維射線來滿足每條邊的正交性，沿內圈走時，每一站的平方內積只能持平或縮小。繞一圈回來就必須每步都持平，這又迫使兩個不同頂點用上同一條射線。
 

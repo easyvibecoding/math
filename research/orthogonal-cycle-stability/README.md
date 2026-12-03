@@ -1,6 +1,6 @@
 # Sharp Parity-Dependent Stability for Planar Orthogonality Obstructions
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24765602)
+English · [繁體中文](README.zh-TW.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766945)
 
 [Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean 4](OrthogonalCycleStability.lean) · [Rational checker](verify.py)
 

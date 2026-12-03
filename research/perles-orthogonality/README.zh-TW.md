@@ -1,6 +1,6 @@
 # 十三條必須使用無理座標的射線
 
-[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4](PerlesOrthogonality.lean) · [含全域下界的 Zenodo v2](https://doi.org/10.5281/zenodo.24766618)
+[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4](PerlesOrthogonality.lean) · [含全域下界的 Zenodo v3](https://doi.org/10.5281/zenodo.24766917)
 
 這張 **13 個頂點、22 條邊**的圖可以用相異的實三維射線忠實實現。只要求圖上的邊正交時，也已經無法以有理座標實現。它至少需要 **4 次實數域擴張**，而且 \(r^4+r^2-1=0\) 的正根生成的數域便足以實現。任刪一點或一條邊，都有忠實的整數座標見證。若只要求指定邊正交，每張真子圖均有有理解。
 

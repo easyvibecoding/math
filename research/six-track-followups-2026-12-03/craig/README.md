@@ -1,6 +1,6 @@
 # A common complex coupling radius for Craig scale derivatives
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24756729)
+English · [繁體中文](README.zh-TW.md) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24766940)
 
 [Working note](note.pdf) · [TeX](note.tex) · [Lean 4](CouplingTube.lean) ·
 [Exact evidence](evidence.json)

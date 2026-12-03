@@ -1,6 +1,6 @@
 # 寬度三 ReLU 的零點計數
 
-[English](README.md) · 繁體中文 · [Zenodo v1](https://doi.org/10.5281/zenodo.24765631)
+[English](README.md) · 繁體中文 · [Zenodo v2](https://doi.org/10.5281/zenodo.24766957)
 
 在**整個**輸入區間 [0,1] 上，精確計算單輸入、隱藏寬度至多三的 ReLU 網路有幾個孤立零點，是 #P-complete。所有權重與偏置，連同仿射輸出，都只需 `{-1, 0, 1, 2}`。歸約產生的每個零點都孤立，並與 Subset Sum 的索引子集合解一一對應。可解時網路輸出能達到零，無解時在整個區間恆輸出一。
 

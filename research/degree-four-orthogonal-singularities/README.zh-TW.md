@@ -1,6 +1,6 @@
 # 最大度數四的三維正交實現空間
 
-[English](README.md) · 繁體中文 · [論文](paper.pdf) · [LaTeX](paper.tex) · [Zenodo 版本 DOI](https://doi.org/10.5281/zenodo.24756443)
+[English](README.md) · 繁體中文 · [論文](paper.pdf) · [LaTeX](paper.tex) · [Zenodo 版本 DOI](https://doi.org/10.5281/zenodo.24766932)
 
 每條方向最多與四條方向垂直，還能承載多少代數結構？有限、連通、二分且無四環的圖已能重現定義在整數或有理數上的有限型概形在實點附近的局部結構。構造只多出一些互不牽制的自由參數，連冪零元素也保留下來。連通圖若每頂點至多三條邊，局部方程可以消到至多一式，因此無法具備同樣的普適性。
 

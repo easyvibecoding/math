@@ -2,7 +2,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Zenodo v1 DOI](https://doi.org/10.5281/zenodo.24760724)
+[Zenodo v2 DOI](https://doi.org/10.5281/zenodo.24766941)
 
 Every finite set of distinct real rays in three dimensions with at most nine complete orthogonal bases has a \(010\)-colouring. The proof chooses one high-scoring ray per basis from a random spherical direction. Two rays that belong only to the same basis cannot both be selected, so their edge needs no conflict check. Counting the remaining checks and bounding their probability leaves a positive chance of obtaining a valid colouring.
 

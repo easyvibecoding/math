@@ -1,6 +1,6 @@
 # 25 條實射線的 Kochen–Specker 集合至少需要十一組完整基底
 
-[English](README.md) · 繁體中文 · [Zenodo v1](https://doi.org/10.5281/zenodo.24765587)
+[English](README.md) · 繁體中文 · [Zenodo v2](https://doi.org/10.5281/zenodo.24766942)
 
 如果 25 條相異的實射線構成傳統 010 規則下的 KS 集合，它至少有 **十一組完整正交基底**。這次排除的是恰好十組基底的所有情況；25 條射線是否足以構成 KS 集合仍未知，全域範圍仍是 25 至 31。[英文稿 PDF](paper.pdf) · [原始全域下界](https://arxiv.org/abs/2611.35799)
 

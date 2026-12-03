@@ -1,6 +1,6 @@
 # 平面正交障礙的誤差下界與環長奇偶性
 
-[English](README.md) · 繁體中文 · [Zenodo v1](https://doi.org/10.5281/zenodo.24765602)
+[English](README.md) · 繁體中文 · [Zenodo v2](https://doi.org/10.5281/zenodo.24766945)
 
 [論文 PDF](paper.pdf) · [TeX 原稿](paper.tex) · [Lean 4](OrthogonalCycleStability.lean) · [有理數檢查器](verify.py)
 

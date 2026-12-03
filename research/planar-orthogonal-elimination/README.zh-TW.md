@@ -1,6 +1,6 @@
 # 稀疏正交實現空間的有理性與隨機判定
 
-[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](PlanarElimination.lean) · [枚舉紀錄](screening.json) · [Zenodo v1](https://doi.org/10.5281/zenodo.24765607)
+[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](PlanarElimination.lean) · [枚舉紀錄](screening.json) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766944)
 
 假如一張圖能逐步刪掉度數至多二的頂點，直到圖清空，反過來裝回頂點時，每個新方向就只要和零、一或兩個舊方向正交。能選的新方向依序是一整個射影平面、一條射影直線或唯一一點。刪除射線重合和不允許的額外正交，就得到完整實現空間。
 

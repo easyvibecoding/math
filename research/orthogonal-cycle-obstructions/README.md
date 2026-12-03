@@ -2,7 +2,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Paper (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean 4](OrthogonalCycleObstructions.lean) · [Exact witness checker](verify.py) · [Zenodo v1](https://doi.org/10.5281/zenodo.24762183)
+[Paper (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean 4](OrthogonalCycleObstructions.lean) · [Exact witness checker](verify.py) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766943)
 
 For every `m >= 5`, two cycles and a row of triangles give a planar graph with `3m` vertices, maximum degree four, and pathwidth at most five. Every edge asks for perpendicular rays in three dimensions. The squared overlap of the two rays at each position can only decrease around the inner cycle. Closing the cycle forces equality everywhere, and equality forces two distinct vertices to share a ray.
 

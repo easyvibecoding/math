@@ -1,17 +1,17 @@
 # Research follow-ups B–F
 
-English · [繁體中文](README.zh-TW.md) · [Historical Zenodo snapshot](https://doi.org/10.5281/zenodo.24756519)
+English · [繁體中文](README.zh-TW.md) · [Historical Zenodo snapshot](https://doi.org/10.5281/zenodo.24766929)
 
 Five working notes from the December 2026 research round. Each topic
 includes its own scope, proof, exact replay and Lean 4 coverage.
 
 | Track | Result and scope | Artifacts |
 | --- | --- | --- |
-| B · Attention | On the fixed two-head model with two LayerNorms, the sharp additive edit threshold is in \((0.21068,0.21069)\). | [Proof and replay](transformer/README.md) · [PDF](transformer/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24756690) |
-| C · Gram cycles | A rational circle mesh brackets the minimum entrywise change needed for rank-two PSD cycle completion within the requested additive tolerance. | [Proof and replay](gram/README.md) · [PDF](gram/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24756713) |
-| D · Qutrit contexts | In the fixed 165-ray, 130-context menu, a basis-only contradiction requires at least 50 contexts and 69 used rays. Three labeled lineages attain both minima. | [Proof and replay](qutrit/README.md) · [PDF](qutrit/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24756721) |
-| E · Sparse responses | On a public planar graph family, every distance or forest-weight answer is independent of hidden weights below \(k\) deletions. At budget \(k\), the family of query answers recovers all hidden weights. The construction also gives exact additive coding bounds through \(2k-1\) failures. | [Proof and replay](sparse/README.md) · [PDF](sparse/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24756725) |
-| F · Craig scale derivatives | Under the stated fixed-original-torus comparator and patch assumptions, a common complex coupling radius preserves the level bounds for each fixed coupling derivative. | [Proof and replay](craig/README.md) · [PDF](craig/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24756729) |
+| B · Attention | On the fixed two-head model with two LayerNorms, the sharp additive edit threshold is in \((0.21068,0.21069)\). | [Proof and replay](transformer/README.md) · [PDF](transformer/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24766934) |
+| C · Gram cycles | A rational circle mesh brackets the minimum entrywise change needed for rank-two PSD cycle completion within the requested additive tolerance. | [Proof and replay](gram/README.md) · [PDF](gram/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24766933) |
+| D · Qutrit contexts | In the fixed 165-ray, 130-context menu, a basis-only contradiction requires at least 50 contexts and 69 used rays. Three labeled lineages attain both minima. | [Proof and replay](qutrit/README.md) · [PDF](qutrit/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24766937) |
+| E · Sparse responses | On a public planar graph family, every distance or forest-weight answer is independent of hidden weights below \(k\) deletions. At budget \(k\), the family of query answers recovers all hidden weights. The construction also gives exact additive coding bounds through \(2k-1\) failures. | [Proof and replay](sparse/README.md) · [PDF](sparse/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24766938) |
+| F · Craig scale derivatives | Under the stated fixed-original-torus comparator and patch assumptions, a common complex coupling radius preserves the level bounds for each fixed coupling derivative. | [Proof and replay](craig/README.md) · [PDF](craig/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.24766940) |
 
 ## Run the exact checks
 

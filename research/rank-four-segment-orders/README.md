@@ -1,6 +1,6 @@
 # A Line-Order Reduction for Rank-Four Segment Representability
 
-English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [TeX](paper.tex) · [Zenodo v1](https://doi.org/10.5281/zenodo.24766464)
+English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [TeX](paper.tex) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766918)
 
 For hypergraphs with rank at most four and vertex degree at most two, segments forced to one line form a path, with at most two contacts at each end. Segment representability reduces to separating the two contact blocks on each line of a graph of maximum degree four.
 

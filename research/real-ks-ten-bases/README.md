@@ -1,6 +1,6 @@
 # A 25-ray real Kochen–Specker set requires at least eleven complete bases
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24765587)
+English · [繁體中文](README.zh-TW.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766942)
 
 A 25-ray 010-uncolourable set of distinct real projective rays, if it exists, must have **at least eleven orthogonal bases**. The 25-to-26 lower-bound problem remains open. The proof excludes every ten-basis forest by an inequality and the only cyclic skeleton by counting common neighbours. It uses the established exclusion through 24 rays to remove disconnected or uncovered cases. [Paper](paper.pdf) · [TeX](paper.tex) · [Li–Ganesh](https://arxiv.org/abs/2611.35799)
 
@@ -20,4 +20,4 @@ The verifier recomputes the two strict probability bounds with directed rational
 
 The companion evidence replays a published order-24 transversal, compares four planar obstructions to the old catalogue on a fixed stream, and retains the independently checked Boolean certificate for the cyclic case. The manuscript proof of the main theorem does not require SAT. [Companion checks](evidence/README.md)
 
-The ten-basis starting point and enumeration are available in the earlier research folder linked in the paper. GPT-6.2 Astra assisted with the new derivation, implementation, audit and manuscript. The numerical integration reuses the preceding spherical-overlap calculation. [Earlier paper](https://doi.org/10.5281/zenodo.24760724)
+The ten-basis starting point and enumeration are available in the earlier research folder linked in the paper. GPT-6.2 Astra assisted with the new derivation, implementation, audit and manuscript. The numerical integration reuses the preceding spherical-overlap calculation. [Earlier paper](https://doi.org/10.5281/zenodo.24766941)
