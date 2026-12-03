@@ -6,7 +6,7 @@ A graph with **13 vertices and 22 edges** admits a faithful real three-dimension
 
 For bipartite graphs the minimum order is exactly **18**, for edge-only and for faithful orthogonality. The upper bound uses the Perles incidence graph. The lower bound applies Solymosi's theorem on arrangements of at most eight points to the smaller bipartition class.
 
-The 13-vertex graph identifies five points with line normals in the classical Perles arrangement under one positive definite form. A realization of the contracted graph lifts back to distinct point directions and distinct line directions, so the known golden-ratio obstruction survives. The optimum order among all graphs remains open.
+The 13-vertex graph identifies five points with line normals in the classical Perles arrangement under one positive definite form. A realization of the contracted graph lifts back to distinct point directions and distinct line directions, so the known golden-ratio obstruction survives. The companion census and extension theorem prove that 13 is the global minimum for both realization conventions. [Minimum proof and replay](minimum/README.md)
 
 [Solymosi, Theorem 2](https://arxiv.org/html/2408.09370v1#S2) · [Pak, Example 12.3](https://www.math.ucla.edu/~pak/geompol8.pdf#page=112) · [Earlier cubic grid result](https://doi.org/10.5281/zenodo.24682260)
 

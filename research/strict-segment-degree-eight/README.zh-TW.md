@@ -1,6 +1,6 @@
 # 最大度 8 的嚴格線段表示
 
-[English](README.md) · 繁體中文
+[English](README.md) · 繁體中文 · [Zenodo v1](https://doi.org/10.5281/zenodo.24766444)
 
 每條超邊畫成一條線段，指定的頂點必須且只能落在包含它們的線段上。任兩條線段最多共一點，交點可以是未標記的點。即使每條超邊都恰有三個頂點、每個頂點最多屬於八條超邊，判定是否存在這種表示仍是 \(\exists\mathbb R\)-complete。 [論文 PDF](paper.pdf) · [TeX 原始碼](paper.tex)
 

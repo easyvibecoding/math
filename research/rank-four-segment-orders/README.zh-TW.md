@@ -1,6 +1,6 @@
 # 秩四線段表示的交點順序化約
 
-[English](README.md) · 繁體中文 · [論文](paper.pdf) · [TeX](paper.tex)
+[English](README.md) · 繁體中文 · [論文](paper.pdf) · [TeX](paper.tex) · [Zenodo v1](https://doi.org/10.5281/zenodo.24766464)
 
 每條超邊最多四點、每點最多屬於兩條超邊時，強迫共線的線段會排成路徑，而且每端最多有兩個對外接點。判定可以化成最大度數四的圖上，能否在同一條線上把兩組接點分開。
 

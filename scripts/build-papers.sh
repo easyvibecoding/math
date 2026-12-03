@@ -75,6 +75,7 @@ compile_paper "$repo/research/orthogonal-cycle-stability" paper.tex orthogonal-c
 compile_paper "$repo/research/width-three-relu-counting" paper.tex width-three-relu-counting
 compile_paper "$repo/research/rank-two-gram-approximation" paper.tex rank-two-gram-approximation
 compile_paper "$repo/research/perles-orthogonality" paper.tex perles-orthogonality
+compile_paper "$repo/research/perles-orthogonality/minimum" paper.tex orthogonality-minimum
 compile_paper "$repo/research/real-ks-ten-bases" paper.tex real-ks-ten-bases
 compile_paper "$repo/research/planar-orthogonal-elimination" paper.tex planar-orthogonal-elimination
 compile_paper "$repo/research/degree-four-psd" paper.tex degree-four-psd

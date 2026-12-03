@@ -4,6 +4,8 @@ Each DOI identifies a specific version archived on Zenodo. The GitHub links open
 
 | Manuscript or software | DOI |
 | --- | --- |
+| [Strict Segment Representability at Maximum Degree Eight (v1)](https://github.com/easyvibecoding/math/blob/47397f7eb1fe17ad05a462a702ce18ec6d3779c2/research/strict-segment-degree-eight/paper.pdf) | [10.5281/zenodo.24766444](https://doi.org/10.5281/zenodo.24766444) |
+| [A Line-Order Reduction for Rank-Four Segment Representability (v1)](https://github.com/easyvibecoding/math/blob/47397f7eb1fe17ad05a462a702ce18ec6d3779c2/research/rank-four-segment-orders/paper.pdf) | [10.5281/zenodo.24766464](https://doi.org/10.5281/zenodo.24766464) |
 | [A 25-Ray Kochen–Specker Set in Real Three-Space Requires at Least Eleven Complete Bases (v1)](https://github.com/easyvibecoding/math/blob/16a73e93f7ab90f41b98cf5002d8820047fb73c0/research/real-ks-ten-bases/paper.pdf) | [10.5281/zenodo.24765587](https://doi.org/10.5281/zenodo.24765587) |
 | [Sharp Parity-Dependent Stability for Planar Orthogonality Obstructions (v1)](https://github.com/easyvibecoding/math/blob/16a73e93f7ab90f41b98cf5002d8820047fb73c0/research/orthogonal-cycle-stability/paper.pdf) | [10.5281/zenodo.24765602](https://doi.org/10.5281/zenodo.24765602) |
 | [Rationality and Randomized Recognition of Sparse Orthogonal Realization Spaces (v1)](https://github.com/easyvibecoding/math/blob/16a73e93f7ab90f41b98cf5002d8820047fb73c0/research/planar-orthogonal-elimination/paper.pdf) | [10.5281/zenodo.24765607](https://doi.org/10.5281/zenodo.24765607) |

@@ -1,6 +1,6 @@
 # Strict Segment Representability at Maximum Degree Eight
 
-English · [繁體中文](README.zh-TW.md)
+English · [繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24766444)
 
 A strict segment representation assigns one segment to each hyperedge. Exactly its designated vertices lie on that segment, and two segments can share at most one point. Crossings at unmarked points are allowed. Deciding whether such a representation exists is \(\exists\mathbb R\)-complete even when each hyperedge contains three vertices and every vertex lies on at most eight hyperedges. [Proof and TeX source](paper.tex) · [PDF](paper.pdf)
 

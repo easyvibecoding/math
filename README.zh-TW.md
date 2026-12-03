@@ -21,7 +21,7 @@
 | [Tiny BERT 的可重播分類證書](research/tiny-bert-certificates/README.zh-TW.md) | 固定兩個模型輸入和一條共享嵌入擾動方向，精確重算分類分數差。 |
 | [寬度三 ReLU 的孤立零點計數](research/width-three-relu-counting/README.zh-TW.md) | 四種整數係數已足以在整個連續區間精確編碼子集和計數。 [論文](research/width-three-relu-counting/paper.pdf) |
 | [秩二 Gram 補全的可驗證近似](research/rank-two-gram-approximation/README.zh-TW.md) | 固定精度下最大度數 2 可多項式近似，度數 3 已有 NP-hard 誤差空隙。串並聯圖有可驗上下界。 [論文](research/rank-two-gram-approximation/paper.pdf) |
-| [強制無理座標的十三頂點圖](research/perles-orthogonality/README.zh-TW.md) | 13 頂點構造的最小實數域度數是 4，二分圖的全域最小值是 18。 [論文](research/perles-orthogonality/paper.pdf) |
+| [強制無理座標的十三頂點圖](research/perles-orthogonality/README.zh-TW.md) | 邊正交與忠實正交的全域最小值都是 13，二分圖的最小值是 18。 [構造](research/perles-orthogonality/paper.pdf) · [全域下界](research/perles-orthogonality/minimum/paper.pdf) |
 | [25 射線的 KS 集至少需要十一組基底](research/real-ks-ten-bases/README.zh-TW.md) | 優先選共享射線，再算可用基底對，排除十基底的全部情形。 [論文](research/real-ks-ten-bases/paper.pdf) |
 | [二退化圖的有理正交實現空間](research/planar-orthogonal-elimination/README.zh-TW.md) | 非空實現空間光滑且有理，判定位於 RP，並精確檢查至 14 頂點的平面二分無四環圖。 [論文](research/planar-orthogonal-elimination/paper.pdf) |
 | [實三維 Kochen–Specker 集的基底下界](research/real-ks-basis-bound/README.zh-TW.md) | 球面選取法證明任何實三維 KS 集至少需要十組完整基底，恰好十組時還須滿足正交邊數條件。[論文](research/real-ks-basis-bound/paper.pdf) · [Lean 4](research/real-ks-basis-bound/BasisBound.lean) |

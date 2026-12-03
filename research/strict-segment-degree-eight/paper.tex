@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{microtype}
 \usepackage{mathtools,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 

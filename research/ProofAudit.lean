@@ -52,6 +52,7 @@ import SharedPerturbation
 import WidthThreeFixedAlphabet
 import GramGap
 import PerlesOrthogonality
+import ForcedExtra
 import PriorityCapacity
 import PlanarElimination
 import StrictSegmentDegree
@@ -100,6 +101,7 @@ elab "#audit_research" : command => do
     `WidthThreeFixedAlphabet,
     `GramGap,
     `PerlesOrthogonality,
+    `ForcedExtra,
     `PriorityCapacity,
     `PlanarElimination,
     `StrictSegmentDegree, `CommonSupports,

@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,
+  pdftitle={The Minimum Order of a Nonrational Orthogonality Graph},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\title{The Minimum Order of a\\ Nonrational Orthogonality Graph}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every graph on at most twelve vertices that admits a three-dimensional
+orthogonal realization by distinct real rays also admits one by rational
+rays. The same is true if nonedges are required to be nonorthogonal.
+Together with the thirteen-vertex construction of the companion paper,
+the minimum order of a real but nonrational example is thirteen in both
+conventions. We peel vertices of degree at most two and check the 71
+connected square-free cores of minimum degree three. An exact certificate
+checks integer realizations, injections of previously certified
+obstructions, and all remaining rigid extensions by up to two vertices.
+\end{abstract}
+
+\section{Statement}
+
+An orthogonal realization assigns a distinct one-dimensional subspace,
+or ray, to each vertex of a finite simple graph. The rays on the ends
+of each edge must be perpendicular for the ordinary dot product.
+A realization is faithful if every nonedge between distinct vertices
+has nonzero dot product. A realization over a field uses nonzero
+representatives with coordinates in that field.
+
+\begin{theorem}
+For every graph \(G\) on at most twelve vertices, existence of a
+three-dimensional realization over \(\R\) implies existence over
+\(\Q\), under either convention. The least order of a graph admitting
+a real realization and no rational realization is thirteen under both
+conventions.
+\end{theorem}
+
+The upper bound uses the explicit thirteen-vertex graph of the
+companion paper \cite{perles}. That graph has a faithful real realization
+and has no rational realization even when only edges impose
+orthogonality. Its two assertions have Lean 4 proofs.
+
+\section{Peeling and free extension}
+
+In three dimensions two distinct rays have a unique common
+perpendicular ray. Consequently the graph of any realization is
+square-free, meaning that it contains no four-cycle as a subgraph.
+
+The 3-core is obtained by peeling vertices of current degree at most
+two. If it is empty and a real realization is given, rationalize
+in the reverse peeling order. A new vertex with no neighbor placed
+yet has three free coordinates. With one placed neighbor, solve
+the perpendicular equation for a coordinate whose coefficient
+is nonzero in the real realization. With two earlier neighbors,
+take a scalar multiple of their cross product. Each step depends
+continuously on its earlier vectors and free parameters on a
+neighborhood of the given real choices. The cross products are
+nonzero there because the neighbors have distinct rays. Rational
+values of the free parameters produce rational coordinates.
+Taking them sufficiently close retains all ray distinctions and,
+in the faithful convention, all nonedge inequalities.
+
+\begin{lemma}\label{lem:extension}
+Suppose a faithful rational realization of a square-free core has been
+chosen. Consider a square-free graph obtained by inserting at most two
+vertices, each with at most two neighbors earlier in the order. It
+suffices to check the cases in which every new vertex has exactly two
+earlier neighbors, allowing the chosen core realization to depend on
+the case.
+\end{lemma}
+
+\begin{proof}
+A single free insertion with at most one earlier neighbor can avoid
+the finitely many forbidden directions and unwanted perpendiculars
+over \(\Q\). In a two-vertex insertion, suppose a free vertex precedes
+one with two earlier neighbors. If both earlier neighbors of the
+second vertex are in the core, place it first using its one-step
+certificate and finish with the free vertex. If the rigid vertex
+has the free vertex \(v\) and a core vertex \(z\) as its neighbors,
+place it at \(v\times z\). With no old neighbor for \(v\), this map
+from \(\Q^3\) has image \(z^\perp\). If \(v\) has one old neighbor \(x\),
+its parameter space is \(x^\perp\). We have \(x\cdot z\ne0\).
+For distinct \(x,z\), their adjacency would create a four-cycle through
+both new vertices and is excluded. The core is faithful. For \(x=z\),
+the asserted product is a squared norm. Thus the cross-product map
+from \(x^\perp\) onto \(z^\perp\) is an isomorphism. It has trivial
+kernel there and both planes are two-dimensional.
+
+In either case \(v\) can be chosen to avoid collisions and unwanted
+orthogonalities of both new rays with the core. Each prohibited
+condition is a proper linear subspace of the parameter space.
+For a nonedge involving either new point, its possible vectors span
+its full plane or all of \(\Q^3\), and no unintended core ray is
+parallel to the normal of that plane. The two new rays cannot
+coincide once their nonzero orthogonal representatives are chosen.
+This proves the lemma. The same faithful constructions also supply
+edge-only realizations.
+\end{proof}
+
+\section{The finite core census}
+
+Nauty 2.8.8 \texttt{geng -cf -d3} generates the connected
+square-free graphs of minimum degree three \cite{nauty}.
+There are no such graphs through order nine. Orders ten, eleven,
+and twelve have \(5,9,57\) representatives, respectively.
+An independent induction inserts a new vertex into each earlier
+representative. No pair of its chosen neighbors may have a common
+old neighbor. Each prefix on \(k\) vertices needs minimum degree
+at least \(\max(0,k-9)\), since at most \(12-k\) neighbors are absent. Canonical labelling uses \texttt{labelg}.
+The two enumerations agree after relabelling.
+
+The certificate checks the alternatives below on the graph6 rows.
+\begin{center}
+\begin{tabular}{r r r r r}
+\toprule
+Order & Cores & Faithful integer & Edge-only integer & No real realization\\
+\midrule
+10 &5  &3 &0 &2\\
+11 &9  &3 &0 &6\\
+12 &57 &35&1 &21\\
+\midrule
+Total &71&41&1&29\\
+\bottomrule
+\end{tabular}
+\end{center}
+A claimed integer realization is checked on every pair, including
+the nonedges when faithful. Each real exclusion uses an injective
+edge-preserving map from a graph of Li and Ganesh's published
+obstruction library \(L^{**}\) \cite{sky}.
+The checked library is fixed by commit and SHA-256. The independently
+replayed certificates verify the injections; the nonrealizability
+of the library graphs is the published result.
+
+Label the vertices of the exceptional edge-only graph from zero.
+Its graph6 string is given below.
+\begin{center}
+\verb!K?ABEagE`gH`!
+\end{center}
+Orthogonally normalize its
+triangle \(5,10,11\) to the three axes. The rays at \(0,1,2\) can be
+represented by
+\[
+ p_0=(0,a,1),\qquad p_1=(b,1,0),\qquad p_2=(c,0,1).
+\]
+In each case the coordinate shown as \(1\) is nonzero
+by distinctness from one of the axis rays. The listed edges and
+the uniqueness of cross products give representatives
+\[
+\begin{array}{rcl@{\qquad}rcl}
+p_7&=&(-1,b,-ab), &p_8&=&(a,c,-ac),\\
+p_3&=&(ab,0,-1), &p_4&=&(c,-a,0),\\
+p_6&=&(1,-b,-c), &p_9&=&(-a,-c,-a^2 b).
+\end{array}
+\]
+The construction in order is
+\(p_7=p_0\times p_1,\ p_8=p_0\times p_2,\ p_3=p_7\times p_{10},
+\ p_4=p_8\times p_{11},\ p_6=p_1\times p_2,\ p_9=p_3\times p_4\).
+Each ray may be followed through this construction using any nonzero
+representative. In particular,
+\[
+ p_6\cdot p_9=-a+bc+a^2bc=p_7\cdot p_8.
+\]
+Edge \(6\,9\) forces orthogonality on nonedge \(7\,8\), so the
+graph has no faithful realization over \(\R\).
+The coordinate identity is also proved in Lean 4.
+Ramanathan, Liu, and Horodecki exhibited a forced nonedge in a
+different construction \cite[Section~IV.1]{ramanathan}. The uniqueness
+here concerns connected square-free minimum-degree-three cores of
+order at most twelve.
+
+\section{Exhausting the attachments}
+
+A nonempty 3-core within twelve vertices has exactly one component,
+since every component would need at least ten vertices. An order-ten
+or order-eleven core leaves at most two insertions. Every real
+realization must restrict to one of the core types allowed by the
+census, and the exceptional order-twelve graph leaves no insertions.
+
+For each of the six smaller realizable cores the checker starts
+with one stored faithful integer realization, with one alternative
+for two of the cores. For a rigid insertion it enumerates every pair
+of distinct earlier vertices having no common neighbor. This is
+exactly the condition for avoiding a new four-cycle in that
+insertion. It checks the new cross-product vector against every ray
+and verifies all edge and nonedge constraints.
+There are 96 one-step and 648 ordered two-step attachments.
+All have a faithful integer realization among the stored alternatives.
+Lemma~\ref{lem:extension} covers the other insertion patterns, while
+empty cores are handled by rationalization. This gives the lower
+bound in both conventions.
+
+\paragraph{Verification scope.}
+The finite audit uses nauty for the graph census and its isomorphism
+labels, the published library for real exclusions, and integer
+arithmetic for all positive witnesses and injections.
+Lean verifies the exceptional dot-product identity and the separate
+upper-bound construction. The census and attachment replay use
+Python and nauty. The reduction and geometric lift are given above.
+
+\paragraph{AI use.}
+GPT-6.2 contributed to the search, mathematical proof,
+verification code, and writing.
+
+\begin{thebibliography}{9}
+\bibitem{perles}
+C. C. Hsu.
+Thirteen Rays Requiring Irrational Coordinates.
+\href{https://doi.org/10.5281/zenodo.24765617}{Zenodo, v1 (2026)}.
+\bibitem{sky}
+Z. Li and V. Ganesh.
+Climbing the SkyLadder: A Certified Lower Bound of 25 for
+Kochen--Specker Sets in \(\R^3\).
+\href{https://arxiv.org/abs/2611.35799}{arXiv:2611.35799} (2026).
+\bibitem{ramanathan}
+R. Ramanathan, Y. Liu, and P. Horodecki.
+Large violations in Kochen Specker contextuality and their applications.
+\href{https://arxiv.org/html/2106.15954#S4.SS1}{arXiv:2106.15954} (2021).
+\bibitem{nauty}
+B. D. McKay and A. Piperno.
+Practical graph isomorphism, II.
+Journal of Symbolic Computation 60:94--112 (2014).
+\href{https://pallini.di.uniroma1.it/}{Nauty and Traces}.
+\end{thebibliography}
+
+\end{document}
