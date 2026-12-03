@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=0.86in]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\title{Eleven Complete Bases Are Necessary for Real\\Three-Dimensional Kochen--Specker Sets}
+\author{Chia Chuan Hsu}
+\date{Revision 2, 3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every collection of at most ten complete orthogonal bases of rays in
+\(\RR^3\) admits a set of pairwise nonorthogonal rays meeting every
+basis exactly once. First choose the ray with largest squared projection
+above a common threshold in each basis. An ascending greedy pass resolves
+conflicts across intersecting bases. A rank-five Gram energy inequality
+and directed spherical integration bound the chance of a missed basis or
+a conflict across disjoint bases. Two exact-arithmetic implementations
+give upper bounds of \(0.99979999\) and \(0.99776869\). This yields a
+single proof that a real three-dimensional Kochen--Specker set requires at
+least eleven complete bases.
+\end{abstract}
+
+\section{Setting and conclusions}
+
+A ray is a one-dimensional linear subspace. An orthogonal triple of
+distinct rays is a complete basis. A traditional \(010\)-colouring
+selects exactly one ray of each complete basis without selecting any
+perpendicular pair. These include perpendicular pairs outside complete
+bases. A Kochen--Specker set is a set with no such colouring.
+Cabello~\cite{cabello} studies the number of complete bases as a measure
+of the size of a complex three-dimensional Kochen--Specker construction.
+Li and Ganesh~\cite[Appendix D]{li} give a spherical covering argument for
+at least nine complete bases in their study of the minimum ray count.
+Williams and Constantin~\cite{wc} use spherical measure to obtain a
+lower bound on ray count. Here the random direction is used to choose
+an independent transversal of specified bases. The fourth-moment
+bound couples the errors across those bases.
+
+\begin{theorem}[Orthogonal bases]\label{thm:bases}
+For any collection of at most ten complete orthogonal bases in
+\(\RR^3\), there is a pairwise nonorthogonal subset of their union
+that meets each basis in exactly one ray. A shared ray in this subset
+meets every basis that contains it.
+\end{theorem}
+
+\begin{theorem}[Eleven bases]\label{thm:main}
+Every real three-dimensional Kochen--Specker set has at least eleven
+complete orthogonal bases.
+\end{theorem}
+\begin{proof}[Deduction from Theorem~\ref{thm:bases}]
+Apply the theorem to the entire list of complete bases of a ray set
+with at most ten bases. Give the selected rays value one and every other
+ray value zero. Every complete basis is met once, and independence applies
+to every orthogonal pair. In particular, rays outside all complete
+bases receive zero.
+\end{proof}
+
+\section{Choosing consistently when bases intersect}
+
+In real three-space two distinct rays have at most one common
+perpendicular ray, since their span is a plane. Consequently, if two
+orthogonal bases \(A,B\) contain a common ray \(r\) and
+\(u\in A,\ v\in B,\ u\perp v\), then \(u\in B\) or \(v\in A\).
+Indeed, if both memberships fail, \(u\ne r\), and \(v\) is
+perpendicular to both \(u\) and \(r\). The third ray in \(A\) is
+also perpendicular to both, forcing \(v\in A\).
+
+\begin{lemma}[Ascending greedy selection]\label{lem:greedy}
+Order all the rays in a finite family of complete bases by one strict
+total order. In each basis take its largest ray as a tentative choice.
+Suppose the tentative choices of every two disjoint bases are
+nonorthogonal. Process the distinct tentative choices in increasing
+order, keeping a ray when it is nonorthogonal to every earlier kept ray.
+The kept set meets each basis in exactly one ray.
+\end{lemma}
+\begin{proof}
+Independence follows from the rule for keeping a ray. Suppose the
+tentative choice \(v\) of basis \(B\) is discarded. There is an
+earlier kept ray \(u\) perpendicular to \(v\). Choose any basis
+\(A\) for which \(u\) was the tentative choice. The two bases
+intersect by hypothesis. The preceding observation gives \(u\in B\)
+or \(v\in A\). The second membership contradicts \(v>u\) and the
+maximality of \(u\) in \(A\). Thus \(u\) covers \(B\).
+Every basis is met, and its internal orthogonality gives uniqueness.
+\end{proof}
+
+The direction of the greedy order matters. Use the coordinate basis and
+the basis with rays \(e_3,(1,1,0),(1,-1,0)\), and use the direction
+of \((3,3,4)\). The tentative choices are \(e_3\) and \((1,1,0)\),
+with squared normalized projections \(8/17\) and \(9/17\).
+Keeping the higher-scoring ray first leaves the coordinate basis unmet.
+Keeping \(e_3\) first meets both.
+
+\section{Choosing rays and counting failures}
+
+Take ten bases and unit ray representatives. For a uniform direction
+\(z\) on the unit sphere, order all rays by \(|u\cdot z|^2\), using
+a single fixed order for ties. Make a tentative choice in each basis if
+its maximum score exceeds \(t=93/200\). This common tie rule preserves
+Lemma~\ref{lem:greedy} for every direction.
+A miss event \(M_i\) occurs if no score in basis \(i\) exceeds \(t\).
+Set \(q(t)=\mathbb P(|a\cdot z|^2>t,\ |b\cdot z|^2>t)\) for a
+perpendicular pair of unit rays. The absolute projection onto a fixed
+ray is uniform on \([0,1]\), and three orthogonal rays cannot all be
+high at \(t>1/3\). Inclusion--exclusion gives
+\[
+                 p(t):=\mathbb P(M_i)=3\sqrt t-2+3q(t).
+\]
+
+The unique common perpendicular property also rules out four-cycles.
+Two disjoint complete bases have at most one perpendicular pair. Two cross edges sharing
+an endpoint yield a four-cycle with the third ray of the other basis.
+Two with different endpoints yield a four-cycle using the two internal
+basis edges.
+Let \(E\) be the pairs of disjoint bases having a perpendicular cross
+pair. Put \(d=45-|E|\), so intersecting basis pairs and disjoint pairs
+without a cross edge both contribute to \(d\). For \(e=\{i,j\}\in E\), write
+\(m_e=\mathbb P(M_i\cap M_j)\). Write \(s_e\) for the probability that
+both endpoints of the perpendicular pair exceed \(t\) and at least
+one of them has a strictly higher-scoring mate in its own basis.
+Its probability of being a tentative conflict is at most \(q(t)-s_e\).
+Let \(F\) be the event that some basis is missed or that some pair in
+\(E\) has perpendicular tentative choices. Outside \(F\), the greedy
+lemma supplies the desired set.
+
+When \(k\) bases are missed, there are at most \(\binom{k}{2}\)
+occupied pairs within the misses. For \(1\le k\le10\),
+\[
+      k-\frac15\binom{k}{2}=1+\frac{(k-1)(10-k)}{10}\ge1 .
+\]
+For \(k=0\) both sides of the bound for the union indicator are zero.
+Taking expectations and adding the union bound for selected conflicts
+gives
+\begin{equation}\label{eq:failure}
+  \mathbb P(F)\le
+     10p(t)+(45-d)q(t)-\sum_{e\in E}\left(s_e+\frac{m_e}{5}\right).
+\end{equation}
+The miss correction uses only pairs in \(E\). The pointwise counting
+inequality holds for any such set of pairs, including when bases share
+rays.
+
+\section{A collective energy bound}
+
+Let \(\mathcal U\) be the thirty indexed ray--basis incidences with unit
+representatives. A ray contained in several bases contributes once for
+each occurrence. Write
+\[
+\tau_{ij}=\sum_{u\in B_i,\ v\in B_j}(u\cdot v)^4-1 .
+\]
+For each \(u\), view \(U_u=uu^{\mathsf T}-I/3\) as a vector in the
+five-dimensional real space of symmetric trace-zero matrices with its
+Frobenius inner product. Then \(\|U_u\|^2=2/3\) and
+\(\langle U_u,U_v\rangle=(u\cdot v)^2-1/3\).
+The positive semidefinite sum of the outer products of the \(U_u\)
+has trace \(30(2/3)=20\). Its squared Frobenius norm is at least
+\(20^2/5=80\), by Cauchy--Schwarz on the five diagonal entries in an
+orthonormal coordinate system. The squared Frobenius norm in question
+equals \(\sum_{u,v}\langle U_u,U_v\rangle^2\). Since Parseval in the
+ten bases gives \(\sum_{u,v}(u\cdot v)^2=300\), expansion shows that
+\(\sum_{u,v}(u\cdot v)^4\ge180\). Subtract the thirty diagonal-in-basis
+terms, divide by two for unordered pairs, and subtract one per pair.
+This gives \(\sum_{i<j}\tau_{ij}\ge (180-30)/2-45=30\) with or
+without shared rays. For every pair,
+\(\tau_{ij}\le2\), since fourth powers are bounded by squared overlaps
+and the three rows of squared overlaps each sum to one. Omitting the
+\(d\) pairs outside \(E\) therefore gives
+\begin{equation}\label{eq:energy}
+                \sum_{e\in E}\tau_e\ge30-2d .
+\end{equation}
+
+For an occupied pair, take its perpendicular rays as Cartesian axes
+\(e_1,e_2\). Each pair of remaining basis rays can be represented
+by a planar rotation with unsigned tangent \(k,l\in[0,1]\), choosing
+the order and signs of the mates. Let \(a=(1+k^2)^{-1}\),
+\(b=(1+l^2)^{-1}\), \(A=a^2+(1-a)^2\) and \(B=b^2+(1-b)^2\).
+The first two arms of the squared-overlap matrix contribute \(A,B\)
+to its sum of squares. The remaining \(2\times2\) corner consists
+of the products of the two complementary pairs of squared arm
+entries. This follows either by multiplying the two planar rotation
+matrices or by the orthogonal matrix cofactor identity. Thus
+\begin{equation}\label{eq:pair-energy}
+                \tau_e=A+B+AB-1 .
+\end{equation}
+It is bounded above on each tangent rectangle using the left endpoints,
+since \(x\mapsto x^2+(1-x)^2\) increases for \(x\ge1/2\), and
+\((1+k^2)^{-1}\) decreases for \(k\ge0\).
+
+\section{Directed integration on tangent rectangles}
+
+For a pair in \(E\), the quantities \(s_e,m_e,\tau_e\) depend only on the
+two bases. The certificate bounds them together on every tangent rectangle.
+Set \(x=z_1^2\), \(y=z_2^2\) and
+\(h=\sqrt{1-x-y}\). The density of \((x,y)\) on the simplex is
+\((2\pi\sqrt{xy(1-x-y)})^{-1}\). For example, the area element
+on the positive octant under \((x,y)\mapsto(\sqrt x,\sqrt y,h)\)
+is \(1/(4\sqrt{xy(1-x-y)})\). Summing all octants and dividing by
+the sphere area gives the density. Conditional on the absolute
+coordinates, there are four equally likely pairs of relative
+signs of the other two coordinates with respect to \(z_3\).
+Choosing a sign for either angle just interchanges the corresponding
+relative signs.
+
+In one basis the pair of other signed projections, up to swapping
+and signs, has the form
+\begin{equation}\label{eq:coords}
+            \frac{p+kh}{\sqrt{1+k^2}},\qquad
+            \frac{h-kp}{\sqrt{1+k^2}},
+\end{equation}
+with \(p=\sqrt y\) for the basis of \(e_1\) and \(p=\sqrt x\) for
+the basis of \(e_2\). The other relative sign exchanges \(p,h\)
+in the corresponding absolute-value tests.
+
+\paragraph{Joint misses.}
+Partition \([0,t]^2\) into coordinate boxes. In each tangent and
+coordinate box, certify that both absolute values in
+\eqref{eq:coords} are at most \(\sqrt t\). For the sum coordinate
+use upper bounds on the two absolute inputs. Its maximum in the
+tangent interval occurs at an endpoint or at \(k=h/p\).
+The difference coordinate decreases in \(k\) for fixed positive
+inputs, so its positive and negative extrema are bounded at opposite
+ends. Count only signs where each inequality holds throughout
+the box. Multiply the area of the coordinate box by a lower
+bound on the per-sign density, computed using an upper bound on
+\(\sqrt{xy(1-x-y)}\).
+
+\paragraph{Suppressed conflicts.}
+In the triangular region \(x,y>t\), certify for each sign that at
+least one of the two mates beats the cross ray in its own basis.
+The sum coordinate evaluated at lower input bounds is unimodal
+with a maximum, so its minimum on the tangent interval is at an
+endpoint. The difference coordinate can also certify suppression.
+Bound its magnitude from below using an interval wholly on one
+side of zero, with the normalizing denominator at the right
+endpoint. Compare either lower bound with the upper bound on
+the score of the cross ray. If the two separate sign counts of
+suppression are \(a',b'\) in a coordinate box, then at least
+\(4-(2-a')(2-b')\) sign pairs suppress the conflict.
+The primary integration uses boxes contained in the triangle.
+The independent integration uses \(v=h/\sqrt{\delta}\) with
+\(\delta=1-2t\) and a conditional split \(w\in[0,1]\), writing
+\[
+x=t+\delta(1-v^2)w,\qquad y=t+\delta(1-v^2)(1-w).
+\]
+In these coordinates the per-sign density is
+\(\delta^{3/2}(1-v^2)/(4\pi\sqrt{xy})\).
+Ignoring uncertified boxes or signs preserves a lower bound.
+
+\paragraph{The single-pair upper bound.}
+At the same absolute height, the azimuthal fraction for both high
+coordinates is \(2\arcsin(w(v))/\pi\) with
+\(w(v)=\delta(1-v^2)/(1-\delta v^2)\). In the first quadrant the
+allowed azimuths occupy the interval
+\([\arcsin a,\,\pi/2-\arcsin a]\), where
+\(a=\sqrt{t/(1-\delta v^2)}\). Its length equals
+\(\arcsin(1-2a^2)\), and there are four equal intervals.
+The function \(w\) decreases on
+\([0,1]\), and
+\(\arcsin w\le w+w^3/6+w^5/(1-w^2)\) for \(0\le w<1\).
+Indeed, all positive coefficients after the cubic term in the power
+series are at most one. The primary checker integrates polynomial upper bounds for these
+three terms. The independent checker sums a directed left staircase.
+Both check rational bounds on \(\pi\) and use directed integer
+square roots.
+
+\section{The certificate and coverage}
+
+Put \(\lambda=57/16000\). Taking the minimum of the directed
+rectangle bounds for \(s_e+m_e/5-\lambda\tau_e\) proves
+\begin{equation}\label{eq:line}
+              s_e+m_e/5\ge \lambda\tau_e+\gamma
+\end{equation}
+with the respective certified intercept \(\gamma\). The primary
+checker uses \(64\) tangent intervals on each axis and \(256\)
+coordinate subdivisions per axis. The independently implemented
+checker uses \(96\) and \(384\), with different coordinates for
+conflict suppression. Each checks all tangent rectangles.
+
+Let \(p^\uparrow,q^\uparrow\) denote the respective directed upper
+bounds for the miss and two-high probabilities. By
+\eqref{eq:failure}--\eqref{eq:line}, an upper bound valid for each
+integer \(d\) is
+\[
+              10p^\uparrow+(45-d)(q^\uparrow-\gamma)-\lambda(30-2d).
+\]
+The coefficient of \(d\) is negative in both exact computations.
+Each bound therefore takes its maximum at \(d=0\).
+Table~\ref{tab:cert} gives the two maxima rounded upwards.
+They are strictly less than one. This guarantees a direction outside
+\(F\), and Lemma~\ref{lem:greedy} gives the conclusion for ten bases.
+For a smaller collection, append distinct complete bases to reach ten.
+There are infinitely many available, for example by rotating the
+coordinate basis about \(e_3\) over angles in \([0,\pi/2)\). Restrict
+the resulting independent set to the original union. This proves
+Theorem~\ref{thm:bases}.
+
+In particular, ten bases on 29 covered rays have a shared ray and hence
+\(d\ge 1\). Evaluating the independent upper bound at \(d=1\)
+gives \(\mathbb P(F)<0.99582680\) for this case.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Directed checker & Tangent bins & Coordinate bins & Failure upper bound\\
+\midrule
+Squared-coordinate boxes & 64 & 256 & \(0.99979999\)\\
+Independent suppression integral & 96 & 384 & \(0.99776869\)\\
+\bottomrule
+\end{tabular}
+\caption{Maximum certified bounds over all 46 counts of pairs outside \(E\).}
+\label{tab:cert}
+\end{table}
+
+\section{Verification}
+
+Lean 4 checks the unique common perpendicular property of real rays, the
+ascending greedy algorithm and its exact one-ray guarantee under the
+disjoint-pair condition. It also checks the rational example with the
+two processing orders. The lower-bound reduction takes the existence
+of compatible tentative maxima as its probability input. The
+fourth-moment inequality allows repeated representatives. Lean also
+checks the inactive-pair energy subtraction, the miss-count inequality,
+and the final scalar comparison under the primary enclosures.
+
+The sphere argument and its connection to the integration rules are
+written proofs. Two implementations independently recompute the
+numerical inequalities with integer and rational arithmetic. The
+second implementation can be replayed using its Python driver and
+C++ integration alone. The same geometric argument covers every
+pattern of shared rays and perpendicular pairs.
+
+\noindent\textbf{AI assistance.}
+OpenAI Codex (GPT-6) assisted with the derivation, implementation,
+verification, and manuscript preparation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cabello}
+A.~Cabello, \emph{The simplest Kochen--Specker set}, Phys. Rev. Lett.
+\textbf{135}, 190203 (2025), \href{https://arxiv.org/abs/2508.07335}{arXiv:2508.07335}.
+\bibitem{li}
+Z.~Li and V.~Ganesh, \emph{Climbing the SkyLadder: A Certified Lower
+Bound of 25 for Kochen--Specker Sets in \(\RR^3\)},
+\href{https://arxiv.org/abs/2611.35799}{arXiv:2611.35799} (2026).
+\bibitem{wc}
+T.~Williams and A.~Constantin, \emph{Maximal non-Kochen-Specker sets
+and a lower bound on the size of Kochen-Specker sets},
+Phys. Rev. A \textbf{111}, 012223 (2025).
+\href{https://arxiv.org/abs/2403.05230}{arXiv:2403.05230}.
+\end{thebibliography}
+\end{document}
