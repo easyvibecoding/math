@@ -1,0 +1,6 @@
+'KSPriorityCapacity.five_into_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPriorityCapacity.cyclic_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPriorityCapacity.shared_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSPriorityCapacity.slot_budget' depends on axioms: [propext, Quot.sound]
+'KSPriorityCapacity.forest_contradiction' depends on axioms: [propext, Quot.sound]
+'KSPriorityCapacity.cyclic_contradiction' depends on axioms: [propext, Quot.sound]

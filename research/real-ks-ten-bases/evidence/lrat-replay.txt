@@ -1,0 +1,1 @@
+Accepted LRAT with 35334 clauses and 515 proof actions.
