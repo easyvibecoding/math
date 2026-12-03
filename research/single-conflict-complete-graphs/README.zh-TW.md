@@ -1,6 +1,6 @@
 # 完全圖 K6、K7、K8 的單衝突著色與適應列表著色
 
-[English](README.md) · 繁體中文 · [工作稿 PDF](paper.pdf)
+[English](README.md) · 繁體中文 · [工作稿 PDF](paper.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.24773550)
 
 每個頂點各選一色，每對頂點可以禁止一個取值組合。完全圖 **K6、K7、K8 的單衝突著色數與適應列表著色數均分別為 3、3、4**。前兩項證實 Casselgren 與 Eriksson 在 §3 的預期，八頂點的例子同時推翻兩種著色的第三項預期。[原論文](https://arxiv.org/html/2509.13913v1#S3)
 
