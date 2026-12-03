@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,
+  pdftitle={Thirteen Rays Requiring Irrational Coordinates},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\title{Thirteen Rays Requiring Irrational Coordinates}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A graph of 13 vertices and 22 edges has a faithful orthogonal
+realization by distinct rays in \(\R^3\) and has no edge-only
+realization in \(\Q^3\). It can be realized over a real quartic
+number field, and every real number field realizing it has degree
+at least four. Every single-vertex and single-edge deletion has a faithful
+rational realization. For bipartite graphs the minimum order of a real but
+nonrational example is exactly 18, both for edge-only and for faithful
+orthogonality. Both constructions use the Perles point--line
+configuration. The 13-vertex graph identifies five point labels with
+line normals under one positive definite form. Lean 4 verifies the
+real and rational claims for both explicit graphs.
+\end{abstract}
+
+\section{Perles incidence with distinct points and distinct lines}
+
+A realization assigns a nonzero vector to each vertex, with distinct
+one-dimensional subspaces and zero dot product on every edge.
+A faithful realization also requires a nonzero dot product on each
+nonedge between distinct vertices. In a point--line configuration
+a point is a projective vector and a line has a projective normal.
+A prescribed incidence is the vanishing of their dot product.
+Within-family distinctness will mean that the point directions are
+all distinct and the normal directions are all distinct. The two
+families can overlap.
+
+Use the following nine rows for Perles' arrangement
+\cite{pak,solymosi}. Each row gives the points on a line.
+\[
+ \underbrace{1234}_{\ell_\infty},\qquad
+ 167,\quad 159,\quad 269,\quad 258,\quad 379,\quad 368,\quad 478,\quad456.
+\tag{1}
+\]
+
+\begin{lemma}\label{lem:root}
+In any characteristic-zero field, incidences (1) and within-family
+distinctness force a scalar \(t\) with \(t^2+t=1\).
+\end{lemma}
+
+\begin{proof}
+Each point from 5 through 9 shares a specified line with a point of
+\(1234\). If such a point were also on \(1234\), the two distinct
+shared points would identify these two lines. Thus points 5 through
+9 all lie in the affine chart with \(1234\) at infinity. Points
+5, 6, 8 are noncollinear, since lines \(456\) and \(258\) are distinct.
+An affine change sends those three points to \((0,0),(0,1),(1,0)\).
+This fixes directions \(2=(1,0,0)\) and \(4=(0,1,0)\) in homogeneous
+coordinates. Line \(368\) gives \(3=(1,-1,0)\). Point 1 has coordinates
+\((1,t,0)\) for some \(t\), since it differs from point 4.
+
+The lines \(478\) and \(269\) give \(7=(1,u,1)\) and \(9=(v,1,1)\).
+The lines \(167,159,379\) give, respectively,
+\(u=1+t\), \(tv=1\), and \(v=u\). This proves the claim. The proof
+uses only the listed incidences. The two roots of \(t^2+t=1\) have
+discriminant 5, so neither root lies in \(\Q\).
+\end{proof}
+
+\section{Five point--normal identifications}
+
+Let \(P\) be the bipartite incidence graph of (1) and obtain \(G\)
+by identifying the following five pairs in \(P\).
+\[
+ (1,368),\qquad (2,456),\qquad (3,167),\qquad
+ (4,269),\qquad (6,1234).
+\tag{2}
+\]
+Repeated edges become one edge. Each identified pair was nonincident,
+so no loops occur. The maps from the nine points and the nine lines
+into the vertex set of \(G\) are separately one-to-one. Any realization
+of \(G\), with the common rays copied back to both families, therefore
+satisfies the conditions of Lemma~\ref{lem:root}. This rules out all
+rational realizations, including edge-only realizations.
+
+\begin{theorem}\label{thm:quartic}
+The graph \(G\) has 13 vertices and 22 edges. It has a faithful
+orthogonal realization over \(\Q(r)\), where \(r>0\) and
+\(r^4+r^2-1=0\). If \(G\) is realized over any real number field \(K\),
+then \(K\) contains \(\Q(\sqrt{5})\), and the scalar
+\(t=(\sqrt{5}-1)/2\) is positive in every real embedding of \(K\).
+The least degree of a real number field realizing \(G\) is four.
+\end{theorem}
+
+\begin{proof}
+Take \(t=(\sqrt{5}-1)/2\), \(r=\sqrt{t}\). Write \(q_v\) for a row
+of the table below, and assign \(v\) the ordinary Euclidean vector
+\(A q_v\), where \(A(x,y,z)=(rx,y-z,z)\).
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+\toprule
+\(v\)&\(q_v\)&\(v\)&\(q_v\)&\(v\)&\(q_v\)\\
+\midrule
+\(1\)&\((1,t,0)\)&\(6\)&\((0,1,1)\)&\(159\)&\((1,-2,-1)\)\\
+\(2\)&\((1,0,0)\)&\(7\)&\((1,1+t,1)\)&\(258\)&\((0,2,1)\)\\
+\(3\)&\((1,-1,0)\)&\(8\)&\((1,0,1)\)&\(379\)&\((1+t,-t,-1-t)\)\\
+\(4\)&\((0,1,0)\)&\(9\)&\((1+t,1,1)\)&\(478\)&\((1+t,-1,-1)\)\\
+\(5\)&\((0,0,1)\)&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(S=A^{\mathsf T}A\) has entries \(S_{11}=t\),
+\(S_{22}=1\), \(S_{23}=S_{32}=-1\), \(S_{33}=2\), and
+\(S_{12}=S_{13}=0\). Consequently the five point images of (2)
+agree with their respective transformed normals. For example,
+\(S q_1=t(1,1,-1)\), the normal of \(368\).
+For an unmerged line label \(l\), \(S q_l\) is its normal in the
+original affine chart. Evaluating the table with \(t^2+t=1\) gives
+nonzero cross products for all distinct rows. Its dot products
+\(q_u^{\mathsf T}S q_v\) vanish precisely on the 22 pairs of \(G\).
+The companion checker and Lean both replay these finite tests.
+
+Conversely, normalize the point and line copies of any real
+realization as in Lemma~\ref{lem:root}. Let \(B\) be the inverse
+coordinate change, so normalized point \(p\) represents the original
+ray \(Bp\) and normalized line normal \(n\) represents \(B^{-\mathsf T}n\).
+Put \(S'=B^{\mathsf T}B\). The identification \((2,456)\) means
+\(S'(1,0,0)\) is proportional to \((1,0,0)\), so
+\(S'_{12}=S'_{13}=0\). The identification \((3,167)\) says
+\[
+ S'(1,-1,0) \ \text{is proportional to}\ (t,-1,1).
+\]
+The second coordinate on the left is \(-S'_{22}\), so
+\(S'_{11}=t S'_{22}\). Positivity forces \(t>0\).
+Both the normalization and the characterization of \(t\) are defined
+over the field of the original coordinates. If a real embedding of
+that field sent \(t\) to its negative conjugate, applying the
+embedding to the vector coordinates would give a valid real
+realization with the negative root. This is impossible.
+Every real quadratic field containing \(t\) is \(\Q(\sqrt{5})\),
+and that field has both conjugates as real embeddings. It is therefore
+excluded. A cubic field cannot contain a quadratic subfield, and
+\(\Q\) is already excluded. The displayed realization is over a field
+of degree at most four, completing the proof.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.82, every node/.style={circle,draw,fill=white,
+  inner sep=1pt,minimum size=6mm,font=\scriptsize}]
+\foreach \n/\a in {a/90,b/150,c/210,d/270,e/330,f/30}
+  {\coordinate (c\n) at (\a:2.25);}
+\coordinate (h) at (0,0);
+\coordinate (r1) at (3.65,0.85);
+\coordinate (r2) at (3.55,-0.23);
+\coordinate (r3) at (3.65,-1.31);
+\coordinate (l1) at (-3.65,0.85);
+\coordinate (l2) at (-3.55,-0.23);
+\coordinate (l3) at (-3.65,-1.31);
+\draw[black!60] (ca)--(cb)--(cc)--(cd)--(ce)--(cf)--cycle;
+\draw[teal!72!black] (r1)--(r2)--(r3)--cycle
+ (r1)--(ca) (r2)--(ce) (r3)--(cc);
+\draw[blue!68!black] (l1)--(l3)--(l2)--cycle
+ (l1)--(cb) (l2)--(cd) (l3)--(cf);
+\draw[red!70!black] (h)--(ca) (h)--(cd) (h)--(r1) (h)--(l2);
+\foreach \p/\v in {ca/1,cb/159,cc/9,cd/4,ce/478,cf/8,h/6,
+  r1/3,r2/7,r3/379,l1/5,l2/2,l3/258}
+  {\node at (\p) {\(\v\)};}
+\end{tikzpicture}
+\caption{The 13-vertex graph. Its six-cycle is joined to two triangles
+and to vertex 6. Edge crossings in the drawing carry no constraints.}
+\end{figure}
+
+\section{Vertex and edge deletions}
+
+A graph is 2-degenerate if every nonempty subgraph has a vertex of
+degree at most two. In such a graph rational realizations are dense
+in real realizations, in both of the conventions used here. To see
+this, use the reverse of a degree-at-most-two deletion order.
+A new vector has zero, one, or two previously placed neighbors.
+With zero neighbors its coordinates are free. With one neighbor solve
+one linear equation using a coefficient that is nonzero in the given
+real realization. With two neighbors it is a scalar times their
+cross product. These constructions continuously parametrize a
+neighborhood of the given real choices, and all three use rational
+coordinates when the free parameters are rational. Distinct rays and
+faithful nonedge inequalities are open conditions, so sufficiently
+close rational choices retain them.
+
+For each \(v\ne6\), peeling vertices of degree at most two empties
+\(G-v\). The exact checker replays the twelve finite cases.
+The remaining graph \(G-6\) has the following faithful realization.
+\begin{center}
+\small
+\begin{tabular}{@{}cr@{\qquad}cr@{\qquad}cr@{}}
+\toprule
+\(v\)&vector&\(v\)&vector&\(v\)&vector\\
+\midrule
+\(1\)&\((684,-963,1520)\)&\(5\)&\((0,1,0)\)&\(9\)&\((-27,-40,-60)\)\\
+\(2\)&\((1,0,0)\)&\(7\)&\((321,-72,200)\)&\(159\)&\((20,0,-9)\)\\
+\(3\)&\((-72,304,225)\)&\(8\)&\((-107,-76,0)\)&\(258\)&\((0,0,1)\)\\
+\(4\)&\((0,3,-2)\)&\(379\)&\((40,45,-48)\)&\(478\)&\((-152,214,321)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checker also verifies a faithful integer realization of \(G-e\)
+for each of the 22 edges. The graph automorphisms reduce the six
+cases that retain a 3-core to three representatives, obtained by
+deleting \(1\,3\), \(1\,6\), and \(2\,6\). For the other 16 cases the
+reverse peeling order places new integer directions by free choices,
+linear equations, and cross products. The resulting witnesses are
+checked on all pairs, including the deleted edge.
+
+Thus \(G\) is vertex-minimal among real but nonrational graphs
+under either convention. In the edge-only convention every proper
+subgraph is rational, since it is a subgraph of a single deletion.
+The minimum order among all graphs could be smaller.
+
+\section{The sharp bipartite minimum}
+
+\begin{theorem}
+Under either convention the least order of a real but nonrational
+bipartite graph is 18. More generally, a bipartite graph with a color
+class of size at most eight has a rational realization whenever it
+has a real one under the same convention.
+\end{theorem}
+
+\begin{proof}
+Begin with a real realization and let the smaller class be points,
+with the other class read as line normals. Record the full incidence
+relation of this particular realization. Choose an affine chart
+containing the points. Solymosi's theorem on Gr\"unbaum's conjecture
+\cite[Theorem~2]{solymosi} gives rational points with the same
+collinear triples. A normal which originally met at least two points
+is reconstructed as the unique line through the corresponding rational
+points. Its other incidences are determined by the preserved triples.
+A line meeting one point can be chosen from a rational pencil,
+avoiding finitely many other points and previously chosen lines.
+A line meeting no point can also avoid finitely many prohibited
+incidences. This realizes the recorded relation over \(\Q\).
+
+A rational projective change \(p\mapsto Mp\),
+\(n\mapsto M^{-\mathsf T}n\) preserves all point--line incidences.
+Over the infinite field \(\Q\), it can be chosen to make the two
+families disjoint and to remove any within-family orthogonality
+\cite[Lemma~1]{prior}. The requisite open conditions also follow
+by varying the positive form \(M^{\mathsf T}M\). In particular, a
+point or a normal pair rules out a proper polynomial equation, and
+no fixed point can be mapped to a fixed line normal for every \(M\).
+This gives a faithful realization whenever the original graph was
+faithful, and an edge-only realization in the general case.
+
+Every bipartite graph of order at most 17 has a color class of
+size at most eight. The incidence graph \(P\) has 18 vertices,
+admits a faithful real realization by the coordinates in
+Lemma~\ref{lem:root} followed by the same projective change,
+and is nonrational by that lemma.
+\end{proof}
+
+The rational obstruction is also an obstruction to an integer
+cubic grid realization \cite{aow,prior}. This connection concerns
+distinct rays with homogeneous coordinates. The present construction
+uses Perles' known golden-ratio equation and the incidence
+correspondence. Its additional step is a simultaneous positive
+identification of point rays and normals, reducing 18 labels to 13.
+
+\paragraph{Verification.} Lean 4 verifies the root constraint, real
+faithful realizability and rational nonrealizability of both explicit
+graphs, and the size of the 13-ray graph. The bipartite lower bound
+uses Solymosi's theorem, and the field-degree lower bound is the
+argument of Theorem~\ref{thm:quartic}. The Python checker replays faithful integer realizations of all thirteen
+single-vertex and 22 single-edge deletions using exact arithmetic.
+
+\paragraph{AI use.} GPT-6.2 contributed to the derivation,
+construction search, verification code, and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{aow}
+F. Arends, J. Ouaknine, and C. W. Wampler.
+On searching for small Kochen--Specker vector systems.
+WG 2011. \href{https://arxiv.org/abs/1111.3301}{Extended version}.
+\bibitem{prior}
+C. C. Hsu. Orthogonal realization spaces and the cubic grid conjecture.
+\href{https://doi.org/10.5281/zenodo.24682260}{Zenodo (2026)}.
+\bibitem{pak}
+I. Pak. Lectures on Discrete and Polyhedral Geometry.
+\href{https://www.math.ucla.edu/~pak/geompol8.pdf#page=112}{Example 12.3 (2010)}.
+\bibitem{solymosi}
+J. Solymosi. On Perles' configuration.
+SIAM Journal on Discrete Mathematics.
+\href{https://doi.org/10.1137/24M1686851}{doi:10.1137/24M1686851}.
+\end{thebibliography}
+\end{document}
