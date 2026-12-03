@@ -14,7 +14,7 @@
 
 | 題目 | 成果與驗證 |
 |---|---|
-| [實三維 Kochen–Specker 集合的十一基底下界](research/ks-and-segment-continuation-2026-12-03/ks30/README.zh-TW.md) | Lean 核對的貪婪整理與兩套精確球面計算，統一涵蓋任意至多十組基底，包含共用射線。 [論文第二版](research/ks-and-segment-continuation-2026-12-03/ks30/eleven-bases.pdf) |
+| [實三維 Kochen–Specker 集合的十一基底下界](research/ks-and-segment-continuation-2026-12-03/ks30/README.zh-TW.md) | Lean 核對的貪婪整理與兩套精確球面計算，統一涵蓋任意至多十組基底，包含共用射線。 [論文第二版](research/ks-and-segment-continuation-2026-12-03/ks30/eleven-bases.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.24783258) |
 | [完全圖的單一衝突著色與適應列表著色](research/single-conflict-complete-graphs/README.zh-TW.md) | 兩種著色數在 $K_6,K_7,K_8$ 上依序是 3、3、4。$K_8$ 的明確反例通過兩種語義的 Lean 驗證。 [論文](research/single-conflict-complete-graphs/paper.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.24773550) |
 | [最大度數八的嚴格線段表示](research/strict-segment-degree-eight/README.zh-TW.md) | 以輔助點對強迫共線，證明三均勻、最大度數八的超圖仍具有完整的實數存在理論複雜度。 [論文](research/strict-segment-degree-eight/paper.pdf) |
 | [秩四線段表示的交點順序](research/rank-four-segment-orders/README.zh-TW.md) | 化約後最大度數三一定可實現，度數四已有互補五環的障礙。 [論文](research/rank-four-segment-orders/paper.pdf) |

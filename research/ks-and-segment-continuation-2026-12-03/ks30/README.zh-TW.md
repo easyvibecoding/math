@@ -1,6 +1,6 @@
 # 實三維 Kochen–Specker 集合至少需要十一組完整正交基底
 
-[English](README.md) · 繁體中文 · [論文 PDF](eleven-bases.pdf) · [TeX](eleven-bases.tex)
+[English](README.md) · 繁體中文 · [論文 PDF](eleven-bases.pdf) · [TeX](eleven-bases.tex) · [Zenodo v2](https://doi.org/10.5281/zenodo.24783258)
 
 **任意至多十組實三維完整正交基底，都存在一組彼此不正交的射線，恰好命中每組基底一次。** 選中的共用射線可以同時滿足它所屬的每一組。第二版用同一個證明涵蓋所有重疊情況，直接得到實三維 KS 的十一基底下界。 [第二版論文](eleven-bases.pdf) · [完備性與重跑指令](ELEVEN-REPLAY.md)
 

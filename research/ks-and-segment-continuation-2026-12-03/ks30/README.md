@@ -1,6 +1,6 @@
 # Eleven complete bases are necessary for real three-dimensional Kochen–Specker sets
 
-English · [繁體中文](README.zh-TW.md) · [Paper](eleven-bases.pdf) · [TeX](eleven-bases.tex)
+English · [繁體中文](README.zh-TW.md) · [Paper](eleven-bases.pdf) · [TeX](eleven-bases.tex) · [Zenodo v2](https://doi.org/10.5281/zenodo.24783258)
 
 **Any collection of at most ten real three-dimensional complete orthogonal bases admits a pairwise nonorthogonal set meeting every basis exactly once.** A selected shared ray counts in each basis that contains it. This proves the eleven-basis lower bound directly for every pattern of overlaps. [Paper, revision 2](eleven-bases.pdf) · [Coverage and replay](ELEVEN-REPLAY.md)
 

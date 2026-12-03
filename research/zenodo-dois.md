@@ -4,6 +4,7 @@ Each DOI identifies a specific version archived on Zenodo. Paper records contain
 
 | Manuscript or software | DOI and preprint links |
 | --- | --- |
+| [Eleven Complete Bases Are Necessary for Real Three-Dimensional Kochen–Specker Sets (v2)](https://github.com/easyvibecoding/math/blob/5b61515cb196ad53a6329c283cee3cf440a1b933/research/ks-and-segment-continuation-2026-12-03/ks30/eleven-bases.pdf) | [10.5281/zenodo.24783258](https://doi.org/10.5281/zenodo.24783258) |
 | [Single-Conflict Colouring and Adaptable Choosability of K6, K7, and K8 (v1)](https://github.com/easyvibecoding/math/blob/7c071757a4ab175c6da81cc0cf98f00390fbb83f/research/single-conflict-complete-graphs/paper.pdf) | [10.5281/zenodo.24773550](https://doi.org/10.5281/zenodo.24773550) |
 | [Math research manuscripts, 30 November 2026 snapshot (v2)](https://github.com/easyvibecoding/math/tree/7e2ff94fbaf39d5dc6533e3c63e3369661b9e72f/research) | [10.5281/zenodo.24766975](https://doi.org/10.5281/zenodo.24766975) |
 | [Strict Segment Representability at Maximum Degree Eight (v2)](https://github.com/easyvibecoding/math/blob/47397f7eb1fe17ad05a462a702ce18ec6d3779c2/research/strict-segment-degree-eight/paper.pdf) | [10.5281/zenodo.24766820](https://doi.org/10.5281/zenodo.24766820) |
