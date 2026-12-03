@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,hyperref}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,
+  pdftitle={Sharp Parity-Dependent Stability for Planar Orthogonality Obstructions},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\F}{\mathbb F}
+\title{Sharp Parity-Dependent Stability\\for Planar Orthogonality Obstructions}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a planar maximum-degree-four graph formed by two \(m\)-cycles,
+with a triangle above each outer edge and a spoke from its tip to the
+inner cycle. In real or complex three-space, an assignment of unit rays
+separated by chordal distance at least \(\delta\) has a prescribed edge
+with absolute inner product at least \(\delta^3/2500\), uniformly in
+\(m\). If only inner edges deviate from orthogonality, the bound is
+\(\delta^3/4\). For each fixed even \(m\ge6\), explicit rational directions
+attain cubic order. For each fixed odd \(m\ge5\), the optimal order is
+linear, with an all-edge bound of \(\delta/(10000m^3)\). Lean 4 verifies
+the real cubic bounds, including the perturbation of all edges.
+\end{abstract}
+
+\section{Error at a specified ray separation}
+
+Let \(D_m\), \(m\ge5\), have vertices \(a_i,b_i,p_i\) for
+\(i\in\mathbb Z/m\mathbb Z\), and edges
+\[
+  a_i a_{i+1},\quad b_i b_{i+1},\quad p_i a_i,\quad
+  p_i a_{i+1},\quad p_i b_i .
+\]
+These are the planar cycle obstructions of \cite{cycle}. We use the same
+letter for a vertex and the unit vector assigned to it in
+\(\F^3\), where \(\F=\mathbb R\) or \(\mathbb C\). The inner product is
+Euclidean or Hermitian, respectively. Write
+\[
+ d(x,y)=\sqrt{1-|\ip{x}{y}|^2},\qquad
+ \delta=\min_{u\ne v}d(u,v),\qquad
+ \varepsilon=\max_{uv\in E(D_m)}|\ip{u}{v}|.
+\]
+The inequalities below also hold when \(\delta\) is any lower bound
+on the minimum distance with \(0\le\delta\le1\). Nonedges impose no
+orthogonality constraints. The distance on rays satisfies the triangle
+inequality by the identity
+\(d(x,y)=\|xx^*-yy^*\|_{\mathrm F}/\sqrt2\).
+For unit \(x,y\), it also equals \(\|x\wedge y\|\).
+Consequently moving \(x,y\) to other unit vectors \(x',y'\) changes
+either \(d(x,y)\) or \(|\ip{x}{y}|\) by at most
+\(\|x-x'\|+\|y-y'\|\), using the triangle inequality for the exterior
+product and Cauchy--Schwarz for the inner product.
+
+\begin{theorem}\label{main}
+For all \(m\ge5\), \(\varepsilon\ge\delta^3/2500\).
+When the outer triangles and the spokes remain exactly orthogonal,
+\(\varepsilon\ge\delta^3/4\). For every fixed even \(m\ge6\), there are
+families with the triangles and spokes exact and
+\(\varepsilon=O_m(\delta^3)\) as \(\delta\downarrow0\).
+For every fixed odd \(m\ge5\), all assignments satisfy
+\(\varepsilon\ge\delta/(10000m^3)\), and families with exact
+triangles and spokes attain \(\varepsilon=O_m(\delta)\).
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.89,every node/.style={inner sep=1pt}]
+  \foreach \i in {0,...,5}{
+    \coordinate (a\i) at ({90-60*\i}:2.25);
+    \coordinate (p\i) at ({60-60*\i}:1.66);
+    \coordinate (b\i) at ({60-60*\i}:.88);
+  }
+  \foreach \i [evaluate=\i as \j using {int(mod(\i+1,6))}] in {0,...,5}{
+    \draw[gray!72] (a\i)--(a\j) (a\i)--(p\i)--(a\j) (p\i)--(b\i);
+    \draw[blue!75!black,very thick] (b\i)--(b\j);
+    \fill (a\i) circle (2pt);
+    \fill (p\i) circle (2pt);
+    \fill[blue!75!black] (b\i) circle (2pt);
+  }
+  \node[above] at (a0) {\(a_i\)};
+  \node[right] at (a1) {\(a_{i+1}\)};
+  \node[right] at (p0) {\(p_i\)};
+  \node[below left] at (b0) {\(b_i\)};
+  \node[right] at (b1) {\(b_{i+1}\)};
+\end{tikzpicture}
+\caption{The graph \(D_6\). The sharper bound preserves the gray edges
+exactly and permits residual inner products on the blue cycle.}
+\end{figure}
+
+\section{The cubic lower bounds}
+
+\begin{lemma}\label{step}
+Suppose \(A,C,P\) are an orthonormal basis, \(C\perp Q\),
+\(P\perp B\), and \(Q\perp D\), for unit vectors. Put
+\[
+s=|\ip{A}{B}|,\quad t=d(A,B),\quad w=|\ip{C}{D}|,\quad
+z=d(C,D),\quad g=|\ip{P}{Q}|.
+\]
+Then \(t=|\ip{C}{B}|\), \(s=d(C,B)\), and
+\[
+|\ip{B}{D}|\ \ge\ tw-sgz.
+\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+In the basis \(A,C,P\), the first two coordinates of \(B\) have
+moduli \(s,t\), with \(s^2+t^2=1\), and its third coordinate is zero.
+In the plane \(C^\perp\), the directions orthogonal to \(P\) and
+\(Q\) have absolute inner product \(g\). The component of \(D\)
+in this plane lies on the latter direction and has norm \(z\).
+Thus \(|\ip{A}{D}|=gz\). The reverse triangle inequality for the
+two terms of \(\ip{B}{D}\) gives (1).
+\end{proof}
+
+First suppose all the protected edges are exactly orthogonal. Choose an
+index at which \(|\ip{a_{i+1}}{b_{i+1}}|
+\ge|\ip{a_i}{b_i}|\); a cyclic list always has such a step.
+In Lemma \ref{step} use \(A,C,P,Q,B,D=a_i,a_{i+1},p_i,p_{i+1},b_i,b_{i+1}\).
+Then \(w\ge s\) and \(z\le t\), and the gap in (1) is at least \(st(1-g)\).
+Both \(s,t\ge\delta\), and their squares sum to one, so \(st\ge\delta/2\).
+Also \(1-g\ge(1-g^2)/2\ge\delta^2/2\). This proves the protected bound.
+
+For all-edge noise, assume \(\varepsilon<\delta/40\). The other case
+already implies the cubic bound. Use the same cyclic test on the
+uncorrected vectors. For a unit vector with projection residual of norm
+\(r<1\) onto a subspace, the normalized projection moves by at most
+\(2r\). Indeed the change before normalization is \(r\), and the
+increase in norm during normalization is at most \(r\) by the triangle
+inequality.
+
+Keep \(C\) fixed and use normalized orthogonal projections as follows.
+Each listed distance is between a unit vector and its replacement.
+\[
+\begin{array}{ccl}
+\text{vector} & \text{new subspace} & \text{distance bound}\\ \midrule
+ A'& C^\perp & 2\varepsilon\\
+ P'& \{C,A'\}^\perp & 8\varepsilon\\
+ Q'& C^\perp & 2\varepsilon\\
+ B'& (P')^\perp & 18\varepsilon\\
+ D'& (Q')^\perp & 6\varepsilon
+\end{array}
+\]
+For example, \(|\ip{A'}{P}|\le3\varepsilon\), so the projection of
+\(P\) discards a component with norm at most \(4\varepsilon\).
+The two spoke projections discard components with norms at most
+\(9\varepsilon\) and \(3\varepsilon\). All projections are defined.
+The primes satisfy the hypotheses of Lemma \ref{step} with \(C\)
+unchanged. Denote the corrected moduli and separations again by
+\(s,t,w,z,g\).
+Their \(|\ip{B'}{D'}|\) is at most \(25\varepsilon\).
+The cyclic test and the displacement bounds give
+\(w\ge s-26\varepsilon\), \(z\le t+26\varepsilon\).
+The three separations used in the protected argument decrease by
+at most \(20\varepsilon\). Hence \(s,t\ge\delta/2\) and
+\(1-g\ge\delta^2/8\). Equation (1) now gives
+\[
+  25\varepsilon\ \ge\ st(1-g)-52\varepsilon
+  \ \ge\ \frac{\delta^3}{32}-52\varepsilon .
+\]
+Thus \(\varepsilon\ge\delta^3/2464\) in this case, which gives the
+announced constant.
+
+\section{Odd cycles have a stronger gap}
+
+Assume \(m\) is odd and \(\varepsilon<\delta/(2000m)\), since otherwise
+the claimed linear lower bound holds directly. Put
+\(\theta_i=\arccos|\ip{a_i}{b_i}|\) in \([0,\pi/2]\).
+This projective angle is the minimum spherical angle over choices of
+unit representatives, so it is a metric on rays. Changing a unit
+representative by Euclidean norm \(r\) moves its projective angle by
+at most \((\pi/2)r\le2r\). This follows from the chord length formula
+on the real unit sphere, using the realification in the complex case.
+
+At each step perform the same local correction, even if that step
+fails the earlier cyclic test. Write \(g_i=|\ip{P'}{Q'}|\).
+For the two corrected angles \(\theta'_i,\theta'_{i+1}\),
+the right side of (1) is
+\[
+ \sin(\theta'_i-\theta'_{i+1})
+   +(1-g_i)\cos\theta'_i\sin\theta'_{i+1}.
+\]
+The sum of the two angle displacements is at most
+\(2(20+6)\varepsilon=52\varepsilon\).
+Using the Lipschitz constants of sine and cosine and
+\(|\ip{B'}{D'}|\le25\varepsilon\) gives, for the uncorrected angles,
+\[
+ \sin(\theta_i-\theta_{i+1})
+   +(1-g_i)\cos\theta_i\sin\theta_{i+1}\le129\varepsilon .
+\tag{2}
+\]
+Set \(K=129\). Every decrease of angle is at most \(2K\varepsilon\),
+since \(\sin h\ge h/2\) for \(0\le h\le\pi/2\).
+The decreases and increases sum to the same amount around the cycle.
+It follows that every step has absolute angle change at most
+\(2K(m-1)\varepsilon\). Also \(\cos\theta_i\ge\delta-38\varepsilon\),
+since the corrected first modulus is \(d(C,B')\ge\delta-18\varepsilon\)
+and the modulus itself moved by at most \(20\varepsilon\).
+Thus \(\cos\theta_i\ge\delta/2\) and \(\sin\theta_i\ge\delta\).
+If \(\cos\theta_i\ge1/2\), the product
+\(\cos\theta_i\sin\theta_{i+1}\) is at least \(\delta/2\).
+Otherwise \(\sin\theta_i\ge3/4\), and the small angle change gives
+\(\sin\theta_{i+1}\ge1/2\). In both cases the product is at least
+\(\delta/4\).
+
+Taking \((m-1)/2\) backward steps of size two visits \(a_1\)
+starting from \(a_0\). Since \(d(a_0,a_1)\ge1/2\), some distance
+\(d(a_i,a_{i+2})\) is at least \(1/m\).
+At this step also normalize the projection of \(a_{i+2}\) onto
+\(\{C,Q'\}^\perp\), obtaining \(E'\) within \(8\varepsilon\).
+In \(C^\perp\), the two lines of \(A',E'\) are complementary to
+\(P',Q'\) respectively. Hence
+\(\sqrt{1-g_i^2}=d(A',E')\ge1/m-10\varepsilon\ge1/(2m)\).
+Then \(1-g_i\ge1/(8m^2)\).
+Use (2) at this step and bound its sine from below by
+\(-2K(m-1)\varepsilon\). The result is
+\[
+ (2m-1)K\varepsilon\ge \frac{\delta}{32m^2},
+ \qquad
+ \varepsilon\ge\frac{\delta}{10000m^3}.
+\]
+The construction below gives the other direction in the order claim.
+
+\section{Rational families attaining the two powers}
+
+For \(m=2k\ge6\) set \(r_j=2^j\) for \(0\le j<k\), with
+indices on \(r\) cyclic. Use a positive parameter \(h\) and set
+\[
+ u_{2j}=(1,h^2r_j^2,hr_j),\qquad
+ u_{2j+1}=(h^2r_jr_{j+1},1,-h(r_j+r_{j+1})).
+\]
+Direct dot products give \(u_i\perp u_{i+1}\).
+The \(a_i,p_i,b_i\) directions are those of \(u_i\),
+\(u_i\times u_{i+1}\), and
+\(u_i+(-1)^i h u_{i+1}\) respectively. The triangle edges and
+spokes are orthogonal. Rational \(h\) gives rational
+representatives before unit normalization.
+
+The limiting lines of the even \(u_i\), odd \(u_i\), and triangle
+directions are the three coordinate axes. Within each of these
+groups the first-order slopes distinguish all the rays.
+The \(a_i\) slopes along the third coordinate are respectively
+\(r_j\) and \(-r_j-r_{j+1}\). The even slopes are distinct powers of two. The odd slopes are
+distinct by uniqueness of sums of two distinct powers of two. The \(b_i\)
+slopes keep these third coordinates and add \(+1\) or \(-1\)
+along the other in-plane coordinate, so they remain distinct
+from the \(a_i\). Choose signs for the triangle representatives
+to make them near the third axis. Their first two slopes are
+\((-r_j,r_j+r_{j+1})\) and
+\((-r_{j+1},r_j+r_{j+1})\) for the two edges incident with the
+same odd \(u_{2j+1}\). These \(2k\) slope pairs are all distinct.
+As \(h\) tends to zero, the cross product of two unit
+representatives approaching the same axis has a first-order
+coefficient with nonzero norm equal to the distance between
+their tangent slopes. Pairs with different limiting axes have
+separation tending to one. Therefore the minimum separation is
+\(\Theta_m(h)\).
+
+On any inner edge the unnormalized dot product is
+\[
+ (-1)^i h\bigl(\|u_{i+1}\|^2-\ip{u_i}{u_{i+2}}\bigr)=O_m(h^3),
+\]
+because the two terms in parentheses are both \(1+O_m(h^2)\).
+Norms of the two inner representatives tend to one.
+This gives an upper bound of cubic order for each fixed even \(m\).
+
+For fixed odd \(m\), take any faithful rational outer cycle with
+distinct triangle rays as constructed in \cite{cycle}. Use the same
+inner formula \(b_i\propto u_i+(-1)^i h u_{i+1}\), with cyclic
+indices and integer \(i\) chosen in \(\{0,\ldots,m-1\}\).
+The only coincident rays at \(h=0\) are the pairs \(a_i,b_i\),
+whose separation grows to first order in \(h\).
+Every inner dot product is \(O_m(h)\) by orthogonality at \(h=0\).
+Together with the lower bounds, these constructions prove
+Theorem~\ref{main}. In the minimization problem with separation
+required to be at least a small specified value, choose \(h\)
+proportional to that value using the positive first-order
+separation constant.
+
+\section{Relation to previous work and verification}
+
+Uijlen and Westerbaan use a bounded product along a closed walk
+to obtain a fixed exact obstruction \cite[Prop.\ 22]{uijlen}.
+Svozil gives rank-one identities and infinite families of exact
+nonrealizability \cite[Eq.\ (12), Thm.\ 11]{svozil}.
+The parent paper proves exact nonrealizability for \(D_m\) and
+rational realizability after opening the inner cycle \cite{cycle}.
+The estimates here quantify how small residual inner products can
+be at a given ray separation, with distinct optimal powers for the
+two parities. In quantum contextuality, experimental precision
+results such as \cite{cabello} concern statistics of compatible
+measurements and their noncontextual bounds. Our error is purely
+geometric.
+
+Lean 4 verifies the full real all-edge cubic statement
+\texttt{cycle\_cubic}, and the protected statement
+\texttt{protected\_cubic}. This includes the local correction,
+absolute-value inequalities, and cyclic selection. The complex
+and odd-cycle lower bounds and the uniform sharpness constructions
+are given in the text. A rational arithmetic checker verifies
+unit-normalized squared separation and residual bounds at eighteen
+specified parameters and rejects a corrupted protected edge.
+
+\paragraph{AI use.} GPT-6.2 Sol assisted with the derivation,
+formal proofs, checker, literature comparison, and writing.
+\begin{thebibliography}{9}
+\bibitem{cycle}
+C. C. Hsu. \emph{Arbitrarily Large Planar Obstructions to Three-Dimensional
+Orthogonal Realization}. Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24762183}{doi:10.5281/zenodo.24762183}.
+\bibitem{uijlen}
+S. Uijlen and B. Westerbaan. A Kochen--Specker system has at least 22 vectors.
+\emph{EPTCS}, 172, 2014.
+\href{https://arxiv.org/abs/1412.8544}{arXiv:1412.8544}.
+\bibitem{svozil}
+K. Svozil. \emph{Strong Colorings of Orthogonality Hypergraphs as
+Noncontextual Eigenvalue Assignments}.
+\href{https://arxiv.org/html/2607.04289v3}{arXiv:2607.04289v3}, 2026.
+\bibitem{cabello}
+A. Cabello and M. Terra Cunha. Proposal of a two-qutrit contextuality test
+free of the finite precision and compatibility loopholes.
+\emph{Phys. Rev. Lett.} 106, 190401, 2011.
+\href{https://arxiv.org/abs/1009.2330}{arXiv:1009.2330}.
+\end{thebibliography}
+\end{document}

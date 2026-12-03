@@ -21,6 +21,8 @@ python3 -B research/real-ks-basis-bound/ten_bases.py > "$build/real-ks-ten-bases
 diff -u research/real-ks-basis-bound/ten-bases-counts.json "$build/real-ks-ten-bases.json"
 python3 -B research/orthogonal-cycle-obstructions/verify.py > "$build/orthogonal-cycle-obstructions.json"
 diff -u research/orthogonal-cycle-obstructions/verification.json "$build/orthogonal-cycle-obstructions.json"
+python3 -B research/orthogonal-cycle-stability/verify.py > "$build/orthogonal-cycle-stability.json"
+diff -u research/orthogonal-cycle-stability/verification.json "$build/orthogonal-cycle-stability.json"
 
 "$cc" -std=c17 -Wall -Wextra -Werror -fsyntax-only research/path-solve/patch_decisions.c
 

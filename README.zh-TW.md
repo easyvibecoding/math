@@ -15,6 +15,7 @@
 | 題目 | 成果與驗證 |
 |---|---|
 | [三維正交實現的平面障礙](research/orthogonal-cycle-obstructions/README.zh-TW.md) | 在最大度數至多四的平面圖上，實數與複數三維正交實現都有任意大的極小障礙。刪掉內圈任一邊即可用有理射線實現。[論文](research/orthogonal-cycle-obstructions/paper.pdf) · [Lean 4](research/orthogonal-cycle-obstructions/OrthogonalCycleObstructions.lean) |
+| [平面正交障礙的誤差下界](research/orthogonal-cycle-stability/README.zh-TW.md) | 固定射線分離度後，偶環的最小誤差是三次方量級，奇環是線性量級。Lean 核驗所有邊可擾動時的實三維三次方界。[論文](research/orthogonal-cycle-stability/paper.pdf) |
 | [實三維 Kochen–Specker 集的基底下界](research/real-ks-basis-bound/README.zh-TW.md) | 球面選取法證明任何實三維 KS 集至少需要十組完整基底，恰好十組時還須滿足正交邊數條件。[論文](research/real-ks-basis-bound/paper.pdf) · [Lean 4](research/real-ks-basis-bound/BasisBound.lean) |
 | [最大度數四的三維正交實現空間](research/degree-four-orthogonal-singularities/README.zh-TW.md) | 24 與 143 頂點的有理交叉奇點。有限、連通、二分的度數四圖已具局部概形普適性，度數三不足。 [論文](research/degree-four-orthogonal-singularities/paper.pdf) · [Lean 4](research/degree-four-orthogonal-singularities/prior-matroid/MatroidNode.lean) |
 | [三維複數投影的強滿足性](research/qutrit-satisfiability/README.zh-TW.md) | 三能階投影的強滿足性為 $\exists\mathbb R$ 完全。歸約使用顯式秩一模板與 Hermitian 實數檢查。[論文](research/qutrit-satisfiability/paper.pdf) · [Lean 4](research/qutrit-satisfiability/QutritSatisfiability.lean) |

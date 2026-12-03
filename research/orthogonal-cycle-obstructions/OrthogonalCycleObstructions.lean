@@ -35,7 +35,7 @@ private theorem unit_cross_ne {u v : Vec} (hu : u ⬝ᵥ u = 1) (hv : v ⬝ᵥ v
   simp [h, hu, hv, huv, show v ⬝ᵥ u = 0 from (dotProduct_comm _ _).trans huv] at hn
 
 /-- A unit orthogonal pair spans its common normal's perpendicular plane. -/
-private theorem plane_expand {a c p x : Vec}
+theorem plane_expand {a c p x : Vec}
     (ha : a ⬝ᵥ a = 1) (hc : c ⬝ᵥ c = 1) (hp : p ⬝ᵥ p = 1)
     (hac : a ⬝ᵥ c = 0) (hap : a ⬝ᵥ p = 0) (hcp : c ⬝ᵥ p = 0)
     (hpx : p ⬝ᵥ x = 0) :
@@ -56,7 +56,7 @@ private theorem plane_expand {a c p x : Vec}
   have hr0 : rem = 0 := by simp [hw, hw0]
   exact sub_eq_zero.mp hr0
 
-private theorem plane_energy {a c p x : Vec}
+theorem plane_energy {a c p x : Vec}
     (ha : a ⬝ᵥ a = 1) (hc : c ⬝ᵥ c = 1) (hp : p ⬝ᵥ p = 1)
     (hac : a ⬝ᵥ c = 0) (hap : a ⬝ᵥ p = 0) (hcp : c ⬝ᵥ p = 0)
     (hpx : p ⬝ᵥ x = 0) : x ⬝ᵥ x = (a ⬝ᵥ x)^2 + (c ⬝ᵥ x)^2 := by
@@ -129,7 +129,7 @@ def Arc {n : ℕ} [NeZero n] : Vertex n → Vertex n → Prop
   | .triangle i, .inner j => j = i
   | _, _ => False
 
-private theorem next_ne {n : ℕ} [NeZero n] (hn : 1 < n) (i : Fin n) : i + 1 ≠ i := by
+theorem next_ne {n : ℕ} [NeZero n] (hn : 1 < n) (i : Fin n) : i + 1 ≠ i := by
   intro h
   have hone : (1 : Fin n) = 0 := add_left_cancel (h.trans (add_zero i).symm)
   have hv := congrArg Fin.val hone
