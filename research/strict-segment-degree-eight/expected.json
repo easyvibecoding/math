@@ -1,0 +1,29 @@
+{
+  "published": {
+    "vertices": 123,
+    "hyperedges": 168,
+    "minimum_edge_size": 2,
+    "rank": 3,
+    "maximum_degree": 16,
+    "degree_at_origin": 16,
+    "gadget_count": 18
+  },
+  "auxiliary_pairs": {
+    "vertices": 543,
+    "hyperedges": 648,
+    "minimum_edge_size": 2,
+    "rank": 3,
+    "maximum_degree": 8,
+    "degree_at_origin": 8,
+    "gadget_count": 78
+  },
+  "uniform": {
+    "vertices": 567,
+    "hyperedges": 648,
+    "minimum_edge_size": 3,
+    "rank": 3,
+    "maximum_degree": 8,
+    "degree_at_origin": 8,
+    "gadget_count": 78
+  }
+}

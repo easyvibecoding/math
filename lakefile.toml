@@ -361,3 +361,13 @@ leanOptions = { warningAsError = true }
 name = "SharedPerturbation"
 srcDir = "research/tiny-bert-certificates"
 leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "StrictSegmentDegree"
+srcDir = "research/strict-segment-degree-eight"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "CommonSupports"
+srcDir = "research/rank-four-segment-orders"
+leanOptions = { warningAsError = true }

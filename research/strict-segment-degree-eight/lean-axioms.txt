@@ -1,0 +1,5 @@
+'StrictSegmentDegree.pappusIncidences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictSegmentDegree.crossingDegreeBound' depends on axioms: [propext, Quot.sound]
+'StrictSegmentDegree.auxiliaryDegreeBound' depends on axioms: [propext, Quot.sound]
+'StrictSegmentDegree.auxiliaryPairsPropagate' depends on axioms: [propext, Quot.sound]
+'StrictSegmentDegree.parallelBaseCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ER}{\exists\mathbb R}
+
+\title{Strict Segment Representability at Maximum Degree Eight}
+\author{Chia Chuan Hsu}
+\date{December 3, 2026}
+\hypersetup{pdftitle={Strict Segment Representability at Maximum Degree Eight},
+  pdfauthor={Chia Chuan Hsu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deciding whether a hypergraph admits a strict segment representation
+is \(\ER\)-complete even when every hyperedge has size three and each
+vertex has degree at most eight. Crossings at unmarked points are
+permitted. The reduction replaces the consecutive-triple Pappus
+constraints of Dobler, Kobourov, Mondal, and N\"ollenburg with a chain
+of auxiliary point pairs. We also give a six-line arrangement on which
+the published construction reaches degree sixteen.
+\end{abstract}
+
+\section{Representation and the published reduction}
+
+A hypergraph consists of a finite vertex set and a set of hyperedges.
+In a strict segment representation each vertex receives a distinct
+point of the plane and each hyperedge receives a distinct segment.
+A point lies on an assigned segment exactly when its vertex belongs
+to that hyperedge. Two assigned segments share at most one point,
+which can be unmarked. Rank is the largest hyperedge size. Degree is
+the number of hyperedges containing a vertex.
+
+We use the Pappus hypergraph in Definition~1 of~\cite{dobler}, with
+three anchors and six private fixers. Each anchor belongs to two
+hyperedges, each fixer belongs to three, and every hyperedge contains
+a fixer. Its anchors are collinear in any strict segment
+representation by Theorem~1 of~\cite{dobler}. We also use their
+Lemma~1. Once three distinct collinear anchors have assigned
+positions, the gadget has a line representation whose lines avoid
+any prescribed finite set of points other than its anchors, and whose
+fixers avoid any prescribed finite set of lines.
+
+Theorem~5 of~\cite{dobler} reduces simple pseudoline stretchability
+to strict segment representability at rank three and maximum degree
+sixteen. Its vertices include all crossings of the input arrangement.
+For a pseudoline, write \(v_1,\ldots,v_t\) for its crossings in order.
+The construction uses an ordering edge \(\{v_i,v_{i+1}\}\) for each
+consecutive pair and one Pappus gadget for each consecutive triple.
+We restrict to arrangements with at least four pseudolines.
+Simple arrangements with fewer pseudolines are stretchable.
+
+\section{An auxiliary pair chain}
+
+\begin{theorem}\label{thm:main}
+Testing strict segment representability is \(\ER\)-complete for
+three-uniform hypergraphs of maximum degree at most eight. The result
+allows crossings at unmarked points.
+\end{theorem}
+
+\begin{proof}
+Keep the crossings and all binary ordering edges of the published
+reduction. For each pseudoline, introduce private distinct vertices
+\(a_i,b_i\) for \(1\le i\le t\). Place a Pappus gadget for each
+anchor triple in the following display. All fixers are private to
+their gadget.
+\[
+  \begin{array}{lll}
+  (v_i,a_i,b_i)       & 1\le i\le t       & \text{attachment},\\
+  (a_i,b_i,a_{i+1})  & 1\le i<t         & \text{first link},\\
+  (a_i,b_i,b_{i+1})  & 1\le i<t         & \text{second link}.
+  \end{array}
+\]
+In a strict representation, collinearity of the two link triples
+puts \(a_{i+1},b_{i+1}\) on the line through \(a_i,b_i\). The two
+points \(a_i,b_i\) are distinct. Induction puts all auxiliary points
+on one line, and the attachments put all \(v_i\) on the same line.
+
+We compare the two reductions on the same input. In a representation
+of the published output, retain the crossings and the ordering
+segments. The old gadgets guarantee the collinearity of each
+pseudoline's crossing sequence. Choose the new auxiliary points
+as distinct points on the corresponding lines outside all retained
+segments and away from the crossings. These locations can be fixed
+before any new fixer is placed. Add the new gadgets one at a time.
+For each application of Lemma~1 of~\cite{dobler}, the forbidden
+points are all already placed and reserved points other than that
+gadget's three anchors. The forbidden lines are the supports of all
+already assigned segments. Each new gadget line contains a fixer and
+therefore differs from every forbidden line. Assign to each new
+hyperedge the span of its designated points on its line. Its only
+incidences with labeled points are the designated ones. Old
+segments avoid the new fixers, and their supports differ from the
+new supports. This keeps all intersections within the strict rule.
+
+Conversely, from a representation of the modified output retain
+the crossings and ordering segments. The pair chain has already
+forced each crossing sequence to be collinear. Delete the new
+auxiliaries and gadgets. Apply the same extension argument to put
+back the gadgets for the old consecutive triples. This recovers a
+strict representation of the published output. Thus the two
+outputs have the same answer.
+
+Each crossing is used in one attachment and at most two ordering
+edges on each of its two pseudolines, so has degree at most
+\(2(2+2)=8\). An auxiliary point is used in one attachment, at most
+one link from the preceding pair, and at most two links from its
+own pair. At two incidences per anchor occurrence it has degree at
+most eight. Each fixer has degree three. The construction uses
+\(3t-2\) constant-size gadgets per pseudoline and has polynomial size.
+
+For uniformity, replace every binary ordering edge by a triple with
+its own new degree-one vertex. Place the new point in the interior
+of the old ordering segment away from all other assigned segments
+and labeled points. Strictness makes the forbidden subset of this
+interior finite. In the reverse direction drop the new points and
+shrink each ordering segment to the span of its two original
+endpoints. Uniformity therefore preserves the answer and the degree
+bound. This proves hardness.
+
+For membership in \(\ER\), assign a point to each vertex and two
+distinct endpoints \(A,B\) to each hyperedge. Point injectivity
+and the endpoint inequalities are polynomial conditions. With
+\(D=B-A\), incidence of \(P\) with \([A,B]\) is expressed by
+\(\det(P-A,D)=0\) and \((P-A)\cdot(P-B)\le 0\). Require this
+predicate exactly on incident pairs. For another segment \([C,F]\),
+different supporting lines already satisfy the strict condition.
+Equal supporting lines are characterized by
+\(\det(C-A,D)=\det(F-A,D)=0\). In that case require both projections
+\((C-A)\cdot D,(F-A)\cdot D\) to be at most zero, or both to be at
+least \(D\cdot D\). This forbids precisely the positive-length
+overlaps. All conditions are Boolean combinations of polynomial
+constraints, with polynomially many variables and clauses.
+\end{proof}
+
+\section{Degree attained by the published construction}
+
+The prose preceding Theorem~5 of~\cite{dobler} gives degree twelve,
+whereas the theorem and its table give degree sixteen. The following
+example certifies sixteen for the construction in that theorem.
+
+\begin{proposition}
+For the six lines
+\[
+  y=0,\quad y=x,\quad y=2x+4,\quad y=3x+3,
+  \quad y=4x-4,\quad y=5x-10,
+\]
+the crossing at the origin has degree sixteen in the published
+construction and degree eight in the auxiliary-pair construction.
+\end{proposition}
+\begin{proof}
+The lines have distinct slopes and their fifteen pairwise
+intersections are distinct. The other four crossings have
+\(x\)-coordinates \(-2,-1,1,2\) on \(y=0\) and
+\(-4,-3/2,4/3,5/2\) on \(y=x\). On each line the origin
+appears in the middle of five crossings. It belongs to all three
+consecutive triples and to two ordering edges on that line.
+Its old degree is therefore \(2(3\cdot2+2)=16\).
+Its new degree is \(2(2+2)=8\).
+\end{proof}
+
+\paragraph{Verification.}
+The Python checker uses rational intersection coordinates and
+explicitly counts incidences. It replays all three outputs on
+the six-line input, including the uniform version of the new
+construction. The Lean 4 file verifies the Pappus incidence
+table, the degree arithmetic, propagation along the auxiliary
+pairs under the abstract collinearity premise, and the
+interpolation identities for a parallel-base Pappus placement.
+The finite-avoidance step, uniformity reduction, and complexity
+claims use the written proof.
+
+\paragraph{AI assistance.}
+GPT-6.2 assisted with mathematical derivation, proof review,
+formalization, code, and manuscript preparation.
+
+\begin{thebibliography}{1}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+Representing hypergraphs by point-line incidences.
+\emph{Discrete Mathematics \& Theoretical Computer Science},
+28(3), 2026. \href{https://doi.org/10.46298/dmtcs.15876}{doi:10.46298/dmtcs.15876}.
+\end{thebibliography}
+
+\end{document}

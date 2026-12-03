@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A Line-Order Reduction for Rank-Four Segment Representability}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For hypergraphs of rank at most four and vertex degree at most two, we
+reduce segment representability to an ordered arrangement problem on a
+graph of maximum degree four. After local rejections, each forced line
+contains a path of overlapping segments. At most two marked contacts at
+either end of the path constrain its order, and coincident supporting
+lines can be separated. Every residual graph of maximum degree three is
+realizable, with rational coordinates. At degree four, a split based on
+the two complementary pentagons of \(K_5\) forces five common supporting
+lines of two disjoint convex polygons, which is impossible. An exact
+finite check classifies all 243 split assignments on \(K_5\), accepting
+147. The complexity of the unrestricted degree-four residual problem
+remains open.
+\end{abstract}
+
+\section{The residual problem}
+
+We use the segment model of Dobler, Kobourov, Mondal and N\"ollenburg
+\cite[Sections 2 and 7]{dobler}. Each vertex is a distinct
+marked point. Each nonempty hyperedge is a distinct segment. A marked
+point lies on a segment exactly when the vertex belongs to the
+hyperedge. Intersections and overlaps of segments are allowed. The rank
+is the largest hyperedge size, and the degree of a vertex is the number
+of hyperedges containing it. The authors give a polynomial decision
+algorithm at rank three and establish real-existential hardness at rank
+five when the maximum vertex degree is two. They ask about rank four.
+
+Define an auxiliary problem on a simple graph \(G\) of maximum degree
+four. Assign distinct, pairwise nonparallel affine lines to its
+vertices, with no three lines concurrent. Each edge marks the
+intersection of its two lines. A vertex can be free or can prescribe a
+partition of its incident edges into two nonempty blocks of sizes at
+most two. At a partitioned vertex, all marked intersections in one
+block must precede all in the other, in either orientation of its line.
+
+\begin{theorem}\label{thm:reduction}
+Rank-at-most-four, degree-at-most-two segment representability and the
+auxiliary problem reduce to each other in polynomial time.
+\end{theorem}
+\begin{proof}
+Join two original hyperedges when they share at least two vertices.
+Every connected component so obtained lies on a common supporting line
+in any representation. Each hyperedge has at most two neighbours in
+this graph, since overlaps with different neighbours use disjoint pairs
+of its at most four vertices.
+
+Shrink every represented segment to the hull of its marked points,
+keeping a chosen supporting line through a singleton mark.
+On any one line, two such intervals intersect exactly when they share a
+marked point. Indeed, the later of their left endpoints belongs to
+both intervals when they intersect. The interval intersection graph
+has no cycle. In a cycle, an interval having a latest left endpoint
+would place that marked point in both neighbouring intervals, contrary
+to vertex degree two.
+
+Reject an overlap component that is a cycle, a path with an extra
+single-vertex intersection between nonconsecutive hyperedges, or two
+different components sharing at least two vertices. In the last case
+the two components have a common line. They are each connected and have
+two distinct links between them, contradicting the interval criterion.
+The links are distinct because two hyperedges sharing two vertices
+already lie in one component. For each local rejection the decision
+reduction returns the fixed no-instance in Theorem~\ref{thm:pentagons}.
+
+For a surviving path, each internal hyperedge has four vertices, two
+shared with each neighbour. Only the two end hyperedges have available
+vertices for contacts with other components, up to two each. If the
+path has at least three hyperedges its end intervals are disjoint. If
+the path has two hyperedges and both have exclusive marks, neither
+interval contains the other. In either case their contact blocks are
+separated. If one block is empty there is no restriction. A singleton
+component can have four contacts in arbitrary order. These conditions
+are also sufficient on a given supporting line: put one end's marks
+first, then each consecutive overlap's marks, then the other end's
+marks. The order within each block is arbitrary. End marks that are
+not contacts can be placed in the same end block.
+
+Make one vertex of \(G\) per component and one edge per shared vertex.
+To see why distinct generic supporting lines suffice, start from any
+segment representation. The union of the intervals in each component is
+an interval. For the components carried by one line, their interval
+intersection graph is a forest by the same latest-left-endpoint
+argument. In coordinates with that supporting line \(y=0\), replace the
+line of component \(i\) by \(y=\eta(a_i x+b_i)\), with distinct \(a_i\).
+Root each tree of the forest. At an old contact \(x=p\) of a parent
+\(i\) and child \(j\), set \(b_j=b_i+(a_i-a_j)p\). The new within-tree
+intersection has exactly \(x=p\). Required intersections between
+different old lines move continuously because those lines already cross
+transversely. For sufficiently small positive \(\eta\), all required
+intersections stay distinct and their relevant orders are unchanged.
+A further generic perturbation avoids parallelism and concurrence.
+
+Conversely, in a generic layout all contacts of a component lie on its
+line in a permitted order. Place the remaining marks as above, avoiding
+the finite set of intersections with other supporting lines, and use
+the intervals spanned by each hyperedge. If a hyperedge has just one
+mark, use a short interval containing it and no other mark. Two
+intervals with at least two marks can coincide only if their sets of
+marked vertices coincide. Isolated marked vertices can be placed away
+from all intervals. Thus the segment map is injective and incidences
+are exact.
+
+To encode an auxiliary instance, use one mark \(p_{ij}\) per graph edge
+\(\{i,j\}\). At a free vertex use one hyperedge of its contacts, adding
+private marks if needed to give it at least two vertices. At a
+partitioned vertex use two hyperedges, one for each block, and put the
+same two fresh private marks in both. All hyperedges have rank at most
+four and all marks have degree at most two. The first construction
+recovers the original block constraints.
+\end{proof}
+
+\section{The subcubic case}
+
+\begin{lemma}
+Any prescribed full orders at the vertices of a \(2\)-degenerate graph
+can be realized, with the direction of each line chosen separately.
+The lines and marked intersections can be rational.
+\end{lemma}
+\begin{proof}
+Use the reverse of a sequence of deletions of vertices of degree at most
+two. At a new vertex, choose the position of its contact on each old
+neighbour line in the required open interval of its current order.
+With two old contacts, their joining line meets both selected points
+and can be oriented in either direction. First choose the point on the
+first neighbour away from the other line and existing intersections.
+There are then only finitely many positions on the second line which
+would cause an old intersection to lie on the new line or make it
+parallel to an old one. With one contact or none the generic choices
+are unrestricted by a second point. All these choices can be rational.
+\end{proof}
+
+\begin{theorem}
+Every instance of the auxiliary problem on a graph of maximum degree
+three has a rational realization.
+\end{theorem}
+\begin{proof}
+A connected subcubic graph with a vertex of degree at most two is
+\(2\)-degenerate. Any nonempty induced subgraph of minimum degree three
+would otherwise have no vertex adjacent to its exterior and would have
+to be the entire connected graph. We may therefore work in a connected
+cubic graph. Removing any vertex makes it \(2\)-degenerate; the
+restrictions on remaining incident contacts in a line layout can be
+retained.
+
+For a cubic vertex with a partition, direct an arrow to the neighbour
+in its singleton block. For a removed vertex \(v\), a neighbour can
+accept its contact far out at either end of its line if that neighbour
+is free or points to \(v\). Otherwise one prescribed end works for it.
+
+Here are three sufficient conditions for inserting \(v\).
+\begin{enumerate}
+\item At most one neighbour prescribes an end.
+\item Two neighbours prescribe ends, and \(v\)'s singleton neighbour is
+one of those two.
+\item \(v\) is free and at most two neighbours prescribe ends.
+\end{enumerate}
+Write the new line as \(n\cdot x=M\) for large positive \(M\).
+For an old line of direction \(d\), the sign of \(n\cdot d\) determines
+which end receives the contact. One sign requirement leaves a
+representative \(n\) of every projective normal direction apart from its
+boundary. Two sign requirements on nonparallel directions can always
+be met when \(v\) is free. If \(v\) has a singleton neighbour \(s\),
+taking the normal close to one perpendicular to \(d_s\) makes that
+contact extreme on the new line. In fact, after dividing the coordinate
+along the new line by \(M\), the positions approach
+\((w\cdot d_j)/(n\cdot d_j)\) for a direction \(w\) of the new line.
+The expression for \(s\) has unbounded magnitude near this normal,
+while the other two remain bounded. If two ends are prescribed and
+\(s\) is one of them, choose the sign of the limiting normal for the
+other constraint, and the side of approach for \(s\)'s constraint.
+Strict inequalities permit rational choices of the normal and the
+offset and avoidance of the finitely many old crossing points.
+
+If any vertex has at least two incoming arrows, condition 1 applies.
+If an arrow points to a free vertex, condition 3 applies there.
+In the other cases the arrows on partitioned vertices form a
+permutation of that set: each has one outgoing arrow and at most one
+incoming arrow within it. On an arrow cycle of length at least three,
+each vertex has one accepting predecessor, and its successor does not
+point back to it. Either condition 1 or condition 2 applies. If there
+are both free and partitioned vertices and all arrow cycles have
+length two, connectedness supplies a partitioned vertex with a free
+neighbour. That vertex also has its matched neighbour, so condition 1
+applies. When every vertex is free, any generic arrangement works.
+
+It remains to treat a cubic graph with a mutual perfect matching of
+singleton arrows. The other edges form disjoint cycles. Assign each
+cycle the supporting lines of the sides of a strictly convex rational
+polygon in their cyclic order. Choose them generically with distinct
+directions. Nonadjacent side lines of one polygon meet outside both
+sides, since each line supports the polygon only at its own side.
+For matches between different polygons, translate the polygons by
+different large multiples of a direction parallel to none of the
+lines. Each matching intersection then leaves both corresponding sides,
+as the displacement has a nonzero component normal to both lines.
+The matching contact is therefore extreme relative to the two cycle
+contacts on each line. A small rational perturbation preserves this
+condition and removes any nonrequired degeneracies. The proof for
+several connected components follows by perturbing entire layouts.
+\end{proof}
+
+\section{A degree-four obstruction}
+
+\begin{theorem}\label{thm:pentagons}
+There is a rank-four, degree-two hypergraph with 20 vertices and ten
+hyperedges that has no segment representation despite passing all the
+local tests. Its residual graph is \(K_5\). Each residual partition
+groups together the two neighbours of a fixed \(5\)-cycle and the two
+neighbours in its complement.
+\end{theorem}
+\begin{proof}
+Use the encoding of Theorem~\ref{thm:reduction}. Each of the ten contacts belongs to two
+different components. Each of the five components has two private
+marks and two hyperedges, each of size four. All local blocks can
+individually be ordered.
+
+Colour the two \(5\)-cycles red and blue. In a putative layout, on
+each line the two red contacts bound a segment disjoint from the
+segment bounded by the two blue contacts. The five red segments form a
+simple pentagon. Two red sides on red-neighbour lines meet only at
+their common endpoint. Two red sides on blue-neighbour lines cannot
+meet, since their intersection is a blue contact. Likewise the blue
+sides form a simple pentagon. A line meets the boundary of either
+pentagon only in its own side, so it cannot cut the interior. Each
+side is therefore on a supporting line for the pentagon, which makes
+the pentagon convex. The two boundaries are disjoint since any
+intersection of different lines is assigned to a single colour and
+the two sides on the same line are disjoint. Nesting is impossible
+because each line supports both pentagons. The two compact convex
+polygons are thus disjoint.
+
+Two strictly separated compact plane sets have at most four common
+supporting lines. For completeness, rotate and translate so that all
+points of the left set have abscissa at most \(a\) and all points of
+the right set have abscissa at least \(b>a\). There is no vertical
+common supporting line. For each set, choose independently whether a
+common supporting line lies above or below it. At slope \(m\) the
+required intercept is the maximum or the minimum of \(y-mx\) on
+that set. When the slope changes from \(m\) to \(n>m\), the left
+intercept changes by at least \(-(n-m)a\) and the right intercept
+changes by at most \(-(n-m)b\). This holds for either extremum by
+testing an optimizer at one of the two slopes. Their difference
+strictly increases, hence there is at most one shared intercept for
+each of the four pairs of choices. Disjoint compact convex polygons
+are strictly separable, for example by the perpendicular bisector of
+a shortest joining segment. The five distinct lines thus contradict
+the four-line bound.
+\end{proof}
+
+\section{Exact finite checks}
+
+For four and five lines, sweep a generic arrangement from left to
+right. At each crossing only an adjacent pair can exchange order.
+Each pair swaps once, so after relabelling the initial order, all
+possible simultaneous line orders occur among adjacent-swap sequences
+from the initial permutation to its reversal. We enumerate these
+sequences and compare the distinct local orders with those obtained
+from explicit rational lines. A perturbation makes simultaneous
+unrelated crossing events distinct without changing any local order.
+The rational witness test uses exact fractions.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Four lines & Five lines\\
+\midrule
+Adjacent-swap sweeps at fixed initial order & 16 & 768 \\
+Distinct simultaneous line orders & 8 & 62 \\
+Simultaneous line orders with rational witnesses & 8 & 62 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Allowing all label permutations, 147 of the \(3^5=243\) paired splits
+on \(K_5\) have rational witnesses. The remaining 96 have no layout.
+For the complementary-pentagon obstruction the checker also finds
+exact witnesses after deleting any one of its five split constraints
+or any one of its ten contact edges, restricting the split at the
+affected vertices. With up to four vertices all degree-three split
+assignments are feasible, also following from the subcubic theorem.
+
+Lean 4 checks the bound of four common supports for finite families
+when the two sets are strictly separated in the horizontal coordinate.
+The passage from the labelled segments to the two convex polygons,
+the layout reduction, and the subcubic theorem are written proofs.
+
+\paragraph{AI use.} GPT-6.2 assisted with deriving and checking the
+proofs, exact enumeration, Lean formalization, and writing.
+
+\begin{thebibliography}{1}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+Representing hypergraphs by point-line incidences.
+\emph{Discrete Mathematics \& Theoretical Computer Science},
+28(3), 2026. \href{https://doi.org/10.46298/dmtcs.15876}{doi:10.46298/dmtcs.15876}.
+\end{thebibliography}
+\end{document}

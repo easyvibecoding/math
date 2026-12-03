@@ -54,6 +54,8 @@ import GramGap
 import PerlesOrthogonality
 import PriorityCapacity
 import PlanarElimination
+import StrictSegmentDegree
+import CommonSupports
 import DegreeFourPSD
 import VerificationBounds
 import RankTwoTheta
@@ -100,6 +102,7 @@ elab "#audit_research" : command => do
     `PerlesOrthogonality,
     `PriorityCapacity,
     `PlanarElimination,
+    `StrictSegmentDegree, `CommonSupports,
     `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `WidthTwoReLU, `CollisionFloor, `SyntheticAxis,
     `GroundedResidual,
     `CoupledAttention, `AttentionMinimum,

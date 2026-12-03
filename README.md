@@ -14,6 +14,8 @@ A workspace for ongoing mathematics research. Each topic has a directory with a 
 
 | Topic | Results and verification |
 |---|---|
+| [Strict segment representability at degree eight](research/strict-segment-degree-eight/README.md) | A chain of auxiliary point pairs gives real-existential completeness for three-uniform hypergraphs of maximum degree eight. [Paper](research/strict-segment-degree-eight/paper.pdf) |
+| [Line orders for rank-four segment representability](research/rank-four-segment-orders/README.md) | An exact reduction to marked line orders gives realizability at residual degree three and a degree-four obstruction from two pentagons. [Paper](research/rank-four-segment-orders/paper.pdf) |
 | [Planar obstructions to three-dimensional orthogonal realization](research/orthogonal-cycle-obstructions/README.md) | Degree-four graphs give arbitrarily large minimal obstructions over the reals and complexes. Deleting any inner-cycle edge admits a rational realization. [Paper](research/orthogonal-cycle-obstructions/paper.pdf) · [Lean 4](research/orthogonal-cycle-obstructions/OrthogonalCycleObstructions.lean) |
 | [Quantitative stability of planar orthogonality obstructions](research/orthogonal-cycle-stability/README.md) | The least residual has cubic order at each even cycle length and linear order at each odd length. Lean checks the real cubic bounds with noise on all edges. [Paper](research/orthogonal-cycle-stability/paper.pdf) |
 | [A replayable Tiny BERT margin certificate](research/tiny-bert-certificates/README.md) | Two fixed inputs to a trained classifier have rigorous local margins along one shared embedding direction. |

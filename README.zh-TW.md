@@ -14,6 +14,8 @@
 
 | 題目 | 成果與驗證 |
 |---|---|
+| [最大度數八的嚴格線段表示](research/strict-segment-degree-eight/README.zh-TW.md) | 以輔助點對強迫共線，證明三均勻、最大度數八的超圖仍具有完整的實數存在理論複雜度。 [論文](research/strict-segment-degree-eight/paper.pdf) |
+| [秩四線段表示的交點順序](research/rank-four-segment-orders/README.zh-TW.md) | 化約後最大度數三一定可實現，度數四已有互補五環的障礙。 [論文](research/rank-four-segment-orders/paper.pdf) |
 | [三維正交實現的平面障礙](research/orthogonal-cycle-obstructions/README.zh-TW.md) | 在最大度數至多四的平面圖上，實數與複數三維正交實現都有任意大的極小障礙。刪掉內圈任一邊即可用有理射線實現。[論文](research/orthogonal-cycle-obstructions/paper.pdf) · [Lean 4](research/orthogonal-cycle-obstructions/OrthogonalCycleObstructions.lean) |
 | [平面正交障礙的誤差下界](research/orthogonal-cycle-stability/README.zh-TW.md) | 固定射線分離度後，偶環的最小誤差是三次方量級，奇環是線性量級。Lean 核驗所有邊可擾動時的實三維三次方界。[論文](research/orthogonal-cycle-stability/paper.pdf) |
 | [Tiny BERT 的可重播分類證書](research/tiny-bert-certificates/README.zh-TW.md) | 固定兩個模型輸入和一條共享嵌入擾動方向，精確重算分類分數差。 |
