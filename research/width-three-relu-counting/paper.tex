@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Chia Chuan Hsu},
+  pdftitle={Counting Zeros of Width-Three ReLU Networks with Four Allowed Coefficients}]{hyperref}
+\setlength{\parskip}{.35em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\shP}{\#\mathrm P}
+\title{Counting Zeros of Width-Three ReLU Networks\\with Four Allowed Coefficients}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For feedforward ReLU networks of hidden width three on the whole
+interval \([0,1]\), counting isolated zeros is \(\shP\)-complete, even
+when every weight and bias lies in \(\{-1,0,1,2\}\). The reduction is
+parsimonious and produces only isolated zeros. It uses a folding map
+whose two inverse branches preserve a common interval, giving
+exactly one input per accepted Boolean word. In the same coefficient
+alphabet, deciding whether the minimum is \(0\) or the network is
+identically \(1\) is \(\NP\)-complete as a promise problem.
+The exact measure of the sublevel set at threshold \(1/2\) also
+determines the original count.
+\end{abstract}
+
+\section{Model and prior results}
+
+The input is one real scalar in \([0,1]\). Each explicitly listed hidden
+layer applies an affine map and then a coordinatewise ReLU. The hidden
+width is at most three. The scalar readout is affine and there are no
+skip connections. The alphabet restriction applies to every coefficient,
+including biases and the readout. A zero is isolated relative to \([0,1]\)
+if some neighbourhood in that interval contains no other zero.
+
+Bournez, Cohen, Cohen, and Wurm prove \(\shP\)-completeness for counting
+zeros on their discrete quadradic inputs and ask about lifting counting
+to real inputs \cite[Definition~4.13, Theorem~4.14 and Section~6]{bournez}.
+The AFTD OP-75 construction already gives an explicit width-three
+decision reduction from Subset Sum on the full interval \cite{aftd}.
+Its displayed depth and coefficient sizes, together with the usual
+activation-pattern verification, give ordinary \(\NP\)-completeness
+in the explicit binary rational model. Its decoding map can map two
+different starting inputs to the same accepted word. For example, with
+two weights equal to \(1\) and target \(2\), the inputs \(9/16\) and
+\(15/16\) both select both weights. Small-alphabet hardness was studied
+by Sälzer and Lange for a network reachability model with more general
+input dimensions and specifications \cite{salzer}. The continuous
+width-two decision algorithm \cite{widthtwo} sets the adjacent tractable
+width for this single-input model.
+
+\section{Two inverse branches}
+
+Put \(I=[1/3,2/3]\), let \(\rho(u)=\max(0,u)\), and let
+\(\clip(u)=\min(1,\rho(u))\). Use
+\[
+ F(x)=\min(1,|4x-2|),\qquad E(x)=\clip(16x-7).
+\]
+For every \(y\in I\), the equation \(F(x)=y\) has precisely the two
+solutions
+\[
+ x_0=(2-y)/4\in[1/3,5/12],\qquad
+ x_1=(2+y)/4\in[7/12,2/3].
+\]
+Indeed \(y<1\), so the equality is equivalent to \(|4x-2|=y\).
+Both solutions lie in \(I\), and \(E(x_b)=b\) for \(b=0,1\).
+Figure~\ref{fig:folding} shows the two preimage bands and the strict
+separation from the selector's transition.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=2.5cm]
+  \fill[gray!14] (0,{1/3}) rectangle (1,{2/3});
+  \fill[blue!12] ({1/3},0) rectangle ({5/12},1);
+  \fill[blue!12] ({7/12},0) rectangle ({2/3},1);
+  \draw[->] (0,0) -- (1.045,0) node[right] {\(x\)};
+  \draw[->] (0,0) -- (0,1.14);
+  \foreach \t/\label in {0/0,{1/3}/{1/3},{1/2}/{1/2},{2/3}/{2/3},1/1}
+    \draw (\t,0.02) -- (\t,-0.02) node[below] {\(\label\)};
+  \draw (0.01,1) -- (-0.01,1) node[left] {\(1\)};
+  \draw[thick,blue!65!black] (0,1) -- (0.25,1) -- (0.5,0) -- (0.75,1) -- (1,1);
+  \draw[thick,orange!80!black,dashed] (0,0) -- ({7/16},0) -- (0.5,1) -- (1,1);
+  \node[blue!65!black,fill=white,inner sep=2pt] at (0.16,0.82) {\(F\)};
+  \node[orange!80!black,fill=white,inner sep=2pt] at (0.90,0.82) {\(E\)};
+\end{tikzpicture}
+\caption{The fold \(F\) and the selector \(E\). The horizontal band is the
+terminal interval \(I\). The two vertical bands are its preimages.}
+\label{fig:folding}
+\end{figure}
+
+Given an indexed nonnegative integer Subset Sum instance
+\(a_1,\ldots,a_n,t\), start with \(x_0=x\) and \(p_0=0\), and set
+\[
+ x_i=F(x_{i-1}),\qquad p_i=p_{i-1}+a_iE(x_{i-1}).
+\]
+Read out the scalar
+\[
+ N(x)=\clip\bigl(4|2x_n-1|+|p_n-t|\bigr).
+\]
+It is zero exactly when \(x_n=1/2\) and \(p_n=t\). Starting back from
+\(1/2\), at each step there are exactly two predecessor states, in
+\(I\), with the appropriate distinct selector values. Every word
+\(b_1\cdots b_n\) therefore gives a legal input in \(I\), uniquely
+determined by successive backward choices. Distinct words have
+distinct inputs since the forward iterate reads their words
+deterministically. At those inputs \(p_n=\sum_{i=1}^n a_i b_i\).
+This gives the bijection between zeros and index subsets attaining
+\(t\), including repeated or zero-valued weights. It also gives
+one zero for the empty list with target zero.
+
+If there is no solution and \(x_n\in I\), the same backwards property
+forces all selectors to be binary and hence \(|p_n-t|\ge1\).
+If \(x_n\notin I\) then \(4|2x_n-1|>4/3\).
+Thus an unsatisfiable instance yields \(N\equiv1\) everywhere on the
+interval.
+
+\section{Fixed-coefficient compilation}
+
+The state follows the three nonnegative coordinates \((x,p,z)\), where
+\(z\) is a scratch register. The initial hidden layer reads \((x,0,0)\).
+All assignments on a line are parallel and apply coordinatewise
+\(\rho\) to the displayed affine commands. Omitted coordinates are
+copied. The following commands implement one update.
+
+\begin{enumerate}
+\item With \(x,p\) held, use \(z\gets2x\), double \(z\) three more
+  times, apply \(z\gets z-1\) seven times, then apply
+  \(z\gets1-z\) twice. The identity
+  \(\rho(1-\rho(1-v))=\clip(v)\) makes \(z=E(x)\).
+\item For the binary digits \(b\) of \(a_i\), in least-significant-first
+  order, apply \((p,z)\gets(p+bz,2z)\). This adds \(a_iE(x)\) to \(p\).
+\item With \(p\) held, apply \(x\gets2x\) twice. Write \(q=4x_{\mathrm{old}}\)
+  for the resulting value. Apply consecutively
+  \[
+  \begin{array}{rl}
+  (x,z)&\gets(q-1,1-q),\\
+  (x,z)&\gets(x-z-1,z-x+1),\\
+  (x,z)&\gets(1-x-z,0),\\
+  x&\gets1-x .
+  \end{array}
+  \]
+  After the first command \(x-z=q-1\). After the second,
+  \(x+z=|q-2|\). The last two produce \(F(x_{\mathrm{old}})\) and
+  leave the scratch register zero.
+\end{enumerate}
+
+At the end, the binary digits \(b\) of \(t\), most-significant first,
+are used in \(z\gets2z+b\). Then \((p,z)\gets(p-z,z-p)\) followed
+by \((x,p,z)\gets(2x,p+z,0)\) stores \(|p_n-t|\) in \(p\).
+Apply \((x,z)\gets(x-1,1-x)\) and double \(x,z\) twice.
+The last hidden layer puts \(\rho(1-x-p-z)\) in the first coordinate,
+and the affine readout is \(1\) minus that coordinate. These operations
+realize \(N\) above. Every entry of every affine command is in
+\(\{-1,0,1,2\}\).
+There are \(7+19n+\sum_i\operatorname{bits}(a_i)+\operatorname{bits}(t)\)
+hidden layers, where \(\operatorname{bits}(0)=0\).
+The ordered array of all rows can be written in polynomial time from
+the binary integers.
+
+\section{Complexity classification}
+
+\begin{theorem}
+Counting isolated zeros in \([0,1]\) of the stated networks is
+\(\shP\)-complete under parsimonious reductions. Hardness holds on
+networks whose zero set is finite. Deciding zero existence is
+\(\NP\)-complete, including the promise that a negative input network
+is identically \(1\) and a positive one has minimum \(0\).
+\end{theorem}
+
+\begin{proof}
+For counting hardness, the familiar reduction from 3-SAT to nonnegative
+binary Subset Sum can preserve counts. In decimal columns enforce one
+of the two complementary items per variable by a column target of
+\(1\). In each clause column the chosen items contribute the number
+\(s\) of satisfied literal occurrences. Add two slack items of
+clause-column values \(1\) and \(2\), and impose the clause target \(4\).
+For each \(s=1,2,3\) the slack choice attaining \(4-s\) is unique, while
+\(s=0\) cannot attain it. No column carries, even with arbitrary choices
+of items. The digits have polynomial binary encoding length. Thus
+\(\shP\)-complete \(\#3\)-SAT \cite{countsat} reduces parsimoniously to
+the indexed Subset Sum problem. The map above preserves every solution.
+Its zero set is finite, with each point isolated. Subset Sum decision
+hardness and the constant negative output give the decision lower bound.
+
+For the decision upper bound, guess an activation pattern. The affine
+coefficients for a fixed pattern are obtained by multiplying and adding
+integers of \(O(L)\) bits where \(L\) is the depth. Indeed a row uses at
+most three coefficients of absolute value at most \(2\), and every
+affine-coefficient maximum \(M\ge1\) increases to at most \(8M\)
+per layer. The pattern defines a closed interval by nonstrict linear
+inequalities, which agree at zero preactivation on either mask choice.
+Intersect it with the equation that the final affine expression
+vanishes and test feasibility.
+
+For the counting upper bound, an isolated root in the interior is a
+zero of at least one nonconstant affine piece with integer coefficients
+bounded as above. Thus it has a unique reduced rational representation
+with \(O(L)\) bits. The endpoints already have such a representation.
+A nondeterministic machine guesses two fixed-length binary blocks for
+its numerator and positive denominator, checks reduction by the greatest
+common divisor, and verifies exact network value zero. Isolation is
+verified on the feasible sides of the root. Using \(h>0\), propagate each
+preactivation's value at the root and its slope as a function of \(h\).
+When that value is positive the pair passes through ReLU unchanged.
+When it is negative the output pair vanishes. At value zero the new
+slope is the positive part of the incoming one. Inductively these
+pairs describe the network exactly for all sufficiently small \(h>0\).
+An isolated root has nonzero output slope on each side available
+inside \([0,1]\). This takes polynomial-time rational arithmetic with
+one accepting path per isolated root.
+\end{proof}
+
+This counting statement defines a total function even for a network
+with a zero interval. The reduction itself yields only finite zero
+sets, so it also gives hardness under that promise.
+
+\section{Measuring continuous sublevel sets}
+
+For \(0\le c<1\), the condition \(N(x)\le c\) implies \(x_n\in I\),
+so the selected sum is an integer. The target discrepancy must be zero
+and the terminal point must lie in
+\[
+ J_c=[1/2-c/8,\,1/2+c/8].
+\]
+Conversely, every inverse word having the target sum maps every
+point of \(J_c\) to the sublevel set. Different words give disjoint
+intervals since a forward orbit has a unique word. Each inverse map
+has absolute slope \(1/4\). Thus for \(S\) target subsets,
+\[
+\lambda\{x\in[0,1]:N(x)\le c\}
+  = \frac{c}{4\cdot 4^n}\,S .
+\]
+In particular the exact uniform sublevel probability at \(c=1/2\)
+determines the subset count by multiplication by \(8\cdot4^n\).
+The reduction also gives PP-hardness of comparing this probability
+to an input rational threshold, by composing with the count-preserving
+3-CNF reduction and comparing with the desired count scaled by
+\(1/(8\cdot4^n)\). The zero set itself has Lebesgue measure zero.
+This probability comparison has an input threshold. Majority over
+the original prescribed finite encoding and a uniform threshold of
+one-half probability are separate problems.
+
+\section{Verification}
+
+The companion Lean 4 file checks the layer compilation, coefficient
+alphabet and layer count, the unique-word characterisation, constant
+negative output, and membership and disjointness of sublevel
+intervals. The counting class and measure arguments use the bit-length
+bounds, the parsimonious source reduction and interval lengths above.
+The Python generator and an independent input-partition oracle use
+integer and rational arithmetic. Across 82 tests the oracle recovered
+105 exact roots, checked all 82 half-sublevel measures, and verified
+that all 29 negative instances were identically \(1\). The tests
+include 501-bit weights, zero weights, repeated weights, and an empty
+instance.
+
+\textbf{AI use.} GPT-6.2 Sol was used for mathematical derivation,
+implementation of the certificates, and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{bournez}
+O. Bournez, J. Cohen, L. Cohen, and A. Wurm.
+Fractal Gadgets for Neural Networks: The Complexity of the Narrow Regime.
+\href{https://arxiv.org/abs/2610.06092v1}{arXiv:2610.06092v1}, 2026.
+\bibitem{aftd}
+AFTD project. Verification of Width-3 ReLU Networks on the Unit Interval
+Decides Nonnegative Integer Subset Sum.
+\href{https://rainwangphy.github.io/aftd-platform/blog/2026-11-16-op-75/}{OP-75},
+2026.
+\bibitem{salzer}
+M. Sälzer and M. Lange. Reachability in Simple Neural Networks.
+\href{https://arxiv.org/abs/2203.07941}{arXiv:2203.07941}, 2022.
+\bibitem{widthtwo}
+C. C. Hsu. An Input-Domain Separation for Width-Two ReLU Verification.
+\href{https://doi.org/10.5281/zenodo.24747196}{Zenodo 24747196, v2}, 2026.
+\bibitem{countsat}
+N. Creignou and M. Hermann. Complexity of Generalized Satisfiability
+Counting Problems.
+\href{https://www.lix.polytechnique.fr/~hermann/publications/sat-abs.html}{Information and
+Computation 125(1), 1--12}, 1996.
+\end{thebibliography}
+\end{document}

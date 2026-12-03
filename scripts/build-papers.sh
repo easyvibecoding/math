@@ -70,6 +70,7 @@ compile_paper "$repo/research/qutrit-satisfiability" paper.tex qutrit-satisfiabi
 compile_paper "$repo/research/real-ks-basis-bound" paper.tex real-ks-basis-bound
 compile_paper "$repo/research/orthogonal-cycle-obstructions" paper.tex orthogonal-cycle-obstructions
 compile_paper "$repo/research/orthogonal-cycle-stability" paper.tex orthogonal-cycle-stability
+compile_paper "$repo/research/width-three-relu-counting" paper.tex width-three-relu-counting
 compile_paper "$repo/research/rank-two-gram-approximation" paper.tex rank-two-gram-approximation
 compile_paper "$repo/research/perles-orthogonality" paper.tex perles-orthogonality
 compile_paper "$repo/research/real-ks-ten-bases" paper.tex real-ks-ten-bases

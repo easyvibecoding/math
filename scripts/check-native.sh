@@ -23,6 +23,7 @@ python3 -B research/orthogonal-cycle-obstructions/verify.py > "$build/orthogonal
 diff -u research/orthogonal-cycle-obstructions/verification.json "$build/orthogonal-cycle-obstructions.json"
 python3 -B research/orthogonal-cycle-stability/verify.py > "$build/orthogonal-cycle-stability.json"
 diff -u research/orthogonal-cycle-stability/verification.json "$build/orthogonal-cycle-stability.json"
+python3 -B research/width-three-relu-counting/fixed_alphabet.py | diff -u research/width-three-relu-counting/verification.json -
 python3 -B research/rank-two-gram-approximation/gram_sp.py --self-test | diff -u research/rank-two-gram-approximation/verification.json -
 python3 -B research/rank-two-gram-approximation/gap_replay.py | diff -u research/rank-two-gram-approximation/gap-verification.json -
 python3 -B research/perles-orthogonality/verify.py | diff -u research/perles-orthogonality/verification.json -

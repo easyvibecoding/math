@@ -1,0 +1,13 @@
+{
+  "instances": 82,
+  "yes": 53,
+  "no_constant_one": 29,
+  "total_exact_roots": 105,
+  "exact_half_sublevel_measures": 82,
+  "two_identical_items_roots": [
+    "11/32",
+    "19/32"
+  ],
+  "binary_stress_bits": 501,
+  "random_seed": 20261203
+}
