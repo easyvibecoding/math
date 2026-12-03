@@ -1,0 +1,77 @@
+{
+  "colors": 3,
+  "conflicts": 28,
+  "assignments": 6561,
+  "assignments_by_hit_count": {
+    "1": 770,
+    "2": 1736,
+    "3": 1752,
+    "4": 1278,
+    "5": 589,
+    "6": 291,
+    "7": 80,
+    "8": 42,
+    "9": 17,
+    "10": 5,
+    "12": 1
+  },
+  "sole_hit_counts_in_table_order": [
+    9,
+    33,
+    17,
+    9,
+    99,
+    17,
+    9,
+    33,
+    9,
+    105,
+    9,
+    9,
+    33,
+    9,
+    33,
+    33,
+    9,
+    27,
+    9,
+    17,
+    99,
+    33,
+    9,
+    9,
+    33,
+    17,
+    9,
+    33
+  ],
+  "adaptable_lists": [
+    "ABC",
+    "ADE",
+    "ADB",
+    "BAF",
+    "ADE",
+    "CAB",
+    "BAF",
+    "BDA"
+  ],
+  "adaptable_edge_labels_in_table_order": "AABACBBDAEAADBDABBABFAAADBBA",
+  "four_cycle_in_ray_interpretation": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      0
+    ]
+  ]
+}

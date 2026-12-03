@@ -57,6 +57,7 @@ import PriorityCapacity
 import PlanarElimination
 import StrictSegmentDegree
 import CommonSupports
+import K8Conflict
 import DegreeFourPSD
 import VerificationBounds
 import RankTwoTheta
@@ -104,7 +105,7 @@ elab "#audit_research" : command => do
     `ForcedExtra,
     `PriorityCapacity,
     `PlanarElimination,
-    `StrictSegmentDegree, `CommonSupports,
+    `StrictSegmentDegree, `CommonSupports, `K8Conflict,
     `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `WidthTwoReLU, `CollisionFloor, `SyntheticAxis,
     `GroundedResidual,
     `CoupledAttention, `AttentionMinimum,

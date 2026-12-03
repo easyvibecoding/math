@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdftitle={Single-Conflict Colouring and Adaptable Choosability of K6, K7, and K8},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\scname}{\chi_{\nleftrightarrow}}
+\title{Single-Conflict Colouring and Adaptable Choosability of \(K_6\), \(K_7\), and \(K_8\)}
+\author{Chia Chuan Hsu}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that the single-conflict chromatic numbers and adaptable choosability
+numbers of the complete graphs \(K_6,K_7,K_8\) are both \(3,3,4\),
+respectively. The six-vertex upper bound
+follows from a greedy argument for mixed list sizes. The seven-vertex
+case reduces to two formulas with checked LRAT refutations. An explicit
+three-colour conflict assignment on eight vertices blocks all 6,561
+choices in both models. This proves two cases of the expectations stated
+by Casselgren and Eriksson and refutes their eight-vertex cases.
+\end{abstract}
+
+\section{Single conflicts and small lists}
+In a single-conflict instance, each vertex has a list of values. Each
+edge forbids one pair of local values, one from each endpoint. A choice
+selects one value per vertex and avoids all forbidden pairs. The
+single-conflict chromatic number is the least equal list size for which
+every conflict assignment admits a choice~\cite{dvorak}. We also use
+instances with unequal list sizes and with some pairs having no
+constraint. Renaming values independently within each list preserves
+the problem. Casselgren and Eriksson tabulate the complete graphs
+through five vertices and state that they expect \(\scname(K_n)=3\)
+for \(n=6,7,8\)~\cite[Section~3]{casselgren}.
+
+\begin{theorem}\label{thm:main}
+Both invariants take the values \(3,3,4\) on \(K_6,K_7,K_8\), respectively.
+\end{theorem}
+
+Fixing a value at one vertex removes at most one value per other list.
+Say that the fixed value activates a pair constraint when it equals
+that constraint's value at the fixed vertex. Only an activated
+constraint removes a value.
+
+\begin{lemma}\label{lem:six}
+Every instance with six lists of sizes at least \((2,3,3,3,3,3)\)
+admits a choice.
+\end{lemma}
+\begin{proof}
+Two lists of sizes at least \((1,2)\) always work. So do three lists of
+sizes \((1,2,3)\), by fixing the singleton. Three lists of sizes at least
+\((2,2,2)\) also work: in the first list, a value activates at most one
+of the two constraints.
+
+Four lists of sizes \((1,3,3,3)\) work after fixing the singleton. Four
+lists of sizes \((2,2,2,3)\) work by choosing a value of a binary list
+that activates at most one of its three constraints. The remaining
+sizes are at least \((1,2,3)\) or \((2,2,2)\).
+
+Consider five lists of sizes \((2,2,3,3,3)\). If the first binary list
+has a value activating at most one constraint, use it and apply one
+of the two four-list cases. Otherwise both values activate exactly two
+of its four constraints. Choose the value that leaves the other binary
+list untouched. The remaining sizes are \((2,2,2,3)\).
+
+Finally, in the six-list instance, a value at the first vertex activates
+at most two of five constraints. The five-list case applies. Lists
+above the stated sizes may first be reduced to those sizes.
+\end{proof}
+
+\section{The seven-vertex upper bound}
+Suppose there is a three-colour conflict assignment on seven vertices
+with no valid choice. Each value at every vertex must activate at least
+two constraints. Otherwise fixing such a value would leave a
+six-list instance covered by Lemma~\ref{lem:six}. Each vertex has
+exactly six constraints, so its three values activate two each.
+
+Fix a value at any vertex. Exactly two surviving vertices lose a value,
+leaving sizes \((2,2,3,3,3,3)\). Each lost value occurred in two constraints
+before fixing the chosen vertex. One involved that vertex, and the other
+involves a surviving vertex. The latter constraint is now absent. Thus
+at least one constraint incident to a binary list has disappeared.
+
+After renaming the binary vertices 0 and 1, the designated absent pair
+is either \((0,1)\) or \((0,2)\). Fill all other vacant pairs with any
+single conflict. This preserves the absence of a valid choice. Associate
+a Boolean variable to each allowed location for a conflict in the
+filled pairs, and impose exactly one per pair. Each of the 324 tuples
+of local values yields a clause that at least one of its pairs is a
+conflict. This means every tuple is blocked. At each filled neighbour
+of vertex 0, rename values so that the endpoint of the conflict with
+0 is its value 0. The renamings are independent and yield unit clauses.
+Both CNFs are unsatisfiable. Table~\ref{tab:lrat} gives the replay counts.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Absent pair & Variables & Clauses & Checked LRAT actions \\
+\midrule
+Two binary lists & 102 & 690 & 37,563 \\
+A binary and a ternary list & 100 & 679 & 42,958 \\
+\bottomrule
+\end{tabular}
+\caption{The two residual formulas for the seven-vertex upper bound.}
+\label{tab:lrat}
+\end{table}
+
+For a lower bound of three, put binary values at four vertices. At pairs
+\(01,02,03,12,13,23\), forbid respectively
+\[
+(0,0),\quad (0,0),\quad (1,0),\quad (1,1),\quad (0,1),\quad (0,1).
+\]
+If vertex 0 gets 0, then vertices
+1 and 2 both get 1. If vertex 0 gets 1, then vertex 3 gets 1 and forces
+vertices 1 and 2 to get 1. Both cases violate the pair \(12\).
+This four-vertex obstruction extends to larger complete graphs by
+adding arbitrary conflicts. It completes the equalities for \(K_6,K_7\).
+
+\section{The eight-vertex obstruction}
+In Table~\ref{tab:witness}, entry \(ab\) in row \(i\) and column \(j\)
+forbids \((a,b)\) at vertices \(i,j\). Its exact check visits all
+6,561 ternary assignments and finds a forbidden pair in each.
+In the other direction, with four colours we can fix any value at one
+vertex. Each of the seven remaining lists keeps at least three values,
+so the seven-vertex result applies. This proves the single-conflict
+values in Theorem~\ref{thm:main}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c*{7}{r}}
+\toprule
+\(i\backslash j\) & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule
+0 & 00 & 00 & 10 & 00 & 20 & 10 & 10 \\
+1 & & 11 & 01 & 22 & 01 & 01 & 11 \\
+2 & & & 20 & 11 & 01 & 20 & 20 \\
+3 & & & & 10 & 02 & 22 & 12 \\
+4 & & & & & 01 & 01 & 11 \\
+5 & & & & & & 20 & 20 \\
+6 & & & & & & & 12 \\
+\bottomrule
+\end{tabular}
+\caption{A three-colour conflict assignment on \(K_8\).}
+\label{tab:witness}
+\end{table}
+
+\section{Adaptable choosability}
+In the adaptable list model, each edge is assigned one colour and
+forbids both endpoints choosing that colour. As this induces at most one
+forbidden pair of local values per edge, the single-conflict upper bounds
+apply. For the lower bounds, give the four-vertex binary obstruction the
+ordered lists \((A,B),(A,C),(A,C),(B,A)\). The forbidden values at both
+ends of every edge now have the same global colour. Assign the edge that
+colour. The same construction works for Table~\ref{tab:witness} with
+ordered lists
+\[
+ABC,\quad ADE,\quad ADB,\quad BAF,\quad ADE,\quad CAB,\quad BAF,\quad BDA.
+\]
+Every list has distinct entries and each entry of the conflict table
+selects the same global colour at both endpoints. Hence these adaptable
+list assignments have exactly the specified conflicts. This completes
+Theorem~\ref{thm:main}. The separation-choosability value of \(K_8\) is
+three~\cite[Section~3]{casselgren}, whereas these two values are four.
+
+\paragraph{Verification.}
+The accompanying Python generator reconstructs both formulas in
+Table~\ref{tab:lrat}. The existing Lean Std checker accepts their stored
+LRAT refutations. The correspondence between the formulas and the
+mixed lists is the argument above. The eight-vertex array is checked
+by a standalone Lean enumeration and a separate Python replay. The Lean
+check also establishes the global-colour interpretation of the table.
+
+\paragraph{Relation to real Kochen--Specker sets.}
+Two disjoint orthogonal bases in real three-space can have at most one
+cross orthogonality. Two sharing an endpoint identify that endpoint with
+a ray of the other basis. Two with distinct endpoints form a four-cycle
+together with two internal edges, violating distinctness of the rays.
+The restriction to disjoint bases is therefore a single-conflict
+instance. The eight-vertex counterexample requires a four-cycle of
+conflicts on the options \((0,0),(1,0),(3,1),(4,0)\), with each option
+written as the vertex and its local colour. Distinct real rays with
+prescribed orthogonalities cannot contain this cycle. This illustrates
+the value of geometric restrictions for proving a bound at ten disjoint bases.
+
+\paragraph{AI assistance.} OpenAI Codex assisted with proving the mixed-list
+reduction, finding and checking the finite certificates, and preparing the manuscript.
+
+\begin{thebibliography}{2}
+\bibitem{dvorak} Z. Dvo\v{r}\'ak, L. Esperet, R. J. Kang, and K. Ozeki.
+Single-conflict colouring. \emph{Journal of Graph Theory} 97 (2021), 148--160.
+\href{https://doi.org/10.1002/jgt.22646}{doi:10.1002/jgt.22646}.
+\bibitem{casselgren} C. J. Casselgren and K. Eriksson.
+Single conflict coloring, adaptable choosability and separation choosability.
+\href{https://arxiv.org/abs/2509.13913}{arXiv:2509.13913}, 2025.
+\end{thebibliography}
+\end{document}

@@ -14,6 +14,7 @@
 
 | 題目 | 成果與驗證 |
 |---|---|
+| [完全圖的單一衝突著色與適應列表著色](research/single-conflict-complete-graphs/README.zh-TW.md) | 兩種著色數在 $K_6,K_7,K_8$ 上依序是 3、3、4。$K_8$ 的明確反例通過兩種語義的 Lean 驗證。 [論文](research/single-conflict-complete-graphs/paper.pdf) |
 | [最大度數八的嚴格線段表示](research/strict-segment-degree-eight/README.zh-TW.md) | 以輔助點對強迫共線，證明三均勻、最大度數八的超圖仍具有完整的實數存在理論複雜度。 [論文](research/strict-segment-degree-eight/paper.pdf) |
 | [秩四線段表示的交點順序](research/rank-four-segment-orders/README.zh-TW.md) | 化約後最大度數三一定可實現，度數四已有互補五環的障礙。 [論文](research/rank-four-segment-orders/paper.pdf) |
 | [三維正交實現的平面障礙](research/orthogonal-cycle-obstructions/README.zh-TW.md) | 在最大度數至多四的平面圖上，實數與複數三維正交實現都有任意大的極小障礙。刪掉內圈任一邊即可用有理射線實現。[論文](research/orthogonal-cycle-obstructions/paper.pdf) · [Lean 4](research/orthogonal-cycle-obstructions/OrthogonalCycleObstructions.lean) |

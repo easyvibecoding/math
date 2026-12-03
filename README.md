@@ -14,6 +14,7 @@ A workspace for ongoing mathematics research. Each topic has a directory with a 
 
 | Topic | Results and verification |
 |---|---|
+| [Single-conflict and adaptable colouring of complete graphs](research/single-conflict-complete-graphs/README.md) | Both invariants are 3, 3, and 4 on $K_6,K_7,K_8$. An explicit $K_8$ counterexample has two solver-independent Lean checks. [Paper](research/single-conflict-complete-graphs/paper.pdf) |
 | [Strict segment representability at degree eight](research/strict-segment-degree-eight/README.md) | A chain of auxiliary point pairs gives real-existential completeness for three-uniform hypergraphs of maximum degree eight. [Paper](research/strict-segment-degree-eight/paper.pdf) |
 | [Line orders for rank-four segment representability](research/rank-four-segment-orders/README.md) | An exact reduction to marked line orders gives realizability at residual degree three and a degree-four obstruction from two pentagons. [Paper](research/rank-four-segment-orders/paper.pdf) |
 | [Planar obstructions to three-dimensional orthogonal realization](research/orthogonal-cycle-obstructions/README.md) | Degree-four graphs give arbitrarily large minimal obstructions over the reals and complexes. Deleting any inner-cycle edge admits a rational realization. [Paper](research/orthogonal-cycle-obstructions/paper.pdf) · [Lean 4](research/orthogonal-cycle-obstructions/OrthogonalCycleObstructions.lean) |
