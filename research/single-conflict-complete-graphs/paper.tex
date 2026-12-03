@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
 \usepackage[margin=25mm]{geometry}
-\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage[hidelinks,pdftitle={Single-Conflict Colouring and Adaptable Choosability of K6, K7, and K8},
   pdfauthor={Chia Chuan Hsu}]{hyperref}
 \newtheorem{theorem}{Theorem}
