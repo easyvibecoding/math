@@ -1,0 +1,38 @@
+{
+  "affine_product_controls": 125,
+  "exploratory_float32_probes": {
+    "negative": {
+      "base_float32_logits": [
+        1.1350570917129517,
+        -1.4471322298049927
+      ],
+      "input_ids": [
+        101,
+        1045,
+        6283,
+        2009,
+        1012,
+        102
+      ],
+      "max_probe_logit_difference": 7.414817810058594e-05
+    },
+    "positive": {
+      "base_float32_logits": [
+        -1.8527183532714844,
+        2.0497710704803467
+      ],
+      "input_ids": [
+        101,
+        6581,
+        3185,
+        1012,
+        102
+      ],
+      "max_probe_logit_difference": 3.421306610107422e-05
+    }
+  },
+  "interval_controls": "passed",
+  "shift_invariance_pairs": 14,
+  "tampered_endpoint": "rejected",
+  "vertex_corner_checks": 8
+}

@@ -1,0 +1,1335 @@
+{
+  "schema": "bedrock-shared-embedding-v1",
+  "model": "Facececersek/bedrock-sentiment-tiny",
+  "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+  "grid_bits": 56,
+  "hashes": {
+    "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+    "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+    "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+    "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+  },
+  "controls": {
+    "positive": {
+      "label": 1,
+      "text": "Excellent movie.",
+      "input_ids": [
+        101,
+        6581,
+        3185,
+        1012,
+        102
+      ]
+    },
+    "negative": {
+      "label": 0,
+      "text": "I hated it.",
+      "input_ids": [
+        101,
+        1045,
+        6283,
+        2009,
+        1012,
+        102
+      ]
+    }
+  },
+  "rows": [
+    {
+      "case": "positive",
+      "radius": "0",
+      "profile": "centered",
+      "method": "box",
+      "result": "positive",
+      "margin": [
+        281145882028376309,
+        281262037587697046
+      ],
+      "logits": [
+        [
+          -133541791908504792,
+          147665839910830487
+        ],
+        [
+          -133462992617282295,
+          147737295179455781
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "0",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "positive",
+      "margin": [
+        281145895940138382,
+        281262023713956217
+      ],
+      "logits": [
+        [
+          -133541782494094915,
+          147665848465873221
+        ],
+        [
+          -133463002052402690,
+          147737286641723772
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "0",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281145882028376309,
+        281262037587697046
+      ],
+      "logits": [
+        [
+          -133541791908504792,
+          147665839910830487
+        ],
+        [
+          -133462992617282295,
+          147737295179455781
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/17179869184",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "margin": [
+        -334268399501266454,
+        335263464792521556
+      ],
+      "logits": [
+        [
+          -193449259360545053,
+          -202130348695031202
+        ],
+        [
+          192951721849247782,
+          202627876474989032
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/17179869184",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "margin": [
+        -334268393253564029,
+        335263464792521477
+      ],
+      "logits": [
+        [
+          -193449259360542773,
+          -202130345719804053
+        ],
+        [
+          192951718576303019,
+          202627876474521747
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/17179869184",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281124701341698373,
+        281283218274374982
+      ],
+      "logits": [
+        [
+          -133556157767330754,
+          147652805542320381
+        ],
+        [
+          -133448626758456333,
+          147750329547965887
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/2147483648",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "margin": [
+        -334268579306274816,
+        335263464792522752
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/2147483648",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "margin": [
+        -334268579306274816,
+        335263464792522752
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/2147483648",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281124698722432152,
+        281283220893641203
+      ],
+      "logits": [
+        [
+          -133556159545168027,
+          147652803931870846
+        ],
+        [
+          -133448624980619060,
+          147750331158415422
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/268435456",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "margin": [
+        -334268579306274816,
+        335263464792522752
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/268435456",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "margin": [
+        -334268579306274816,
+        335263464792522752
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/268435456",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281124657166957986,
+        281283262449115369
+      ],
+      "logits": [
+        [
+          -133556187738382565,
+          147652778367332172
+        ],
+        [
+          -133448596787404522,
+          147750356722954096
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/16777216",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/16777216",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/16777216",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281072235693108047,
+        281335683922965308
+      ],
+      "logits": [
+        [
+          -133591722065401174,
+          147620492083765829
+        ],
+        [
+          -133413062460385913,
+          147782643006520439
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/1048576",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/1048576",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/1048576",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        227157149449475772,
+        335250770166597583
+      ],
+      "logits": [
+        [
+          -168484813306757798,
+          112286977478586139
+        ],
+        [
+          -98519971219029289,
+          183116157611700129
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/524288",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/524288",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/524288",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "unknown",
+      "margin": [
+        -566094389531265306,
+        1128502309147338661
+      ],
+      "logits": [
+        [
+          -673007114706441974,
+          -418773165821755986
+        ],
+        [
+          406002330180654887,
+          714176300912042254
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "0",
+      "profile": "shifted",
+      "method": "box",
+      "result": "positive",
+      "margin": [
+        281145882028376309,
+        281262037587697046
+      ],
+      "logits": [
+        [
+          -133541791908504792,
+          147665839910830487
+        ],
+        [
+          -133462992617282295,
+          147737295179455781
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "0",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "positive",
+      "margin": [
+        281145895940138382,
+        281262023713956217
+      ],
+      "logits": [
+        [
+          -133541782494094915,
+          147665848465873221
+        ],
+        [
+          -133463002052402690,
+          147737286641723772
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "0",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281145882028376309,
+        281262037587697046
+      ],
+      "logits": [
+        [
+          -133541791908504792,
+          147665839910830487
+        ],
+        [
+          -133462992617282295,
+          147737295179455781
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/17179869184",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/17179869184",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/17179869184",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281124701341698373,
+        281283218274374982
+      ],
+      "logits": [
+        [
+          -133556157767330754,
+          147652805542320381
+        ],
+        [
+          -133448626758456333,
+          147750329547965887
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/2147483648",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/2147483648",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/2147483648",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281124698722432152,
+        281283220893641203
+      ],
+      "logits": [
+        [
+          -133556159545168027,
+          147652803931870846
+        ],
+        [
+          -133448624980619060,
+          147750331158415422
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/268435456",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/268435456",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/268435456",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281124657166957986,
+        281283262449115369
+      ],
+      "logits": [
+        [
+          -133556187738382565,
+          147652778367332172
+        ],
+        [
+          -133448596787404522,
+          147750356722954096
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/16777216",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/16777216",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/16777216",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        281072235693108047,
+        281335683922965308
+      ],
+      "logits": [
+        [
+          -133591722065401174,
+          147620492083765829
+        ],
+        [
+          -133413062460385913,
+          147782643006520439
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/1048576",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/1048576",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/1048576",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        227157149449475772,
+        335250770166597583
+      ],
+      "logits": [
+        [
+          -168484813306757798,
+          112286977478586139
+        ],
+        [
+          -98519971219029289,
+          183116157611700129
+        ]
+      ]
+    },
+    {
+      "case": "positive",
+      "radius": "1/524288",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/524288",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "positive",
+      "radius": "1/524288",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "unknown",
+      "margin": [
+        -566094389531265306,
+        1128502309147338661
+      ],
+      "logits": [
+        [
+          -673007114706441974,
+          -418773165821755986
+        ],
+        [
+          406002330180654887,
+          714176300912042254
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "0",
+      "profile": "centered",
+      "method": "box",
+      "result": "positive",
+      "margin": [
+        185777180994757461,
+        186355037112289829
+      ],
+      "logits": [
+        [
+          81605959338583660,
+          -104443522085528433
+        ],
+        [
+          81972827362839486,
+          -104109909320095710
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "0",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "positive",
+      "margin": [
+        185777253121491396,
+        186354965182156323
+      ],
+      "logits": [
+        [
+          81606005099694013,
+          -104443480567852603
+        ],
+        [
+          81972781665488096,
+          -104109950970613006
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "0",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185777180994757461,
+        186355037112289829
+      ],
+      "logits": [
+        [
+          81605959338583660,
+          -104443522085528433
+        ],
+        [
+          81972827362839486,
+          -104109909320095710
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/17179869184",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "margin": [
+        -335263464792522752,
+        334268579306274816
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/17179869184",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "margin": [
+        -335263464792522752,
+        334268579306274816
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/17179869184",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185671249104381829,
+        186460969002665461
+      ],
+      "logits": [
+        [
+          81538709683497474,
+          -104504728250494493
+        ],
+        [
+          82040077017925672,
+          -104048703155129650
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/2147483648",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "margin": [
+        -335263464792522752,
+        334268579306274816
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/2147483648",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "margin": [
+        -335263464792522752,
+        334268579306274816
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/2147483648",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185671228633797252,
+        186460989473250038
+      ],
+      "logits": [
+        [
+          81538696693489477,
+          -104504740086745982
+        ],
+        [
+          82040090007933669,
+          -104048691318878161
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/268435456",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "margin": [
+        -335263464792522752,
+        334268579306274816
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/268435456",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "margin": [
+        -335263464792522752,
+        334268579306274816
+      ],
+      "logits": [
+        [
+          -193449259360583680,
+          -202130433777860608
+        ],
+        [
+          192951816583905280,
+          202627876487430144
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/268435456",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185671067834997252,
+        186461150272050038
+      ],
+      "logits": [
+        [
+          81538594656242848,
+          -104504833062391091
+        ],
+        [
+          82040192045180298,
+          -104048598343233052
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/16777216",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/16777216",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/16777216",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185411575392014297,
+        186720642715032993
+      ],
+      "logits": [
+        [
+          81373871468072777,
+          -104655001582285193
+        ],
+        [
+          82204915233350369,
+          -103898429823338950
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/1048576",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/1048576",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/1048576",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "unknown",
+      "margin": [
+        -129879265303483117,
+        502011483410530407
+      ],
+      "logits": [
+        [
+          -117701104651742482,
+          -307824394073642340
+        ],
+        [
+          281279891353165628,
+          99270962668018197
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/524288",
+      "profile": "centered",
+      "method": "box",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/524288",
+      "profile": "centered",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/524288",
+      "profile": "centered",
+      "method": "taylor",
+      "result": "unknown",
+      "margin": [
+        -13553716687483823208,
+        13925848905590870498
+      ],
+      "logits": [
+        [
+          -8568590223633067885,
+          -9237321275644246590
+        ],
+        [
+          8732169010334491031,
+          9028767844238622447
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "0",
+      "profile": "shifted",
+      "method": "box",
+      "result": "positive",
+      "margin": [
+        185777180994757461,
+        186355037112289829
+      ],
+      "logits": [
+        [
+          81605959338583660,
+          -104443522085528433
+        ],
+        [
+          81972827362839486,
+          -104109909320095710
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "0",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "positive",
+      "margin": [
+        185777253121491396,
+        186354965182156323
+      ],
+      "logits": [
+        [
+          81606005099694013,
+          -104443480567852603
+        ],
+        [
+          81972781665488096,
+          -104109950970613006
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "0",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185777180994757461,
+        186355037112289829
+      ],
+      "logits": [
+        [
+          81605959338583660,
+          -104443522085528433
+        ],
+        [
+          81972827362839486,
+          -104109909320095710
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/17179869184",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/17179869184",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/17179869184",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185671249104381829,
+        186460969002665461
+      ],
+      "logits": [
+        [
+          81538709683497474,
+          -104504728250494493
+        ],
+        [
+          82040077017925672,
+          -104048703155129650
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/2147483648",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/2147483648",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/2147483648",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185671228633797252,
+        186460989473250038
+      ],
+      "logits": [
+        [
+          81538696693489477,
+          -104504740086745982
+        ],
+        [
+          82040090007933669,
+          -104048691318878161
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/268435456",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/268435456",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "exponential range cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/268435456",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185671067834997252,
+        186461150272050038
+      ],
+      "logits": [
+        [
+          81538594656242848,
+          -104504833062391091
+        ],
+        [
+          82040192045180298,
+          -104048598343233052
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/16777216",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/16777216",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/16777216",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "positive",
+      "margin": [
+        185411575392014297,
+        186720642715032993
+      ],
+      "logits": [
+        [
+          81373871468072777,
+          -104655001582285193
+        ],
+        [
+          82204915233350369,
+          -103898429823338950
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/1048576",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/1048576",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/1048576",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "unknown",
+      "margin": [
+        -129879265303483117,
+        502011483410530407
+      ],
+      "logits": [
+        [
+          -117701104651742482,
+          -307824394073642340
+        ],
+        [
+          281279891353165628,
+          99270962668018197
+        ]
+      ]
+    },
+    {
+      "case": "negative",
+      "radius": "1/524288",
+      "profile": "shifted",
+      "method": "box",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/524288",
+      "profile": "shifted",
+      "method": "vertex",
+      "result": "unknown",
+      "reason": "grid magnitude cap"
+    },
+    {
+      "case": "negative",
+      "radius": "1/524288",
+      "profile": "shifted",
+      "method": "taylor",
+      "result": "unknown",
+      "margin": [
+        -13553716687483823208,
+        13925848905590870498
+      ],
+      "logits": [
+        [
+          -8568590223633067885,
+          -9237321275644246590
+        ],
+        [
+          8732169010334491031,
+          9028767844238622447
+        ]
+      ]
+    }
+  ]
+}

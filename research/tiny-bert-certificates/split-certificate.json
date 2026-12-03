@@ -1,0 +1,116 @@
+{
+  "schema": "bedrock-shared-embedding-split-v1",
+  "model": "Facececersek/bedrock-sentiment-tiny",
+  "revision": "16175109a6e476cee0c388d2aac37429ecf964dd",
+  "hashes": {
+    "config.json": "efe76cdd235b28b436a154dad5581e3568729a67799849da47164a0a6e57d905",
+    "model.safetensors": "31ce2b97c97c29e2196e9764e08151268d07e4a5291433985212c279c68a6c98",
+    "tokenizer.json": "8406160b692103eb0af606ffd0d7963678491aa8719a131fd165927e64eb5416",
+    "tokenizer_config.json": "91edbef9aca430ab79f741eb292d9cb44966c8520e1bed218a2fa918934ca5c8"
+  },
+  "grid_bits": 56,
+  "case": "positive",
+  "control": {
+    "label": 1,
+    "text": "Excellent movie.",
+    "input_ids": [
+      101,
+      6581,
+      3185,
+      1012,
+      102
+    ]
+  },
+  "radius": "1/131072",
+  "depth": 3,
+  "rows": [
+    {
+      "endpoints": [
+        "-1/131072",
+        "-3/524288"
+      ],
+      "result": "positive",
+      "margin": [
+        227156289949902564,
+        335251509894470704
+      ]
+    },
+    {
+      "endpoints": [
+        "-3/524288",
+        "-1/262144"
+      ],
+      "result": "positive",
+      "margin": [
+        227155374235886180,
+        335252458153526054
+      ]
+    },
+    {
+      "endpoints": [
+        "-1/262144",
+        "-1/524288"
+      ],
+      "result": "positive",
+      "margin": [
+        227155606683637312,
+        335252259900892922
+      ]
+    },
+    {
+      "endpoints": [
+        "-1/524288",
+        "0"
+      ],
+      "result": "positive",
+      "margin": [
+        227158972668976562,
+        335248932644548034
+      ]
+    },
+    {
+      "endpoints": [
+        "0",
+        "1/524288"
+      ],
+      "result": "positive",
+      "margin": [
+        227157323310649184,
+        335250613423661458
+      ]
+    },
+    {
+      "endpoints": [
+        "1/524288",
+        "1/262144"
+      ],
+      "result": "positive",
+      "margin": [
+        227156479474764596,
+        335251489771195259
+      ]
+    },
+    {
+      "endpoints": [
+        "1/262144",
+        "3/524288"
+      ],
+      "result": "positive",
+      "margin": [
+        227156689682796174,
+        335251313792587906
+      ]
+    },
+    {
+      "endpoints": [
+        "3/524288",
+        "1/131072"
+      ],
+      "result": "positive",
+      "margin": [
+        227158046157198800,
+        335249993212796183
+      ]
+    }
+  ]
+}

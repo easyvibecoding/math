@@ -1,0 +1,285 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.8",
+  "numpy": "2.5.5",
+  "cpus": 8,
+  "load_before": [
+    3.0576171875,
+    4.30029296875,
+    3.57373046875
+  ],
+  "load_after": [
+    3.1650390625,
+    4.24658203125,
+    3.57177734375
+  ],
+  "order": [
+    [
+      "box",
+      "vertex",
+      "taylor"
+    ],
+    [
+      "vertex",
+      "taylor",
+      "box"
+    ],
+    [
+      "taylor",
+      "box",
+      "vertex"
+    ]
+  ],
+  "trials": {
+    "box": [
+      {
+        "seconds": 1.7151888748630881,
+        "checkpoint_seconds": 0.014997333055362105,
+        "row": {
+          "case": "positive",
+          "radius": "1/268435456",
+          "profile": "centered",
+          "method": "box",
+          "result": "unknown",
+          "margin": [
+            -334268579306274816,
+            335263464792522752
+          ],
+          "logits": [
+            [
+              -193449259360583680,
+              -202130433777860608
+            ],
+            [
+              192951816583905280,
+              202627876487430144
+            ]
+          ]
+        },
+        "peak_process_rss_bytes": 76529664
+      },
+      {
+        "seconds": 1.8352981670759618,
+        "checkpoint_seconds": 0.009677499998360872,
+        "row": {
+          "case": "positive",
+          "radius": "1/268435456",
+          "profile": "centered",
+          "method": "box",
+          "result": "unknown",
+          "margin": [
+            -334268579306274816,
+            335263464792522752
+          ],
+          "logits": [
+            [
+              -193449259360583680,
+              -202130433777860608
+            ],
+            [
+              192951816583905280,
+              202627876487430144
+            ]
+          ]
+        },
+        "peak_process_rss_bytes": 77955072
+      },
+      {
+        "seconds": 1.708198833046481,
+        "checkpoint_seconds": 0.009557750076055527,
+        "row": {
+          "case": "positive",
+          "radius": "1/268435456",
+          "profile": "centered",
+          "method": "box",
+          "result": "unknown",
+          "margin": [
+            -334268579306274816,
+            335263464792522752
+          ],
+          "logits": [
+            [
+              -193449259360583680,
+              -202130433777860608
+            ],
+            [
+              192951816583905280,
+              202627876487430144
+            ]
+          ]
+        },
+        "peak_process_rss_bytes": 78151680
+      }
+    ],
+    "vertex": [
+      {
+        "seconds": 1.7287295418791473,
+        "checkpoint_seconds": 0.01044412492774427,
+        "row": {
+          "case": "positive",
+          "radius": "1/268435456",
+          "profile": "centered",
+          "method": "vertex",
+          "result": "unknown",
+          "margin": [
+            -334268579306274816,
+            335263464792522752
+          ],
+          "logits": [
+            [
+              -193449259360583680,
+              -202130433777860608
+            ],
+            [
+              192951816583905280,
+              202627876487430144
+            ]
+          ]
+        },
+        "peak_process_rss_bytes": 76169216
+      },
+      {
+        "seconds": 1.7835567081347108,
+        "checkpoint_seconds": 0.010345667134970427,
+        "row": {
+          "case": "positive",
+          "radius": "1/268435456",
+          "profile": "centered",
+          "method": "vertex",
+          "result": "unknown",
+          "margin": [
+            -334268579306274816,
+            335263464792522752
+          ],
+          "logits": [
+            [
+              -193449259360583680,
+              -202130433777860608
+            ],
+            [
+              192951816583905280,
+              202627876487430144
+            ]
+          ]
+        },
+        "peak_process_rss_bytes": 72990720
+      },
+      {
+        "seconds": 1.7591542080044746,
+        "checkpoint_seconds": 0.009575374890118837,
+        "row": {
+          "case": "positive",
+          "radius": "1/268435456",
+          "profile": "centered",
+          "method": "vertex",
+          "result": "unknown",
+          "margin": [
+            -334268579306274816,
+            335263464792522752
+          ],
+          "logits": [
+            [
+              -193449259360583680,
+              -202130433777860608
+            ],
+            [
+              192951816583905280,
+              202627876487430144
+            ]
+          ]
+        },
+        "peak_process_rss_bytes": 75530240
+      }
+    ],
+    "taylor": [
+      {
+        "seconds": 2.628068791003898,
+        "checkpoint_seconds": 0.010017459047958255,
+        "row": {
+          "case": "positive",
+          "radius": "1/268435456",
+          "profile": "centered",
+          "method": "taylor",
+          "result": "positive",
+          "margin": [
+            281124657166957986,
+            281283262449115369
+          ],
+          "logits": [
+            [
+              -133556187738382565,
+              147652778367332172
+            ],
+            [
+              -133448596787404522,
+              147750356722954096
+            ]
+          ]
+        },
+        "peak_process_rss_bytes": 81592320
+      },
+      {
+        "seconds": 2.490107625024393,
+        "checkpoint_seconds": 0.010159333003684878,
+        "row": {
+          "case": "positive",
+          "radius": "1/268435456",
+          "profile": "centered",
+          "method": "taylor",
+          "result": "positive",
+          "margin": [
+            281124657166957986,
+            281283262449115369
+          ],
+          "logits": [
+            [
+              -133556187738382565,
+              147652778367332172
+            ],
+            [
+              -133448596787404522,
+              147750356722954096
+            ]
+          ]
+        },
+        "peak_process_rss_bytes": 79200256
+      },
+      {
+        "seconds": 2.448505374835804,
+        "checkpoint_seconds": 0.011696625035256147,
+        "row": {
+          "case": "positive",
+          "radius": "1/268435456",
+          "profile": "centered",
+          "method": "taylor",
+          "result": "positive",
+          "margin": [
+            281124657166957986,
+            281283262449115369
+          ],
+          "logits": [
+            [
+              -133556187738382565,
+              147652778367332172
+            ],
+            [
+              -133448596787404522,
+              147750356722954096
+            ]
+          ]
+        },
+        "peak_process_rss_bytes": 82706432
+      }
+    ]
+  },
+  "median_seconds": {
+    "box": 1.7151888748630881,
+    "vertex": 1.7591542080044746,
+    "taylor": 2.490107625024393
+  },
+  "median_abs_deviation_seconds": {
+    "box": 0.006990041816607118,
+    "vertex": 0.02440250013023615,
+    "taylor": 0.041602250188589096
+  }
+}

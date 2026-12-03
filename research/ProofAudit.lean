@@ -48,6 +48,7 @@ import QutritSatisfiability
 import BasisBound
 import OrthogonalCycleObstructions
 import OrthogonalCycleStability
+import SharedPerturbation
 import WidthThreeFixedAlphabet
 import GramGap
 import PerlesOrthogonality
@@ -93,6 +94,7 @@ elab "#audit_research" : command => do
     `HermitianOrthogonality, `QutritContexts, `QutritSatisfiability, `BasisBound, `DegreeFourPSD,
     `OrthogonalCycleObstructions,
     `OrthogonalCycleStability,
+    `SharedPerturbation,
     `WidthThreeFixedAlphabet,
     `GramGap,
     `PerlesOrthogonality,
