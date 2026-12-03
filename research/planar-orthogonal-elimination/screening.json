@@ -1,0 +1,186 @@
+{
+  "catalogue": {
+    "bipartite": 0,
+    "entries": 1107,
+    "planar": 96,
+    "planar_2_degenerate": 0,
+    "planar_bipartite": 0,
+    "sha256": "78057cb44c36f84f30846f3f4df9741c325e0f21e575fcee4fd0b469973bb3f4"
+  },
+  "enumeration": [
+    {
+      "bipartite_square_free_connected": 1,
+      "faithful": 1,
+      "graph6_sha256": "ecf5de1a2ecc66a1876a832804c64f6b5125784e94c82285d9720621c613ab46",
+      "planar": 1,
+      "unknown_graph6": [],
+      "vertices": 1
+    },
+    {
+      "bipartite_square_free_connected": 1,
+      "faithful": 1,
+      "graph6_sha256": "fae4bfc454bd04363dcd5222772f2973b1193e1ff6f676e822a427323a677ef9",
+      "planar": 1,
+      "unknown_graph6": [],
+      "vertices": 2
+    },
+    {
+      "bipartite_square_free_connected": 1,
+      "faithful": 1,
+      "graph6_sha256": "8f7267a1baef8643999b631a637f635a3953b8c6eb0eff2bf8dcf2404f0fde3c",
+      "planar": 1,
+      "unknown_graph6": [],
+      "vertices": 3
+    },
+    {
+      "bipartite_square_free_connected": 2,
+      "faithful": 2,
+      "graph6_sha256": "31d71f1c37a0eea7b29e05e306150a097b7d296dacb7501d4f35c37f3c23b080",
+      "planar": 2,
+      "unknown_graph6": [],
+      "vertices": 4
+    },
+    {
+      "bipartite_square_free_connected": 3,
+      "faithful": 3,
+      "graph6_sha256": "18195ababa93deba036403ed3b61160a690306b49d17a7a00b9ecea20ccf8f15",
+      "planar": 3,
+      "unknown_graph6": [],
+      "vertices": 5
+    },
+    {
+      "bipartite_square_free_connected": 7,
+      "faithful": 7,
+      "graph6_sha256": "d85601f977b8214913e8819741dbe39d4f2116a72b7fd609c7ca6594459cb1bf",
+      "planar": 7,
+      "unknown_graph6": [],
+      "vertices": 6
+    },
+    {
+      "bipartite_square_free_connected": 12,
+      "faithful": 12,
+      "graph6_sha256": "3a0a9f2594820c159b3f9e352ebabba05f183a7e04e93793afaae00d74b8165b",
+      "planar": 12,
+      "unknown_graph6": [],
+      "vertices": 7
+    },
+    {
+      "bipartite_square_free_connected": 30,
+      "faithful": 30,
+      "graph6_sha256": "2e646f397a331c4d283431c4d2ea0b2d7a2912f5054c8b42be9d9f6f99e5070b",
+      "planar": 30,
+      "unknown_graph6": [],
+      "vertices": 8
+    },
+    {
+      "bipartite_square_free_connected": 64,
+      "faithful": 64,
+      "graph6_sha256": "5017647446927e65939dd574e7a65c7274fe29fbe96b9c8b56a3c06d051c3bb0",
+      "planar": 64,
+      "unknown_graph6": [],
+      "vertices": 9
+    },
+    {
+      "bipartite_square_free_connected": 177,
+      "faithful": 177,
+      "graph6_sha256": "ffe7557b31f691438a87de619c401b909948d78dc31a5aacb7e50961477b9f51",
+      "planar": 177,
+      "unknown_graph6": [],
+      "vertices": 10
+    },
+    {
+      "bipartite_square_free_connected": 457,
+      "faithful": 456,
+      "graph6_sha256": "971add6ddcaa6d180a2e38ee17453e7df8d531e18276ba7e920c1c3b90c33335",
+      "planar": 456,
+      "unknown_graph6": [],
+      "vertices": 11
+    },
+    {
+      "bipartite_square_free_connected": 1403,
+      "faithful": 1395,
+      "graph6_sha256": "943b9689f99dc65ee7466e8fc0a47cce116949e4184973ffe86789ffe6fa6bea",
+      "planar": 1395,
+      "unknown_graph6": [],
+      "vertices": 12
+    },
+    {
+      "bipartite_square_free_connected": 4327,
+      "faithful": 4280,
+      "graph6_sha256": "7be9d8211fde9b3de4feeabf97e6c9f94313f6e2b476406b3399cb412cc295d2",
+      "planar": 4280,
+      "unknown_graph6": [],
+      "vertices": 13
+    },
+    {
+      "bipartite_square_free_connected": 15024,
+      "faithful": 14677,
+      "graph6_sha256": "40a95d0cce2cee7619bc3b641ff436459cf9e1e2652a72a493a96fb9028e0cfe",
+      "planar": 14677,
+      "unknown_graph6": [],
+      "vertices": 14
+    }
+  ],
+  "goncalves": {
+    "certificate": {
+      "modulus": 101,
+      "seeds": [
+        [
+          17,
+          17,
+          78
+        ],
+        [
+          68,
+          73,
+          37
+        ],
+        [
+          27,
+          44,
+          25
+        ],
+        [
+          84,
+          17,
+          20
+        ],
+        [
+          3,
+          41,
+          60
+        ],
+        [
+          66,
+          43,
+          86
+        ],
+        [
+          43,
+          3,
+          44
+        ],
+        [
+          14,
+          25,
+          43
+        ],
+        [
+          41,
+          97,
+          37
+        ],
+        [
+          47,
+          83,
+          90
+        ]
+      ]
+    },
+    "edges": 36,
+    "planar": true,
+    "vertices": 26
+  },
+  "networkx_version": "3.7",
+  "seed": 2026120303
+}

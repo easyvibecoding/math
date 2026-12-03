@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,tikz}
+\usepackage[colorlinks,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RP}{\mathsf{RP}}
+\hypersetup{pdftitle={Rationality and Randomized Recognition of Sparse Orthogonal Realization Spaces},pdfauthor={Chia Chuan Hsu}}
+\title{Rationality and Randomized Recognition\\of Sparse Orthogonal Realization Spaces}
+\author{Chia Chuan Hsu}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every finite 2-degenerate graph, the space of injective projective orthogonal realizations in dimension three is empty or smooth, geometrically irreducible and rational, of dimension \(2|V|-|E|\). The faithful locus obeys the same dichotomy. Real realizability in either model lies in \(\RP\) by evaluating a cross-product circuit modulo integers of polynomial bit length. A passing residue check gives a compact certificate of an integer realization and does not require a prime modulus. These conclusions apply to all planar graphs of girth at least six. In particular, every nonempty injective realization space of a planar bipartite graph is smooth. An exact finite screen finds a faithful certificate for all \(21{,}106\) connected planar bipartite graphs without four-cycles through order \(14\).
+\end{abstract}
+
+\section{Statement and conventions}
+
+The input is a finite simple graph \(G=(V,E)\). A projective orthogonal realization over a field \(K\) assigns each vertex a distinct ray \([p_v]\in\PP^2(K)\) and satisfies \(p_v\cdot p_w=0\) on edges, using the symmetric bilinear dot product. Over \(\RR\) this is the Euclidean orthogonality condition. A faithful realization also requires \(p_v\cdot p_w\ne 0\) on distinct nonedges. Write \(X(G)\) and \(X_{\mathrm f}(G)\) for the corresponding schemes inside the product of labeled projective planes. They retain the direction inequalities and take no quotient. Keeping the labels and removing coincidences is essential here.
+
+Call a graph \emph{2-degenerate} if every nonempty subgraph has a vertex with degree at most two. Reversing a low-degree deletion order gives an order with at most two preceding neighbors per vertex. A maximum-degree bound does not imply this order condition.
+
+\begin{theorem}\label{thm:spaces}
+Over every field, the schemes \(X(G)\) and \(X_{\mathrm f}(G)\) of a finite 2-degenerate graph are each empty or smooth, geometrically irreducible and rational of dimension \(2|V|-|E|\). In either model a real realization implies a rational realization.
+\end{theorem}
+
+\begin{theorem}\label{thm:rp}
+For finite 2-degenerate graphs, real realizability is in \(\RP\) in both models. An affirmative instance has a certificate with \(O(|V|^2)\) bits consisting of a modulus and residues that seed a cross-product circuit. Every passing certificate lifts to a characteristic-zero realization.
+\end{theorem}
+
+\begin{corollary}\label{cor:planar}
+Theorems \ref{thm:spaces} and \ref{thm:rp} apply to all planar graphs of girth at least six. A planar bipartite graph either contains a four-cycle and has empty injective realization space, or it falls under both theorems. Consequently planar bipartite graphs in these models cannot exhibit singularity universality. Every planar graph with a singular injective realization contains a triangle or a five-cycle.
+\end{corollary}
+
+\section{A projective bundle at each vertex}
+
+Fix an order via 2-degeneracy. Suppose \(B\) is the realization scheme of the subgraph on the vertices already inserted, in the chosen convention. The \(d\) preceding neighbors of the next vertex give tautological lines \(L_1,\ldots,L_d\) inside the trivial rank-three bundle on \(B\). Pairing with each gives a vector-bundle morphism
+\[
+    \mathcal{O}_B^3\longrightarrow\bigoplus_{j=1}^{d} L_j^*.
+\]
+It is surjective on every chart: \(d\le2\), the dot form is nondegenerate, and two preceding neighbor directions are distinct. Thus a suitable maximal minor is invertible locally at each point, so the kernel is a vector bundle of rank \(3-d\). Take the projectivization parametrizing its lines. Remove the closed loci where the new ray coincides with an old one. In the faithful case, also remove the zeros of the dot forms at the new nonedges. The resulting open is exactly the realization scheme for the enlarged graph, by the defining edge and inequality conditions.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},x=3.75cm,y=0.85cm]
+\node[draw,rounded corners,inner sep=6pt] (b) at (0,0) {Previous directions};
+\node[draw,rounded corners,inner sep=6pt] (p) at (1.1,0) {Projective kernel bundle};
+\node[draw,rounded corners,inner sep=6pt] (o) at (2.2,0) {Remove closed constraints};
+\draw[->,thick] (b) -- (p);
+\draw[->,thick] (p) -- (o);
+\node at (1.1,-0.56) {fiber dimension \(2-d\)};
+\end{tikzpicture}
+\caption{One vertex contributes \(2-d\) degrees of freedom, where \(d\) is the number of its preceding neighbors. Empty opens record impossible extensions.}
+\end{figure}
+
+A projective bundle is smooth over its base. It is geometrically irreducible over a geometrically irreducible base. Trivialize the kernel on a dense open to obtain the rationality assertion. A nonempty open preserves these properties. Starting from a point for the empty graph, the dimension of a nonempty result is \(\sum_v(2-d_v)=2|V|-|E|\). The constructions are defined over \(\QQ\), so nonemptiness over \(\RR\) implies nonemptiness over \(\QQ\) as a scheme. A rational scheme over an infinite field has a nonempty open isomorphic to an open in affine space over that field, which has a field-valued point. This proves Theorem~\ref{thm:spaces}.
+
+To see the planar consequence, a connected subgraph with minimum degree at least three has no facial boundary walk that immediately backtracks. If its girth is at least six, every such walk contains a cycle and has length at least six. Euler's formula gives \(m\le 3(n-2)/2\), contradicting \(2m\ge3n\). Thus a planar graph of girth at least six has no subgraph of minimum degree three. A four-cycle prevents any injective realization, since two opposite vertices would have two distinct common perpendicular rays in a one-dimensional subspace. These observations prove Corollary~\ref{cor:planar} once the recognition bound is shown. In particular, bounded pathwidth at most two also implies 2-degeneracy. This supplies an upper bound on that width class, while earlier examples of pathwidth at most five already exhibit obstructions \cite{planar}.
+
+\section{Recognition by modular replay}
+
+In the same order, let \(u\) be a fresh variable triple at each vertex with fewer than two preceding neighbors. Assign the polynomial vector \(u\), \(p\times u\), or \(p\times q\) when there are zero, one, or two preceding neighbors, whose vectors are denoted by \(p,q\) where relevant. All prescribed edge dot products vanish identically over the integers. With one neighbor, every vector perpendicular to nonzero \(p\) is in the image of \(u\mapsto p\times u\), since the kernel is the ray of \(p\) and the image has dimension two. With two neighbors, their distinct rays force the nonzero cross-product direction. Thus this circuit covers every valid projective assignment over a field.
+
+For a modulus \(M\ge2\), evaluate the circuit on seed residues. Test every vector for nonvanishing, every distinct pair's cross product for nonvanishing, and every nonedge dot for nonvanishing in the faithful model. A passing sample is a certificate: lift its seed residues to integers, evaluate the circuit over \(\ZZ\), and reduce. The integer edge equations already hold. Each modular nonzero check witnesses an integer nonzero value, by ring homomorphism. This argument also applies when \(M\) is composite. The expanded integer coordinates are unnecessary for verifying the certificate.
+
+For the randomized bound, assume a YES graph of order \(n\ge1\) and choose a realizing seed over \(\RR\). From each required nonzero triple choose a coordinate nonzero at that seed. Use those coordinates and the required dot checks as factors of a nonzero integer polynomial \(F\), with at most \(n^2\) factors. A circuit coordinate has degree at most \(2^n\) and coefficient \(\ell_1\)-norm at most \(2^{2^n-1}\), because each cross-product coordinate is a difference of two products. Allowing the final pairwise checks gives bounds
+\[
+    \deg F\le n^2 2^{n+1}, \qquad
+    \log_2\|F\|_1\le n^2(2^{n+1}+2).
+\]
+A fixed nonzero coefficient of \(F\) can have at most \(n^2(2^{n+1}+2)\) distinct prime divisors. Sample a uniform integer \(M\) in \([2^{B-1},2^B)\) with \(B=C(n+1)\) for an absolute, sufficiently large constant \(C\). By the prime number theorem, a proportion \(\Omega(1/B)\) of the integers in the interval are prime and do not divide that coefficient. For those primes the reduction of \(F\) is nonzero and has degree at most \(M/2\). The Schwartz--Zippel bound then gives success probability at least \(1/2\) for uniform seed residues. Uniform residue sampling uses rejection of \(B\)-bit integers, cutting off after \(O(\log(n+2))\) draws per seed coordinate. The cutoff makes the worst-case time polynomial and gives an arbitrarily small constant probability of aborting a trial. Conditional on no abort, the residues are uniform. The empty graph can be accepted directly.
+
+Using a sufficiently large constant times \(B\) independent trials gives success probability at least \(1/2\) for YES inputs and zero for NO inputs. There is no need to recognize the prime moduli among the trials. Replay uses \(O(n^2)\) arithmetic operations on \(O(n)\)-bit residues, and the certificate stores \(O(n)\) seed coordinates. This proves Theorem~\ref{thm:rp} and completes Corollary~\ref{cor:planar}.
+
+A deterministic bound follows for a given construction order of dependency depth \(h\). A vector has depth zero when it is free and otherwise one plus the largest depth of its preceding neighbors. Each coordinate then depends on at most \(2^h\) seed triples and has degree at most \(2^h\). Each final pairwise check has at most \(6\cdot 2^h\) scalar variables and degree at most \(2^{h+1}\). Expanding each check uses at most \(2^{O(2^h)}\) monomials, with \(O(2^h)\)-bit coefficients. Exact symbolic expansion therefore decides feasibility in \(2^{O(2^h)}\operatorname{poly}(n)\) time. For each required nonzero triple at least one coordinate must be a nonzero polynomial. For faithful realizability each nonedge dot must be a nonzero polynomial. If all checks hold, their chosen factors have a nonzero product even though the factors need not be simultaneously evaluated during symbolic expansion. The corresponding parameter is depth of this order.
+
+\section{Exact boundaries and computational evidence}
+
+\begin{proposition}\label{prop:subdivision}
+The graph obtained by subdividing every edge of any finite simple graph exactly once has a faithful rational realization with \(O(\log n)\)-bit coordinates, where \(n\) is the original order.
+\end{proposition}
+\begin{proof}
+Give the original vertices distinct parameters \(t\in\{1,\ldots,n\}\) and vectors \(a(t)=(1,t,t^2)\). For a subdivided edge with endpoint parameters \(s,t\) assign \(b(s,t)=(st,-s-t,1)\). The identity \(a(r)\cdot b(s,t)=(r-s)(r-t)\) gives exactly the required incidences. Within each part, the dot products are positive. The two parts cannot share a ray because both have positive last coordinate and their middle coordinates have opposite signs. In the original part the first coordinate fixes scale. In the subdivision part the last coordinate fixes scale, and the sum and product recover the unordered endpoint pair. All coordinates are bounded by \(2n^2\).
+\end{proof}
+
+An ordinary full subdivision consequently turns a planar orthogonality obstruction into a realizable bipartite graph. A 2-degenerate graph of girth six can fail to have a realization. Take the eight Pappus lines on nine points as in \cite[Definition 1]{dobler}, with base points \(A_i,B_i\) for \(i=0,1,2\). The crossing points \(Q_{ij}=A_iB_j\cap A_jB_i\) are collinear. To verify the identity, send the two base lines to the coordinate lines and write the base points as \((1,0,a_i)\) and \((0,1,b_i)\), respectively. Injectivity and the specified crossing lines prohibit every base point from lying at the base-line intersection. Then
+\[
+Q_{ij}=(b_i-b_j,\ a_i-a_j,\ a_i b_i-a_j b_j)
+\]
+in homogeneous coordinates, so \(Q_{01}+Q_{12}=Q_{02}\) for these representatives. Add two line vertices, one incident with \(Q_{01},Q_{02}\) and one with \(Q_{02},Q_{12}\). The two lines coincide in any putative realization and violate injectivity. These 19 vertices and 28 edges give a bipartite graph with no four-cycle. A low-degree deletion order first removes the two new lines, the three crossing points, then the cross lines and the remaining stars. Planar girth six at order 19 permits at most 25 edges, so this example is nonplanar. Adding only the first line forces an omitted incidence that obstructs faithfulness. A modular check certifies its edge-only realization.
+
+The finite screen used nauty \texttt{geng -qcbf} and a planarity filter. The checked graphs are connected, which suffices for existence at each bounded order. Finitely many rationally realized components can be rotated to remove coincidences and unwanted cross-component orthogonalities. The Cayley parametrization supplies rational rotations outside the finite union of proper closed constraints. Every positive result was replayed as a modular witness.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.59\textwidth}rr}
+\toprule
+Source & Instances & Faithful certificates \\
+\midrule
+Connected planar bipartite graphs of girth at least six, order at most 14 & 21,106 & 21,106\\
+Gon\c{c}alves's planar pair/triple incidence graph & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The published KS24 obstruction database \cite{li} was also screened: 96 of 1,107 entries are planar, but none is bipartite. These finite counts do not establish realizability in higher orders.
+
+\section{Relation to earlier work and verification}
+
+The elimination here is related to determining sets for projective configurations \cite{kocay} and Jacobian rank criteria in polytope and incidence rigidity \cite{rsz,berman}. The global scheme argument retains all realizations on the distinct-direction open. It combines that description with a polynomial bit bound for replay. Existing hardness and universality results for square-free bipartite orthogonal realizations do not impose planarity \cite{orth,univ}. The planar result excludes bringing those bipartite constructions into the planar class while preserving a singular germ. The corresponding complexity classification for planar graphs of maximum degree four remains open here.
+
+For bipartite graphs, faithful projective orthogonality is equivalent to exact point--line incidence when crossings of lines are permitted. A generic change of projective coordinates acts on the two parts by a matrix and its inverse transpose, preserving all cross incidences while removing unwanted intrapart orthogonalities and interpart ray coincidences \cite{orth}. A drawing in which the entire segments are forbidden to cross imposes extra restrictions \cite{dobler}. Gon\c{c}alves's counterexample for that drawing model \cite{goncalves} has the faithful integer-ray witness reported above.
+
+Lean 4.19 checks circuit edge soundness, the one- and two-neighbor constructions, lifting nonvanishing through a ring map, the normalized Pappus identity, and the secant formulas. The scheme, bit-complexity and planar deductions use the written arguments. The solver prints \texttt{unknown} when the finite attempt budget is exhausted. Its self-test includes a tampered seed, a passing composite-modulus witness, and a graph where the edge-only and faithful outcomes differ.
+
+\paragraph{AI use.} OpenAI Codex assisted with proof development, literature checking, exact computation, Lean formalization, and manuscript preparation.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{berman} L. W. Berman et al. Counting for rigidity under projective transformations in the plane. \href{https://arxiv.org/abs/2503.07228}{arXiv:2503.07228}.
+\bibitem{dobler} A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg. Representing Hypergraphs by Point-Line Incidences. \emph{DMTCS}, 28(3), 2026. \href{https://doi.org/10.46298/dmtcs.15876}{doi:10.46298/dmtcs.15876}.
+\bibitem{goncalves} D. Gon\c{c}alves. A planar linear hypergraph whose edges cannot be represented as straight line segments. \emph{European Journal of Combinatorics}, 30(1), 280--282, 2009. \href{https://www.lirmm.fr/~goncalves/pmwiki/uploads/counter.pdf}{Author copy}.
+\bibitem{orth} C. C. Hsu. Three-Dimensional Orthogonal Embeddability Is \(\exists\mathbb R\)-Complete. \href{https://doi.org/10.5281/zenodo.24738458}{doi:10.5281/zenodo.24738458}.
+\bibitem{univ} C. C. Hsu. Degree Four and Real Orthogonal Realization Spaces. \href{https://doi.org/10.5281/zenodo.24756443}{doi:10.5281/zenodo.24756443}.
+\bibitem{planar} C. C. Hsu. Arbitrarily Large Planar Obstructions to Three-Dimensional Orthogonal Realization. \href{https://doi.org/10.5281/zenodo.24762183}{doi:10.5281/zenodo.24762183}.
+\bibitem{kocay} W. Kocay and R. Szypowski. The Application of Determining Sets to Projective Configurations. \emph{Ars Combinatoria}, 53, 193--207, 1999. \href{https://combinatorialpress.com/article/ars/Volume%20053/volume-53-paper-16.pdf}{Article}.
+\bibitem{li} Z. Li and V. Ganesh. Climbing the SkyLadder: A Certified Lower Bound of 25 for Kochen--Specker Sets. \href{https://arxiv.org/abs/2611.35799}{arXiv:2611.35799}, with \href{https://github.com/BrianLi009/KS24/blob/88c9702/data/obstructions/libstarstar.txt}{obstruction data}.
+\bibitem{rsz} L. Rastanawi, R. Sinn and G. M. Ziegler. On the Dimensions of the Realization Spaces of Polytopes. \href{https://arxiv.org/abs/2007.00645}{arXiv:2007.00645}.
+\end{thebibliography}
+
+\end{document}
