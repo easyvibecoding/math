@@ -6,13 +6,15 @@ Can you efficiently certify that a graph's labels already give its greatest adja
 
 The paper proves both parts of their coNP-completeness conjecture. Hardness holds for connected bipartite graphs without four-cycles, of radius at most three, even with a faithful integer realization in three dimensions supplied with the graph. The reduction uses one vertex per matrix cell. Its edges record the bit, and the two hubs make the row and column orders of the matrix appear in the graph word. [Paper](paper.pdf)
 
+Revision 2 uses a self-contained TeX source and lists Chia Chuan Hsu as the author. The AI use disclosure records the role of GPT-6.2 Sol.
+
 ## Proof and reproduction
 
 - The manuscript proves the full reduction. Any matrix improvement lifts to a graph relabeling. Every maximum graph word can be read back as a matrix ordering. The input hardness is Crawford, Ginsberg, Luks, and Roy's 1996 result for row-wise incidence-matrix improvement. [LaTeX](paper.tex) · [Source hardness, Appendix Lemma 9.1](https://www.cs.uoregon.edu/Reports/TR-1996-012.pdf)
 - Lean checks the graph is connected and bipartite and has no four-cycle. It checks the exact dot-product incidences and distinct rays, the greedy next-column rule, and the strict row-major order equivalence of the cell signatures. The manuscript proves the forced global block order, the zero-row padding argument, and the complexity transfer. [Lean 4](SquareFreeCanonicity.lean)
 - The Python program checks all 682 binary matrices with one to three rows and columns. It independently searches the row-and-column orders and the graph orders, and checks the nonzero integer vectors, orthogonality, and ray distinctness. [Verifier](verify_canonicity.py) · [Results](verification.json)
 
-Use Lean 4.19.0, Python 3.10 or later, and XeLaTeX. The checks use standard-library Python. The local run used macOS arm64 and Linux CI uses Ubuntu 24.04. On Windows use the same Ubuntu steps under WSL 2.
+Use Lean 4.19.0, Python 3.10 or later, and pdfLaTeX for the standalone manuscript. The repository-wide PDF build uses XeLaTeX. The checks use standard-library Python. The local run used macOS arm64 and Linux CI uses Ubuntu 24.04. On Windows use the same Ubuntu steps under WSL 2.
 
 ```sh
 lake build SquareFreeCanonicity

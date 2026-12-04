@@ -1,14 +1,45 @@
-\documentclass[11pt]{article}
-\newcommand{\PaperTitle}{\texorpdfstring{Lexicographic Canonicity Is coNP-Complete\\on Square-Free Graphs}{Lexicographic Canonicity Is coNP-Complete on Square-Free Graphs}}
-\newcommand{\PaperShortTitle}{Lexicographic Canonicity on Square-Free Graphs}
-\newcommand{\PaperDate}{November 30, 2026}
-\input{../paper-style.tex}
-\geometry{left=21mm,right=21mm,top=20mm,bottom=18mm}
-\setlength{\parskip}{3pt plus 0.6pt}
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=19mm,bottom=17mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{172D3A}
+\definecolor{teal}{HTML}{126778}
+\definecolor{rust}{HTML}{9B4223}
+\definecolor{softteal}{HTML}{E3F2F2}
+\definecolor{softrust}{HTML}{FAE9E2}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Lexicographic Canonicity Is coNP-Complete on Square-Free Graphs},
+  pdfauthor={Chia Chuan Hsu}}
+
+\newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{papersummary}{\small\noindent\textbf{Abstract}\par}{\par\vspace{4pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{teal}Lexicographic Canonicity on Square-Free Graphs}
+\fancyfoot[R]{\small\color{teal}\thepage}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt plus 0.6pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 2pt}
+\raggedbottom
 
 \begin{document}
-\paperheading
+\thispagestyle{plain}
+{\color{teal}\rule{\linewidth}{1.1pt}}\par\vspace{3pt}
+{\color{ink}\LARGE\bfseries Lexicographic Canonicity Is coNP-Complete\\
+on Square-Free Graphs\par}
+\vspace{5pt}
+Chia Chuan Hsu\hfill December 4, 2026\par
+\vspace{8pt}
 \begin{papersummary}
 Arends, Ouaknine, and Wampler conjectured in 2011 that checking whether
 a labelled graph has the lexicographically greatest column-wise adjacency
@@ -20,7 +51,7 @@ distinct integer directions in three dimensions whose orthogonality
 graph is exactly the constructed graph. The reduction remains valid when
 these coordinates are supplied with the input.
 \end{papersummary}
-\artifact{square-free-canonicity}
+\href{https://github.com/easyvibecoding/math/tree/c591166f36b4e2d570bcd8d96514e66d7bd3a234/research/square-free-canonicity}{Lean 4 and reproduction materials}
 
 \section{The conjecture}
 For a simple graph \(G\) with an ordering \(v_1,\ldots,v_N\), write
@@ -76,7 +107,7 @@ all columns, then the cells. In the last block, group cells by row
 order, then list the one cells in column order followed by the zero
 cells. Zero cells for a fixed row have identical neighborhoods.
 
-\begin{figure}[h]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[thick, scale=0.94,
   v/.style={draw=teal,fill=softteal,rounded corners=2pt,inner sep=4pt,minimum width=22pt},
@@ -224,6 +255,10 @@ matrix row and column permutations with a graph-order search that
 uses greedy next columns and identifies equal neighborhoods. It also
 checks the supplied integer vectors, connectivity, bipartiteness,
 and absence of four-cycles on every constructed graph.
+
+\paragraph{AI use disclosure.}
+GPT-6.2 Sol assisted with the mathematical derivation, the Lean 4 and
+Python verification code, and the writing of the original manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{arends}
