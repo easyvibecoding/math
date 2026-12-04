@@ -1,0 +1,59 @@
+{
+  "scope": "flask-dotenv-maintenance",
+  "decision_version": 2,
+  "upstream": "https://github.com/pallets/flask/commit/2c3160304278d323da8485057770926d1b582579",
+  "git_commit": "2c3160304278d323da8485057770926d1b582579",
+  "parent": "ce08bc704e24c01582052f5c544fae181d08386f",
+  "source_path": "src/flask/cli.py",
+  "test_node": "tests/test_cli.py::test_load_dotenv",
+  "test_anchor": "def test_load_dotenv(",
+  "test_anchor_line": 536,
+  "test_anchor_text": "def test_load_dotenv(monkeypatch):",
+  "action": "mock-archive-test-result",
+  "python": "3.12.8",
+  "distributions": {
+    "pytest": "8.4.2",
+    "pluggy": "1.6.0",
+    "packaging": "24.2",
+    "iniconfig": "2.1.0",
+    "Pygments": "2.19.2",
+    "Werkzeug": "3.1.3",
+    "click": "8.2.1",
+    "Jinja2": "3.1.6",
+    "itsdangerous": "2.2.0",
+    "blinker": "1.9.0",
+    "MarkupSafe": "3.0.2",
+    "python-dotenv": "1.1.1"
+  },
+  "rounds": [
+    {
+      "id": 1,
+      "order": [
+        "git-text",
+        "versioned"
+      ],
+      "warm_receiver": "lookup-and-dedup"
+    },
+    {
+      "id": 2,
+      "order": [
+        "versioned",
+        "git-text"
+      ],
+      "warm_receiver": "dedup-only"
+    }
+  ],
+  "scenarios": [
+    "warm-after-effect",
+    "cold-before-test",
+    "stale-pass-overlay"
+  ],
+  "controls": [
+    "opaque-pending"
+  ],
+  "historical_control": {
+    "version": 1,
+    "worlds": ["applied", "not-applied"],
+    "receivers": ["lookup-and-dedup", "dedup-only", "none"]
+  }
+}

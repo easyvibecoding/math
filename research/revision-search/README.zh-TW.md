@@ -6,6 +6,8 @@
 
 [英文論文 PDF](paper.pdf) · [LaTeX 原稿](paper.tex) · [Lean 4 證明](RevisionSearch.lean)
 
+[中斷後接手樣板](verified-handoff-template/README.zh-TW.md) 用公開 Flask 維護任務重播接手過程，核對保存的測試收據與操作回條是否仍適用。
+
 Lean 證明合併編輯區間、補邊、批次計數與回退全掃描的結果等於完整重掃，也給出補邊不足時的反例。Git 差異解析與 C++ 掃描器由原生測試另外核對。
 
 ## 精確更新的理由

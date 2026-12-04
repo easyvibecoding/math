@@ -6,6 +6,8 @@ The first study in this round starts from the observation that most revisions ch
 
 [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Lean 4 proof](RevisionSearch.lean)
 
+The related [handoff replay](verified-handoff-template/README.md) follows a public Flask maintenance task through an interruption and checks whether saved test and operation receipts still apply.
+
 Lean proves that merging edit intervals, padding them, counting batches, and falling back to a full scan produce the same result as a complete rescan. It also gives a counterexample for insufficient padding. Native tests separately check Git diff parsing and the C++ scanner.
 
 ## Why the update is exact

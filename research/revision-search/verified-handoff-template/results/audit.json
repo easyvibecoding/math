@@ -1,0 +1,1 @@
+{"actual_test_replays_after_restart":8,"historical_confirmed":4,"historical_unknown":20,"opaque_worlds_checked":4,"paused_restarts_checked":12,"rounds":2,"stale_pass_blocks":4,"supported_mock_paths":["positive-lookup","same-id-dedup","new-id-dedup-endpoint"]}
