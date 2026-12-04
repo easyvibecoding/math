@@ -131,11 +131,11 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Install XeLaTeX and CJK font
+      - name: Install XeLaTeX and manuscript fonts
         run: |
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends \
-            texlive-xetex texlive-pictures texlive-fonts-recommended fonts-noto-cjk
+            texlive-xetex texlive-pictures texlive-fonts-recommended fonts-noto-cjk lmodern
       - name: Compile and check manuscripts
         run: bash scripts/build-papers.sh "$RUNNER_TEMP/papers"
       - uses: actions/upload-artifact@v4
