@@ -1,6 +1,6 @@
 # Lexicographic Canonicity Is coNP-Complete on Square-Free Graphs
 
-[繁體中文](README.zh-TW.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24687637)
+[繁體中文](README.zh-TW.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.24808657) · [Zenodo v1](https://doi.org/10.5281/zenodo.24687637)
 
 Can you efficiently certify that a graph's labels already give its greatest adjacency word? Arends, Ouaknine, and Wampler asked this in 2011 while searching for small Kochen–Specker systems. Their word reads the strict upper triangle of the adjacency matrix down each column, from left to right. [Original conjecture](https://arxiv.org/abs/1111.3301)
 

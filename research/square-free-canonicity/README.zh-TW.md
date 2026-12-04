@@ -1,6 +1,6 @@
 # 無四環圖的字典序標號判定是 coNP 完全
 
-[English](README.md) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24687637)
+[English](README.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.24808657) · [Zenodo v1](https://doi.org/10.5281/zenodo.24687637)
 
 給定一張已標號的圖，能不能快速判斷重排頂點後是否還能得到更大的鄰接字串？Arends、Ouaknine 與 Wampler 在 2011 年搜尋小型 Kochen–Specker 系統時提出猜想。他們的規則是從左到右，逐欄讀取鄰接矩陣嚴格上三角的部分。[原猜想](https://arxiv.org/abs/1111.3301)
 
