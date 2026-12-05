@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Exercise the release flow without a Zenodo account or a network."""
+import copy
+import hashlib
+import importlib.util
+import unittest
+from contextlib import redirect_stderr
+from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location("zenodo_paper", Path(__file__).with_name("zenodo-paper.py"))
+release = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(release)
+
+MANIFEST = {
+    "commit": "3" * 40,
+    "pdfs": {"paper.pdf": "research/example/paper.pdf"},
+    "metadata": {
+        "title": "Example paper", "description": "<p>Example abstract.</p>",
+        "version": "v1", "publication_date": "2026-12-05",
+        "resource_type": {"id": "publication-preprint"},
+        "creators": [{"person_or_org": {"type": "personal", "name": "Example, Author"}}],
+        "copyright": "Copyright © 2026 Example Author. All rights reserved.",
+        "rights": [],
+    },
+}
+PDFS = {"paper.pdf": b"%PDF-1.7\nExample paper content\n%%EOF\n"}
+REVIEW = {"scope": "pdf-only", "verdict": "pass", "pdf_sha256": release.pdf_digests(PDFS),
+          "notes": "The independent reviewer checked the main claim on page 1."}
+RECORD = "/api/records/101"
+DRAFT = RECORD + "/draft"
+FILE = DRAFT + "/files/paper.pdf"
+
+
+def draft_record(paper):
+    return {**copy.deepcopy(paper.body), "id": "101", "parent": {"id": "99"},
+            "is_published": False}
+
+
+class ZenodoPaperTests(unittest.TestCase):
+    def setUp(self):
+        self.paper = release.Paper(copy.deepcopy(MANIFEST))
+        self.draft = draft_record(self.paper)
+        self.public = {**self.draft, "is_published": True,
+                       "pids": {"doi": {"identifier": "10.5281/zenodo.101"}}}
+        self.api = unittest.mock.Mock(doi_prefix="10.5281")
+        self.api.download.return_value = PDFS["paper.pdf"]
+
+    def entries(self):
+        checksum = hashlib.md5(PDFS["paper.pdf"], usedforsecurity=False).hexdigest()
+        return {"entries": [{"key": "paper.pdf", "checksum": "md5:" + checksum,
+                             "status": "completed"}]}
+
+    def test_stage_only_uploads_explicit_pdf(self):
+        self.api.json.side_effect = [
+            {"hits": {"hits": []}}, self.draft, {"entries": []}, {}, {}, self.entries(),
+        ]
+        with redirect_stderr(StringIO()):
+            result = release.stage(self.api, self.paper, PDFS, None)
+        self.assertEqual(result["draft"], "101")
+        self.api.upload.assert_called_once_with(FILE + "/content", PDFS["paper.pdf"])
+        self.api.json.assert_any_call(DRAFT + "/files", "POST", files=True, payload=[{"key": "paper.pdf"}])
+        self.assertNotIn("actions/publish", str(self.api.mock_calls))
+
+    def test_existing_title_version_is_read_back_without_a_new_draft(self):
+        self.api.json.side_effect = [{"hits": {"hits": [self.public]}},
+                                     self.public, self.entries()]
+        result = release.stage(self.api, self.paper, PDFS, None)
+        self.assertEqual(result["doi"], "https://doi.org/10.5281/zenodo.101")
+        self.api.upload.assert_not_called()
+        self.assertNotIn("'POST'", str(self.api.mock_calls))
+
+    def test_prior_version_resumes_an_empty_inherited_draft(self):
+        manifest = {**copy.deepcopy(MANIFEST), "previous": "100"}
+        manifest["metadata"]["version"] = "v2"
+        paper = release.Paper(manifest)
+        prior = {**self.public, "id": "100"}
+        new_draft = draft_record(paper)
+        inherited = copy.deepcopy(new_draft)
+        inherited["metadata"].pop("version")
+        self.api.json.side_effect = [prior, release.ApiError("GET", RECORD, 404), inherited,
+                                     {"entries": []}, new_draft, self.entries(), self.entries()]
+        result = release.stage(self.api, paper, PDFS, "101")
+        self.assertEqual(result["draft"], "101")
+        self.api.json.assert_any_call(DRAFT, "PUT", payload=paper.body)
+        self.api.upload.assert_not_called()
+
+    def test_extra_archive_blocks_publication(self):
+        extras = self.entries()
+        extras["entries"].append({"key": "source.zip"})
+        self.api.json.side_effect = [release.ApiError("GET", RECORD, 404), self.draft, extras]
+        with self.assertRaisesRegex(release.ReleaseError, "exactly match"):
+            release.publish(self.api, self.paper, "101", PDFS, REVIEW)
+        self.assertNotIn("actions/publish", str(self.api.mock_calls))
+
+    def test_default_license_blocks_publication(self):
+        self.draft["metadata"]["rights"] = [{"id": "cc-by-4.0"}]
+        self.api.json.side_effect = [release.ApiError("GET", RECORD, 404), self.draft]
+        with self.assertRaisesRegex(release.ReleaseError, "license differ"):
+            release.publish(self.api, self.paper, "101", PDFS, REVIEW)
+        self.assertNotIn("actions/publish", str(self.api.mock_calls))
+
+    def test_stale_or_blocked_review_cannot_publish(self):
+        for receipt in ({**REVIEW, "verdict": "block"}, {**REVIEW, "pdf_sha256": {}},
+                        {**REVIEW, "scope": "repo"}, {**REVIEW, "notes": ""}):
+            with self.subTest(receipt=receipt):
+                self.api.json.side_effect = [release.ApiError("GET", RECORD, 404)]
+                with self.assertRaisesRegex(release.ReleaseError, "passing PDF-only review"):
+                    release.publish(self.api, self.paper, "101", PDFS, receipt)
+        self.assertNotIn("actions/publish", str(self.api.mock_calls))
+
+    def test_draft_bytes_checked_even_if_server_checksum_matches(self):
+        self.api.json.side_effect = [release.ApiError("GET", RECORD, 404), self.draft, self.entries()]
+        self.api.download.return_value = b"%PDF-1.7\nA different file\n"
+        with self.assertRaisesRegex(release.ReleaseError, "readback differs"):
+            release.publish(self.api, self.paper, "101", PDFS, REVIEW)
+        self.assertNotIn("actions/publish", str(self.api.mock_calls))
+
+    def test_valid_publish_and_retry_read_the_same_public_version(self):
+        self.api.json.side_effect = [release.ApiError("GET", RECORD, 404), self.draft,
+                                     self.entries(), {}, self.public, self.entries(),
+                                     self.public, self.entries()]
+        result = release.publish(self.api, self.paper, "101", PDFS, REVIEW)
+        self.assertEqual(result["pdf_sha256"], REVIEW["pdf_sha256"])
+        self.assertEqual(release.publish(self.api, self.paper, "101", PDFS, REVIEW), result)
+        publish_calls = [call for call in self.api.json.call_args_list
+                         if call.args[:2] == (DRAFT + "/actions/publish", "POST")]
+        self.assertEqual(len(publish_calls), 1)
+
+    def test_manifest_rejects_zip_and_unsafe_paths(self):
+        for values in ({"source.zip": "research/example/source.zip"},
+                       {"paper.pdf": "research/example/../old.pdf"},
+                       {"../paper.pdf": "research/example/paper.pdf"},
+                       {"paper.pdf": "/tmp/paper.pdf"}):
+            with self.subTest(values=values), self.assertRaises(release.ReleaseError):
+                release.Paper({**MANIFEST, "pdfs": values})
+
+    def test_public_download_uses_no_auth_header(self):
+        with patch.object(release, "request") as request:
+            release.Zenodo(token="local-test").download(RECORD + "/files/paper.pdf/content", public=True)
+            request.assert_called_once_with("https://zenodo.org", RECORD + "/files/paper.pdf/content",
+                                            accept="*/*", token=None)
+
+
+if __name__ == "__main__":
+    unittest.main()
