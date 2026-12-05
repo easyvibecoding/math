@@ -10,7 +10,7 @@ import sys
 from datetime import date
 from pathlib import Path, PurePosixPath
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 REPO = "easyvibecoding/math"
@@ -19,6 +19,7 @@ JSON = "application/json"
 SERVICE = "easyvibecoding.math.zenodo"
 ACCOUNT = "math-publisher"
 OPEN = {"record": "public", "files": "public"}
+RESERVED_RIGHTS = [{"title": {"en": "All rights reserved where applicable"}}]
 ID = re.compile(r"[1-9][0-9]*")
 PDF_NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*\.pdf")
 
@@ -33,10 +34,16 @@ class ApiError(ReleaseError):
         super().__init__(f"{method} {path.split('?')[0]} returned HTTP {status}.")
 
 
-class RejectRedirects(HTTPRedirectHandler):
+class SameOriginReadRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        # Keep the Authorization header on the selected Zenodo host.
-        return None
+        # Zenodo canonicalizes the latest-version read to the version ID.
+        # Never repeat a write or forward credentials to another origin.
+        source, target = map(urlsplit, (req.full_url, newurl))
+        if (req.get_method() not in {"GET", "HEAD"}
+                or source.scheme != "https" or target.scheme != source.scheme
+                or source.netloc != target.netloc):
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def request(base, path, method="GET", *, accept=JSON, content_type=None, data=None, token=None):
@@ -47,7 +54,7 @@ def request(base, path, method="GET", *, accept=JSON, content_type=None, data=No
         headers["Authorization"] = f"Bearer {token}"
     req = Request(base + path, data=data, headers=headers, method=method)
     try:
-        with build_opener(RejectRedirects()).open(req, timeout=35) as reply:
+        with build_opener(SameOriginReadRedirects()).open(req, timeout=35) as reply:
             return reply.read()
     except HTTPError as exc:
         exc.close()
@@ -126,6 +133,10 @@ def creators_key(metadata):
             for entry in metadata["creators"]]
 
 
+def rights_key(metadata):
+    return metadata.get("copyright"), metadata.get("rights") or []
+
+
 class Paper:
     def __init__(self, manifest):
         if not isinstance(manifest, dict) or set(manifest) - {"commit", "pdfs", "metadata", "previous"}:
@@ -149,12 +160,17 @@ class Paper:
         m = manifest["metadata"]
         required = {"title", "description", "version", "publication_date", "creators",
                     "resource_type", "copyright", "rights"}
-        if set(m) != required or m["rights"] != []:
-            raise ReleaseError("Supply the documented metadata fields and explicit empty rights.")
-        if (not m["copyright"].endswith("All rights reserved.")
-                or not all(m[k].strip() for k in ("title", "description", "version"))
-                or not m["creators"]):
-            raise ReleaseError("Supply the approved copyright, title, description, version, and creators.")
+        if set(m) != required:
+            raise ReleaseError("Supply the documented metadata fields, including explicit rights.")
+        copyright, rights = m["copyright"], m["rights"]
+        keeps_copyright = (
+            isinstance(copyright, str) and copyright.endswith("All rights reserved.") and rights == []
+        )
+        keeps_reserved_rights = self.previous and copyright is None and rights == RESERVED_RIGHTS
+        if not (keeps_copyright or keeps_reserved_rights):
+            raise ReleaseError("Supply the approved rights statement or preserve the prior version's rights.")
+        if not all(m[k].strip() for k in ("title", "description", "version")) or not m["creators"]:
+            raise ReleaseError("Supply the approved title, description, version, and creators.")
         date.fromisoformat(m["publication_date"])
         if m["resource_type"]["id"] not in {"publication-preprint", "publication-workingpaper"}:
             raise ReleaseError("This tool supports preprints and working papers.")
@@ -162,6 +178,8 @@ class Paper:
             person = creator["person_or_org"]
             if person["type"] != "personal" or not person["name"].strip():
                 raise ReleaseError("Supply the approved human creators using personal names.")
+        if copyright is None:
+            m = {key: value for key, value in m.items() if key != "copyright"}
         self.body = {"metadata": {**m, "related_identifiers": [{
             "identifier": self.source, "scheme": "url",
             "relation_type": {"id": "issupplementedby"}, "resource_type": {"id": "software"},
@@ -185,11 +203,11 @@ class Paper:
 
     def check_metadata(self, record):
         m, expected = record["metadata"], self.body["metadata"]
-        for key in ("title", "version", "copyright", "publication_date", "description"):
+        for key in ("title", "version", "publication_date", "description"):
             if m.get(key) != expected[key]:
                 raise ReleaseError(f"Zenodo metadata differs on {key}. Inspect the selected record.")
         if (m["resource_type"]["id"] != expected["resource_type"]["id"]
-                or creators_key(m) != creators_key(expected) or m.get("rights", [])):
+                or creators_key(m) != creators_key(expected) or rights_key(m) != rights_key(expected)):
             raise ReleaseError("Zenodo resource type, creators or license differ from the manifest.")
         if not any(item["identifier"] == self.source and item["scheme"] == "url"
                    and item["relation_type"]["id"] == "issupplementedby"
@@ -273,8 +291,7 @@ def stage(api, paper, pdfs, draft_id):
             return verify(api, paper, latest_id, pdfs, prior)
         if latest_id != paper.previous or prior["metadata"]["title"] != metadata["title"]:
             raise ReleaseError("Select the current version ID for the same paper.")
-        if (prior["metadata"].get("rights", [])
-                or prior["metadata"].get("copyright") != metadata["copyright"]):
+        if rights_key(prior["metadata"]) != rights_key(metadata):
             raise ReleaseError("The prior version's rights are not identical to the manifest.")
     if draft_id:
         already = public_record(api, draft_id)
@@ -310,8 +327,8 @@ def stage(api, paper, pdfs, draft_id):
         raise ReleaseError("The API did not return the requested unpublished draft.")
     if prior and not draft["metadata"].get("version"):
         inherited = draft["metadata"]
-        if (inherited.get("title") != metadata["title"] or inherited.get("rights", [])
-                or inherited.get("copyright") != metadata["copyright"] or listing(api, path, False)):
+        if (inherited.get("title") != metadata["title"]
+                or rights_key(inherited) != rights_key(metadata) or listing(api, path, False)):
             raise ReleaseError("Inherited metadata or files need inspection before staging.")
         draft = api.json(path, "PUT", payload=paper.body)
     paper.check_metadata(draft)
@@ -345,8 +362,7 @@ def publish(api, paper, draft_id, pdfs, receipt):
     if paper.previous:
         prior = api.json(route(paper.previous) + "/versions/latest", public=True)
         if (record_id(prior["id"]) != paper.previous or draft["parent"]["id"] != prior["parent"]["id"]
-                or prior["metadata"].get("rights", [])
-                or prior["metadata"].get("copyright") != paper.body["metadata"]["copyright"]):
+                or rights_key(prior["metadata"]) != rights_key(paper.body["metadata"])):
             raise ReleaseError("The prior version or its rights no longer match.")
     paper.check_metadata(draft)
     check_files(api, path, pdfs, public=False)

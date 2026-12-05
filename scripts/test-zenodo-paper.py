@@ -101,6 +101,21 @@ class ZenodoPaperTests(unittest.TestCase):
             release.publish(self.api, self.paper, "101", PDFS, REVIEW)
         self.assertNotIn("actions/publish", str(self.api.mock_calls))
 
+    def test_adopts_only_exact_reserved_rights_from_previous_version(self):
+        manifest = {**copy.deepcopy(MANIFEST), "previous": "100"}
+        manifest["metadata"].update(copyright=None, rights=release.RESERVED_RIGHTS, version="v2")
+        paper = release.Paper(manifest)
+        draft = draft_record(paper)
+        self.assertNotIn("copyright", paper.body["metadata"])
+        paper.check_metadata(draft)
+        prior_metadata = {**draft["metadata"], "version": "v1", "rights": []}
+        prior = {**draft, "id": "100", "is_published": True, "metadata": prior_metadata}
+        self.api.json.side_effect = [prior]
+        with self.assertRaisesRegex(release.ReleaseError, "prior version.s rights"):
+            release.stage(self.api, paper, PDFS, None)
+        self.api.upload.assert_not_called()
+        self.assertNotIn("'POST'", str(self.api.mock_calls))
+
     def test_stale_or_blocked_review_cannot_publish(self):
         for receipt in ({**REVIEW, "verdict": "block"}, {**REVIEW, "pdf_sha256": {}},
                         {**REVIEW, "scope": "repo"}, {**REVIEW, "notes": ""}):
@@ -135,6 +150,17 @@ class ZenodoPaperTests(unittest.TestCase):
                        {"paper.pdf": "/tmp/paper.pdf"}):
             with self.subTest(values=values), self.assertRaises(release.ReleaseError):
                 release.Paper({**MANIFEST, "pdfs": values})
+
+    def test_latest_redirect_uses_same_origin_read_only(self):
+        handler = release.SameOriginReadRedirects()
+        origin = "https://zenodo.org"
+        req = release.Request(origin + RECORD + "/versions/latest")
+        redirected = handler.redirect_request(req, None, 301, "", {}, origin + RECORD)
+        self.assertEqual(redirected.full_url, origin + RECORD)
+        for other in ("http://zenodo.org", "https://example.com"):
+            self.assertIsNone(handler.redirect_request(req, None, 301, "", {}, other + RECORD))
+        write = release.Request(origin + DRAFT, data=b"{}", method="PUT")
+        self.assertIsNone(handler.redirect_request(write, None, 307, "", {}, origin + RECORD))
 
     def test_public_download_uses_no_auth_header(self):
         with patch.object(release, "request") as request:

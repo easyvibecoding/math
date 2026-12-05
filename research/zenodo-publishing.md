@@ -71,7 +71,10 @@ service **easyvibecoding.math.zenodo.sandbox**. Sandbox DOIs are for testing.
 
    For an authorized new version of an existing paper, add **previous** with
    the latest version's numeric Zenodo ID and use the new version label.
-   Reuse the approved copyright of the series. The tool uses [the
+   Reuse the approved rights of the series. For the earlier custom rights
+   label, set **copyright** to JSON null and **rights** to
+   **[{"title":{"en":"All rights reserved where applicable"}}]**. The tool
+   checks this against the earlier version. It uses [the
    InvenioRDM API](https://inveniordm.docs.cern.ch/reference/rest_api_drafts_records/)
    and checks the actual rights and copyright returned by Zenodo. The
    legacy deposit API can apply a default license, so use the RDM record
