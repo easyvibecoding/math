@@ -3,6 +3,7 @@
 
 import copy
 import importlib.util
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -113,6 +114,26 @@ class UploadTest(unittest.TestCase):
             ("POST", self.api.upload_route + "/expand", None),
             ("POST", self.api.upload_route + "/entry-point", {"relativePath": "tex/paper.tex"}),
         ])
+
+    def test_transport_supplies_bearer_on_stdin_and_part_from_private_file(self):
+        fake_token = "test-credential"
+
+        def run_curl(command, *, input, **kwargs):
+            self.assertEqual(command[:2], ["curl", "-q"])
+            self.assertNotIn("--location", command)
+            self.assertFalse(any(fake_token in arg for arg in command))
+            self.assertIn(b"Authorization: Bearer test-credential\n", input)
+            file_argument = command[command.index("--data-binary") + 1]
+            self.assertTrue(file_argument.startswith("@"))
+            self.assertEqual(Path(file_argument[1:]).read_bytes(), b"exact part bytes")
+            self.assertEqual(Path(file_argument[1:]).stat().st_mode & 0o777, 0o600)
+            return subprocess.CompletedProcess(command, 0, b'{"ok":true}\n200', b'')
+
+        api = client.Hexagon(fake_token)
+        with patch.object(client.subprocess, "run", side_effect=run_curl):
+            result = api.request("/draft-1/uploads/upload-1/parts/1", "PUT",
+                                 part=b"exact part bytes", read_result=True)
+        self.assertEqual(result, {"ok": True})
 
 
 if __name__ == "__main__":

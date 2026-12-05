@@ -1,10 +1,10 @@
 # Hexagon API source uploads
 
 Use [hexagon-upload.py](../scripts/hexagon-upload.py) to stage a standalone TeX
-file or TeX ZIP on a private draft. Prepare a package from the fixed GitHub
-commit and check the public record and account draft list for that version
-before creating a draft. The tool supports creation, uploading, and status
-read-back. Final submission follows the project’s approval process.
+file or TeX ZIP on a private draft using Python 3 and curl. Prepare a package
+from the fixed GitHub commit and check the public record and account draft
+list for that version before creating a draft. The tool supports creation,
+uploading, and status read-back. Final submission follows the project’s approval process.
 [Research instructions](../AGENTS.md) · [Hexagon API specification](https://hexagonmath.org/api/v1/openapi.json)
 
 ## Credential setup

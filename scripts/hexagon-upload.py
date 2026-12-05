@@ -9,9 +9,8 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path, PurePosixPath
-from urllib.error import HTTPError, URLError
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 API_ROOT = "https://hexagonmath.org/api/v1/submissions"
 TOKEN_ENV = "HEXAGON_SUBMISSION_TOKEN"
@@ -25,18 +24,11 @@ class UploadError(Exception):
     pass
 
 
-class RejectRedirects(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        # Keep the bearer credential on the official API origin.
-        return None
-
-
 class Hexagon:
     def __init__(self, token):
-        self.opener = build_opener(RejectRedirects())
         self.token = token
 
-    def request(self, path, method="GET", *, payload=None, part=None, key=None):
+    def request(self, path, method="GET", *, payload=None, part=None, key=None, read_result=False):
         headers = {"Accept": "application/json", "Authorization": f"Bearer {self.token}"}
         data = part
         if part is not None:
@@ -46,19 +38,27 @@ class Hexagon:
             data = json.dumps(payload).encode("utf-8")
         if key:
             headers["Idempotency-Key"] = key
-        request = Request(API_ROOT + path, data=data, headers=headers, method=method)
-        try:
-            with self.opener.open(request, timeout=40) as response:
-                raw = response.read()
-        except HTTPError as error:
-            status = error.code
-            error.close()
-            raise UploadError(f"{method} {path or '/'} returned HTTP {status}.") from None
-        except (URLError, OSError):
+        # Read the bearer header from stdin so it stays out of command arguments.
+        # curl config files and redirects are disabled to keep it on the API host.
+        command = ["curl", "-q", "--silent", "--show-error", "--proto", "=https",
+                   "--max-time", "40", "--header", "@-", "--request", method,
+                   "--write-out", "\n%{response_code}"]
+        header_bytes = "".join(f"{name}: {value}\n" for name, value in headers.items()).encode("ascii")
+        with tempfile.NamedTemporaryFile() as body:
+            if data is not None:
+                body.write(data)
+                body.flush()
+                command.extend(["--data-binary", f"@{body.name}"])
+            response = subprocess.run([*command, API_ROOT + path], input=header_bytes,
+                                      capture_output=True, check=False, timeout=45)
+        raw, _, status = response.stdout.rpartition(b"\n")
+        if response.returncode or not status.isdigit():
             raise UploadError(
                 f"{method} {path or '/'} lost its response. Check the draft before retrying."
-            ) from None
-        expects_json = method == "GET" or (method == "POST" and not path)
+            )
+        if not 200 <= int(status) < 300:
+            raise UploadError(f"{method} {path or '/'} returned HTTP {int(status)}.")
+        expects_json = read_result or method == "GET" or (method == "POST" and not path)
         return json_object(raw, "Hexagon response") if raw and expects_json else {}
 
 
