@@ -1,0 +1,260 @@
+{
+  "sweeps": 292864,
+  "simultaneous_orders": 908,
+  "carriers": {
+    "octahedron": {
+      "active_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 729,
+      "abstract_feasible": 595,
+      "exact_witnesses": 595,
+      "first_impossible_request": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "planar_incidence_requests": 64,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "two-stars": {
+      "active_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 729,
+      "abstract_feasible": 729,
+      "exact_witnesses": 729,
+      "first_impossible_request": null,
+      "planar_incidence_requests": 0,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "star-and-edge": {
+      "active_vertices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 243,
+      "abstract_feasible": 225,
+      "exact_witnesses": 225,
+      "first_impossible_request": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "planar_incidence_requests": 0,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "K5-plus-isolate": {
+      "active_vertices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 243,
+      "abstract_feasible": 147,
+      "exact_witnesses": 147,
+      "first_impossible_request": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "planar_incidence_requests": 0,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "octahedron-minus-edge": {
+      "active_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 729,
+      "abstract_feasible": 727,
+      "exact_witnesses": 727,
+      "first_impossible_request": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "planar_incidence_requests": 144,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "K5-minus-edge-plus-isolate": {
+      "active_vertices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 243,
+      "abstract_feasible": 225,
+      "exact_witnesses": 225,
+      "first_impossible_request": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "planar_incidence_requests": 72,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null,
+      "impossible_orbits": [
+        {
+          "representative": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "size": 12
+        },
+        {
+          "representative": [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          "size": 6
+        }
+      ]
+    },
+    "K5-minus-matching-plus-isolate": {
+      "active_vertices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 243,
+      "abstract_feasible": 243,
+      "exact_witnesses": 243,
+      "first_impossible_request": null,
+      "planar_incidence_requests": 162,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "complement-P6": {
+      "active_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 729,
+      "abstract_feasible": 729,
+      "exact_witnesses": 729,
+      "first_impossible_request": null,
+      "planar_incidence_requests": 324,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "complement-C6": {
+      "active_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 729,
+      "abstract_feasible": 729,
+      "exact_witnesses": 729,
+      "first_impossible_request": null,
+      "planar_incidence_requests": 729,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "complement-C4-and-edge": {
+      "active_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 729,
+      "abstract_feasible": 729,
+      "exact_witnesses": 729,
+      "first_impossible_request": null,
+      "planar_incidence_requests": 567,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "complement-P3-and-C3": {
+      "active_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 729,
+      "abstract_feasible": 729,
+      "exact_witnesses": 729,
+      "first_impossible_request": null,
+      "planar_incidence_requests": 0,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    },
+    "complement-two-C3": {
+      "active_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": 729,
+      "abstract_feasible": 729,
+      "exact_witnesses": 729,
+      "first_impossible_request": null,
+      "planar_incidence_requests": 0,
+      "planar_incidence_impossible": 0,
+      "first_planar_incidence_impossible": null
+    }
+  }
+}

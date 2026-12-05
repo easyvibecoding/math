@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Sharp Five-Line Obstruction to Block-Separated Segment Representations}
+\author{Chia Chuan Hsu}
+\hypersetup{pdftitle={A Sharp Five-Line Obstruction to Block-Separated Segment Representations},
+  pdfauthor={Chia Chuan Hsu}}
+\date{2026-12-03}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the marked-line problem associated with non-strict segment
+representability of rank-four, maximum-vertex-degree-two hypergraphs,
+we give a five-line obstruction with nine contacts. Its contact graph
+is the planar triangular bipyramid. An affine normalization of three
+supporting lines gives a short, exact nonrealizability proof. Both the
+line count and the contact count are sharp. We also give an exhaustive
+rational certificate that every instance with at most six supporting
+lines and a planar split incidence graph has a realization.
+\end{abstract}
+
+\section{Model}
+A simple contact graph of maximum degree four specifies a supporting line at each vertex and
+a marked intersection for every graph edge. A constrained vertex has its
+incident edges partitioned into two nonempty blocks of size at most two.
+On its line one entire block must come before the other, in either
+direction. All marked intersections are distinct. As in the line-order
+reduction~\cite{hsu}, one may take all supporting lines pairwise nonparallel
+and without any triple concurrence. The problem asks only for the
+marked contacts and strict block separation. Other crossings are allowed.
+The reduction identifies this with the remaining geometric case in the
+rank-four question of Dobler et al.~\cite[\S7]{dobler}.
+
+\begin{theorem}\label{thm:obstruction}
+There is an infeasible prescription on the planar triangular bipyramid.
+No instance has fewer supporting lines or fewer contacts and is infeasible.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\coordinate (p) at (-1.5,0);
+\coordinate (q) at (1.5,0);
+\coordinate (r) at (0,1.7);
+\coordinate (a) at (0,.6);
+\coordinate (b) at (0,-1.0);
+\draw (p)--(q)--(r)--cycle (a)--(p) (a)--(q) (a)--(r) (b)--(p) (b)--(q);
+\draw (b) .. controls (-3,-1.5) and (-3,2.7) .. (r);
+\foreach \name/\pt in {1/a,2/b,3/p,4/q,5/r}{
+  \node[draw,circle,fill=white,inner sep=2pt] at (\pt) {$\name$};
+}
+\end{tikzpicture}\hspace{1.1cm}
+\begin{tabular}{c cc}
+\toprule
+Line & Block & Block \\
+\midrule
+$1$ & $3$ & $4,5$ \\
+$2$ & $3$ & $4,5$ \\
+$3$ & $1,2$ & $4,5$ \\
+$4$ & $1,2$ & $3,5$ \\
+$5$ & $1,3$ & $2,4$ \\
+\bottomrule
+\end{tabular}
+\caption{The planar contact graph and its prescribed blocks. Numbered
+vertices in the diagram denote supporting lines, and diagram edges
+denote required marked intersections.}
+\label{fig:obstruction}
+\end{figure}
+
+\begin{proof}
+Use the block prescriptions in Figure~\ref{fig:obstruction}. In any
+realization the three lines numbered 3, 4, 5 form a triangle. By an
+invertible affine change of coordinates, take their equations to be
+$x+y=1$, $x=0$, and $y=0$, respectively. For $i=1,2$ write
+$(a_i,0)$ and $(0,b_i)$ for the two intercepts of line $i$.
+
+The first two splits make the crossing with line 3 extreme relative
+to those intercepts, so $(a_i-1)(b_i-1)>0$. The split on line 5 puts
+the block containing $(1,0)$ entirely to the right of the block
+containing $(0,0)$. Thus $a_1>0$ and $a_2<1$. It follows that $b_2<1$.
+The requested split on line 4 requires the two $b_i$ to be both below
+zero or both above one. Consequently both are negative, which also
+forces $a_1<1$.
+
+The first coordinate $c$ of the intersection of lines 1 and 3 satisfies
+\[
+c=\frac{a_1(b_1-1)}{b_1-a_1}, \qquad
+c-1=\frac{b_1(a_1-1)}{b_1-a_1}.
+\]
+The signs imply $0<c<1$. The crossing is strictly within the block of
+contacts from lines 4 and 5 on line 3, a contradiction.
+
+For sharpness in the number of lines, at most four lines give a
+subcubic instance, already covered by the subcubic realization
+theorem~\cite{hsu}. For sharpness in the number of contacts, iteratively
+remove vertices with at most two neighbours. When reinserting such a
+line, take its contact on each old neighbouring line from the open
+interval left by any full within-block order consistent with the old
+marks. With two old neighbours, the joining line may be oriented to
+place either of its two marks first. Finitely many forbidden choices,
+such as passing through an old intersection, can be avoided. With at
+most eight edges, a nonempty remaining core of minimum degree three has
+at most five vertices. A core of size at most four is subcubic. A core
+of size five has exactly eight edges, and its complement is a matching
+of size two. All its $3^5=243$ constrained prescriptions have exact
+rational realizations in the certificate of Section~\ref{sec:cert}.
+A free vertex can be completed to any permitted split in this case.
+\end{proof}
+
+The 18 infeasible prescriptions of this carrier form two orbits under
+the automorphisms exchanging its apices and permuting its base triangle.
+The first is represented by Figure~\ref{fig:obstruction}. The second
+is represented by the following blocks in order of lines 1 through 5:
+\[
+3|45,\quad 4|35,\quad 14|25,\quad 15|23,\quad 12|34.
+\]
+Use the same coordinate normalization. Write the contact with line 3
+on line $i$ as $\bigl(a_i(1-t_i),b_it_i\bigr)$, so the contacts with
+lines 5 and 4 have parameters $0$ and $1$. The split on 3 gives
+$a_2(1-t_2)>0$. The split on 4 gives $b_1<1$. The split on 5 requires
+both $a_i<0$ or both $a_i>1$. On line 1 the parameter $t_1$ is outside
+$[0,1]$, so the two intercepts have the same sign for $x+y-1$.
+From $b_1<1$ we get $a_1<1$ and then $a_2<0$. On line 2 the singleton
+at parameter 1 is extreme relative to 0 and $t_2$, giving $t_2<1$.
+This implies $a_2(1-t_2)<0$, a contradiction. The catalogue checks that
+these two orbits have sizes 12 and 6 and that all other prescriptions
+on this carrier are realizable.
+
+\paragraph{Forcing a split that is unspecified on input.}
+Remove the prescription from line 5 in Figure~\ref{fig:obstruction}.
+The remaining system is feasible, but every realization must place
+its four contacts in the split $12|34$. If the order induced either
+other split, it would be the impossible prescription of
+Figure~\ref{fig:obstruction} or its image under exchanging 1 and 2.
+The feasible construction takes the normalized triangle and lines
+$y=-2-2x$ and $y=-5-(5/2)x$. Their respective abscissae on line 5
+are $-1,-2$, and on line 3 are $-3,-4$. This gives a forced block
+order, with all four contacts on the forced line already used.
+
+\section{A different planarity restriction}\label{sec:cert}
+The split graph replaces each constrained vertex by two adjacent
+vertices, with each block attached to its own half. The incidence graph
+of the canonical hypergraph encoding~\cite{hsu} is obtained by
+subdivision and doubling the private link as two internally disjoint
+length-two paths. These operations preserve planarity. The split
+graph is planar if and only if the carrier has a spherical rotation
+in which both blocks are contiguous at each constrained vertex. One
+direction follows by contracting the split edges. The other follows by
+splitting each vertex inside a disjoint small disk.
+
+\begin{theorem}\label{thm:six}
+Every marked-line instance on at most six lines with a planar split
+graph admits a rational realization.
+\end{theorem}
+\begin{proof}
+Peeling vertices of degree at most two preserves split planarity,
+and reinserting their lines works as above. Work componentwise. On
+five vertices the complement of a minimum-degree-three core is a
+matching. On six vertices the complementary minimum and maximum degrees
+are one and two. Its components are paths and cycles. Its component
+sizes are $6$, $4+2$, $3+3$, or $2+2+2$, which give respectively
+$2,2,3,1$ graphs up to isomorphism. The remaining cases on at most
+four lines are subcubic. At a free vertex of the core a split can be
+chosen from the consecutive blocks of a planar rotation, with sizes
+two and two or one and two. Hence it suffices to test all fully
+constrained cases in the finite catalogue.
+
+A generic sweep of six lines gives a sequence of adjacent swaps
+from the initial labelling to its reverse, each pair swapping once.
+We enumerate all $292{,}864$ sequences and deduplicate to $908$
+simultaneous crossing lists. We project all labellings of these lists
+to each carrier. This is an upper bound on the possible prescriptions.
+For every prescription in that upper bound, the accompanying
+certificate gives rational slopes and intercepts, tested by exact
+intersection arithmetic. Five-line cases can be padded by an isolated
+line. For planarity we enumerate all cyclic rotations, follow the face
+permutation on directed edges, and retain those with Euler
+characteristic two. The program checks every resulting prescription
+has a rational witness. Selected counts appear in Table~\ref{tab:counts}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Carrier & Prescriptions & Realized & Split-planar \\
+\midrule
+$K_5$ minus one edge & 243 & 225 & 72 \\
+Octahedron & 729 & 595 & 64 \\
+Octahedron minus one edge & 729 & 727 & 144 \\
+$K_5$ minus a size-two matching & 243 & 243 & 162 \\
+\bottomrule
+\end{tabular}
+\caption{Counts are for labelled, fully constrained prescriptions.
+Every split-planar prescription in the table is realized.}
+\label{tab:counts}
+\end{table}
+
+\paragraph{The two infeasible prescriptions on the edge-deleted octahedron.}
+Label lines 0 through 5. Omit contacts 01, 02, 23, and 45, and impose
+\[
+3|45,\quad 23|45,\quad 1|45,\quad 01|45,\quad 01|23,\quad 02|13.
+\]
+The other infeasible prescription is obtained by exchanging 4 and 5.
+For a direct proof normalize line 4 to $y=0$, line 5 to $x=0$,
+and line 1 to $x+y=1$. Use coordinates $(a_i(1-t),b_it)$ on
+lines $i=0,2,3$. Line 2 has its crossing with line 1 outside the interval
+joining its intercepts. Hence $a_2-1$ and $b_2-1$ have the same sign.
+The splits on lines 4 and 5 give opposite signs for $a_0-a_3$ and
+$b_0-b_3$.
+
+The crossing of lines 1 and 3 is outside the intercept segment on
+both lines. Its coordinate product is negative on line 1. On line 3
+that product equals $a_3b_3t(1-t)$ with $t$ outside $[0,1]$.
+It follows that $a_3b_3>0$. Now let $u$ and $v$ be the parameters
+of the common point of lines 0 and 3. Equality of its two coordinates
+gives
+\[
+(a_0-a_3)(1-u)=a_3(u-v),\qquad
+(b_0-b_3)u=b_3(v-u).
+\]
+On line 0 the singleton makes $u(1-u)<0$. The product of the two
+equalities has a positive left side and right side
+$-a_3b_3(u-v)^2\le0$. This contradiction is independent of the catalogue.
+
+The geometric impossibility in Theorem~\ref{thm:obstruction} has a
+separate Lean 4 proof of the contradiction in normalized real
+coordinates. The reduction to those coordinates is the written
+argument above. The finite upper and lower certificates and the
+rotation enumeration use the supplied Python replay.
+
+\section{Relation to prior work}
+Felsner and Weil~\cite{fw} establish the sweep representation of
+Euclidean pseudoline arrangements. Our projection uses the weaker
+two-block prescription and checks six-line projections by exact
+rational witnesses. Chalopin and Gon\c{c}alves~\cite{cg} establish an
+intersection representation for every planar graph, with contact
+orders chosen by the construction. Gon\c{c}alves~\cite{g} gives a
+planar linear hypergraph obstruction under a crossing-free rule with
+marked vertices of degree three. Theorem~\ref{thm:six} uses the
+non-strict rank-four, degree-two reduction and concerns planarity of
+the split incidence graph. The general rank-four complexity question
+and the existence of an infeasible split-planar instance with more
+than six lines remain open here.
+
+\paragraph{AI assistance.} OpenAI Codex assisted in proof exploration,
+formal and computational verification, and preparation of the draft.
+
+\begin{thebibliography}{6}
+\bibitem{dobler} A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+Representing hypergraphs by point-line incidences. DMTCS, 2026.
+\href{https://arxiv.org/abs/2411.13985}{arXiv:2411.13985}.
+\bibitem{hsu} Chia Chuan Hsu. A line-order reduction for rank-four
+segment representability. Zenodo, v2, 2026.
+\href{https://doi.org/10.5281/zenodo.24766918}{doi:10.5281/zenodo.24766918}.
+\bibitem{fw} S. Felsner and H. Weil. Sweeps, arrangements and
+signotopes. Discrete Applied Mathematics 109, 67--94, 2001.
+\href{https://doi.org/10.1016/S0166-218X(00)00232-8}{DOI}.
+\bibitem{cg} J. Chalopin and D. Gon\c{c}alves. Every planar graph is
+the intersection graph of segments in the plane. STOC, 631--638, 2009.
+\href{https://hal.science/lirmm-00395364}{Author manuscript}.
+\bibitem{g} D. Gon\c{c}alves. A planar linear hypergraph whose edges
+cannot be represented as straight line segments. European Journal of
+Combinatorics 30, 280--282, 2009.
+\href{https://www.lirmm.fr/~goncalves/pmwiki/uploads/counter.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "anchor_types": {
+    "anchors": 129,
+    "disjoint_full_pairs": 567,
+    "extensions": 3582
+  },
+  "decoder_checks": 187292,
+  "mixed_balls": {
+    "compatible_pairs": 3692,
+    "single_mixed_ball_counterexample": [
+      1,
+      2,
+      7,
+      12
+    ],
+    "unsplit_radius_two_counterexample": [
+      3,
+      0,
+      15
+    ]
+  }
+}

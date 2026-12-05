@@ -55,6 +55,14 @@ done
 compile_paper "$repo/research/rank-two-psd-completion" paper.tex rank-two-psd-completion
 compile_paper "$repo/research/width-two-relu" paper.tex width-two-relu
 compile_paper "$repo/research/representation-quantization" note.tex representation-quantization
+compile_paper "$repo/research/representation-collisions" note.tex representation-collisions
+compile_paper "$repo/research/four-problem-screening-2026-12-02" finite-interpolation.tex integer-relu-interpolation
+extensions="$repo/research/value-ranked-extensions-2026-12-03"
+compile_paper "$extensions/gram" paper.tex gram-local-phase-relations
+compile_paper "$extensions/layernorm" note.tex layernorm-token-order
+compile_paper "$extensions/compression" report.tex multi-failure-response-codes
+compile_paper "$extensions/craig" note.tex periodic-gauge-completion
+compile_paper "$extensions/segments" paper.tex block-separated-segment-obstruction
 compile_paper "$repo/research/neural-circuits" paper.tex neural-interventions
 compile_paper "$repo/research/neural-circuits" shared-edits.tex shared-interventions
 compile_paper "$repo/research/neural-circuits" silent-queries.tex silent-interventions

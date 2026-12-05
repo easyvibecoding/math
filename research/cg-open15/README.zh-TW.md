@@ -13,7 +13,7 @@
 - **找到限制複製構件的組合引理。** 連通三正則圖的忠實配置一旦出現非零的關聯方程梯度依賴，該依賴會沿所有邊傳播，並且至多只有一個獨立方向。對還有剩餘度數的連通構件，可用這個性質破壞指定端子的共線或共點。 [梯度依賴與構件](STRESS.md)
 - **只用三次曲線會漏掉最小的十點反例。** 同一張 20 頂點圖有整數配置，但任何忠實畫法的十個點都不可能同在一條實平面三次曲線上，換點線角色也一樣。九個以下的點一定共於某條三次曲線，因此十是最小值。 [阿貝爾群證書與最小性](CUBIC-LABELS.md)
 - **切出完整四邊形的六條接邊也有判定演算法。** 這是四條線兩兩相交所得的六點構件。在沒有更小循環割的輸入中，存在這個構件就能用單側誤差的隨機多項式時間判定，有實解就有有理解。另一個最小循環割為六的圖族顯示，用一般位置逐點固定橫座標時，每六個點至少有一個要保留自由。 [書面證明](QUADRILATERAL-PORTS.md) · [工作稿 PDF](quadrilateral-ports.pdf)
-- **最短環長至少 8 的連通輸入都能判定。** 合成一整組環的移動，補掉了最短環長 12、最小循環割 6 的缺口。可實現的連通圖可以在至多二次實數域上畫出。 [工作稿 PDF](cycle-flex.pdf) · [自應力傳播](CYCLE-FLEX.md#self-stress-cycle-products-and-return-derivatives) · [RP 演算法與位元成本](CYCLE-FLEX.md#5-the-recognition-algorithm-and-its-bit-complexity) · [精確重跑](cycle-flex-results.json)
+- **最短環長至少 8 的連通輸入都能判定。** 合成一整組環的移動，補掉了最短環長 12、最小循環割 6 的缺口。可實現的連通圖可以在至多二次實數域上畫出。 [工作稿 PDF](cycle-flex.pdf) · [自應力傳播](CYCLE-FLEX.md#self-stress-cycle-products-and-return-derivatives) · [RP 演算法與位元成本](CYCLE-FLEX.md#5-the-recognition-algorithm-and-its-bit-complexity) · [精確重跑](cycle-flex-results.json) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851095)
 
 一般 CG-Open15 剩下的連通輸入最短環長為 6，沒有大小至多五的循環割，且在點線互換前後皆無完整四邊形。Lean 已核對局部自應力係數、沿邊傳播、閉合路徑乘積、循環流，以及從局部開集推出多項式恆等的步驟。完整圖形歸約與複雜度論證見書面證明。 [自應力與循環運動 Lean](CycleFlex.lean) · [重跑指令](README.md#replay) · [完整四邊形 Lean](QuadrilateralPorts.lean)
 

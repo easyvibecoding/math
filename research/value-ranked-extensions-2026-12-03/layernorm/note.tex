@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\hypersetup{
+  pdftitle={Order Certificates for Dynamic Scalar Attention through LayerNorm},
+  pdfauthor={Chia Chuan Hsu},
+  pdfsubject={Local research working note}
+}
+\title{Order Certificates for Dynamic Scalar\\ Attention through LayerNorm}
+\author{Chia Chuan Hsu}
+\date{3 December 2026 \quad $\cdot$ \quad Working note}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An invariant order of scalar token coefficients gives a margin certificate
+through arbitrarily many post-LayerNorm blocks with genuine input-dependent
+attention. The proof allows different positive normalization parameters
+across tokens. In an eight-block, three-token example, the two required output
+gaps exceed \(1/4096\) throughout the ordered input domain. The product of the
+true coordinate ranges permits a gap below \(-1/5\). A sign change in a separate
+two-token head produces a true negative gap below \(-1/25\).
+\end{abstract}
+
+\section{Ordered token coefficients}
+
+Let \(u_i\) be a centered feature vector with mean square one. Suppose the
+centered preactivation of token \(i\) is \(u_i A_i(z)\), where \(z\) is a vector
+of scalar token coefficients. After LayerNorm with parameter \(\eps_i>0\),
+diagonal gain \(D_i\), and offset \(\beta_i\), token \(i\) is
+\[
+\beta_i+D_i u_i\,\phi(A_i(z)/\sqrt{\eps_i}),
+\qquad
+\phi(t)=\frac{t}{\sqrt{1+t^2}}.
+\]
+Consequently its next scalar state is \(z_i'=\phi(A_i(z)/\sqrt{\eps_i})\)
+provided the next block uses this line and offset. The centered preactivation
+identity must be checked for each block. Width two, direction \(u_i=(1,-1)\),
+unit gain, and zero LayerNorm offset suffice for the examples.
+
+Write \(\K=\{z:1\ge z_1\ge\cdots\ge z_n\ge0\}\). If \(A\) is affine,
+the block maps all of \(\K\) into \(\K\) exactly when the scaled affine values
+are ordered and nonnegative at each of its \(n+1\) prefix vertices. These are
+the zero vector and vectors with the first \(k\) entries one, for \(1\le k\le n\).
+Indeed, \(\phi\) is strictly increasing and sends \([0,\infty)\) into
+\([0,1)\). The barycentric coordinates of \(z\in\K\) at these vertices are
+\(1-z_1,z_1-z_2,\ldots,z_{n-1}-z_n,z_n\). Checking these affine comparisons
+on rational data uses prefix sums, signs, and squaring of the positive radicands.
+
+\section{An attention head with changing scores}
+
+For two rows with common finite key support, let \(p_k\) be the second
+row's softmax weights, and let \(r_k=\exp(s_{1k}-s_{2k})\). The first
+row's weights are \(p_k r_k/\sum_j p_jr_j\). Their weighted scalar values
+therefore differ by \(\operatorname{Cov}_p(r,v)/\sum_j p_jr_j\), where
+\[
+\operatorname{Cov}_p(r,v)
+=\frac12\sum_{k,l}p_kp_l(r_k-r_l)(v_k-v_l).
+\]
+In particular, if the score differences and values increase together, all
+pair summands are nonnegative.
+
+\begin{proposition}
+Let the scores of each head be \(s_{ik}=\lambda z_i z_k\), with
+\(\lambda\ge0\), and its values be \(v_k=z_k\). For any fixed \(z\in\K\),
+the scalar head outputs \(h_i(z)\) are ordered and nonnegative.
+Suppose \(A_i(z)=a z_i+b h_i(z)+c_i\) with \(a,b\ge0\),
+\(c_1\ge\cdots\ge c_n\ge0\), and
+\(0<\eps_1\le\cdots\le\eps_n\). Then post-LayerNorm maps \(\K\) to
+\(\K\), and the conclusion composes across all such blocks.
+\end{proposition}
+
+\begin{proof}
+For \(i<j\), \(s_{ik}-s_{jk}=\lambda(z_i-z_j)z_k\), a nondecreasing
+function of the value \(v_k\) at fixed \(z\). The displayed identity gives
+\(h_i(z)\ge h_j(z)\). Each \(h_i\) is a convex combination of valid \(z_k\),
+so lies in \([0,1]\). Thus \(A\) is ordered and nonnegative. Dividing by the
+positive nondecreasing sequence \(\sqrt{\eps_i}\) and applying \(\phi\)
+preserves the order. Each output lies in \([0,1)\), which provides the
+hypothesis for the next block.
+\end{proof}
+
+If the scaled inputs lie in \([0,T]\) and adjacent scaled gaps are at least
+\(\delta>0\), the mean value theorem gives every adjacent output gap at least
+\(\delta/(1+T^2)^{3/2}\ge\delta/(1+T^2)^2\).
+
+\section{Eight blocks and two controls}
+
+All eight blocks use three width-two tokens and \(a=b=1/2\),
+\(\lambda=1\). The biases are \(c=(3,2,1)/512\). The square-root epsilons
+are \(1\), \(65/64\), and \(33/32\). Use the first feature of each token as
+its class logit. Each scaled
+preactivation is at most \(T=515/512\), and every adjacent scaled gap is at
+least \(\delta=(1/512)/(33/32)=1/528\). Both gaps to the first class are
+at least
+\[
+\frac{\delta}{(1+T^2)^2}=
+\frac{4294967296}{9177896051313}
+>\frac1{4096}.
+\]
+
+\paragraph{Independent ranges.}
+At input \(z=(0,0,0)\), the largest coefficient increases by at most \(3/512\)
+per step. This follows because the head is a convex combination and
+\(\eps_i\ge1\). Its final value is at most \(24/512\). At \(z=(1,1,1)\),
+a current minimum \(m\) gives a next minimum at least
+\(m/\sqrt{m^2+E}\), where \(E=(33/32)^2\). After eight steps, all
+coordinates are at least \(1/\sqrt{\sum_{j=0}^8 E^j}>1/4\).
+The product of the two true coordinate ranges contains the first token
+from the zero input and the second token from the unit input. That
+combined gap is below \(-13/64<-1/5\).
+
+\paragraph{True reversal.}
+Use two tokens, \(a=1/8\), \(b=7/8\), zero offsets and \(\eps_i=1\).
+Change the score factor from \(+1\) to \(-1\). At \(z=(1,0)\)
+the attention outputs are \(1/(1+e)<2/7\) and \(1/2\), using
+\(e>1+1+1/2\). The preactivations are therefore below \(3/8\) and
+exactly \(7/16\), respectively. Squaring the nonnegative normalized
+values gives \(\phi(3/8)^2=9/73<(9/25)^2\) and
+\(\phi(7/16)^2=49/305>(2/5)^2\). The normalized gap is below \(-1/25\).
+The common key support is also needed for the order proof. If the first
+query sees only key two and the second sees only key one, the pure head
+at \(z=(1,0)\) outputs \((0,1)\) even with a positive score factor.
+
+\section{Prior work and verification scope}
+
+For a stochastic affine matrix with zero offsets and common normalization
+scale, the prefix check is the classical stochastic order of rows
+\cite{daley}. The positive scalar head uses the kernel in the
+unnormalized continuous dynamics of Geshkovski et al., equation (6.2)
+\cite{geshkovski}. Here the covariance argument concerns discrete
+normalized blocks and yields an explicit finite-depth margin. DeepT
+certifies dependencies across tokens using multi-norm zonotopes, including
+standard LayerNorm experiments \cite{deept}. Vertex-Softmax gives an exact
+optimum for an independent score box \cite{vertex}. The local invariant
+here uses shared token order. TorchLean studies certified arithmetic
+contracts for actual execution \cite{torchlean}. The present result is
+about the stated real-arithmetic model. General attention weights or key
+masks, trained-model performance, and Float32 deployment require
+additional proof or evidence.
+
+From the artifact directory, run:
+\begin{verbatim}
+python3 -B check.py --verify certificate.json
+\end{verbatim}
+The checker uses rational arithmetic to reproduce the constants and
+enclosures. The Lean
+file \texttt{TokenOrder.lean} verifies the scalar normalization identity,
+monotonicity on nonnegative inputs, the affine prefix criterion, and the
+finite tilted-expectation comparison. The model-to-lemma reductions and
+the derivative margin bound are written proofs.
+
+\paragraph{AI assistance.}
+OpenAI Codex (GPT-6) assisted with derivation, literature comparison,
+proof implementation, exact replay, and preparation of this working note.
+
+\begin{thebibliography}{9}
+\bibitem{daley} D. J. Daley. \href{https://doi.org/10.1007/BF00531852}{Stochastically Monotone Markov Chains}. 1968.
+\bibitem{geshkovski} B. Geshkovski, C. Letrouit, Y. Polyanskiy, and P. Rigollet.
+\href{https://arxiv.org/abs/2305.05465}{The Emergence of Clusters in Self-Attention Dynamics}. 2023.
+\bibitem{deept} G. Bonaert, D. I. Dimitrov, M. Baader, and M. Vechev.
+\href{https://doi.org/10.1145/3453483.3454056}{Fast and Precise Certification of Transformers}. 2021.
+\bibitem{vertex} N. Rezazadeh and A. Gholami Davoodi.
+\href{https://arxiv.org/abs/2605.10974}{Vertex-Softmax: Tight Transformer Verification via Exact Softmax Optimization}. 2026.
+\bibitem{torchlean} R. J. George et al.
+\href{https://arxiv.org/abs/2602.22631}{TorchLean: Formalizing Neural Networks in Lean}. 2026.
+\end{thebibliography}
+\end{document}

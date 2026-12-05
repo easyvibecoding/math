@@ -1,0 +1,15 @@
+{
+  "certified_arithmetic_parity_cases": 120,
+  "irrational_sine_triangle_cases": 3,
+  "malformed_decomposition_rejected": true,
+  "parity_rejection_false_without_promise": true,
+  "randomized_rational_sine_cases": {
+    "feasible": 110,
+    "infeasible": 70,
+    "largest_bag_table": 8,
+    "uses_paths_outside_bag": 86
+  },
+  "theta_separately_feasible_but_jointly_infeasible": true,
+  "width_two_diameter_two_distinct_labels": 178,
+  "width_two_diameter_two_negative_control": true
+}

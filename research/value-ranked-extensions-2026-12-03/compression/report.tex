@@ -1,0 +1,303 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.83in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdftitle={Directional Diameter Bounds for Multi-Failure Response Codes},
+  pdfauthor={Chia Chuan Hsu},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Directional diameter bounds for multi-failure response
+codes}\label{directional-diameter-bounds-for-multi-failure-response-codes}
+
+Chia Chuan Hsu
+
+\subsection{Setting}\label{setting}
+
+Continue the binary version of the public chain in
+\href{https://doi.org/10.5281/zenodo.24766938}{A Failure Threshold for
+Hidden Weights in Planar Graphs}. Each cell has a hidden weight \(3\) or
+\(4\), represented by a subset \(A\subseteq[n]\) of the weight-four
+cells. Each finite numerical response is a public additive term plus
+\(|S\cap A|\), with \(|S|\le r\). Every \(S\) of size at most \(r\) can
+be queried. This covers the fixed-terminal distance and the total
+spanning forest weight, separately or together. Reachability and any
+component count are public. The encoder is deterministic and the
+estimate may be real.
+
+Fix \(s=\lfloor 2\epsilon\rfloor\ge1\) and assume \(r\ge s+1\). Two
+inputs \(A,B\) can share a code exactly if their \textbf{asymmetric
+distance} \[d_{\mathrm a}(A,B)=\max(|A\setminus B|,|B\setminus A|)\] is
+at most \(s\). Indeed the largest query difference in each direction is
+the corresponding difference size truncated at \(r\). A pairwise
+compatible class admits one decoder: use the midpoint of its minimum and
+maximum responses, evaluated separately for each query and output. These
+facts were established in the previous working note.
+
+Write \(M_s(n)\) for the smallest number of response codes. The new
+bound, for fixed \(s\) as \(n\) grows, is
+\[(2^s\lfloor s/2\rfloor!\lceil s/2\rceil!-o(1))\frac{2^n}{n^s}
+ \ \le\ M_s(n)\ \le\
+ ((s+1)s^s+o(1))\frac{2^n}{n^s}.\] The sharper lower constant comes from
+a structural result about a single class. Its capacity bound for a class
+meeting the middle ranks is asymptotically attained. The constants of
+the whole cover remain apart for \(s\ge2\).
+
+\subsection{The structure of a large
+class}\label{the-structure-of-a-large-class}
+
+For a center \(C\) and nonnegative \(u,v\) with \(u+v=s\), put
+\[B_{u,v}(C)=\{X\subseteq[n] : |C\setminus X|\le u,\ |X\setminus C|\le v\}.\]
+Every pair in \(B_{u,v}(C)\) has asymmetric distance at most \(s\), by
+splitting each directed difference at \(C\).
+
+\textbf{Proposition.} Every nonempty family \(\mathcal F\) of asymmetric
+diameter at most \(s\) lies, apart from \(O_s(n^{s-1})\) members, inside
+one \(B_{u,v}(C)\). For fixed \(s\), if \(\mathcal F\) contains a set of
+size \(n/2+O(n^{3/4})\), then
+\[|\mathcal F|\ \le\ (1+o(1))\frac{n^s}{2^s\lfloor s/2\rfloor!\lceil s/2\rceil!}.\]
+The leading coefficient is attained by
+\(B_{\lfloor s/2\rfloor,\lceil s/2\rceil}(C)\) with
+\(|C|=\lfloor n/2\rfloor\).
+
+\textbf{Proof.} Let \(d\le s\) be the actual diameter, with the
+singleton case immediate. Choose \(A,B\in\mathcal F\) with
+\(|A\setminus B|=d\). Put \(I=A\cap B\), \(P=A\setminus B\),
+\(Q=B\setminus A\), and \(O=[n]\setminus(A\cup B)\). For
+\(X\in\mathcal F\), set \(U_X=I\setminus X\), \(V_X=X\cap O\),
+\(R_X=X\cap(P\cup Q)\) and \(u_X=|U_X|,\ v_X=|V_X|\). In
+\(|A\setminus X|\le d\), the term from \(P\) is \(d-|X\cap P|\). This
+yields \(u_X\le |X\cap P|\). In \(|X\setminus B|\le d\), the term from
+\(P\) is \(|X\cap P|\). This yields \(v_X\le d-|X\cap P|\). Thus
+\(u_X+v_X\le d\). The core \(P\cup Q\) has size at most \(2d\).
+
+Members with \(u_X+v_X\le d-1\) have at most \(d-1\) free-coordinate
+changes and contribute \(O_d(n^{d-1})\). If there is a member with
+\(u_X+v_X=d\), fix one such \(X\). For another member \(Y\) with
+\(u_Y+v_Y=d\), suppose \(U_X\cap U_Y=V_X\cap V_Y=\varnothing\). The
+three regions \(I,P\cup Q,O\) give
+\[|X\setminus Y|=u_Y+v_X+|R_X\setminus R_Y|,\qquad
+ |Y\setminus X|=u_X+v_Y+|R_Y\setminus R_X|.\] The two distances sum to
+\(2d+|R_X\triangle R_Y|\) and are both at most \(d\). Hence \(R_X=R_Y\)
+and the first distance forces \(u_Y\le u_X\), while the second forces
+\(u_X\le u_Y\). A member of any other full type \((u_Y,R_Y)\) therefore
+shares at least one of its free-coordinate changes with \(X\). There are
+at most \(d\) places to share, at most \(d-1\) other free-coordinate
+changes, and at most \(2^{2d}\) cores. These other full types together
+contribute \(O_d(n^{d-1})\).
+
+The one surviving full type lies in \(B_{u_X,v_X}(I\cup R_X)\) and has
+at most \[\binom{|I|}{u_X}\binom{|O|}{d-u_X}\] members. If there are no
+full types, all members are in the \(O_d(n^{d-1})\) term. If \(d<s\),
+the argument gives \(|\mathcal F|=O_s(n^{s-1})\). For the central-size
+assertion, compatibility bounds the sizes of all members within \(s\) of
+one another. Both \(|I|\) and \(|O|\) are \(n/2+O_s(n^{3/4})\). At
+\(d=s\) the maximum of the displayed product has leading term
+\((n/2)^s/(\lfloor s/2\rfloor!\lceil s/2\rceil!)\). A balanced mixed
+ball about a central center has this leading size, since choices of
+deleted versus added coordinates are independent. \(\square\)
+
+\subsection{Consequences for coding}\label{consequences-for-coding}
+
+Ranks within \(\lceil n^{3/4}\rceil\) of \(n/2\) have
+\(2^n(1-O(n^{-1/2}))\) words by Chebyshev's inequality. Every code that
+covers any one of these words obeys the upper bound in the proposition.
+Dividing gives the lower bound for \(M_s(n)\). The ordinary
+Hamming-diameter argument gives only \((s!-o(1))2^n/n^s\), by applying
+Kleitman's theorem at diameter \(2s\), since this ignores the
+directional requirement. Without the middle-rank condition, that theorem
+gives the exact capacity: the ordinary Hamming ball of radius \(s\)
+around the empty set has diameter at most \(s\) in the asymmetric
+distance and attains the bound for \(n>2s\). At \(s=2\) the lower
+constant improves from \(2\) to \(4\).
+\href{https://arxiv.org/html/1812.05989\#S1.Thmtheorem1}{Kleitman
+theorem and proof}
+
+For the upper bound, every ordinary Hamming ball of radius \(s\) about
+\(C\) is the union of \(s+1\) mixed balls \(B_{u,s-u}(C)\). Store a
+covering center and one such split. For a subset query \(S\), the true
+count differs from \(|S\cap C|\) by a value in \([-u,s-u]\), so adding
+\((s-2u)/2\) suffices for uniform additive error \(s/2\). The same
+offset works on each finite scalar query in the chain. Divide the \(n\)
+coordinates into \(s\) nearly equal blocks and take the product of
+binary radius-one coverings in those blocks. The
+\href{https://www.mathnet.ru/eng/ppi717}{Kabatianskii--Panchenko
+radius-one theorem} gives \((1+o(1))2^{n_j}/(n_j+1)\) centers in each
+block. Their product covers the full cube to Hamming radius \(s\) with
+\((s^s+o(1))2^n/n^s\) centers. The split multiplier is \(s+1\).
+
+An additional comparison uses the radius-two linear code family from
+\href{https://arxiv.org/html/2609.16078v1\#S2}{Davydov--Marcugini--Pambianco--Wu,
+Theorem 2.1}: for every \(t\ge14\), at \(n_t=51\cdot2^{t-5}-1\), its
+redundancy is \(2t\), so three splits give \[M_2(n_t)\le 3\,2^{n_t-2t}
+   = \left(\frac{7803}{1024}+o(1)\right)\frac{2^{n_t}}{n_t^2}.\] This
+improves the all-length constant \(12\) along that sequence. The
+construction uses their covering theorem as an external input and the
+split decoder above. Covering density for ordinary radius two is itself
+an active problem.
+\href{https://www.math.tau.ac.il/~krivelev/covcodes.pdf}{Krivelevich--Sudakov--Vu}
+
+\subsection{Prior work and verification
+scope}\label{prior-work-and-verification-scope}
+
+The asymmetric distance is the classical distance for binary asymmetric
+error-correcting codes. Those codes impose a lower bound on distance.
+\href{https://etzion.net.technion.ac.il/files/2016/02/P18.pdf}{Borden}
+uses the same distance, while
+\href{https://arxiv.org/abs/math/0309081}{Cooper--Ellis--Kahng} study
+covers by balls with a fixed one-sided error orientation. Here every
+code denotes a bounded-diameter class, and it may use its own mixture of
+deletions and additions. The search located the classical same-distance
+packing, the fixed-orientation covering, and Hamming-diameter results.
+Priority of the stated two-anchor structure remains unconfirmed.
+
+The Lean 4 file \texttt{DirectionalDiameter.lean} proves the exact two
+directed-difference formulas when free edits are disjoint and the
+consequent equality of the full types, using tagged disjoint regions.
+The counts of types, the asymptotic estimates, and the response-code
+bounds are written proofs. \texttt{replay.py} checks 129 normalized
+anchors, 3,582 extensions, 567 full pairs with disjoint changes, 3,692
+compatible pairs in mixed balls, and 187,292 exact decoder evaluations.
+One four-coordinate compatible family \texttt{(1,\ 2,\ 7,\ 12)} in
+subset bitmasks is contained in no single mixed ball. It verifies that
+the structure statement needs to allow exceptions.
+
+From the checkout root, check the Lean part.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{lake}\NormalTok{ env lean }\AttributeTok{{-}DwarningAsError}\OperatorTok{=}\NormalTok{true research/value{-}ranked{-}extensions{-}2026{-}12{-}03/compression/DirectionalDiameter.lean}
+\end{Highlighting}
+\end{Shaded}
+
+Run the exact finite checks from this directory.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3} \AttributeTok{{-}B}\NormalTok{ replay.py }\KeywordTok{|} \FunctionTok{diff} \AttributeTok{{-}u}\NormalTok{ results.json }\AttributeTok{{-}}
+\end{Highlighting}
+\end{Shaded}
+
+Rebuild \href{report.pdf}{the PDF} from \href{report.tex}{the standalone
+TeX source} with TeX Live's XeLaTeX.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{xelatex} \AttributeTok{{-}interaction}\OperatorTok{=}\NormalTok{nonstopmode }\AttributeTok{{-}halt{-}on{-}error}\NormalTok{ report.tex}
+\ExtensionTok{xelatex} \AttributeTok{{-}interaction}\OperatorTok{=}\NormalTok{nonstopmode }\AttributeTok{{-}halt{-}on{-}error}\NormalTok{ report.tex}
+\end{Highlighting}
+\end{Shaded}
+
+After editing this note, regenerate the TeX source with Pandoc. The
+English report omits the language navigation line.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{awk} \StringTok{\textquotesingle{}NR != 3\textquotesingle{}}\NormalTok{ README.md }\KeywordTok{|} \ExtensionTok{pandoc} \AttributeTok{{-}{-}from}\OperatorTok{=}\NormalTok{markdown+tex\_math\_single\_backslash }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}standalone} \AttributeTok{{-}{-}to}\OperatorTok{=}\NormalTok{latex }\AttributeTok{{-}{-}pdf{-}engine}\OperatorTok{=}\NormalTok{xelatex }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}V}\NormalTok{ geometry:margin=0.83in }\AttributeTok{{-}V}\NormalTok{ colorlinks=true }\AttributeTok{{-}o}\NormalTok{ report.tex}
+\end{Highlighting}
+\end{Shaded}
+
+The middle-rank covering density at \(s=2\) and the finite optimum
+number of fixed-width bits at arbitrary lengths remain open in this
+note.
+
+\paragraph{AI assistance.} OpenAI Codex assisted with the proof exploration,
+formalization, exact replay and manuscript preparation.
+
+\end{document}

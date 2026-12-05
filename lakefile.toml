@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "DawarShahCounterexamples", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "QutritSatisfiability", "BasisBound", "OrthogonalCycleObstructions", "OrthogonalCycleStability", "SharedPerturbation", "WidthThreeFixedAlphabet", "GramGap", "PerlesOrthogonality", "PriorityCapacity", "PlanarElimination", "DegreeFourPSD", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "WidthTwoReLU", "CollisionFloor", "SyntheticAxis", "GroundedResidual", "CoupledAttention", "AttentionMinimum", "CertifiedEditDistance", "OptionalCycles", "RangeSpanningForest", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry", "StrictSegmentDegree", "CommonSupports", "ForcedExtra", "K8Conflict", "CycleClosure", "FourCut", "FiveCut", "CubicLabels", "QuadrilateralPorts", "CycleSign", "CycleFlex"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "DawarShahCounterexamples", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "QutritSatisfiability", "BasisBound", "OrthogonalCycleObstructions", "OrthogonalCycleStability", "SharedPerturbation", "WidthThreeFixedAlphabet", "GramGap", "PerlesOrthogonality", "PriorityCapacity", "PlanarElimination", "DegreeFourPSD", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "WidthTwoReLU", "CollisionFloor", "SyntheticAxis", "GroundedResidual", "CoupledAttention", "AttentionMinimum", "CertifiedEditDistance", "OptionalCycles", "RangeSpanningForest", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry", "StrictSegmentDegree", "CommonSupports", "ForcedExtra", "K8Conflict", "CycleClosure", "FourCut", "FiveCut", "CubicLabels", "QuadrilateralPorts", "CycleSign", "CycleFlex", "AxisLinearPatches", "RepresentationCollisions", "BagPhases", "TokenOrder", "DirectionalDiameter", "ReflectPlaquette", "FiveLineObstruction"]
 
 [[require]]
 name = "mathlib"
@@ -415,4 +415,39 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "CycleFlex"
 srcDir = "research/cg-open15"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "AxisLinearPatches"
+srcDir = "research/four-problem-screening-2026-12-02"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "RepresentationCollisions"
+srcDir = "research/representation-collisions"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "BagPhases"
+srcDir = "research/value-ranked-extensions-2026-12-03/gram"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "TokenOrder"
+srcDir = "research/value-ranked-extensions-2026-12-03/layernorm"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "DirectionalDiameter"
+srcDir = "research/value-ranked-extensions-2026-12-03/compression"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "ReflectPlaquette"
+srcDir = "research/value-ranked-extensions-2026-12-03/craig"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "FiveLineObstruction"
+srcDir = "research/value-ranked-extensions-2026-12-03/segments"
 leanOptions = { warningAsError = true }

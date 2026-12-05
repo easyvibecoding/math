@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsthm,amsmath}
+\usepackage[pdftitle={Plaquette-Preserving Completion of Periodic Gauge Fields},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Plaquette-Preserving Completion of Periodic Gauge Fields}
+\author{Chia Chuan Hsu}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A product patch of a periodic lattice may have full periodic axes and axes
+restricted to arcs. When each restricted arc occupies at most half its period,
+link data on the patch admit a smooth completion on the same lattice that
+exactly preserves the largest plaquette error. For a cylinder the half-period
+threshold is sharp, even allowing noncommutative completions. We give a
+rational \(SU(2)\) example and explain how the completion transfers uniform
+exterior comparison estimates to a smooth support decomposition.
+\end{abstract}
+
+\begin{proposition}[Completion]
+Let a finite lattice be a product of cycles of periods at least three, with
+links valued in a compact subgroup of \(U(N)\). On each coordinate choose a
+full cycle or an arc of \(m\) edges in a cycle of length \(L\), with \(2m\le L\).
+On the product patch the link restriction has a smooth right inverse that
+preserves \(\max_p\|I-U_p\|\), where \(U_p\) is the plaquette holonomy and
+\(\|\cdot\|\) is the operator norm.
+\end{proposition}
+
+\begin{proof}
+On a restricted coordinate translate its initial vertex to \(0\) and use
+\(k\mapsto \min\{k,m,L-k\}\) for \(0\le k\le L\). It fixes the arc, has matching
+endpoint values, and moves at most one unit per step. Use identity on each full
+coordinate and pull the links back under the product map. A constant image
+edge contributes \(I\), and a reversed edge contributes an inverse.
+Every plaquette maps to a backtrack or one input plaquette. In the latter case
+a change of orientation or start of the boundary word gives an inverse or a
+conjugate. Each preserves \(\|I-U_p\|\). Every input plaquette is reproduced.
+\end{proof}
+
+With arbitrary \(m<L\), retrace the arc in steps of size at most
+\(\max(1,\lceil m/(L-m)\rceil)\) along the complementary part of the cycle.
+Pull each link back to a straight path of this size. Each plaquette maps
+to a rectangle of side lengths at most \(q_i,q_j\) in directions \(i,j\).
+Its holonomy is a product of conjugates of at most \(q_iq_j\) input
+plaquette holonomies, by cancellation of internal edges. The norm bound in
+these two directions becomes \(q_iq_j\) times the original error.
+
+\begin{proposition}[Sharpness on cylinders]
+For an \(m\)-column arc with \(L/2<m<L\), crossed with a full circle of period
+\(M\), \(SU(N)\) link fields whose plaquette error is arbitrarily small can
+require a larger error in every completion on the same torus. The
+lower bound on any uniform error factor is \(m/(L-m)\).
+\end{proposition}
+
+\begin{proof}
+Use \(W_x\) for the transverse Wilson loop at column \(x\). Let \(H_y\) be the
+horizontal links to the next column and \(V_y,V'_y\) the transverse links in
+the two columns, in cyclic order. Since
+\(P_y=H_yV'_yH_{y+1}^{-1}V_y^{-1}\),
+the conjugate \(H_0W_{x+1}H_0^{-1}\) equals \(\prod_y(P_yV_y)\). The target
+product differs from \(W_x\) by at most \(\sum_y\|I-P_y\|\), telescoping with
+unitary factors. Thus
+\[
+ \big|\|W_{x+1}-I\|-\|W_x-I\|\big|\le M\epsilon
+\]
+if all plaquette errors in this column are at most \(\epsilon\).
+
+Set the prescribed horizontal links to \(I\) and transverse links in column
+\(x\) to \(A^x\), with
+\(A=\mathrm{diag}(e^{i\alpha},e^{-i\alpha},1,\ldots,1)\).
+All prescribed plaquettes equal \(A\).
+The end loops are \(W_0=I\) and \(W_m=A^{mM}\). Following the complementary
+\(L-m\) columns bounds \(\|A^{mM}-I\|\) by their \((L-m)M\) plaquette errors.
+Dividing by \((L-m)M\|A-I\|\) and letting \(\alpha\) tend to zero yields
+the claimed lower factor.
+\end{proof}
+
+On a \(3\times3\) torus take \(m=2\) and the nontrivial eigenvalue
+\(u=(9999+200i)/10001\) for \(A\in SU(2)\). The six prescribed plaquettes have
+squared error \(4/10001\). The missing column's squared budget for the
+Wilson-loop difference is \(36/10001\). The required change has squared norm
+\[
+ \frac{14390401887904001440000}{1000600150020001500060001}>\frac{36}{10001}.
+\]
+The lower and upper factors agree when \(m/(L-m)\) is an integer.
+
+\section*{Transfer to a smooth support decomposition}
+
+Suppose a rooted function \(b(U)\) of admissible fields has summed
+derivative bounds \(C_\ell a_h\) at every order, with an exponential tail for
+tuples containing a distant derivative index. Suppose also that when two
+fields agree to radius \(r\), the summed differences for derivatives
+supported within radius \(r/2\) are \(O(C_\ell a_h e^{-\eta r})\).
+Take the sum of per-tuple suprema in both hypotheses and use an exponential
+rate independent of the fixed derivative order.
+
+Use radius \(r\) arcs on axes with \(L\ge4r\) and full cycles otherwise.
+The nested patches lie in radius \(2r\) and contain the radius-\(r\) cube.
+Let \(E_r\) complete the restriction to the \(r\)-th patch. Telescope
+\(b(E_r(U))-b(E_{r-1}(U))\), with base term \(b(E_1(U))\).
+In the chain rule, derivatives in the common inner patch evaluate unchanged
+ambient links and use the comparison estimate. Any outside link uses the
+derivative tail. Each differentiable output link depends on a unique input
+link, with either the identity map or inversion. Summing over input tuples
+therefore adds only constants depending on the order and group.
+Multiplying each difference by local plaquette cutoffs adds polynomial
+factors in \(r\), preserves exponential summability, and extends each term
+smoothly by zero to unrestricted patch inputs. The sum agrees with \(b\)
+on the stricter admissible domain where the cutoffs equal one.
+
+Craig obtains a free local gap and a smooth support decomposition by a
+finite polynomial route \cite[Appendices B.3 and C.5]{craig}. The transfer
+here gives a separate geometric construction. Its application to the
+weakly interacting current still requires the stated uniform exterior
+comparison. The completion may change a prescribed global holonomy or
+sector when one is fixed in addition to the plaquette condition.
+
+\section*{Verification}
+Lean 4 checks the one-axis fold, the necessary period length for a
+one-step return path, and all nine holonomy orientation and collapse
+cases. The coordinate product, analytic transfer and sharpness
+propositions use the written arguments above. The companion Python
+checker uses rational quaternion arithmetic to verify 2,959 faces
+on six tori and the strict obstruction above. These small replays are
+separate from a simulation of the Craig fermion system.
+
+\paragraph{AI assistance.} OpenAI Codex assisted with the derivation,
+formalization, exact replay and manuscript preparation.
+
+\begin{thebibliography}{1}
+\bibitem{craig} Craig, \emph{A gauge-invariant measure for lattice chiral
+fermions}, Appendices B and C. \url{https://arxiv.org/abs/2610.09093v1}.
+\end{thebibliography}
+\end{document}

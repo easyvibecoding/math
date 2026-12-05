@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\relu}{\sigma}
+\title{When an Input Domain Exposes a Representation Collision}
+\author{Chia Chuan Hsu}
+\date{December 2, 2026\\Working note}
+\hypersetup{pdfauthor={Chia Chuan Hsu},pdftitle={When an Input Domain Exposes a Representation Collision}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A fixed representation can support exact prediction on one input domain
+and force errors on another. We isolate this mechanism in a width-two ReLU
+example with a sharp threshold. At that threshold two differently labeled
+inputs have the same hidden state, giving an unavoidable worst-case absolute
+error of one. Yet the continuous classification error has probability zero
+at the threshold and rises continuously beyond it. In a second controlled
+experiment, both input marginals and the Pearson correlation stay fixed
+while this information loss appears. We give rational certificates for the
+reachability queries, compare with readout failure in the absence of collisions,
+and derive the effect of a Lipschitz constraint on the readout.
+\end{abstract}
+
+\section{Loss forced by a representation}
+
+Let \(D\) be a nonempty input domain, \(y:D\to\R\) a bounded target,
+\(h:D\to Z\) a fixed representation, and \(g:Z\to\R\) a readout.
+We measure the loss \(\lvert g(h(x))-y(x)\rvert\). Failure at tolerance
+\(\delta\) means loss \(\ge\delta\), including equality.
+
+\begin{proposition}\label{prop:gap}
+If \(h(x)=h(x')\), then at least one of their losses is at least
+\(\lvert y(x)-y(x')\rvert/2\). The infimum worst-case loss over
+unrestricted readouts is exactly half the supremum of these label gaps.
+\end{proposition}
+
+\begin{proof}
+Use the triangle inequality through the common prediction \(g(h(x))\).
+For the reverse bound, assign to each nonempty fiber the midpoint of
+its infimum and supremum label. Boundedness makes each midpoint finite.
+Its loss on that fiber is at most half the fiber's label diameter.
+\end{proof}
+
+For binary classification, a deterministic readout gives one label per
+fiber. For a discrete distribution its best possible error is the sum,
+over fibers, of the smaller of their positive and negative masses.
+This follows by minimizing the contribution of each fiber separately.
+The continuous example below uses the same argument with the two joint
+densities of the score and label.
+
+\section{A sharp threshold with frozen weights}
+
+Write \(\relu(t)=\max(0,t)\). Use input \((u,b)\) with \(b\in\{-1,1\}\),
+truth \(y(u,b)=b\), representation \(h(u,b)=(\relu(u+3),0)\), and
+fixed score \(f=h_1-3\), where \(h_1\) is the first coordinate.
+For \(0\le r\le 3/2\), define
+\[
+ D_r=\{(u,b):b\in\{-1,1\},\ b-r\le u\le b+r\}.
+\]
+The ReLU receives positive input throughout this range, so \(f=u\).
+Maximum absolute error over \(D_r\) is \(r\), attained at interval endpoints.
+Thus a failure at tolerance \(1\) exists exactly when \(r\ge1\).
+The two classes also first share a hidden state at \(r=1\), with \(u=0\)
+for both. For \(r<1\) the separation in the first representation coordinate
+is \(2(1-r)\). Proposition~\ref{prop:gap} makes the optimal worst-case
+absolute error \(0\) for \(r<1\) and \(1\) for \(r\ge1\).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=.72cm]
+ \draw[->,gray] (-2.65,0)--(2.65,0) node[right] {\(u\)};
+ \foreach \x in {-2,-1,0,1,2} {
+   \draw[gray] (\x,-.08)--(\x,.08);
+   \node[below,gray] at (\x,-.08) {\(\x\)};
+ }
+ \foreach \r/\y/\caption in {.8/3/{\(r<1\)},1/2/{\(r=1\)},1.2/1/{\(r>1\)}} {
+   \pgfmathsetmacro{\negstart}{-1-\r}
+   \pgfmathsetmacro{\negend}{-1+\r}
+   \pgfmathsetmacro{\posstart}{1-\r}
+   \pgfmathsetmacro{\posend}{1+\r}
+   \node[left] at (-2.45,\y) {\caption};
+   \draw[very thick,teal] (\negstart,\y+.11)--(\negend,\y+.11);
+   \draw[very thick,orange!80!black] (\posstart,\y-.11)--(\posend,\y-.11);
+ }
+ \draw[dotted] (0,.48)--(0,3.45);
+ \node[teal] at (-1.4,3.58) {\(b=-1\)};
+ \node[orange!80!black] at (1.4,3.58) {\(b=1\)};
+\end{tikzpicture}
+\caption{Crossing the threshold changes whether the two label classes can
+produce the same score coordinate. The model and target function are fixed.}
+\end{figure}
+
+For distributional evaluation, let \(b\) be balanced and \(u\) uniform
+on its class interval. At \(r=0\) the distribution has two atoms with
+zero loss. For \(r>0\), the probability of absolute loss at least one
+is \((r-1)_+/r\), by summing the two outer tails. The classification rule
+assigns label \(+1\) at a zero score. The fixed sign classifier's error is
+\((r-1)_+/(2r)\). It is also optimal among deterministic readouts of \(h\).
+On the overlap the two label densities are equal, and on each exclusive
+part the sign is correct. At the boundary \(r=1\), the common score has
+zero mass. At \(r=101/100\), a grid of ten midpoint samples per class
+records no absolute-loss failures even though the exact error event has
+probability \(1/101\). Its largest sampled loss is \(909/1000\).
+
+\section{Separate interventions}
+
+\paragraph{Change the law on fixed support.}
+Fix \(r=3/2\). Conditionally on each \(b\), place mass \(\theta\) uniformly
+on the shared score interval and the remaining mass uniformly on that
+class's exclusive interval. For \(0<\theta<1\), the support and worst loss
+remain fixed. The fixed and optimal classification errors are both
+\(\theta/2\), so \(\theta=1/100\) and \(\theta=1/2\) yield \(1/200\)
+and \(1/4\) respectively. The absolute-loss failure probabilities are
+\(\theta/2+(1-\theta)/4\).
+
+\paragraph{Change dependence while holding marginals and correlation fixed.}
+Let \(u\) be uniform on \((-2,-1,1,2)\) and keep \(b\) balanced. In law A,
+the respective labels are \((-1,1,-1,1)\). In law B, the four conditional
+probabilities of \(b=1\) are \((1/4,1/2,1/2,3/4)\). Both laws have the
+same marginals and \(\mathbb E[ub]=1/2\), hence Pearson correlation
+\(1/\sqrt{10}\). Law A has a label uniquely determined by \(h\), while
+law B presents different labels at each score. The error measurements
+are exact finite sums.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Quantity & Law A & Law B\\
+\midrule
+Worst absolute loss of \(f\) & \(2\)&\(3\)\\
+Probability of absolute loss at least one & \(1\)&\(3/4\)\\
+Classification error of the fixed sign rule & \(1/2\)&\(3/8\)\\
+Best classification error using \(h\) & \(0\)&\(3/8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fixed classifier scores better on law B even as the information
+available to the best readout decreases. Scalar correlation alone leaves
+these effects undetermined.
+
+In fact \(0\) and \(3/8\) are the sharp extremes of optimal classification
+error under these marginals and correlation. To see the upper bound,
+write \(d_u=\Pr(b=1\mid u)-1/2\). The correlation constraint gives
+\(\sum_u u d_u=1\), and \(|u|\le2\) then gives
+\(\sum_u |d_u|\ge1/2\). The optimal error is
+\(1/2-\tfrac14\sum_u|d_u|\le 3/8\).
+The two laws attain the extremes. In the mixture
+\((1-\lambda)\mathrm A+\lambda\mathrm B\), the marginals and
+correlation stay fixed and the optimal error is \(3\lambda/8\).
+For every \(\lambda>0\), the worst-case loss forced by the representation
+is already one. Thus the entire interval \([0,3/8]\) of optimal
+classification errors is compatible with these same summaries.
+
+\paragraph{Retain one feature.}
+Replace the zero feature with \(\relu(b+1)\) and read it out as
+\(\relu(b+1)-1\). This gives exactly \(b\) over the same two-slice
+domain with the same hidden width. Keeping the old readout after this
+change leaves its losses unchanged. Conversely \(f=-u\) yields complete
+classification failure at \(r=99/100\) with a collision-free representation.
+
+\paragraph{Restrict the readout on a collision-free support.}
+On law A, an affine score in \(h_1=u+3\) can change its sign at most once,
+and its optimal classification error is \(1/4\). For example, \(2u+3\)
+gets three labels right. A nonlinear readout
+\(2u+3-3\relu(u+1)+3\relu(u-1)\) matches every label exactly.
+On this finite set, affine classification with the stated tie rule is
+feasible exactly when all signed margins can be at least one. Given any
+separator, add a small positive intercept to make positive examples
+strict without changing the negative signs, then scale.
+
+\paragraph{Relax the input geometry.}
+At \(r=99/100\) the exact two slices have no failure. If each label is
+allowed to use the full marginal score interval, the relaxed set
+contains, for example, \((u,b)=(-199/100,1)\), a failure with loss
+\(299/100\). It pairs a valid coordinate with the wrong class slice.
+
+\section{Near collisions for bounded readouts}
+
+Suppose the readout is required to be \(K\)-Lipschitz, \(K\ge0\), in the
+representation coordinate. The best worst absolute error on \(D_r\) is
+\[
+ E_K(r)=\max\{0,1-K(1-r)_+\}.
+\]
+For \(r<1\), the closest cross-label pair has separation \(2(1-r)\).
+If both errors are at most \(\epsilon\), the triangle inequality through
+the two predictions gives \(2\le2\epsilon+2K(1-r)\).
+The clipped score
+\(\min(1,\max(-1,Ku))\) attains this bound on both slices.
+For \(r\ge1\) a collision forces a loss of at least one and the constant
+zero score attains one. Thus at \(r=99/100\), \(K=50\) has optimal
+error \(1/2\), while \(K=100\) admits exact recovery.
+
+\section{Evidence and scope}
+
+Each score-failure query is split into positive and negative residual
+inequalities for each fixed label. A joint query uses two parallel ReLU
+outputs to compare the representation coordinates of inputs from the
+opposite slices. The local width-two polyhedral verifier generates rational
+witnesses or exact exclusion certificates, and its independent checker
+replays them. The unbounded linear readout feasibility query checks
+affine head expressivity. The distributional figures use exact interval
+lengths and exact atomic summation. The Lean file checks the two-point
+loss bounds, algebra of the two-slice example, and the four-point
+arithmetic upper bound. The full distributional and Lipschitz arguments
+are given above.
+
+Related work proves error lower bounds for invariant representations in
+domain adaptation \cite{zhao} and for downstream robust classifiers
+\cite{zhu}. The present example isolates pointwise label ambiguity in a
+fixed deterministic representation, with separate support and probability
+controls. Exact ReLU reachability follows the established approach of
+intersecting the output image with a target \cite{xiang}; the implementation
+uses the width-two specialization in \cite{width}. The results concern
+these controlled synthetic models. A next empirical test would freeze a
+trained encoder, choose a task and evaluation law before looking at
+results, and compare quantified cross-label feature distances with
+linear and bounded nonlinear readout errors.
+
+\paragraph{AI use.}
+Codex assisted with the derivations, formalization, exact replays, and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{zhao}
+H. Zhao, R. Tachet des Combes, K. Zhang, and G. J. Gordon.
+\href{https://proceedings.mlr.press/v97/zhao19a.html}{On learning invariant representations for domain adaptation}.
+ICML, 2019.
+\bibitem{zhu}
+S. Zhu, X. Zhang, and D. Evans.
+\href{https://proceedings.mlr.press/v119/zhu20e.html}{Learning adversarially robust representations via worst-case mutual information maximization}.
+ICML, 2020.
+\bibitem{xiang}
+W. Xiang, H.-D. Tran, and T. T. Johnson.
+\href{https://arxiv.org/abs/1712.08163}{Reachable set computation and safety verification for neural networks with ReLU activations}.
+IEEE Transactions on Cybernetics, 2018.
+\bibitem{width}
+C. C. Hsu.
+\href{https://doi.org/10.5281/zenodo.24747196}{An input-domain separation for width-two ReLU verification}.
+Version 2, 2026.
+\end{thebibliography}
+\end{document}

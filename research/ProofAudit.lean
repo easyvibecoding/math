@@ -28,6 +28,13 @@ import CubicLabels
 import QuadrilateralPorts
 import CycleSign
 import CycleFlex
+import AxisLinearPatches
+import RepresentationCollisions
+import BagPhases
+import TokenOrder
+import DirectionalDiameter
+import ReflectPlaquette
+import FiveLineObstruction
 import OrthogonalGuards
 import ProjectiveArithmetic
 import ProjectiveChart
@@ -97,6 +104,8 @@ elab "#audit_research" : command => do
     `SharedInterventions, `SilentQueries,
     `OrthogonalEmbeddability,
     `CycleClosure, `FourCut, `FiveCut, `CubicLabels, `QuadrilateralPorts, `CycleSign, `CycleFlex,
+    `AxisLinearPatches, `RepresentationCollisions,
+    `BagPhases, `TokenOrder, `DirectionalDiameter, `ReflectPlaquette, `FiveLineObstruction,
     `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,
     `SparseEditHardness, `HardnessFeasibility, `PhysicalAffine, `PositiveStar,
     `MatroidOrthogonality, `OrthogonalConventions, `DawarShahCounterexamples,

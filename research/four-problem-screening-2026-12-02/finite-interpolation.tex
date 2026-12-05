@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\title{Finite Interpolation by Integer ReLU Networks\\with a Fixed First Layer}
+\author{Chia Chuan Hsu}
+\date{December 2, 2026\\Working note}
+\hypersetup{pdfauthor={Chia Chuan Hsu},pdftitle={Finite Interpolation by Integer ReLU Networks with a Fixed First Layer}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize the finite rational input--output tables interpolable by
+zero-bias ReLU networks with integer weights. The same tables can all be
+interpolated with a fixed first layer of width \(2d\), at most four second-layer
+units per oriented ray, and an integer description computable in polynomial time.
+A stronger construction matches arbitrary prescribed integer linear functions in
+neighborhoods of finitely many distinct oriented rays. Although the fixed
+coordinate layer fits every finite table of maximum values, it cannot represent
+the maximum globally in three or more coordinates. This gives a direct test of
+what finite point evaluations can establish in arithmetic depth questions.
+\end{abstract}
+
+\section{Local interpolation with fixed first weights}
+
+Write \(\sigma(t)=\max(0,t)\). We consider a standard feedforward network
+with two hidden ReLU layers and a scalar linear output. Every bias is zero.
+All three weight arrays are integral. The first layer throughout the construction
+is the list \((\sigma(x_j),\sigma(-x_j))_{j=1}^d\). In particular every integral
+linear form on the input is an integral linear combination of these features.
+An oriented ray is the set of positive multiples of a nonzero vector.
+
+\begin{theorem}\label{thm:germs}
+Let \(v_1,\ldots,v_N\in\R^d\setminus\{0\}\) represent distinct oriented rays.
+For any integral linear forms \(q_1,\ldots,q_N\), there is a network with
+the fixed first layer above and at most \(4N\) second-layer units that
+agrees with \(q_i\) on an open neighborhood of the entire ray through \(v_i\).
+\end{theorem}
+
+\begin{proof}
+For three real scalars \(l,a,q\), set
+\[
+ B(l,a,q)=\sigma(l+a+q)-\sigma(l-a+q)-\sigma(l+a)+\sigma(l-a).
+\]
+If \(|l|+|q|<a\), the first and third terms are active and
+\(B(l,a,q)=q\). If \(a=0\), then \(B(l,a,q)=0\).
+If \(a\ge0\) and \(|l|>a+|q|\), all four preactivations have the
+same sign. If this sign is positive, their affine parts cancel.
+If it is negative, each term is zero.
+
+Fix a center \(v=v_i\) and its target \(q=q_i\).
+Choose \(j\) with \(v_j\ne0\) and set
+\(a(x)=K\sigma(\operatorname{sgn}(v_j)x_j)\) for an integer \(K>0\).
+Choose a real linear form \(L_0\) that vanishes on \(v\) and is nonzero on every
+nonparallel center. This is possible because on the space of forms vanishing on
+\(v\) the forbidden subspaces are a finite union of proper subspaces.
+When there are no nonparallel centers, use \(L_0=0\).
+Choose \(K\) so that \(a(v)>|q(v)|+\|v\|_1/2\). Round the coefficients
+of \(C L_0\) to the nearest integers to obtain \(l\). For any \(x\), the
+rounding error is at most \(\|x\|_1/2\). Thus \(|l(v)|+|q(v)|<a(v)\).
+For sufficiently large \(C\), every nonparallel center \(w\) satisfies
+\(|l(w)|>a(w)+|q(w)|\). At an opposite center the selected signed coordinate
+is strictly negative and \(a\) vanishes on a neighborhood. All the
+corresponding identities for \(B(l(x),a(x),q(x))\) therefore hold on
+neighborhoods of the centers.
+
+Each of \(l(x)\), \(a(x)\) and \(q(x)\) is an integer combination of
+the fixed first-layer features, so the four terms use four second-layer
+neurons. Sum these constructions over \(i\). At each center a finite
+intersection of its neighborhoods still contains an open neighborhood.
+Positive homogeneity extends these identities to open conical neighborhoods
+of the entire oriented rays.
+\end{proof}
+
+\section{The finite rational table criterion}
+
+For \(x\in\Q^d\setminus\{0\}\), let \(x=s_x v_x\), where \(s_x\in\Q_{>0}\)
+and \(v_x\in\Z^d\) has greatest common divisor of absolute coordinates
+equal to one. This decomposition is unique. Opposite rays have distinct
+primitive vectors.
+
+\begin{theorem}\label{thm:table}
+A finite rational table \((x_i,y_i)\) is interpolable by a zero-bias
+integer ReLU network of arbitrary depth if and only if
+\begin{enumerate}
+\item every label at \(x_i=0\) is zero,
+\item \(y_i/s_{x_i}\) is integral for \(x_i\ne0\), and
+\item the normalized labels agree whenever the primitive vectors agree.
+\end{enumerate}
+When these conditions hold, a network of the form in
+Theorem~\ref{thm:germs} is computable in polynomial bit complexity.
+\end{theorem}
+
+\begin{proof}
+Necessity follows because the network is positively homogeneous,
+vanishes at the origin, and maps integer inputs to integer outputs. For
+sufficiency, for each distinct primitive vector \(v\) let \(k_v\in\Z\)
+be its normalized label. An extended gcd gives integral coefficients
+of a form \(b_v\) with \(b_v(v)=1\). Use \(q_v=k_v b_v\) in the
+construction of Theorem~\ref{thm:germs}.
+
+An integer construction of its separator avoids real number calculations.
+For \(v_p\ne0\), use the forms \(L_j(x)=v_p x_j-v_j x_p\) for \(j\ne p\).
+Write \(M=\max_{j,w}|L_j(w)|\) on the primitive vectors, taking \(M=0\)
+for an empty set of forms. For \(D=M+2\), the integer form
+\(L=\sum_{j\ne p} D^{r(j)} L_j\), where \(r(j)\) lists the exponents
+\(0,\ldots,d-2\), vanishes on \(v\) and is nonzero at each nonparallel
+\(w\). Indeed, the highest nonzero digit has magnitude at least one and
+strictly dominates the sum of lower digits in absolute value.
+Take \(K=1+|q_v(v)|\) and \(l=C L\), where
+\(C=1+\max_w(a(w)+|q_v(w)|)\).
+Since \(|L(w)|\ge1\) when \(w\) is nonparallel, the strict bounds
+in the previous proof apply. The positive coordinate chosen at \(v\)
+has magnitude at least one. Clearing the rational denominators, the
+extended gcd, and the integer powers up to \(d-2\) all take polynomial
+bit complexity and yield coefficients of polynomial bit length.
+\end{proof}
+
+For example, the integer input \((4,6)\) admits only even integer
+labels. Its primitive vector is \((2,3)\) and its scale is \(2\).
+The entries \(((2,3),7)\) and \(((4,6),14)\) are compatible.
+Replacing the second label by \(12\) violates the ray condition
+even though the label is even.
+
+\section{Width and global equality}
+
+\begin{proposition}
+Any fixed zero-bias integer first ReLU layer capable of interpolating
+every table in Theorem~\ref{thm:table} has width at least \(2d\).
+\end{proposition}
+
+\begin{proof}
+Fix a generic rational vector \(v\) at which all nonzero first rows have
+nonzero value. At least \(d\) active rows are necessary at \(v\).
+If the active matrix has rank less than \(d\), choose a nonzero rational
+vector in its kernel and take a sufficiently small rational step in that
+direction. The first feature vector is identical at both inputs.
+Some integer coordinate form takes different values at them, so that form's
+two values are a compatible table that no suffix of the layer realizes.
+The same argument applies at \(-v\). The two active sets are disjoint.
+This is the generic rank argument for injective ReLU layers.
+\cite[Theorem 2]{injective}
+\end{proof}
+
+\begin{proposition}\label{prop:failure}
+For \(d\ge3\), a two-hidden-layer network with the fixed coordinate
+first layer cannot represent \(\max(x_1,\ldots,x_d)\) on all of
+\(\R^d\), even with real second and output weights.
+\end{proposition}
+
+\begin{proof}
+On the positive orthant the first features are linear. Near the
+all-ones point restrict to
+\((1+u,1+v,1,\ldots,1)\). On this two-dimensional neighborhood the
+network is a finite sum of ReLUs of affine forms. Along the line \(u=v\),
+the gradient jump across that line is constant away from its
+intersections with the other hinge lines. Only terms with the same
+hinge line contribute on either open half of the line. The target
+becomes \(1+\max(0,u,v)\), which has a nonzero gradient jump on the
+positive half and no jump on the negative half. This contradiction
+holds on arbitrarily small neighborhoods.
+\end{proof}
+
+Every finite rational maximum-value table satisfies Theorem~\ref{thm:table}.
+Consequently a linear functional given by finitely many rational point
+evaluations cannot annihilate all networks with the fixed first layer while
+detecting the maximum. The same statement holds modulo a prime when the
+values and coefficients lie in the corresponding localization of \(\Z\).
+This explains a limit of finite evaluation obstructions. Cheng's separation
+over a specified finite pair-max dictionary uses a different, restricted
+generator family and remains compatible with this observation. The open
+integer \(2\operatorname{MAX}_7\) question concerns arbitrary first weights.
+\cite[Sections 6--7]{cheng}
+
+\section{Verification}
+
+The Lean 4 file \texttt{AxisLinearPatches.lean} checks the four-term
+identity in all three regimes, the resulting finite sum at a site,
+and scaling of an integral zero-bias layer at positive multiples of
+lattice points. The existence of separating forms, the bit-cost argument,
+and the two width and expressivity bounds above are proved in the text.
+The exact Python replay \texttt{max7\_samples.py} checks 64 maximum
+values and 180 local values and linear derivatives with the fixed
+first layer. It also accepts two compatible rational-label tables and
+rejects three incompatible tables.
+
+\paragraph{AI use.}
+Codex assisted with derivation, formalization, implementation, and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{cheng}
+P. Cheng. Integral multipliers and arithmetic obstructions for two-hidden-layer
+ReLU maxima. \href{https://arxiv.org/abs/2611.27018v1}{arXiv:2611.27018v1}, 2026.
+\bibitem{injective}
+M. Puthawala, K. Kothari, M. Lassas, I. Dokmanić, and M. V. de Hoop.
+Globally injective ReLU networks.
+\href{https://jmlr.org/papers/v23/21-0282.html}{Journal of Machine Learning Research},
+23, 2022.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,113 @@
+{
+  "completion_cases": [
+    {
+      "ambient_plaquettes": 16,
+      "arc_lengths": [
+        2,
+        2
+      ],
+      "collapsed_plaquettes": 0,
+      "flat": false,
+      "maximum_deficit_squared": "1180802/525625",
+      "periods": [
+        4,
+        4
+      ],
+      "seed": 20261203
+    },
+    {
+      "ambient_plaquettes": 15,
+      "arc_lengths": [
+        2,
+        null
+      ],
+      "collapsed_plaquettes": 3,
+      "flat": false,
+      "maximum_deficit_squared": "182378/105125",
+      "periods": [
+        5,
+        3
+      ],
+      "seed": 20261204
+    },
+    {
+      "ambient_plaquettes": 378,
+      "arc_lengths": [
+        2,
+        1,
+        null
+      ],
+      "collapsed_plaquettes": 240,
+      "flat": false,
+      "maximum_deficit_squared": "1506064/609725",
+      "periods": [
+        7,
+        6,
+        3
+      ],
+      "seed": 20261205
+    },
+    {
+      "ambient_plaquettes": 2160,
+      "arc_lengths": [
+        2,
+        3,
+        null,
+        1
+      ],
+      "collapsed_plaquettes": 552,
+      "flat": false,
+      "maximum_deficit_squared": "421106/121945",
+      "periods": [
+        5,
+        6,
+        4,
+        3
+      ],
+      "seed": 20261206
+    },
+    {
+      "ambient_plaquettes": 12,
+      "arc_lengths": [
+        0,
+        null
+      ],
+      "collapsed_plaquettes": 12,
+      "flat": false,
+      "maximum_deficit_squared": "0",
+      "periods": [
+        4,
+        3
+      ],
+      "seed": 20261207
+    },
+    {
+      "ambient_plaquettes": 378,
+      "arc_lengths": [
+        2,
+        1,
+        null
+      ],
+      "collapsed_plaquettes": 240,
+      "flat": true,
+      "maximum_deficit_squared": "0",
+      "periods": [
+        7,
+        6,
+        3
+      ],
+      "seed": 20261208
+    }
+  ],
+  "sharp_obstruction": {
+    "arc_length": 2,
+    "per_plaquette_deficit_squared": "4/10001",
+    "periods": [
+      3,
+      3
+    ],
+    "ratio_required_to_budget_squared": "3597600471976000360000/900450090009000450009",
+    "remaining_strip_budget_squared": "36/10001",
+    "required_wilson_loop_change_squared": "14390401887904001440000/1000600150020001500060001"
+  }
+}

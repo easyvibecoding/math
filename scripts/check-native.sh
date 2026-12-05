@@ -11,6 +11,20 @@ cc=${CC:-cc}
 python3 -B research/width-two-relu/check.py
 python3 -B research/width-two-relu/check_discrete.py
 python3 -B research/width-two-relu/check_polytope.py
+python3 -B research/four-problem-screening-2026-12-02/max7_samples.py
+collision=research/representation-collisions
+python3 -B "$collision/certify.py" check "$collision/certificates.json"
+python3 -B "$collision/certify.py" generate "$build/representation-collisions.json"
+cmp "$collision/certificates.json" "$build/representation-collisions.json"
+python3 -B "$collision/metrics.py" | diff -u "$collision/metrics.json" -
+extensions=research/value-ranked-extensions-2026-12-03
+python3 -B "$extensions/gram/verify.py" --check "$extensions/gram/verification.json"
+python3 -B "$extensions/layernorm/check.py" --verify "$extensions/layernorm/certificate.json"
+python3 -B "$extensions/compression/replay.py" | diff -u "$extensions/compression/results.json" -
+python3 -B "$extensions/craig/check_reflection.py" | diff -u "$extensions/craig/reflection-results.json" -
+python3 -B "$extensions/segments/check.py" research/rank-four-segment-orders/five_lines.py \
+  --witnesses "$build/segment-orders-witnesses.json" | diff -u "$extensions/segments/results.json" -
+cmp "$extensions/segments/six-line-witnesses.json" "$build/segment-orders-witnesses.json"
 python3 -B research/qutrit-satisfiability/check.py > "$build/qutrit.json"
 diff -u research/qutrit-satisfiability/results.json "$build/qutrit.json"
 python3 -B research/degree-four-psd/check.py > "$build/degree-four-psd.json"

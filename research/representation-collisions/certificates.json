@@ -1,0 +1,4242 @@
+{
+  "format": "representation-collisions-v1",
+  "queries": [
+    {
+      "id": "fixed-loss/99/100/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "-1/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "101/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "299/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/99/100/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "-1/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "101/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "299/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/99/100/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "-1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "301/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "499/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/99/100/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "-1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-5"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "301/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "499/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/1/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "0"
+          ],
+          [
+            -1,
+            0,
+            "2"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "-2",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/1/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "0"
+          ],
+          [
+            -1,
+            0,
+            "2"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "0",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/1/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "2"
+          ],
+          [
+            -1,
+            0,
+            "0"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/1/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "2"
+          ],
+          [
+            -1,
+            0,
+            "0"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-5"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "2",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/101/100/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/100"
+          ],
+          [
+            -1,
+            0,
+            "201/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "-201/100",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/101/100/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/100"
+          ],
+          [
+            -1,
+            0,
+            "201/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "0",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/101/100/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "201/100"
+          ],
+          [
+            -1,
+            0,
+            "1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "-1/100",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/101/100/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "201/100"
+          ],
+          [
+            -1,
+            0,
+            "1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-5"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "2",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/3/2/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/2"
+          ],
+          [
+            -1,
+            0,
+            "5/2"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "-5/2",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/3/2/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/2"
+          ],
+          [
+            -1,
+            0,
+            "5/2"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "0",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/3/2/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "5/2"
+          ],
+          [
+            -1,
+            0,
+            "1/2"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "-1/2",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "fixed-loss/3/2/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "5/2"
+          ],
+          [
+            -1,
+            0,
+            "1/2"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-5"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "2",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "collision/99/100",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "-1/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "199/100"
+          ],
+          [
+            0,
+            -1,
+            "-1/100"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "1/2"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "1/2"
+            ]
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "1/3",
+              "0",
+              "0",
+              "1/3",
+              "0",
+              "0",
+              "0",
+              "1/3",
+              "0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "collision/1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "0"
+          ],
+          [
+            -1,
+            0,
+            "2"
+          ],
+          [
+            0,
+            1,
+            "2"
+          ],
+          [
+            0,
+            -1,
+            "0"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "id": "collision/101/100",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/100"
+          ],
+          [
+            -1,
+            0,
+            "201/100"
+          ],
+          [
+            0,
+            1,
+            "201/100"
+          ],
+          [
+            0,
+            -1,
+            "1/100"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "id": "retained-collision/3/2",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/2"
+          ],
+          [
+            -1,
+            0,
+            "5/2"
+          ],
+          [
+            0,
+            1,
+            "5/2"
+          ],
+          [
+            0,
+            -1,
+            "1/2"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -2
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "1/2"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "1/2"
+            ]
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rescue/3/2/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/2"
+          ],
+          [
+            -1,
+            0,
+            "5/2"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "target": [
+          [
+            0,
+            1,
+            "-1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "1/2",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "7/2",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rescue/3/2/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/2"
+          ],
+          [
+            -1,
+            0,
+            "5/2"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "target": [
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "1/2",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "7/2",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rescue/3/2/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "5/2"
+          ],
+          [
+            -1,
+            0,
+            "1/2"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "target": [
+          [
+            0,
+            1,
+            "1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "1/2"
+            ]
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rescue/3/2/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "5/2"
+          ],
+          [
+            -1,
+            0,
+            "1/2"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "target": [
+          [
+            0,
+            -1,
+            "-3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "1/2"
+            ]
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "retained-but-ignored/3/2/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/2"
+          ],
+          [
+            -1,
+            0,
+            "5/2"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "-5/2",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "retained-but-ignored/3/2/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "1/2"
+          ],
+          [
+            -1,
+            0,
+            "5/2"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "0",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "retained-but-ignored/3/2/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "5/2"
+          ],
+          [
+            -1,
+            0,
+            "1/2"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "retained-but-ignored/3/2/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "5/2"
+          ],
+          [
+            -1,
+            0,
+            "1/2"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-5"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "2",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "bad-readout/99/100/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "-1/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-5"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "101/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "299/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bad-readout/99/100/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "-1/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "-199/100",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "bad-readout/99/100/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "-1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "1/100",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "bad-readout/99/100/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "-1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "301/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "499/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangular-relaxation/99/100/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "1"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "101/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "499/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangular-relaxation/99/100/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "0",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "rectangular-relaxation/99/100/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            0,
+            "3"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "-199/100",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "rectangular-relaxation/99/100/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            0,
+            "-5"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "101/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "499/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "affine-unit-margin/all",
+      "problem": {
+        "dimension": 2,
+        "input": [],
+        "hidden": [],
+        "target": [
+          [
+            -2,
+            1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            -2,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/3",
+              "1/2",
+              "1/6",
+              "0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "affine-unit-margin/omit-u=1",
+      "problem": {
+        "dimension": 2,
+        "input": [],
+        "hidden": [],
+        "target": [
+          [
+            -2,
+            1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            -2,
+            -1,
+            -1
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "clipped-lipschitz/50/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "-1/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              50,
+              0,
+              -149
+            ],
+            [
+              50,
+              0,
+              -151
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            -1,
+            "-1/2"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "101/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "299/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "2:00",
+            "kind": "point",
+            "point": [
+              "-1/50",
+              "-1"
+            ]
+          },
+          {
+            "key": "2:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "1/2"
+            ]
+          },
+          {
+            "key": "2:10",
+            "kind": "axis",
+            "lower": {
+              "value": "0",
+              "weights": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "1/2",
+              "weights": [
+                "50",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "clipped-lipschitz/50/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "-1/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              50,
+              0,
+              -149
+            ],
+            [
+              50,
+              0,
+              -151
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            1,
+            "-1/2"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "-1/100",
+          "-1"
+        ]
+      }
+    },
+    {
+      "id": "clipped-lipschitz/50/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "-1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              50,
+              0,
+              -149
+            ],
+            [
+              50,
+              0,
+              -151
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            -1,
+            "3/2"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "sat",
+        "input": [
+          "1/100",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "clipped-lipschitz/50/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "-1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              50,
+              0,
+              -149
+            ],
+            [
+              50,
+              0,
+              -151
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            1,
+            "-5/2"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "301/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "499/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "2:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "50/51",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/51",
+              "0"
+            ]
+          },
+          {
+            "key": "2:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "1/2"
+            ]
+          },
+          {
+            "key": "2:10",
+            "kind": "axis",
+            "lower": {
+              "value": "3/2",
+              "weights": [
+                "0",
+                "50",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "2",
+              "weights": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "clipped-lipschitz/100/label=-1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "-1/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              100,
+              0,
+              -299
+            ],
+            [
+              100,
+              0,
+              -301
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            -1,
+            "-1/2"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "101/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "299/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "2:00",
+            "kind": "point",
+            "point": [
+              "-1/100",
+              "-1"
+            ]
+          },
+          {
+            "key": "2:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "1/2"
+            ]
+          },
+          {
+            "key": "2:10",
+            "kind": "axis",
+            "lower": {
+              "value": "0",
+              "weights": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "0",
+              "weights": [
+                "100",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "clipped-lipschitz/100/label=-1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "-1/100"
+          ],
+          [
+            -1,
+            0,
+            "199/100"
+          ],
+          [
+            0,
+            1,
+            "-1"
+          ],
+          [
+            0,
+            -1,
+            "1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              100,
+              0,
+              -299
+            ],
+            [
+              100,
+              0,
+              -301
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            1,
+            "-1/2"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "101/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "299/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "2:00",
+            "kind": "point",
+            "point": [
+              "-1/100",
+              "-1"
+            ]
+          },
+          {
+            "key": "2:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "1/2"
+            ]
+          },
+          {
+            "key": "2:10",
+            "kind": "axis",
+            "lower": {
+              "value": "0",
+              "weights": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "0",
+              "weights": [
+                "100",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "100/101",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/101",
+              "0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "clipped-lipschitz/100/label=+1/direction=-1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "-1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              100,
+              0,
+              -299
+            ],
+            [
+              100,
+              0,
+              -301
+            ]
+          ]
+        ],
+        "target": [
+          [
+            1,
+            -1,
+            "3/2"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "301/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "499/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "2:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "100/101",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/101",
+              "0"
+            ]
+          },
+          {
+            "key": "2:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "1/2"
+            ]
+          },
+          {
+            "key": "2:10",
+            "kind": "axis",
+            "lower": {
+              "value": "2",
+              "weights": [
+                "0",
+                "100",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "2",
+              "weights": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "clipped-lipschitz/100/label=+1/direction=+1",
+      "problem": {
+        "dimension": 2,
+        "input": [
+          [
+            1,
+            0,
+            "199/100"
+          ],
+          [
+            -1,
+            0,
+            "-1/100"
+          ],
+          [
+            0,
+            1,
+            "1"
+          ],
+          [
+            0,
+            -1,
+            "-1"
+          ]
+        ],
+        "hidden": [
+          [
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              100,
+              0,
+              -299
+            ],
+            [
+              100,
+              0,
+              -301
+            ]
+          ]
+        ],
+        "target": [
+          [
+            -1,
+            1,
+            "-5/2"
+          ]
+        ]
+      },
+      "certificate": {
+        "format": "width-two-polyhedral-v1",
+        "status": "unsat",
+        "branches": [
+          {
+            "key": "1:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ]
+          },
+          {
+            "key": "1:10",
+            "kind": "axis",
+            "lower": {
+              "value": "301/100",
+              "weights": [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "499/100",
+              "weights": [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            }
+          },
+          {
+            "key": "2:00",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "100/101",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/101",
+              "0"
+            ]
+          },
+          {
+            "key": "2:01",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2",
+              "1/2"
+            ]
+          },
+          {
+            "key": "2:10",
+            "kind": "axis",
+            "lower": {
+              "value": "2",
+              "weights": [
+                "0",
+                "100",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            "upper": {
+              "value": "2",
+              "weights": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ]
+            }
+          },
+          {
+            "key": "all-active",
+            "kind": "empty",
+            "weights": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

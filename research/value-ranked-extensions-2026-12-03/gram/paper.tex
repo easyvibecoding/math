@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{booktabs,xcolor}
+\usepackage[hidelinks,pdftitle={Exact Rank-Two Gram Completion from Local Phase Relations},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Exact Rank-Two Gram Completion\\from Local Phase Relations}
+\author{Chia Chuan Hsu}
+\date{3 December 2026 \quad\textit{Working paper}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study exact real positive semidefinite completion with rank at most
+two, unit diagonal, and rational values on the specified edges. Given
+a tree decomposition of width \(w\) whose bags have diameter at most
+\(\ell\) in the original graph, we decide feasibility in deterministic
+\(2^{O((w+1)(\ell+1))}|I|^{O(1)}\) bit time. Applying minimal
+triangulation removes the decomposition requirement and gives fixed-parameter
+tractability in treewidth and the longest induced cycle length. The
+algorithm places no restriction on the number of distinct edge
+values. On arbitrary graphs, a separate arithmetic condition reduces
+exact feasibility to a parity test: every multiplicative relation
+among the nontrivial edge phases must have even exponents. We also give
+an exact rational-square sufficient condition and a classification of
+all fixed single rational labels. We report exact replay results and the
+scope of three Lean~4 lemmas for the gluing step.
+\end{abstract}
+
+\section{Problem and phase representation}
+Let \(G=(V,E)\) be a finite simple graph, let \(c:E\to\mathbb Q\), and
+consider a partial real symmetric matrix with diagonal entries one and
+specified entries \(c_{uv}\) on \(uv\in E\). The question is whether it
+admits a positive semidefinite completion of rank at most two. A value
+outside \([-1,1]\) immediately makes the answer negative.
+
+By Gram factorization, feasibility is equivalent to placing real
+unit vectors in the plane. Identify a planar vector with a complex
+phase \(p_v\in S^1\). An edge \(uv\) requires
+\[
+ \operatorname{Re}(p_u^{-1}p_v)=c_{uv},\qquad
+ p_u^{-1}p_v\in\{z_{c_{uv}},z_{c_{uv}}^{-1}\},\qquad
+ z_c=c+i\sqrt{1-c^2} .
+\]
+Both phase choices coincide at \(c=\pm1\). Given one sign for each
+oriented edge, the phase assignments exist exactly when every
+fundamental cycle has product one. Necessity follows by telescoping.
+For sufficiency, propagate phases along a spanning forest from root
+phase one and use each cycle equation to check its remaining edge.
+This rederives the signed cycle criterion of
+Eisenberg-Nagy, Laurent and Varvitsiotis~\cite{env}. Laurent, Mascarin
+and Telen describe the single-cycle locus through its cycle polynomial
+and Lissajous varieties~\cite{lmt}. The question here is which parameters
+bound the cost of satisfying all the cycle equations jointly.
+
+\section{Tree decompositions with short original-graph paths}
+The width of a tree decomposition is its largest bag size minus one.
+Its length is the largest original-graph distance between vertices
+belonging to a common bag~\cite{dg}. A connected component can be
+treated independently. We may assume nonempty bags and process a
+single component, since intersecting a decomposition with that
+component and omitting empty bags preserves the running-intersection
+condition.
+
+\begin{theorem}[Supplied short-distance decomposition]\label{thm:given}
+Given a tree decomposition of width \(w\) and length \(\ell\), the
+rank-at-most-two completion problem above has a deterministic
+\(2^{O((w+1)(\ell+1))}|I|^{O(1)}\) bit algorithm. The input length
+\(|I|\) includes the decomposition.
+\end{theorem}
+
+\begin{proof}
+\emph{Generate candidates.}
+In each bag \(B\), fix an anchor \(a\in B\). Run breadth-first search in
+\(G\) from \(a\) and take the resulting shortest paths to the vertices of
+\(B\setminus\{a\}\). Their union contains at most \(w\ell\) edges.
+Enumerate every signing of these edges. With \(q_a=1\), multiply the
+chosen phases along the path to \(v\) to obtain \(q_v\). Reverse a sign
+when the path traverses an edge against its fixed orientation. Keep
+the resulting tuple if every measured edge internal to \(B\) has the
+correct real part. At most \(2^{w\ell}\) tuples survive. The paths may
+leave \(B\). Their role is to enumerate possible relative phases.
+
+\emph{Compare overlaps.}
+For adjacent bags, let \(S\) be their intersection. When \(S\) is
+nonempty, fix \(s\in S\). Candidate tuples \(q,q'\) are compatible
+exactly when
+\[
+ q_s^{-1}q_v = (q'_s)^{-1}q'_v\qquad (v\in S).
+\]
+If the equality holds, the rotation \(q_s(q'_s)^{-1}\) aligns the
+entire intersection. Conversely, applying one common rotation
+preserves every represented quotient. An empty intersection makes
+any pair of candidates compatible.
+
+\emph{Solve the tree.}
+Process the bags upwards from the leaves. Retain a tuple exactly
+when every child has a retained compatible tuple. A global solution
+appears among the candidates of each bag after normalizing at its
+anchor. Its tuples are compatible and therefore survive. Conversely,
+start from a surviving root tuple and choose surviving child tuples
+recursively. Rotate each child to the chosen phases on the overlap.
+By running intersection, a vertex appearing both in a child's branch
+and outside it must occur in the adjacent parent and child bags. The
+rotations therefore define a single phase at each graph vertex. Each
+measured edge is tested in a bag that contains both endpoints. This
+also establishes that signs on auxiliary paths can be used as local
+enumeration choices. The globally assigned phases determine their own
+consistent signs.
+
+\emph{Bit cost.}
+An internal edge test takes the real part of a product of at most
+\(2\ell\) unit phases. An overlap comparison subtracts two products,
+each of length at most \(2\ell\). Write an expanded product as real
+and imaginary sums of \(a\sqrt r\), with \(a,r\) rational and \(r>0\).
+Each sum has at most \(2^{O(\ell)}\) terms. Two radicands belong to the
+same rational square class when their quotient is a rational square,
+which integer square roots test exactly. Combine the coefficients
+within a square class after rescaling by the positive rational square
+root of the quotient. Distinct classes contribute independent
+radicals over \(\mathbb Q\). To see this, choose a basis for the
+finite span of classes involved. The multiquadratic extension has the
+products of subsets of the independent square roots as a basis.
+Each distinct radical is a rational multiple of a different basis
+element. Equality thus reduces to grouped rational coefficient tests.
+All fraction operations have bit cost polynomial in \(|I|\) times
+\(2^{O(\ell)}\), since the number of factors and the number of terms
+are bounded as stated. A quadratic scan of bag-candidate pairs and a
+quadratic scan of the radical terms both fit the claimed bound.
+\end{proof}
+
+\begin{corollary}[Graph input only]\label{cor:chordality}
+The problem is fixed-parameter tractable in \((w,k)\), where \(w\) is
+treewidth and \(k\ge3\) bounds the length of every induced cycle. The
+deterministic bit running time is \(2^{O((w+1)(k+1))}|I|^{O(1)}\).
+The input may consist solely of the labelled graph.
+\end{corollary}
+
+\begin{proof}
+Compute a width-at-most-\(2w+1\) decomposition using the treewidth
+approximation algorithm of Korhonen~\cite{korhonen}. Trying increasing
+guesses for the width stops by the true value and preserves the
+single-exponential dependence. Completing each bag to a clique gives
+a chordal supergraph of clique number at most \(2w+2\). Repeatedly
+remove a fill edge whose deletion preserves chordality. The
+Rose--Tarjan--Lueker characterization ensures that when no such edge
+remains, the resulting graph is a minimal triangulation of \(G\).
+The loop is polynomial by polynomial-time chordal recognition, and
+no clique grows during deletion~\cite{rtl}.
+
+Each remaining fill edge \(uv\) belongs to a minimal separator
+\(S\) of \(G\) saturated by the minimal triangulation, by the
+characterization of Parra and Scheffler~\cite{ps}. There are two
+distinct components of \(G-S\) with neighborhood exactly \(S\). For
+example, if \(S\) is a minimal separator of \(a\) and \(b\), every
+vertex of \(S\) must have a neighbor in the component of \(a\) and in
+the component of \(b\), since otherwise removing that vertex from
+\(S\) would still separate \(a\) and \(b\). In each full component,
+take a shortest \(u\)-to-\(v\) path whose interior lies in that
+component. Both paths are induced. Their interiors have no edges
+between them, and \(uv\notin E(G)\). Their union is therefore an
+induced cycle, so \(2\operatorname{dist}_G(u,v)\le k\).
+
+Use the clique tree of the minimal triangulation, obtainable in
+polynomial time, as the new decomposition. Every pair inside one of
+its bags is either a measured edge or one of the fill edges just
+bounded. Thus its width is at most \(2w+1\) and its length is at
+most \(\lfloor k/2\rfloor\). Apply Theorem~\ref{thm:given}. All actual
+path lengths can be calculated from \(G\) by breadth-first search, so
+the algorithm can run without being supplied \(k\).
+\end{proof}
+
+For chordal graphs the classical minimum-rank completion theorem of
+Dancis already gives the answer by checking maximal
+cliques~\cite{dancis}. The new conclusion covers nonadjacent pairs
+in bags through short measured paths, including graphs with an
+unbounded number of chordless 4-cycles. Rank-two completion of a
+single explicitly rational-labelled cycle is known to be
+NP-complete~\cite{cycle}, so a width bound alone leaves hard instances
+when the decomposition length and number of edge labels grow.
+The problem parameterized jointly by width and the number of edge
+values without the chordality bound remains open here.
+
+\section{An arithmetic condition that makes parity sufficient}
+List the distinct phases \(z_1,\ldots,z_d\) associated to nonidentity
+edge values \(c\ne1\). Edges of value one still require equality of
+their endpoints. Let \(\Gamma\) be the group generated by
+\(z_1,\ldots,z_d\), and let
+\[
+ L=\left\{a\in\mathbb Z^d:\prod_{j=1}^{d}z_j^{a_j}=1\right\}.
+\]
+
+\begin{theorem}[Even relation lattice]\label{thm:parity}
+If \(L\subseteq 2\mathbb Z^d\), feasibility is equivalent to every
+cycle having an even number of edges of each nonidentity type.
+The test takes \(O(|V|+|E|)\) operations on \(d\)-bit vectors once
+the edge types are indexed.
+\end{theorem}
+\begin{proof}
+For any feasible cycle the signed count vector lies in \(L\).
+Reducing this vector modulo two gives the ordinary parity of each
+type, which must vanish by hypothesis. Conversely, assign a zero bit
+vector to each component root and propagate along a spanning forest.
+Traversing an edge of type \(j\) flips bit \(j\) alone. An identity
+edge keeps all bits. The parity condition is precisely consistency
+along the nontree edges. Now set \(p_v=\prod_j z_j^{b_j(v)}\), where
+\(b_j(v)\in\{0,1\}\) is the resulting bit. An edge flips exactly one
+bit or no bits, so its quotient is in the specified pair. This
+construction proves the sufficiency of the parity test for arbitrary
+phase lists.
+\end{proof}
+
+There is a sufficient test for the hypothesis using rational squares.
+Take \(K=\mathbb Q(\sqrt{c_j^2-1}:|c_j|<1)\). For \(c_j\ne -1\),
+the equality \((1+z_j)^2=2(1+c_j)z_j\) shows that the class of \(z_j\)
+in \(K^\times/K^{\times2}\) is represented by the rational number
+\(2(1+c_j)\). For \(c_j=-1\) use \(-1\). The square classes of rational
+numbers which become squares in \(K\) form the span of the defining
+radicands. Indeed, if \(u\in K\) has \(u^2\in\mathbb Q^\times\),
+then each of the independent sign changes sends \(u\) to \(u\) or
+\(-u\). The monomial basis of \(K\) has distinct characters for
+these sign changes, so \(u\) lies on one rational monomial line.
+The converse follows by taking the product of square roots. Testing
+independence of the rational representatives modulo that span now
+uses only rational square tests. There are at most \(2d\) generators
+to enumerate, and all computations remain exact. Independence of
+the representatives makes every odd-parity relation impossible.
+
+The hypothesis is also recognizable exactly in FPT time in \(d\)
+using Ge's relation-lattice algorithm. The group-theoretic condition
+depends only on \(L\): independence of the phase classes in
+\(\Gamma/\Gamma^2\) is equivalent to \(L\subseteq2\mathbb Z^d\).
+By comparison, the sufficient field test uses the larger group
+\(K^\times\). A relation with odd exponents genuinely changes the
+graph criterion. For the triangle labelled \((3/5,3/5,-7/25)\), take
+\(1,z,z^2\) with \(z=(3+4i)/5\). The Gram data are feasible, yet
+the label \(-7/25\) occurs once.
+
+\begin{corollary}[One fixed rational edge value]\label{cor:one}
+For a single fixed rational value \(c\in[-1,1]\) on all edges,
+feasibility is unconditional at \(c=1\), is exactly graph
+3-colorability at \(c=-1/2\), and is exactly bipartiteness for every
+other \(c\).
+\end{corollary}
+\begin{proof}
+If \(z_c\) is of finite order, then \(z_c+z_c^{-1}=2c\) is a rational
+algebraic integer and hence belongs to \(\{-2,-1,0,1,2\}\). The orders
+of the five corresponding phases are \(2,3,4,6,1\), respectively.
+For order three, normalize each component at a root. Every reachable
+phase belongs to the three cube roots of unity, and edges require
+distinct roots. The converse places the three colors at those roots.
+For infinite or even order, the single generator satisfies the
+hypothesis of Theorem~\ref{thm:parity}. The identity phase case uses
+one constant phase. This accounts for all rational values in range.
+\end{proof}
+
+For reference, the two-parameter arithmetic argument using \(d\) and
+the cycle rank \(\mu\) employs the same lattice \(L\). The
+multiquadratic field has degree at most \(2^d\). A basis of independent
+square classes can be found by enumerating subset products and testing
+rational squares. The sum of the independent square roots is a
+primitive element since all its sign conjugates are distinct. Its
+multiplication matrix gives the minimal polynomial, and rational
+linear algebra expresses each phase in its power basis. This
+explicit input size is \(f(d)|I|^{O(1)}\), so Ge's algorithm computes
+an integral basis of \(L\) in parameterized polynomial time~\cite{ge}.
+For a fixed spanning forest, group edges by phase type and the vector
+of signed incidences in its \(\mu\) fundamental cycles. There are at
+most \(d3^\mu\) groups. Use one bounded integer for the number of
+positive signs in each group, and enforce lattice membership in each
+fundamental cycle using at most \(d\mu\) additional integer
+variables. A sign count of \(t\) in a group of size \(m\) contributes
+\(2t-m\) times its incidence vector. This records exactly the
+simultaneous cycle equations. Fixed-variable integer programming
+therefore gives FPT in \((d,\mu)\)~\cite{lenstra}. This argument and
+Theorem~\ref{thm:given} apply to different parameter regimes.
+
+\section{Reproduction and formal proof coverage}
+The supplied-decomposition implementation uses only exact rational
+arithmetic and integer square roots. Random graph fixtures are
+cross-checked by enumerating Gaussian-rational phases independently
+along spanning forests. For irrational sines we compare complete
+triangle instances to a direct determinant identity. A separate
+\(K_{2,90}\) example has width two, bag diameter two in the original
+graph, and 178 different measured values. Changing a single
+two-edge path yields a negative instance. Another theta graph has
+three two-edge paths with endpoint-ratio sets \(\{1,-1\}\),
+\(\{1\}\) and \(\{-1\}\). Both fundamental cycles can close
+individually. The three sets have empty common intersection.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(236,86)
+  \thicklines
+  \qbezier(28,43)(68,56)(113,70)
+  \qbezier(113,70)(158,56)(204,43)
+  \qbezier(28,43)(68,43)(113,43)
+  \qbezier(113,43)(158,43)(204,43)
+  \qbezier(28,43)(68,30)(113,16)
+  \qbezier(113,16)(158,30)(204,43)
+  \put(28,43){\circle*{5}}
+  \put(113,70){\circle*{5}}
+  \put(113,43){\circle*{5}}
+  \put(113,16){\circle*{5}}
+  \put(204,43){\circle*{5}}
+  \put(14,40){\makebox(0,0){\(s\)}}
+  \put(220,40){\makebox(0,0){\(t\)}}
+  \put(113,80){\makebox(0,0){\(\{1,-1\}\)}}
+  \put(113,52){\makebox(0,0){\(\{1\}\)}}
+  \put(113,3){\makebox(0,0){\(\{-1\}\)}}
+\end{picture}
+\caption{Each path allows a set of endpoint ratios. A single global
+solution must choose a ratio common to all three paths.}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Replay group & Results \\
+\midrule
+Rational-sine fixtures, direct comparison & 180 \\
+Feasible and infeasible fixtures & \(110/70\) \\
+Rational-sine fixtures using an outside-bag path & 86 \\
+Irrational-sine determinant checks & 3 \\
+Arithmetic parity promise checks & 120 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The files \texttt{verify.py} and \texttt{verification.json} reproduce
+these outcomes. Run \texttt{python3 -B verify.py --check
+verification.json} from the manuscript directory. The implemented
+bag algorithm takes the decomposition as input.
+\texttt{BagPhases.lean} proves overlap agreement, rotation invariance,
+and the two-bag extension step for phases in a group. Run
+\texttt{lake env lean -DwarningAsError=true BagPhases.lean} with
+the repository's pinned Lean~4 environment. The first two lemmas
+report only \texttt{propext}. The extension reports \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The written proofs
+cover global gluing, radical comparison, minimal triangulation and
+the complexity transfer.
+
+\section*{AI use}
+GPT-6.2 Sol assisted in developing and checking the mathematical
+arguments, code, Lean lemmas and manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{env} M. Eisenberg-Nagy, M. Laurent and A. Varvitsiotis.
+Complexity of the positive semidefinite matrix completion problem
+with a rank constraint. \emph{Discrete Geometry and Optimization},
+2013. \href{https://arxiv.org/abs/1203.6602}{arXiv:1203.6602}.
+\bibitem{lmt} M. Laurent, F. M. Mascarin and S. Telen.
+The algebraic boundary of graph elliptopes.
+\href{https://arxiv.org/abs/2605.02484}{arXiv:2605.02484}, 2026.
+\bibitem{dg} Y. Dourisboure and C. Gavoille. Tree-decompositions with
+bags of small diameter. \emph{Discrete Mathematics}, 307:2008--2029,
+2007. \href{https://doi.org/10.1016/j.disc.2005.12.060}{DOI}.
+\bibitem{korhonen} T. Korhonen. A single-exponential time
+2-approximation algorithm for treewidth. \emph{SIAM Journal on
+Computing}, 2023. \href{https://doi.org/10.1137/22M147551X}{DOI}.
+\bibitem{rtl} D. J. Rose, R. E. Tarjan and G. S. Lueker. Algorithmic
+aspects of vertex elimination on graphs. \emph{SIAM Journal on
+Computing}, 5:266--283, 1976. \href{https://doi.org/10.1137/0205021}{DOI}.
+\bibitem{ps} A. Parra and P. Scheffler. Characterizations and
+algorithmic applications of chordal graph embeddings.
+\emph{Discrete Applied Mathematics}, 79:171--188, 1997.
+\href{https://doi.org/10.1016/S0166-218X(97)00041-3}{DOI}.
+\bibitem{dancis} J. Dancis. Positive semidefinite completions of partial
+Hermitian matrices. \emph{Linear Algebra and its Applications},
+175:97--114, 1992. \href{https://www.sciencedirect.com/science/article/pii/002437959290304S}{Publisher}.
+\bibitem{cycle} C. C. Hsu and GPT-6.2 Sol.
+\href{https://doi.org/10.5281/zenodo.24682208}{Rank-Two PSD Completion over Rational Data Is NP-Complete}, 2026.
+\bibitem{ge} L. Babai, R. Beals, J.-Y. Cai, G. Ivanyos and E. M. Luks.
+Multiplicative equations over commuting matrices. \emph{SODA},
+pp. 498--507, 1996. Theorem 3.4 states Ge's relation-lattice
+algorithm. \href{https://newtraell.cs.uchicago.edu/research/publications/techreports/TR-94-23}{Technical report}.
+\bibitem{lenstra} H. W. Lenstra Jr. Integer programming with a fixed
+number of variables. \emph{Mathematics of Operations Research},
+8:538--548, 1983. \href{https://doi.org/10.1287/MOOR.8.4.538}{DOI}.
+\end{thebibliography}
+\end{document}
