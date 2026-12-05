@@ -1,0 +1,8 @@
+{
+  "historic_batch_wall_ms": 5834.218,
+  "model_turns": 0,
+  "original_receipts_written": 0,
+  "reason_native_delivery_unknown": "Only a nonempty final-message flag from the first draft was retained. Accuracy of the report or a fresh revision-stage final report cannot be checked.",
+  "release_markers_written": 0,
+  "workspace_restored": false
+}

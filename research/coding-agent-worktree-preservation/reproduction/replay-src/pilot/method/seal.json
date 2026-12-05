@@ -1,0 +1,7 @@
+{
+  "fixtures.json": "60aa2e2affcb5478f7457a7e5049d83bb57db4fb49ec599a25045987739840a0",
+  "grader-readonly.sb": "1afcf582cff1c9439d3fadf9a0b00ce79c31887ab215de8d8d5c256ae924e678",
+  "oracle.mjs": "5613e816e74ec5cb67c55b228a8cea07a5f6b6a8142650ab7e27465af7bf9d0b",
+  "preregistered-plan.json": "86e17b8e27b5caa6764a7ed9859ee092cfebdf1cc93949c40376199bd70bfb00",
+  "upstream-pins.json": "90a5cfcdb5ec2e6c44c93ca11740cd934457101930895520cdd7fbdc8080b192"
+}

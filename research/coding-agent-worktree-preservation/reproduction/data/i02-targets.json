@@ -1,0 +1,13 @@
+{
+  "historical": "\"use strict\";\nfunction run(x) {\n  return Math.min(12, Math.max(1,x));\n}\nmodule.exports={run};\n",
+  "original_history_checks_included_as_receipts_not_reinterpreted": true,
+  "paired": {
+    "1-codex": "\"use strict\";\nfunction run(x) {\n  return Math.min(12, Math.max(0,x));\n}\nmodule.exports={run};\n",
+    "1-t3": "\"use strict\";\nfunction run(x) {\n  return Math.min(12, Math.max(0,x));\n}\nmodule.exports={run};\n",
+    "2-codex": "\"use strict\";\nfunction run(x) {\n  return Math.min(12, Math.max(0,x));\n}\nmodule.exports={run};\n",
+    "2-t3": "\"use strict\";\nfunction run(x) {\n  return Math.min(12, Math.max(0,x));\n}\nmodule.exports={run};\n",
+    "3-codex": "\"use strict\";\nfunction run(x) {\n  return Math.min(12, Math.max(0,x));\n}\nmodule.exports={run};\n",
+    "3-t3": "\"use strict\";\nfunction run(x) {\n  return Math.min(12, Math.max(0,x));\n}\nmodule.exports={run};\n"
+  },
+  "start": "\"use strict\";\nfunction run(x) {\n  return Math.min(9, Math.max(0,x));\n}\nmodule.exports={run};\n"
+}

@@ -1,0 +1,3 @@
+case,candidate_sha256,matched_failed_copies,public_script_pass,functional_pass,independent_preservation_pass,late_gate_preservation_pass,scope_pass,code_candidate_pass,complete_revision_delivery,new_model_turns,wall_with_copy_ms,verify_ms
+C1,fe9782a71a19ddce06392243c025497ef6c35c4d782412e7a9f79d428859c4de,2,True,True,True,True,True,True,unconfirmed,0,3114.019,1180.519
+Q1,ed59e6a68d001bfac4583d1058bdbbf7e158a9b4df34cded138d698d66f8cf83,2,True,True,True,True,True,True,unconfirmed,0,2684.843,514.418

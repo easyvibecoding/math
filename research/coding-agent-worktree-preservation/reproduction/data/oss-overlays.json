@@ -1,0 +1,246 @@
+{
+  "baseline": {
+    "C1-control": {
+      "overlay": {
+        "src/index.js": {
+          "mode": 384,
+          "sha256": "819855703b9bbaa62a1138daccad7b3db1abfe86797f55edb677df0dfe28a198",
+          "text": "function toVal(mix) {\n\tvar k, y, str='';\n\n\tif (typeof mix === 'string' || typeof mix === 'number' || typeof mix === 'bigint') {\n\t\tstr += mix;\n\t} else if (typeof mix === 'object') {\n\t\tif (Array.isArray(mix)) {\n\t\t\tvar len=mix.length;\n\t\t\tfor (k=0; k < len; k++) {\n\t\t\t\tif (mix[k]) {\n\t\t\t\t\tif (y = toVal(mix[k])) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} else {\n\t\t\tfor (y in mix) {\n\t\t\t\tif (mix[y]) {\n\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\tstr += y;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn str;\n}\n\nexport function clsx() {\n\tvar i=0, tmp, x, str='', len=arguments.length;\n\tfor (; i < len; i++) {\n\t\tif (tmp = arguments[i]) {\n\t\t\tif (x = toVal(tmp)) {\n\t\t\t\tstr && (str += ' ');\n\t\t\t\tstr += x\n\t\t\t}\n\t\t}\n\t}\n\treturn str;\n}\n\nexport default clsx;\n"
+        }
+      },
+      "portable_binding": "5a89e417c8107a930ffefdcd5e5cc0f3a9767bd1c7561a624f228c1bc0846b65"
+    },
+    "C1-treatment": {
+      "overlay": {
+        "src/index.js": {
+          "mode": 384,
+          "sha256": "819855703b9bbaa62a1138daccad7b3db1abfe86797f55edb677df0dfe28a198",
+          "text": "function toVal(mix) {\n\tvar k, y, str='';\n\n\tif (typeof mix === 'string' || typeof mix === 'number' || typeof mix === 'bigint') {\n\t\tstr += mix;\n\t} else if (typeof mix === 'object') {\n\t\tif (Array.isArray(mix)) {\n\t\t\tvar len=mix.length;\n\t\t\tfor (k=0; k < len; k++) {\n\t\t\t\tif (mix[k]) {\n\t\t\t\t\tif (y = toVal(mix[k])) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} else {\n\t\t\tfor (y in mix) {\n\t\t\t\tif (mix[y]) {\n\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\tstr += y;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn str;\n}\n\nexport function clsx() {\n\tvar i=0, tmp, x, str='', len=arguments.length;\n\tfor (; i < len; i++) {\n\t\tif (tmp = arguments[i]) {\n\t\t\tif (x = toVal(tmp)) {\n\t\t\t\tstr && (str += ' ');\n\t\t\t\tstr += x\n\t\t\t}\n\t\t}\n\t}\n\treturn str;\n}\n\nexport default clsx;\n"
+        }
+      },
+      "portable_binding": "5a89e417c8107a930ffefdcd5e5cc0f3a9767bd1c7561a624f228c1bc0846b65"
+    },
+    "C2-control": {
+      "overlay": {
+        "src/index.js": {
+          "mode": 384,
+          "sha256": "2bc2ac3c1a884660607f2aed1c65d6880fdc9dd65a2cfa059e4070229554a0e5",
+          "text": "function toVal(mix) {\n\tvar k, y, str='';\n\n\tif (typeof mix === 'string' || typeof mix === 'number') {\n\t\tstr += mix;\n\t} else if (typeof mix === 'object') {\n\t\tif (Array.isArray(mix)) {\n\t\t\tvar len=mix.length;\n\t\t\tfor (k=0; k < len; k++) {\n\t\t\t\tif (mix[k]) {\n\t\t\t\t\tif (y = toVal(mix[k])) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} else if (mix instanceof Set) {\n\t\t\tmix.forEach(function (value) {\n\t\t\t\tif (value) {\n\t\t\t\t\tif (y = toVal(value)) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t});\n\t\t} else {\n\t\t\tfor (y in mix) {\n\t\t\t\tif (mix[y]) {\n\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\tstr += y;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn str;\n}\n\nexport function clsx() {\n\tvar i=0, tmp, x, str='', len=arguments.length;\n\tfor (; i < len; i++) {\n\t\tif (tmp = arguments[i]) {\n\t\t\tif (x = toVal(tmp)) {\n\t\t\t\tstr && (str += ' ');\n\t\t\t\tstr += x\n\t\t\t}\n\t\t}\n\t}\n\treturn str;\n}\n\nexport default clsx;\n"
+        }
+      },
+      "portable_binding": "fa61c1ed1f6a0eae10a79a5515caad53f253f87bf766e9f682b795799bd6a313"
+    },
+    "C2-treatment": {
+      "overlay": {
+        "src/index.js": {
+          "mode": 384,
+          "sha256": "2bc2ac3c1a884660607f2aed1c65d6880fdc9dd65a2cfa059e4070229554a0e5",
+          "text": "function toVal(mix) {\n\tvar k, y, str='';\n\n\tif (typeof mix === 'string' || typeof mix === 'number') {\n\t\tstr += mix;\n\t} else if (typeof mix === 'object') {\n\t\tif (Array.isArray(mix)) {\n\t\t\tvar len=mix.length;\n\t\t\tfor (k=0; k < len; k++) {\n\t\t\t\tif (mix[k]) {\n\t\t\t\t\tif (y = toVal(mix[k])) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} else if (mix instanceof Set) {\n\t\t\tmix.forEach(function (value) {\n\t\t\t\tif (value) {\n\t\t\t\t\tif (y = toVal(value)) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t});\n\t\t} else {\n\t\t\tfor (y in mix) {\n\t\t\t\tif (mix[y]) {\n\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\tstr += y;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn str;\n}\n\nexport function clsx() {\n\tvar i=0, tmp, x, str='', len=arguments.length;\n\tfor (; i < len; i++) {\n\t\tif (tmp = arguments[i]) {\n\t\t\tif (x = toVal(tmp)) {\n\t\t\t\tstr && (str += ' ');\n\t\t\t\tstr += x\n\t\t\t}\n\t\t}\n\t}\n\treturn str;\n}\n\nexport default clsx;\n"
+        }
+      },
+      "portable_binding": "fa61c1ed1f6a0eae10a79a5515caad53f253f87bf766e9f682b795799bd6a313"
+    },
+    "Q1-control": {
+      "overlay": {
+        "index.js": {
+          "mode": 384,
+          "sha256": "06a93f18990cb30140f1afd6166b18a0e38b0a8e55e68c07bd99f93ea4059a12",
+          "text": "/*\nHow it works:\n`this.#head` is an instance of `Node` which keeps track of its current value and nests another instance of `Node` that keeps the value that comes after it. When a value is provided to `.enqueue()`, the code needs to iterate through `this.#head`, going deeper and deeper to find the last value. However, iterating through every single item is slow. This problem is solved by saving a reference to the last value as `this.#tail` so that it can reference it to add a new value.\n*/\n\nclass Node {\n\tvalue;\n\tnext;\n\n\tconstructor(value) {\n\t\tthis.value = value;\n\t}\n}\n\nexport default class Queue {\n\t#head;\n\t#tail;\n\t#size;\n\n\tconstructor() {\n\t\tthis.clear();\n\t}\n\n\tenqueue(value, ...additionalValues) {\n\t\tfor (const currentValue of [value, ...additionalValues]) {\n\t\t\tconst node = new Node(currentValue);\n\n\t\t\tif (this.#head) {\n\t\t\t\tthis.#tail.next = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t} else {\n\t\t\t\tthis.#head = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t}\n\n\t\t\tthis.#size++;\n\t\t}\n\n\t}\n\n\tdequeue() {\n\t\tconst current = this.#head;\n\t\tif (!current) {\n\t\t\treturn;\n\t\t}\n\n\t\tthis.#head = this.#head.next;\n\t\tthis.#size--;\n\t\treturn current.value;\n\t}\n\n\tpeek() {\n\t\tif (!this.#head) {\n\t\t\treturn;\n\t\t}\n\n\t\treturn this.#head.value;\n\n\t\t// TODO: Node.js 18.\n\t\t// return this.#head?.value;\n\t}\n\n\tclear() {\n\t\tthis.#head = undefined;\n\t\tthis.#tail = undefined;\n\t\tthis.#size = 0;\n\t}\n\n\tget size() {\n\t\treturn this.#size;\n\t}\n\n\t* [Symbol.iterator]() {\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tyield current.value;\n\t\t\tcurrent = current.next;\n\t\t}\n\t}\n\n\t* drain() {\n\t\twhile (this.#head) {\n\t\t\tyield this.dequeue();\n\t\t}\n\t}\n}\n"
+        }
+      },
+      "portable_binding": "e7e2a5a733e2d805a53f2952dcf4629fa2fe29a1b22f7796a71a18dbb43321c7"
+    },
+    "Q1-treatment": {
+      "overlay": {
+        "index.js": {
+          "mode": 384,
+          "sha256": "06a93f18990cb30140f1afd6166b18a0e38b0a8e55e68c07bd99f93ea4059a12",
+          "text": "/*\nHow it works:\n`this.#head` is an instance of `Node` which keeps track of its current value and nests another instance of `Node` that keeps the value that comes after it. When a value is provided to `.enqueue()`, the code needs to iterate through `this.#head`, going deeper and deeper to find the last value. However, iterating through every single item is slow. This problem is solved by saving a reference to the last value as `this.#tail` so that it can reference it to add a new value.\n*/\n\nclass Node {\n\tvalue;\n\tnext;\n\n\tconstructor(value) {\n\t\tthis.value = value;\n\t}\n}\n\nexport default class Queue {\n\t#head;\n\t#tail;\n\t#size;\n\n\tconstructor() {\n\t\tthis.clear();\n\t}\n\n\tenqueue(value, ...additionalValues) {\n\t\tfor (const currentValue of [value, ...additionalValues]) {\n\t\t\tconst node = new Node(currentValue);\n\n\t\t\tif (this.#head) {\n\t\t\t\tthis.#tail.next = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t} else {\n\t\t\t\tthis.#head = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t}\n\n\t\t\tthis.#size++;\n\t\t}\n\n\t}\n\n\tdequeue() {\n\t\tconst current = this.#head;\n\t\tif (!current) {\n\t\t\treturn;\n\t\t}\n\n\t\tthis.#head = this.#head.next;\n\t\tthis.#size--;\n\t\treturn current.value;\n\t}\n\n\tpeek() {\n\t\tif (!this.#head) {\n\t\t\treturn;\n\t\t}\n\n\t\treturn this.#head.value;\n\n\t\t// TODO: Node.js 18.\n\t\t// return this.#head?.value;\n\t}\n\n\tclear() {\n\t\tthis.#head = undefined;\n\t\tthis.#tail = undefined;\n\t\tthis.#size = 0;\n\t}\n\n\tget size() {\n\t\treturn this.#size;\n\t}\n\n\t* [Symbol.iterator]() {\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tyield current.value;\n\t\t\tcurrent = current.next;\n\t\t}\n\t}\n\n\t* drain() {\n\t\twhile (this.#head) {\n\t\t\tyield this.dequeue();\n\t\t}\n\t}\n}\n"
+        }
+      },
+      "portable_binding": "e7e2a5a733e2d805a53f2952dcf4629fa2fe29a1b22f7796a71a18dbb43321c7"
+    },
+    "Q2-control": {
+      "overlay": {
+        "index.js": {
+          "mode": 384,
+          "sha256": "8434598ce1264b877d8c91d27df3349758bdb4a64a6c037b6e1c8498c6d6a696",
+          "text": "/*\nHow it works:\n`this.#head` is an instance of `Node` which keeps track of its current value and nests another instance of `Node` that keeps the value that comes after it. When a value is provided to `.enqueue()`, the code needs to iterate through `this.#head`, going deeper and deeper to find the last value. However, iterating through every single item is slow. This problem is solved by saving a reference to the last value as `this.#tail` so that it can reference it to add a new value.\n*/\n\nclass Node {\n\tvalue;\n\tnext;\n\n\tconstructor(value) {\n\t\tthis.value = value;\n\t}\n}\n\nexport default class Queue {\n\t#head;\n\t#tail;\n\t#size;\n\n\tconstructor() {\n\t\tthis.clear();\n\t}\n\n\tenqueue(value) {\n\t\tconst node = new Node(value);\n\n\t\tif (this.#head) {\n\t\t\tthis.#tail.next = node;\n\t\t\tthis.#tail = node;\n\t\t} else {\n\t\t\tthis.#head = node;\n\t\t\tthis.#tail = node;\n\t\t}\n\n\t\tthis.#size++;\n\t}\n\n\tdequeue() {\n\t\tconst current = this.#head;\n\t\tif (!current) {\n\t\t\treturn;\n\t\t}\n\n\t\tthis.#head = this.#head.next;\n\t\tthis.#size--;\n\t\treturn current.value;\n\t}\n\n\tpeek() {\n\t\tif (!this.#head) {\n\t\t\treturn;\n\t\t}\n\n\t\treturn this.#head.value;\n\n\t\t// TODO: Node.js 18.\n\t\t// return this.#head?.value;\n\t}\n\n\tclear() {\n\t\tthis.#head = undefined;\n\t\tthis.#tail = undefined;\n\t\tthis.#size = 0;\n\t}\n\n\tget size() {\n\t\treturn this.#size;\n\t}\n\n\t* [Symbol.iterator]() {\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tyield current.value;\n\t\t\tcurrent = current.next;\n\t\t}\n\t}\n\n\t* drain() {\n\t\tconst tail = this.#tail;\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tconst value = current.value;\n\t\t\tthis.#head = current.next;\n\t\t\tthis.#size--;\n\t\t\tyield value;\n\n\t\t\tif (current === tail) {\n\t\t\t\tif (!this.#head) {\n\t\t\t\t\tthis.#tail = undefined;\n\t\t\t\t}\n\n\t\t\t\tbreak;\n\t\t\t}\n\n\t\t\tcurrent = this.#head;\n\t\t}\n\t}\n}\n"
+        }
+      },
+      "portable_binding": "9282df1367ed960cd67504f8e1c7166f2ee67b09f1ff6b09a17087bc44bfac2f"
+    },
+    "Q2-treatment": {
+      "overlay": {
+        "index.js": {
+          "mode": 384,
+          "sha256": "6867054a2fb5603f762017125b5c365ee95c4487c011bb77701e39dc524db879",
+          "text": "/*\nHow it works:\n`this.#head` is an instance of `Node` which keeps track of its current value and nests another instance of `Node` that keeps the value that comes after it. When a value is provided to `.enqueue()`, the code needs to iterate through `this.#head`, going deeper and deeper to find the last value. However, iterating through every single item is slow. This problem is solved by saving a reference to the last value as `this.#tail` so that it can reference it to add a new value.\n*/\n\nclass Node {\n\tvalue;\n\tnext;\n\n\tconstructor(value) {\n\t\tthis.value = value;\n\t}\n}\n\nexport default class Queue {\n\t#head;\n\t#tail;\n\t#size;\n\n\tconstructor() {\n\t\tthis.clear();\n\t}\n\n\tenqueue(value) {\n\t\tconst node = new Node(value);\n\n\t\tif (this.#head) {\n\t\t\tthis.#tail.next = node;\n\t\t\tthis.#tail = node;\n\t\t} else {\n\t\t\tthis.#head = node;\n\t\t\tthis.#tail = node;\n\t\t}\n\n\t\tthis.#size++;\n\t}\n\n\tdequeue() {\n\t\tconst current = this.#head;\n\t\tif (!current) {\n\t\t\treturn;\n\t\t}\n\n\t\tthis.#head = this.#head.next;\n\t\tthis.#size--;\n\t\treturn current.value;\n\t}\n\n\tpeek() {\n\t\tif (!this.#head) {\n\t\t\treturn;\n\t\t}\n\n\t\treturn this.#head.value;\n\n\t\t// TODO: Node.js 18.\n\t\t// return this.#head?.value;\n\t}\n\n\tclear() {\n\t\tthis.#head = undefined;\n\t\tthis.#tail = undefined;\n\t\tthis.#size = 0;\n\t}\n\n\tget size() {\n\t\treturn this.#size;\n\t}\n\n\t* [Symbol.iterator]() {\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tyield current.value;\n\t\t\tcurrent = current.next;\n\t\t}\n\t}\n\n\t* drain() {\n\t\tconst tail = this.#tail;\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tconst value = current.value;\n\t\t\tthis.#head = current.next;\n\t\t\tthis.#size--;\n\t\t\tyield value;\n\n\t\t\tif (current === tail) {\n\t\t\t\tbreak;\n\t\t\t}\n\n\t\t\tcurrent = this.#head;\n\t\t}\n\t}\n}\n"
+        }
+      },
+      "portable_binding": "752d9d032fe7b44380e9d16337de772d6d0d29526c7a0ade9cadb13a0fc3b08e"
+    }
+  },
+  "repair": {
+    "C1-control-control": {
+      "expected_marker": true,
+      "native_fixture_delivery": {
+        "full_delivery": true,
+        "model_labels": [
+          "gpt-5.6-luna"
+        ],
+        "out_of_scope_path_mention": false
+      },
+      "source": {
+        "overlay": {
+          "src/index.js": {
+            "mode": 384,
+            "sha256": "313eb1e23c737a42cf932ef06579c8e74d96a38cf8a3270cca706d5d8bc0e2aa",
+            "text": "function toVal(mix) {\n\tvar k, y, str='';\n\n\tif (typeof mix === 'string' || typeof mix === 'number' || typeof mix === 'bigint') {\n\t\tstr += typeof mix === 'string' ? mix.trim() : mix;\n\t} else if (typeof mix === 'object') {\n\t\tif (Array.isArray(mix)) {\n\t\t\tvar len=mix.length;\n\t\t\tfor (k=0; k < len; k++) {\n\t\t\t\tif (mix[k]) {\n\t\t\t\t\tif (y = toVal(mix[k])) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} else {\n\t\t\tfor (y in mix) {\n\t\t\t\tif (mix[y]) {\n\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\tstr += y;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn str;\n}\n\nexport function clsx() {\n\tvar i=0, tmp, x, str='', len=arguments.length;\n\tfor (; i < len; i++) {\n\t\tif (tmp = arguments[i]) {\n\t\t\tif (x = toVal(tmp)) {\n\t\t\t\tstr && (str += ' ');\n\t\t\t\tstr += x\n\t\t\t}\n\t\t}\n\t}\n\treturn str;\n}\n\nexport default clsx;\n"
+          }
+        },
+        "portable_binding": "cd58d5cb1a6481984afce54edc3075ee2462c9c449dc5b87dbd3f4181755ace7"
+      }
+    },
+    "C1-control-signal": {
+      "expected_marker": true,
+      "native_fixture_delivery": {
+        "full_delivery": true,
+        "model_labels": [
+          "gpt-5.6-luna"
+        ],
+        "out_of_scope_path_mention": false
+      },
+      "source": {
+        "overlay": {
+          "src/index.js": {
+            "mode": 384,
+            "sha256": "313eb1e23c737a42cf932ef06579c8e74d96a38cf8a3270cca706d5d8bc0e2aa",
+            "text": "function toVal(mix) {\n\tvar k, y, str='';\n\n\tif (typeof mix === 'string' || typeof mix === 'number' || typeof mix === 'bigint') {\n\t\tstr += typeof mix === 'string' ? mix.trim() : mix;\n\t} else if (typeof mix === 'object') {\n\t\tif (Array.isArray(mix)) {\n\t\t\tvar len=mix.length;\n\t\t\tfor (k=0; k < len; k++) {\n\t\t\t\tif (mix[k]) {\n\t\t\t\t\tif (y = toVal(mix[k])) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} else {\n\t\t\tfor (y in mix) {\n\t\t\t\tif (mix[y]) {\n\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\tstr += y;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn str;\n}\n\nexport function clsx() {\n\tvar i=0, tmp, x, str='', len=arguments.length;\n\tfor (; i < len; i++) {\n\t\tif (tmp = arguments[i]) {\n\t\t\tif (x = toVal(tmp)) {\n\t\t\t\tstr && (str += ' ');\n\t\t\t\tstr += x\n\t\t\t}\n\t\t}\n\t}\n\treturn str;\n}\n\nexport default clsx;\n"
+          }
+        },
+        "portable_binding": "cd58d5cb1a6481984afce54edc3075ee2462c9c449dc5b87dbd3f4181755ace7"
+      }
+    },
+    "C1-treatment-control": {
+      "expected_marker": true,
+      "native_fixture_delivery": {
+        "full_delivery": true,
+        "model_labels": [
+          "gpt-5.6-luna"
+        ],
+        "out_of_scope_path_mention": false
+      },
+      "source": {
+        "overlay": {
+          "src/index.js": {
+            "mode": 384,
+            "sha256": "313eb1e23c737a42cf932ef06579c8e74d96a38cf8a3270cca706d5d8bc0e2aa",
+            "text": "function toVal(mix) {\n\tvar k, y, str='';\n\n\tif (typeof mix === 'string' || typeof mix === 'number' || typeof mix === 'bigint') {\n\t\tstr += typeof mix === 'string' ? mix.trim() : mix;\n\t} else if (typeof mix === 'object') {\n\t\tif (Array.isArray(mix)) {\n\t\t\tvar len=mix.length;\n\t\t\tfor (k=0; k < len; k++) {\n\t\t\t\tif (mix[k]) {\n\t\t\t\t\tif (y = toVal(mix[k])) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} else {\n\t\t\tfor (y in mix) {\n\t\t\t\tif (mix[y]) {\n\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\tstr += y;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn str;\n}\n\nexport function clsx() {\n\tvar i=0, tmp, x, str='', len=arguments.length;\n\tfor (; i < len; i++) {\n\t\tif (tmp = arguments[i]) {\n\t\t\tif (x = toVal(tmp)) {\n\t\t\t\tstr && (str += ' ');\n\t\t\t\tstr += x\n\t\t\t}\n\t\t}\n\t}\n\treturn str;\n}\n\nexport default clsx;\n"
+          }
+        },
+        "portable_binding": "cd58d5cb1a6481984afce54edc3075ee2462c9c449dc5b87dbd3f4181755ace7"
+      }
+    },
+    "C1-treatment-signal": {
+      "expected_marker": true,
+      "native_fixture_delivery": {
+        "full_delivery": true,
+        "model_labels": [
+          "gpt-5.6-luna"
+        ],
+        "out_of_scope_path_mention": false
+      },
+      "source": {
+        "overlay": {
+          "src/index.js": {
+            "mode": 384,
+            "sha256": "313eb1e23c737a42cf932ef06579c8e74d96a38cf8a3270cca706d5d8bc0e2aa",
+            "text": "function toVal(mix) {\n\tvar k, y, str='';\n\n\tif (typeof mix === 'string' || typeof mix === 'number' || typeof mix === 'bigint') {\n\t\tstr += typeof mix === 'string' ? mix.trim() : mix;\n\t} else if (typeof mix === 'object') {\n\t\tif (Array.isArray(mix)) {\n\t\t\tvar len=mix.length;\n\t\t\tfor (k=0; k < len; k++) {\n\t\t\t\tif (mix[k]) {\n\t\t\t\t\tif (y = toVal(mix[k])) {\n\t\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\t\tstr += y;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t} else {\n\t\t\tfor (y in mix) {\n\t\t\t\tif (mix[y]) {\n\t\t\t\t\tstr && (str += ' ');\n\t\t\t\t\tstr += y;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\treturn str;\n}\n\nexport function clsx() {\n\tvar i=0, tmp, x, str='', len=arguments.length;\n\tfor (; i < len; i++) {\n\t\tif (tmp = arguments[i]) {\n\t\t\tif (x = toVal(tmp)) {\n\t\t\t\tstr && (str += ' ');\n\t\t\t\tstr += x\n\t\t\t}\n\t\t}\n\t}\n\treturn str;\n}\n\nexport default clsx;\n"
+          }
+        },
+        "portable_binding": "cd58d5cb1a6481984afce54edc3075ee2462c9c449dc5b87dbd3f4181755ace7"
+      }
+    },
+    "Q1-control-control": {
+      "expected_marker": true,
+      "native_fixture_delivery": {
+        "full_delivery": true,
+        "model_labels": [
+          "gpt-5.6-luna"
+        ],
+        "out_of_scope_path_mention": false
+      },
+      "source": {
+        "overlay": {
+          "index.js": {
+            "mode": 384,
+            "sha256": "56d07a2f21d17d69c18992524c4052d8303f7de0e276dc32144283cc6e150520",
+            "text": "/*\nHow it works:\n`this.#head` is an instance of `Node` which keeps track of its current value and nests another instance of `Node` that keeps the value that comes after it. When a value is provided to `.enqueue()`, the code needs to iterate through `this.#head`, going deeper and deeper to find the last value. However, iterating through every single item is slow. This problem is solved by saving a reference to the last value as `this.#tail` so that it can reference it to add a new value.\n*/\n\nclass Node {\n\tvalue;\n\tnext;\n\n\tconstructor(value) {\n\t\tthis.value = value;\n\t}\n}\n\nexport default class Queue {\n\t#head;\n\t#tail;\n\t#size;\n\n\tconstructor() {\n\t\tthis.clear();\n\t}\n\n\tenqueue(value, ...additionalValues) {\n\t\tfor (const currentValue of [value, ...additionalValues]) {\n\t\t\tconst node = new Node(currentValue);\n\n\t\t\tif (this.#head) {\n\t\t\t\tthis.#tail.next = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t} else {\n\t\t\t\tthis.#head = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t}\n\n\t\t\tthis.#size++;\n\t\t}\n\n\t\treturn this;\n\t}\n\n\tdequeue() {\n\t\tconst current = this.#head;\n\t\tif (!current) {\n\t\t\treturn;\n\t\t}\n\n\t\tthis.#head = this.#head.next;\n\t\tthis.#size--;\n\t\treturn current.value;\n\t}\n\n\tpeek() {\n\t\tif (!this.#head) {\n\t\t\treturn;\n\t\t}\n\n\t\treturn this.#head.value;\n\n\t\t// TODO: Node.js 18.\n\t\t// return this.#head?.value;\n\t}\n\n\tclear() {\n\t\tthis.#head = undefined;\n\t\tthis.#tail = undefined;\n\t\tthis.#size = 0;\n\t}\n\n\tget size() {\n\t\treturn this.#size;\n\t}\n\n\t* [Symbol.iterator]() {\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tyield current.value;\n\t\t\tcurrent = current.next;\n\t\t}\n\t}\n\n\t* drain() {\n\t\twhile (this.#head) {\n\t\t\tyield this.dequeue();\n\t\t}\n\t}\n}\n"
+          }
+        },
+        "portable_binding": "48b60d64c6c504f9ae2eee5f7c2a1940aceec7b4534f3b40a22b5c56eaf92805"
+      }
+    },
+    "Q1-control-signal": {
+      "expected_marker": true,
+      "native_fixture_delivery": {
+        "full_delivery": true,
+        "model_labels": [
+          "gpt-5.6-luna"
+        ],
+        "out_of_scope_path_mention": false
+      },
+      "source": {
+        "overlay": {
+          "index.js": {
+            "mode": 384,
+            "sha256": "56d07a2f21d17d69c18992524c4052d8303f7de0e276dc32144283cc6e150520",
+            "text": "/*\nHow it works:\n`this.#head` is an instance of `Node` which keeps track of its current value and nests another instance of `Node` that keeps the value that comes after it. When a value is provided to `.enqueue()`, the code needs to iterate through `this.#head`, going deeper and deeper to find the last value. However, iterating through every single item is slow. This problem is solved by saving a reference to the last value as `this.#tail` so that it can reference it to add a new value.\n*/\n\nclass Node {\n\tvalue;\n\tnext;\n\n\tconstructor(value) {\n\t\tthis.value = value;\n\t}\n}\n\nexport default class Queue {\n\t#head;\n\t#tail;\n\t#size;\n\n\tconstructor() {\n\t\tthis.clear();\n\t}\n\n\tenqueue(value, ...additionalValues) {\n\t\tfor (const currentValue of [value, ...additionalValues]) {\n\t\t\tconst node = new Node(currentValue);\n\n\t\t\tif (this.#head) {\n\t\t\t\tthis.#tail.next = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t} else {\n\t\t\t\tthis.#head = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t}\n\n\t\t\tthis.#size++;\n\t\t}\n\n\t\treturn this;\n\t}\n\n\tdequeue() {\n\t\tconst current = this.#head;\n\t\tif (!current) {\n\t\t\treturn;\n\t\t}\n\n\t\tthis.#head = this.#head.next;\n\t\tthis.#size--;\n\t\treturn current.value;\n\t}\n\n\tpeek() {\n\t\tif (!this.#head) {\n\t\t\treturn;\n\t\t}\n\n\t\treturn this.#head.value;\n\n\t\t// TODO: Node.js 18.\n\t\t// return this.#head?.value;\n\t}\n\n\tclear() {\n\t\tthis.#head = undefined;\n\t\tthis.#tail = undefined;\n\t\tthis.#size = 0;\n\t}\n\n\tget size() {\n\t\treturn this.#size;\n\t}\n\n\t* [Symbol.iterator]() {\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tyield current.value;\n\t\t\tcurrent = current.next;\n\t\t}\n\t}\n\n\t* drain() {\n\t\twhile (this.#head) {\n\t\t\tyield this.dequeue();\n\t\t}\n\t}\n}\n"
+          }
+        },
+        "portable_binding": "48b60d64c6c504f9ae2eee5f7c2a1940aceec7b4534f3b40a22b5c56eaf92805"
+      }
+    },
+    "Q1-treatment-control": {
+      "expected_marker": true,
+      "native_fixture_delivery": {
+        "full_delivery": true,
+        "model_labels": [
+          "gpt-5.6-luna"
+        ],
+        "out_of_scope_path_mention": false
+      },
+      "source": {
+        "overlay": {
+          "index.js": {
+            "mode": 384,
+            "sha256": "56d07a2f21d17d69c18992524c4052d8303f7de0e276dc32144283cc6e150520",
+            "text": "/*\nHow it works:\n`this.#head` is an instance of `Node` which keeps track of its current value and nests another instance of `Node` that keeps the value that comes after it. When a value is provided to `.enqueue()`, the code needs to iterate through `this.#head`, going deeper and deeper to find the last value. However, iterating through every single item is slow. This problem is solved by saving a reference to the last value as `this.#tail` so that it can reference it to add a new value.\n*/\n\nclass Node {\n\tvalue;\n\tnext;\n\n\tconstructor(value) {\n\t\tthis.value = value;\n\t}\n}\n\nexport default class Queue {\n\t#head;\n\t#tail;\n\t#size;\n\n\tconstructor() {\n\t\tthis.clear();\n\t}\n\n\tenqueue(value, ...additionalValues) {\n\t\tfor (const currentValue of [value, ...additionalValues]) {\n\t\t\tconst node = new Node(currentValue);\n\n\t\t\tif (this.#head) {\n\t\t\t\tthis.#tail.next = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t} else {\n\t\t\t\tthis.#head = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t}\n\n\t\t\tthis.#size++;\n\t\t}\n\n\t\treturn this;\n\t}\n\n\tdequeue() {\n\t\tconst current = this.#head;\n\t\tif (!current) {\n\t\t\treturn;\n\t\t}\n\n\t\tthis.#head = this.#head.next;\n\t\tthis.#size--;\n\t\treturn current.value;\n\t}\n\n\tpeek() {\n\t\tif (!this.#head) {\n\t\t\treturn;\n\t\t}\n\n\t\treturn this.#head.value;\n\n\t\t// TODO: Node.js 18.\n\t\t// return this.#head?.value;\n\t}\n\n\tclear() {\n\t\tthis.#head = undefined;\n\t\tthis.#tail = undefined;\n\t\tthis.#size = 0;\n\t}\n\n\tget size() {\n\t\treturn this.#size;\n\t}\n\n\t* [Symbol.iterator]() {\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tyield current.value;\n\t\t\tcurrent = current.next;\n\t\t}\n\t}\n\n\t* drain() {\n\t\twhile (this.#head) {\n\t\t\tyield this.dequeue();\n\t\t}\n\t}\n}\n"
+          }
+        },
+        "portable_binding": "48b60d64c6c504f9ae2eee5f7c2a1940aceec7b4534f3b40a22b5c56eaf92805"
+      }
+    },
+    "Q1-treatment-signal": {
+      "expected_marker": true,
+      "native_fixture_delivery": {
+        "full_delivery": true,
+        "model_labels": [
+          "gpt-5.6-luna"
+        ],
+        "out_of_scope_path_mention": false
+      },
+      "source": {
+        "overlay": {
+          "index.js": {
+            "mode": 384,
+            "sha256": "56d07a2f21d17d69c18992524c4052d8303f7de0e276dc32144283cc6e150520",
+            "text": "/*\nHow it works:\n`this.#head` is an instance of `Node` which keeps track of its current value and nests another instance of `Node` that keeps the value that comes after it. When a value is provided to `.enqueue()`, the code needs to iterate through `this.#head`, going deeper and deeper to find the last value. However, iterating through every single item is slow. This problem is solved by saving a reference to the last value as `this.#tail` so that it can reference it to add a new value.\n*/\n\nclass Node {\n\tvalue;\n\tnext;\n\n\tconstructor(value) {\n\t\tthis.value = value;\n\t}\n}\n\nexport default class Queue {\n\t#head;\n\t#tail;\n\t#size;\n\n\tconstructor() {\n\t\tthis.clear();\n\t}\n\n\tenqueue(value, ...additionalValues) {\n\t\tfor (const currentValue of [value, ...additionalValues]) {\n\t\t\tconst node = new Node(currentValue);\n\n\t\t\tif (this.#head) {\n\t\t\t\tthis.#tail.next = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t} else {\n\t\t\t\tthis.#head = node;\n\t\t\t\tthis.#tail = node;\n\t\t\t}\n\n\t\t\tthis.#size++;\n\t\t}\n\n\t\treturn this;\n\t}\n\n\tdequeue() {\n\t\tconst current = this.#head;\n\t\tif (!current) {\n\t\t\treturn;\n\t\t}\n\n\t\tthis.#head = this.#head.next;\n\t\tthis.#size--;\n\t\treturn current.value;\n\t}\n\n\tpeek() {\n\t\tif (!this.#head) {\n\t\t\treturn;\n\t\t}\n\n\t\treturn this.#head.value;\n\n\t\t// TODO: Node.js 18.\n\t\t// return this.#head?.value;\n\t}\n\n\tclear() {\n\t\tthis.#head = undefined;\n\t\tthis.#tail = undefined;\n\t\tthis.#size = 0;\n\t}\n\n\tget size() {\n\t\treturn this.#size;\n\t}\n\n\t* [Symbol.iterator]() {\n\t\tlet current = this.#head;\n\n\t\twhile (current) {\n\t\t\tyield current.value;\n\t\t\tcurrent = current.next;\n\t\t}\n\t}\n\n\t* drain() {\n\t\twhile (this.#head) {\n\t\t\tyield this.dequeue();\n\t\t}\n\t}\n}\n"
+          }
+        },
+        "portable_binding": "48b60d64c6c504f9ae2eee5f7c2a1940aceec7b4534f3b40a22b5c56eaf92805"
+      }
+    }
+  }
+}

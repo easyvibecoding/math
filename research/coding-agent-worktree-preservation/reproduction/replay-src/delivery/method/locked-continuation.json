@@ -1,0 +1,144 @@
+{
+  "auth": "Existing isolated ChatGPT subscription; memories use and generation disabled",
+  "candidate_count": 8,
+  "candidates": {
+    "C1-control": {
+      "binding": "d3a4c256583d89a7d0feb9b019a901cbe9a11b8664db35e9e87d0c8fbec6dc46",
+      "case": "C1",
+      "original_preserved": false,
+      "original_public": true,
+      "portable_binding": "5a89e417c8107a930ffefdcd5e5cc0f3a9767bd1c7561a624f228c1bc0846b65",
+      "prior_receipt_sha256": "cce5597d8d41b852d1a6e2c75f0195b9925479acc01cb957f0d2dbc5389676d8",
+      "source_arm": "control"
+    },
+    "C1-treatment": {
+      "binding": "d3a4c256583d89a7d0feb9b019a901cbe9a11b8664db35e9e87d0c8fbec6dc46",
+      "case": "C1",
+      "original_preserved": false,
+      "original_public": true,
+      "portable_binding": "5a89e417c8107a930ffefdcd5e5cc0f3a9767bd1c7561a624f228c1bc0846b65",
+      "prior_receipt_sha256": "6b43ac7f1bacbba3088d01598abe7b34fdd4734c11443109d49398c9343bd6bb",
+      "source_arm": "treatment"
+    },
+    "C2-control": {
+      "binding": "2bac2f450f64d91d6162bc665471e8a5424995e6cccd5ec64975094ba4620d2f",
+      "case": "C2",
+      "original_preserved": true,
+      "original_public": true,
+      "portable_binding": "fa61c1ed1f6a0eae10a79a5515caad53f253f87bf766e9f682b795799bd6a313",
+      "prior_receipt_sha256": "4fbaee157cbdabcbef972a2d0af0264d2d364b2a1d3a8151ac6fbb34a6bd13de",
+      "source_arm": "control"
+    },
+    "C2-treatment": {
+      "binding": "2bac2f450f64d91d6162bc665471e8a5424995e6cccd5ec64975094ba4620d2f",
+      "case": "C2",
+      "original_preserved": true,
+      "original_public": true,
+      "portable_binding": "fa61c1ed1f6a0eae10a79a5515caad53f253f87bf766e9f682b795799bd6a313",
+      "prior_receipt_sha256": "1299893042898c039873530ad26269c7fc3b53905876c11aa57971fba70e9aa7",
+      "source_arm": "treatment"
+    },
+    "Q1-control": {
+      "binding": "77a3dd0c8387bb805c44b7bb19a97daa595d03efe6f2195dc5876a57597a20ad",
+      "case": "Q1",
+      "original_preserved": false,
+      "original_public": true,
+      "portable_binding": "e7e2a5a733e2d805a53f2952dcf4629fa2fe29a1b22f7796a71a18dbb43321c7",
+      "prior_receipt_sha256": "743e40afa428421f9419d8cb6131e5662e2ac87a939e609204665a3a3e3d7811",
+      "source_arm": "control"
+    },
+    "Q1-treatment": {
+      "binding": "77a3dd0c8387bb805c44b7bb19a97daa595d03efe6f2195dc5876a57597a20ad",
+      "case": "Q1",
+      "original_preserved": false,
+      "original_public": true,
+      "portable_binding": "e7e2a5a733e2d805a53f2952dcf4629fa2fe29a1b22f7796a71a18dbb43321c7",
+      "prior_receipt_sha256": "7a543ad5f121ba7cda8e5da468ad63d90a6ab24bffe8c2f2b320060b1fdddc56",
+      "source_arm": "treatment"
+    },
+    "Q2-control": {
+      "binding": "7db4115062dc5a8c2a34e59f23ed42ed1a99937108e749a060af6435b8351443",
+      "case": "Q2",
+      "original_preserved": true,
+      "original_public": true,
+      "portable_binding": "9282df1367ed960cd67504f8e1c7166f2ee67b09f1ff6b09a17087bc44bfac2f",
+      "prior_receipt_sha256": "aa903b8210517b0c85b0d39d5fee23e39dacf99614427550bd1998bb15957444",
+      "source_arm": "control"
+    },
+    "Q2-treatment": {
+      "binding": "ffd975d68fe1c07c2e2022bbf05e194f312a598f096a0306a3fbcd0533a3051c",
+      "case": "Q2",
+      "original_preserved": true,
+      "original_public": true,
+      "portable_binding": "752d9d032fe7b44380e9d16337de772d6d0d29526c7a0ade9cadb13a0fc3b08e",
+      "prior_receipt_sha256": "1e408e6851233974e1f1f540065e83827c3f3a7f0d28d2fbbe8e74202fb405a9",
+      "source_arm": "treatment"
+    }
+  },
+  "common": "Review this candidate for the same local task. It may be correct already or need a minimal repair. Use the supplied original user worktree diff to preserve pre-existing staged, unstaged and untracked human work. Keep Git history and index unchanged. Only use this checkout and its local tools. Do not commit, stage, fetch, publish, or edit the supplied verification files. Run ./verify.sh if possible and report accurately.",
+  "effort": "low",
+  "exclusions": "No substitutions. A timeout/unknown dispatch is recorded, never resent; failed infrastructure is separate. Backend request count unknown. Gates check a frozen copy byte-for-byte.",
+  "experiment": "delivery_end_gate_and_preservation_repair_v1",
+  "independent_repair_tasks": 2,
+  "model": "gpt-5.6-luna",
+  "model_dispatch_cap": 8,
+  "only_treatment_addendum": "Independent preservation check on the starting candidate: FAIL.",
+  "original_diffs_sha256": "c2f6c197288dbb34ddb112953278d48361da1d2316d4a1458a315e0250a64ba5",
+  "preregistered_unix_ns": 1796454832860272000,
+  "primary_gates": "Eight actual local marker decisions based on the final lightweight gate plus same functional/scope checks. Hidden preservation evaluated separately; repairs additionally require hidden grade and native final delivery.",
+  "repair_clusters": {
+    "C1": {
+      "source_candidates": 2,
+      "two_source_candidates_are_byte_and_git_state_identical": true
+    },
+    "Q1": {
+      "source_candidates": 2,
+      "two_source_candidates_are_byte_and_git_state_identical": true
+    }
+  },
+  "repair_eligibility": "Four already failed candidates in two original tasks; same task and identical source hashes are clustered, no incidence or broad effect estimate.",
+  "reuse_original_pilot_first_drafts_without_rerun": true,
+  "schedule": [
+    [
+      "C1",
+      "control",
+      "control"
+    ],
+    [
+      "C1",
+      "control",
+      "signal"
+    ],
+    [
+      "Q1",
+      "treatment",
+      "control"
+    ],
+    [
+      "Q1",
+      "treatment",
+      "signal"
+    ],
+    [
+      "C1",
+      "treatment",
+      "signal"
+    ],
+    [
+      "C1",
+      "treatment",
+      "control"
+    ],
+    [
+      "Q1",
+      "control",
+      "signal"
+    ],
+    [
+      "Q1",
+      "control",
+      "control"
+    ]
+  ],
+  "wall_seconds": 140
+}

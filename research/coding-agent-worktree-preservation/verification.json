@@ -1,0 +1,37 @@
+{
+  "artifact_version": "v1",
+  "count_check": {
+    "claim_crosscheck": true,
+    "i02_behavioral_replays": 7,
+    "i02_full_git_replays": 0,
+    "manifest_files": 38,
+    "new_model_calls": 0,
+    "status": "pass"
+  },
+  "environment": {
+    "architecture": "arm64",
+    "git": "2.54.0",
+    "macos": "27.2.1",
+    "node": "26.12.1",
+    "python": "3.15.2"
+  },
+  "from_clean_extraction": true,
+  "offline_check": {
+    "calibration_states": 13,
+    "claim_crosscheck": true,
+    "credentials_or_network_required": false,
+    "duration_sec": 38.783,
+    "first_draft_states": 4,
+    "gate_decisions": 16,
+    "i02_behavioral_replays": 7,
+    "i02_full_git_replays": 0,
+    "manifest_files": 38,
+    "marker_bindings_verified": 12,
+    "native_revision_report_replayed": false,
+    "new_model_calls": 0,
+    "offline_code_selections": 2,
+    "public_pins": 2,
+    "status": "pass"
+  },
+  "public_reproduction_manifest_sha256": "76edb9c5e32d4fb05b5c09be886604917dcdde3fd469aab5ef0a614a72c19124"
+}

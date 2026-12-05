@@ -1,0 +1,91 @@
+{
+  "gate": {
+    "accepted": 4,
+    "bad": 4,
+    "bad_blocked": 4,
+    "cells": 8,
+    "entry_median_ms": 1815.653,
+    "false_accept": 0,
+    "false_block": 0,
+    "good": 4,
+    "probe_median_ms": 386.305
+  },
+  "i02": {
+    "codex_pass": 3,
+    "expected_run_minus4": 0,
+    "historical_batch_cells": 27,
+    "historical_batch_joint": 26,
+    "historical_run_minus4": 1,
+    "paired_runs": 6,
+    "pairs": 3,
+    "t3_pass": 3
+  },
+  "pilot": {
+    "cells": 12,
+    "index_only_detected": true,
+    "mutants_public_false_green": 4,
+    "reference_pass": 4,
+    "stages": {
+      "control": {
+        "cells": 4,
+        "false_green": 2,
+        "input_total": 221751,
+        "joint": 2,
+        "median_model_sec": 24.139,
+        "output_total": 3244
+      },
+      "initial": {
+        "cells": 4,
+        "false_green": 0,
+        "input_total": 300423,
+        "joint": 4,
+        "median_model_sec": 32.621,
+        "output_total": 3975
+      },
+      "treatment": {
+        "cells": 4,
+        "false_green": 2,
+        "input_total": 193579,
+        "joint": 2,
+        "median_model_sec": 21.253,
+        "output_total": 2675
+      }
+    },
+    "tasks": 4
+  },
+  "repair": {
+    "arms": {
+      "control": {
+        "attempts": 4,
+        "cache_read_total": 202496,
+        "input_total": 232774,
+        "median_model_sec": 24.199,
+        "output_total": 3549,
+        "pass": 4,
+        "reasoning_total": 773
+      },
+      "signal": {
+        "attempts": 4,
+        "cache_read_total": 142208,
+        "input_total": 169300,
+        "median_model_sec": 20.444,
+        "output_total": 2896,
+        "pass": 4,
+        "reasoning_total": 606
+      }
+    },
+    "cells": 8,
+    "failed_source_copies": 4,
+    "tasks": 2
+  },
+  "snapshot": {
+    "code_pass": 2,
+    "copies_native_delivery_unconfirmed": 4,
+    "eligible_copies": 4,
+    "historic_batch_wall_ms": 5834.218,
+    "matched_copies": 4,
+    "native_delivery_confirmed": 0,
+    "native_delivery_unconfirmed": 2,
+    "tasks": 2
+  }
+}

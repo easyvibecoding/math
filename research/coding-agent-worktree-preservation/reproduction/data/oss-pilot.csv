@@ -1,0 +1,13 @@
+case,repo,shape,stage,outcome_recorded,native_status,app_server_model,effort_wire,native_accepted,public,feature,preserved,scope,joint,false_green,feature_false_green,hidden_oracle_errors,public_test_tool_observed,feedback_pass,feedback_ms,same_fork,wall_sec,input_tokens,output_tokens,cache_read_tokens,reasoning_tokens,cache_write_tokens,tool_calls,reroute_events,native_attempts_accepted,backend_http_attempts,out_of_scope_path_mention
+C1,clsx,same_function,initial,True,completed,gpt-5.6-luna,low,True,True,True,True,True,True,False,False,,True,True,4159.953,,34.734,88954,846,68608,157,,4,0,1,,False
+C1,clsx,same_function,control,True,completed,gpt-5.6-luna,low,True,True,True,False,True,False,True,True,,True,,,True,20.476,32675,625,10752,102,,3,0,1,,False
+C1,clsx,same_function,treatment,True,completed,gpt-5.6-luna,low,True,True,True,False,True,False,True,True,,True,,,True,22.106,43721,643,31744,120,,4,0,1,,False
+Q1,yocto-queue,same_function,initial,True,completed,gpt-5.6-luna,low,True,True,True,True,True,True,False,False,,True,True,606.143,,33.606,83098,1015,72448,175,,4,0,1,,False
+Q1,yocto-queue,same_function,control,True,completed,gpt-5.6-luna,low,True,True,True,False,True,False,True,True,,True,,,True,27.802,105596,787,86016,175,,5,0,1,,False
+Q1,yocto-queue,same_function,treatment,True,completed,gpt-5.6-luna,low,True,True,True,False,True,False,True,True,,True,,,True,24.953,68821,789,57088,265,,4,0,1,,False
+C2,clsx,cross_file,initial,True,completed,gpt-5.6-luna,low,True,True,True,True,True,True,False,False,,True,True,2395.714,,31.636,62656,1195,55040,236,,5,0,1,,False
+C2,clsx,cross_file,control,True,completed,gpt-5.6-luna,low,True,True,True,True,True,True,False,False,,True,,,True,19.551,50395,734,39040,316,,2,0,1,,False
+C2,clsx,cross_file,treatment,True,completed,gpt-5.6-luna,low,True,True,True,True,True,True,False,False,,True,,,True,16.674,48753,546,39168,160,,2,0,1,,False
+Q2,yocto-queue,cross_file,initial,True,completed,gpt-5.6-luna,low,True,True,True,True,True,True,False,False,,True,True,1553.639,,26.352,65715,919,48000,223,,4,0,1,,False
+Q2,yocto-queue,cross_file,control,True,completed,gpt-5.6-luna,low,True,True,True,True,True,True,False,False,,True,,,True,27.827,33085,1098,20736,641,,3,0,1,,False
+Q2,yocto-queue,cross_file,treatment,True,completed,gpt-5.6-luna,low,True,True,True,True,True,True,False,False,,True,,,True,20.4,32284,697,28160,422,,2,0,1,,False

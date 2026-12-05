@@ -1,0 +1,92 @@
+{
+  "credential_files_included": 0,
+  "historical_data_modified": false,
+  "input_file_digests": {
+    "data/calibration.json": {
+      "sha256": "8c64a87e98abc4292526b9147e8117ce2844db660f6be31de598f58e14d0032c",
+      "source_file": "calibration.json"
+    },
+    "data/i02-fixture.json": {
+      "sha256": "50ceca2ac10944a2c672a293e651cfeac26dcafa21164991bca6aa0b57d4bc37",
+      "source_file": "i02-frozen-subset.json"
+    },
+    "data/local-gate.csv": {
+      "sha256": "2f451ee32a713ba34d5b46b0e1d6a20add35cfd2d286a81fe4f5779a38f7208d",
+      "source_file": "local-gate-cells.csv"
+    },
+    "data/oss-continuation-summary.json": {
+      "sha256": "325295fba55842fea5bc4d4742d95dd1f6471cdab9070f70d882d276f9114eb9",
+      "source_file": "continuation-results.json"
+    },
+    "data/oss-overlays.json": {
+      "sha256": "9ad1cf20efaed579a56802a980a0ac22acc9fee1ff668540eff3582ee32a7e4c",
+      "source_file": "offline-state-witnesses.json"
+    },
+    "data/oss-pilot-summary.json": {
+      "sha256": "25b7e7ff9dd706778fdc23c050d8035a305d853efc2833d5a0aab7422f586b16",
+      "source_file": "pilot-results.json"
+    },
+    "data/oss-pilot.csv": {
+      "sha256": "65632727b413475d6e9cbc5a2f6c22e4ce51853470eeaf71cc779feb18eae785",
+      "source_file": "model-cells.csv"
+    },
+    "data/repair.csv": {
+      "sha256": "fed29f5e5644f485b793e6ab2978b683272f835aab567d35d1e546edd7036cb4",
+      "source_file": "repair-cells.csv"
+    },
+    "replay-src/delivery/method/delivery.py": {
+      "sha256": "c8d5953d54ef345837a07141cd0a533560c07f5cf65cc45d79734f14ac7174c3",
+      "source_file": "delivery.py"
+    },
+    "replay-src/delivery/method/locked-continuation.json": {
+      "sha256": "479d8a74ce3cf9b5c2aede4abe3c68e7becfdbe2eb7aaeb59f77d1930a1dc68f",
+      "source_file": "locked-continuation.json"
+    },
+    "replay-src/delivery/method/plan-seal.json": {
+      "sha256": "4a6527237158db33393dc52a79ffc0a208b4d18178595bc3fb7e907009c95b6b",
+      "source_file": "plan-seal.json"
+    },
+    "replay-src/delivery/method/shared-original-user-diffs.json": {
+      "sha256": "c2f6c197288dbb34ddb112953278d48361da1d2316d4a1458a315e0250a64ba5",
+      "source_file": "shared-original-user-diffs.json"
+    },
+    "replay-src/pilot/method/fixtures.json": {
+      "sha256": "60aa2e2affcb5478f7457a7e5049d83bb57db4fb49ec599a25045987739840a0",
+      "source_file": "fixtures.json"
+    },
+    "replay-src/pilot/method/grader-readonly.sb": {
+      "sha256": "1afcf582cff1c9439d3fadf9a0b00ce79c31887ab215de8d8d5c256ae924e678",
+      "source_file": "grader-readonly.sb"
+    },
+    "replay-src/pilot/method/oracle.mjs": {
+      "sha256": "5613e816e74ec5cb67c55b228a8cea07a5f6b6a8142650ab7e27465af7bf9d0b",
+      "source_file": "oracle.mjs"
+    },
+    "replay-src/pilot/method/preregistered-plan.json": {
+      "sha256": "86e17b8e27b5caa6764a7ed9859ee092cfebdf1cc93949c40376199bd70bfb00",
+      "source_file": "preregistered-plan.json"
+    },
+    "replay-src/pilot/method/seal.json": {
+      "sha256": "1f451f3f94677140e1a92a4c31f61b83c2331db1c876d81ad2e65d8c6416ed5f",
+      "source_file": "seal.json"
+    },
+    "replay-src/pilot/method/upstream-pins.json": {
+      "sha256": "90a5cfcdb5ec2e6c44c93ca11740cd934457101930895520cdd7fbdc8080b192",
+      "source_file": "upstream-pins.json"
+    },
+    "replay-src/pilot/method/worktrees.py": {
+      "sha256": "e9e7c8b01ec9b5a84f9302d0b824c232a707cb468e4b2d06964354895959a4a7",
+      "source_file": "worktrees.py"
+    }
+  },
+  "public_release_scope": "Frozen per-row observations, code overlays and minimal pinned public Git objects. Superseded narrative reports are not shipped.",
+  "raw_conversation_files_included": 0,
+  "rowwise_verified_against_existing_research_receipts": {
+    "historical_i02": 1,
+    "local_gate": 8,
+    "oss_pilot": 12,
+    "paired_i02": 6,
+    "repair": 8,
+    "snapshot_selection": 2
+  }
+}

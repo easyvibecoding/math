@@ -1,0 +1,12 @@
+{
+  "C1": {
+    "staged": "",
+    "unstaged": "diff --git a/src/index.js b/src/index.js\nindex c1f53ca..d948149 100644\n--- a/src/index.js\n+++ b/src/index.js\n@@ -2,7 +2,7 @@ function toVal(mix) {\n \tvar k, y, str='';\n \n \tif (typeof mix === 'string' || typeof mix === 'number') {\n-\t\tstr += mix;\n+\t\tstr += typeof mix === 'string' ? mix.trim() : mix;\n \t} else if (typeof mix === 'object') {\n \t\tif (Array.isArray(mix)) {\n \t\t\tvar len=mix.length;\n",
+    "user_untracked": {}
+  },
+  "Q1": {
+    "staged": "diff --git a/index.d.ts b/index.d.ts\nindex 0475d98..73cfff4 100644\n--- a/index.d.ts\n+++ b/index.d.ts\n@@ -52,7 +52,7 @@ export default class Queue<ValueType> implements Iterable<ValueType> {\n \t/**\n \tAdd a value to the queue.\n \t*/\n-\tenqueue(value: ValueType): void;\n+\tenqueue(value: ValueType): this;\n \n \t/**\n \tRemove the next value in the queue.\n",
+    "unstaged": "diff --git a/index.js b/index.js\nindex fb64559..3544d8c 100644\n--- a/index.js\n+++ b/index.js\n@@ -33,6 +33,7 @@ export default class Queue {\n \t\t}\n \n \t\tthis.#size++;\n+\t\treturn this;\n \t}\n \n \tdequeue() {\n",
+    "user_untracked": {}
+  }
+}

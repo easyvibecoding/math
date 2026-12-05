@@ -1,0 +1,20 @@
+{
+  "clsx": {
+    "commit": "925494cf31bcd97d3337aacd34e659e80cae7fe2",
+    "git_url": "https://github.com/lukeed/clsx.git",
+    "license": "MIT",
+    "license_filename": "LICENSE",
+    "license_sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97",
+    "project_package_version": "2.1.1",
+    "tag": "v2.1.1"
+  },
+  "yocto-queue": {
+    "commit": "ce72d41de87b2a4ec7c50e10480300bee674d845",
+    "git_url": "https://github.com/sindresorhus/yocto-queue.git",
+    "license": "MIT",
+    "license_filename": "LICENSE",
+    "license_sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+    "project_package_version": "1.2.1",
+    "tag": "v1.2.1"
+  }
+}

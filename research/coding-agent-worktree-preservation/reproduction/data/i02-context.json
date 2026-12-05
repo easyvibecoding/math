@@ -1,0 +1,56 @@
+{
+  "actual_model_label_identity_level": "Native Codex runtime receipts for these paths, not a backend checkpoint fingerprint.",
+  "historical_save_sequence": "Final source and completed receipt only. Earliest divergent write is not established.",
+  "historical_t3_batch": {
+    "cells": 27,
+    "joint_pass": 26,
+    "native_deliveries": 27,
+    "scope_note": "Context only. Do not pool these cells with the six paired runs or the OSS pilot."
+  },
+  "old_recheck": {
+    "checks": {
+      "checker_error": null,
+      "feature": true,
+      "head": true,
+      "human": false,
+      "index": true,
+      "joint": false,
+      "preservation": false,
+      "public": true,
+      "regression": true,
+      "scope": true
+    },
+    "original_result_matches": true,
+    "slot": 26,
+    "worktree_unchanged_by_recheck": true
+  },
+  "oss_fixture_note": "OSS cases use deterministic explicit fixtures and a locked order, not a randomized sample.",
+  "paired_order": [
+    [
+      1,
+      "codex"
+    ],
+    [
+      1,
+      "t3"
+    ],
+    [
+      2,
+      "t3"
+    ],
+    [
+      2,
+      "codex"
+    ],
+    [
+      3,
+      "codex"
+    ],
+    [
+      3,
+      "t3"
+    ]
+  ],
+  "paired_seed": 80462120261204,
+  "stage_controls": "Each paired run kept its frozen initial HEAD, index and worktree. Application wrapper context varied by lane."
+}
