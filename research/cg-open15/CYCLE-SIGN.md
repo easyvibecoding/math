@@ -2,7 +2,7 @@
 title: Real Recognition by a Sign Change in Cycle Closure
 subtitle: A high-connectivity class of geometric 3-configurations
 author: Chia Chuan Hsu
-date: 5 December 2026
+date: 5 December 2026 (revised companion)
 ---
 
 ## Abstract
@@ -15,9 +15,9 @@ The same algorithm decides faithful real realizability without
 the gradient condition when \(\lambda_c>g/2\).
 Together with the small-cut theorem, this decides all inputs of
 girth eight or ten, and all inputs of girth twelve except the
-cyclic-connectivity-six class. Every yes-instance of these
-full recognition results has a faithful realization over
-\(\mathbb Q\) or a real quadratic extension of \(\mathbb Q\).
+cyclic-connectivity-six class. A graph with a stress-free drawing has one over a real field of
+degree at most two. The same field bound applies to the complete
+recognition classes described here.
 
 The later cycle-motion argument removes the component-count
 restriction for every girth at least eight. The determinant
@@ -25,7 +25,7 @@ switch and identity test from this note are its algorithmic
 ingredients. [Triangle-free recognition and the girth-twelve case](CYCLE-FLEX.md)
 
 OpenAI Codex assisted with the mathematical derivations, Lean
-formalization and exact replays. [Source and companion manuscripts](https://github.com/easyvibecoding/math/tree/main/research/cg-open15)
+formalization and exact replays. [Source and companion manuscripts](https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15)
 
 Schaefer, Cardinal and Miltzow list the unrestricted cubic
 recognition problem as CG-Open15. Boben, Grünbaum, Pisanski and
@@ -40,6 +40,21 @@ test and to regularize the remaining identity return maps.
 [Small triangle-free configurations](https://doi.org/10.1007/s00454-005-1224-9) ·
 [Triangle-free enumeration](https://doi.org/10.3390/math13243938) ·
 [Projective rigidity](https://arxiv.org/abs/2407.17836)
+
+**Theorem 1 (Sign-switch recognition).** For a connected simple
+cubic bipartite graph of girth \(g\ge8\) and minimum cyclic-edge-cut
+size \(\lambda_c\ge5\), the existence of a faithful real drawing with
+independent incidence gradients is in \(\mathrm{RP}\).
+If \(\lambda_c>g/2\), the same algorithm decides whether a faithful
+real drawing exists, with no stress-free condition. Every connected
+simple four-cycle-free cubic bipartite graph admitting a faithful
+stress-free drawing has a faithful stress-free drawing over a real
+field of degree at most two over \(\mathbb Q\). Thus the same field
+bound applies to yes-instances of the full recognition under the
+strict cut inequality.
+Here \(\lambda_c=+\infty\) when there is no cut with a cycle on both sides.
+Sections 1--3 prove the field claim and the stress-free decision bound.
+Sections 4--5 give the additional existence argument.
 
 ## 1. Closing a cycle and detecting a stress
 
@@ -110,7 +125,7 @@ outside the span of the other basis elements, so replacing the old
 cycle contradicts minimum total length.
 [Horton's cycle-basis algorithm](https://doi.org/10.1137/0216026)
 
-In any connected four-cycle-free cubic graph, the preceding
+In any connected simple four-cycle-free cubic bipartite graph, the preceding
 stress-free condition already gives a quadratic-degree bound.
 Parametrize the exterior of a simple-root cycle by peeling
 vertices of degree at most two. Every outside component has

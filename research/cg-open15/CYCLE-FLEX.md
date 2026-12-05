@@ -2,7 +2,7 @@
 title: Recognizing Triangle-Free Geometric 3-Configurations
 subtitle: Composing cycle motions removes the girth-twelve cut exception
 author: Chia Chuan Hsu
-date: 5 December 2026
+date: 5 December 2026 (version 2)
 ---
 
 ## Abstract
@@ -50,10 +50,22 @@ Write \(N\) for the total number of graph vertices and \(m\)
 for the number of edges. Let \(\lambda_c\) be the minimum
 size of an edge cut whose two induced sides each contain a
 cycle, with \(\lambda_c=+\infty\) when there is no such cut.
-The earlier four-cut theorem covers \(\lambda_c\leq4\) and
-gives rational drawings for yes-instances. Here we use the
-cycle sign test at \(\lambda_c\geq5\) and girth at least
-eight. [Small-cut theorem](FOUR-CUT.md) · [Sign test, Sections 1–3](CYCLE-SIGN.md)
+Here a simple graph is cubic if every vertex has degree exactly
+three. The input contains the two parts or they can be computed.
+
+**Main Theorem (Triangle-free recognition).** On connected simple
+cubic bipartite graphs of girth at least eight, faithful real
+point--line realizability belongs to \(\mathrm{RP}\). Every
+yes-instance has a faithful realization over a real number field
+of degree at most two over \(\mathbb Q\). For inputs in the same
+girth class with \(\lambda_c\ge5\), every yes-instance has a faithful
+realization at which the full incidence Jacobian has independent
+rows. If \(\lambda_c\le4\), the field can be taken to be \(\mathbb Q\).
+
+Section 4 establishes the independent-gradient conclusion and the
+quadratic field bound for \(\lambda_c\ge5\). Section 5 proves the
+bit-model decision bound. The small-cut branch and the sign-region
+lemma are proved in Appendices B and A, respectively.
 
 The sign test uses an isometric cycle basis. A minimum-length
 binary cycle basis is computable in polynomial time and is
@@ -68,14 +80,13 @@ by joins and meets from a freely chosen direction on the first
 carrier. This gives a return matrix \(M\) on a projective line.
 The last incidence is equivalent to the initial direction
 being fixed. The equation is binary quadratic, and is identically
-zero when \(M\) is scalar. In girth at least eight the exterior
-can be drawn with a single additional contact between an
-adjacent carrier and center of the cycle. This uses the
-rational-exterior lemma for cyclic connectivity at least five.
-The added contact is transverse. Its sign flips the product
-formula for \(\det M\), so the exterior parameter space contains
-a real open region with \(\det M<0\) and therefore two distinct
-real fixed directions.
+zero when \(M\) is scalar. For \(g\ge8,\lambda_c\ge5\), Appendix A proves that for each
+isometric cycle there is a faithful exterior after adding a single
+specified contact between one adjacent carrier and center, and that
+this contact crosses zero transversely among drawings of the
+unaugmented exterior. All other determinant factors remain nonzero.
+Thus the space of free exterior parameters contains a real open
+region with \(\det M<0\) and two distinct real fixed directions.
 
 The algebraic test reduces the product of faithfulness guards
 modulo the fixed-direction quadratic in a finite collection
@@ -133,7 +144,7 @@ cycle is \(1\). A nonzero stress therefore exists exactly
 when the cycle products are \(1\), and in that case the
 stress space has dimension one. Rescaling any \(c_v\)
 multiplies the ratios by factors that cancel around a cycle.
-[Spanning-tree replay](STRESS.md)
+[Spanning-tree replay](https://github.com/easyvibecoding/math/blob/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15/STRESS.md)
 
 The same test works with the isometric binary cycle basis
 used by the algorithm. Orient the edges once and let \(r_e\)
@@ -305,7 +316,7 @@ preimage of the open neighbourhood in \(\mathcal M\) is
 open in the free parameter space and contains the chosen
 preimage. The polynomial for the deleted incidence vanishes
 on that nonempty open set, so it is identically zero.
-This proves Lemma 2. [Peeling construction](NOTES.md)
+This proves Lemma 2. [Peeling construction](https://github.com/easyvibecoding/math/blob/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15/NOTES.md)
 
 ## 4. The sign test contradicts the identity
 
@@ -391,8 +402,8 @@ off-carrier and named-carrier charts solve one or two
 linear equations, using finitely many pivot choices,
 and impose all remaining strict guards. These reductions
 also give rational drawings for their yes-instances.
-[Two- and three-edge charts](NOTES.md#2-exact-gluing-cubic-completion-and-two-edge-cuts) ·
-[Four-edge charts](FOUR-CUT.md)
+[Two- and three-edge charts](https://github.com/easyvibecoding/math/blob/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15/NOTES.md#2-exact-gluing-cubic-completion-and-two-edge-cuts) ·
+[Four-edge charts](https://github.com/easyvibecoding/math/blob/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15/FOUR-CUT.md)
 
 If there is no such cut, compute a minimum-length cycle
 basis, using unit edge weights in Horton's polynomial-time
@@ -576,15 +587,21 @@ all the retained ones stay fixed, by the submersion
 theorem. Thus every faithful Pappus drawing has a
 self-stress. The replay verifies the minimum cut by
 exhaustive edge deletion and checks stress dimension one
-at the displayed rational drawing. [Pappus drawing and incidence list](verify_open15.py)
+at the displayed rational drawing. [Pappus drawing and incidence list](https://github.com/easyvibecoding/math/blob/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15/verify_open15.py)
 
 The replay also treats a concrete 244-vertex input at exactly
 girth twelve and cyclic connectivity six. Start with two
 copies of Tutte's 126-vertex 12-cage, delete each copy's
 star at vertex zero, reverse the polarity of the second
 copy, and match the six exposed vertices in index order.
-The replay fixes the published LCF sequence and checks
-degree, connectedness, girth and the exposed cut.
+Number each cage from 0 to 125. Besides the two cycle edges at
+vertex \(i\), put in the edge from \(i\) to \(i+d_{i\bmod18}\) modulo
+126, using the following LCF offsets.
+~~~
+(17, 27, -13, -59, -35, 35, -11, 13, -53,
+ 53, -27, 21, 57, 11, -21, -57, 59, -17).
+~~~
+The replay checks degree, connectedness, girth and the exposed cut.
 [Maple LCF table](https://www.maplesoft.com/support/help/view.aspx?path=GraphTheory%2FSpecialGraphs%2FLCFGraph) ·
 [Tutte 12-cage construction](https://cage.ugent.be/~hvm/artikels/116.pdf)
 
@@ -622,8 +639,9 @@ seam endpoints, enough to pay for every crossing lost
 from the six-edge seam. This excludes a smaller cyclic
 cut. [Cage cyclic connectivity via edge transitivity](https://dml.cz/handle/10338.dmlcz/132921)
 
-For the chosen 12-cycle of this example, the first
-evaluated seed gives nonzero linear remainder coefficients
+For the lexicographically first 12-cycle selected by the
+[pinned exact replay](https://github.com/easyvibecoding/math/blob/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15/verify_cycle_flex.py), the first
+trial using seed 120506 gives nonzero linear remainder coefficients
 \((197573,652406)\) modulo \(1000003\). All denominators
 used in the specialization are invertible there. This
 is an exact certificate of nonidentity for the tested
@@ -633,7 +651,7 @@ evaluation is evidence about the integer polynomial. The
 sign-switch replay also includes a nonzero modular remainder
 at a specialization whose real discriminant is negative.
 The real existence argument for a nonzero test uses the
-separate two-root region. [Sign-switch replay](cycle-sign-results.json)
+separate two-root region. [Sign-switch replay](https://github.com/easyvibecoding/math/blob/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15/cycle-sign-results.json)
 
 Lean 4 checks the signed-minor equilibrium and local
 proportionality, propagation of nonzero support, and
@@ -653,7 +671,7 @@ The exact replays use Python 3.12 and 3.15 on macOS arm64.
 
 OpenAI Codex assisted with proof development, formalization, replays,
 and manuscript preparation. GPT-6.2 Astra independently reviewed the
-written main argument. [Source, companion proofs and replay files](https://github.com/easyvibecoding/math/tree/main/research/cg-open15)
+written main argument. [Source, companion proofs and replay files](https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15)
 
 ~~~sh
 python3 -B research/cg-open15/verify_cycle_flex.py \
@@ -662,3 +680,272 @@ lake env lean -DwarningAsError=true research/cg-open15/CycleFlex.lean
 pandoc -f 'markdown+tex_math_single_backslash' -V geometry:margin=1in \
   research/cg-open15/CYCLE-FLEX.md -o research/cg-open15/cycle-flex.pdf
 ~~~
+
+
+## Appendix A. A transverse extra incidence on the exterior
+
+**Lemma A.1 (One added incidence).** Let \(G\) be connected, simple,
+cubic and bipartite with \(\lambda_c\ge5\). Let \(S\) be a vertex
+subset whose complement contains a cycle. If \(H\) is \(G[S]\) with
+at most one added edge of opposite types, and \(H\) is subcubic
+and four-cycle-free, then \(H\) has a faithful rational drawing.
+
+To see that \(H\) has a degree-two peeling order, a cubic component
+would have zero boundary in \(G\) without the added edge, or boundary
+two with it. Zero contradicts connectedness. In the second case the
+component still contains a cycle after removal of the added edge:
+with \(v\) vertices it has \(3v/2-1>v-1\) original edges.
+Together with the cycle in the complement this contradicts
+\(\lambda_c\ge5\). Thus each component has a degree deficit, and
+successively removing deficient vertices peels it completely.
+
+In reverse peeling, place a vertex \(u\) by free choice, a
+choice on a pencil, or the join or meet of its two preceding
+neighbors. The first two choices avoid finitely many excluded
+objects. In the last case the constructed object cannot equal a
+preceding object of its own type, by faithfulness of the prefix
+and the absence of four-cycles. It can gain an unwanted incidence
+with a preceding opposite-type vertex \(v\).
+
+The prescribed prefix equations have full row rank. A nonzero
+relation of incidence rows would propagate through a connected
+component by the two-row independence at each vertex from
+Section 1, and would hit a degree deficit. It suffices to show
+that at any unwanted incidence \(uv\), its derivative on the
+prefix tangent is nonzero. Otherwise there would be a row
+dependence with a nonzero coefficient on \(uv\) after adding
+that edge temporarily. Let \(W\) be the component of the prefix
+minus \(v\) containing \(u\). Only \(v\) can exceed degree three
+in the temporarily augmented graph. The same local independence
+propagates nonzero coefficients throughout \(W\), so every
+vertex there has three neighbors in \(W\cup\{v\}\).
+Simplicity and bipartiteness give at least three vertices of
+each type in \(W\cup\{v\}\), hence \(|W|\ge5\).
+
+Let \(b\le3\) count original \(G\)-edges from \(W\) to \(v\).
+Saturation implies \(|\partial_G W|\le b+3\): inside the
+prefix only edges to \(v\) leave \(W\), and outside it the
+only possible original missing slots are the at most three
+extra edge ends in \(W\). Since a forest on \(|W|\) vertices
+in a cubic graph has boundary at least \(|W|+2\ge7\), \(W\)
+contains a cycle. If \(b\le1\), its boundary has size at most
+four. For \(b\ge2\), adjoining \(v\) gives boundary at most
+\((b+3)+(3-2b)=6-b\le4\). The other side still contains the
+cycle outside \(S\). This contradicts \(\lambda_c\ge5\).
+
+The implicit function theorem on the prefix equations now
+realizes a tangent avoiding the finitely many unwanted
+incidences, since their differentials are nonzero on that tangent
+space. Existing strict guards persist. This proves faithful real
+existence inductively. The homogeneous polynomial peeling chart
+covers the final faithful drawing, and its guards are open,
+so a rational choice of chart parameters gives a rational drawing.
+
+**Lemma A.2 (Two-root region).** If also \(G\) has girth at least
+eight, then for every isometric cycle \(C\) there is a nonempty
+open region in the full exterior peeling parameter space with
+faithful exterior and an invertible return of negative
+determinant.
+
+Write the cycle as \((P_0,L_0,P_1,L_1,\ldots)\), with \(A_i\)
+the exterior line of \(P_i\) and \(B_i\) the exterior point on
+\(L_i\). Isometry and the girth assumption make these ports
+distinct and exclude edges between ports. A repeated port
+gives a length-two outside path between same-parity anchors,
+and an edge between ports gives a length-three outside path
+between opposite-parity anchors. Isometry supplies a shorter
+or equal internal path, forming a cycle of length at most six.
+Add \(B_0\in A_0\). Its endpoints had exterior degree two, and
+a four-cycle using the new edge would combine a length-three
+exterior path with the length-three path through \(P_0,L_0\)
+in \(G\), contradicting girth. Lemma A.1 gives a faithful
+augmented exterior. Its incidence Jacobian has full row rank
+by propagation to a deficit. On dropping the extra equation,
+its value therefore varies with nonzero derivative along a
+smooth path on the other equations.
+
+The step projecting a point \(u\) from \(A_i\) through \(B_i\)
+onto \(A_{i+1}\) is \(F_i(u)=A_{i+1}\times(B_i\times u)\).
+For \(u,v\) on \(A_i\),
+\[
+ F_i(u)\times F_i(v)=
+ (A_{i+1}\cdot B_i)\bigl(B_i\cdot (u\times v)\bigr)A_{i+1}.
+\]
+Multiplying these area factors and using the same initial
+and final basis gives
+\[
+ \det M=\prod_i (A_i\cdot B_i)(A_{i+1}\cdot B_i).
+\]
+Precisely the \(A_0\cdot B_0\) factor vanishes at the augmented
+exterior. On one side of the transverse motion, \(\det M<0\)
+and all faithfulness guards of the original exterior hold.
+This open set has a nonempty open inverse image under the
+polynomial chart of the exterior. Negative determinant gives
+positive fixed-direction discriminant and two simple real
+directions in the projective line.
+
+## Appendix B. The cyclic-cut branch
+
+**Theorem B.1 (Two to four edges).** For a connected simple cubic
+bipartite graph with no four-cycle and \(\lambda_c\le4\), faithful
+real recognizability reduces in polynomial time to nonidentity
+of integer arithmetic circuits. Every real yes-instance has
+a faithful rational drawing.
+
+For a vertex side \(S\), the number of point-to-outside-line
+edges minus the number of outside-point-to-line edges is
+\(3(|P\cap S|-|L\cap S|)\). There is no bridge. All two-edge cuts
+are cyclic since a nonempty forest side on \(v\) vertices leaves
+at least \(v+2\) edges. Choose a minimum cyclic cut, with connected
+sides: without a two-edge cut every component of a side has
+at least three outgoing edges. Each side has a degree deficit
+and the polynomial peeling chart covers all its faithful
+placements. In each construction below the chart product includes
+the strict guards on both sides and in the combined drawing.
+
+**Cut of size two.** There is one crossing of each polarity.
+The point and line port cannot be incident on both sides, for
+this would give a four-cycle. Move a side whose pair \((q,M)\)
+is nonincident, keeping the other side with ports \((p,L)\)
+fixed. Choose the image \(q'\) on \(L\) off all other old lines
+and points, and choose \(M'\) through \(p\) avoiding all other
+old points, old lines and \(q'\). A projectivity maps \((q,M)\)
+to \((q',M')\). The stabilizer acts by a block change on \(M'\)
+and \(q'\). A nonfixed point ranges over \(M'\) or the points
+off \(M'\) other than \(q'\); the line orbits are dual.
+Since \(M'\) is not an old line and \(q'\) is not an old point,
+each extra incidence or equality is a proper exclusion. Their
+finite union is avoidable over the same infinite field by a
+nonzero-polynomial specialization. Thus the cut is realizable
+exactly when both sides pass their own peeling guard tests,
+with rational gluing for rational sides.
+
+**Cut of size three.** All three crossings have one polarity,
+say source points \(p_i\) on the moving side and lines \(L_i\)
+on the fixed side. Without a two-edge cut there is no vertex
+separator of size at most two. A cut vertex is impossible by
+cubicity and the absence of a bridge. If two vertices separate
+the graph, each remaining component needs at least three
+edges to them. There must be two components and the two
+separator vertices are nonadjacent. Each component sends
+two edges to one separator vertex and one to the other,
+because absence of a cut vertex forces both attachments.
+Putting each separator vertex with its two-edge component
+creates a two-edge cut. This proves the claim and forces
+three distinct endpoints on each side of the size-three
+cut, since a cyclic side still has vertices after deleting
+its repeated boundary endpoints.
+
+If a faithful moving side can have noncollinear \(p_i\),
+take pins \(q_i\) on \(L_i\) avoiding the other fixed lines
+and points. They can be chosen noncollinear with pairwise
+joins avoiding all fixed points. Each condition excludes a
+proper polynomial zero set on the product of three distinct
+carrier lines. Move the source triangle to the pins. Under
+its diagonal stabilizer, nonpin points range on a triangle
+side or an open plane orbit, and nonfixed lines range in
+a pencil through one pin or an open dual orbit. The fixed
+joins of two pins were chosen to avoid unwanted contacts.
+Thus all cross guards can be met. Use free pencil
+parameters \(q_i=L_i\times w_i\), and an adjugate to send
+the basis \((p_1,p_2,p_3)\) to \((q_1,q_2,q_3)\). This is a
+guarded polynomial test for the noncollinear case.
+
+For the collinear case choose a free target normal \(D\) for
+the carrier and take \(q_i=L_i\times D\). A faithful full
+drawing with collinear ports has \(D\ne L_i\) for each \(i\),
+since otherwise the other pins acquire an unwanted contact.
+Use source and target frames \((p_1,p_2,e_j)\) and
+\((q_1,q_2,e_k)\), choosing coordinate axes with nonzero
+frame determinants. In these frames let \(\alpha,\beta\) and
+\(c,d\) be the first two coordinates of \(p_3,q_3\), up to
+common nonzero scales. Send the three source-frame vectors
+to \(c\beta q_1,d\alpha q_2\), and a free triple. With
+nonzero coefficients and determinants this places the
+three collinear pins as required and captures every faithful
+collinear extension. Test all nine charts. If the source
+collinearity determinant is identically zero in its peeling
+parameters, these charts always impose the last incidence.
+If it is a nonzero polynomial and both sides are realizable,
+it can hold nonzero jointly with their guards, and the
+noncollinear construction guarantees a yes-instance. This
+justifies taking the disjunction of all charts without adding
+a zero-polynomial test inside the randomized algorithm.
+
+**Cut of size four.** There are two crossings of each polarity.
+Every side's port endpoints are distinct. Moving a vertex
+with two or more crossing edges to the other side reduces the
+cut to at most three and preserves a cycle on both sides,
+since it removes a vertex of internal degree at most one from
+its old side. This contradicts minimality. Write the contacts
+\(p_i\in L_i\), \(a_j\in M_j\) for \(i,j=1,2\), with \(p_i,M_j\)
+on the moving side. As in a faithful drawing the carrier
+\(S_0\) of \(p_1,p_2\) may equal one named \(M_j\), use two
+chart types. If it equals neither, both \(a_j\) can be moved
+off the image carrier while keeping the four incidences:
+
+- Start with points \(e_1,e_2\) on \(z=0\), and fixed lines
+  \(L_1=(0,1,m)\), \(L_2=(1,0,n)\).
+  Perturb the first two projectivity columns to
+  \(X=(1,-mz_1,z_1)\) and \(Y=(-nz_2,1+\delta,z_2)\),
+  keeping the third \(V\) near \(e_3\).
+  These enforce the two \(p_i\) contacts.
+- If just \(a_1=(1,t,0)\) lies on the carrier, then
+  \(M_1=(t,-1,m_1)\), \(t\ne0\). The derivative of
+  \(M_1\cdot T^{-1}a_1\) in \(\delta\) is \(t\), and
+  its derivative in \(V\) vanishes. The off-carrier
+  \(a_2\) gives a nonzero derivative in a coordinate of
+  \(V\). Solve those two variables by the implicit function
+  theorem. The derivative of \(a_1\cdot(X\times Y)\)
+  is \(-(z_1+t z_2)\), so a displacement takes it off
+  the carrier.
+- If both \(a_j=(1,t_j,0)\) lie there, the two different
+  \(t_j\) are nonzero. Write \(M_j=(t_j,-1,m_j)\).
+  Their derivative rows in \((z_1,z_2,\delta)\), divided
+  by \(t_j\), are \((-(m+m_j)/t_j, nt_j-m_j,1)\).
+  Equality of the rows means \(m_j=nt_j-m\) for both,
+  or concurrence at \(L_1\cap L_2\). A small motion of
+  the moving side fixing \(z=0\) pointwise moves this
+  off-carrier intersection while preserving the four
+  contacts. With independent rows the implicit function
+  theorem gives a nonzero tangent with nonzero
+  \((z_1,z_2)\) part. The two different functionals
+  \(z_1+t_jz_2\) cannot both vanish there. The
+  preceding case then takes a remaining point off the
+  carrier. All motions preserve the strict guards.
+
+For the rational charts, take a source basis
+\((p_1,p_2,e_k)\). In the off-carrier case choose first
+target columns \(X\in L_1,Y\in L_2\) from free pencils.
+If \(M_1\) is the source carrier, choose a line \(D\)
+through \(a_1\) and choose \(X,Y\) by intersecting \(D\)
+with \(L_1,L_2\), with independent nonzero scales.
+Faithfulness excludes \(D=L_i\). The \(a_1\) contact
+then holds by construction. For each remaining contact
+write the source normal in the frame as \((m_{j1},m_{j2},m_{j3})\).
+With \(\Delta_j=a_j\cdot(X\times Y)\ne0\), the third
+column \(V\) must satisfy
+\[
+ \begin{aligned}
+ C_j\cdot V+m_{j3}\Delta_j &=0,\\
+ C_j\cdot V &=
+ m_{j1}a_j\cdot(Y\times V)+m_{j2}a_j\cdot(V\times X).
+ \end{aligned}
+\]
+Evaluating \(C_j\) on \(X,Y\) shows it is nonzero. Two
+such rows are independent at a solution, since proportional
+rows together with compatible constants would make the two
+source normals proportional. Solve by Cramer's rule in
+one or two pivot coordinates of \(V\), and include all
+nonzero determinants and the required guards. The small
+motions just proved and the named-carrier case cover all
+real yes-instances. Each valid chart gives a faithful full
+drawing.
+
+For every size of cut there are polynomially many circuits of
+polynomial size. One can enumerate subsets of at most four edges
+to find a minimum cut. For a minimum cyclic cut both sides are
+connected, so the components after deleting its edges give the
+partition to check. A rational chart with nonzero guard product
+has a rational specialization, and the two-edge gluing works over
+that field. Section 5's modular test gives the stated bit bound.

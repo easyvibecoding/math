@@ -87,24 +87,27 @@
 \@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
 \makeatother
 \hypersetup{
+  pdftitle={Directional Diameter Bounds for Multi-Failure Response Codes},
+  pdfauthor={Chia Chuan Hsu},
   colorlinks=true,
   linkcolor={Maroon},
   filecolor={Maroon},
   citecolor={Blue},
   urlcolor={Blue},
-  pdftitle={Directional Diameter Bounds for Multi-Failure Response Codes},
-  pdfauthor={Chia Chuan Hsu},
   pdfcreator={LaTeX via pandoc}}
 
-\author{}
-\date{}
+\title{Directional Diameter Bounds for Multi-Failure Response Codes}
+\author{Chia Chuan Hsu}
+\date{5 December 2026, Version 2}
 
 \begin{document}
+\maketitle
 
-\section{Directional diameter bounds for multi-failure response
-codes}\label{directional-diameter-bounds-for-multi-failure-response-codes}
-
-Chia Chuan Hsu
+For the binary response model below, the minimum number of deterministic
+codes has order \(2^n/n^s\). The leading lower constant comes from a
+structural theorem on a single code class. The upper bound uses
+radius-one coverings and a decoder that records a split between allowed
+deletions and additions.
 
 \subsection{Setting}\label{setting}
 
@@ -128,8 +131,12 @@ compatible class admits one decoder: use the midpoint of its minimum and
 maximum responses, evaluated separately for each query and output. These
 facts were established in the previous working note.
 
-Write \(M_s(n)\) for the smallest number of response codes. The new
-bound, for fixed \(s\) as \(n\) grows, is
+Write \(M_s(n)\) for the smallest number of response codes in the stated
+regime. Once \(r\ge s+1\), the feasible code classes and hence this
+minimum depend only on \(n,s\).
+
+\textbf{Theorem 1 (Response-code bounds).} For any fixed integer
+\(s\ge1\) and \(r\ge s+1\), as \(n\to\infty\),
 \[(2^s\lfloor s/2\rfloor!\lceil s/2\rceil!-o(1))\frac{2^n}{n^s}
  \ \le\ M_s(n)\ \le\
  ((s+1)s^s+o(1))\frac{2^n}{n^s}.\] The sharper lower constant comes from
@@ -140,15 +147,16 @@ the whole cover remain apart for \(s\ge2\).
 \subsection{The structure of a large
 class}\label{the-structure-of-a-large-class}
 
-For a center \(C\) and nonnegative \(u,v\) with \(u+v=s\), put
+For a center \(C\) and nonnegative integers \(u,v\) with \(u+v=s\), put
 \[B_{u,v}(C)=\{X\subseteq[n] : |C\setminus X|\le u,\ |X\setminus C|\le v\}.\]
 Every pair in \(B_{u,v}(C)\) has asymmetric distance at most \(s\), by
 splitting each directed difference at \(C\).
 
-\textbf{Proposition.} Every nonempty family \(\mathcal F\) of asymmetric
-diameter at most \(s\) lies, apart from \(O_s(n^{s-1})\) members, inside
-one \(B_{u,v}(C)\). For fixed \(s\), if \(\mathcal F\) contains a set of
-size \(n/2+O(n^{3/4})\), then
+\textbf{Theorem 2 (Structure of a code class).} Every nonempty family
+\(\mathcal F\) of asymmetric diameter at most \(s\) lies, apart from
+\(O_s(n^{s-1})\) members, inside one \(B_{u,v}(C)\). For fixed \(s\), if
+\(\mathcal F\) contains a set whose size differs from \(n/2\) by at most
+\(\lceil n^{3/4}\rceil\), then
 \[|\mathcal F|\ \le\ (1+o(1))\frac{n^s}{2^s\lfloor s/2\rfloor!\lceil s/2\rceil!}.\]
 The leading coefficient is attained by
 \(B_{\lfloor s/2\rfloor,\lceil s/2\rceil}(C)\) with
@@ -183,19 +191,21 @@ contribute \(O_d(n^{d-1})\).
 The one surviving full type lies in \(B_{u_X,v_X}(I\cup R_X)\) and has
 at most \[\binom{|I|}{u_X}\binom{|O|}{d-u_X}\] members. If there are no
 full types, all members are in the \(O_d(n^{d-1})\) term. If \(d<s\),
-the argument gives \(|\mathcal F|=O_s(n^{s-1})\). For the central-size
-assertion, compatibility bounds the sizes of all members within \(s\) of
-one another. Both \(|I|\) and \(|O|\) are \(n/2+O_s(n^{3/4})\). At
-\(d=s\) the maximum of the displayed product has leading term
+the argument gives \(|\mathcal F|=O_s(n^{s-1})\). In the case of no full
+type or \(d<s\), we can take any center and allow the entire family in
+the error term. For the central-size assertion, compatibility bounds the
+sizes of all members within \(s\) of one another. Both \(|I|\) and
+\(|O|\) are \(n/2+O_s(n^{3/4})\). At \(d=s\) the maximum of the
+displayed product has leading term
 \((n/2)^s/(\lfloor s/2\rfloor!\lceil s/2\rceil!)\). A balanced mixed
 ball about a central center has this leading size, since choices of
 deleted versus added coordinates are independent. \(\square\)
 
-\subsection{Consequences for coding}\label{consequences-for-coding}
+\subsection{Proof of Theorem 1}\label{proof-of-theorem-1}
 
 Ranks within \(\lceil n^{3/4}\rceil\) of \(n/2\) have
 \(2^n(1-O(n^{-1/2}))\) words by Chebyshev's inequality. Every code that
-covers any one of these words obeys the upper bound in the proposition.
+covers any one of these words obeys the upper bound in Theorem 2.
 Dividing gives the lower bound for \(M_s(n)\). The ordinary
 Hamming-diameter argument gives only \((s!-o(1))2^n/n^s\), by applying
 Kleitman's theorem at diameter \(2s\), since this ignores the
@@ -256,11 +266,13 @@ One four-coordinate compatible family \texttt{(1,\ 2,\ 7,\ 12)} in
 subset bitmasks is contained in no single mixed ball. It verifies that
 the structure statement needs to allow exceptions.
 
-From the checkout root, check the Lean part.
+\href{https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/value-ranked-extensions-2026-12-03/compression}{Pinned
+Lean and exact replays}. From the checkout root, check the Lean part.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\ExtensionTok{lake}\NormalTok{ env lean }\AttributeTok{{-}DwarningAsError}\OperatorTok{=}\NormalTok{true research/value{-}ranked{-}extensions{-}2026{-}12{-}03/compression/DirectionalDiameter.lean}
+\VariableTok{topic}\OperatorTok{=}\NormalTok{research/value{-}ranked{-}extensions{-}2026{-}12{-}03/compression}
+\ExtensionTok{lake}\NormalTok{ env lean }\AttributeTok{{-}DwarningAsError}\OperatorTok{=}\NormalTok{true }\StringTok{"}\VariableTok{$topic}\StringTok{/DirectionalDiameter.lean"}
 \end{Highlighting}
 \end{Shaded}
 
@@ -272,24 +284,12 @@ Run the exact finite checks from this directory.
 \end{Highlighting}
 \end{Shaded}
 
-Rebuild \href{report.pdf}{the PDF} from \href{report.tex}{the standalone
-TeX source} with TeX Live's XeLaTeX.
+Rebuild the PDF from the standalone TeX source with TeX Live's XeLaTeX.
 
 \begin{Shaded}
 \begin{Highlighting}[]
 \ExtensionTok{xelatex} \AttributeTok{{-}interaction}\OperatorTok{=}\NormalTok{nonstopmode }\AttributeTok{{-}halt{-}on{-}error}\NormalTok{ report.tex}
 \ExtensionTok{xelatex} \AttributeTok{{-}interaction}\OperatorTok{=}\NormalTok{nonstopmode }\AttributeTok{{-}halt{-}on{-}error}\NormalTok{ report.tex}
-\end{Highlighting}
-\end{Shaded}
-
-After editing this note, regenerate the TeX source with Pandoc. The
-English report omits the language navigation line.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{awk} \StringTok{\textquotesingle{}NR != 3\textquotesingle{}}\NormalTok{ README.md }\KeywordTok{|} \ExtensionTok{pandoc} \AttributeTok{{-}{-}from}\OperatorTok{=}\NormalTok{markdown+tex\_math\_single\_backslash }\DataTypeTok{\textbackslash{}}
-  \AttributeTok{{-}{-}standalone} \AttributeTok{{-}{-}to}\OperatorTok{=}\NormalTok{latex }\AttributeTok{{-}{-}pdf{-}engine}\OperatorTok{=}\NormalTok{xelatex }\DataTypeTok{\textbackslash{}}
-  \AttributeTok{{-}V}\NormalTok{ geometry:margin=0.83in }\AttributeTok{{-}V}\NormalTok{ colorlinks=true }\AttributeTok{{-}o}\NormalTok{ report.tex}
 \end{Highlighting}
 \end{Shaded}
 
@@ -297,7 +297,9 @@ The middle-rank covering density at \(s=2\) and the finite optimum
 number of fixed-width bits at arbitrary lengths remain open in this
 note.
 
-\paragraph{AI assistance.} OpenAI Codex assisted with the proof exploration,
-formalization, exact replay and manuscript preparation.
+\subsection{AI assistance}\label{ai-assistance}
+
+OpenAI Codex assisted with the proof exploration, formalization, exact
+replay and manuscript preparation.
 
 \end{document}

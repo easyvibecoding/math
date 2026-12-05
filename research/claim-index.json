@@ -93,6 +93,19 @@
       "artifacts": ["research/representation-quantization/note.tex"]
     },
     {
+      "id": "QUANT.MERGE-EXCESS",
+      "scope": "paper",
+      "statement": "For one coarse code, the increase in the minimum empirical error count is half the difference between the sum of absolute fine-code label imbalances and the absolute pooled imbalance. The increase is positive exactly when that coarse code merges a strictly positive and a strictly negative fine-code imbalance.",
+      "coverage": "The manuscript proves the exact excess formula and its strict case. The linked Lean claims cover attainment and the weak inequality. The finite audit verifies the nested partitions and their code counts.",
+      "anchor": "research/representation-quantization/README.md",
+      "source": "research/representation-quantization/note.tex",
+      "paper_label": "thm:collision-floor",
+      "lean": [],
+      "depends_on": ["QUANT.FLOOR", "QUANT.COARSEN"],
+      "replay": [["python3", "-B", "research/representation-quantization/check_audit.py", "research/representation-quantization/results.json", "research/representation-quantization/audit.json"]],
+      "artifacts": ["research/representation-quantization/note.pdf", "research/representation-quantization/audit.json"]
+    },
+    {
       "id": "QUANT.TINY-BERT",
       "scope": "empirical",
       "statement": "For the pinned Tiny BERT test split and fixed quantizers, the observations record the test-set size, the highest precisions up to 16 bits with a newly mixed-label code, and the PCA2 three-bit collision floor and refit error counts.",

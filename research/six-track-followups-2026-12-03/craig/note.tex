@@ -5,7 +5,8 @@
 pdfauthor={Chia Chuan Hsu}]{hyperref}
 \title{A Common Complex Coupling Radius for Craig Scale Derivatives}
 \author{Chia Chuan Hsu}
-\date{3 December 2026 \quad\textit{Working note}}
+\date{5 December 2026 \quad\textit{Version 3}}
+\newtheorem{theorem}{Theorem}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \begin{document}
 \maketitle
@@ -16,43 +17,68 @@ Craig comparison, we extend the conditional continuous scale bound to
 every fixed coupling-profile derivative. Absorbing only the real
 quadratic center leaves a separate quadratic insertion when the coupling
 is varied in a complex direction. The two earlier mixed-tree profiles
-leave common coupling-shift radii \(10^{-16}\) and \(10^{-15}\).
-Color cancellation extends to these disks through holomorphic identity,
-and a normal-family argument supplies the real ground-state limit.
+leave common coupling-shift radii \(10^{-16}\) and \(10^{-15}\)
+for sufficiently fine levels. Color cancellation extends to these
+disks through holomorphic identity, and a normal-family argument
+supplies the real ground-state limit. The full scale sum, including
+the finite initial levels, is holomorphic on a possibly smaller
+positive radius.
 The scale powers remain unchanged. A lacunary sine example shows why
 real-axis scale estimates and shrinking complex disks alone do not
 allow differentiation.
 \end{abstract}
 
 \section{Setting and result}
-Use the previously specified matched interaction \(V=\sum_{n,x}\lambda_{n,x}W_x\)
-at its ordinary levels and the fine/copied convex interpolation at each
-comparison. Here
+Work on a fixed original four-dimensional torus. At an ordinary level
+set \(V_n=\sum_{x\in\Lambda_n}\lambda_{n,x}W_x\) with
 \[
-W_x=(2N_{x,+}/D-1)(2N_{x,-}/D-1), \qquad D=30.
+W_x=(2N_{x,+}/D-1)(2N_{x,-}/D-1), \qquad D=30,
 \]
-The sum notation denotes the profile across levels. Each Hamiltonian
-uses only the appropriate level or pair of adjacent levels. The
-choice of free Hamiltonian sign fills Craig's positive Wilson subspace.
-Work at a fixed original torus and in the same admissible interior as
-the continuous scale argument, including its radial reconstructions,
-margin for the identity-link reference, and color cancellation. The
-real comparison lower gap before absorption is \(9/40\). The
-finite-volume bounds used here retain the marked pointwise covariance,
-the active-slot and full-orbital row bounds, the determinant estimate,
-and the pairwise patch comparison from the earlier proof. These are
-the premises for the conditional extension.
+where \(N_{x,\pm}\) count all orbitals of the respective local
+chiral sector. At comparison \(n\) use
+\[
+ -d\Gamma(H_{n,s})+(1-s)V_{n+1}+s\,\iota_n(V_n),\qquad 0\le s\le1,
+\]
+where \(H_{n,s}\) is Craig's scaled comparator and \(\iota_n\) copies
+each parent orbital to its 81 children with coefficient \(1/9\).
+The minus sign fills Craig's positive Wilson subspace. Let \(B_n\)
+be the ground-line Berry curvature on the comparison direction
+\(\partial_s\) and a bounded original-link variation, integrated in
+\(s\). Let \(F_n\) be the ordinary level ground-line Berry curvature
+on two bounded original-link variations.
 
-Let \(\lambda^0\) be a real profile bounded by the cap in
+We use the real scale framework of the
+\href{https://doi.org/10.5281/zenodo.24734098}{geometric-stability paper}
+and its \href{https://github.com/easyvibecoding/math/blob/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/verification-representations/dobrushin/geometry/scales.md}{fixed across-scale derivation, Sections 2--4}.
+The input hypotheses are a common real one-particle gap \(9/40\) before
+absorption, with margin at identity links; the marked pointwise and
+weighted active and full-orbital covariance bounds and a determinant
+bound of one; and a radial patch with coefficient shift
+\(O(|u|h_n^2(R+1))\). For matching references in the patch interior
+assume the covariance comparison used in that derivation, giving
+an \(O(R^4e^{-cR})e^{-\rho d_\beta(t,0)}\) local connected discrepancy
+after marking one tree edge or determinant entry. For real couplings
+the color trace identity cancels the patch coefficients through
+order three for \(B_n\) and through order two for \(F_n\).
+These hypotheses and the local current bounds apply uniformly in
+positive inverse temperature and sufficiently fine levels. At the
+finitely many initial levels assume a simple gapped many-body ground
+line at the real center, uniformly along each compact \(s\)-interval
+and on the fixed background neighborhoods used for differentiation.
+
+\begin{theorem}[Conditional common coupling tube]\label{thm:tube}
+Under the preceding hypotheses, choose either row of
+Table~\ref{tab:rows}. Let \(\lambda^0\) be a real profile bounded by the cap in
 Table~\ref{tab:rows}, and let \(a^1,\ldots,a^d\) be any finite list of
 fixed real directions with \(\norm{a^j}_\infty\le1\).
 The profiles and directions are independent of the link variables.
 Define \(\lambda(z)=\lambda^0+\sum_j z_j a^j\) and
 \(h_n=3^{-n}\), \(L_n=1+\log(1/h_n)\). For fixed bounded
 original-link test variations, the real ground-state mixed
-comparison coefficient \(B_n\) and the sampled gauge curvature
-coefficient \(F_n\) admit holomorphic extensions to
-\(\sum_j|z_j|<r\), with \(r\) independent of \(n\) and \(d\).
+comparison coefficient \(B_n\) and the gauge curvature coefficient
+\(F_n\) admit holomorphic extensions for every sufficiently large
+\(n\) to \(\sum_j|z_j|<r\), with the tabulated \(r\)
+independent of \(n\) and \(d\).
 The bounds on this set are
 \[
  |B_n(z)|\le C_B h_n^4L_n^8,\qquad
@@ -69,9 +95,12 @@ take one radius \(r\alpha_j/k\) for each nonzero entry \(\alpha_j\) of
 the multi-index. This gives multiplier
 \(\alpha!\,(k/r)^k/\prod_{j:\alpha_j>0}\alpha_j^{\alpha_j}\).
 The estimates use radii slightly smaller than the displayed values
-and then take their limit. The sum of mixed comparison coefficients is
-locally holomorphic, its derivatives can be summed termwise, and the
-curvature coefficients tend to zero in each of these coupling derivatives.
+and then take their limit. The full sum of mixed comparison
+coefficients is holomorphic on some fixed positive radius
+\(r_*\le r\), possibly smaller due to the finite initial levels.
+There its derivatives can be summed termwise. The curvature
+coefficients tend to zero in each fixed coupling derivative.
+\end{theorem}
 
 \begin{table}[ht]
 \centering
@@ -83,7 +112,7 @@ Decay rates \(m=\rho\)&Real profile cap&Radius \(r\)&Total tree ratio bound\\
 \(1/1000\)&\(5\cdot10^{-7}\)&\(10^{-15}\)&\(0.999837001982394\)\\
 \bottomrule
 \end{tabular}
-\caption{Conditional common coupling-shift radii.}
+\caption{Conditional common coupling-shift radii for sufficiently fine levels.}
 \label{tab:rows}
 \end{table}
 
@@ -186,8 +215,8 @@ The connected estimate for partners beyond \(R/8\) gives an
 exponentially small tail per anchor. The same exponential absorbs
 the polynomial factors in the patch comparison by the choice of
 \(A\). The \(O(h_n^{-4})\) anchors and \(O(R^4)\) nearby partners
-now give \eqref{eq:scales} for the finite-temperature coefficients.
-The finitely many earlier levels are absorbed into \(C_B,C_F\).
+now give \eqref{eq:scales} for the finite-temperature coefficients
+at all sufficiently fine levels.
 
 For each fixed level and real \(z\) near the center the uniform
 real gap argument still applies. Indeed one may absorb all of its
@@ -199,8 +228,30 @@ complex tube, the bounded finite-temperature family is normal.
 Every subsequential limit agrees with that real coefficient on an
 open set of the real slice. The identity theorem fixes it uniquely.
 This gives the required holomorphic extensions and retains the
-bounds. This argument uses no identification of a complex
-many-body ground state.
+bounds for the fine-level tail. This argument uses no identification
+of a complex many-body ground state.
+
+For an initial level the finite matrix Hamiltonian is affine in the
+couplings. In the norm \(\sum_j|z_j|\), its perturbation is bounded
+above by a level-dependent constant times that norm, uniformly in the
+number of directions since each direction has sup norm at most one.
+At a real center with ground-state gap \(\gamma>0\), a circle of radius
+\(\gamma/2\) around the ground eigenvalue gives the Riesz projector.
+When the complex perturbation has operator norm less than
+\(\gamma/4\), the resolvent Neumann series makes this projector
+holomorphic in the coupling tube on that circle. The same holds
+for its derivatives in the real comparison and original-link
+directions, by differentiating the resolvent. The rank-one curvature
+formula as a trace of the projector times the commutator of two
+derivatives gives the analytic extension of each initial coefficient.
+The uniform ground gap and compactness of the comparison interval
+allow a common neighborhood for that level and integration in \(s\).
+Take a positive radius \(r_*\) strictly inside all these finitely
+many neighborhoods and the tabulated fine-level tube. Enlarge
+\(C_B,C_F\) to cover the initial coefficient bounds there. Absolute,
+locally uniform convergence and termwise differentiation follow from
+the scale envelopes. A finite real gap by itself supplies no
+quantitative guarantee that \(r_*=r\).
 
 \section{Shrinking-disk obstruction}
 Take
@@ -224,6 +275,14 @@ Cauchy's estimate yields the derivative envelope
 \(p>ak\). A common positive radius is enough for every fixed order.
 
 \section{Scope and replay}
+\href{https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/six-track-followups-2026-12-03/craig}{Pinned checker, evidence, and Lean source}.
+From the checkout root run
+\begin{verbatim}
+topic=research/six-track-followups-2026-12-03/craig
+python3 -B "$topic/check.py" --check "$topic/evidence.json"
+lake env lean -DwarningAsError=true "$topic/CouplingTube.lean"
+\end{verbatim}
+
 Craig proves all-order locality estimates for the free projector
 current and original-link derivatives in Proposition 7.1 and
 Appendix C.5. The present result concerns coupling-profile derivatives

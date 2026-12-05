@@ -12,7 +12,7 @@
 }
 \title{Order Certificates for Dynamic Scalar\\ Attention through LayerNorm}
 \author{Chia Chuan Hsu}
-\date{3 December 2026 \quad $\cdot$ \quad Working note}
+\date{5 December 2026 \quad $\cdot$ \quad Version 2}
 
 \begin{document}
 \maketitle
@@ -20,7 +20,8 @@
 \begin{abstract}
 An invariant order of scalar token coefficients gives a margin certificate
 through arbitrarily many post-LayerNorm blocks with genuine input-dependent
-attention. The proof allows different positive normalization parameters
+attention with a common nonempty key set across query rows in each
+block. The proof allows different positive normalization parameters
 across tokens. In an eight-block, three-token example, the two required output
 gaps exceed \(1/4096\) throughout the ordered input domain. The product of the
 true coordinate ranges permits a gap below \(-1/5\). A sign change in a separate
@@ -65,14 +66,17 @@ therefore differ by \(\operatorname{Cov}_p(r,v)/\sum_j p_jr_j\), where
 In particular, if the score differences and values increase together, all
 pair summands are nonnegative.
 
-\begin{proposition}
-Let the scores of each head be \(s_{ik}=\lambda z_i z_k\), with
-\(\lambda\ge0\), and its values be \(v_k=z_k\). For any fixed \(z\in\K\),
-the scalar head outputs \(h_i(z)\) are ordered and nonnegative.
-Suppose \(A_i(z)=a z_i+b h_i(z)+c_i\) with \(a,b\ge0\),
-\(c_1\ge\cdots\ge c_n\ge0\), and
-\(0<\eps_1\le\cdots\le\eps_n\). Then post-LayerNorm maps \(\K\) to
-\(\K\), and the conclusion composes across all such blocks.
+\begin{proposition}[Common-support attention and LayerNorm]\label{prop:order}
+Let \(n\ge1\). In a block with the centered scalar preactivation model
+of Section~1, let every query row use the same nonempty key set
+\(S\subseteq\{1,\ldots,n\}\). For \(k\in S\), let the score and
+value be \(s_{ik}=\lambda z_i z_k\) and \(v_k=z_k\), with \(\lambda\ge0\).
+For every \(z\in\K\), the head outputs \(h_i(z)\) are ordered and
+nonnegative. If \(A_i(z)=a z_i+b h_i(z)+c_i\) with \(a,b\ge0\),
+\(c_1\ge\cdots\ge c_n\ge0\), and \(0<\eps_1\le\cdots\le\eps_n\),
+then \(z'_i=\phi(A_i(z)/\sqrt{\eps_i})\) maps \(\K\) to \(\K\).
+This conclusion holds after any finite composition in which every
+block satisfies these hypotheses with its own parameters.
 \end{proposition}
 
 \begin{proof}
@@ -91,8 +95,8 @@ If the scaled inputs lie in \([0,T]\) and adjacent scaled gaps are at least
 
 \section{Eight blocks and two controls}
 
-All eight blocks use three width-two tokens and \(a=b=1/2\),
-\(\lambda=1\). The biases are \(c=(3,2,1)/512\). The square-root epsilons
+All eight blocks use three width-two tokens, the common key set
+\(S=\{1,2,3\}\), \(a=b=1/2\), and \(\lambda=1\). The biases are \(c=(3,2,1)/512\). The square-root epsilons
 are \(1\), \(65/64\), and \(33/32\). Use the first feature of each token as
 its class logit. Each scaled
 preactivation is at most \(T=515/512\), and every adjacent scaled gap is at
@@ -144,7 +148,7 @@ about the stated real-arithmetic model. General attention weights or key
 masks, trained-model performance, and Float32 deployment require
 additional proof or evidence.
 
-From the artifact directory, run:
+\href{https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/value-ranked-extensions-2026-12-03/layernorm}{Pinned code, Lean proofs, and replay inputs}. From that directory run
 \begin{verbatim}
 python3 -B check.py --verify certificate.json
 \end{verbatim}

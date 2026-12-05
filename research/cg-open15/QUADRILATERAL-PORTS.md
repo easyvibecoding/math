@@ -2,10 +2,10 @@
 title: Six-Contact Realization of Geometric 3-Configurations
 subtitle: A complete quadrilateral case of CG-Open15
 author: Chia Chuan Hsu
-date: 5 December 2026
+date: 5 December 2026 (version 2)
 ---
 
-[Source, companion manuscripts and replay files](https://github.com/easyvibecoding/math/tree/main/research/cg-open15)
+[Source, companion manuscripts and replay files](https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/cg-open15)
 
 ## Abstract
 
@@ -43,24 +43,40 @@ is outside \(B\) and that the six such lines \(\ell_{ij}\) are distinct.
 Call them connectors. Write \(H\) for the induced graph after deleting
 \(B\) and all six connectors.
 
-**Theorem 1.** Suppose every component of \(H\) with exactly three
+**Theorem 1 (Six external contacts).** Suppose every component of \(H\) with exactly three
 edges to the connectors is a singleton. On this promised class the
 faithful real realization problem is in \(\mathrm{RP}\), with rational
 drawings for all yes-instances. The theorem also holds with the point
 and line parts exchanged.
 
-Each component of \(H\) has all its outgoing edges at point vertices,
-so its boundary size is \(3(|P|-|L|)\). The sizes are positive multiples
-of three and sum to twelve. If \(G\) has no cyclic cut of size at most
-five, a component with boundary three must be a tree, since its
-complement contains \(B\) and hence a cycle. In a cubic graph a tree
-component with three outgoing edges has one vertex. For a quadrilateral
-with a repeated connector, moving that connector to the side of \(B\)
-leaves at most five crossing edges. If the complement has at least
-five vertices it still contains a cycle, since its internal edge count
-is at least its vertex count. Thus on the large instances that survive
-the earlier small-cut theorem, the six connectors of any quadrilateral
-are distinct.
+**Corollary (No cyclic cut of size at most five).** If \(G\) has no
+edge cut of size at most five with a cycle on each induced side, a
+complete quadrilateral in either polarity suffices for the conclusions
+of Theorem 1.
+
+To verify the corollary, note that each component of \(H\) has all
+outgoing edges at its point vertices. A component with boundary three
+must be a tree, since its complement contains \(B\) and hence a cycle.
+In a cubic graph a tree with three outgoing edges has one vertex.
+The six connectors are distinct whenever \(G\) has at least 16
+vertices. With a repeated connector, adding its line vertex to
+the ten vertices of \(B\) leaves at most five crossings, and there
+are at least five vertices in the complement. A cubic induced
+side with \(v\ge5\) and \(b\le5\) outgoing edges has
+\((3v-b)/2\ge v\) internal edges and hence a cycle.
+
+For fewer than 16 vertices, the bipartition has size \(n\le7\) on
+each side. The absence of four-cycles gives
+\(3n\le\binom{n}{2}\), since each line accounts for three distinct
+point pairs. Thus \(n=7\) and every point pair belongs to a listed
+triple. This graph has no faithful real drawing. The seven points
+must be noncollinear, but there is no ordinary line, contrary to
+the real Sylvester--Gallai theorem. One proof chooses a point \(P\)
+and a line \(L\) on two named points with minimum positive
+distance. If \(L\) has three named points, there are two, \(A,B\),
+on the same side of the foot (allowing \(A\) to be the foot), with
+\(A\) nearer. The distance from \(A\) to \(PB\) is positive and
+is \(d(P,L)|AB|/|PB|<d(P,L)\), a contradiction.
 
 Use source line normals \(L_1=e_1,L_2=e_2,L_3=e_3,L_4=(1,1,1)\).
 A faithful drawing of \(B\) has no three concurrent lines and is a
@@ -259,7 +275,8 @@ product with a free triple for one earlier neighbour, and a cross
 product of two earlier neighbours for two earlier neighbours. These
 expressions form polynomial-size arithmetic circuits. Every
 faithful exterior occurs up to projective scaling of each ray.
-[Peeling and bit-cost argument](NOTES.md)
+The description above covers every faithful exterior, so existence of a
+chart polynomial that passes its guards gives the required equivalence.
 
 For each of the \(\binom96\) possible pivot-column sets, use the six
 contact equations to solve for the pivot entries in terms of three
@@ -268,11 +285,39 @@ use the numerators as the homogeneous matrix. Multiply the pivot
 determinant and all exterior and full-drawing guards into one
 polynomial circuit. This construction has polynomial size. A real
 rank-six faithful drawing exists exactly when one such circuit is
-nonzero. Polynomial identity testing gives one-sided randomized
-polynomial time in the graph input size. The nonzero circuits
-also have rational specializations, which give rational drawings.
-The exceptional Desargues drawing is rational as well. This proves
-Theorem 1.
+nonzero. Write \(F\) for the sum of the squares of the chart
+polynomials. Its integer circuit uses addition, subtraction and
+multiplication after the determinant denominators are cleared
+and included as guards. The number of gates and the bit size of
+its constants are polynomial in the graph input length.
+
+**Bit cost and one-sided error.** Let \(s\ge2\) bound the number of
+gates, variables and constant bit lengths. Degree at most doubles
+at each gate, so \(\deg F\le 2^s\). If \(L_f=\log_2\max(2,\|f\|_1)\)
+for the coefficient \(\ell^1\) norm, an addition or subtraction
+gives at most \(1+\max(L_f,L_g)\), and multiplication gives at most
+\(L_f+L_g\). Thus \(\log_2|a|\le(s+1)2^s\le2^{2s}\) for each nonzero
+coefficient \(a\). In one trial set \(D=2^{8s}\), draw a uniform
+modulus \(M\in[D,2D)\), draw independent coordinates in
+\(\{0,\ldots,D-1\}\), and evaluate the circuit modulo \(M\).
+An identity always returns zero, including at composite moduli.
+
+If \(F\ne0\), a fixed nonzero coefficient has at most
+\(2^{2s}/\log_2 D\) prime divisors in the interval. The
+[Rosser--Schoenfeld interval bound, (3.8)](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf#page=6)
+gives at least \(D/(2\log_2 D)\) primes there. A prime preserving
+the coefficient is therefore sampled with probability at least
+\(1/(4\log_2 D)\). Conditional on such a prime the grid has \(D\)
+distinct field elements per coordinate, so
+[Schwartz's polynomial zero bound](https://pages.cs.wisc.edu/~cs787-1/Schwartz1980.pdf)
+gives success probability at least \(1-2^s/D\ge1/2\).
+There are \(128s\) independent trials with failure probability
+at most \(e^{-2}<1/3\). Each trial uses \(O(s)\) modular operations
+on \(O(s)\)-bit residues. Sampling and schoolbook evaluation take
+polynomial bit time, with no need to decide whether \(M\) is prime.
+For rationality, a nonzero chart polynomial is nonzero at some
+rational parameter value. The exceptional Desargues drawing is rational
+as well. This proves Theorem 1.
 
 ## 5. A linear obstruction to generic coordinate pinning
 
@@ -370,7 +415,9 @@ alone form disjoint stars. A connector cannot connect two ports
 of the same block, so a cycle using only one block's internal
 lines stays inside that block. An internal cycle requires three
 internal lines. Thus the cut is acyclic on that side. Isolating a
-whole block gives a cyclic cut of size six. This proves
+whole block gives a cut of size six; the block contains a cycle,
+and its complement has at least six vertices, giving at least
+as many internal edges as vertices there. This proves
 Theorem 2 and bounds the reach of pinning by independent generic
 values. Graph-dependent pins satisfying the required equations remain
 possible.

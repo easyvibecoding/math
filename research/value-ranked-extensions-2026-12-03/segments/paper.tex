@@ -8,7 +8,7 @@
 \author{Chia Chuan Hsu}
 \hypersetup{pdftitle={A Sharp Five-Line Obstruction to Block-Separated Segment Representations},
   pdfauthor={Chia Chuan Hsu}}
-\date{2026-12-03}
+\date{5 December 2026 \quad$\cdot$\quad Version 2}
 \begin{document}
 \maketitle
 
@@ -35,9 +35,11 @@ marked contacts and strict block separation. Other crossings are allowed.
 The reduction identifies this with the remaining geometric case in the
 rank-four question of Dobler et al.~\cite[\S7]{dobler}.
 
-\begin{theorem}\label{thm:obstruction}
-There is an infeasible prescription on the planar triangular bipyramid.
-No instance has fewer supporting lines or fewer contacts and is infeasible.
+\begin{theorem}[Sharp five-line, nine-contact obstruction]\label{thm:obstruction}
+In the stated marked-line model, the planar triangular bipyramid has
+an infeasible two-block prescription on five lines and nine contacts.
+Every instance with at most four lines is feasible, and every instance
+with at most eight contacts is feasible.
 \end{theorem}
 
 \begin{figure}[ht]
@@ -102,7 +104,9 @@ line, take its contact on each old neighbouring line from the open
 interval left by any full within-block order consistent with the old
 marks. With two old neighbours, the joining line may be oriented to
 place either of its two marks first. Finitely many forbidden choices,
-such as passing through an old intersection, can be avoided. With at
+such as passing through an old intersection, can be avoided. In a rational
+partial drawing the new contact positions can be chosen rationally in
+their open intervals. With at
 most eight edges, a nonempty remaining core of minimum degree three has
 at most five vertices. A core of size at most four is subcubic. A core
 of size five has exactly eight edges, and its complement is a matching
@@ -232,6 +236,18 @@ separate Lean 4 proof of the contradiction in normalized real
 coordinates. The reduction to those coordinates is the written
 argument above. The finite upper and lower certificates and the
 rotation enumeration use the supplied Python replay.
+
+\href{https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/value-ranked-extensions-2026-12-03/segments}{Pinned code, Lean proofs, and replay inputs}. From that directory run
+\begin{verbatim}
+source=../../rank-four-segment-orders/five_lines.py
+out=$(mktemp -d)
+python3 -B check.py "$source" --witnesses "$out/witnesses.json" \
+  | diff -u results.json -
+cmp six-line-witnesses.json "$out/witnesses.json"
+\end{verbatim}
+The checker uses \texttt{six-line-witnesses.json}. To check the
+normalized obstruction, run \texttt{lake env lean
+-DwarningAsError=true FiveLineObstruction.lean} in the pinned project.
 
 \section{Relation to prior work}
 Felsner and Weil~\cite{fw} establish the sweep representation of

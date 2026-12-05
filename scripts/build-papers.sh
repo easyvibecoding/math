@@ -88,6 +88,8 @@ compile_paper "$repo/research/perles-orthogonality/minimum" paper.tex orthogonal
 compile_paper "$repo/research/real-ks-ten-bases" paper.tex real-ks-ten-bases
 compile_paper "$repo/research/planar-orthogonal-elimination" paper.tex planar-orthogonal-elimination
 compile_paper "$repo/research/degree-four-psd" paper.tex degree-four-psd
+compile_paper "$repo/research/degree-four-orthogonal-singularities" paper.tex degree-four-orthogonal-singularities
+compile_paper "$repo/research/six-track-followups-2026-12-03/craig" note.tex craig-coupling-tube
 
 compile_paper "$repo/research/verification-representations" report.tex verification-representations
 compile_paper "$repo/research/verification-representations/neural/coupled-attention" paper.tex coupled-attention

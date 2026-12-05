@@ -9,7 +9,8 @@
 \title{Degree Four and Real Orthogonal Realization Spaces\\[3pt]
 \large Nodal examples and universality of pointed schemes}
 \author{Chia Chuan Hsu}
-\date{3 December 2026}
+\date{5 December 2026 \quad$\cdot$\quad Version 3}
+\newtheorem{theorem}{Theorem}
 
 \begin{document}
 \maketitle
@@ -133,6 +134,14 @@ that bound and proves singularity.
 \input{universality/charts.tex}
 
 \section{The degree threshold for connected graphs}
+\begin{theorem}[Subcubic limitation and minimum degree bound]\label{thm:degree}
+For a connected graph of maximum degree at most three, at every faithful
+real point the completed local ring is a quotient of a real formal power
+series ring by at most one equation. Thus its embedding dimension minus
+its Krull dimension is at most one. In conjunction with
+Theorem~\ref{thm:universal}, four is the least maximum-degree bound
+for the stated pointed universality among connected graphs.
+\end{theorem}
 
 At a real realization choose unit representatives \(p_v\).
 A linear dependence among rows of the edge-equation Jacobian
@@ -165,6 +174,16 @@ Consequently maximum degree four is the least bound for the pointed
 universality proved here within connected graphs.
 
 \section{Certificate coverage}
+\href{https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/degree-four-orthogonal-singularities}{Pinned source, rational witnesses, and Lean proofs}. From the checkout root run
+\begin{verbatim}
+topic=research/degree-four-orthogonal-singularities
+python3 -B "$topic/prior-matroid/verify_matroid_node.py"
+python3 -B "$topic/construct/witness.py" \
+  --check "$topic/construct/witness.json"
+lake env lean -DwarningAsError=true "$topic/NodeGerm.lean"
+lake env lean -DwarningAsError=true \
+  "$topic/prior-matroid/MatroidNode.lean"
+\end{verbatim}
 
 The project supplies the rational tables, reconstruction programs
 and Lean 4 sources. Lean verifies the concrete integer edge and
@@ -187,7 +206,8 @@ for schemes. \href{https://arxiv.org/abs/1202.3934}{arXiv:1202.3934}.
 \bibitem{ortho} C. C. Hsu. Orthogonal Realization Spaces and the
 Cubic Grid Conjecture. \href{https://hexagonmath.org/2612.00181v1}{Hexagon 2612.00181}.
 \bibitem{bd} C. C. Hsu and GPT-6.2 Sol. The Compactness Threshold for
-Countable Orthogonal Graphs. \href{https://doi.org/10.5281/zenodo.24692580}{Zenodo preprint v2}.
+Countable Orthogonal Graphs, Zenodo v2, 2026. Lemma 4 and
+Sections 4--5. \href{https://doi.org/10.5281/zenodo.24692580}{DOI 10.5281/zenodo.24692580}.
 \bibitem{coreyluber} D. Corey and D. Luber. Singular matroid realization
 spaces. \href{https://arxiv.org/abs/2307.11915v2}{arXiv:2307.11915v2},
 with its \href{https://github.com/dcorey2814/matroidRealizationSpaces}{companion data}.

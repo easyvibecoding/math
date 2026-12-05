@@ -2,6 +2,8 @@
 
 [繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851177)
 
+For the binary response model below, the minimum number of deterministic codes has order \(2^n/n^s\). The leading lower constant comes from a structural theorem on a single code class. The upper bound uses radius-one coverings and a decoder that records a split between allowed deletions and additions.
+
 ## Setting
 
 Continue the binary version of the public chain in [A Failure Threshold for Hidden Weights in Planar Graphs](https://doi.org/10.5281/zenodo.24766938). Each cell has a hidden weight \(3\) or \(4\), represented by a subset \(A\subseteq[n]\) of the weight-four cells. Each finite numerical response is a public additive term plus \(|S\cap A|\), with \(|S|\le r\). Every \(S\) of size at most \(r\) can be queried. This covers the fixed-terminal distance and the total spanning forest weight, separately or together. Reachability and any component count are public. The encoder is deterministic and the estimate may be real.
@@ -12,7 +14,9 @@ d_{\mathrm a}(A,B)=\max(|A\setminus B|,|B\setminus A|)
 \]
 is at most \(s\). Indeed the largest query difference in each direction is the corresponding difference size truncated at \(r\). A pairwise compatible class admits one decoder: use the midpoint of its minimum and maximum responses, evaluated separately for each query and output. These facts were established in the previous working note.
 
-Write \(M_s(n)\) for the smallest number of response codes. The new bound, for fixed \(s\) as \(n\) grows, is
+Write \(M_s(n)\) for the smallest number of response codes in the stated regime. Once \(r\ge s+1\), the feasible code classes and hence this minimum depend only on \(n,s\).
+
+**Theorem 1 (Response-code bounds).** For any fixed integer \(s\ge1\) and \(r\ge s+1\), as \(n\to\infty\),
 \[
  (2^s\lfloor s/2\rfloor!\lceil s/2\rceil!-o(1))\frac{2^n}{n^s}
  \ \le\ M_s(n)\ \le\
@@ -22,13 +26,13 @@ The sharper lower constant comes from a structural result about a single class. 
 
 ## The structure of a large class
 
-For a center \(C\) and nonnegative \(u,v\) with \(u+v=s\), put
+For a center \(C\) and nonnegative integers \(u,v\) with \(u+v=s\), put
 \[
  B_{u,v}(C)=\{X\subseteq[n] : |C\setminus X|\le u,\ |X\setminus C|\le v\}.
 \]
 Every pair in \(B_{u,v}(C)\) has asymmetric distance at most \(s\), by splitting each directed difference at \(C\).
 
-**Proposition.** Every nonempty family \(\mathcal F\) of asymmetric diameter at most \(s\) lies, apart from \(O_s(n^{s-1})\) members, inside one \(B_{u,v}(C)\). For fixed \(s\), if \(\mathcal F\) contains a set of size \(n/2+O(n^{3/4})\), then
+**Theorem 2 (Structure of a code class).** Every nonempty family \(\mathcal F\) of asymmetric diameter at most \(s\) lies, apart from \(O_s(n^{s-1})\) members, inside one \(B_{u,v}(C)\). For fixed \(s\), if \(\mathcal F\) contains a set whose size differs from \(n/2\) by at most \(\lceil n^{3/4}\rceil\), then
 \[
  |\mathcal F|\ \le\ (1+o(1))\frac{n^s}{2^s\lfloor s/2\rfloor!\lceil s/2\rceil!}.
 \]
@@ -47,11 +51,11 @@ The one surviving full type lies in \(B_{u_X,v_X}(I\cup R_X)\) and has at most
 \[
  \binom{|I|}{u_X}\binom{|O|}{d-u_X}
 \]
-members. If there are no full types, all members are in the \(O_d(n^{d-1})\) term. If \(d<s\), the argument gives \(|\mathcal F|=O_s(n^{s-1})\). For the central-size assertion, compatibility bounds the sizes of all members within \(s\) of one another. Both \(|I|\) and \(|O|\) are \(n/2+O_s(n^{3/4})\). At \(d=s\) the maximum of the displayed product has leading term \((n/2)^s/(\lfloor s/2\rfloor!\lceil s/2\rceil!)\). A balanced mixed ball about a central center has this leading size, since choices of deleted versus added coordinates are independent. \(\square\)
+members. If there are no full types, all members are in the \(O_d(n^{d-1})\) term. If \(d<s\), the argument gives \(|\mathcal F|=O_s(n^{s-1})\). In the case of no full type or \(d<s\), we can take any center and allow the entire family in the error term. For the central-size assertion, compatibility bounds the sizes of all members within \(s\) of one another. Both \(|I|\) and \(|O|\) are \(n/2+O_s(n^{3/4})\). At \(d=s\) the maximum of the displayed product has leading term \((n/2)^s/(\lfloor s/2\rfloor!\lceil s/2\rceil!)\). A balanced mixed ball about a central center has this leading size, since choices of deleted versus added coordinates are independent. \(\square\)
 
-## Consequences for coding
+## Proof of Theorem 1
 
-Ranks within \(\lceil n^{3/4}\rceil\) of \(n/2\) have \(2^n(1-O(n^{-1/2}))\) words by Chebyshev's inequality. Every code that covers any one of these words obeys the upper bound in the proposition. Dividing gives the lower bound for \(M_s(n)\). The ordinary Hamming-diameter argument gives only \((s!-o(1))2^n/n^s\), by applying Kleitman's theorem at diameter \(2s\), since this ignores the directional requirement. Without the middle-rank condition, that theorem gives the exact capacity: the ordinary Hamming ball of radius \(s\) around the empty set has diameter at most \(s\) in the asymmetric distance and attains the bound for \(n>2s\). At \(s=2\) the lower constant improves from \(2\) to \(4\). [Kleitman theorem and proof](https://arxiv.org/html/1812.05989#S1.Thmtheorem1)
+Ranks within \(\lceil n^{3/4}\rceil\) of \(n/2\) have \(2^n(1-O(n^{-1/2}))\) words by Chebyshev's inequality. Every code that covers any one of these words obeys the upper bound in Theorem 2. Dividing gives the lower bound for \(M_s(n)\). The ordinary Hamming-diameter argument gives only \((s!-o(1))2^n/n^s\), by applying Kleitman's theorem at diameter \(2s\), since this ignores the directional requirement. Without the middle-rank condition, that theorem gives the exact capacity: the ordinary Hamming ball of radius \(s\) around the empty set has diameter at most \(s\) in the asymmetric distance and attains the bound for \(n>2s\). At \(s=2\) the lower constant improves from \(2\) to \(4\). [Kleitman theorem and proof](https://arxiv.org/html/1812.05989#S1.Thmtheorem1)
 
 For the upper bound, every ordinary Hamming ball of radius \(s\) about \(C\) is the union of \(s+1\) mixed balls \(B_{u,s-u}(C)\). Store a covering center and one such split. For a subset query \(S\), the true count differs from \(|S\cap C|\) by a value in \([-u,s-u]\), so adding \((s-2u)/2\) suffices for uniform additive error \(s/2\). The same offset works on each finite scalar query in the chain. Divide the \(n\) coordinates into \(s\) nearly equal blocks and take the product of binary radius-one coverings in those blocks. The [Kabatianskii–Panchenko radius-one theorem](https://www.mathnet.ru/eng/ppi717) gives \((1+o(1))2^{n_j}/(n_j+1)\) centers in each block. Their product covers the full cube to Hamming radius \(s\) with \((s^s+o(1))2^n/n^s\) centers. The split multiplier is \(s+1\).
 
@@ -68,10 +72,11 @@ The asymmetric distance is the classical distance for binary asymmetric error-co
 
 The Lean 4 file `DirectionalDiameter.lean` proves the exact two directed-difference formulas when free edits are disjoint and the consequent equality of the full types, using tagged disjoint regions. The counts of types, the asymptotic estimates, and the response-code bounds are written proofs. `replay.py` checks 129 normalized anchors, 3,582 extensions, 567 full pairs with disjoint changes, 3,692 compatible pairs in mixed balls, and 187,292 exact decoder evaluations. One four-coordinate compatible family `(1, 2, 7, 12)` in subset bitmasks is contained in no single mixed ball. It verifies that the structure statement needs to allow exceptions.
 
-From the checkout root, check the Lean part.
+[Pinned Lean and exact replays](https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/value-ranked-extensions-2026-12-03/compression). From the checkout root, check the Lean part.
 
 ~~~sh
-lake env lean -DwarningAsError=true research/value-ranked-extensions-2026-12-03/compression/DirectionalDiameter.lean
+topic=research/value-ranked-extensions-2026-12-03/compression
+lake env lean -DwarningAsError=true "$topic/DirectionalDiameter.lean"
 ~~~
 
 Run the exact finite checks from this directory.
@@ -80,19 +85,15 @@ Run the exact finite checks from this directory.
 python3 -B replay.py | diff -u results.json -
 ~~~
 
-Rebuild [the PDF](report.pdf) from [the standalone TeX source](report.tex) with TeX Live's XeLaTeX.
+Rebuild the PDF from the standalone TeX source with TeX Live's XeLaTeX.
 
 ~~~sh
 xelatex -interaction=nonstopmode -halt-on-error report.tex
 xelatex -interaction=nonstopmode -halt-on-error report.tex
-~~~
-
-After editing this note, regenerate the TeX source with Pandoc. The English report omits the language navigation line.
-
-~~~sh
-awk 'NR != 3' README.md | pandoc --from=markdown+tex_math_single_backslash \
-  --standalone --to=latex --pdf-engine=xelatex \
-  -V geometry:margin=0.83in -V colorlinks=true -o report.tex
 ~~~
 
 The middle-rank covering density at \(s=2\) and the finite optimum number of fixed-width bits at arbitrary lengths remain open in this note.
+
+## AI assistance
+
+OpenAI Codex assisted with the proof exploration, formalization, exact replay and manuscript preparation.

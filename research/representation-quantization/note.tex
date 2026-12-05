@@ -1,10 +1,11 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=23mm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
 \usepackage[hidelinks]{hyperref}
 \title{When Low-Precision Representations Collide\\A Frozen Tiny BERT Experiment}
 \author{Chia Chuan Hsu}
-\date{December 2, 2026\\Working note}
+\date{December 5, 2026\\Revised working note}
+\newtheorem{theorem}{Theorem}
 \hypersetup{pdfauthor={Chia Chuan Hsu},pdftitle={When Low-Precision Representations Collide}}
 
 \begin{document}
@@ -87,18 +88,35 @@ precision. The native sweep also evaluates the original pretrained head.
 
 \section{Collisions and test errors}
 
-For each exact code \(q\) in the fixed test set, let \(n_-(q)\) and
-\(n_+(q)\) be the two label counts. Any deterministic readout must make
-at least
+\begin{theorem}[Empirical collision floor under coarsening]
+\label{thm:collision-floor}
+On any fixed finite binary-labelled sample, let \(n_-(q),n_+(q)\)
+be the two counts in exact code \(q\), and put \(d_q=n_+(q)-n_-(q)\).
+The minimum number of errors among all deterministic code-only
+readouts is
 \[
- E_{\mathrm{floor}}=\sum_q\min(n_-(q),n_+(q))
+ E_{\mathrm{floor}}=\sum_q\min(n_-(q),n_+(q)).
 \]
-errors on this set. A code-majority oracle using test labels attains
-the count, so the floor is a conditional property of this finite test
-set. Refitted heads use only training labels. Merging cells cannot
-decrease the floor, because the sum of groupwise minima is bounded
-above by the minimum of the two summed counts. These claims are
-formalized in \texttt{CollisionFloor.lean}.
+For a deterministic merge of fine codes into coarse codes, the
+increase contributed by one coarse code with fine-code preimage \(C\) is
+\[
+ \frac{\sum_{q\in C}|d_q|-\big|\sum_{q\in C}d_q\big|}{2}.
+\]
+It is nonnegative and is positive exactly when \(C\) contains both
+a strictly positive and a strictly negative \(d_q\).
+\end{theorem}
+\begin{proof}
+One predicted label per code incurs at least the minority count, and
+choosing a majority attains it. Use \(2\min(a,b)=a+b-|a-b|\) before
+and after merging. Total label counts cancel, giving the formula.
+Equality in the triangle inequality holds exactly when all nonzero
+\(d_q\) in that cell have the same sign.
+\end{proof}
+Code-majority here is an oracle using the fixed evaluation labels.
+The refitted heads in the experiment use only training labels.
+\texttt{CollisionFloor.lean} proves the floor, attainment, and
+weak coarsening inequality. The displayed exact excess formula
+and its strict case use the written proof.
 
 \begin{figure}[ht]
  \centering
@@ -157,6 +175,15 @@ collisions. In the native sweep the original pretrained head also has
 floor is monotone under coarsening; observed prediction errors are not.
 
 \section{Reproduction and scope}
+
+\href{https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/representation-quantization}{Pinned model references, Lean proofs, and saved counts}.
+From the checkout root recount the fixed sample.
+\begin{verbatim}
+topic=research/representation-quantization
+python3 -B "$topic/check_audit.py" \
+  "$topic/results.json" "$topic/audit.json"
+lake env lean -DwarningAsError=true "$topic/CollisionFloor.lean"
+\end{verbatim}
 
 \texttt{extract\_features.py} replays pinned dataset and model assets,
 \texttt{run\_experiment.py} emits aggregate results and raw test

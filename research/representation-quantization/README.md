@@ -54,10 +54,12 @@ To recount the saved test partitions and predictions without loading model weigh
 
 <!-- claim: QUANT.FLOOR lean -->
 <!-- claim: QUANT.COARSEN lean -->
+<!-- claim: QUANT.MERGE-EXCESS paper -->
 <!-- claim: QUANT.TINY-BERT empirical -->
 <!-- claim: BRIDGE.AXIS-THRESHOLD lean-and-exact -->
 
 - `QUANT.FLOOR` and `QUANT.COARSEN` certify the finite label-counting bound and the coarsening inequality in Lean.
+- `QUANT.MERGE-EXCESS` gives the exact increase and its strict case in [Theorem 1 of the paper](note.pdf#page=2).
 - `QUANT.TINY-BERT` links the fixed experiment to the saved test-set observations and the numerical replay.
 - `BRIDGE.AXIS-THRESHOLD` uses the width-two ReLU v2 first-exit lemma in a synthetic network. For input in $[1-r,1+r]$ with $0\le r\le 3/2$, the final first coordinate can reach zero exactly when $r\ge1$. The exact checker excludes zero at $r=99/100$ and verifies $u=0$ at $r=1$. [Width-two ReLU v2](https://doi.org/10.5281/zenodo.24747196) · [Lean proof](SyntheticAxis.lean) · [Rational certificates](synthetic-certificates.json)
 

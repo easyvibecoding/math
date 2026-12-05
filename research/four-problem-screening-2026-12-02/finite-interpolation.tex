@@ -9,7 +9,7 @@
 \newcommand{\Z}{\mathbb Z}
 \title{Finite Interpolation by Integer ReLU Networks\\with a Fixed First Layer}
 \author{Chia Chuan Hsu}
-\date{December 2, 2026\\Working note}
+\date{December 5, 2026\\Version 2}
 \hypersetup{pdfauthor={Chia Chuan Hsu},pdftitle={Finite Interpolation by Integer ReLU Networks with a Fixed First Layer}}
 
 \begin{document}
@@ -170,8 +170,12 @@ holds on arbitrarily small neighborhoods.
 Every finite rational maximum-value table satisfies Theorem~\ref{thm:table}.
 Consequently a linear functional given by finitely many rational point
 evaluations cannot annihilate all networks with the fixed first layer while
-detecting the maximum. The same statement holds modulo a prime when the
-values and coefficients lie in the corresponding localization of \(\Z\).
+detecting the maximum. For a prime \(p\), take the sample coordinates
+and the evaluation coefficients in \(\Z_{(p)}\), the rationals with
+denominator prime to \(p\). An integer-weight zero-bias network maps
+these samples into \(\Z_{(p)}\), since a ReLU returns its input or zero.
+The same holds for their maxima. Reducing the matching evaluation
+vectors modulo \(p\) gives the same conclusion over \(\mathbb F_p\).
 This explains a limit of finite evaluation obstructions. Cheng's separation
 over a specified finite pair-max dictionary uses a different, restricted
 generator family and remains compatible with this observation. The open
@@ -179,6 +183,14 @@ integer \(2\operatorname{MAX}_7\) question concerns arbitrary first weights.
 \cite[Sections 6--7]{cheng}
 
 \section{Verification}
+
+\href{https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/four-problem-screening-2026-12-02}{Pinned code, Lean proofs, and replay inputs}. From the checkout root run
+\begin{verbatim}
+topic=research/four-problem-screening-2026-12-02
+python3 -B "$topic/max7_samples.py"
+lake env lean -DwarningAsError=true \
+  "$topic/AxisLinearPatches.lean"
+\end{verbatim}
 
 The Lean 4 file \texttt{AxisLinearPatches.lean} checks the four-term
 identity in all three regimes, the resulting finite sum at a site,

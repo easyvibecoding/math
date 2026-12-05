@@ -7,7 +7,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \title{Exact Rank-Two Gram Completion\\from Local Phase Relations}
 \author{Chia Chuan Hsu}
-\date{3 December 2026 \quad\textit{Working paper}}
+\date{5 December 2026 \quad\textit{Version 2}}
 
 \begin{document}
 \maketitle
@@ -21,8 +21,10 @@ triangulation removes the decomposition requirement and gives fixed-parameter
 tractability in treewidth and the longest induced cycle length. The
 algorithm places no restriction on the number of distinct edge
 values. On arbitrary graphs, a separate arithmetic condition reduces
-exact feasibility to a parity test: every multiplicative relation
-among the nontrivial edge phases must have even exponents. We also give
+exact feasibility to a parity test. If the nonidentity phase generators
+have only even-exponent multiplicative relations, feasibility holds
+exactly when each cycle uses every nonidentity label an even number
+of times. We also give
 an exact rational-square sufficient condition and a classification of
 all fixed single rational labels. We report exact replay results and the
 scope of three Lean~4 lemmas for the gluing step.
@@ -33,7 +35,12 @@ Let \(G=(V,E)\) be a finite simple graph, let \(c:E\to\mathbb Q\), and
 consider a partial real symmetric matrix with diagonal entries one and
 specified entries \(c_{uv}\) on \(uv\in E\). The question is whether it
 admits a positive semidefinite completion of rank at most two. A value
-outside \([-1,1]\) immediately makes the answer negative.
+outside \([-1,1]\) immediately makes the answer negative. Exactness is
+in the decision problem. A feasible completion can have rank one,
+and rational specified entries can force irrational unspecified entries.
+For example, the three-vertex path with successive labels \(0,1/2\)
+is feasible, but rank at most two forces the missing entry to be
+\(\pm\sqrt3/2\) by the determinant equation \(3/4-x^2=0\).
 
 By Gram factorization, feasibility is equivalent to placing real
 unit vectors in the plane. Identify a planar vector with a complex
@@ -277,6 +284,8 @@ therefore gives FPT in \((d,\mu)\)~\cite{lenstra}. This argument and
 Theorem~\ref{thm:given} apply to different parameter regimes.
 
 \section{Reproduction and formal proof coverage}
+
+\href{https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/value-ranked-extensions-2026-12-03/gram}{Pinned code, Lean proofs, and replay inputs}.
 The supplied-decomposition implementation uses only exact rational
 arithmetic and integer square roots. Random graph fixtures are
 cross-checked by enumerating Gaussian-rational phases independently

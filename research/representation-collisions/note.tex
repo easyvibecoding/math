@@ -3,12 +3,13 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
-\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\R}{\mathbb R}
 \newcommand{\relu}{\sigma}
 \title{When an Input Domain Exposes a Representation Collision}
 \author{Chia Chuan Hsu}
-\date{December 2, 2026\\Working note}
+\date{December 5, 2026\\Version 2}
 \hypersetup{pdfauthor={Chia Chuan Hsu},pdftitle={When an Input Domain Exposes a Representation Collision}}
 
 \begin{document}
@@ -63,13 +64,26 @@ For \(0\le r\le 3/2\), define
 \[
  D_r=\{(u,b):b\in\{-1,1\},\ b-r\le u\le b+r\}.
 \]
-The ReLU receives positive input throughout this range, so \(f=u\).
-Maximum absolute error over \(D_r\) is \(r\), attained at interval endpoints.
-Thus a failure at tolerance \(1\) exists exactly when \(r\ge1\).
-The two classes also first share a hidden state at \(r=1\), with \(u=0\)
-for both. For \(r<1\) the separation in the first representation coordinate
-is \(2(1-r)\). Proposition~\ref{prop:gap} makes the optimal worst-case
-absolute error \(0\) for \(r<1\) and \(1\) for \(r\ge1\).
+\begin{theorem}[Frozen-network collision threshold]\label{thm:threshold}
+For \(0\le r\le3/2\), the fixed score has maximum absolute error \(r\)
+on \(D_r\), and the two labels share a representation exactly when \(r\ge1\).
+The best worst-case absolute error over unrestricted readouts of \(h\) is
+\(0\) for \(r<1\) and \(1\) for \(r\ge1\). On the balanced distribution
+uniform on each class interval, the best deterministic classification
+error is \(0\) at \(r=0\) and \((r-1)_+/(2r)\) for \(r>0\).
+\end{theorem}
+
+\begin{proof}
+Throughout \(D_r\) the ReLU receives positive input, so \(f=u\).
+The endpoint error is \(r\). The two score intervals first meet at
+\(u=0\) when \(r=1\). A common score gives a label gap of \(2\), and
+disjoint scores give gap \(0\). Proposition~\ref{prop:gap} gives the
+worst-case optimum. For \(r>0\) each label has joint density \(1/(4r)\)
+on its interval. A classifier can recover all exclusive scores.
+On the overlap of length \(2(r-1)_+\), it incurs error density
+\(1/(4r)\); the sign rule attains that optimum. At \(r=0\) the two
+atoms have distinct scores.
+\end{proof}
 
 \begin{figure}[h]
 \centering
@@ -181,21 +195,42 @@ contains, for example, \((u,b)=(-199/100,1)\), a failure with loss
 
 \section{Near collisions for bounded readouts}
 
-Suppose the readout is required to be \(K\)-Lipschitz, \(K\ge0\), in the
-representation coordinate. The best worst absolute error on \(D_r\) is
+\begin{proposition}[Slope-constrained optimum]\label{prop:slope}
+For \(0\le r\le3/2\) and \(K\ge0\), the smallest worst absolute error
+on \(D_r\) among \(K\)-Lipschitz readouts of the representation is
 \[
  E_K(r)=\max\{0,1-K(1-r)_+\}.
 \]
+\end{proposition}
+\begin{proof}
 For \(r<1\), the closest cross-label pair has separation \(2(1-r)\).
 If both errors are at most \(\epsilon\), the triangle inequality through
 the two predictions gives \(2\le2\epsilon+2K(1-r)\).
 The clipped score
 \(\min(1,\max(-1,Ku))\) attains this bound on both slices.
 For \(r\ge1\) a collision forces a loss of at least one and the constant
-zero score attains one. Thus at \(r=99/100\), \(K=50\) has optimal
+zero score attains one.
+\end{proof}
+Thus at \(r=99/100\), \(K=50\) has optimal
 error \(1/2\), while \(K=100\) admits exact recovery.
 
 \section{Evidence and scope}
+
+\href{https://github.com/easyvibecoding/math/tree/c4e2e975ed7f5fb04cdf14f9c514241e4cf126eb/research/representation-collisions}{Pinned code, Lean proofs, and replay inputs}. In that directory run
+
+\begin{verbatim}
+python3 -B certify.py check certificates.json
+python3 -B metrics.py | diff -u metrics.json -
+\end{verbatim}
+From the checkout root run
+\begin{verbatim}
+topic=research/representation-collisions
+lake env lean -DwarningAsError=true \
+  "$topic/RepresentationCollisions.lean"
+\end{verbatim}
+The declarations \texttt{cross\_label\_collision\_iff} and
+\texttt{fixed\_loss\_failure\_iff} check the corresponding parts of
+Theorem~\ref{thm:threshold}. Proposition~\ref{prop:slope} is a written proof.
 
 Each score-failure query is split into positive and negative residual
 inequalities for each fixed label. A joint query uses two parallel ReLU

@@ -6,16 +6,17 @@ English · [繁體中文](README.zh-TW.md) · [Zenodo version DOI](https://doi.o
 [Exact evidence](evidence.json)
 
 Under the preceding fixed-original-torus comparator and patch
-assumptions, the matched centered chiral-density comparison sum is
-holomorphic along bounded coupling-profile directions in a neighborhood
-with radius independent of refinement level. Every fixed coupling
-derivative preserves the level bounds \(O(h_n^4L_n^8)\) for the comparison
-current and \(O(h_n^2L_n^7)\) for the sampled curvature, where
-\(h_n=3^{-n}\) and \(L_n=1+\log(1/h_n)\).
+assumptions, every sufficiently fine level admits the tabulated complex
+radii along bounded coupling-profile directions. Every fixed coupling
+derivative preserves the fine-level bounds \(O(h_n^4L_n^8)\) for the
+comparison current and \(O(h_n^2L_n^7)\) for the sampled curvature, where
+\(h_n=3^{-n}\) and \(L_n=1+\log(1/h_n)\). The full matched centered
+chiral-density comparison sum is holomorphic on a common disk whose
+radius can be smaller because of the finitely many earlier levels.
 [Inherited scale estimates](../../verification-representations/dobrushin/geometry/scales.md) ·
 [Mixed tree profiles](../../six-track-screening-2026-12-03/craig-scale/README.md)
 
-| Spatial and imaginary-time rates | Real profile cap | Common complex shift radius | Total tree ratio bound |
+| Spatial and imaginary-time rates | Real profile cap | Fine-level complex shift radius | Total tree ratio bound |
 | --- | ---: | ---: | ---: |
 | \(1/200\) | \(3.55\times10^{-7}\) | \(10^{-16}\) | 0.9990735752783565 |
 | \(1/1000\) | \(5\times10^{-7}\) | \(10^{-15}\) | 0.999837001982394 |
@@ -35,10 +36,12 @@ The additional coefficients obey the same finite support and geometric
 count as their earlier counterparts. The real color trace identities
 extend by holomorphic uniqueness and the uniform finite-temperature
 bounds pass to the real ground coefficients by normal families. The
-radius controls ordinary Cauchy differentiation and the sum over levels.
-In a finite list of normalized profile directions \(a^j\), it applies
-throughout \(\sum_j|z_j|<r\). The written proof gives mixed derivative
-bounds by Cauchy's formula on a polydisk.
+fine-level radius controls Cauchy differentiation of the tail. A
+positive one-particle gap gives each of the finitely many remaining
+levels a local holomorphic ground-state branch by its Riesz projection.
+In a finite list of normalized profile directions \(a^j\), these
+arguments give mixed derivative bounds by Cauchy's formula on a
+polydisk inside the applicable ball \(\sum_j|z_j|<r\).
 
 The real comparison gap \(9/40\), radial reconstruction and fixed-volume
 support estimates, patched reference gap margin, color cancellation and

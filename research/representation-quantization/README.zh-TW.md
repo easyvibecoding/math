@@ -55,3 +55,5 @@ python3 -B research/representation-quantization/check_audit.py \
 [主張索引](../claim-index.json)登錄兩項 Lean 定理，分別核對混合標籤的錯誤下限，以及合併量化格後下限不會下降。Tiny BERT 的實測數字由保存的資料重算。[稽核指令](../claim-index.md)
 
 另一個合成例直接重用 ReLU 第二版的首次截斷引理。在 $0\le r\le 3/2$ 時，輸入區間 $[1-r,1+r]$ 內有零點，恰好發生在 $r\ge1$。有理數證書核對 $r=99/100$ 時無解，以及 $r=1$ 時 $u=0$ 的見證。[ReLU 第二版 DOI](https://doi.org/10.5281/zenodo.24747196) · [Lean 證明](SyntheticAxis.lean) · [精確證書](synthetic-certificates.json)
+
+[論文第 2 頁定理 1](note.pdf#page=2) 給出每個粗碼新增的必錯數，並證明只有合併到正、負兩種嚴格票差時才會增加。Lean 核對下界、可達性與粗化的弱單調性。
