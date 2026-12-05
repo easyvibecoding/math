@@ -1,6 +1,6 @@
 # 把難驗證的問題，換成驗得完的表示
 
-[English](README.md) · [研究報告 PDF](report.pdf) · [LaTeX](report.tex) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736070)
+[English](README.md) · [研究報告 PDF](report.pdf) · [LaTeX](report.tex) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24855452)
 
 週期電路的 Green 矩陣可以由一欄平移得到。用精確算術驗完這一欄之後，新查詢只需看缺陷端點與指定輸出，就能對電壓誤差給出獨立上界。Craig 的自由譜隙證書保留中心塊，神經網路的門檻證書利用共用參數。秩二 PSD 補全的相位案例則展示共同符號如何影響各迴圈能否同時實現。
 

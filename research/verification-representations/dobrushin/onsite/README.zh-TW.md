@@ -1,6 +1,6 @@
 # 單點四次密度交互作用的全溫度指數衰減
 
-[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](OnsiteQuartic.lean)
+[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](OnsiteQuartic.lean) · [Zenodo 版本 DOI](https://doi.org/10.5281/zenodo.24855436)
 
 在每個粗格點選兩個模態 $a,b$，加入一項 $\lambda_x n_{x,a}n_{x,b}$。Craig 的整段插值 $s\in[0,1]$，在每個正溫度下，都有以下等時密度相關上界。距離 $D$ 以粗格點的曼哈頓距離計。單色 324 模態與完整 15 色的 4,860 模態版本使用同一張表。
 

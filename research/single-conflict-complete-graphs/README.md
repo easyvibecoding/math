@@ -1,6 +1,6 @@
 # Single-conflict and adaptable chromatic numbers of K6, K7 and K8
 
-English · [繁體中文](README.zh-TW.md) · [Working paper](paper.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.24773550)
+English · [繁體中文](README.zh-TW.md) · [Working paper](paper.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.24855396)
 
 **Theorem.** The single-conflict chromatic and adaptable choosability numbers of \(K_6,K_7,K_8\) are both \(3,3,4\), respectively. The six-vertex case has a short combinatorial proof. The seven-vertex case reduces to two explicit finite formulas with checked LRAT certificates. An explicit eight-vertex instance blocks all \(3^8\) assignments in both models.
 

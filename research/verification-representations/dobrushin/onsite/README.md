@@ -1,6 +1,6 @@
 # Exponential Clustering with One Onsite Quartic per Cell
 
-English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](OnsiteQuartic.lean)
+English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](OnsiteQuartic.lean) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24855436)
 
 Assign two distinct complex orbitals $a,b$ in each parent cell of Craig's free interpolation, and add $\lambda_x n_{x,a}n_{x,b}$. The bounds below hold for the whole interval $s\in[0,1]$, at every positive temperature, and with either 324 or 4,860 complex orbitals per cell. They apply to finite periodic tori and their thermodynamic Gibbs limits.
 

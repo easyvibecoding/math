@@ -1,6 +1,6 @@
 # The Minimum Order of a Nonrational Orthogonality Graph
 
-English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Lean 4 identity](ForcedExtra.lean) · [Zenodo v3](https://doi.org/10.5281/zenodo.24766917)
+English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Lean 4 identity](ForcedExtra.lean) · [Zenodo v4](https://doi.org/10.5281/zenodo.24855383)
 
 **The minimum is 13 vertices.** Every graph on at most 12 vertices with a real three-dimensional realization by distinct projective rays has a rational realization under the same convention. This holds both with orthogonality required on edges and with orthogonality exactly on edges. The 13-vertex construction and its Lean 4 proof are in the companion paper. [Companion paper, Zenodo v3](https://doi.org/10.5281/zenodo.24766917)
 

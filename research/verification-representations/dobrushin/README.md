@@ -1,6 +1,6 @@
 # Quantitative Dobrushin Bounds for the Craig Free Interpolation
 
-English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](CraigDobrushin.lean) · [Arithmetic replay](verify_constants.py)
+English · [繁體中文](README.zh-TW.md) · [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](CraigDobrushin.lean) · [Arithmetic replay](verify_constants.py) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24855446)
 
 The [onsite quartic follow-up](onsite/README.md) gives larger certified thresholds and exponential clustering for one density pair at each cell. The [geometric stability follow-up](geometry/README.md) extends the analysis to admissible gauge backgrounds and Berry curvature.
 

@@ -67,6 +67,6 @@ xelatex -halt-on-error planar-counting.tex
 
 ## Zenodo DOI
 
-- One-Query Maximum-Matching Counting in Biconnected High-Girth Graphs · [10.5281/zenodo.24682389](https://doi.org/10.5281/zenodo.24682389)
+- One-Query Maximum-Matching Counting in Biconnected High-Girth Graphs · [10.5281/zenodo.24855308](https://doi.org/10.5281/zenodo.24855308)
 - Counting Maximum Matchings in High-Girth Planar Graphs with One Query · [10.5281/zenodo.24682406](https://doi.org/10.5281/zenodo.24682406)
 - Exact Counting in Planar Graphs of Growing Girth · [10.5281/zenodo.24682419](https://doi.org/10.5281/zenodo.24682419)

@@ -1,6 +1,6 @@
 # 給版本間的精確編輯距離找安全切點
 
-[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4](CertifiedEditDistance.lean) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24736137)
+[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4](CertifiedEditDistance.lean) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24855300)
 
 兩份很長的文字只有幾處改動時，可以把遠隔的改動分開求解。關鍵是先證明最短的編輯路徑能經過切點。直接以相同文字當切點，在重複字串上會算錯。本題以可核對的字節比對找切點，算的是替換、插入、刪除各成本一的 Levenshtein 距離。
 

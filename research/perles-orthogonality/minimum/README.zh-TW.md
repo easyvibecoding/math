@@ -1,6 +1,6 @@
 # 三維正交圖必須用無理座標的最小點數
 
-[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4 恆等式](ForcedExtra.lean) · [Zenodo v3](https://doi.org/10.5281/zenodo.24766917)
+[English](README.md) · 繁體中文 · [論文 PDF](paper.pdf) · [Lean 4 恆等式](ForcedExtra.lean) · [Zenodo v4](https://doi.org/10.5281/zenodo.24855383)
 
 **最小值是 13 點。** 12 個頂點以下的圖，只要能用彼此不同的實三維射線實現，就能用有理座標實現。這對只要求指定邊正交，以及還要求所有非邊不正交的忠實版本，都成立。13 點反例及其 Lean 4 證明見前一篇論文。 [前一篇論文 DOI](https://doi.org/10.5281/zenodo.24766917)
 

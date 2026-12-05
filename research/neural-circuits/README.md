@@ -150,5 +150,5 @@ Each output includes the generator settings, the actual edited coordinates, the 
 ## Zenodo DOI
 
 - Pairwise Recovery of Joint Edits in Feedforward Circuits · [10.5281/zenodo.24682432](https://doi.org/10.5281/zenodo.24682432)
-- Joint Weight Edits with Shared Parameters: Exact Recovery and Nonlinear Error · [10.5281/zenodo.24682444](https://doi.org/10.5281/zenodo.24682444)
+- Joint Weight Edits with Shared Parameters: Exact Recovery and Nonlinear Error · [10.5281/zenodo.24855320](https://doi.org/10.5281/zenodo.24855320)
 - Learning Silent Edits with Bounded-Support Queries · [10.5281/zenodo.24682485](https://doi.org/10.5281/zenodo.24682485)

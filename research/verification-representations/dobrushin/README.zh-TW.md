@@ -1,6 +1,6 @@
 # 把 Craig 的自由譜隙接到量子 Dobrushin 定理
 
-[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](CraigDobrushin.lean) · [常數核對程式](verify_constants.py)
+[English](README.md) · [論文 PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](CraigDobrushin.lean) · [常數核對程式](verify_constants.py) · [Zenodo 版本 DOI](https://doi.org/10.5281/zenodo.24855446)
 
 [單點四次作用的延伸](onsite/README.zh-TW.md) 給出更大的充分門檻，以及整段插值的全溫度指數衰減界。[幾何穩定性的延伸](geometry/README.zh-TW.md) 進一步處理容許規範背景和 Berry 曲率。
 

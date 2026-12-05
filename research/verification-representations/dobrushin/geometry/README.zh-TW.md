@@ -1,6 +1,6 @@
 # 弱交互作用 Craig 插值的局域性與幾何穩定性
 
-[English](README.md) · [研究論文 PDF](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24734098) · [LaTeX](paper.tex) · [Lean 4](CraigGeometry.lean)
+[English](README.md) · [研究論文 PDF](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24855423) · [LaTeX](paper.tex) · [Lean 4](CraigGeometry.lean)
 
 對指定的中心化手徵密度作用，即使格點反覆細化、耦合維持固定，各層的 Berry 比較電流仍可絕對加總。證明用到 $SU(5)$ 顏色抵消。總和給出輔助相對基態線的 $C^1$ 規範等變截面。另一個直接結果是，在非平凡規範背景上把選定軌域的密度對完整 15 色求和，再除以 15，就能得到範數為 1 的規範不變作用，以及整段插值的全正溫度聚類界。
 
