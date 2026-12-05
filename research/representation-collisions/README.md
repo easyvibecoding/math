@@ -1,6 +1,6 @@
 # When an Input Domain Exposes a Representation Collision
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851165)
+English · [繁體中文](README.zh-TW.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.24854129)
 
 Two inputs that produce one hidden state must receive one prediction. If their true values differ by \(d\), at least one absolute error is \(d/2\) or larger. For bounded real labels and unrestricted readouts, the exact best worst-case error is half the supremum of the label diameters of the hidden-state fibers.
 

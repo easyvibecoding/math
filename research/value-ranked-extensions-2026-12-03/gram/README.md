@@ -1,6 +1,6 @@
 # Exact rank-two Gram completion from local phase relations
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851173)
+English · [繁體中文](README.zh-TW.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.24854152)
 
 [Working paper (PDF)](paper.pdf) · [Self-contained LaTeX source](paper.tex)
 

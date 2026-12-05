@@ -1,6 +1,6 @@
 # Periodic completion of locally admissible gauge fields
 
-[繁體中文](README.zh-TW.md) · [Working note (PDF)](note.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851179)
+[繁體中文](README.zh-TW.md) · [Working note (PDF)](note.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.24854199)
 
 Local assignments of gauge links on a rectangular patch can be completed on the **same** periodic lattice with the same maximum plaquette error, provided each restricted axis contains at most half of its period. Full periodic axes may be copied verbatim. The half-period condition is sharp for cylinders, even with nonabelian completions allowed. This supplies a geometric input for upgrading derivative bounds over admissible backgrounds to a decomposition into smooth coefficients of finitely many independent link variables.
 

@@ -1,6 +1,6 @@
 # When low-precision Tiny BERT representations collide
 
-English · [繁體中文](README.zh-TW.md)
+English · [繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24854231)
 
 We freeze a pretrained Tiny BERT sentiment model and test every precision on the same 908 UCI sentences. Native pooled states and two fixed PCA representations are separate precision sweeps. The PCA fit, feature scaling, range, heads' training rows, and test cases stay fixed within each sweep. [Illustrated working note](note.pdf)
 

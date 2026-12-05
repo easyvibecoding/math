@@ -1,6 +1,6 @@
 # 局部規範場的週期補全
 
-[English](README.md) · [研究札記 PDF](note.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851179)
+[English](README.md) · [研究札記 PDF](note.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.24854199)
 
 在週期晶格上，只知道一個矩形區域裡的連結，也可以補出整張晶格。每個受限方向的弧長至多一半週期時，**補全前後，小方格的最大誤差完全一致**。已繞滿一圈的方向可直接保留。
 

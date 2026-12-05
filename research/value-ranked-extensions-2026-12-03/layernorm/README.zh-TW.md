@@ -1,6 +1,6 @@
 # 跨 token 的 LayerNorm 順序證書
 
-[English and full proof](README.md) · [工作短稿 PDF](note.pdf) · [TeX 原稿](note.tex) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851175)
+[English and full proof](README.md) · [工作短稿 PDF](note.pdf) · [TeX 原稿](note.tex) · [Zenodo v2](https://doi.org/10.5281/zenodo.24854161)
 
 如果每個 token 經過混合及置中後都落在一條固定直線上，只要查 \(n+1\) 個前綴點，就能確定一層會不會保留整個 token 順序。每個前綴點的前 \(k\) 格為一，其餘為零。每層都通過，任意深度都保有這個順序。各 token 可有不同的 LayerNorm 分母，混合權重可跨 token，也可有固定偏差。
 

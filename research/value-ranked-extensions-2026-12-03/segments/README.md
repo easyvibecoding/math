@@ -1,6 +1,6 @@
 # Five-line obstructions to rank-four segment representation
 
-English · [繁體中文](README.zh-TW.md) · [Working paper](paper.pdf) · [TeX](paper.tex) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851185)
+English · [繁體中文](README.zh-TW.md) · [Working paper](paper.pdf) · [TeX](paper.tex) · [Zenodo v2](https://doi.org/10.5281/zenodo.24854212)
 
 In the marked-line formulation, a vertex of the simple contact graph is a supporting line and has degree at most four. Each edge requires a marked intersection. On a constrained line the marks are partitioned into two blocks of size at most two, and either whole block may precede the other. Dobler et al. leave the corresponding non-strict rank-four, maximum-degree-two hypergraph problem open. The preceding paper in this repository reduces it to this marked-line problem and proves that all subcubic carriers are feasible. [Dobler et al., §7](https://arxiv.org/html/2411.13985v4#S7) · [Earlier line-order reduction](https://doi.org/10.5281/zenodo.24766918)
 

@@ -1,6 +1,6 @@
 # 降低 Tiny BERT 隱藏表徵精度，何時會碰撞？
 
-[English](README.md) · 繁體中文
+[English](README.md) · 繁體中文 · [Zenodo v1](https://doi.org/10.5281/zenodo.24854231)
 
 固定同一個已訓練的 438.6 萬參數 Tiny BERT、同一批 908 筆測試，以及每條路線的標準化方式和量化範圍。每一檔只改隱藏表徵的位元數。原生 128 維、PCA 壓成 4 維及壓成 2 維是三條各自固定的實驗。[圖文工作稿](note.pdf)
 

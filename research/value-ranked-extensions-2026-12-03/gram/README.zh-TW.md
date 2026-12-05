@@ -1,6 +1,6 @@
 # 用局部相位關係精確判定秩二 Gram 補全
 
-[English](README.md) · 繁體中文 · [Zenodo v1](https://doi.org/10.5281/zenodo.24851173)
+[English](README.md) · 繁體中文 · [Zenodo v2](https://doi.org/10.5281/zenodo.24854152)
 
 [工作論文 PDF](paper.pdf) · [獨立可編譯的 LaTeX 原稿](paper.tex)
 

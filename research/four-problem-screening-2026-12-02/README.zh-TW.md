@@ -1,6 +1,6 @@
 # 2026 年 12 月 2 日四題研究紀錄
 
-[English](README.md) · 繁體中文 · [Zenodo v1](https://doi.org/10.5281/zenodo.24851167)
+[English](README.md) · 繁體中文 · [Zenodo v2](https://doi.org/10.5281/zenodo.24854141)
 
 - **寬度二 ReLU。** 有理閉區間上的零點判定在 P。有限四進位 $\{1,3\}$ 輸入域則是 NP-complete，長度採二進位編碼也成立。第二版另涵蓋由有理線性不等式明列的輸入域和目標集合，以及一元編碼時限的迭代。[Zenodo v2](https://doi.org/10.5281/zenodo.24747196) · [Zenodo v1](https://doi.org/10.5281/zenodo.24745254)
 - **三維複數投影。** 強滿足性為 $\exists\mathbb R$ 完全。117 變數的顯式模板強制秩一，再以 $yz=-1$ 與 $\overline y z=-1$ 強制射影標量為實數。[Zenodo](https://doi.org/10.5281/zenodo.24746047)

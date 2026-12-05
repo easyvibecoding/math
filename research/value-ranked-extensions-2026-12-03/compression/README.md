@@ -1,6 +1,6 @@
 # Directional diameter bounds for multi-failure response codes
 
-[繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851177)
+[繁體中文](README.zh-TW.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.24854198)
 
 For the binary response model below, the minimum number of deterministic codes has order \(2^n/n^s\). The leading lower constant comes from a structural theorem on a single code class. The upper bound uses radius-one coverings and a decoder that records a split between allowed deletions and additions.
 
