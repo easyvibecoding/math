@@ -40,6 +40,8 @@ service **easyvibecoding.math.zenodo.sandbox**. Sandbox DOIs are for testing.
    described in [AGENTS.md](../AGENTS.md#公開前的-pdf-獨立審閱). Save its verdict,
    page-specific notes, and the SHA-256 of each file. Follow the existing
    technical checks and verify the resulting commit is on public **main**.
+   If GitHub rate-limits the public ancestry check, the tool can repeat
+   that read with an existing **gh** login for **github.com**.
 2. In a local **.zenodo/** folder, create a manifest whose author, date,
    version, abstract, and copyright match the approved paper. The files map
    each Zenodo filename to a path in one research directory. Replace the

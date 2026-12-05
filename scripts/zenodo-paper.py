@@ -200,8 +200,21 @@ class Paper:
         return pdfs
 
     def check_main(self):
-        comparison = json.loads(request(
-            "https://api.github.com", f"/repos/{REPO}/compare/{self.commit}...main?per_page=1"))
+        path = f"/repos/{REPO}/compare/{self.commit}...main?per_page=1"
+        try:
+            data = request("https://api.github.com", path)
+        except ApiError as exc:
+            if exc.status not in {403, 429}:
+                raise
+            try:
+                result = subprocess.run(["gh", "api", "--hostname", "github.com", path[1:]],
+                                        capture_output=True, timeout=30, check=False)
+            except (OSError, subprocess.TimeoutExpired):
+                raise exc from None
+            if result.returncode:
+                raise exc from None
+            data = result.stdout
+        comparison = json.loads(data)
         if comparison["merge_base_commit"]["sha"] != self.commit:
             raise ReleaseError("The source commit is not on public main.")
 

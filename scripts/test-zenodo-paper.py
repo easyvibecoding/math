@@ -203,6 +203,19 @@ class ZenodoPaperTests(unittest.TestCase):
                     release.request("https://zenodo.org", DRAFT, method)
                 self.assertEqual(reader.read.call_count, expected_attempts)
 
+    def test_github_cli_fallback_checks_ancestry_on_the_same_repo(self):
+        path = f"repos/{release.REPO}/compare/{self.paper.commit}...main?per_page=1"
+        with patch.object(release, "request", side_effect=release.ApiError("GET", path, 403)), \
+                patch.object(release.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = ('{"merge_base_commit": {"sha": "%s"}}' % self.paper.commit).encode()
+            self.paper.check_main()
+            run.assert_called_once_with(["gh", "api", "--hostname", "github.com", path],
+                                        capture_output=True, timeout=30, check=False)
+            run.return_value.stdout = b'{"merge_base_commit": {"sha": "wrong"}}'
+            with self.assertRaisesRegex(release.ReleaseError, "not on public main"):
+                self.paper.check_main()
+
 
 if __name__ == "__main__":
     unittest.main()
