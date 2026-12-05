@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from datetime import date
+from http.client import HTTPException
 from pathlib import Path, PurePosixPath
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
@@ -19,6 +20,7 @@ JSON = "application/json"
 SERVICE = "easyvibecoding.math.zenodo"
 ACCOUNT = "math-publisher"
 OPEN = {"record": "public", "files": "public"}
+PUBLISHER = "Zenodo"
 RESERVED_RIGHTS = [{"title": {"en": "All rights reserved where applicable"}}]
 ID = re.compile(r"[1-9][0-9]*")
 PDF_NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*\.pdf")
@@ -53,17 +55,19 @@ def request(base, path, method="GET", *, accept=JSON, content_type=None, data=No
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = Request(base + path, data=data, headers=headers, method=method)
-    try:
-        with build_opener(SameOriginReadRedirects()).open(req, timeout=35) as reply:
-            return reply.read()
-    except HTTPError as exc:
-        exc.close()
-        raise ApiError(method, path, exc.code) from None
-    except (URLError, TimeoutError, OSError):
-        raise ReleaseError(
-            f"{method} {path.split('?')[0]} lost its response. "
-            "Inspect the existing draft or record before retrying any write."
-        ) from None
+    for _ in range(3 if method in {"GET", "HEAD"} else 1):
+        try:
+            with build_opener(SameOriginReadRedirects()).open(req, timeout=35) as reply:
+                return reply.read()
+        except HTTPError as exc:
+            exc.close()
+            raise ApiError(method, path, exc.code) from None
+        except (URLError, OSError, HTTPException):
+            continue
+    raise ReleaseError(
+        f"{method} {path.split('?')[0]} lost its response. "
+        "Inspect the existing draft or record before retrying any write."
+    )
 
 
 class Zenodo:
@@ -76,7 +80,7 @@ class Zenodo:
         media = JSON if files else RDM
         data = json.dumps(payload).encode("utf-8") if payload is not None else None
         result = request(self.base, path, method, accept=media,
-                         content_type=media if data else None, data=data,
+                         content_type=JSON if data is not None else None, data=data,
                          token=None if public else self.token)
         return json.loads(result) if result else None
 
@@ -180,7 +184,7 @@ class Paper:
                 raise ReleaseError("Supply the approved human creators using personal names.")
         if copyright is None:
             m = {key: value for key, value in m.items() if key != "copyright"}
-        self.body = {"metadata": {**m, "related_identifiers": [{
+        self.body = {"metadata": {**m, "publisher": PUBLISHER, "related_identifiers": [{
             "identifier": self.source, "scheme": "url",
             "relation_type": {"id": "issupplementedby"}, "resource_type": {"id": "software"},
         }]}, "access": OPEN, "files": {"enabled": True}}
@@ -201,11 +205,14 @@ class Paper:
         if comparison["merge_base_commit"]["sha"] != self.commit:
             raise ReleaseError("The source commit is not on public main.")
 
-    def check_metadata(self, record):
+    def check_metadata(self, record, *, allow_missing_publisher=False):
         m, expected = record["metadata"], self.body["metadata"]
         for key in ("title", "version", "publication_date", "description"):
             if m.get(key) != expected[key]:
                 raise ReleaseError(f"Zenodo metadata differs on {key}. Inspect the selected record.")
+        publisher = m.get("publisher")
+        if publisher != expected["publisher"] and not (allow_missing_publisher and publisher is None):
+            raise ReleaseError("Zenodo metadata differs on publisher. Inspect the selected record.")
         if (m["resource_type"]["id"] != expected["resource_type"]["id"]
                 or creators_key(m) != creators_key(expected) or rights_key(m) != rights_key(expected)):
             raise ReleaseError("Zenodo resource type, creators or license differ from the manifest.")
@@ -293,6 +300,8 @@ def stage(api, paper, pdfs, draft_id):
             raise ReleaseError("Select the current version ID for the same paper.")
         if rights_key(prior["metadata"]) != rights_key(metadata):
             raise ReleaseError("The prior version's rights are not identical to the manifest.")
+        if prior["metadata"].get("publisher") not in {None, PUBLISHER}:
+            raise ReleaseError("The prior version has a different publisher. Inspect the selected record.")
     if draft_id:
         already = public_record(api, draft_id)
         if already:
@@ -331,7 +340,8 @@ def stage(api, paper, pdfs, draft_id):
                 or rights_key(inherited) != rights_key(metadata) or listing(api, path, False)):
             raise ReleaseError("Inherited metadata or files need inspection before staging.")
         draft = api.json(path, "PUT", payload=paper.body)
-    paper.check_metadata(draft)
+    missing_publisher = draft["metadata"].get("publisher") is None
+    paper.check_metadata(draft, allow_missing_publisher=missing_publisher)
     files = listing(api, path, False)
     if files.keys() - pdfs.keys():
         raise ReleaseError("Selected draft has extra files. Inspect the draft before changing anything.")
@@ -339,6 +349,9 @@ def stage(api, paper, pdfs, draft_id):
         if entry.get("status") == "completed" and api.download(
                 f"{path}/files/{name}/content", public=False) != pdfs[name]:
             raise ReleaseError(f"Existing {name} has different bytes. Inspect the selected draft.")
+    if missing_publisher:
+        draft = api.json(path, "PUT", payload=paper.body)
+        paper.check_metadata(draft)
     for name, data in pdfs.items():
         if name in files and files[name].get("status") == "completed":
             continue
@@ -362,8 +375,9 @@ def publish(api, paper, draft_id, pdfs, receipt):
     if paper.previous:
         prior = api.json(route(paper.previous) + "/versions/latest", public=True)
         if (record_id(prior["id"]) != paper.previous or draft["parent"]["id"] != prior["parent"]["id"]
-                or rights_key(prior["metadata"]) != rights_key(paper.body["metadata"])):
-            raise ReleaseError("The prior version or its rights no longer match.")
+                or rights_key(prior["metadata"]) != rights_key(paper.body["metadata"])
+                or prior["metadata"].get("publisher") not in {None, PUBLISHER}):
+            raise ReleaseError("The prior version, publisher or rights no longer match.")
     paper.check_metadata(draft)
     check_files(api, path, pdfs, public=False)
     api.json(path + "/actions/publish", "POST")

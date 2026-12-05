@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import unittest
 from contextlib import redirect_stderr
+from http.client import IncompleteRead
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
@@ -101,6 +102,23 @@ class ZenodoPaperTests(unittest.TestCase):
             release.publish(self.api, self.paper, "101", PDFS, REVIEW)
         self.assertNotIn("actions/publish", str(self.api.mock_calls))
 
+    def test_missing_publisher_can_resume_after_confirming_draft_files(self):
+        pre_update = copy.deepcopy(self.draft)
+        del pre_update["metadata"]["publisher"]
+        self.api.json.side_effect = [release.ApiError("GET", RECORD, 404), pre_update,
+                                     self.entries(), self.draft, self.entries()]
+        result = release.stage(self.api, self.paper, PDFS, "101")
+        self.assertEqual(result["draft"], "101")
+        self.api.json.assert_any_call(DRAFT, "PUT", payload=self.paper.body)
+        self.api.upload.assert_not_called()
+
+    def test_missing_publisher_blocks_publish_before_action(self):
+        del self.draft["metadata"]["publisher"]
+        self.api.json.side_effect = [release.ApiError("GET", RECORD, 404), self.draft]
+        with self.assertRaisesRegex(release.ReleaseError, "differs on publisher"):
+            release.publish(self.api, self.paper, "101", PDFS, REVIEW)
+        self.assertNotIn("actions/publish", str(self.api.mock_calls))
+
     def test_adopts_only_exact_reserved_rights_from_previous_version(self):
         manifest = {**copy.deepcopy(MANIFEST), "previous": "100"}
         manifest["metadata"].update(copyright=None, rights=release.RESERVED_RIGHTS, version="v2")
@@ -167,6 +185,23 @@ class ZenodoPaperTests(unittest.TestCase):
             release.Zenodo(token="local-test").download(RECORD + "/files/paper.pdf/content", public=True)
             request.assert_called_once_with("https://zenodo.org", RECORD + "/files/paper.pdf/content",
                                             accept="*/*", token=None)
+
+    def test_draft_write_sends_json_and_accepts_rdm(self):
+        with patch.object(release, "request", return_value=b"{}") as request:
+            api = release.Zenodo(token="local-test")
+            api.json(DRAFT, "PUT", payload={})
+            request.assert_called_once_with("https://zenodo.org", DRAFT, "PUT",
+                                            accept=release.RDM, content_type=release.JSON,
+                                            data=b"{}", token="local-test")
+
+    def test_short_read_retries_get_and_never_a_write(self):
+        for method, expected_attempts in (("GET", 3), ("PUT", 1)):
+            with self.subTest(method=method), patch.object(release, "build_opener") as build:
+                reader = build.return_value.open.return_value.__enter__.return_value
+                reader.read.side_effect = IncompleteRead(b"partial", 7)
+                with self.assertRaisesRegex(release.ReleaseError, "lost its response"):
+                    release.request("https://zenodo.org", DRAFT, method)
+                self.assertEqual(reader.read.call_count, expected_attempts)
 
 
 if __name__ == "__main__":

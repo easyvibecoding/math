@@ -78,7 +78,8 @@ service **easyvibecoding.math.zenodo.sandbox**. Sandbox DOIs are for testing.
    InvenioRDM API](https://inveniordm.docs.cern.ch/reference/rest_api_drafts_records/)
    and checks the actual rights and copyright returned by Zenodo. The
    legacy deposit API can apply a default license, so use the RDM record
-   endpoints for this rights configuration.
+   endpoints for this rights configuration. The tool supplies and checks
+   `Zenodo` in the publisher field required for DOI registration.
 
    Store the independent result in **.zenodo/review.json**. Use the
    actual reviewed file's digest and reviewer notes. The same paper can
