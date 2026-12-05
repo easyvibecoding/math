@@ -8,7 +8,7 @@
 \newcommand{\RR}{\mathbb R}
 \title{Eleven Complete Bases Are Necessary for Real\\Three-Dimensional Kochen--Specker Sets}
 \author{Chia Chuan Hsu}
-\date{Revision 2, 3 December 2026}
+\date{Revision 3, 5 December 2026}
 
 \begin{document}
 \maketitle
@@ -317,6 +317,20 @@ Independent suppression integral & 96 & 384 & \(0.99776869\)\\
 \label{tab:cert}
 \end{table}
 
+For a direct rational check, the following directed decimals bound the
+coefficients in the same order as Table~\ref{tab:cert}. Each row rounds
+\(p^\uparrow,q^\uparrow\) upwards and \(\gamma\) downwards. Substituting
+these conservative values keeps the coefficient of \(d\) negative
+and gives the displayed upper bounds in Table~\ref{tab:cert}.
+\[
+\begin{array}{ccc}
+ p^\uparrow\text{ (upper)} & q^\uparrow\text{ (upper)}
+                          & \gamma\text{ (lower)}\\
+ 0.0696653086818 & 0.0079793513773 & -0.0011322463862\\
+ 0.0696633682761 & 0.0079787045754 & -0.0010881842717
+\end{array}
+\]
+
 \section{Verification}
 
 Lean 4 checks the unique common perpendicular property of real rays, the
@@ -334,6 +348,20 @@ numerical inequalities with integer and rational arithmetic. The
 second implementation can be replayed using its Python driver and
 C++ integration alone. The same geometric argument covers every
 pattern of shared rays and perpendicular pairs.
+\href{https://github.com/easyvibecoding/math/tree/7cc82ab59250c147e1c802b18609c23bbf18bce2/research/ks-and-segment-continuation-2026-12-03/ks30}{Pinned verifier sources, exact JSON enclosures, and Lean files}.
+From the repository root, with Python and the pinned Lean toolchain:
+\begin{verbatim}
+ks=research/ks-and-segment-continuation-2026-12-03/ks30
+(cd "$ks" &&
+  python3 -B analytic_global.py | diff -u evidence/analytic-global.json -)
+(cd "$ks" &&
+  python3 -B audit_spherical_global.py | \
+    diff -u evidence/independent-global.json -)
+lake env lean -DwarningAsError=true "$ks/ElevenReduction.lean"
+lake env lean -DwarningAsError=true "$ks/FrameEnergy.lean"
+\end{verbatim}
+The second driver builds the adjacent source with a C++17 compiler
+supporting unsigned 128-bit integers.
 
 \noindent\textbf{AI assistance.}
 OpenAI Codex (GPT-6) assisted with the derivation, implementation,

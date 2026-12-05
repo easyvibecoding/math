@@ -134,6 +134,29 @@ class ZenodoPaperTests(unittest.TestCase):
         self.api.upload.assert_not_called()
         self.assertNotIn("'POST'", str(self.api.mock_calls))
 
+    def test_unlabelled_prior_keeps_its_copyright_and_rights_notice(self):
+        manifest = {**copy.deepcopy(MANIFEST), "previous": "100"}
+        manifest["metadata"].update(
+            copyright="Copyright (C) 2026 Example Author. All rights reserved where applicable.",
+            rights=release.RESERVED_RIGHTS_WITH_NOTICE, version="v2")
+        paper = release.Paper(manifest)
+        new_draft = draft_record(paper)
+        inherited = copy.deepcopy(new_draft)
+        del inherited["metadata"]["version"]
+        prior = {**inherited, "id": "100"}
+        self.api.json.side_effect = [prior, release.ApiError("GET", RECORD, 404), inherited,
+                                     {"entries": []}, new_draft, self.entries(), self.entries()]
+        self.assertEqual(release.stage(self.api, paper, PDFS, "101")["draft"], "101")
+        self.api.json.assert_any_call(DRAFT, "PUT", payload=paper.body)
+
+    def test_official_supplement_may_be_nested_in_the_same_topic(self):
+        pdfs = {**MANIFEST["pdfs"], "supplement.pdf": "research/example/supplement/paper.pdf"}
+        paper = release.Paper({**MANIFEST, "pdfs": pdfs})
+        self.assertTrue(paper.source.endswith("/research/example"))
+        pdfs["supplement.pdf"] = "research/unrelated/paper.pdf"
+        with self.assertRaisesRegex(release.ReleaseError, "same research topic"):
+            release.Paper({**MANIFEST, "pdfs": pdfs})
+
     def test_stale_or_blocked_review_cannot_publish(self):
         for receipt in ({**REVIEW, "verdict": "block"}, {**REVIEW, "pdf_sha256": {}},
                         {**REVIEW, "scope": "repo"}, {**REVIEW, "notes": ""}):

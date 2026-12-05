@@ -14,8 +14,13 @@
 \definecolor{faint}{HTML}{ECF0F2}
 \IfFontExistsTF{Noto Serif CJK TC}{\newfontfamily\han{Noto Serif CJK TC}}{%
   \IfFontExistsTF{Songti TC}{\newfontfamily\han{Songti TC}}{\newfontfamily\han{Hiragino Sans GB}}}
+\ifdefined\PaperAIUse
+  \newcommand{\PaperPDFAuthor}{Chia Chuan Hsu}
+\else
+  \newcommand{\PaperPDFAuthor}{Chia Chuan Hsu 許嘉銓, GPT-6.2 Sol}
+\fi
 \hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
-  pdftitle={\PaperTitle},pdfauthor={Chia Chuan Hsu 許嘉銓, GPT-6.2 Sol}}
+  pdftitle={\PaperTitle},pdfauthor={\PaperPDFAuthor}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \providecommand{\PaperDate}{November 29, 2026}
@@ -26,8 +31,10 @@
   {\color{teal}\rule{\linewidth}{1.1pt}}\par\vspace{3pt}
   {\color{ink}\LARGE\bfseries \PaperTitle\par}
   \vspace{5pt}
-  Chia Chuan Hsu {\han 許嘉銓}\quad\textperiodcentered\quad GPT-6.2 Sol
+  Chia Chuan Hsu {\han 許嘉銓}%
+  \ifdefined\PaperAIUse\else\quad\textperiodcentered\quad GPT-6.2 Sol\fi
   \hfill \PaperDate\par
+  \ifdefined\PaperAIUse{\footnotesize\PaperAIUse\par}\fi
   \vspace{8pt}
 }
 \newenvironment{papersummary}{\small\noindent\textbf{Abstract}\par}{\par\vspace{4pt}}

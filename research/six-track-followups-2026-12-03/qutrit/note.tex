@@ -6,7 +6,7 @@
 \title{Exact Context Minimum in the 165-Ray Qutrit Menu\\[4pt]
 \large Classification of the 50-context subcollections}
 \author{Chia Chuan Hsu}
-\date{3 December 2026 \quad\textit{Working note}}
+\date{Revised 5 December 2026 \quad\textit{Working note}}
 
 \begin{document}
 \maketitle
@@ -36,6 +36,10 @@ The core contexts are the coordinate basis, nine coordinate-plane
 bases, and twelve disjoint bases of fully supported rays. Each new
 ray occurs in just its own completion context, with a two-coordinate
 ray and a full-support ray.
+To identify the three phase classes, normalize the first coordinate
+of each full-support ray to \(1\). Write the other coordinates as
+\(\pm\omega^a,\pm\omega^b\) and use \(a+b\bmod 3\) as the class.
+Each of the twelve full-support bases lies wholly in one class.
 
 Navara and Svozil give three 69-ray uncolorable 50-context lineages.
 Their first version describes the nucleus as minimal. Our certificate
@@ -125,6 +129,13 @@ triples, and the 150 deletion checks using the earlier repository
 inventory verifier. \texttt{ContextBudget.lean} checks private-ray
 elimination, the per-axis count implication, and the context and
 ray budget implications.
+\href{https://github.com/easyvibecoding/math/tree/7cc82ab59250c147e1c802b18609c23bbf18bce2/research/six-track-followups-2026-12-03/qutrit}{Fixed checker and certificate sources}.
+From the repository root, after building the pinned Mathlib dependencies:
+\begin{verbatim}
+q=research/six-track-followups-2026-12-03/qutrit
+python3 -B "$q/check.py" --check "$q/certificate.json"
+lake env lean -DwarningAsError=true "$q/ContextBudget.lean"
+\end{verbatim}
 This concerns complete-context valuations within a fixed coordinate
 menu. Experimental robustness and minimality in larger menus require
 separate analyses.

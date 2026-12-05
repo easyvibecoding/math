@@ -1,7 +1,8 @@
 \documentclass[11pt]{article}
 \newcommand{\PaperTitle}{Locality and Geometric Stability of Weakly Interacting Craig Interpolations in Admissible Gauge Backgrounds}
 \newcommand{\PaperShortTitle}{Geometric Stability of Craig Interpolations}
-\newcommand{\PaperDate}{December 2, 2026}
+\newcommand{\PaperDate}{Revised December 5, 2026}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../../../paper-style.tex}
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \begin{document}
@@ -309,14 +310,33 @@ gauge currents supplies two. Cauchy's estimate bounds the two patched
 responses by \(O(h_n^8(R+1)^4)\) and \(O(h_n^6(R+1)^3)\).
 \cite[\S7.2--7.4, (69), (80) and Appendix C.4]{craig}
 
-A convolution resolvent identity gives exponential spatial tails
-for the free covariance difference between the physical and patched
-operators inside the patch. In each connected tree an outside vertex
-costs an exponentially long path. For interior vertices, mark a
-changed tree edge or determinant entry and use the covariance
-difference. Uniform determinant bounds survive the interpolation
-of the two covariances by their direct-sum Gram representation.
-Polynomial marking factors are summable against the tree ratio.
+For the comparison, keep the coefficient paths between parent cells
+in the radial ball of radius \(R\). Set all other transports to the
+identity, retain the seam signs, and define every reversed transport
+by inversion. The actual operator \(K\) and real patched operator
+\(\widetilde K\) agree on coefficients incident to the ball of radius
+\(R-O(1)\), with the loss bounded by the fixed path range. For interior
+points in the ball of radius \(R/3\), the covariance difference is the
+restriction of
+\(-G_K*((K-\widetilde K)G_{\widetilde K})\), where \(*\) is time
+convolution. Each leg from the interior to the support of the
+coefficient difference gains \(e^{-\kappa(2R/3-O(1))}\).
+Weighted Young bounds and the \(O(R^4)\) interior cells then give
+\(O(R^4 e^{-cR})\) for the restricted point and integrated row
+bounds, with the smaller spatial weight and the same time weight.
+
+In each connected tree an outside vertex costs an exponentially long
+path. When all vertices are interior, interpolate the two covariances
+using their direct-sum Gram representation, which preserves determinant
+and minor bounds. Differentiation marks one changed tree edge or a
+changed determinant entry, to which the corresponding covariance
+difference bound applies. At order \(p\) there are \(O((p+1)^2)\)
+marks, summable against the geometric tree ratio. The full difference
+has the same \(O(R^4e^{-c'R})\) form before summing the external
+anchors. The
+\href{https://github.com/easyvibecoding/math/blob/7cc82ab59250c147e1c802b18609c23bbf18bce2/research/verification-representations/dobrushin/geometry/scales.md#3-three-estimates-used-in-the-scale-argument}{fixed scale proof, §§3--4}
+gives the weighted convolution, determinant interpolation, and
+radial-family estimates.
 Taking \(R\) a sufficiently large multiple of \(L_n\) suppresses
 these errors. There are \(O(R^4)\) nearby partners and
 \(O(h_n^{-4})\) first anchors. This gives the displayed exponents.

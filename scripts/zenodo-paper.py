@@ -10,6 +10,7 @@ import sys
 from datetime import date
 from http.client import HTTPException
 from pathlib import Path, PurePosixPath
+from posixpath import commonpath
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -22,6 +23,10 @@ ACCOUNT = "math-publisher"
 OPEN = {"record": "public", "files": "public"}
 PUBLISHER = "Zenodo"
 RESERVED_RIGHTS = [{"title": {"en": "All rights reserved where applicable"}}]
+RESERVED_RIGHTS_WITH_NOTICE = [{
+    **RESERVED_RIGHTS[0],
+    "description": {"en": "Copyright remains with the author. All rights reserved where applicable."},
+}]
 ID = re.compile(r"[1-9][0-9]*")
 PDF_NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*\.pdf")
 
@@ -152,14 +157,17 @@ class Paper:
             raise ReleaseError("Use a full Git commit and at least one PDF.")
         parents = set()
         for name, path in self.paths.items():
-            parts = PurePosixPath(path).parts
+            pdf_path = PurePosixPath(path)
+            parts = pdf_path.parts
             if (not PDF_NAME.fullmatch(name) or len(parts) < 3 or parts[0] != "research"
-                    or ".." in parts or "\\" in path or not path.endswith(".pdf")):
-                raise ReleaseError("Use safe PDF names and PDF paths in one research directory.")
-            parents.add(PurePosixPath(path).parent.as_posix())
-        if len(parents) != 1:
-            raise ReleaseError("Files must belong to the same paper directory.")
-        folder = quote(parents.pop(), safe="/")
+                    or ".." in parts or "\\" in path or pdf_path.as_posix() != path
+                    or pdf_path.suffix != ".pdf"):
+                raise ReleaseError("Use safe PDF names and canonical PDF paths under research.")
+            parents.add(pdf_path.parent.as_posix())
+        common = commonpath(parents)
+        if len(PurePosixPath(common).parts) < 2:
+            raise ReleaseError("Files must belong to the same research topic.")
+        folder = quote(common, safe="/")
         self.source = f"https://github.com/{REPO}/tree/{self.commit}/{folder}"
         m = manifest["metadata"]
         required = {"title", "description", "version", "publication_date", "creators",
@@ -170,7 +178,11 @@ class Paper:
         keeps_copyright = (
             isinstance(copyright, str) and copyright.endswith("All rights reserved.") and rights == []
         )
-        keeps_reserved_rights = self.previous and copyright is None and rights == RESERVED_RIGHTS
+        legacy_copyright = copyright is None or (
+            isinstance(copyright, str) and copyright.endswith("All rights reserved where applicable.")
+        )
+        keeps_reserved_rights = (self.previous and legacy_copyright
+                                 and rights in (RESERVED_RIGHTS, RESERVED_RIGHTS_WITH_NOTICE))
         if not (keeps_copyright or keeps_reserved_rights):
             raise ReleaseError("Supply the approved rights statement or preserve the prior version's rights.")
         if not all(m[k].strip() for k in ("title", "description", "version")) or not m["creators"]:
@@ -307,7 +319,7 @@ def stage(api, paper, pdfs, draft_id):
     if paper.previous:
         prior = api.json(route(paper.previous) + "/versions/latest", public=True)
         latest_id = record_id(prior["id"])
-        if prior["metadata"]["version"] == metadata["version"]:
+        if prior["metadata"].get("version") == metadata["version"]:
             return verify(api, paper, latest_id, pdfs, prior)
         if latest_id != paper.previous or prior["metadata"]["title"] != metadata["title"]:
             raise ReleaseError("Select the current version ID for the same paper.")

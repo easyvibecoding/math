@@ -1,7 +1,8 @@
 \documentclass[10pt,a4paper]{article}
 \newcommand{\PaperTitle}{Exact Conductance Sweeps and Affine State Size}
 \newcommand{\PaperShortTitle}{Exact Conductance Sweeps}
-\newcommand{\PaperDate}{November 30, 2026}
+\newcommand{\PaperDate}{Revised December 5, 2026}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../paper-style.tex}
 \input{shared-scale-results.tex}
 \newcommand{\Span}{\operatorname{span}}
@@ -10,7 +11,7 @@
 \begin{document}
 \paperheading
 \begin{papersummary}
-A resistor network can send all voltage corrections into a low-dimensional output space even when an exact solver needs many internal variables. For independently adjustable rank-one edits, we specialize earlier irreducibility and structural-controllability results to characterize the minimum order of an affine matrix pencil for given input and output ports. The order is the sum of edit ranks over the components that couple to both sets of ports in the baseline Green matrix. A separate rank theorem gives finite voltage witnesses along shortest paths. For sweeps with a known shared conductance multiplier, a prepared eigensystem reduces each query to diagonal scaling and a solve indexed by the individual overrides. On the IBM PG2 resistor topology with 512 jointly scaled edges and four overrides, the median is \PGTwoFourSpeed{} times faster than the fastest of eight selected-output baselines. At 64 overrides, local refactorization wins. The experiments use generated edits and currents, and Lean 4 checks the shared-scale solver in exact arithmetic.
+A resistor network can send all voltage corrections into a low-dimensional output space even when an exact solver needs many internal variables. For independently adjustable rank-one edits, we specialize earlier irreducibility and structural-controllability results to characterize the minimum order of an affine matrix pencil for given input and output ports. The order is the sum of edit ranks over the components that couple to both sets of ports in the baseline Green matrix. A separate rank theorem gives finite voltage witnesses along shortest paths. When the zero-scale network stays grounded, a prepared eigensystem reduces shared-scale queries to diagonal scaling and a solve indexed by the individual overrides. On the IBM PG2 resistor topology with 512 jointly scaled edges and four overrides, the median is \PGTwoFourSpeed{} times faster than the fastest of eight selected-output baselines. At 64 overrides, local refactorization wins. The experiments use generated edits and currents, and Lean 4 checks the shared-scale solver in exact arithmetic.
 \end{papersummary}
 
 \section{Voltage outputs and internal state}
@@ -115,7 +116,7 @@ The same test for \(o\) gives observability by symmetry. For generic positive \(
 
 \section{A prepared solver for a shared conductance scale}
 
-Suppose a registered set of \(m_s\) edges has base conductances \(g_i>0\) and each query scales all those edges by \(s\ge0\). A query may override individual absolute conductances on any registered edge, including edges in the scaled set. Write \(A(s)=A_0+sA_1\) on the condensed patch of order \(n\). The zero-scale reference \(A_0\) keeps the fixed exterior, shunts and all other nominal edges. It is SPD, and \(A_1=\sum_{\mathrm{scaled}}g_i b_i b_i^\top\) is positive semidefinite. Simultaneous diagonalization by congruence gives an invertible \(V\) and nonnegative \(\lambda\) with
+Suppose a registered set of \(m_s\) edges has base conductances \(g_i>0\) and each query scales all those edges by \(s\ge0\). A query may override individual absolute conductances on any registered edge, including edges in the scaled set. Write \(A(s)=A_0+sA_1\) on the condensed patch of order \(n\). The preparation assumes that the zero-scale reference \(A_0\), with the fixed exterior, shunts and unscaled edges, is positive definite. In a grounded resistor network this holds if every component left after removing the scaled edges still has a positive ground. It can fail even when all positive-scale queries are nonsingular, for example \(A(s)=[s]\) for a one-node network with its only ground scaled. With the stated assumption, \(A_1=\sum_{\mathrm{scaled}}g_i b_i b_i^\top\) is positive semidefinite. Simultaneous diagonalization by congruence gives an invertible \(V\) and nonnegative \(\lambda\) with
 \[
  V^\top A_0 V=1,\qquad V^\top A_1 V=\operatorname{diag}(\lambda),\qquad
  R(s)=A(s)^{-1}=V D(s) V^\top,\quad D(s)_{jj}=\frac{1}{1+s\lambda_j}.

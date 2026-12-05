@@ -1,6 +1,7 @@
 \documentclass[10pt,a4paper]{article}
 \newcommand{\PaperTitle}{Fast Exact Conductance Scenarios on Corridors}
 \newcommand{\PaperShortTitle}{Exact Conductance Scenarios}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../paper-style.tex}
 \input{scenario-report.tex}
 \begin{document}
@@ -60,7 +61,7 @@ Indeed, the part of the energy depending on the middle voltage \(z\) is
 \end{center}
 
 \begin{theorem}[Corridor interface and batch work]\label{thm:corridor}
-Prepare the baseline once with \(p\) registered backbone ports and \(q_\star\) registered corridors. Let \(r\) be the number of distinct exposed interior source or observation vertices in a scenario. Let \(b_\star\) be the total length of the source and observation lists. Write \(L_i\) and \(k_i\) for the length and number of edited edges of corridor \(i\), and \(L_{\max}=\max_i L_i\). With the edits in path order, the scenario is exactly solvable over the reals in
+Prepare the baseline once with \(p\) registered backbone ports and \(q_\star\) registered corridors. The registered set \(P\) contains both terminal vertices of every corridor and every backbone vertex allowed as a source or observation. A terminal shared by several intervals is counted once in \(p=|P|\). Let \(r\) be the number of distinct exposed interior source or observation vertices in a scenario. Let \(b_\star\) be the total length of the source and observation lists. Write \(L_i\) and \(k_i\) for the length and number of edited edges of corridor \(i\), and \(L_{\max}=\max_i L_i\). With the edits in path order, the scenario is exactly solvable over the reals in
 \[
  O\!\left(b_\star+q_\star+r(1+\log L_{\max})+
    \sum_{i:k_i>0} k_i\log(1+L_i/k_i)+(p+r)^3\right)

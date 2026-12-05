@@ -1,6 +1,7 @@
 \documentclass[10pt,a4paper]{article}
 \newcommand{\PaperTitle}{Hybrid Voltage Solves with Conductance References}
 \newcommand{\PaperShortTitle}{Prepared References for Voltage Solves}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../paper-style.tex}
 \input{hybrid-report.tex}
 \newcommand{\energy}{\mathcal E}
@@ -8,7 +9,7 @@
 \begin{document}
 \paperheading
 \begin{papersummary}
-A solver for repeated local power-grid edits can reuse several conductance references. It uses a sparse update near a prepared reference and refactors the reduced patch for a more distant scenario. Among coordinatewise lower references for a family, its pointwise minimum conductances simultaneously minimize the support of each nonnegative update and the worst directional energy ratio. A binary64 subtraction from such a reference preserves each revised conductance to relative unit roundoff in the represented matrix. A mismatch-count bound rules out distant references using the size of the request. We verify these claims in Lean 4 and evaluate \Queries{} scenarios on IBM PG1, IBM PG2, and a million-vertex road topology. In a trace mixing independent edits with variants of two prepared references, mean query time improves by \PGSpeed{} times on PG2 and \BelgiumSpeed{} times on Belgium against the best tested nominal-reference strategy. The 95th percentile stays near the refactor cost. The conductance edits and currents in the timing traces are generated.
+A solver for repeated local power-grid edits can reuse several conductance references. It uses a sparse update near a prepared reference and refactors the reduced patch for a more distant scenario. Among coordinatewise lower references for a family, its pointwise minimum conductances simultaneously minimize the support and rank of each nonnegative update and the worst directional energy ratio. Under a relative subtraction error model, the stored increment followed by exact addition gives the stated relative energy bound. Lean 4 checks the support, ratio, arithmetic, and mismatch bounds under their stated hypotheses. The rank argument is given in the proof. In \Queries{} timing scenarios with generated edits and currents, the mixed trace improves mean query time by \PGSpeed{} times on IBM PG2 and \BelgiumSpeed{} times on the Belgium road topology against the best tested nominal-reference strategy. The 95th percentile stays near the refactor cost.
 \end{papersummary}
 
 \section{Independent scenarios around a fixed exterior}
@@ -189,8 +190,10 @@ and current vector \(j\),
 To see this, add the upper quadratic bound at \(ts+j\) to the lower bound
 at \(ts-j\). For all real \(t\) this gives
 \((s^\top D s)t^2-2(s^\top Xj)t+j^\top D j\ge0\).
-Its discriminant is nonpositive. This uses bounds on the bilinear voltage
-itself, including signed currents. Fixed-circuit bounds under current constraints
+If \(s^\top D s>0\), its discriminant is nonpositive. If \(s^\top D s=0\),
+nonnegativity for all real \(t\) forces the linear coefficient to vanish.
+Both cases give the magnitude bound, including for signed currents.
+Fixed-circuit bounds under current constraints
 are an adjacent approach to sign-off. \cite{najm}
 
 The pilot keeps only the two inverse submatrices on the instrument sites.
@@ -226,7 +229,8 @@ materializes it when needed.
 
 For threshold decisions, the native kernel computes the same centre and
 radius using the sparse current list. It can return as soon as one
-requested voltage is above the limit, and it avoids allocating interval
+requested interval lies wholly above the positive limit or wholly below
+its negative, and it avoids allocating interval
 arrays. We repeated the same 144-query PG2 decision trace for each of the
 two seeds, with seven interleaved timing passes per method. The native and
 scanning routes had identical reference selections, changed indices and

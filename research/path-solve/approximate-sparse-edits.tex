@@ -1,7 +1,8 @@
 \documentclass[10pt,a4paper]{article}
 \newcommand{\PaperTitle}{Optimal Approximate Realizations under Sparse Edits}
 \newcommand{\PaperShortTitle}{Approximate Realizations under Sparse Edits}
-\newcommand{\PaperDate}{November 30, 2026}
+\newcommand{\PaperDate}{Revised December 5, 2026}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../paper-style.tex}
 \geometry{top=20mm,bottom=18mm}
 \setlength{\parskip}{3pt plus .5pt}
@@ -151,7 +152,9 @@ On the same star with \(m\) branches, any regular symmetric collocated pencil of
 The statement permits constant feedthrough and edit matrices of arbitrary rank.
 \end{theorem}
 \begin{proof}
-The source limit on \(s\) edited branches, each taken to infinite strength, is \(1/(s+1)\), since it projects the port onto the common kernel of \(s\) differences \(e_0-e_i\). In a regular symmetric candidate every \(A_i\) is positive semidefinite. A negative eigenvalue would make a positive singleton strength singular. Therefore on a support \(S\) at equal strengths tending to infinity, the candidate tends to \(\gamma+\|P_{\bigcap_{i\in S}\ker A_i}c\|^2\). This limit follows from diagonalizing the positive semidefinite sum. Every strict decrease in the cumulative intersection of kernels costs at least one dimension, so there exists \(T\subseteq S\) with \(|T|\le d\) and the same intersection. Choose \(|S|=k\). The two candidate limits coincide, so the error intervals must overlap. This gives
+On a support of \(s\) edited branches, the source response tends to \(1/(s+1)\) whenever every active strength tends to infinity. The update vanishes on the common kernel of the \(s\) differences \(e_0-e_i\). On its orthogonal complement it dominates the sum at the smallest active strength, whose least eigenvalue there tends to infinity. The component of the port in the common kernel has squared norm \(1/(s+1)\). For empty support the source is the constant \(1\).
+
+Fix \(S\) with \(|S|=k\). On this support the regular candidate is \(q(z)/p(z)\), where \(p\) is the determinant of its affine pencil and \(q\) is obtained by adding the feedthrough times \(p\) to the port-adjugate-port form. Both polynomials have total degree at most \(d\). For order zero take \(p=1\) and \(q\) the constant feedthrough. Index the variables of \(S\) by \(j=0,\dots,k-1\) and set \(z_j=t^{(d+2)^j}\). Different monomials of degree at most \(d\) give different powers of \(t\) by uniqueness of base-\((d+2)\) digits. The error bound and the positive source limit keep \(q/p\) bounded and bounded away from zero as \(t\to\infty\). Thus \(p,q\) have the same leading power and the same leading monomial. Its support \(T\) has size at most \(d\). Setting the other variables to zero preserves both leading terms and therefore the candidate limit on the restricted curve. The source limits for \(S\) and \(T\) are \(1/(k+1)\) and \(1/(|T|+1)\). The relative error intervals must overlap, so
 \((1-\varepsilon)/(|T|+1)\le(1+\varepsilon)/(k+1)\), which implies the bound.
 \end{proof}
 

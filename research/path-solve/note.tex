@@ -6,7 +6,7 @@
 \definecolor{teal}{HTML}{176B76}
 \definecolor{rust}{HTML}{B35324}
 \usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
-\hypersetup{pdftitle={Selected Laplacian Solves on Long Graph Paths}}
+\hypersetup{pdftitle={Selected Laplacian Solves on Long Graph Paths},pdfauthor={Chia Chuan Hsu}}
 \newcommand{\topic}[1]{\smallskip\par{\large\sffamily\bfseries\color{ink}#1}\par\smallskip}
 \newcommand{\cost}{T_{\mathrm R}}
 \setlength{\emergencystretch}{2em}
@@ -14,9 +14,11 @@
 
 \begin{document}
 
-{\sffamily\color{teal}\textbf{Research note}\hfill 29 November 2026}
+{\sffamily\color{teal}\textbf{Research note}\hfill Revised 5 December 2026}
 \par\vspace{0.65em}
 {\huge\sffamily\bfseries\color{ink} Selected Laplacian Solves\\[0.08em] on Long Graph Paths\par}
+\smallskip
+Chia Chuan Hsu\par
 \par\vspace{0.8em}
 
 Each query to a fixed network can inject at a few vertices and request readings at a few others. We eliminate degree-two paths once and recover the selected interior responses without traversing the paths again. The query cost depends on the retained system and the number of vertices named by the query. On three original road graphs up to 2.22 million vertices, the path solver was 1.05--1.18 times as fast as CHOLMOD's selected solve for uniformly distributed queries over two runs. On the 11.55-million-vertex Germany graph, the two solvers performed comparably. On sampled corridors, sweeps gave 2.4--2.6 times faster recovery than direct source--target pairs. CHOLMOD selected was faster end to end for the corridor queries.
@@ -191,7 +193,21 @@ The data are public topologies from the Minnesota road network \cite{mn}, the We
 
 The verification script checked 23 graphs against directly computed dense Schur complements. It compared all three recovery modes and both native libraries with full sparse LU. Across 392 queries the cases included parallel paths between retained vertices, coincident path endpoints, repeated source and target indices, a component grounded at one vertex, and disconnected graphs. A 6,001-vertex chain exercised jumps after the unscaled prefix products had underflowed. The maximum absolute difference for that chain was \(5.55\times10^{-17}\).
 
+The \href{https://github.com/easyvibecoding/math/tree/7cc82ab59250c147e1c802b18609c23bbf18bce2/research/path-solve}{pinned archive}
+contains both original timing runs in \texttt{benchmark-results.json}
+and \texttt{benchmark-repeat.json}. The stronger native comparison has
+seeds 5719 and 8713 in \texttt{review-results.json} and
+\texttt{review-repeat.json}, respectively. The pinned README gives
+the download, library build, and timing commands. From the solver
+directory, \texttt{python -B verify.py} runs the reference comparisons
+without downloads. Pass \texttt{--library} with the built native
+library to include its backends.
+
 The benchmark targets repeated queries with sparse inputs and outputs on graphs with many degree-two vertices. Start-up can dominate short runs. For small selected queries, the ordering and the distribution of query vertices can determine how many columns the triangular solve visits.
+
+\paragraph{AI assistance.}
+OpenAI Codex (GPT-6) assisted with the scope review and with documenting
+the reproduction procedure for this revision.
 
 \begin{thebibliography}{99}
 \small

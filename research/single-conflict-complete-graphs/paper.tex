@@ -9,7 +9,7 @@
 \newcommand{\scname}{\chi_{\nleftrightarrow}}
 \title{Single-Conflict Colouring and Adaptable Choosability of \(K_6\), \(K_7\), and \(K_8\)}
 \author{Chia Chuan Hsu}
-\date{3 December 2026}
+\date{Revised 5 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -172,6 +172,10 @@ LRAT refutations. The correspondence between the formulas and the
 mixed lists is the argument above. The eight-vertex array is checked
 by a standalone Lean enumeration and a separate Python replay. The Lean
 check also establishes the global-colour interpretation of the table.
+The \href{https://github.com/easyvibecoding/math/tree/7cc82ab59250c147e1c802b18609c23bbf18bce2/research/single-conflict-complete-graphs}{fixed certificate directory}
+contains the formula generator, both refutations, and the finite
+checkers. From that directory, run \texttt{bash check.sh} with Lean
+4.19 on the path to rebuild the clauses and replay both proofs.
 
 \paragraph{Relation to real Kochen--Specker sets.}
 Two disjoint orthogonal bases in real three-space can have at most one

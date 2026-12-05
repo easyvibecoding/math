@@ -44,7 +44,8 @@ service **easyvibecoding.math.zenodo.sandbox**. Sandbox DOIs are for testing.
    that read with an existing **gh** login for **github.com**.
 2. In a local **.zenodo/** folder, create a manifest whose author, date,
    version, abstract, and copyright match the approved paper. The files map
-   each Zenodo filename to a path in one research directory. Replace the
+   each Zenodo filename to a path in one research topic, including an
+   official supplement in a subdirectory of that topic. Replace the
    placeholders below before use.
 
    ~~~json
@@ -76,7 +77,11 @@ service **easyvibecoding.math.zenodo.sandbox**. Sandbox DOIs are for testing.
    Reuse the approved rights of the series. For the earlier custom rights
    label, set **copyright** to JSON null and **rights** to
    **[{"title":{"en":"All rights reserved where applicable"}}]**. The tool
-   checks this against the earlier version. It uses [the
+   checks this against the earlier version. If the earlier record also
+   has a copyright field or the existing English copyright notice inside
+   the custom rights label, keep those exact values. An earlier record
+   without a version label can still be used as a version parent.
+   It uses [the
    InvenioRDM API](https://inveniordm.docs.cern.ch/reference/rest_api_drafts_records/)
    and checks the actual rights and copyright returned by Zenodo. The
    legacy deposit API can apply a default license, so use the RDM record

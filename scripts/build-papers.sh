@@ -90,6 +90,9 @@ compile_paper "$repo/research/planar-orthogonal-elimination" paper.tex planar-or
 compile_paper "$repo/research/degree-four-psd" paper.tex degree-four-psd
 compile_paper "$repo/research/degree-four-orthogonal-singularities" paper.tex degree-four-orthogonal-singularities
 compile_paper "$repo/research/six-track-followups-2026-12-03/craig" note.tex craig-coupling-tube
+compile_paper "$repo/research/ks-and-segment-continuation-2026-12-03/ks30" eleven-bases.tex eleven-bases
+compile_paper "$repo/research/six-track-followups-2026-12-03/gram" note.tex cycle-gram-approximation
+compile_paper "$repo/research/six-track-followups-2026-12-03/qutrit" note.tex qutrit-context-minimum
 
 compile_paper "$repo/research/verification-representations" report.tex verification-representations
 compile_paper "$repo/research/verification-representations/neural/coupled-attention" paper.tex coupled-attention

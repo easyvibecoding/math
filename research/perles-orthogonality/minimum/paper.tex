@@ -10,7 +10,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{The Minimum Order of a\\ Nonrational Orthogonality Graph}
 \author{Chia Chuan Hsu}
-\date{3 December 2026}
+\date{Revised 5 December 2026}
 \begin{document}
 \maketitle
 
@@ -201,6 +201,22 @@ bound in both conventions.
 The finite audit uses nauty for the graph census and its isomorphism
 labels, the published library for real exclusions, and integer
 arithmetic for all positive witnesses and injections.
+The \href{https://github.com/easyvibecoding/math/tree/7cc82ab59250c147e1c802b18609c23bbf18bce2/research/perles-orthogonality/minimum}{fixed checker directory}
+contains the complete certificate, checked results, and an independent
+insertion census. Use nauty 2.8.8 and the
+\href{https://raw.githubusercontent.com/BrianLi009/KS24/88c9702/data/obstructions/libstarstar.txt}{catalogue at KS24 revision \texttt{88c9702}}.
+The checker requires this catalogue SHA-256:
+\begin{center}
+\small\ttfamily
+78057cb44c36f84f30846f3f4df9741c325e0f21e575fcee4fd0b469973bb3f4
+\end{center}
+From the fixed directory, supply the paths to the tools and catalogue:
+\begin{verbatim}
+python3 -B check.py --geng "$geng" --catalogue "$catalogue" |
+  diff -u checked.json -
+python3 -B extension_census.py "$labelg" |
+  diff -u extension-census.json -
+\end{verbatim}
 Lean verifies the exceptional dot-product identity and the separate
 upper-bound construction. The census and attachment replay use
 Python and nauty. The reduction and geometric lift are given above.

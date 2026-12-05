@@ -1,7 +1,8 @@
 \documentclass[11pt]{article}
 \newcommand{\PaperTitle}{Certified Split Points for Exact Edit Distance Between Revisions}
 \newcommand{\PaperShortTitle}{Certified edit-distance split points}
-\newcommand{\PaperDate}{December 2, 2026}
+\newcommand{\PaperDate}{Revised December 5, 2026}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../paper-style.tex}
 \begin{document}
 \paperheading
@@ -11,8 +12,10 @@ We certify which runs can separate an exact Levenshtein calculation into
 independent problems. The certificate checks the uniqueness of disjoint
 eight-byte blocks inside a displacement band. Across 221 CPython and
 SQLite revision pairs, all distances agree with four reference
-configurations. For six per-file batches, the recorded speedup over the
-fastest reference ranges from \(1.66\) to \(4.37\).
+configurations. With validated change records already available, the
+recorded speedup over the fastest reference is \(1.66\) to \(4.37\) across
+six per-file batches. Producing and validating the records for the operation
+takes longer than the full reference calculation in each batch.
 \end{papersummary}
 
 \section{Certified cuts}
@@ -98,9 +101,10 @@ with Git costs an additional 564--738 ms per file. The standalone
 reference test uses dynamic programming on 501 small cases, including
 250 with a nontrivial certificate. Lean checks the displacement bound
 and the cut argument given the disjoint disruption, byte uniqueness,
-and equal-run cost premises. The mathematical proof above supplies
-these premises for the edit model. The C++ backend is checked by the
-reference comparisons. Exact seed-based alignment provides a related
+and equal-run cost premises. The written proof derives disruption and
+equal-run invariance from the edit model. Disjointness and byte uniqueness
+are tested on the supplied run. The reference comparisons test the C++ backend.
+Exact seed-based alignment provides a related
 use of shared matches in sequence alignment.
 \href{https://doi.org/10.1093/bioinformatics/btae032}{A*PA}
 \par\artifact{certified-edit-distance}

@@ -1,7 +1,8 @@
 \documentclass[11pt]{article}
 \newcommand{\PaperTitle}{Quantitative Dobrushin Bounds for the Craig Free Interpolation}
 \newcommand{\PaperShortTitle}{Dobrushin Bounds for the Craig Interpolation}
-\newcommand{\PaperDate}{December 2, 2026}
+\newcommand{\PaperDate}{Revised December 5, 2026}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../../paper-style.tex}
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \begin{document}
@@ -25,6 +26,10 @@ Let \(H_s,\ 0\le s\le1\), be the translation-invariant operator of
 Craig's (179), with identity gauge links. The certified interval in the
 companion free-gap note gives
 \(\sigma(H_s)\cap(-g,g)=\varnothing\) with \(g=563/1250=0.4504\).
+The \href{https://github.com/easyvibecoding/math/blob/7cc82ab59250c147e1c802b18609c23bbf18bce2/research/verification-representations/craig/free_gap.md}{fixed gap certificate}
+gives the interval and interpolation proof. From its directory run
+\texttt{python3 -B replay\_lower.py} to check the interval boxes
+and the margins for this value of \(g\).
 We work either with \(r=324\) complex modes at each parent site
 (81 children times 4 spin components), or with \(r=4860\) after restoring
 all 15 identical color copies. We allow the local interaction to mix colors.
@@ -230,8 +235,12 @@ left hand side of BST Hypothesis 4.6(ii) is bounded by
 For integer \(p\ge0\),
 \(\sum_{R\ge0}(2R+1)^p e^{-c\sqrt R}
 \le2^{p+1}(2p+1)!(1+1/c)^{2p+2}\).
-Group radii by \(\lfloor\sqrt R\rfloor\), use
-\(e^{-c}\le(1+c)^{-1}\), and sum the binomial generating function.
+For \(j=\lfloor\sqrt R\rfloor\) there are \(2j+1\le2(j+1)\)
+radii and \(2R+1\le2(j+1)^2\). Thus each group contributes at
+most \(2^{p+1}(j+1)^{2p+1}e^{-cj}\).
+Bound \((j+1)^{2p+1}\) by
+\((2p+1)!\binom{j+2p+1}{2p+1}\), use \(e^{-c}\le(1+c)^{-1}\),
+and sum the binomial generating function.
 The sum for \(p=12\) is below \(2^{513}\) and \(2^{565}\), respectively.
 The corrections are bounded by \(2^{623}\sqrt u\) and \(2^{683}\sqrt u\).
 The stated smallness conditions imply the required

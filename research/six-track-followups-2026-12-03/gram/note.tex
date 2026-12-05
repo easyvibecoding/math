@@ -5,7 +5,7 @@
 \newtheorem{theorem}{Theorem}
 \title{Certified Additive Approximation\\for Rank-Two Gram Cycles}
 \author{Chia Chuan Hsu}
-\date{3 December 2026 \quad\textit{Working note}}
+\date{Revised 5 December 2026 \quad\textit{Working note}}
 \begin{document}
 \maketitle
 
@@ -154,8 +154,10 @@ specified entries and treats the diagonal constraint exactly.
 
 The finite test compares 500 threshold decisions with an independent
 dense transition oracle and rejects four invalid certificates.
-The certificate exposes the rejected mesh threshold and a planar
-witness so one can independently replay the lower and upper bounds.
+The certificate exposes a planar witness for the upper bound. The lower
+bound is either the trivial zero bound or a positive bound certified by
+replaying an infeasible mesh threshold with the mesh error subtracted.
+When the mesh optimum is zero, no rejected threshold is needed.
 The Lean lemmas check unit length, the squared chord bound, and the
 Gram entry perturbation bound. The angular formula, binary-search
 invariant, and bit-time bound are proved above.

@@ -1,7 +1,8 @@
 \documentclass[11pt]{article}
 \newcommand{\PaperTitle}{Uniform Exponential Clustering for Onsite Quartic Craig Interpolations}
 \newcommand{\PaperShortTitle}{Onsite Quartic Craig Interpolations}
-\newcommand{\PaperDate}{December 2, 2026}
+\newcommand{\PaperDate}{Revised December 5, 2026}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../../../paper-style.tex}
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \begin{document}
@@ -33,6 +34,10 @@ interval certificate proves
 \]
 uniformly, including at the discrete torus momenta. The same estimate
 holds for \(H_s\otimes I_{15}\).
+The \href{https://github.com/easyvibecoding/math/blob/7cc82ab59250c147e1c802b18609c23bbf18bce2/research/verification-representations/craig/free_gap.md}{fixed free-gap certificate}
+contains the interval proof, the exact sine enclosure, and the
+interpolation margins at \(g=0.4504\). From its directory run
+\texttt{python3 -B replay\_lower.py} with a C++20 compiler.
 Pair the two oriented hops on each axis by their orthogonal input and
 output spin projectors. For any real 1-Lipschitz site function \(f\),
 the conjugate \(H_s^{(\kappa)}=e^{\kappa f}H_s e^{-\kappa f}\)

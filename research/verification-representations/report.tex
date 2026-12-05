@@ -1,7 +1,8 @@
 \documentclass[11pt]{article}
 \newcommand{\PaperTitle}{Verifying through Smaller Representations}
 \newcommand{\PaperShortTitle}{Verifying through Smaller Representations}
-\newcommand{\PaperDate}{December 2, 2026}
+\newcommand{\PaperDate}{Revised December 5, 2026}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../paper-style.tex}
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \newcommand{\R}{\mathbb R}
@@ -218,7 +219,8 @@ Fourier eigenvalue at \((a,b)\) is
 \(\mu+4g_x\sin^2(\pi a/m)+4g_y\sin^2(\pi b/m)\).
 Every column of \(G=A_0^{-1}\) is a translation of the origin column.
 Edge defects give \(A=A_0+BDB^\top\) for incidence columns \(B\) and
-signed diagonal changes \(D\). Without inverting \(D\),
+signed diagonal changes \(D\). For an invertible revised matrix \(A\),
+the low-rank solve can be written without inverting \(D\):
 \[
 (I+DB^\top GB)y=DB^\top Gb,\qquad x=G(b-By).
 \]
@@ -235,9 +237,12 @@ and \(\eta=\hat y-DB^\top\hat x\). Then
 \[
 \norm{b-A\hat x}_\infty\le \rho\norm{w}_1+\norm{B\eta}_\infty .
 \]
-The first term follows by translation. To bound voltage error, sign
-the error at a vertex of largest absolute error. At that vertex every
-nonnegative edge weight contributes a nonnegative term. Therefore
+The first term follows by translation. For the following voltage-error
+certificate, additionally require every revised edge weight to be
+nonnegative. It suffices to check this at the modified edges when the
+reference weights are nonnegative. Sign the error at a vertex of largest
+absolute error. At that vertex every revised edge term is nonnegative.
+The grounding term bounds the signed residual from below. Thus
 \(\norm{x-\hat x}_\infty\le\norm{b-A\hat x}_\infty/\mu\).
 Only the sparse corrected source, defect endpoints, and selected outputs
 are inspected after the reusable check. Output rounding is added separately.

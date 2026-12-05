@@ -1,6 +1,7 @@
 \documentclass[10pt,a4paper]{article}
 \newcommand{\PaperTitle}{One-Query Maximum-Matching Counting in Biconnected High-Girth Graphs}
 \newcommand{\PaperShortTitle}{Biconnected High-Girth Counting}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../paper-style.tex}
 \newtheorem{lemma}[theorem]{Lemma}
 \DeclareMathOperator{\poly}{poly}
@@ -65,7 +66,7 @@ Suppose every vertex inside an edge replacement or bypass lies on a path between
 \end{lemma}
 
 \begin{proof}
-Choose one spine path in each edge replacement. Consider the graph on the spines and original vertices with each bypass represented by a single link between its outer attachment vertices. Along each old edge the intervals covered by its two ribbon links overlap through the middle. At either end the earlier \(b\) lies strictly before \(a_R\).
+Choose in each edge replacement a spine path through both stems and all designated attachment ports on them. Consider the graph on the spines and original vertices with each bypass represented by a single link between its outer attachment vertices. Along each old edge the intervals covered by its two ribbon links overlap through the middle. At either end the earlier \(b\) lies strictly before \(a_R\).
 
 If a deleted vertex is internal to a spine, there are two surviving sides of the cut. In a neighborhood of an old vertex \(v\), when the deletion is strictly before \(a_R\), the corner at \(a_R\) gives a route to \(v\) via an adjacent stem, or directly to \(v\) at a leaf. Otherwise one of the overlapping ribbon links spans the deletion and connects the cut sides. If an old vertex is deleted, the cyclic corner links join all its surviving incident branches. A leaf deletion leaves its neighboring spine connected. These replacements join all components of the surviving spine graph, since the original source is connected.
 
@@ -95,7 +96,9 @@ Bypass & \(1+P^2\) & \(R(1+P)\) & \(R^2\) & \(d',d',d'\)\\
 Here \(2d\) and \(2d'\) are the respective numbers of interior split vertices.
 \end{center}
 
-For the bypass with no attachment, the non-diagonal choice is either empty or one cycle using both full arms. With one right copy absent, the path stays on its first arm or completes that arm and continues partway through the other. With both absent, both paths stay on their own arms, giving the product \(R^2\). In all cases the remaining right vertices can be saturated. Each split vertex is on a two-terminal path. For the bypass, the two arms give paths in opposite directions between the same right copies. Directed indegrees and outdegrees are at most two, and incoming and outgoing arcs can be grouped consecutively in the embedding because the total degree is at most three. The split graph is planar and the ports are on the outer face. No new leaf survives, and the stems supply the required degree-two ports.
+For the bypass with no attachment, the non-diagonal choice is either empty or one cycle using both full arms. With one right copy absent, the path stays on its first arm or completes that arm and continues partway through the other. With both absent, both paths stay on their own arms, giving the product \(R^2\). In all cases the remaining right vertices can be saturated. Each split vertex is on a two-terminal path. For the bypass, the two arms give paths in opposite directions between the same right copies.
+
+Draw the diamonds in successive strips, with each junction on the common boundary of neighboring strips. At a joined junction, both incoming arcs approach from the preceding strip and both outgoing arcs leave through the next strip. Subdividing arcs preserves this local order. For a bypass draw the two oppositely oriented arms in disjoint strips between the terminals, with their interiors disjoint and their terminals on the outer face. At each vertex the incoming and outgoing arcs then occur in consecutive groups. Put \(R_u\) in the incoming group and \(L_u\) in the outgoing group and join them in a small disk. This gives a planar embedding of the split graph and retains outer-face access to the ports. Each split degree is at most three because each directed indegree and outdegree is at most two. The stems supply the required degree-two ports.
 
 For the signal part of a matching, the wires with two attachments project to a matching of \(G\). The score bound in the table shows that a maximum matching has \(\nu(G)\) such wires and attains all local scores. Each bypass then adds \(d'\) edges at optimum, regardless of its allowable attachment state. Modulo \(R\), all matchings using any bypass attachment or any single signal attachment contribute zero. The surviving contributions are the \(X(G)\) clean projections with common weight
 \[

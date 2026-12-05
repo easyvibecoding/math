@@ -1,7 +1,8 @@
 \documentclass[10pt,a4paper]{article}
 \newcommand{\PaperTitle}{\texorpdfstring{Joint Weight Edits with Shared Parameters\\Exact Recovery and Nonlinear Error}{Joint Weight Edits with Shared Parameters: Exact Recovery and Nonlinear Error}}
 \newcommand{\PaperShortTitle}{Joint Weight Edits with Shared Parameters}
-\newcommand{\PaperDate}{November 30, 2026}
+\newcommand{\PaperDate}{Revised December 5, 2026}
+\newcommand{\PaperAIUse}{AI assistance. GPT-6.2 Sol helped with the original research and manuscript.}
 \input{../paper-style.tex}
 \geometry{top=19mm,bottom=17mm}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
@@ -145,7 +146,7 @@ We use the published checkpoints and localization artifacts for the quote-comple
 
 For five weights the predictor uses the baseline, five singles, and ten pairs for each prompt. The 16 remaining supports, of sizes three to five, are evaluated separately through actual weight edits. We compare their measured logit shifts with the singleton sum and with \(Q_2\). We verify the cut against original-model baseline margins. The probe includes the remaining real network, including the bracket model's hard activation sparsity. At that cut, agreement with the one-key polynomial is itself an empirical quantity. A cross-layer quote run at \(f=1\) replaces two value edits with the two strongest weights joining the marked post-MLP and residual channels in layer 0. This run evaluates the original full network for each support.
 
-Per checkpoint and fraction, 48 generated prompts calibrate a uniform split-conformal band. The single-cut runs also use a band scaled by \(L_2+L_3\) computed from low-order residuals. For each prompt the score is the maximum absolute prediction error over all 16 withheld supports, divided by its predicted scale for the scaled band. Taking the 45th smallest of the 48 scores yields at least \(45/49\) marginal coverage for all 16 queries on a new exchangeable prompt. We use distinct seeds for calibration and 64 generated holdout prompts. The 32 examples from the published visualization are a separate distribution-shift check. The rank guarantee concerns the generated prompt distribution. \cite{conformal}
+Per checkpoint and fraction, 48 generated prompts calibrate a uniform split-conformal band. The single-cut runs also use a band scaled by \(L_2+L_3\) computed from low-order residuals. For the scaled band, the absolute residual \(\lvert F_S-\widehat F_S\rvert\) for each withheld support \(S\) is divided by its own positive scale \(\max(10^{-8},L_2+L_3)\). The prompt score is the maximum of the 16 resulting ratios. The same scale floor is used at prediction time. The uniform score takes the maximum absolute error directly. Taking the 45th smallest of the 48 scores yields at least \(45/49\) marginal coverage for all 16 queries on a new exchangeable prompt. We use distinct seeds for calibration and 64 generated holdout prompts. The 32 examples from the published visualization are a separate distribution-shift check. The rank guarantee concerns the generated prompt distribution. \cite{conformal}
 
 \input{shared-results.tex}
 
