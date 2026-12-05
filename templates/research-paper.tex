@@ -1,0 +1,43 @@
+% Copy this starting point into the topic directory and replace the example.
+% Draft the statement and proof first, then write the abstract from them.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\title{Manuscript Example: A Sharp Quadratic Bound}
+\author{Author Name}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For two real numbers with sum one, the sum of their squares is at
+least \(1/2\). Equality holds exactly when both numbers are \(1/2\).
+\end{abstract}
+
+\section{Main result}
+
+\autoref{thm:main} gives the exact lower bound under a fixed-sum
+constraint. The proof is in \autoref{sec:proof}.
+
+\begin{theorem}\label{thm:main}
+Let \(x,y\in\mathbb R\) satisfy \(x+y=1\). Then
+\(x^2+y^2\geq 1/2\), with equality if and only if \(x=y=1/2\).
+\end{theorem}
+
+\section{Proof and scope}\label{sec:proof}
+
+\begin{proof}[Proof of \autoref{thm:main}]
+The identity \(2(x^2+y^2)=(x+y)^2+(x-y)^2\) gives
+\(2(x^2+y^2)=1+(x-y)^2\geq 1\).
+Equality holds exactly when \(x=y\), which together with \(x+y=1\)
+gives the claimed pair.
+\end{proof}
+
+The normalization matters. For \(x=y=0\), the sum of squares is zero.
+
+% Add the actual formal declarations, cited results, or replay directions
+% here if the proof uses them. Disclose the actual AI contribution, if any.
+\end{document}

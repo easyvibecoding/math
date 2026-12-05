@@ -1,6 +1,6 @@
 # Math
 
-[English](README.md) · 繁體中文 · [Zenodo DOI 清單](research/zenodo-dois.md)
+[English](README.md) · 繁體中文 · [Zenodo DOI 清單](research/zenodo-dois.md) · [論文起稿流程](AGENTS.md#起稿與早期核對)
 
 [![Research checks](https://github.com/easyvibecoding/math/actions/workflows/research.yml/badge.svg)](https://github.com/easyvibecoding/math/actions/workflows/research.yml)
 

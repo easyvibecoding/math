@@ -36,10 +36,12 @@ service **easyvibecoding.math.zenodo.sandbox**. Sandbox DOIs are for testing.
 
 ## Release one reviewed paper
 
-1. From the exact candidate PDF, obtain an independent PDF-only review as
-   described in [AGENTS.md](../AGENTS.md#公開前的-pdf-獨立審閱). Save its verdict,
-   page-specific notes, and the SHA-256 of each file. Follow the existing
-   technical checks and verify the resulting commit is on public **main**.
+1. Use the [drafting checks](../AGENTS.md#起稿與早期核對) when preparing the
+   central claim, proof, and evidence. From the exact candidate PDF, obtain
+   an [independent PDF-only review](../AGENTS.md#公開前的-pdf-獨立審閱).
+   Save its verdict, page-specific notes, and the SHA-256 of each file.
+   Follow the technical checks and verify the resulting commit is on
+   public **main**.
    If GitHub rate-limits the public ancestry check, the tool can repeat
    that read with an existing **gh** login for **github.com**.
 2. In a local **.zenodo/** folder, create a manifest whose author, date,

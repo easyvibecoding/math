@@ -150,6 +150,8 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends \
             texlive-xetex texlive-pictures texlive-fonts-recommended fonts-noto-cjk lmodern pandoc
+      - name: Check the single-manuscript drafting workflow
+        run: bash scripts/test-build-papers.sh
       - name: Compile and check manuscripts
         run: bash scripts/build-papers.sh "$RUNNER_TEMP/papers"
       - uses: actions/upload-artifact@v4

@@ -1,34 +1,68 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -ne 1 ]]; then
-  echo "Usage: bash scripts/build-papers.sh OUTPUT_DIRECTORY" >&2
+if [[ $# -lt 1 || $# -gt 2 ]]; then
+  echo "Usage: bash scripts/build-papers.sh OUTPUT_DIRECTORY [MANUSCRIPT.tex|MANUSCRIPT.md]" >&2
   exit 2
 fi
 
-repo=$(cd "$(dirname "$0")/.." && pwd)
+repo=$(cd "$(dirname "$0")/.." && pwd -P)
+selected_source=
+if [[ $# -eq 2 ]]; then
+  if [[ ! -f "$2" ]]; then
+    echo "Manuscript file not found: $2" >&2
+    exit 2
+  fi
+  selected_directory=$(cd "$(dirname "$2")" && pwd -P)
+  selected_filename=$(basename "$2")
+  selected_source="$selected_directory/$selected_filename"
+fi
+
 mkdir -p "$1"
 output=$(cd "$1" && pwd)
 work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
 
-compile_paper() {
+compile_tex() {
   local directory=$1 source=$2 topic=$3
-  echo "Compiling $topic"
   for _ in 1 2; do
     if ! (
       cd "$directory"
       xelatex -no-shell-escape -halt-on-error -file-line-error \
-        -interaction=nonstopmode -output-directory="$work" -jobname="$topic" "$source"
+        -interaction=nonstopmode -output-directory="$work" -jobname="$topic" "./$source"
     ) > "$work/$topic-console.log" 2>&1; then
       tail -n 50 "$work/$topic-console.log" >&2
       exit 1
     fi
   done
-  if grep -E 'Missing character:|undefined references|Overfull \\hbox' "$work/$topic.log"; then
+  if grep -E 'Missing character:|undefined (references|citations)|multiply-defined labels|Overfull \\hbox' "$work/$topic.log"; then
     exit 1
   fi
+}
+
+compile_markdown() {
+  local directory=$1 source=$2 topic=$3
+  (
+    cd "$directory"
+    pandoc -f markdown+tex_math_single_backslash -V geometry:margin=1in \
+      "./$source" -o "$work/$topic.pdf"
+  )
+}
+
+compiled_topic=
+compile_paper() {
+  local directory=$1 source=$2 topic=$3
+  if [[ -n "$selected_source" && "$selected_source" != "$directory/$source" ]]; then
+    return
+  fi
+  echo "Compiling $topic"
+  case "$source" in
+    *.tex) compile_tex "$directory" "$source" "$topic" ;;
+    *.md) compile_markdown "$directory" "$source" "$topic" ;;
+    *) echo "Expected a .tex or .md manuscript: $directory/$source" >&2; exit 2 ;;
+  esac
   cp "$work/$topic.pdf" "$output/$topic.pdf"
+  compiled_topic=$topic
 }
 
 for topic in revision-search road-routing window-joins; do
@@ -106,8 +140,14 @@ compile_paper "$repo/research/verification-representations/dobrushin/geometry" p
 
 for source in CYCLE-FLEX CYCLE-SIGN QUADRILATERAL-PORTS; do
   name=$(printf '%s' "$source" | tr '[:upper:]' '[:lower:]')
-  pandoc -f markdown+tex_math_single_backslash -V geometry:margin=1in \
-    "$repo/research/cg-open15/$source.md" -o "$output/cg-open15-$name.pdf"
+  compile_paper "$repo/research/cg-open15" "$source.md" "cg-open15-$name"
 done
 
-echo "PDFs written to $output"
+if [[ -n "$selected_source" ]]; then
+  if [[ -z "$compiled_topic" ]]; then
+    compile_paper "$selected_directory" "$selected_filename" "${selected_filename%.*}"
+  fi
+  echo "PDF written to $output/$compiled_topic.pdf"
+else
+  echo "PDFs written to $output"
+fi
