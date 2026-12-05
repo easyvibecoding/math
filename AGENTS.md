@@ -37,6 +37,6 @@
    - 一般稿件用 [Zenodo API 發布流程](research/zenodo-publishing.md) 上傳、發布與公開讀回。先查相同標題、版號、最新公開版和既有草稿。權杖放在 macOS 鑰匙圈或由秘密管理工具注入環境；Zenodo 的 GitHub 自動封存會抓整份原始碼，論文走單篇 PDF 上傳。更新忽略規則後用 `git check-ignore` 和 `git ls-files` 分別核對實際生效規則與已追蹤檔；提交前檢查 stage。
    - 公開前核對標題、作者、版號、授權、GitHub 固定連結和檔案清單。公開後打開版本 DOI，逐一核對公開紀錄的所有 PDF 與固定提交的檔案校驗碼，再更新英、繁中 README 和 `research/zenodo-dois.md`。
    - 既有論文紀錄需要整理附件時，沿同一筆紀錄刊登 PDF-only 新版，沿用該版的 PDF 內容與授權，記下新舊版本 DOI。提交前先查最新公開版和既有草稿。同一份 PDF 清單已符合時直接沿用該版 DOI。 [Zenodo 版本管理](https://help.zenodo.org/docs/deposit/manage-versions/)
-3. **Hexagon 投稿包。** 從固定提交整理能獨立編譯的 TeX 原始碼 ZIP，包含所需參考書目、圖表和共用樣式，供 Hexagon 投稿使用。在乾淨目錄重編，核對字型、相對路徑、引用與 PDF。投稿備註附 Zenodo PDF 版本 DOI 與 GitHub 固定連結，讀者由 GitHub 查得 Lean 定理、程式與重現資料。每次送件核對 [Hexagon 官方規則](https://hexagonmath.org/about) 的文件與帳號限額。
+3. **Hexagon 投稿包。** 從固定提交整理能獨立編譯的 TeX 原始碼 ZIP，包含所需參考書目、圖表和共用樣式，供 Hexagon 投稿使用。在乾淨目錄重編，核對字型、相對路徑、引用與 PDF。投稿備註附 Zenodo PDF 版本 DOI 與 GitHub 固定連結，讀者由 GitHub 查得 Lean 定理、程式與重現資料。每次送件核對 [Hexagon 官方規則](https://hexagonmath.org/about) 的文件與帳號限額。API 草稿可用 [Hexagon API 上傳流程](research/hexagon-publishing.md) 暫存原始檔並讀回上傳狀態。
 4. **送件與授權。** Agent 準備投稿包、書目和表單，使用投稿者本人的 ORCID 帳號或 Hexagon 已授權的代投管道。核對表單可選的公開散布授權是否符合本專案既有的保留權利偏好。在實際送件前，請投稿者一次確認人類理解程度、公開散布授權及 Hexagon 的永久、不可撤回的非專屬存檔與散布授權，取得當次提交所需的確認後送件。
 5. **回執、查重與修訂。** 送件前及重試前，按標題、版本與 GitHub 提交查既有草稿與公開紀錄。同版沿用原草稿或紀錄，修訂使用各平台的新版功能並記錄修訂內容。送件後保存回執及審核狀態。讀回 Hexagon 公開頁、版本識別碼和書目後，將其按公開預印本登錄於英、繁中 README 與 DOI 索引。索引與 README 的更新推至 `main` 並讀回公開連結。回報時附 GitHub 提交、Zenodo DOI、Hexagon 回執或已公開的版本連結。

@@ -20,3 +20,6 @@ __pycache__/
 .zenodo/
 .zenodo-token
 zenodo-token.txt
+.hexagon/
+.hexagon-token
+hexagon-token.txt
