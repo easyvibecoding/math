@@ -21,6 +21,13 @@ import NeuralInterventions
 import SharedInterventions
 import SilentQueries
 import OrthogonalEmbeddability
+import CycleClosure
+import FourCut
+import FiveCut
+import CubicLabels
+import QuadrilateralPorts
+import CycleSign
+import CycleFlex
 import OrthogonalGuards
 import ProjectiveArithmetic
 import ProjectiveChart
@@ -89,6 +96,7 @@ elab "#audit_research" : command => do
     `NeuralInterventions,
     `SharedInterventions, `SilentQueries,
     `OrthogonalEmbeddability,
+    `CycleClosure, `FourCut, `FiveCut, `CubicLabels, `QuadrilateralPorts, `CycleSign, `CycleFlex,
     `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,
     `SparseEditHardness, `HardnessFeasibility, `PhysicalAffine, `PositiveStar,
     `MatroidOrthogonality, `OrthogonalConventions, `DawarShahCounterexamples,

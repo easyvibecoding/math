@@ -53,6 +53,18 @@ jobs:
         run: |
           python3 -B research/orthogonal-realization-spaces/verify_quadratic_field.py | diff -u research/orthogonal-realization-spaces/quadratic-field-graph.json -
 
+      - name: Replay the CG-Open15 certificates
+        shell: bash
+        run: |
+          topic=research/cg-open15
+          python3 -B "$topic/verify_open15.py" | diff -u "$topic/results.json" -
+          for name in four_cut five_cut six_cut cubic_labels quadrilateral_ports cycle_sign cycle_flex; do
+            record=${name//_/-}-results.json
+            if [[ $name == cubic_labels ]]; then record=cubic-label-results.json; fi
+            python3 -B "$topic/verify_$name.py" | diff -u "$topic/$record" -
+          done
+          python3 -B "$topic/verify_abscissa_rank.py"
+
       - name: Check countable orthogonality sign examples
         run: |
           python3 -B research/countable-orthogonality/verify_tree_signs.py | diff -u research/countable-orthogonality/verification.json -
@@ -135,7 +147,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends \
-            texlive-xetex texlive-pictures texlive-fonts-recommended fonts-noto-cjk lmodern
+            texlive-xetex texlive-pictures texlive-fonts-recommended fonts-noto-cjk lmodern pandoc
       - name: Compile and check manuscripts
         run: bash scripts/build-papers.sh "$RUNNER_TEMP/papers"
       - uses: actions/upload-artifact@v4

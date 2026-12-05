@@ -1,0 +1,170 @@
+{
+  "coordinate_triangle": {
+    "criterion_applicable": false,
+    "limiting_coefficient_rank": 7
+  },
+  "cyclic_six_edge_cut": {
+    "augmented_jacobian_rank": 9,
+    "backward_point_to_line": [
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "coefficient_rank": 8,
+    "cyclic_edge_connectivity": 6,
+    "forward_line_to_point": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "incidences": 30,
+    "limit_matrix_columns": [
+      [
+        "-1/3",
+        "-1/2",
+        "-1/3"
+      ],
+      [
+        "1/3",
+        "0",
+        "1/3"
+      ],
+      [
+        "1",
+        "3/2",
+        "1"
+      ]
+    ],
+    "mixed_guards": 94,
+    "pencil_velocity": [
+      "-1/8",
+      "1"
+    ],
+    "rank_at_limit": 2,
+    "tangent_matrix_columns": [
+      [
+        "7/72",
+        "1/8",
+        "1/18"
+      ],
+      [
+        "-7/72",
+        "0",
+        "-31/72"
+      ],
+      [
+        "-1/2",
+        "-1/2",
+        "0"
+      ]
+    ],
+    "third_carrier": [
+      2,
+      -2,
+      1
+    ],
+    "vertices": 20
+  },
+  "generic_rational_certificate": {
+    "A_lines": [
+      [
+        -3,
+        -2,
+        2
+      ],
+      [
+        3,
+        -5,
+        -1
+      ],
+      [
+        2,
+        -1,
+        5
+      ]
+    ],
+    "B_lines": [
+      [
+        -3,
+        5,
+        -1
+      ],
+      [
+        4,
+        -5,
+        4
+      ],
+      [
+        -4,
+        2,
+        -4
+      ]
+    ],
+    "augmented_jacobian_rank": 9,
+    "coefficient_rank": 8,
+    "limit_matrix_columns": [
+      [
+        "-8/5",
+        "12/5",
+        "0"
+      ],
+      [
+        "-10/19",
+        "-6/19",
+        "0"
+      ],
+      [
+        "1/2",
+        "1",
+        "0"
+      ]
+    ],
+    "mixed_guards": 30,
+    "pencil_velocity": [
+      "1167/1082",
+      "1"
+    ],
+    "rank_at_limit": 2,
+    "seed": 166,
+    "tangent_matrix_columns": [
+      [
+        "93531/13525",
+        "-186633/27050",
+        "9396/2705"
+      ],
+      [
+        "481989/781204",
+        "572871/781204",
+        "-18663/10279"
+      ],
+      [
+        "-7431/2164",
+        "0",
+        "7431/5410"
+      ]
+    ],
+    "third_carrier": [
+      2,
+      3,
+      0
+    ]
+  }
+}

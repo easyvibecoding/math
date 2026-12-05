@@ -91,4 +91,10 @@ compile_paper "$repo/research/verification-representations/dobrushin" paper.tex 
 compile_paper "$repo/research/verification-representations/dobrushin/onsite" paper.tex craig-onsite-quartic
 compile_paper "$repo/research/verification-representations/dobrushin/geometry" paper.tex craig-geometry
 
+for source in CYCLE-FLEX CYCLE-SIGN QUADRILATERAL-PORTS; do
+  name=$(printf '%s' "$source" | tr '[:upper:]' '[:lower:]')
+  pandoc -f markdown+tex_math_single_backslash -V geometry:margin=1in \
+    "$repo/research/cg-open15/$source.md" -o "$output/cg-open15-$name.pdf"
+done
+
 echo "PDFs written to $output"

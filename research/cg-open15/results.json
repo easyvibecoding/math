@@ -1,0 +1,135 @@
+{
+  "collinear_cut": {
+    "collision_despite_all_edges": "rejected",
+    "cut_edges": 3,
+    "exactly_realized": true,
+    "vertices": 30
+  },
+  "cubic_completion": {
+    "input_lines": 9,
+    "input_points": 9,
+    "output_edges": 90,
+    "output_lines": 30,
+    "output_points": 30,
+    "pads": 3
+  },
+  "cyclic_nine_fixed_exterior": {
+    "discriminant": "20",
+    "matrix": [
+      [
+        "2",
+        "-2"
+      ],
+      [
+        "-2",
+        "0"
+      ]
+    ],
+    "primitive_discriminant": 5,
+    "primitive_quadratic": [
+      1,
+      1,
+      -1
+    ],
+    "quadratic": [
+      "-2",
+      "-2",
+      "2"
+    ],
+    "root_kind": "quadratic-irrational",
+    "valid": 2
+  },
+  "fano": {
+    "discriminant": "4",
+    "matrix": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "-1"
+      ]
+    ],
+    "quadratic": [
+      "0",
+      "-2",
+      "0"
+    ],
+    "root_kind": "rational",
+    "roots": [
+      [
+        "0",
+        "1",
+        false
+      ],
+      [
+        "1",
+        "0",
+        false
+      ]
+    ],
+    "valid": 0
+  },
+  "moebius-kantor": {
+    "discriminant": "-3",
+    "matrix": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "-1",
+        "1"
+      ]
+    ],
+    "quadratic": [
+      "-1",
+      "1",
+      "-1"
+    ],
+    "root_kind": "none-real",
+    "valid": 0
+  },
+  "pappus": {
+    "discriminant": "0",
+    "matrix": [
+      [
+        "1260",
+        "0"
+      ],
+      [
+        "0",
+        "1260"
+      ]
+    ],
+    "quadratic": [
+      "0",
+      "0",
+      "0"
+    ],
+    "root_kind": "identity",
+    "valid": "infinitely many",
+    "witness": [
+      "1",
+      "0"
+    ]
+  },
+  "three_edge_cut": {
+    "cut_edges": 3,
+    "edge_connectivity": 3,
+    "exactly_realized": true,
+    "side_vertices": [
+      13,
+      13
+    ]
+  },
+  "two_edge_cut": {
+    "cut_edges": 2,
+    "exactly_realized": true,
+    "side_vertices": [
+      14,
+      14
+    ]
+  }
+}

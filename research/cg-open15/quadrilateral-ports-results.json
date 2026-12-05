@@ -1,0 +1,49 @@
+{
+  "attachments": {
+    "all_six_concurrent_rank": 5,
+    "four_named_corners_points": 10,
+    "four_named_corners_rank": 5,
+    "rank_six_fan": {
+      "invertible_attachment": false,
+      "rank": 6
+    },
+    "two_named_corners": {
+      "0": {
+        "core_boundaries": [
+          3,
+          3,
+          6
+        ],
+        "points": 14,
+        "rank": 5
+      },
+      "1/97": {
+        "core_boundaries": [
+          3,
+          3,
+          6
+        ],
+        "points": 14,
+        "rank": 6
+      }
+    }
+  },
+  "block_cut_rounding_cases": 1024,
+  "family": [
+    {
+      "attempts": 1,
+      "blocks": 19,
+      "edges": 342,
+      "generic_free_coordinate_lower_bound": 19,
+      "points": 114
+    },
+    {
+      "attempts": 1,
+      "blocks": 23,
+      "edges": 414,
+      "generic_free_coordinate_lower_bound": 23,
+      "points": 138
+    }
+  ],
+  "pinned_quadrilateral_minor": 192
+}

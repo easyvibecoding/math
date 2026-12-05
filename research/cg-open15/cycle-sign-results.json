@@ -1,0 +1,59 @@
+{
+  "added_incidence_switch": {
+    "baseline": 0,
+    "coordinate": 0,
+    "determinant_signs": [
+      1,
+      -1
+    ],
+    "displacement": "1/32",
+    "extra_incidence": [
+      [
+        3,
+        5
+      ],
+      11
+    ],
+    "parameter_vertex": [
+      0,
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  "cremona_richmond": {
+    "cycle_basis_size": 16,
+    "girth": 8,
+    "scalar_basis_cycles": 0,
+    "shortest_cycle_core_components": 2,
+    "simple_basis_cycles": 16,
+    "stress_dimension": 0
+  },
+  "elliptic_identity_test": {
+    "attempt": 47,
+    "discriminant_sign": -1,
+    "guard_remainder": [
+      893239,
+      917667
+    ],
+    "prime": 1000003,
+    "sample_real_roots": 0
+  },
+  "gray_after_changing_exterior": {
+    "faithful_simple_roots": 2,
+    "root_kind": "quadratic-irrational"
+  },
+  "gray_grid": {
+    "cycle_basis_size": 28,
+    "girth": 8,
+    "scalar_basis_cycles": 28,
+    "shortest_cycle_core_components": 1,
+    "simple_basis_cycles": 0,
+    "stress_dimension": 1
+  },
+  "three_component_combinatorics": {
+    "root_triples": 9261,
+    "valid_triangles": 840
+  }
+}
