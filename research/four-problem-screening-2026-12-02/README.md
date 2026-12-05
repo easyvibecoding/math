@@ -1,6 +1,6 @@
 # Notes from the December 2, 2026 research sweep
 
-English · [繁體中文](README.zh-TW.md)
+English · [繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851167)
 
 ## Width-two ReLU verification
 

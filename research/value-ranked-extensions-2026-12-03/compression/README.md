@@ -1,6 +1,6 @@
 # Directional diameter bounds for multi-failure response codes
 
-[繁體中文](README.zh-TW.md)
+[繁體中文](README.zh-TW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851177)
 
 ## Setting
 

@@ -1,6 +1,6 @@
 # Exact token-order certificates through post-LayerNorm mixing
 
-[繁體中文](README.zh-TW.md) · [Working note PDF](note.pdf) · [TeX source](note.tex)
+[繁體中文](README.zh-TW.md) · [Working note PDF](note.pdf) · [TeX source](note.tex) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851175)
 
 An ordered set of token coefficients can be verified across arbitrarily many cross-token mixing blocks using prefix sums and signed rational comparisons. The tokens can have different LayerNorm denominators. The certificate applies when each token's centered preactivation stays on a chosen line after the affine mixing. The eight-block example certifies both gaps to competing tokens even though the product of their exact marginal ranges admits a negative gap.
 

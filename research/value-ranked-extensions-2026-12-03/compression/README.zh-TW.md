@@ -1,6 +1,6 @@
 # 多故障查詢的儲存下界
 
-[English](README.md)
+[English](README.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.24851177)
 
 沿用公開鏈狀圖的模型。每個格子的私有權重是 3 或 4。查詢指定一組有效故障，有限答案等於公開部分加上被故障揭露的權重 4 個數。
 
