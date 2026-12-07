@@ -98,6 +98,17 @@ jobs:
           python3 -B research/hermitian-orthogonality/verify_field_examples.py | diff -u research/hermitian-orthogonality/field-examples.json -
           python3 -B research/hermitian-orthogonality/verify_contexts.py | diff -u research/hermitian-orthogonality/context-verification.json -
 
+      - name: Replay rank-four line gluing and obstruction certificates
+        shell: bash
+        run: |
+          topic=research/rank-four-segment-orders/two-separator
+          python3 -B "$topic/replay.py" | diff -u "$topic/results.json" -
+          topic=research/rank-four-segment-orders/three-contact-cuts
+          python3 -B "$topic/replay.py" | diff -u "$topic/results.json" -
+          topic=research/rank-four-segment-orders/eight-line-cuts
+          python3 -B "$topic/verify.py" | diff -u "$topic/results.json" -
+          python3 -B "$topic/flat_pair.py" | diff -u "$topic/flat-results.json" -
+
   sudoku:
     name: Sudoku reproduction checks
     runs-on: ubuntu-24.04
