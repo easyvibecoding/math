@@ -1,0 +1,21 @@
+{
+  "certificate_sha256": "5798f973a18d927d960914c19f6155c09d130f96ab7abbeaf611e45657630e8a",
+  "XZ": {
+    "automorphisms": 2,
+    "labelled_prescriptions": 6561,
+    "orbits": 3321,
+    "exact_geometry_certificates": 655,
+    "literal_hypergraph_checks": 3321,
+    "two_unchanged_corner_conditions_fail": 2916,
+    "example_with_both_failures": "00000000"
+  },
+  "YZ": {
+    "automorphisms": 1,
+    "labelled_prescriptions": 6561,
+    "orbits": 6561,
+    "exact_geometry_certificates": 1262,
+    "literal_hypergraph_checks": 6561,
+    "two_unchanged_corner_conditions_fail": 2916,
+    "example_with_both_failures": "00000000"
+  }
+}

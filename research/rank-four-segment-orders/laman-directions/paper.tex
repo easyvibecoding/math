@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Contact Abscissas and Rigidity in Rank-Four Segment Orders},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Contact Abscissas and Rigidity\\in Rank-Four Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For contact abscissas on a simple graph, we give an exact linear-algebra
+test for membership in the real closure of generic straight-line
+layouts. The test recursively separates equal affine coefficients and
+either returns an induced full-rank obstruction or lifts the input to
+arbitrarily nearby generic lines. For rational inputs this takes
+polynomial bit complexity. In the rank-four segment model, all
+prescribed block splits on a Laman-sparse carrier are realizable.
+We give a tied-contact lemma, gluing over one-block cuts, and an
+exact determinant sign criterion for Laman circuits. A $K_4$
+example shows that two-level assignments can miss both signs.
+\end{abstract}
+
+\section{Model and main theorem}
+
+The open question of Dobler, Kobourov, Mondal and N\"ollenburg
+\cite[Section 7]{dobler} asks about rank-at-most-four hypergraphs
+with point degree at most two. Each hyperedge is represented by a
+closed straight-line segment containing exactly its incident points.
+Points and segments are distinct. Overlap and ordinary crossings
+are allowed.
+We use the companion reduction \cite[Theorem 1]{orders}.
+Its carrier is a simple graph of maximum degree four.
+A vertex is a supporting line, and an edge marks their intersection.
+Each line is free or has two nonempty blocks of incident marks,
+both of size at most two. One block must precede the other,
+with either orientation allowed. In a generic drawing the lines
+are pairwise nonparallel, with no triple concurrence. Each split
+can then be lifted by placing its two private shared pins in the
+gap and away from all other supporting lines. Taking the hulls
+of the prescribed marks yields literal segment incidences.
+On a free support carrying zero or one mark, use a short
+positive-length interval avoiding all other marked points.
+In the canonical encoding, add private marks on this support
+when needed to give the interval two endpoints. They can
+avoid the finite set of intersections with other supports.
+
+Use nonvertical lines \(y=s_vx+b_v\). A proposed common abscissa
+\(t_{uv}\) for a marked contact on \(uv\) gives a linear row
+\begin{equation}\label{eq:row}
+ (s_u-s_v)t_{uv}+b_u-b_v=0.
+\end{equation}
+For a subset \(S\) of the vertices, let \(A_S(t)\) be the matrix
+of these rows on edges induced by \(S\). Pin \(s_v=b_v=0\)
+at one vertex in \(S\) when computing the rank. The omitted two
+columns account for common translations of the slope and intercept
+coefficients. The choice of pin leaves the rank unchanged.
+
+\begin{theorem}[Prescribed abscissas]\label{thm:closure}
+Let \(G\) be any finite simple graph and
+\(t\in\mathbb R^{E(G)}\). The following are equivalent.
+\begin{enumerate}
+\item Every neighborhood of \(t\) contains the contact abscissas
+  of a generic nonvertical rational line layout of \(G\).
+\item For each induced vertex set \(S\) with \(|S|\ge2\),
+  \(\operatorname{rank} A_S(t)\le 2|S|-3\).
+\end{enumerate}
+For rational \(t\), the recursive kernel test in the proof
+decides these conditions in polynomial bit complexity. Given
+a positive rational tolerance, it either returns a violating set
+\(S\) or gives a rational layout within that tolerance at all marked
+contacts. For a rank-four profile with strict block separation at
+\(t\), a sufficiently small tolerance preserves the profile.
+\end{theorem}
+
+\begin{proof}
+If \(G\) is empty, the empty layout proves both conditions.
+If \(t'\) comes from generic lines, subtract a common slope and
+intercept to meet the pin. Distinct slopes on every induced set
+of at least two vertices give a nonzero solution. The resulting
+rank inequalities are closed, so they hold at any limit \(t\).
+
+For the reverse direction, start at \(S=V(G)\). A singleton
+needs no step. At any other set \(S\), a full pinned column
+rank certifies failure. Otherwise take a nonzero pinned kernel
+vector and partition \(S\) by its equal coefficient pairs. There
+are at least two classes. Recur on these classes using the
+same original \(t\). The induced sets tested along this process
+form a rooted partition tree with fewer than \(2|V(G)|\) nodes.
+If condition~2 holds, none fails.
+
+Normalize each nonzero vector so that its largest coefficient
+in absolute value is one. For \(0<\epsilon<1\), assign each vertex
+the sum of its coefficients down the partition tree, multiplying
+the contribution at depth \(d\) by \(\epsilon^d\).
+For an edge \(uv\), let \(d\) be the depth at which its endpoints
+first have different coefficient pairs. All lower-depth terms
+agree at \(u,v\). At depth \(d\) the slope difference \(a\) is
+nonzero, since \eqref{eq:row} rules out a nonzero intercept
+difference at equal slopes. Let \(b=-a t_{uv}\) be its intercept
+difference at that depth. After factoring \(\epsilon^d\), the
+later terms contribute differences \(a',b'\) bounded in
+absolute value by \(2\epsilon/(1-\epsilon)\). The contact abscissa
+has error
+\begin{equation}\label{eq:error}
+ -\frac{b+b'}{a+a'}-t_{uv}
+   = -\frac{b'+t_{uv}a'}{a+a'}.
+\end{equation}
+It tends to zero. There are finitely many edges, so a common
+\(\epsilon\) makes all marked intersections transverse and
+puts the entire vector within the desired tolerance. Small
+perturbations of the lines preserve these strict conditions.
+Rational layouts with distinct slopes and no three concurrent
+lines are dense, by avoiding finitely many nonzero polynomials
+in the coefficients. This proves condition~1.
+
+For the bit bound, at each node the matrix is a submatrix
+of the original equations with columns pinned. A nonzero
+kernel vector and its normalization have polynomial bit length
+by exact elimination and the minor bounds for integer matrices
+obtained after clearing denominators. There are linearly many
+nodes. Let \(\delta>0\) be the smallest absolute leading slope
+difference over the edges, or \(1\) if there are none. Put
+\(M=\max_e|t_e|\), with \(M=0\) for an empty edge set.
+For tolerance \(\eta>0\), taking a positive rational
+\(\epsilon\le\min(1/4,\delta/16,\eta\delta/(32(1+M)))\)
+makes \(|a+a'|\ge\delta/2\) and the error in
+\eqref{eq:error} less than \(\eta/2\).
+Powers through depth \(|V(G)|-1\) and the resulting sums
+have polynomial bit length. For the final genericity condition,
+interpolate the coefficient vector towards
+\((s_i,b_i)=(i,i^2)\) at distinct integer labels \(i\).
+Pairs of slopes and triple concurrence determinants
+have finitely many forbidden parameters, of degrees at most
+two per condition. For the tolerance, let \(\delta_0>0\)
+be the minimum absolute slope difference on an edge before
+this last interpolation, and let \(M_0\) bound the absolute
+contact abscissas there. Take \(L\ge1\) bounding the changes
+in the slope and intercept differences from the initial
+layout to the destination. By \eqref{eq:error}, a parameter
+at most
+\(\min(1/2,\delta_0/(2L),\eta\delta_0/(8L(1+M_0)))\)
+moves each contact by at most \(\eta/4\).
+With no edges omit the tolerance condition.
+These quantities have polynomial bit lengths. Halving
+reaches the required interval after polynomially many steps,
+and passes all genericity conditions after at most the sum
+of the forbidden polynomials' degrees in additional trials.
+Finally, if a strict block profile is present,
+first reduce \(\eta\) below one third of the smallest required
+cross-block difference. This is a rational calculation with
+polynomial bit cost.
+\end{proof}
+
+The induction uses dual direction equations from rigidity
+theory. Under the dual coordinates \((s_v,b_v)\), the slope
+of a dual edge is \(-t_{uv}\). Martin's slope variety
+\cite[arXiv v1, Theorems 5.4 and 5.6]{martin} gives algebraic
+closure equations using tree polynomials of rigidity circuits.
+His proof already uses induction on classes of coincident
+dual points. Theorem~\ref{thm:closure} makes the real
+approximation explicit, gives a rational lift with a bit bound,
+and tests a given abscissa vector without listing those circuits.
+Deciding a rank-four profile still requires finding an
+abscissa vector with the required block separation.
+
+\section{Sparse carriers and tied contacts}
+
+A simple graph is \emph{Laman-sparse} when every set \(S\)
+of at least two vertices has at most \(2|S|-3\) induced edges.
+\begin{corollary}[Sparse orders]\label{cor:sparse}
+Every prescribed total order of the marked abscissas on a
+Laman-sparse carrier occurs in a generic rational line drawing.
+More generally, any strict comparisons among its abscissas that admit
+a scalar assignment occur in such a drawing.
+\end{corollary}
+\begin{proof}
+There are at most \(2|S|-3\) rows on each induced set.
+Apply Theorem~\ref{thm:closure} inside the open set of
+scalar assignments satisfying the comparisons.
+\end{proof}
+
+There is also an exact version for a generic choice of abscissas.
+At a generic set of dual points, rotating the two coordinate
+columns per vertex of the plane rigidity matrix by a quarter
+turn gives the rows of \eqref{eq:row} multiplied by the edge
+slope differences, up to a common sign. The matroid form of
+Maxwell--Laman gives full row rank for a sparse carrier
+\cite[Section 2 and Theorems 1, 3]{rigidity}.
+At one such set of coefficients, every slope difference
+and every evaluation on an unrelated supporting line at a
+marked intersection is nonzero. The latter can be written
+\((s_w-s_u)t_{uv}+b_w-b_u\) for \(w\notin\{u,v\}\).
+Appending each of these linear forms to \eqref{eq:row}
+increases the rank at this one input. Nonzero minors show
+that the same assertions hold on an open dense set of
+abscissa vectors. At such a rational vector a rational
+kernel vector avoids all these finitely many proper linear
+subspaces. A final arbitrary triple outside the marked
+intersections need not be excluded for a literal lift.
+The approximate version has no genericity hypothesis on the
+specified abscissas and also yields the convenient stronger
+condition of no triple concurrence anywhere.
+
+\begin{lemma}[Tied scalar assignment]\label{lem:ties}
+In a rank-four carrier, a specified set of contacts can all
+have scalar value zero, while each prescribed pair of blocks
+is strictly separated, if and only if the specified contacts
+meet at most one block at each split support.
+\end{lemma}
+\begin{proof}
+Necessity is immediate. For sufficiency, at every split
+support \(v\), call the block touching a specified contact
+\(T_v\), or choose either block if neither is touched.
+Call the other block \(U_v\). Choose a signed threshold
+\(y_v\ne0\), so \(T_v\) occupies the open half-line containing
+zero and \(U_v\) the other half-line. Free supports impose
+no bound on the scalar of an edge.
+
+For an edge touching two split supports, type \(TT\) always
+admits a scalar. Type \(UU\) requires equal signs of the
+thresholds, which suffices. For mixed type \(U_vT_w\), opposite
+signs always suffice, and equal signs require
+\(|y_v|<|y_w|\). Draw a directed mixed arc \(v\to w\).
+We must color the components of the undirected \(UU\)
+graph with two signs so that no actual directed cycle of
+mixed arcs is monochromatic. Then increasing positive
+integer magnitudes along the same-sign arcs exist by
+topological order. Choose each unpinned scalar in its
+allowed intersection of open half-lines.
+
+The \(UU\) graph has maximum degree two. Every component
+has at most two outgoing mixed arcs. A path has at most one
+unused \(U\) slot at each endpoint, a singleton has at most
+two slots, and a cycle has no remaining slot.
+No actual directed cycle can lie in a single component:
+at most two arcs leave \(U\) slots there, and the mixed
+graph has neither loops nor actual directed two-cycles.
+If the required coloring fails, choose an inclusion-minimal
+induced set of \(UU\) components on which it fails.
+Each component has at least two distinct external
+successor components in this set. Otherwise color it
+opposite its sole successor, if present, after coloring
+the smaller set. The same argument for predecessors
+gives at least two of each. By the outgoing bound and
+summing arcs, their quotient is simple with indegree and
+outdegree two at every vertex. It has no internal or
+parallel arcs. Its weak connectivity follows from
+minimality.
+
+The directed Brooks theorem gives a coloring with two
+acyclic classes unless this quotient is a bidirected odd
+cycle \cite[Theorem 1.2]{brooks}. In that case alternating
+colors around the cycle leaves just one monochromatic pair
+of adjacent components. Their two mixed arcs are the only
+ones within those two components of that color. They
+cannot be an actual directed two-cycle since a pair of
+original supports carries at most one edge. This again
+gives the required coloring, a contradiction. The chosen
+scalars can be rational, including zero on all specified
+contacts, since each specified edge uses \(T\) at every
+split endpoint.
+\end{proof}
+
+In particular every rank-four profile on a Laman-sparse
+carrier is realizable, by Lemma~\ref{lem:ties} with no
+specified contacts and Corollary~\ref{cor:sparse}.
+
+\begin{corollary}[Cut and single-block cycle]\label{cor:joining}
+The following carriers have rational drawings satisfying
+their rank-four profiles.
+\begin{enumerate}
+\item A carrier with a partition into induced sparse pieces
+  whose interpart contacts meet at most one block at every
+  split support.
+\item A Laman circuit with a simple carrier cycle whose
+  two cycle contacts at every split support lie in one block.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For the partition, use Lemma~\ref{lem:ties} on interpart
+contacts. Choose a distinct slope and the same zero
+intercept for each part. These coefficients solve
+\eqref{eq:row}, since the cross contacts have scalar zero.
+Use this as the first kernel step. Every part is sparse,
+so all subsequent steps succeed. With one part use the
+sparse result directly.
+
+A Laman circuit has \(2n-2\) contacts and each proper
+vertex set is sparse. Tie the designated cycle's contacts
+at zero. Their rows consist of intercept differences,
+which sum to zero around the cycle after orienting it.
+Hence the full rank is at most \(2n-3\), and every proper
+induced set already meets Theorem~\ref{thm:closure}.
+\end{proof}
+
+\section{A sign criterion at one circuit}
+
+For a Laman circuit, the determinant \(D(t)\) of its
+full pinned square matrix is a nonzero multiaffine
+polynomial: every row depends on only one contact variable
+and depends on it affinely. It is, up to sign, the tree
+polynomial in the dual slope coordinates \(-t_e\).
+Its nonvanishing as a polynomial follows from
+\cite[arXiv v1, Theorem 5.4]{martin}. For a fixed choice of earlier
+block at each split support, let \(\mathcal C\) be
+the open set given by the resulting strict scalar
+comparisons. The assertions below also apply to any
+additional consistent strict pairwise comparisons.
+
+\begin{proposition}[Opposite signs]\label{prop:signs}
+A nonempty order chamber \(\mathcal C\) of a Laman
+circuit admits a generic rational drawing if and only
+if \(D\) takes both signs in \(\mathcal C\).
+Two rational opposite-sign assignments in \(\mathcal C\)
+give an exact rational zero in polynomial time, and
+Theorem~\ref{thm:closure} gives a rational drawing
+with the specified order.
+\end{proposition}
+\begin{proof}
+A drawing gives a zero in \(\mathcal C\).
+At any such zero, take a small axis-parallel box centered
+there with all vertices in \(\mathcal C\).
+The mean of \(D\) over its vertices equals \(D\)
+at the center by multiaffinity. The vertex values cannot
+all vanish, since repeated affine interpolation would
+give the zero polynomial on that box. Hence both signs
+occur arbitrarily near the zero. They can be seen at
+rational assignments by continuity.
+
+Conversely, let \(a,b\in\mathcal C\cap\mathbb Q^{E(G)}\)
+have opposite signs. The coordinatewise minimum \(c\)
+of \(a,b\) is still in the chamber. Change \(a\) to \(c\)
+one coordinate at a time in a topological order of the
+strict comparisons. Variables that must be smaller have
+already decreased when a larger variable decreases.
+Increase \(c\) to \(b\) in reverse topological order.
+Every intermediate segment remains in \(\mathcal C\).
+At most \(2|E(G)|\) determinant evaluations find a zero
+endpoint or a segment where the sign changes. On that
+segment \(D\) is affine in the changing variable, so exact
+rational interpolation produces a zero. Its bit length
+and computation are polynomial in the lengths of the input
+assignments. Proper induced sets of a circuit are sparse.
+Use Theorem~\ref{thm:closure} at the zero, with tolerances
+preserving all required comparisons.
+\end{proof}
+
+\paragraph{Two scalar levels can miss both signs.}
+On \(K_4\), index the edges by \(01,02,03,12,13,23\), in
+that order from \(0\) to \(5\). Use the oriented splits
+\(\{0\}<\{1,2\}\), \(\{0\}<\{3,4\}\),
+\(\{1\}<\{3,5\}\), and \(\{2\}<\{4,5\}\)
+at the four respective supports. A binary weak assignment
+can yield a nonzero determinant only if its two edge
+sets are spanning trees of three edges each. Indeed with
+two scalar levels the two blocks of columns can isolate
+one level at a time, leaving two reduced incidence
+matrices. The only possible lower sets of size three are
+\(\{0,1,2\},\{0,1,3\},\{0,2,4\}\). The first is a
+star whose complement is a triangle. Each of the other
+two is a triangle. Thus every allowed binary determinant
+vanishes. In the same chamber, the vectors
+\((0,20,21,22,23,24)\) and \((0,1,5,6,7,8)\) have
+opposite signs. The replay checks both determinants and
+gives a rational zero with a literal lift.
+
+\section{A three-contact remainder at high edge connectivity}
+
+\begin{proposition}\label{prop:three}
+Let \(G\) be simple and four-regular, and suppose every
+partition into two vertex sets of size at least two has at least
+six crossing edges. Delete three distinct edges that
+are not all incident with any one vertex. The remaining
+graph is Laman-tight. For the original profile, a generic
+vector of retained abscissas determines the three omitted
+contact abscissas by rational functions. The profile is
+realizable exactly when such a generic vector, with the
+retained block separations, satisfies the required
+comparisons involving the omitted contacts. There are
+at most twelve additional cross-block comparisons.
+\end{proposition}
+\begin{proof}
+For \(2\le |S|\le n-2\),
+\(2|E(G[S])|=4|S|-|\partial S|\le4|S|-6\).
+For \(|S|=n-1\) at least one deleted edge is wholly
+inside \(S\), giving the required bound there as well.
+The total number left is \(2n-3\).
+
+On the open set where the retained rows have full rank
+and the line slopes are distinct, the kernel modulo
+translations has dimension one. Normalize a nonzero
+slope difference to one. The affine coefficients are
+then rational functions obtained by solving a square
+linear system. Each missing contact abscissa is the
+negative intercept difference divided by the slope
+difference. Restrict to the open domain of transverse and
+generic lines. Any realization can be moved into this
+domain: block inequalities are strict, and the full-rank
+and genericity conditions hold off proper polynomial
+sets in the original line coefficients, by the rigidity
+argument above. The converse uses the rational functions
+to reconstruct the supporting lines. At each omitted
+edge there are two ends with at most two opposing marks
+per end, giving the stated bound. One may choose the
+earlier block at each affected support; any split
+without a surviving order can use either orientation.
+\end{proof}
+
+The square tori \(C_k\square C_k\), \(k\ge4\), meet the
+cut assumption. Every mixed row and mixed column contributes
+at least two distinct cut edges. A cut of size at most
+four must have one mixed row and one mixed column:
+with no mixed row and a nontrivial cut, every column
+is mixed, and likewise with no mixed column. All other
+rows have the same status, or all columns would be mixed.
+Hence the status can differ only at the intersection
+of the mixed row and column. The three-contact
+remainder still asks about joint rational inequalities
+over a growing number of retained contact coordinates.
+
+\section{Replay and proof coverage}
+
+The exact replay checks the induced-rank test against
+all vertex subsets on 120 seeded small inputs. It lifts
+three deleted tori, a cut with two sparse pieces, and a
+case where the quotient in the tied-order proof is a
+bidirected triangle. It also checks a full-rank induced set
+hidden inside a larger matrix with a nontrivial kernel, a
+successful two-level coefficient refinement, and the
+two circuit sign constructions.
+
+\begin{verbatim}
+dir=research/rank-four-segment-orders/laman-directions
+out=$(mktemp -d)
+python3 -B "$dir/replay.py" > "$out/results.json"
+cmp "$dir/results.json" "$out/results.json"
+lake env lean -DwarningAsError=true "$dir/LamanDirections.lean"
+\end{verbatim}
+
+Lean 4 checks the abscissa error identity and the
+scalar interpolation and ordering facts used in the
+sign certificate. The graph, rank, and genericity
+arguments are proved above. The general complexity
+classification in \cite[Section 7]{dobler} remains
+open. In particular, the closure oracle takes a candidate
+abscissa vector as input.
+
+\paragraph{AI use.}
+GPT-6.2 Sol derived the recursive real oracle and
+assisted with the proofs, exact replay and writing.
+GPT-6.2 Astra contributed the tied-order argument and
+circuit criteria and checked the two-level sign example.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. G. Kobourov, D. Mondal and M. N\"ollenburg,
+\emph{Representing Hypergraphs by Point-Line Incidences},
+\href{https://dmtcs.episciences.org/en/articles/15876}{DMTCS, 2026}.
+\bibitem{orders}
+C. C. Hsu, \emph{A Line-Order Reduction for Rank-Four Segment
+Representability}, \href{https://doi.org/10.5281/zenodo.24766918}{v2}.
+\bibitem{rigidity}
+I. Streinu and L. Theran, \emph{Slider-pinning rigidity:
+a Maxwell--Laman-type theorem},
+\href{https://doi.org/10.1007/s00454-010-9283-y}{Discrete Comput.\ Geom., 2010}.
+\bibitem{martin}
+J. L. Martin, \emph{Geometry of graph varieties},
+Trans.\ Amer.\ Math.\ Soc.\ 355 (2003), 4151--4169.
+The theorem numbers refer to
+\href{https://arxiv.org/abs/math/0302089v1}{arXiv:math/0302089v1}.
+\bibitem{brooks}
+P. Aboulker and G. Aubian, \emph{Four proofs of the directed
+Brooks' Theorem}, \href{https://arxiv.org/abs/2109.01600v2}{2023}.
+\end{thebibliography}
+\end{document}

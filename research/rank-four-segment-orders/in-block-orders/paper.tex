@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={Forcing a Within-Block Contact Order at Rank Four},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Forcing a Within-Block Contact Order at Rank Four}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a realizable rank-four, degree-two hypergraph whose
+incidences force a relative order inside one of two contact blocks
+on a supporting line. Every non-strict segment realization obeys
+the order up to reversal, with all supports free to move.
+The carrier is a four-line clique with one leaf, using five
+supports and seven marked contacts. A triangle argument proves
+the forcing property without an arrangement search.
+A local reinsertion argument shows that every within-block
+comparison with an opposite support of degree at most two is
+reversible. It gives a sharp carrier size bound and shows which
+contacts an extension of the preceding seam construction must reuse.
+\end{abstract}
+
+\section{The order test at a seam}
+
+We use the non-strict model of Dobler et al.~\cite{dobler}.
+The vertices of a hypergraph are distinct marked points, and its
+hyperedges are distinct segments. A point lies on a segment exactly
+when the corresponding vertex belongs to that hyperedge.
+Crossings and overlaps are permitted. We require rank at most four
+and point degree at most two. The earlier line-order reduction
+\cite[Theorem 1]{lineorders} compresses a chain of segments sharing
+pairs of marked points into one supporting line. An edge of the
+resulting simple marked graph specifies a contact between two
+supports. A split on a support separates two blocks of contacts,
+each of size at most two. The two blocks can exchange sides.
+
+The previous two-patch fixture \cite[Section 3]{joint} needs
+\(EY<RY<PY<FY\) on the support \(Y\), with two blocks
+\(\{EY,RY\}\) and \(\{PY,FY\}\). Here a label such as \(EY\)
+denotes the contact of supports \(E,Y\). Its stored rational
+witness with the two blocks alone has
+\[
+   RY=-18/25 < EY=1/20 < FY=9/10 < PY=2417/1000
+\]
+in the normalized coordinate on \(Y\). We ask whether the
+comparison \(EY<RY\), after orienting the first block before
+the second, can be forced solely by incidences. Theorem~\ref{thm:force}
+gives a five-support realization of that order constraint.
+Theorem~\ref{thm:sliding} gives a degree bound for integrating
+such a constraint into the prior two-patch seam.
+
+The comparator below uses a genuine triangle of three
+distinct supports. The rank-three rigid triangle of
+\cite[Theorem 6]{dobler} is an infeasible overlap pattern
+that forces collinearity along a single support. The
+rank-five construction in \cite[Theorem 4]{dobler} propagates
+order along overlapping segments on each pseudoline.
+Here the comparison concerns two contacts inside one
+block of a rank-four instance.
+
+\section{A five-support hypergraph}
+
+Use support labels \(0,1,2,3,4\). Mark every pair from
+\(\{0,1,2,3\}\) and also the pair \(04\).
+Write \(p_i\) for the contact \(0i\) and \(w_{ij}\) for the other
+three contacts. The entire hypergraph is specified below,
+where all names denote distinct points and \(s_i,t_i\) are
+private to the two hyperedges in row \(i\).
+\[
+\begin{array}{c@{\quad}l@{\quad}l}
+\toprule
+\text{Support} & \text{First hyperedge} & \text{Second hyperedge}\\
+\midrule
+0 & \{p_1,p_2,s_0,t_0\} & \{p_3,p_4,s_0,t_0\}\\
+1 & \{p_1,s_1,t_1\} & \{w_{12},w_{13},s_1,t_1\}\\
+2 & \{w_{23},s_2,t_2\} & \{p_2,w_{12},s_2,t_2\}\\
+3 & \{w_{23},s_3,t_3\} & \{p_3,w_{13},s_3,t_3\}\\
+4 & \{p_4,f\} & \\
+\bottomrule
+\end{array}
+\]
+This gives \(16\) points and \(9\) segments. All points
+except \(f\) have degree two, and \(f\) has degree one.
+The largest hyperedges have four points. The supports have
+respectively \(4,3,3,3,1\) labelled contacts with one another.
+
+\begin{theorem}[A forced comparison inside a block]\label{thm:force}
+The displayed hypergraph has a rational non-strict segment
+representation. In every legal representation, orient
+support \(0\) so that \(\{p_1,p_2\}\) precedes \(\{p_3,p_4\}\).
+Then \(p_1\) precedes \(p_2\). Both orders of the second
+block occur in rational representations.
+\end{theorem}
+
+\begin{proof}
+The two shared private points of each row \(0,1,2,3\)
+pin its supporting line. In each row the exclusive
+contacts of the two segments form separate blocks.
+Indeed, order the segments' left endpoints along
+the line. An exclusive point of the second segment
+lies to the right of the first segment's right endpoint,
+since it is at or after the first left endpoint and it
+does not belong to the first segment. This separates
+all exclusive contacts by their blocks.
+
+The four pinned supports are distinct. If two coincided,
+any distinct third support would contain two different
+contacts with that same line, which is impossible.
+Thus one coincidence would make all four coincide.
+For each row take the interval spanned by all its
+marked points. It is covered by that row's two segments
+because they share the private points. The intervals
+pairwise meet at their marked contacts. The largest of
+their left endpoints is a marked point in every interval,
+so it would lie on segments from all four rows. Its
+degree forbids this. With four distinct supports, each
+pair intersects once and any triple concurrence would
+identify distinct marks.
+
+Set \(A=w_{23}\), \(B=w_{13}\), and \(C=w_{12}\).
+These are the noncollinear vertices of the triangle on
+supports \(1,2,3\). Normalize by an affine coordinate
+change to \(A=(0,0), B=(0,1), C=(1,0)\).
+Support \(2\) places \(A\) in a singleton block opposite
+\(p_2,C\), so \(p_2=(u,0)\) with \(u>0\).
+On support \(3\), the same argument gives \(p_3=(0,v)\)
+with \(v>0\). Support \(1\) puts \(p_1\) outside the
+segment \(BC\).
+
+If \(p_2\) preceded \(p_1\) in the target orientation,
+the target split would put \(p_1\) strictly between
+\(p_2\) and \(p_3\). The segment between these two
+points lies in the first quadrant. Its intersection
+with support \(1\), whose equation is \(x+y=1\), lies
+in \(BC\). This contradicts the split on support \(1\).
+The argument uses the positions forced by incidence in
+each realization. The affine normalization fixes no
+input coordinates.
+
+For existence use supports \(1,2,3\) on \(x+y=1,y=0,x=0\),
+respectively, and support \(0\) on \(3x+2y=6\).
+The contacts \(p_1,p_2,p_3\) are
+\((4,-3),(2,0),(0,3)\). The leaf line \(x-y+8=0\)
+gives \(p_4=(-2,6)\). For the other order of the
+second block, the leaf line \(2x-2y+1=0\)
+gives \(p_4=(1,3/2)\). In either case the four splits
+hold. Put each private pair in the open gap between
+its blocks, avoiding all crossings with other supports.
+Choose \(f\) on the leaf away from all other supports.
+Spanning the designated marks gives the segments. The
+replay supplies the rational points and checks every
+point--segment incidence directly.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.32cm,y=0.68cm,every node/.style={font=\small}]
+  \fill[blue!13] (0,0)--(1,0)--(0,1)--cycle;
+  \draw[black!65] (-.6,0)--(4.4,0) node[right] {\(L_2\)};
+  \draw[black!65] (0,-3.32)--(0,3.56) node[above] {\(L_3\)};
+  \draw[black!65] (-.54,1.54) node[above left] {\(L_1\)}--(4.27,-3.27);
+  \draw[black!55,dashed] (-.34,.16)--(2.26,2.76) node[right] {\(L_4\)};
+  \draw[blue!75!black,thick] (-.25,3.375)--(4.2,-3.3)
+    node[below right] {\(L_0\)};
+  \fill (0,0) circle (1.45pt) node[below left] {\(A\)};
+  \fill (0,1) circle (1.45pt) node[left] {\(B\)};
+  \fill (1,0) circle (1.45pt) node[below] {\(C\)};
+  \fill (4,-3) circle (1.45pt) node[above right] {\(p_1\)};
+  \fill (2,0) circle (1.45pt) node[above right] {\(p_2\)};
+  \fill (0,3) circle (1.45pt) node[above left] {\(p_3\)};
+  \fill (1,1.5) circle (1.45pt) node[above right] {\(p_4\)};
+\end{tikzpicture}
+\caption{The second leaf choice. Along the blue transversal the first
+block is \(p_1,p_2\), followed by \(p_4,p_3\). The shaded triangle
+shows the side \(BC\) that excludes \(p_1\).}
+\end{figure}
+
+\section{The contact cost of forcing}
+
+\begin{theorem}[Sliding a degree-two support]\label{thm:sliding}
+Let a realizable simple marked carrier have a target support
+with a split and two contacts \(p,q\) in one block.
+If the other support meeting the target at \(p\) has
+at most two marked contacts, both orders of \(p,q\)
+occur after orienting the two target blocks.
+\end{theorem}
+
+\begin{proof}
+Take a generic layout and hold every support except the
+other support of \(p\) fixed. At the target, the allowable
+positions of \(p\) form an open interval, limited by the
+opposite block. The fixed point \(q\) is interior to this
+interval, giving a nonempty open set of choices on either side
+of it. If the moved support has a second marked contact,
+choose its position on the second fixed support in an open
+neighborhood of its old position. This retains the order
+there relative to all other marks. The two position choices
+are independent and determine a line. Avoid the intersection
+of the two fixed supports and all other old line crossings
+on the chosen intervals. For a fixed first contact, each
+forbidden parallel direction or fixed intersection excludes
+at most one choice for the second contact. With a single
+contact, choose a generic direction through it. There is
+no split restriction involving three contacts on the moved
+support, so all prescribed blocks are still valid. The
+generic layout lifts to the literal model
+\cite[Theorem 1]{lineorders}.
+\end{proof}
+
+\begin{corollary}[Sharp size in the simple carrier model]\label{thm:min}
+A realizable simple marked carrier that forces an internal
+order on a split support with four contacts needs at least
+five supports and at least seven marked contacts. The
+carrier of Theorem~\ref{thm:force} attains both bounds.
+\end{corollary}
+
+\begin{proof}
+The target's four contacts are on four different other
+supports. Theorem~\ref{thm:sliding} requires each of the
+two compared neighbors to have two contacts off the
+target support. In a simple graph at most one of these
+off-target contacts can be shared by both neighbors.
+Thus at least three contacts are needed beyond the four
+at the target. The example uses precisely three.
+\end{proof}
+
+\paragraph{Consequence for the previous seam.}
+Map \(p_1,p_2,p_3,p_4\) to \(EY,RY,FY,PY\), respectively.
+Theorem~\ref{thm:force} forces \(EY<RY\) in the
+required block orientation, and permits \(PY<FY\)
+in the second block. In the old fixture \(EF\) is
+already marked. The direct overlay would add \(ER\)
+and \(FR\). The support \(R\) already carries
+\(RY,RW,RS\), so this overlay gives \(R\) five
+contacts. The marked neighbors of \(Y\) are \(E,F,P,R\).
+Using \(P\) instead of \(F\) as the triangle's third
+neighbor still costs two new contacts on \(R\), because
+its old contacts \(RW,RS\) join supports off the marked
+neighborhood of \(Y\). More generally, any standalone add-on that
+shares only \(RY\) among the contacts on \(R\) and
+leaves room for both old contacts \(RW,RS\) gives
+\(R\) degree at most two within the add-on.
+Theorem~\ref{thm:sliding} makes the required order
+reversible in that family of add-ons.
+
+Theorem~\ref{thm:force} expresses a single comparison
+using only incidences.
+The next concrete question is whether a forcing
+construction can use \(RW\) or \(RS\) as one of its
+required off-target contacts while leaving the four
+labels on \(Y\) and the old patch contacts intact.
+This requires an order proof for all legal layouts
+and a rational realization within the contact budget.
+The general recognition complexity remains open.
+
+\section{Verification}
+
+From this note's directory run the following command.
+\begin{verbatim}
+python3 -B witnesses.py | diff -u results.json -
+\end{verbatim}
+The replay verifies both exact witnesses of
+Theorem~\ref{thm:force}. It also replaces each of the three
+splits on the triangle, one at a time, by one hyperedge
+carrying its three contacts. Each release permits
+the reversed first-block comparison in a valid
+\(14\)-point, \(8\)-segment representation. Reapplying the
+released split rejects that witness. The replay reads
+the relevant four coordinates and support degrees from
+the preceding fixture without rebuilding it.
+
+The Lean~4.19 file \texttt{WithinBlock.lean} checks the
+affine triangle implication, separation of exclusive
+points of overlapping intervals, and the choice of
+points on both sides within an open interval. The
+translation from literal incidences, the generic
+reinsertion and the carrier size bound are written
+proofs. The coordinate witnesses use exact Python
+rational arithmetic.
+
+\paragraph{AI use.}
+OpenAI Codex (GPT-6) assisted with the derivation,
+implementation, verification, and drafting of this local note.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \&
+Theoretical Computer Science 28(3)}, 2026.
+\bibitem{lineorders}
+C.\,C. Hsu. \emph{Line Orders for Rank-Four Segment
+Representability}. \href{https://doi.org/10.5281/zenodo.24766918}
+{Zenodo version 2}, 2026.
+\bibitem{joint}
+C.\,C. Hsu. \emph{Joint Contact Orders for Rank-Four Segment
+Realizations}. Preceding local note, Git revision \texttt{77ac74c}, 2026.
+\end{thebibliography}
+\end{document}

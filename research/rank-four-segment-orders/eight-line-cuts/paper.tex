@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,
+  pdftitle={Two Eight-Line Carriers and an Adjacent-Pair Elimination Rule},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Two Eight-Line Carriers and an Adjacent-Pair Elimination Rule}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two eight-line carriers remain when a three-line separator marks a
+path, its opposite ends each receive two contacts from a different side,
+and the sides have two and three private supports. Every legal block
+prescription on either carrier has a rational realization. Integer
+coefficients certify all \(3^8\) labelled prescriptions on each carrier.
+The two carriers share a local structure consisting of a pair of
+adjacent supports of degree three. We give an exact order test for
+inserting such a pair close to its common neighbor. A sufficient
+condition yields an equivalence with deletion of the pair and applies
+to three-connected carriers of unbounded size. The unrestricted
+rank-four recognition complexity remains open.
+\end{abstract}
+
+\section{Marked supports and the two carriers}
+
+Dobler, Kobourov, Mondal and N\"ollenburg \cite[Section 7]{dobler}
+ask for the complexity of non-strict segment representation at rank
+four and maximum vertex degree two. The points and segments are
+individually distinct, and each point belongs to exactly the segments
+specified by the input. Segment crossings and overlaps are allowed.
+
+We use the line-order reduction in \cite[Theorem 1]{lineorder}.
+The carrier is a simple graph of maximum degree four. Each vertex
+represents a supporting line, and each edge marks the intersection
+of its two supports. A vertex is free or specifies a partition of
+its contacts into two nonempty blocks of size at most two. The
+blocks must occur in separate intervals of the support, in either
+orientation. All supports can be assumed pairwise nonparallel, with
+no triple concurrence. An unmarked intersection contributes no
+contact.
+
+A previous result \cite{cuts} reduces the three-connected
+marked-path separator \(X,Y,Z\), with two nonsingleton sides and
+no separable three-contact cut, to attachment counts \((2,1,1)\) and
+\((1,1,2)\). For sides of two and three private lines, let \(P,Q\)
+be the first pair and \(R,S,U\) the second triangle. Both carriers
+have the marked contacts
+\[
+ XY,\;YZ,\;PQ,\;XP,\;XQ,\;YP,\;ZQ,\;RS,\;RU,\;SU,\;UZ,\;SZ .
+\]
+The remaining two contacts are \(UX,RY\) in the \(XZ\) case
+and \(UY,RX\) in the \(YZ\) case. If \(U\) instead attaches at
+\(X,Y\), the pair \(R,S\) can be separated by removing \(U,Z\).
+The two surviving carriers both have degree-four supports
+\(X,Y,Z,U\), and their degree-three supports consist of the
+two adjacent pairs \(P,Q\) and \(R,S\). Within each pair the
+two supports have one common external neighbor and two different
+external neighbors.
+
+\section{Complete rational certificates}
+
+\begin{theorem}[Two eight-line carriers]\label{thm:classification}
+Every legal block prescription on either of the carriers above
+is realizable with rational coordinates.
+\end{theorem}
+
+\begin{proof}
+It suffices to treat fully prescribed instances. One can assign a
+legal split to a free support and forget it after producing a layout.
+At degree three the singleton is one of three incident contacts,
+and at degree four the first contact in a fixed labeling can be
+paired with any of the other three. Thus each carrier has
+\(3^8=6561\) labelled prescriptions.
+
+The degree-four induced graph is a cycle in the \(XZ\) case and
+a triangle with a pendant vertex in the \(YZ\) case. This distinguishes
+the carriers. In the cycle case the two adjacent support pairs
+\(XY\) and \(ZU\) are exactly the adjacent pairs with a common
+degree-three neighbor. The cycle action preserves this matching.
+Of its four possible permutations, only the identity and
+\((X\ U)(Y\ Z)(P\ S)(Q\ R)\) preserve the two degree-three
+edges. In the \(YZ\) case \(X,Y\) are fixed by their degrees within
+the degree-four induced graph. Swapping \(Z,U\) would fix \(P,S\)
+and exchange \(Q,R\), which fails to preserve \(PQ\). Thus this
+carrier has no nonidentity automorphism. In the first case the
+involution pairs all eight supports, so fixes \(3^4=81\)
+prescriptions. The orbit counts are \(3321\) and \(6561\).
+
+For the positive certificates, use rational five-line samples
+on \(XYZPQ\) from \cite{lineorder} and six-line samples on
+\(XYZRSU\) from \cite{five}. Independently normalize the three
+geometric intersections of \(X,Y,Z\) to
+\[
+ XY=(0,0),\qquad XZ=(1,0),\qquad YZ=(0,1).
+\]
+The unmarked \(XZ\) intersection specifies this coordinate frame.
+It is never used as a marked contact. Combine the two samples
+by sorting their actual contacts on \(X,Y,Z\).
+The split on a degree-four support is determined by the
+two pairs of consecutive contacts, and a singleton on a
+degree-three support may be either extreme. The construction
+uses 2160 distinct left records and 1173 right records in each case.
+A generic perturbation, applied only to the right private
+supports when needed, preserves every marked order.
+
+The resulting integer-line certificates have the following size.
+The independent verifier reads only the final integer coefficients,
+recomputes all intersections by rational arithmetic, checks no
+parallel supports or concurrent triples, and recovers the legal
+prescriptions directly from sorted points. It checks coverage of
+the labelled prescriptions under the carrier automorphisms.
+\[
+\begin{array}{c|rrr}
+ &\text{labelled prescriptions}&\text{orbits}&
+    \text{generic rational layouts}\\\hline
+ XZ&6561&3321&655\\
+ YZ&6561&6561&1262
+\end{array}
+\]
+Every required code is recovered with a positive witness. This
+proof does not require completeness of the five- or six-line
+sample catalogues as arrangement catalogues.
+\end{proof}
+
+The replay also reconstructs distinct points and literal segments
+for one prescription at each of the 1917 stored geometries.
+The full incidence replay constructs one such witness for every
+one of the 9882 prescription orbits. In
+the canonical encoding, there is one point per marked contact
+and two private points in the open gap between each support's
+two blocks. The private points are chosen away from all other
+supports. Each block with its private pair spans one segment.
+Every prescribed point on a support belongs to the correct
+segment or segments by the separated blocks, and genericity
+excludes other marked contacts from that support. Thus the
+encoding has 30 points and 16 segments, each segment contains at
+most four designated points, and every point has degree two.
+The verifier checks literal point-on-segment equality with these
+incidences. Graph relabeling transfers any selected witness to
+another prescription in its orbit.
+
+\section{Insertion close to a common support}
+
+Consider a pair \(P,Q\) with actual incident contacts
+\[
+ PX,\quad PY,\quad PQ,\quad QX,\quad QZ ,
+\]
+where \(X,Y,Z\) are distinct old supports. The insertion uses two
+contact slots at \(X\) and one at each of \(Y,Z\). For a fixed
+generic layout of the old supports, normalize the triangle as
+above and write \(X:y=0,\ Y:x=0,\ Z:x+y=1\). Use the increasing
+\(x\)-coordinate on \(X,Z\) and the increasing \(y\)-coordinate on \(Y\).
+Specify open windows for the new contacts on \(X\) at \(a,d\),
+for the contact \(PY\) on \(Y\), and for the contact \(QZ\) on
+\(Z\). A prescribed singleton at \(P\) or \(Q\) is required
+to be extreme among its three contacts.
+
+\begin{theorem}[Exact order test for a near-line insertion]
+\label{thm:local}
+Choose \(a,d\) from their windows on \(X\), and choose \(r\)
+on \(X\). Require \(a,d,r\) to be distinct and avoid all old
+intersections on \(X\). Consider the two supports
+\[
+ P_\tau:\ y=\frac{\tau(x-a)}{r-a},\qquad
+ Q_\tau:\ y=\frac{\tau(x-d)}{r-d}.
+\]
+For all sufficiently small nonzero \(\tau\) of a fixed sign,
+these supports give the required layout if and only if the
+following tests hold.
+\begin{enumerate}
+\item The singleton tests hold in the two ordered triples of contact
+positions \((a,0,r)\) and \((d,1,r)\).
+\item The old corner \(0\) on \(Y\) and the old corner \(1\) on \(Z\)
+are in the closures of their respective windows. At an endpoint
+the required inward motion must agree, respectively, with
+\[
+ \operatorname{sgn}\!\left(\frac{-a\tau}{r-a}\right)
+ \quad\hbox{and}\quad
+ \operatorname{sgn}\!\left(\frac{(d-1)\tau}{r-d}\right).
+\]
+\end{enumerate}
+An interior corner imposes no direction test. Existence within
+this family is decided by the finite strict order cells of
+\(a,d,r\) and the fixed window endpoints and excluded positions.
+Rational old data admit rational choices and a rational insertion
+whenever one of the cells passes.
+\end{theorem}
+
+\begin{proof}
+The two new supports have distinct slopes and meet at
+\((r,\tau)\). Their contacts on \(X\) have coordinates \(a,d\).
+The contact \(PY\) is at \(y=-a\tau/(r-a)\). The contact \(QZ\)
+is at
+\[
+ c_\tau=\frac{r-d+\tau d}{r-d+\tau},\qquad
+ c_\tau-1=\frac{(d-1)\tau}{r-d+\tau}.
+\]
+For small \(\tau\) the denominator in the second expression has
+the sign of \(r-d\). This proves the window tests, including the
+strict one-sided condition at a window endpoint. The order on
+\(P_\tau\) uses \(a,0,r\) in the \(x\)-coordinate. On \(Q_\tau\)
+it uses \(d,c_\tau,r\), which has the order of \(d,1,r\) for small
+\(\tau\).
+
+An old support other than \(X\) is transverse to \(X\), so
+remains transverse to each new support for small \(\tau\).
+A concurrence of a new support, \(X\), and any other old support
+is excluded by choosing \(a,d\) away from old intersections.
+An intersection of two old supports, neither of them \(X\),
+cannot lie on \(X\), so remains off the new supports for small
+\(\tau\). Finally the mutual intersection of \(P_\tau,Q_\tau\)
+tends to \(r\) on \(X\), which is off every other old support.
+This proves genericity. All signs depend only on the order of
+the three free coordinates and the fixed endpoints. Choosing
+three distinct rational points in each open cell suffices to
+replay every relative order of the free coordinates.
+\end{proof}
+
+\begin{corollary}[A pair deletion rule]\label{cor:delete}
+Suppose the two new contacts on \(X\) may be placed in the
+half-lines prescribed by a single divider \(u\), and both
+remote windows strictly contain the corresponding old corners.
+Then every choice of singleton blocks at \(P,Q\), or freedom
+at either, admits an extension.
+
+In a marked carrier, this gives a deletion rule whenever the
+remote-corner condition holds for each restricted layout.
+A remote support meets this condition if it is free or its
+shared mark with \(X\) is in the same block as the incoming
+contact. The condition may also be tested geometrically when
+the crossing with \(X\) is unmarked.
+\end{corollary}
+
+\begin{proof}
+If either singleton is the mutual contact, choose \(a,d\) in
+their allowed half-lines. The other singleton condition permits
+an unbounded ray of possible \(r\), so take \(r\) sufficiently
+far in that ray. The same argument permits a free support.
+With no mutual singleton, a singleton at the common support
+can be put far enough in its allowed half-line after choosing
+\(r\), so that the remote and mutual contacts are on its same
+side.
+
+It remains to satisfy two remote singletons. The requirement
+is that \(r,a\) lie on the same side of \(0\), and \(r,d\) lie
+on the same side of \(1\). If \(a\) is in the upper half-line
+and \(d\) in the lower one, choose \(a>0,d<1,r=1/2\). If the
+half-lines are both lower or both upper, use an \(r\) below
+\(0\) or above \(1\), respectively. If \(a\) is lower and
+\(d\) upper, then \(u>0\) permits \(0<a<u\) and \(d>1\),
+with \(r>1\). If \(u\le 0\), choose \(a<0\) and \(u<d<1\)
+with \(r<0\). In every case the choices can avoid the finitely
+many excluded positions. The theorem then provides the
+extension.
+
+The reverse direction of the deletion rule restricts any
+realization. For its forward direction, choose windows from the
+existing strict partitions. An old mark in the same block as
+an incoming contact is interior to the appropriate half-line,
+and a free support permits both directions.
+\end{proof}
+
+This rule can apply in genuinely three-connected carriers of
+unbounded size with an unmarked \(XZ\) crossing. Start with a
+three-connected carrier of maximum degree four, an edge \(YD\),
+and a third support \(Z\). Assume \(Y,Z\) have degree at most
+three. Subdivide \(YD\) by \(X\), and add \(P,Q\) with the
+five marked contacts of the insertion rule. The new supports
+\(X,P,Q\) form a triangle attached to the old supports
+\(Y,D,Z\); only \(Y\) receives two of these attachment contacts.
+The degree limit is four. Use a free \(Z\) and put \(YP,XY\)
+in the same block at \(Y\).
+
+To check three-connectivity, if at most one old support is
+deleted, the old graph with \(YD\) removed stays connected.
+The surviving part of the new triangle is connected and
+retains an attachment to it after at most two deletions in
+total. In particular, after deleting one old support, any
+two new supports have at least two distinct old attachment
+supports between them. If two old supports are deleted, no
+new support is deleted. Any surviving use of \(YD\) can be
+replaced by the path \(YXD\), and the new triangle retains
+one of its three distinct old attachment supports. Thus no
+deletion of at most two supports disconnects the graph.
+Cubic prisms allow this construction at unbounded sizes. The
+replay constructs and checks examples on 9, 15, and 27 supports.
+
+\section{Scope and remaining cases}
+
+For \(a<0\), \(d>1\) and two remote singletons with fixed
+separated windows on \(X\), the order test would require
+\(r<0\) and \(r>1\) simultaneously. This rules out that
+near-line insertion. An old corner outside the closure of
+its remote window is another exact failure of the fixed-limit
+test. One-sided corner windows can pass; for example take
+\[
+ a=-3,\quad d=5/8,\quad r=3/4,\quad \tau=1/16.
+\]
+The contacts on \(Y,Z\) are respectively \(1/20\) and \(7/8\),
+so they enter the windows \(y>0\) and \(x<1\) from their limiting
+corners. The replay tests all nine singleton pairs and four
+choices of half-lines at the shared divider at five representative divider
+positions.
+
+In each of the two finite carriers, 2916 fully prescribed
+instances put \(P\) across from \(XY\) at \(Y\) and \(S\) across
+from \(UZ\) at \(Z\). Both unchanged-corner tests of
+Corollary~\ref{cor:delete} fail for these prescriptions. They
+nevertheless have rational layouts by Theorem~\ref{thm:classification}.
+The local equivalence therefore covers a specified class of
+insertions. For the marked-path separator with two nonsingleton
+sides, the smallest remaining undecided size is at least nine
+supports. One next instance has three private supports on
+each side, forming two triangles, and one doubly attached
+private support on each side touches \(X,Z\). The general
+recognition complexity remains open.
+
+\paragraph{Verification.}
+The integer-line verifier uses a distinct intersection and
+split decoder from the certificate assembly. Lean 4 checks
+the meeting point and distinct slopes, the \(Z\)-contact
+identity and sign condition, the real half-line lemma for
+two remote singletons, and the separated-window impossibility.
+The genericity argument, graph deletion rule, and completeness
+of the finite certificate check are given above.
+
+\paragraph{AI use.}
+GPT-6.2 assisted with the derivations, formalization, certificate
+construction, verification, and writing of this local draft.
+
+\begin{thebibliography}{9}
+
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\newblock Representing Hypergraphs by Point-Line Incidences.
+\newblock \emph{Discrete Mathematics \& Theoretical Computer Science}
+28(3), 2026.
+\newblock \href{https://arxiv.org/html/2411.13985v4\#S7}{Section 7}.
+
+\bibitem{lineorder}
+C. C. Hsu.
+\newblock A Line-Order Reduction for Rank-Four Segment Representability.
+\newblock \href{https://doi.org/10.5281/zenodo.24766918}{Zenodo, version 2}.
+
+\bibitem{five}
+C. C. Hsu.
+\newblock Five-Line Obstructions to Rank-Four Segment Representation.
+\newblock \href{https://doi.org/10.5281/zenodo.24854212}{Zenodo, version 2}.
+
+\bibitem{cuts}
+C. C. Hsu.
+\newblock Three-Contact Cuts in Rank-Four Segment Representation.
+\newblock Local draft at commit \texttt{a9e6e7c}, December 2026.
+
+\end{thebibliography}
+\end{document}

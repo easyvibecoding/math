@@ -1,0 +1,77 @@
+{
+  "balanced_signed": {
+    "cases": [
+      "ordinary_circulations"
+    ],
+    "frames": 4,
+    "literal_pairs": 2592,
+    "points": 72,
+    "segments": 36,
+    "single_flips": 6,
+    "supports": 18
+  },
+  "bridge_blocks": {
+    "cases": [
+      "one_free_ear",
+      "two_or_more_free_ears",
+      "one_free_ear"
+    ],
+    "frames": 14,
+    "literal_pairs": 31752,
+    "points": 252,
+    "segments": 126,
+    "single_flips": 21,
+    "supports": 63
+  },
+  "no_single_defect": {
+    "cases": [
+      "independent_signed_coordinates"
+    ],
+    "frames": 4,
+    "literal_pairs": 2592,
+    "points": 72,
+    "segments": 36,
+    "single_flips": 6,
+    "supports": 18
+  },
+  "petersen": {
+    "cases": [
+      "ordinary_circulations"
+    ],
+    "frames": 10,
+    "literal_pairs": 16200,
+    "points": 180,
+    "segments": 90,
+    "single_flips": 15,
+    "supports": 45
+  },
+  "single_defect": {
+    "cases": [
+      "single_defect_blocks"
+    ],
+    "frames": 4,
+    "literal_pairs": 2592,
+    "points": 72,
+    "segments": 36,
+    "single_flips": 6,
+    "supports": 18
+  },
+  "three_parallel_mixed": {
+    "cases": [
+      "mixed_three_shared_ears"
+    ],
+    "frames": 2,
+    "verified_by_paired_frames": true
+  },
+  "two_digons": {
+    "cases": [
+      "single_defect_blocks"
+    ],
+    "frames": 4,
+    "literal_pairs": 2592,
+    "points": 72,
+    "segments": 36,
+    "single_flips": 6,
+    "supports": 18
+  }
+}

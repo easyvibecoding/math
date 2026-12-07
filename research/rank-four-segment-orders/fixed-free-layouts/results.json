@@ -1,0 +1,75 @@
+{
+  "large_face_controls": {
+    "4": {
+      "connected_after_cuts": 407,
+      "literal_pairs": 3200,
+      "minimum_omitted_in_any_face": 4,
+      "points": 80,
+      "projective_cells": 407,
+      "segments": 40,
+      "supports": 28,
+      "witness_largest_projective_face": 7
+    },
+    "8": {
+      "connected_after_cuts": 1597,
+      "literal_pairs": 12800,
+      "minimum_omitted_in_any_face": 8,
+      "points": 160,
+      "segments": 80,
+      "supports": 56
+    }
+  },
+  "matching": {
+    "coincident_limits": {
+      "bound_values": [
+        "2",
+        "2"
+      ],
+      "joined": [
+        "1/4",
+        "17/16"
+      ],
+      "literal_pairs": 77,
+      "points": 11,
+      "same_pivot": true,
+      "segments": 7,
+      "supports": 5,
+      "transverse_failure": "active-parallel:P:Q"
+    },
+    "same_receiver_opposite_levels": {
+      "bound_values": [
+        "2",
+        "-5/7"
+      ],
+      "joined": [
+        "1/4",
+        "1/16"
+      ],
+      "literal_pairs": 135,
+      "points": 15,
+      "same_pivot": false,
+      "segments": 9,
+      "supports": 7
+    }
+  },
+  "transverse": {
+    "4": {
+      "literal_pairs": 448,
+      "points": 28,
+      "segments": 16,
+      "supports": 12
+    },
+    "9": {
+      "literal_pairs": 2268,
+      "points": 63,
+      "segments": 36,
+      "supports": 27
+    },
+    "16": {
+      "literal_pairs": 7168,
+      "points": 112,
+      "segments": 64,
+      "supports": 48
+    }
+  }
+}

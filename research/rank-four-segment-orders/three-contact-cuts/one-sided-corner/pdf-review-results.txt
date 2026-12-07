@@ -1,0 +1,5 @@
+q=0 u=0 source_min_den=1/10 initial_coincidences=[(0, 4)]
+ports=[(Fraction(0, 1), Fraction(0, 1)), (Fraction(-3, 10), Fraction(0, 1)), (Fraction(2, 1), Fraction(1, 1)), (Fraction(-1, 1), Fraction(1, 1))]; old corner after pivot=(Fraction(3, 6640), Fraction(1197, 1324016)); 512 incidences checked
+q=1/5 u=-1/100 source_min_den=1/10 initial_coincidences=[]
+ports=[(Fraction(-1, 100), Fraction(-1, 50)), (Fraction(-31, 100), Fraction(0, 1)), (Fraction(2, 1), Fraction(1, 1)), (Fraction(-1, 1), Fraction(6, 5))]; old corner after pivot=(Fraction(23, 49800), Fraction(15461, 16550200)); 512 incidences checked
+isolated x + y = 10/9: h = 0 at epsilon 1/10, h = -1/99 at epsilon 1/11

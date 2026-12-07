@@ -1,0 +1,4 @@
+nonrealizable
+7 relabels 5040
+Counter({'small_cut_factorization': 32, 'dense_essential_3_cut': 16, 'dense_essential_4_cut': 16})
+60 embedded negative

@@ -1,0 +1,80 @@
+{
+  "locks": {
+    "essential_cut": 6,
+    "runs": [
+      3,
+      3,
+      3
+    ],
+    "shortcuts": [
+      [
+        [
+          "a2",
+          "d2"
+        ],
+        [
+          "b0",
+          "d0"
+        ]
+      ],
+      [
+        [
+          "u0",
+          "u2"
+        ],
+        [
+          "b0",
+          "d2"
+        ]
+      ]
+    ],
+    "shared_count": 6,
+    "overlapping_locks_runs": 2
+  },
+  "terminal": {
+    "cases": {
+      "3": 6,
+      "4": 144
+    },
+    "minimum_strict_gap": "10000/100035003",
+    "max_distance_to_left_frame": "600/19901",
+    "preperturbation_triple_cases": 24
+  },
+  "low_cut": {
+    "completed_vertices": 10,
+    "occurrence_cycle_lengths": [
+      7,
+      8,
+      5
+    ],
+    "old_cut": 2,
+    "necessary_u_order": [
+      "UA",
+      "T",
+      "UB",
+      "UC"
+    ],
+    "possible_side_assignments": 0
+  },
+  "stresses": {
+    "n": 12,
+    "m": 24,
+    "essential_cut": 6,
+    "stress_rank": 3,
+    "direction_rank": 21,
+    "deletion_ranks": {
+      "a01": 17,
+      "a02": 18,
+      "a12": 19,
+      "b01": 19,
+      "b02": 19,
+      "b12": 19,
+      "u0": 18,
+      "u1": 18,
+      "u2": 18,
+      "v0": 18,
+      "v1": 18,
+      "v2": 18
+    }
+  }
+}

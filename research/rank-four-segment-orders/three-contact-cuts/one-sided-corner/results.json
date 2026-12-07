@@ -1,0 +1,148 @@
+[
+  {
+    "anchors": [
+      [
+        "-778137023/166955880",
+        "-611181143/166955880"
+      ],
+      [
+        "-89116469/19925727",
+        "-29339288/6641909"
+      ],
+      [
+        "-14/3",
+        "-8/3"
+      ],
+      [
+        "-29/5",
+        "6/5"
+      ]
+    ],
+    "far_exponent": 2,
+    "literal": {
+      "literal_pairs": 968,
+      "points": 44,
+      "segments": 22,
+      "supports": 11
+    },
+    "matching_cap_pairs": [],
+    "source": 4,
+    "target": 7,
+    "weight_exponent": 2
+  },
+  {
+    "anchors": [
+      [
+        "-2323987/511560",
+        "-1812427/511560"
+      ],
+      [
+        "-139639/31892",
+        "-131889/31892"
+      ],
+      [
+        "-14/3",
+        "-8/3"
+      ],
+      [
+        "-29/5",
+        "6/5"
+      ]
+    ],
+    "far_exponent": 2,
+    "literal": {
+      "literal_pairs": 2048,
+      "points": 64,
+      "segments": 32,
+      "supports": 16
+    },
+    "matching_cap_pairs": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "source": 9,
+    "target": 7,
+    "weight_exponent": 2
+  },
+  {
+    "anchors": [
+      [
+        "-314854219/83477940",
+        "-231376279/83477940"
+      ],
+      [
+        "-56132339/19925727",
+        "3644842/6641909"
+      ],
+      [
+        "-14/3",
+        "-8/3"
+      ],
+      [
+        "-49/5",
+        "-114/5"
+      ]
+    ],
+    "far_exponent": 2,
+    "literal": {
+      "literal_pairs": 1800,
+      "points": 60,
+      "segments": 30,
+      "supports": 15
+    },
+    "matching_cap_pairs": [],
+    "source": 4,
+    "target": 11,
+    "weight_exponent": 2
+  },
+  {
+    "anchors": [
+      [
+        "-1929247/511560",
+        "-1417687/511560"
+      ],
+      [
+        "-95779/31892",
+        "-309/31892"
+      ],
+      [
+        "-14/3",
+        "-8/3"
+      ],
+      [
+        "-49/5",
+        "-114/5"
+      ]
+    ],
+    "far_exponent": 2,
+    "literal": {
+      "literal_pairs": 6272,
+      "points": 112,
+      "segments": 56,
+      "supports": 28
+    },
+    "matching_cap_pairs": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "source": 13,
+    "target": 15,
+    "weight_exponent": 2
+  }
+]

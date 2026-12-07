@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={One-Sided Reinsertion at Rank Four},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{One-Sided Reinsertion at Rank Four}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the non-strict segment model at rank four and point degree two, an adjacent pair of three-contact supports can be restored when one of its remote contacts may approach the corresponding old corner. The other remote contact can be chosen in any nonempty open admissible interval, even at positive distance from its old corner. The rule is constructive, covers every singleton choice, and yields a labelled deletion equivalence. It gives rational drawings for an unbounded family of three-connected mixed-degree carriers with no nontrivial cut of at most three contacts. An appendix gives a literal real-polynomial encoding, its five-line calibration, and an exact extension of a fixed input beyond the previously tested two-lane relay construction.
+\end{abstract}
+
+\section{Model and local result}
+
+A segment drawing assigns distinct points to vertices and distinct closed segments to hyperedges. Point membership in a segment must agree exactly with the prescribed incidences. Overlaps and ordinary crossings are permitted. Dobler et al.~\cite[Section~7]{dobler} ask about recognition at rank four and point degree at most two.
+
+We use the marked carrier of~\cite[Theorem~1]{orders}. Each carrier vertex represents a support and each carrier edge prescribes one marked contact between its endpoints. A constrained support has two nonempty blocks of size at most two. One block must lie strictly before the other, with either orientation allowed. A free support has no block condition. On a split support two private overlap vertices are shared by its two segments. Each segment contains one of the exclusive blocks and those two private vertices. For a generic marked layout choose the private vertices inside the block gap away from other supports and take the incident-point hulls. This gives a literal drawing. Restrictions keep surviving contacts and drop the block separation if one block becomes empty. The carrier formulation admits generic support layouts when feasible, and this formulation puts no planarity requirement on the instance.
+
+The earlier near-line rule~\cite{eight} moved both new supports near their common neighbour. Their remote contacts approached the two old corners. The fixed-layout interval test of~\cite{nine} handles even arbitrary distant windows by a finite case analysis. Theorem~\ref{thm:one} gives a sufficient condition directly from one nearby corner. Corollary~\ref{cor:prism} applies it to a family where the smaller cut rules give no factorization.
+
+\begin{theorem}\label{thm:one}
+Let \(P,Q\) be adjacent degree-three supports with neighbours \(X,Y,Q\) and \(X,Z,P\), respectively, where \(X,Y,Z\) are distinct. Fix any generic layout after deleting \(P,Q\), respecting the surviving block prescriptions. Suppose the allowed open interval for \(QZ\) on \(Z\) contains the old crossing \(XZ\) in its interior. Let the interval for \(PY\) on \(Y\) be any nonempty open interval allowed by its block. Then the two supports can be reinserted for every singleton choice at \(P,Q\), including free choices. The old supports and surviving true contacts stay fixed. Rational data give rational reinsertion.
+
+In particular, the labelled deletion is a realizability equivalence whenever \(Z\) is free, or \(XZ\) is a marked contact in the same block on \(Z\) as \(QZ\). This implication only requires the original blocks on \(X,Y,Z\).
+\end{theorem}
+
+\begin{proof}
+Normalize the three retained supports to \(X:y=0\), \(Y:x=0\), \(Z:x+y=1\). Let \(PX=(a,0)\), \(QX=(d,0)\), and pick \(PY=(0,b)\) from its nonempty open interval, with \(b\ne0\). The support \(P\) goes through the first and third points. Give \(Q\) the equation
+\[
+                  y=\eta(x-d),\qquad \eta\ne0.
+\]
+Then only \(Q\) tends to \(X\) as \(\eta\to0\). Writing \(t\) for the parameter of \(PQ\) on \(P(t)=(a(1-t),bt)\) and \(c_\eta\) for the abscissa of \(QZ\) gives
+\begin{equation}\label{eq:contact}
+  t=\frac{\eta(a-d)}{b+\eta a},\qquad
+  c_\eta=\frac{1+\eta d}{1+\eta}.
+\end{equation}
+For small \(|\eta|\) the coordinate order on \(Q\) is that of \((d,1,a)\), in the order \(QX,QZ,QP\). Choose \(a,d,1\) distinct. On \(P\) the contact parameters are \(0,1,t\), and \(t\to0\). The remote contact is always extreme. The common contact is extreme for \(t>0\) and the mutual contact is extreme for \(t<0\). The two signs of small \(\eta\) give both signs of \(t\), independently of the chosen order on \(Q\). Also \(c_\eta\to1\), so either sign of small \(\eta\) places \(QZ\) in its specified open window.
+
+It remains to choose \(a,d\) satisfying the original split on \(X\), with the prescribed singleton extreme in \((d,1,a)\). If the returning contacts belong to the same block, put them far in its common admissible half-line on the same side of \(1\), and choose their order to make the desired point extreme. If they are in opposite blocks, orient the coordinate for this order argument so that \(a<d\). The allowable choices can be written as \(a<u\), \(d>\ell\), with \(\ell<u\), and \(a<d\). Here \(\ell\) bounds the lower surviving block from above and \(u\) bounds the upper surviving block from below. Missing bounds may be replaced by compatible finite bounds. In the reversed orientation the old corner has another scalar coordinate \(k\) instead of \(1\). For either orientation write \(k\) for the old corner. For a common or mutual singleton take \(a<k<d\) using the unbounded ends. For a remote singleton, if \(\ell<k\), choose \(\ell<d<k\) and \(a<\min(u,d)\). Otherwise \(k<u\), so choose \(k<a<u\) and \(d>\max(\ell,a)\). These are strict choices. A free \(X\) leaves all these choices available.
+
+The choices of \(a,b,d\) can avoid all parallelisms and concurrences involving \(P\) and the retained supports, and can keep \((d,0)\) away from every intersection of already chosen supports. Intercepts on \(X,Y\) vary independently in an open set, and each forbidden parallel direction or forbidden point for \(P\) excludes a proper subset with empty interior. Each forbidden coincidence for \(d\) excludes a single coordinate. Once these choices are made, the pencil of \(Q\) through \((d,0)\) has only finitely many exceptional slopes. The strict order tests and open intervals hold for all sufficiently small slopes of the required sign. This proves the construction and permits rational choices. Reconstruct the private overlap vertices from the final block gaps.
+
+When \(X Z\) is a marked contact in the same block as \(Q Z\), the opposite block's surviving contacts all stay strictly to one side of \(X Z\). Thus the interval induced on \(Z\) contains \(X Z\) in its interior. A free \(Z\) has the same property. The interval on \(Y\) is nonempty after any feasible restriction because the surviving blocks are separated. This proves extension for any generic reduced layout under the labelled condition. Restriction is the converse implication.
+\end{proof}
+
+\paragraph{One-sided endpoint.} With \(a,d,b\) fixed, if the permitted \(Z\) interval has \(1\) as an endpoint, the required direction of \(c_\eta-1\) may conflict with the sign of \(t\) needed on \(P\). For small \(|\eta|\) their sign product is the sign of \((a-d)(d-1)/b\), since
+\[
+ t(c_\eta-1)=\frac{\eta^2(a-d)(d-1)}{(b+\eta a)(1+\eta)}.
+\]
+This is an exact compatibility test for the indicated limit with strict \(Q\) order. If the window on \(Z\) misses the corner even in closure, this limit cannot work. Neither failure decides other insertions.
+
+\section{A mixed-degree family beyond the small contact cuts}
+
+For \(k\ge5\), take the prism with two disjoint \(k\)-cycles \(v_i,w_i\) and matching rungs \(v_iw_i\). Replace \(v_0\) by a triangle \(X,P,Q\), reattaching to \(w_0,v_1,v_{k-1}\) at \(X,P,Q\), respectively. Put \(Y=v_1\), \(Z=v_{k-1}\), and add the two edges \(XZ,Yw_2\). The four vertices \(X,Y,Z,w_2\) have degree four and the rest degree three.
+
+\begin{corollary}\label{cor:prism}
+For every \(k\ge5\), every block prescription on this carrier with \(XZ,QZ\) in the same block on \(Z\) has a rational segment drawing of rank at most four and point degree at most two. The carrier is three-connected and has no cut of at most three contacts with both parts containing at least two supports.
+\end{corollary}
+\begin{proof}
+Delete \(P,Q\). Remove \(X\), then sweep the top chain from \(Z=v_{k-1}\) down to \(Y=v_1\), and then remove the bottom cycle. Each removal is of current degree at most two. The bottom loses the extra contact at \(w_2\) when \(Y\) is removed. Reversing a degree-two removal restores contacts chosen in the open windows on at most two old lines. Each at most two-contact new support satisfies any required separation, and generic choices preserve the existing marks. This is the standard carrier peeling step~\cite{orders}. Starting from no supports gives a rational reduced drawing. Apply Theorem~\ref{thm:one} for the last two supports.
+
+The original prism is three-connected. For two deletions in one cycle the other cycle is intact and every surviving vertex of the broken cycle has its rung. For one deletion per cycle the two remaining paths still have rungs between them. A triangle replacement of a cubic vertex with distinct attachments preserves three-connectivity. If the triangle survives, paths in the old graph lift across the triangle. When at least one triangle vertex is deleted, the old prism with \(v_0\) and at most one other vertex deleted is connected, and the surviving triangle path has a surviving attachment. Added chords preserve this connectivity.
+
+A cut of at most three edges in the prism must isolate a vertex. If both layer cycles split, each contributes at least two crossings. If one splits, the number of cross-rungs is the number of its vertices on the side away from the unbroken layer, and at most one is possible. If neither splits and the layers are separated, there are \(k\) cross-rungs. In the modified graph, if the new triangle is all on one side, contract it to apply the prism cut fact. The cut isolating the whole triangle has the extra crossing \(XZ\) and thus has size four. If the new triangle itself splits, it contributes two edges. If the old vertices also split, the prism minus \(v_0\) is two-connected, so their cut contributes at least two more. If all old vertices are on one side, the new vertices on the other side must number at most one to keep the cut at most three, by their distinct attachments. This proves the cut bound.
+\end{proof}
+
+For \(k=5\), the replay uses twelve supports and twenty marked contacts. The retained marks give the windows \(b>1/2\) on \(Y\) and \(c>1/2\) on \(Z\), with old corners \(0\) and \(1\). The first old corner misses the closure. The \(X\) split gives \(a<2\), \(d>1\), and \(a<d\). For singleton \(PX\) and singleton \(QZ\), take \(a=3/2,d=3,b=2,\eta=-1/32\). The exact returned values are \(t=3/125\), \(c_\eta=29/31\). The same retained supports and true contacts give exact witnesses for all nine singleton pairs, each with 44 vertices and 24 segments. The replay checks all literal incidences, three-connectivity, the small edge cuts, and the marked triple separators of this carrier. Its only separating marked path isolates one support.
+
+Lean 4 verifies the scalar half-line choices, the identities~\eqref{eq:contact}, the singleton and endpoint sign implications and the displayed rational witness. The geometry, carrier deletion reduction and prism argument are in the written proof. The general rank-four recognition problem remains open.
+
+\appendix
+\section{Bounded audit of a buffered comparison}
+
+We used the exact point--segment encoder to test the two-lane comparison of~\cite{comparison} with one relay per lane. For a segment with endpoints \(A,B\), literal incidence of a point \(p\) is the conjunction
+\[
+  \det(p-A,B-A)=0,\qquad (p-A)\mathbin{\cdot}(p-B)\le0.
+\]
+Use its negation for every forbidden incidence. Distinct point labels have different coordinates. Distinct segment labels cannot have identical unordered endpoint pairs. The formula includes a singleton segment when \(A=B\), since the dot inequality becomes \(\|p-A\|^2\le0\). It includes incidental crossings and arbitrary overlaps. The free-search option may eliminate endpoints of free segments with at least two incident marks. Their required marks are collinear and a prohibited mark is excluded from every pair segment, equivalently from their hull. The hulls preserve distinctness because their named incidence sets differ. Any pinned endpoints remain unchanged.
+
+\paragraph{Known controls.} The negative input has the original five-line split blocks of~\cite{five}, with the contact graph \(K_5\) minus edge \(12\). The rows are \(3\mid45,\ 3\mid45,\ 12\mid45,\ 12\mid35,\ 13\mid24\). Its positive control replaces only the last split by \(12\mid34\). Both tables include the private overlap pair on each support. The last three supports form a triangle in any drawing. If their three contacts were collinear, the middle one would be in the union interval of the third row despite having no incidence there. Normalize these supports to \(x+y=1,x=0,y=0\). For \(i=1,2\), let \((a_i,0),(0,b_i)\) be contacts with the axes, and let \(t_i\) be the affine parameter of the contact with \(x+y=1\) along the same line. The first two singleton splits force \(t_i\notin[0,1]\), hence \((a_i-1)(b_i-1)>0\). The axis splits force \(a_1>0,a_2<1\) and then both \(b_i<0\). Hence \(0<a_1<1\), and the line-1 contact with \(x+y=1\) lies strictly between \((0,1)\) and \((1,0)\), violating the third split. Thus the negative control is independently impossible. The positive control uses \(y=-2-2x\), \(y=-5-5x/2\) for lines 1 and 2. Its full 19-point, 10-segment rational table replays. An extra control covers overlap, an unmarked proper crossing and a singleton segment in the same instance.
+
+\paragraph{A deformed fixed input.} The old input references are still \(x=0,1\) pointing up. The left signal stays at \((1/4,1)\) while the right signal moves from \((3/4,1)\) to \((-1/4,-1)\), along the right incoming carrier. Its owner is now the segment from \((-1/4,-1)\) to \((-1/4,1)\). The new input areas are \(-1/2,5/2\), so this is a disagreement instance. The earlier continuation rule would place the right intermediate signal at \((-2,-9/2)\). Its comparison carrier to \((1/2,-9/2)\) would be parallel to the required auxiliary, so the old open-neighbourhood construction does not supply a drawing here.
+
+The stored extension uses the previous right incoming carrier with the new right signal on its exterior tail, and uses the previous intermediate geometry. It recomputes the needed free segment hull and keeps all 12 fixed input points and the exact endpoints of all six fixed input segments. The full rational witness has 41 points and 20 segments, each of rank at most four, and all point degrees at most two. All \(820\) point--segment pairs are checked independently of the solver. This settles the selected input only.
+
+\paragraph{Solver scope.} The Z3 QF\_NRA runs use a five-second engine limit and a 6.5-second subprocess deadline per case. Free search reached that deadline on the positive five-line input, on the negative input, and on the fixed buffered input. The model checks return satisfiable on the exact rational data. The literal negative formula returns unsatisfiable with the redundant normalized block and intercept consequences above. The analytic impossibility proof and its normalized Lean theorem from~\cite{five} justify this calibration independently of solver search. The free-search limits do not decide existence, and the fixed buffered model is not a universal extension theorem.
+
+\paragraph{AI assistance.} GPT-6.2 Sol assisted with the derivations, implementation, exact replay, Lean checks and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \& Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section~7}.
+\bibitem{orders}
+C. C. Hsu. \emph{A Line-Order Reduction for Rank-Four Segment Representability}. Research manuscript, 2026.
+\bibitem{eight}
+C. C. Hsu. \emph{Two Eight-Line Carriers and an Adjacent-Pair Elimination Rule}. Local research draft, 2026.
+\bibitem{nine}
+C. C. Hsu. \emph{Exact Triangle Insertion for Rank-Four Segment Orders}. Local research draft, 2026.
+\bibitem{five}
+C. C. Hsu. \emph{A Sharp Five-Line Obstruction to Block-Separated Segment Representations}. Research manuscript, version 2, 2026.
+\bibitem{comparison}
+C. C. Hsu. \emph{Comparing Oriented Sides in Rank-Four Segment Representations}. Local draft at revision \texttt{f005501}, 2026.
+\end{thebibliography}
+\end{document}

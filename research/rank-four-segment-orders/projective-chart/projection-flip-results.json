@@ -1,0 +1,638 @@
+{
+  "complete_five": {
+    "counts": {
+      "also_excluded_by_parity": 96,
+      "rational_yes": 147
+    },
+    "stronger_negative_control": null
+  },
+  "cycle_squares": {
+    "NNNNNNN": {
+      "has_projection_path": false,
+      "single_projection_exists": true,
+      "start_states_examined": 8
+    },
+    "NNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "NNNNNNNNN": {
+      "has_projection_path": false,
+      "single_projection_exists": true,
+      "start_states_examined": 30
+    },
+    "NNNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "NNNNNNNNNNN": {
+      "has_projection_path": false,
+      "single_projection_exists": true,
+      "start_states_examined": 102
+    },
+    "NNNNNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "NNNNNNNNNNNNN": {
+      "has_projection_path": false,
+      "single_projection_exists": true,
+      "start_states_examined": 330
+    },
+    "SNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "SNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "SNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "SNNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "SNNNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "SNNNNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "SNNNNNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "XNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "XNNNNNNN": {
+      "has_projection_path": false,
+      "single_projection_exists": true,
+      "start_states_examined": 26
+    },
+    "XNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "XNNNNNNNNN": {
+      "has_projection_path": false,
+      "single_projection_exists": true,
+      "start_states_examined": 74
+    },
+    "XNNNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    },
+    "XNNNNNNNNNNN": {
+      "has_projection_path": false,
+      "single_projection_exists": true,
+      "start_states_examined": 216
+    },
+    "XNNNNNNNNNNNN": {
+      "has_projection_path": true,
+      "single_projection_exists": true,
+      "start_states_examined": 1
+    }
+  },
+  "invalid_direction_witness": {
+    "actual_crossing_order": [
+      [
+        2,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "actual_flip_order": [
+      0,
+      2,
+      5,
+      1,
+      3,
+      4
+    ],
+    "actual_intercepts": [
+      -13,
+      -17,
+      -26,
+      -16,
+      -1,
+      29
+    ],
+    "actual_phase": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "actual_slopes": [
+      -10,
+      1,
+      -6,
+      8,
+      12,
+      -5
+    ],
+    "invalid_direction_witness": {
+      "events": [
+        [
+          0,
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            3,
+            1,
+            1,
+            3,
+            2
+          ]
+        ],
+        [
+          2,
+          [
+            1,
+            1,
+            0,
+            0,
+            1,
+            3,
+            2,
+            3,
+            1,
+            1,
+            3,
+            2
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0,
+            2,
+            1
+          ]
+        ],
+        [
+          3,
+          [
+            1,
+            1,
+            0,
+            0,
+            2,
+            1,
+            2,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          4,
+          [
+            3,
+            3,
+            2,
+            0,
+            3,
+            0,
+            2,
+            1,
+            2,
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          5,
+          [
+            4,
+            4,
+            3,
+            1,
+            4,
+            0,
+            2,
+            1,
+            3,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "initial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "profile": [
+      [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "strict_cycle": [
+      [
+        3,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "octahedral": {
+    "counts": {
+      "also_excluded_by_parity": 116,
+      "passes_parity": 18,
+      "rational_yes": 595
+    },
+    "stronger_negative_control": [
+      [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ]
+  },
+  "one_separator_counterexample": {
+    "flip_witness": {
+      "events": [
+        [
+          0,
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            2,
+            2,
+            1
+          ]
+        ],
+        [
+          2,
+          [
+            1,
+            2,
+            0,
+            0,
+            2,
+            2,
+            0,
+            2,
+            2,
+            1
+          ]
+        ],
+        [
+          4,
+          [
+            1,
+            2,
+            0,
+            0,
+            2,
+            2,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          1,
+          [
+            2,
+            2,
+            0,
+            1,
+            2,
+            2,
+            2,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          3,
+          [
+            2,
+            2,
+            0,
+            1,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "initial": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "intercepts": [
+      0,
+      -8,
+      -8,
+      0,
+      -5
+    ],
+    "literal_pairs": 200,
+    "mismatch_counts": {
+      "4": 20,
+      "6": 10,
+      "10": 2
+    },
+    "points": 20,
+    "profile": [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "segments": 10,
+    "slopes": [
+      0,
+      3,
+      1,
+      4,
+      2
+    ],
+    "supports": 5
+  }
+}

@@ -35,6 +35,9 @@ import TokenOrder
 import DirectionalDiameter
 import ReflectPlaquette
 import FiveLineObstruction
+import TwoSeparator
+import TriangleCuts
+import AdjacentPair
 import OrthogonalGuards
 import ProjectiveArithmetic
 import ProjectiveChart
@@ -105,7 +108,7 @@ elab "#audit_research" : command => do
     `OrthogonalEmbeddability,
     `CycleClosure, `FourCut, `FiveCut, `CubicLabels, `QuadrilateralPorts, `CycleSign, `CycleFlex,
     `AxisLinearPatches, `RepresentationCollisions,
-    `BagPhases, `TokenOrder, `DirectionalDiameter, `ReflectPlaquette, `FiveLineObstruction,
+    `BagPhases, `TokenOrder, `DirectionalDiameter, `ReflectPlaquette, `FiveLineObstruction, `TwoSeparator, `TriangleCuts, `AdjacentPair,
     `OrthogonalGuards, `ProjectiveArithmetic, `ProjectiveChart, `BoundedOrthogonality,
     `SparseEditHardness, `HardnessFeasibility, `PhysicalAffine, `PositiveStar,
     `MatroidOrthogonality, `OrthogonalConventions, `DawarShahCounterexamples,

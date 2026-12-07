@@ -1,0 +1,510 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={Four-Contact Cuts with Repeated Receivers},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Four-Contact Cuts with Repeated Receivers}
+\author{Chia Chuan Hsu}
+\date{7 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend four-contact gluing for the non-strict
+rank-four segment problem to cuts in which two
+contacts can share a receiver. Theorem~\ref{thm:repeat}
+classifies the possible point types of the four
+far contacts. A common projective chart is
+available when the moving ray frame contains
+the origin even on its boundary.
+Consequently a cut of type \(2,1,1\) on each
+side factors if both repeated receivers can
+put their two contacts together on either
+tail, or if one single port on each side can
+reverse independently.
+A fixed far-tail obstruction and a rational
+realization of its unrestricted carrier
+distinguish the gluing criterion from general
+nonrealizability.
+\end{abstract}
+
+\section{Far contact types}
+
+Work with a simple marked-line carrier for the
+rank-four, point-degree-two non-strict segment
+question~\cite[Section 7]{dobler}.
+Each contact slot names a receiver line and
+a permitted unbounded tail. A two-block
+prescription at a support orders the two
+groups of contacts in disjoint intervals.
+We consider a simple cut with four labelled
+edges. On either side a receiver may bear up
+to two of the cut contacts. All other
+marked contacts on both sides remain fixed
+within their respective layouts.
+We may move an entire side by an affine
+or a projective map with a common affine
+chart for its old marks and four new
+contacts.
+
+A strict frame of four points has one of
+seven types up to reflection: four types
+\(I_i\) identify the point in the interior
+of the triangle of the other three, and
+three types specify a convex quadrilateral
+by its diagonal pairing.
+Write \(C_{ij}\) for the quadrilateral
+whose two diagonals pair \(i,j\) and their
+complements. In particular \(C_{ij}\)
+equals the type indexed by the complement.
+Write \(E_{ij}\) for the set of the two
+convex types in which \(i,j\) are adjacent.
+The earlier matching-cut test~\cite{far}
+covers four distinct receiver directions.
+Generic fixed side layouts have different
+directions at distinct receivers.
+
+\begin{theorem}[Repeated far rays]\label{thm:repeat}
+Suppose labels \(i,j\) use one receiver
+and labels \(k,l\) use two other receivers.
+The strict types available in arbitrarily
+far tails are as follows.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Directions & Available types\\
+\midrule
+Same ray, three rays enclose the origin
+ & interior type of the nearer repeated label\\
+Same ray, middle slope in an open half-plane
+ & \(I_i,I_j,C_{ij}\)\\
+Same ray, extreme slope in an open half-plane
+ & the interior type of the middle slope, and \(E_{ij}\)\\
+Opposite rays, other two rays on different sides
+ & \(C_{ij}\) and one of \(I_i,I_j\)\\
+Opposite rays, other two rays on the same side
+ & \(I_k,I_l\) and their angular convex type\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the fourth row, the possible interior
+label is the repeated end towards the
+intersection of the other two points'
+joining segment with the repeated line.
+In the first row both interior types
+are available if either radial order
+is permitted. A radial order can also
+be fixed beforehand.
+\end{theorem}
+
+\begin{proof}
+Choose the origin on the repeated receiver.
+The two repeated points are exactly on
+their indicated rays. On the other lines
+the directions of distant points are
+arbitrarily close to the indicated
+tail directions. All comparisons of
+distinct directions are strict and
+persist uniformly beyond a common
+distance. This lets us analyze exact
+rays from the origin.
+
+For a repeated ray and two other
+directions enclosing zero, the farther
+repeated point and the other two points
+give a triangle containing zero.
+The nearer repeated point is strictly
+inside that triangle. Every positive
+choice of distances has that type.
+
+In a strict half-plane send a point
+\((x,y)\) to \((y/x,1/x)\), with \(x>0\)
+on all rays. This preserves affine type
+and puts the two repeated points on one
+vertical line. If that line has middle
+abscissa, the convex case requires the
+two repeated points to lie on opposite
+sides of the chord of the other two;
+otherwise the point closer to the chord
+can be interior. Both interior labels
+are obtained by placing the two points
+above or below the chord, including
+when their relative vertical order is
+chosen beforehand.
+If the repeated line has an extreme
+abscissa, both its points are extreme.
+The middle abscissa can be interior,
+or it can lie on either hull path
+between the vertical pair and the
+other extreme. Varying the heights
+realizes the listed choices.
+
+With opposite repeated rays put them on
+the horizontal axis. When the other
+points are on opposite sides of it,
+their segment meets the axis at \(H\).
+For directions \(u\) above and \(v\)
+below, and positive distances \(a,b\),
+the first coordinate of \(H\) is
+\[
+             \frac{-ab\det(u,v)}{a u_y-b v_y}.
+\]
+It has a fixed nonzero sign.
+If \(H\) lies between the two repeated
+points the frame is convex with their
+pair as a diagonal. Otherwise the
+repeated point on the side of \(H\)
+is in the triangle of the other three.
+Choose that repeated point farther
+or nearer to obtain both possibilities.
+
+If both other rays are on the same
+side of the repeated line, its two
+points form a supporting edge of the
+hull. The cyclic order of the convex
+choice is determined by the order
+of the rays about the origin on that
+edge. A near point on either of the
+other rays is inside the triangle of
+the three remaining points. Both
+interior choices are therefore available,
+as is the convex choice.
+
+All the listed types have strict
+witnesses on the rays. Uniform dilation
+along the rays and use of actual receiver
+anchors preserves a strict witness.
+Conversely the preceding arguments apply
+to every sufficiently far choice even
+when the relative distances vary without
+bound, since the two repeated points
+are on their exact rays and all distinct
+angular comparisons persist.
+\end{proof}
+
+With two repeated receivers on one side,
+take their common intersection as the
+origin. There is a single strict type
+per prescribed radial order and signs.
+If both pairs use opposite rays, the
+two pairs are the diagonals.
+If just one pair uses opposite rays, the
+nearer point of the co-directed pair
+is interior. If both pairs use one ray
+each, the four points form a convex
+quadrilateral with the two repeated
+pairs as sides, and their radial orders
+give its cyclic order.
+These tests apply to rays on the actual
+lines through their intersection.
+
+\section{Gluing and reversible ports}
+
+\begin{theorem}[Four-contact far gluing]\label{thm:gluing}
+Suppose each receiver carries at most
+two cut contacts, and co-directed
+contacts on any repeated receiver can
+use either radial order when they belong
+to one prescribed block.
+If both sides have their chosen tails
+in strict open half-planes, affine
+gluing is available for independently
+admissible tails.
+Otherwise gluing in arbitrarily far
+tails by a safe projective map is
+possible exactly when the strict
+available-type sets intersect.
+The shapes of both old layouts and
+their marked orders are retained up
+to the map of one side.
+\end{theorem}
+
+\begin{proof}
+Use the affine far-tail construction
+of~\cite{far} in the strict-half-plane
+case. The stated same-block assumption
+lets the map choose the order of any
+co-directed contacts.
+
+Otherwise choose one side whose ray
+directions are not in a strict open
+half-plane as the side to move.
+For a matching type select a strict
+ray witness on each side.
+On the moving side the origin lies
+in the closed hull of the four ray
+points. If there is no antipodal pair,
+this follows from angular enclosure.
+If there is an antipodal pair, its
+two points already span the origin,
+even when the other two points are
+on the same side.
+
+For strict frames of the same type,
+the projectivity matching the labelled
+points has a common positive
+denominator on the four source
+points. One can see this by using
+the barycentric coordinates of
+the fourth point in the first-three
+frame: the diagonal scaling entries
+are the target/source coordinate
+ratios, all positive.
+The denominator of the limiting
+projectivity is therefore positive
+at the origin, including the boundary
+case. With common large scale \(R\)
+on both sides, the scaled actual
+frames converge to the ray frames.
+The matrices in those normalized
+coordinates have convergent entries,
+and the original bounded old marks
+on the moving side, after division
+by \(R\), converge to zero. The
+denominator at every such mark is
+positive for all sufficiently large
+\(R\). The denominator can change
+sign outside these neighborhoods
+without affecting the required
+segments. Its positivity at all
+four contact points also holds.
+
+The new contacts can be made
+transverse. If a contact shares
+its receiver with another port on
+either side, equality of its two
+transformed support lines would
+force a point from the other
+receiving line to lie on it.
+This is precluded by choosing far
+marks away from the other old
+receivers and by strictness of the
+four-point frame. For a marker on
+two single-port receivers, choose
+three of the frame points fixed
+and vary the fourth on one of the
+remaining receiver lines.
+In barycentric coordinates this
+varies the ratio of two diagonal
+scalings, since the affine ratio
+level lines run through the fixed
+first marker and the varied
+receiver avoids it.
+It follows that coincidence of
+those two support lines is a
+proper algebraic condition, as
+in the distinct-receiver case
+of~\cite{far}.
+A small general perturbation
+of the projectivity then avoids
+all undesired parallelism and
+triple concurrence; the allowed
+tails and positive denominators
+persist. Rational choices suffice.
+
+A common-sign map preserves
+strict affine type, proving
+necessity for strict frames.
+If a matched frame has a collinear
+triple, its middle label is
+the same on both sides.
+That point can move within its
+permitted tail transversely to
+the line of the triple, giving
+the strict interior type with the
+same label. Otherwise its receiver
+would itself contain the entire
+triple, impossible sufficiently
+far when receiver multiplicity
+is at most two. If all four
+points were collinear, this would
+also be impossible on a side
+with a repeated receiver or with
+strict angular enclosure.
+In the remaining case both sides
+are in strict half-planes and
+the affine gluing already applies.
+Thus degenerate triples do not
+give extra matches.
+\end{proof}
+
+\begin{corollary}[Factorization of four-contact cuts]\label{cor:cuts}
+In the marked-line carrier, a cut
+of type \(2,1,1\) on each side
+factors into its two restrictions
+in either of the following cases.
+\begin{enumerate}
+\item The two cut contacts at each repeated
+receiver belong to one block, or that
+receiver is free.
+\item On each side a single-port receiver can
+reverse its tail independently.
+\end{enumerate}
+Both rules cover overlapping repeated-label
+pairs, as in a three-edge path plus one
+independent edge, and disjoint repeated pairs.
+If the other side is a matching, a single
+independently reversible single port on the
+\(2,1,1\) side suffices. Two independently
+reversible single ports on a \(2,1,1\) side
+supply all seven types and suffice even
+against a side with two repeated receivers.
+\end{corollary}
+
+\begin{proof}
+On a repeated receiver with both returning
+contacts in one block, the contacts can
+use either common tail and either radial
+order. This holds also for a free repeated
+receiver. Take the union of the two
+common-ray choices. If the other rays are
+on the same side of the repeated line,
+the union is \(E_{ij}\cup\{I_k,I_l\}\).
+If the other rays straddle it, one
+orientation encloses zero and the other
+has a middle repeated slope. The union
+is \(\{C_{ij},I_i,I_j\}\).
+The two repeated label pairs on opposite
+sides of a simple cut cannot be equal,
+since that would duplicate a carrier
+edge. Two unions of these forms on
+distinct pairs always intersect.
+For the mixed form their relevant
+interior label sets have a common
+element. For the two larger forms
+one of the three convex types is
+common. For the two smaller forms,
+overlapping pairs share an interior
+label, and complementary pairs
+share the same diagonal type.
+
+On a side of type \(2,1,1\),
+reversing one single ray gives at
+least five types in total.
+With an antipodal pair the two
+choices give a boundary and an
+enclosing case, with their two
+convex types distinct and with
+three different eligible interior
+labels. With a same-direction pair,
+the choice placing both single rays
+on the same side gives the two
+adjacent convex types and one
+interior label. The other choice
+adds the two repeated interior
+labels, and can also add the
+diagonal type.
+Two single reversals give all
+seven. With antipodal repeats
+the two same-side choices
+give the two adjacent convex
+types and both single interior
+labels. The two straddling
+choices give the diagonal
+type and both repeated
+interior labels. With co-directed
+repeats the same-side choices
+again give both single interior
+labels and the two adjacent
+convex types. The opposite-side
+choices add the repeated
+interior labels and the diagonal
+type. Lean checks these finite
+unions with the three underlying
+ray directions ordered.
+
+In particular two sets of size
+at least five intersect.
+A matching side has at least
+three types by~\cite{far}, so
+the same argument applies.
+Theorem~\ref{thm:gluing}
+then proves factorization from
+arbitrary feasible generic
+drawings of the two restrictions.
+The converse is restriction.
+\end{proof}
+
+\section{Exact controls}
+
+Join two three-line triangles by
+the cut edges
+\(03,04,13,25\), labelling the
+left supports \(0,1,2\) and the
+right supports \(3,4,5\).
+The repeated port pairs on
+the two sides overlap in the
+label of edge \(03\).
+In a positive control the moving
+side is the weak boundary case
+of Theorem~\ref{thm:repeat}.
+One of its old triangle marks
+is at \((1,-3)\), outside the
+contact hull in \(y\ge0\).
+Both normalized ray frames
+have the same interior label.
+The exact projectivity has
+positive denominator at zero
+and at the actual old marks,
+and yields a literal drawing
+on 22 points and twelve
+segments.
+
+For a failure of the far-tail
+method use the left directions
+\((-1,0),(-1,0),(-1,-1),(0,1)\)
+and the right directions
+\((-1,0),(1,1),(1,0),(0,-1)\)
+in the same port ordering.
+The left common ray can be
+jointly reversed, with total
+spectrum \(I_0,I_1,C_{01}\).
+The right has
+\(I_2,C_{02}\).
+They are disjoint. The exact
+angular bounds already hold
+for tail parameters greater
+than \(32\) at the stored
+anchors. The same marked
+carrier has a rational drawing
+when the old layouts are
+allowed to change. The two
+drawings give 528 literal
+point--segment checks in
+total.
+
+\paragraph{Verification.}
+The replay verifies the ray
+type tables using exact area
+tests, the two chart controls,
+and the shared-type test for
+jointly reversible pairs.
+Lean checks the finite type
+unions and denominator
+positivity at the origin of
+two opposite rays.
+The geometry and the
+factorization are written
+proofs. The unrestricted
+rank-four recognition
+complexity remains open.
+
+\paragraph{AI use.}
+GPT-6.2 Sol assisted with the
+derivations, exact replay,
+ Lean checks and manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A.~Dobler, S.~G. Kobourov, D.~Mondal, and M.~N\"ollenburg.
+Representing hypergraphs by point-line incidences.
+Discrete Mathematics \& Theoretical Computer Science,
+2026. \href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+\bibitem{far}
+C.~C. Hsu. Three-contact cuts in rank-four segment representation.
+Research manuscript, 2026.
+\end{thebibliography}
+\end{document}

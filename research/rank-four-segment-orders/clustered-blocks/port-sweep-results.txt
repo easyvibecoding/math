@@ -1,0 +1,5 @@
+distinct sweep sets 192
+supports four_distinct_ends shared_ends
+7 177 146
+8 1553 1068
+9 14963 8848

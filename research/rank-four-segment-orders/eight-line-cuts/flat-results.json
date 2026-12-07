@@ -1,0 +1,33 @@
+{
+  "halfline_and_singleton_controls": 180,
+  "one_sided_boundary_example": [
+    "-3",
+    "5/8",
+    "3/4",
+    "1/16",
+    "1/20",
+    "7/8"
+  ],
+  "different_poles_tight_window_chamber_impossible": true,
+  "outside_closure_chamber_impossible": true,
+  "unbounded_prism_patch_controls": [
+    {
+      "supports": 9,
+      "contacts": 15,
+      "three_connected": true,
+      "generic_rational_layout": true
+    },
+    {
+      "supports": 15,
+      "contacts": 24,
+      "three_connected": true,
+      "generic_rational_layout": true
+    },
+    {
+      "supports": 27,
+      "contacts": 42,
+      "three_connected": true,
+      "generic_rational_layout": true
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite Levels and Parameter Slices for Rank-Four Contact Orders},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Finite Levels and Parameter Slices\\for Rank-Four Contact Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every unoriented rank-four contact profile admits a static
+separation using nine fixed scalar levels. A local choice of block orientations
+and a forest of opposite-sign constraints give a polynomial
+construction. Straight-line geometry introduces further
+conditions. We give rationally realizable profiles on the
+complete five-vertex graph and the octahedron for which
+four arbitrary scalar levels are impossible even in the
+closure of geometric projections. On a given rational affine family
+of scalar vectors of fixed dimension, a rank-based constraint
+generation algorithm decides the existence of a geometric
+closure point in polynomial time. A five-vertex wheel also
+shows that leading signs from two-ended hierarchical choices
+can miss a determinant sign in a fixed total order.
+\end{abstract}
+
+\section{Contact profiles}
+
+We use the carrier reduction of~\cite{orders} for the
+rank-four, point-degree-two question of Dobler et al.\
+\cite[Section 7]{dobler}. Vertices of the carrier \(G\) are
+supporting lines, and edges specify intersections.
+The graph is simple and has maximum degree four.
+At a split support its contact edges are partitioned into
+two nonempty blocks of size at most two. All the contacts
+of one block must precede those of the other in either
+orientation. A free support imposes no order.
+Drawing generic lines and putting two private pins in each
+split gap gives a canonical literal hypergraph
+with rank at most four and point degree at most two.
+Extra line intersections and ordinary segment crossings
+are allowed. The examples below use exactly this lift.
+
+Write \(t_e\) for the contact abscissa, using an affine chart
+with the supporting lines nonvertical. An assignment of
+scalars satisfying the strict block comparisons is
+\emph{static}. Its geometric feasibility requires compatibility
+with line coefficients \(s_v,b_v\) of \(y=s_v x+b_v\).
+For \(S\subseteq V(G)\) with \(|S|\ge2\), let \(A_S(t)\)
+have the rows
+\[
+  (s_u-s_v)t_{uv}+b_u-b_v=0\qquad(uv\in E(G[S]))
+\]
+in the \(2|S|-2\) columns after pinning both coefficients
+at one support. The companion criterion~\cite[Theorem 1]{abscissas}
+says that \(t\) lies in the real closure of generic contact
+abscissa vectors exactly when every \(A_S(t)\) lacks full
+column rank. Call this set \(\mathcal A(G)\).
+The test on a given vector does not enumerate the sets \(S\).
+It splits each nontrivial kernel vector into classes of equal
+affine coefficients and recurs on the proper induced classes.
+A full-rank class supplies a certificate of failure.
+If the test succeeds at a vector with strict separations,
+the companion perturbation yields a nearby generic rational
+drawing retaining those comparisons.
+
+\section{A fixed set of levels for static separation}
+
+\begin{theorem}[Nine static levels]\label{thm:nine}
+Every carrier profile as above has a static assignment with
+values in
+\[
+       \{0,\,-9,-7,-5,-3,\,3,5,7,9\}.
+\]
+An assignment can be constructed in polynomial time.
+\end{theorem}
+
+\begin{proof}
+At a split support name one block \(T\) and the other \(U\).
+An edge joining two split supports is mixed if it uses
+different names at its ends. Starting from arbitrary names,
+flip both names at a support whenever doing so reduces the
+number of mixed edges. Such a flip decreases an integer
+between zero and \(|E(G)|\). Once none is possible, each
+support has mixed degree at most two, since otherwise more
+than half of its edges to other split supports are mixed.
+
+The \(UU\) edges form components that are paths,
+cycles or singletons. Give each component one sign to be
+chosen. Direct each mixed edge from its \(U\) end to its
+\(T\) end. A component of \(UU\) edges supplies at most
+two mixed arc tails in total. An internal path vertex
+or a cycle vertex uses its two \(U\) slots on \(UU\)
+edges, a path endpoint has at most one slot left,
+and a singleton has at most two.
+
+The mixed graph, ignoring orientations, has maximum
+degree two. Separate its edges into maximal directed
+runs and directed cycles. The tail list of a run visits
+its successive arcs in order. A source with two outgoing
+arcs supplies two occurrences, and a sink supplies none.
+Consequently the sign variable of a \(UU\) component
+occurs at most twice over all tail lists. Directed cycles
+have at least three distinct vertices because the carrier
+is simple.
+
+Select opposite-sign constraints between some adjacent tail
+positions, never using a position twice. Maintain a forest
+on the sign variables, adding a selected pair only if it
+joins two different components of that forest. A forest
+component on \(q\) variables has used \(2(q-1)\) of
+their initial tail occurrences. There were at most \(2q\),
+so at most two unused occurrences can belong to that component.
+Among any three consecutive unused tail positions at least
+one of the two adjacent pairs joins different components.
+For a linear run, while at least three positions remain,
+take such a pair in the first three and continue just
+after it. For a cyclic run take one pair in its first
+three, rotate it to the beginning, and continue linearly
+after that pair. The pairs are all satisfiable by two-coloring
+the forest.
+
+In a linear tail list the first chosen pair begins at the
+first or second position. The starts of successive chosen
+pairs differ by at most three, and there are at most two
+positions after the last pair. A monochromatic consecutive
+run of tails cannot contain a whole chosen pair, so has
+at most three positions. It can acquire at most the final
+head vertex when turned into a directed path. In a cyclic
+tail list the wrap between the last and first opposite
+pairs gives at most four same-sign vertices. In particular,
+each same-sign directed graph is acyclic and has longest
+path on at most four vertices.
+
+Let \(r_v\) be the number of vertices of a longest same-sign
+directed path ending at split support \(v\).
+Use the threshold \(2r_v\) or \(-2r_v\) according to its
+component's sign, with \(T\) on the side containing zero.
+An edge with no \(U\) end takes \(0\). An edge with two
+\(U\) ends takes the common sign times \(9\).
+A mixed edge \(v\to w\) takes
+\(\operatorname{sign}(v)(2r_v+1)\).
+If the signs agree, \(r_w\ge r_v+1\), so the scalar is
+between the two thresholds. If they differ, its sign
+already puts it on the \(T\) side at \(w\).
+For an edge with just one split end, use zero at a \(T\)
+end and the sign times \(9\) at a \(U\) end.
+Every split is strict. All flips, forest operations and
+longest path computations take polynomial time.
+\end{proof}
+
+\section{Testing a given affine family}
+
+\begin{theorem}[Fixed-dimensional affine family]\label{thm:fixed}
+Suppose \(G\), a rational affine map
+\(\phi\colon\mathbb R^d\to\mathbb R^{E(G)}\), and a
+parameter domain \(\Omega\) specified by a quantifier-free
+Boolean formula over densely encoded rational polynomials
+in \(d\) variables are given.
+One can decide whether there is \(\theta\in\Omega\) such that
+\(\phi(\theta)\in\mathcal A(G)\) and the prescribed blocks
+are strictly separated at \(\phi(\theta)\).
+For fixed \(d\) this takes polynomial bit complexity.
+At most \(\binom{4(|V|-1)+d}{d}\) rank obstructions
+are added when \(|V|\ge1\).
+\end{theorem}
+
+\begin{proof}
+Add the strict block comparisons to the description of
+\(\Omega\), allowing either block order at each split.
+The cases with no edges or fewer than two supports are
+immediate. Define the nonnegative polynomial
+\[
+  P_S(\theta)=\det\bigl(A_S(\phi(\theta))^{\mathsf T}
+                              A_S(\phi(\theta))\bigr)
+\]
+for each induced set \(S\) with at least two supports.
+It vanishes exactly when \(A_S\) lacks full column rank.
+Its total degree is at most \(4(|S|-1)\).
+
+Maintain a list of some of the equations \(P_S=0\),
+initially empty. Ask for a real algebraic sample in the
+current domain. If it is empty, all possible geometric
+closure points have been excluded. Otherwise evaluate the
+recursive rank test at the sample. A pass supplies the
+desired parameter. On a failure it reports an induced
+set \(S\) with full column rank at that sample. Add
+\(P_S=0\) to the list. The new polynomial is nonzero at
+the sample, whereas all previously added polynomials
+vanish there. It is therefore independent of the
+previous polynomials, over both \(\mathbb Q\) and
+\(\mathbb R\). The vector space of polynomials of total
+degree at most \(4(|V|-1)\) in \(d\) variables gives the
+iteration bound.
+
+In fixed parameter dimension, fixed-dimensional real
+algebraic sampling has polynomial bit complexity in the
+degrees and coefficient sizes~\cite[Section 2.2]{basu}
+\cite[Chapters 13--14]{bpr}. There are polynomially many
+retained polynomials. Each new one has polynomial
+description size: exact evaluation of its determinant on
+a product grid and rational interpolation suffice.
+The evaluations use polynomial bit complexity by rational
+matrix elimination. At a sample, univariate algebraic
+representations and exact arithmetic in its real algebraic
+number field suffice for the recursive rank test. The matrix
+dimensions are polynomial, and exact rank can be computed
+with fraction-free elimination or by standard minor bounds
+in the algebraic field. The positive sample
+may be algebraic. The real closure theorem then gives a
+rational drawing with the designated strict block separation.
+\end{proof}
+
+\paragraph{An irrational parameter.}
+Index \(K_4\) edges in order \(01,02,03,12,13,23\).
+Use the family
+\[
+       t(u)=(0,1,2,u-1,4-2u,3),\qquad 1<u<3/2.
+\]
+Throughout the interval the strict total order is
+\(01<12<02<13<03<23\).
+It induces a valid split by taking the earliest edge
+alone at each support.
+The pinned determinant is \(2u^2-4\) under the
+replay convention. For instance, pinning support \(0\)
+eliminates the remaining intercepts in terms of the three
+slopes and gives the two products of three abscissa differences.
+All proper induced subsets are sparse. Hence the family meets
+\(\mathcal A(K_4)\) only at \(u=\sqrt2\).
+The narrower interval \(1<u<7/5\) has no such point.
+At \(u=\sqrt2\), coefficients
+\[
+   (s_v,b_v)=(0,0),(1,0),(-1/u,1/u),(-u,2u)
+\]
+give the required chart directly. Replacing \(u\) by
+\(99/70\) in the coefficients gives a rational line
+layout with the required order. The latter layout is
+used only for the order and the literal lift.
+
+\section{Four arbitrary levels can fail geometrically}
+
+A strictly monotone projective map on the range of
+a finite set of abscissas preserves the block constraints
+and the ranks of all induced direction matrices. Indeed,
+for \(t'=(\alpha t+\beta)/(\gamma t+\delta)\),
+multiplication of its row by the nonzero denominator
+gives the old row followed by the same invertible
+two-by-two change of slope and intercept columns
+at each support. Pinning a support commutes with that change.
+
+\begin{proposition}\label{prop:four}
+There is a rationally realizable rank-four profile on
+\(K_5\), and another on the octahedral graph, such that
+no \(t\in\mathcal A(G)\) with the profile's strict
+block separations uses at most four distinct values.
+The \(K_5\) profile has a static four-level assignment
+and has no static three-level assignment.
+\end{proposition}
+
+\begin{proof}
+Use supports numbered from zero. At each successive row,
+the entries below give the two blocks as pairs of
+neighbor labels.
+\[
+\begin{array}{c|l|l}
+   & K_5 &\text{octahedral graph}\\ \hline
+0 &12\mid34&23\mid45\\
+1 &02\mid34&23\mid45\\
+2 &03\mid14&01\mid45\\
+3 &01\mid24&01\mid45\\
+4 &02\mid13&03\mid12\\
+5 & &02\mid13
+\end{array}
+\]
+Slopes and intercepts in the two columns can be chosen as
+\[
+\begin{array}{c|r|r}
+   & (s_v)&(b_v)\\ \hline
+K_5 &(3,2,0,4,1)&(-8,-7,0,0,-8)\\
+\text{octahedron}&(-10,-16,-20,12,20,19)&(15,22,-13,29,-22,21).
+\end{array}
+\]
+Their literal lifts, including all nonincidences, are checked
+by the replay.
+
+For any palette of four distinct abscissas, map the
+first, second and last values to \(0,1,2\); the third
+then maps to \(u\) with \(1<u<2\).
+For original values \(a<b<c\) at the first, second and
+last positions, respectively, one such map is
+\[
+ x\longmapsto
+ \frac{2(x-a)(c-b)}
+      {(x-a)(c-b)+(b-a)(c-x)}.
+\]
+Its denominator is positive and it is strictly
+increasing for \(a\le x\le c\). Smaller palettes
+can likewise be placed in \(0,1,2\).
+
+The exact certificate enumerates the strict scalar assignments
+over the four ordered symbols \(0,1,u,2\).
+It visits the contacts in lexicographic edge order
+and prunes a partial assignment only when both orientations
+of some row already fail. Thus all required assignments
+are included, including those that skip a symbol.
+There are 92 for \(K_5\) and 808 for the octahedron.
+For each assignment it finds a nonvanishing maximal
+minor of the full pinned matrix. To compute one such
+minor \(p(u)\), expand the determinant by the slope
+columns. The terms are signed products of the assigned
+abscissas multiplied by two complementary reduced
+incidence determinants. Each reduced incidence determinant
+is zero or \(\pm1\), computed by expanding at a leaf.
+The degree is at most \(n-1\). The replay verifies for each
+of the 900 assignments that
+\[
+          (1+z)^{n-1}p\bigl((1+2z)/(1+z)\bigr)
+\]
+has all coefficients weakly of one sign and at
+least one nonzero. This proves nonvanishing for every
+\(z>0\), hence for the entire interval \(1<u<2\).
+The full rank excludes closure membership.
+Repeating the static recursion over three ordered
+symbols gives zero assignments for the \(K_5\) profile.
+\end{proof}
+
+\section{A limit of hierarchical sign searches}
+
+The five-vertex wheel is a Laman circuit. List its edges
+in order \(01,02,03,04,12,14,23,34\), indexed from zero.
+Consider the fixed total order of indices
+\[
+                  0,1,3,4,5,6,7,2 .
+\]
+Take any choice sequence that removes the left or right
+end of this order, assigning successively decreasing
+magnitudes \(M^{2^7},\ldots,M^{2^0}\), negative at the
+left and positive at the right, for an integer \(M\ge2\).
+Every such assignment retains the order. The circuit
+determinant has 28 signed monomials, each with coefficient
+\(\pm1\) and each with a distinct exponent of \(M\) on
+any of these assignments. Its sign equals the leading
+sign, since the sum of all lower powers is strictly
+smaller in absolute value than the leading magnitude.
+The replay checks that all 256 end choices give the same
+leading sign, which is negative in the recorded convention.
+The equally spaced assignment \((0,1,7,2,3,4,5,6)\)
+has determinant \(-40\), while
+\((0,3,14,4,5,9,10,11)\) has determinant \(21\).
+Both respect the fixed total order.
+Thus this search can miss a sign required by the exact
+circuit criterion of~\cite[Proposition 5]{abscissas}.
+The counterexample concerns the specified total order
+and magnitudes. Searching other linear extensions of a
+partial block order is a separate question.
+
+\section{Verification and scope}
+
+The replay checks the static construction on all 243 and
+729 fully split profiles of the two carriers and 48
+seeded profiles on square tori through 169 supports.
+It verifies the 900 four-level minor certificates,
+all 256 hierarchical choices and 600 literal point--segment
+pairs across the three stated positive drawings.
+Lean checks the order-preserving normalization identities,
+the row-change identity and the scalar quadratic.
+The general affine-family algorithm and the nine-level
+construction are given as written proofs. The checking
+script does not implement a general real algebraic sampler.
+The general rank-four recognition question still asks how
+to find abscissas without any supplied affine family.
+
+\begin{verbatim}
+base=research/rank-four-segment-orders/laman-directions
+dir=$base/parametric-slices
+out=$(mktemp -d)
+python3 -B "$dir/replay.py" > "$out/results.json"
+cmp "$dir/results.json" "$out/results.json"
+lake env lean -DwarningAsError=true "$dir/ParametricSlices.lean"
+\end{verbatim}
+
+\paragraph{AI use.}
+GPT-6.2 Astra derived the nine-level selection proof and
+investigated determinant sign searches. GPT-6.2 Sol derived
+the parameter-family algorithm and four-level obstruction,
+and assisted with exact checks and writing.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. G. Kobourov, D. Mondal and M. N\"ollenburg,
+\emph{Representing Hypergraphs by Point-Line Incidences},
+\href{https://dmtcs.episciences.org/en/articles/15876}{DMTCS, 2026}.
+\bibitem{orders}
+C. C. Hsu, \emph{A Line-Order Reduction for Rank-Four Segment
+Representability}, \href{https://doi.org/10.5281/zenodo.24766918}{v2}.
+\bibitem{abscissas}
+C. C. Hsu, \emph{Contact Abscissas and Rigidity in Rank-Four
+Segment Orders}, companion \texttt{../paper.pdf}.
+\bibitem{basu}
+S. Basu, \emph{Algorithms in Real Algebraic Geometry:
+A Survey}, \href{https://arxiv.org/abs/1409.1534}{arXiv:1409.1534}.
+\bibitem{bpr}
+S. Basu, R. Pollack and M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry},
+\href{https://doi.org/10.1007/3-540-33099-2}{Springer, 2nd ed., 2006}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,482 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two Repeated Supports in Rank-Four Segment Orders},
+ pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Two Repeated Supports in Rank-Four Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a simple four-regular marked-line carrier
+with two prescribed pairs at every support.
+Suppose its block occurrence graph consists
+of two cycles, each with exactly one support
+visited twice. These two supports are different.
+We classify this family with no edge-cut assumption.
+Every instance with at least five shared supports
+has a rational realization. At four shared supports
+there are four canonical labeled profiles, one
+realizable and three excluded by determinant signs.
+The proof shortens a support along both cycles
+or decomposes the terminal configuration into
+four-support parts, short paths and triangles.
+\end{abstract}
+
+\section{Profiles and main result}
+
+The rank-four contact reduction~\cite[Theorem 1]{orders}
+represents the non-strict segment problem in terms
+of a simple graph of supports and marked intersections.
+A prescribed split separates the two pairs in either
+order along a support. The original segment
+representation allows overlap and ordinary crossing.
+We work with pairwise nonparallel supports and no
+three concurrent. The reduction makes this generic
+model equivalent to the encoded segment model.
+
+Split every support into the two occurrences specified
+by its blocks, with edges joining the occurrences that
+share a mark. The resulting degree-two graph is a union
+of cycles. Call the two cycles red and blue. A support
+is private if it occurs twice in one color. Let \(U\)
+be the red private support and \(V\) the blue private
+support. Removing \(U,V\) leaves the same shared set in
+both colors and two vertex-disjoint paths in each
+color, covering that set. Each path has at least
+two vertices, because a one-vertex return would
+repeat a marked edge. The two private blocks pair
+the four path ends across the two paths of their
+color.
+
+\begin{theorem}\label{thm:main}
+Every profile of the stated type with at least five
+shared supports has a generic rational layout.
+With four shared supports, fix the red word
+\(U,0,1,U,2,3\). Up to cyclic rotation and reversal
+of the blue word with shared labels fixed, there
+are four distinct labeled prescriptions.
+Exactly one of the four has a layout. The finite
+part of the replay supplies the entire yes/no list.
+\end{theorem}
+
+\paragraph{Banded ordinates.}
+For each shared support, choose rational ordinates
+\(p\) at \(x=-1\) and \(q\) at \(x=1\). Its
+line has equation \(2y=p+q+(q-p)x\).
+On a shared edge red crosses to the left exactly
+when \(\lvert\Delta p\rvert<\lvert\Delta q\rvert\);
+the blue inequality reverses. Equivalently,
+with \(X=p+q\), \(Y=q-p\), the \(X,Y\) comparisons
+agree on a red edge and reverse on a blue one.
+Orient each pair of paths from the lower private
+block to the upper private block. Choose
+\(p<0\) at red starts and \(p>0\) at red ends,
+and \(q<0\) at blue starts and \(q>0\) at blue
+ends. Draw \(U,V\) near \(x=-1,1\) respectively.
+These conditions give the two private splits and
+separate the colors at each shared support.
+Rational generic perturbations preserve all
+strict comparisons. The two-frame lemma
+in~\cite{closed} also permits weak distance
+comparisons after an acyclic tie test.
+
+\section{Shortening with reinsertion and four-support parts}
+
+If both pairs of neighbors of a shared support
+are unmarked, suppress its two occurrences
+and replace the pairs by two marked shortcut
+edges. The four neighbors are distinct,
+and the support can be restored in any generic
+layout of the shortened profile by putting
+its line near the line through the two
+shortcut marks~\cite[Lemma 1]{smoothing}.
+A shortcut that removes an end next to a
+private support clearly preserves that
+color's path as long as it had at least three
+shared vertices. A path of two shared vertices
+never permits removal of either of them,
+because this would repeat the private
+contact at its other vertex. Thus while
+at least six shared supports remain we can
+shorten whenever allowed. At five supports
+use the exact base below. Otherwise the
+following lemma covers any terminal profile.
+
+\begin{lemma}\label{lem:terminal}
+Suppose there are at least five shared supports
+and no shared support can be shortened.
+They partition into parts with red and blue orders
+\[
+                   u,a,b,j \quad\text{and}\quad b,u,j,a,
+\]
+and the following additional supports.
+Take the endpoints of any two-vertex path of
+either color. Also take the middle support
+of any three consecutive vertices on a path
+whose two ends constitute a two-vertex path
+in the other color. There are at most six
+additional supports.
+\end{lemma}
+
+\begin{proof}
+On a red path place a flag 1 at an internal
+support if its two red neighbors are joined by
+a blue edge. All other flags are 0. A zero on
+a long red path that does not belong to a short
+blue path must be blue-blocked: its two blue
+neighbors are joined by a red edge. This holds
+because without a short path an existing
+shortcut cannot be a same-color edge. It also
+covers endpoints, where a would-be shortcut
+to a private support is unmarked and cannot
+be an edge of the other color. A short path
+here and below means a two-vertex path on
+shared supports. When the shared set has at
+least five elements there is at most one short
+path per color.
+
+If the two positions next to \(i\) have flag 1,
+the two blue neighbors of \(i\) are \(i-2,i+2\).
+They are not red-adjacent. The support \(i\)
+cannot lie in the blue short path (it already
+has two shared blue neighbors), so it has
+flag 1. It follows that internal gaps of zeros
+have length at least two. If a zero \(i\)
+follows a one, its blue neighbor \(i-2\)
+is forced. Unless \(i\) belongs to a blue
+short path, its other blue neighbor must be
+\(i-3\). The alternative \(i-1\) would repeat
+an existing red mark. If \(i\) is on a blue
+short path, \(i-2\) is its short partner.
+There is a symmetric rule before a one.
+
+No run of three or more ones can have a short
+endpoint as a bracketing zero. That zero's
+opposite short partner two positions away
+already has another shared blue neighbor
+forced by the third one. Thus both bracketing
+zeros use the ordinary rule. At length at least
+four, the two rules at the end of the run and
+the preceding ones give three blue neighbors
+at one position. At length three, write the
+run and its zeros as \(0,1,2,3,4\) in path
+order. The rules force the blue cycle on
+\(0,2,4,1,3\), whereas blue is a union of paths.
+So a run has length at most two.
+
+A run of two on positions \(1,2\), bracketed
+by \(0,3\), cannot have a blue-short zero on
+one side. The other zero is not blue-short
+and its rule requires the edge \(0\,3\),
+which uses the first zero's only shared
+blue port already occupied by the short
+edge. Therefore the four positions
+constitute the displayed two-color part,
+with blue path \(2,0,3,1\).
+The two blue interior positions are
+blue-blocked. The blue one-run bound
+implies they are exactly a run of two.
+Consequently these parts are the same
+in both colors and disjoint by the
+two-zero gap rule.
+
+An isolated one at position \(1\) either
+has a short blue pair as neighbors
+\(0,2\), or the ordinary rule forces the
+blue path \(-1,2,0,3\).
+In the latter case all four positions of
+this path are red zeros, since a pattern
+\(101\) is impossible. Neither outer
+position is blue-short, because its
+already marked partner would have to
+be blue-short too. So the four positions
+are all blue-blocked. This contradicts
+the blue run bound. Thus isolated ones
+are precisely the triangle middles in
+the statement. The short endpoints
+cannot belong to a four-support part,
+whose internal blue and red incidences
+use its ports as shown. Any remaining
+support that is neither a short endpoint
+nor a triangle middle has zero flags in
+both colors and could be shortened.
+There are at most four short endpoints
+and two triangle middles.
+\end{proof}
+
+\section{Constructing the terminal layouts}
+
+Use the red orders from low to high on the
+two private blocks. For a four-support part
+with center value \(t\), take a small width \(e>0\)
+and a large common height \(M\), and assign
+\[
+\begin{array}{c|rrrr}
+ &u&a&b&j\\ \hline
+ X&t-e&t-2e&t+2e&t+e\\
+ Y&M&-t-2e&-t+2e&-M .
+\end{array}
+\]
+This satisfies the six internal comparisons.
+The values of \(p=(X-Y)/2\) at \(u,j\)
+have the required low and high signs for
+red endpoints. The blue endpoints \(a,b\)
+have \(q=(X+Y)/2\) of opposite signs.
+If \(a\) is a blue endpoint needing positive
+\(q\), replace its offsets by
+\((-3e/2,7e/4)\) about \((t,-t)\).
+If \(b\) is a blue endpoint needing negative
+\(q\), replace its offsets by
+\((3e/2,-7e/4)\).
+Each change alone keeps all six comparisons.
+If both are blue endpoints, their path
+consists entirely of that part. When at most
+one blue path is such a part, choose the
+global orientation of blue to agree with
+its two unmodified signs.
+
+If both blue paths consist of single parts,
+there are precisely two parts and each
+red path is also one part.
+The two parts have no contacts between them.
+In local order \(u,a,b,j\) take \(p=(0,1,2,3)\).
+According as \(q_a>q_b\) or \(q_a<q_b\) is
+required, take \(10q=(1,21,9,29)\) or
+\(10q=(11,0,29,18)\). Direct subtraction
+gives all six strict distance inequalities.
+Translate each coordinate in each part to
+put the corresponding midpoint at zero.
+
+In the remaining cases choose different center
+values \(t\) for every part, increasing along
+a red run of parts. A red join between
+successive parts then agrees in \(X,Y\).
+A blue join between any two parts reverses
+in \(X,Y\), since its endpoints are of type
+\(a,b\) with \(X=t+O(e)\), \(Y=-t+O(e)\).
+For a run of parts between additional
+red vertices \(v,w\), it suffices to
+put its centers in the interval
+\(X_v<t<X_w\), omitting a bound at
+a free end. To join a part to an
+additional blue neighbor \(z\), place
+its center outside the closed interval
+with endpoints \(X_z,-Y_z\).
+For a finite set of parts, strict choices
+of their centers permit all widths to be
+sufficiently small before taking \(M\) large.
+
+\paragraph{Additional vertices with one short path.}
+If necessary exchange colors, so the short
+path \(xy\) is red. Give \(x,y\) red ordinates
+\(-1,+1\) in their oriented order. Give them
+blue ordinates of magnitudes 10 and 20,
+choosing any prescribed endpoint signs.
+If there is a blue triangle \(x z y\),
+its middle \(z\) has \(q_z=0\) and
+\(p_z\) of magnitude 60 and the required
+sign if it is a red endpoint. These values
+satisfy the red short edge and the blue
+edges at \(z\). There is at most one
+additional vertex on the red long path,
+so outer intervals suffice for all its
+parts. A center far enough on the designated
+side of all \(X_z,-Y_z\) satisfies all its
+additional blue incidences.
+
+\paragraph{Short paths sharing a vertex.}
+Suppose the short paths are red \(xs\) and
+blue \(sb\). There is no triangle of the
+lemma, since its two short endpoints would
+then have to belong to one long path of
+the other color. Take red ordinates at
+\(x,s\) of magnitude one and opposite
+prescribed signs, and blue ordinates at
+\(s,b\) likewise. Give \(q_x,p_b\) magnitude
+ten with any required signs. These values
+give the two short comparisons. The only
+additional vertex on the red long path
+is \(b\), so the outer intervals suffice.
+
+\paragraph{Disjoint short paths without triangles.}
+Write \(xy\) for red and \(ab\) for blue,
+with \(a,b\) in that order on the red long
+path. Give \(p_x,p_y\) magnitude one and
+their prescribed opposite signs. Give
+\(q_x,q_y\) magnitudes 10, 20 and any
+required signs. Let \(p_a=-100,p_b=100\)
+and let \(q_a,q_b\) have magnitude one
+and their prescribed opposite signs.
+The short comparisons hold. Red parts
+between \(a,b\) can take centers in
+\((40,80)\), since the only possible
+additional blue neighbors are \(x,y\).
+Parts before and after the additional
+vertices use the outer intervals.
+
+\paragraph{One triangle.}
+Exchange colors if needed so the red long
+path contains \(a,z,b\) with \(ab\) the blue
+short edge. Now use \(p_a=-10,p_z=0,p_b=10\)
+and \(q_a,q_b\) of magnitude one in the
+prescribed order. Again \(p_x,p_y\) have
+magnitude one and their prescribed signs.
+Let \(q_z\) have magnitude 100. If \(z\)
+is blue-adjacent to one of \(x,y\), give
+that vertex the same \(q\)-value.
+The two cannot both be blue neighbors,
+since that would be a second triangle.
+At most one of the two blue neighbors
+in the equality assignment is an endpoint
+requiring a particular sign. Give the
+remaining ordinate or ordinates at \(x,y\)
+magnitudes 10 and 20 as available, with
+any needed signs. If neither equals \(q_z\),
+give them different magnitudes. These
+assignments satisfy all known comparisons.
+In red the extra vertices on the long
+path are consecutive, so only the outer
+intervals are needed.
+
+\paragraph{Two triangles.}
+First suppose their middles \(z,w\) are
+distinct, and there are parts between
+the red subpath \(a,z,b\) and \(w\) on
+the red long path. Use the previous
+assignment for \(a,z,b,x,y\).
+At most one of \(x,y\) can be joined
+to \(z\) in blue, because both are already
+joined to \(w\) in a path. Set \(q_w=0\)
+and choose \(\lvert p_w\rvert=1000\)
+with negative sign before the red
+triangle and positive sign after it.
+This gives both blue comparisons at
+\(w\). The intervening red parts can
+take centers with that same sign and
+absolute value in \((200,800)\).
+The vertex \(w\) has no blue edge to
+a part. All other additional vertices
+satisfy \(\lvert X\rvert,\lvert Y\rvert\le120\),
+so the intervening centers satisfy the
+blue conditions. At the two outer
+ends use the outer intervals.
+If the gap of parts occurs in blue
+instead, exchange colors.
+
+If neither gap occurs, the six additional
+vertices themselves give the two-private-path
+profile. Up to the indicated names, the
+red orders are \(xy\) and \(w,a,z,b\);
+the blue orders are \(ab\) and \(z,x,w,y\),
+with the path directions chosen by
+the private blocks. A frame with any of
+the four relative choices of endpoint
+pairs is verified below. Set the sign
+thresholds at zero according to these
+directions. This also works if an
+additional vertex has become an internal
+support due to preceding or following
+parts. All parts now use outer intervals.
+If the triangle middles coincide, the
+additional vertices instead form a
+five-shared-support profile from the
+finite base, with the same placement
+of any remaining parts. This proves
+realizability of every terminal
+profile of size at least five.
+
+\section{Exact finite bases}
+
+Fix a red word starting at \(U\) and
+label its shared supports in encounter
+order. Its two paths have sizes
+\(\ell,m-\ell\) with \(2\le\ell\le m/2\);
+the same condition on the blue lengths
+can be arranged by moving the starting
+visit of \(V\). Enumerate blue permutations
+and retain only disjoint marked edge sets.
+Normalize every unordered block pair to
+deduplicate labeled profiles. For \(m=4\)
+the number is four. The positive member
+matches an exact rational octahedral
+catalogue layout in~\cite{chart}. The other
+three have exact Grassmann--Pl\"ucker sign refutations
+from the same companion. For \(m=5\) all
+22 profiles in this fixed red convention
+have exact two-frame certificates.
+The replay orders both coordinate ranks,
+checks the weak distance comparisons,
+solves the tie comparisons by topological
+sorting, and checks the resulting rational
+point--segment incidences. For the four
+relative endpoint choices in the six-vertex
+no-gap case of Section~3, the same rank
+procedure gives strict frames.
+
+\[
+\begin{array}{c|c|c}
+\text{Blue edges on the shared set}&\text{Blocks at }V&\text{Outcome}\\ \hline
+\{02,13\}&01\mid23&\text{infeasible}\\
+\{02,13\}&03\mid12&\text{infeasible}\\
+\{03,12\}&02\mid13&\text{infeasible}\\
+\{03,12\}&01\mid23&\text{realizable}
+\end{array}
+\]
+The table uses the fixed red word of
+Theorem~\ref{thm:main}. The three negative
+certificates use the signs of the three-term
+identities in addition to the linear parity
+constraints.
+The proof of Theorem~\ref{thm:main}
+uses only these finite bases together
+with the terminal construction and
+shortening with reinsertion.
+
+The replay additionally checks 120 terminal
+profiles over five through nine shared
+supports and lifts a growing family to
+38 total supports. It checks 47,944
+literal point--segment pairs. Lean verifies
+the strict sign identities for the
+four-support construction and the
+small offsets used at its blue ends.
+The unbounded structural and geometric
+arguments are written proofs.
+
+\begin{verbatim}
+dir=research/rank-four-segment-orders/laman-directions/single-private-pair
+out=$(mktemp)
+python3 -B "$dir/replay.py" > "$out"
+cmp "$dir/results.json" "$out"
+lake env lean -DwarningAsError=true "$dir/SinglePrivatePair.lean"
+\end{verbatim}
+
+\paragraph{AI use.}
+GPT-6.2 Astra found the terminal flag
+decomposition and four-support comparison
+outline. GPT-6.2 Sol checked the boundary
+cases, constructed the sign-correct frame
+extensions, and implemented the exact replay.
+
+\begin{thebibliography}{9}
+\bibitem{orders}
+C. C. Hsu. A line-order reduction for rank-four segment representability.
+Companion manuscript, 2026. \texttt{../../paper.pdf}.
+\bibitem{smoothing}
+C. C. Hsu. Shared subdivisions of rank-four segment carriers.
+Companion manuscript, 2026. \texttt{../../shared-subdivision/paper.pdf}.
+\bibitem{closed}
+C. C. Hsu. Separating closed block trails in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../two-closed-separation/paper.pdf}.
+\bibitem{chart}
+C. C. Hsu. Common affine charts for split segment orders.
+Companion manuscript, 2026. \texttt{../../projective-chart/paper.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,460 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={Gluing Same-Side and Opposite-Side Constraints at Rank Four},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Gluing Same-Side and Opposite-Side Constraints at Rank Four}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an incidence-only assembly of side constraints
+in the non-strict segment model at rank four and point
+degree two. An opposite-side gadget extends to a
+same-side relay in every legal drawing, preserving all
+old point coordinates and segments. An optional straight
+join of the three exposed points has an exact affine
+extension criterion. Closing with a second same-side
+constraint gives an inconsistent three-relation cycle.
+The closed hypergraph is a known five-support
+obstruction. The extension theorem identifies which
+drawings permit the straight join and shows how the
+obstruction is assembled.
+\end{abstract}
+
+\section{Model and notation}
+
+Dobler et al.~\cite[Sections 2, 4.2, and 7]{dobler}
+represent vertices by distinct plane points and
+hyperedges by distinct closed segments, with exact
+point--segment incidence. Crossings and overlaps
+are allowed. We use hyperedge size at most four and
+point degree at most two.
+
+Each split support has two segments with two common
+private points. The two segments are therefore
+collinear and overlap on a nonempty interval. Their
+union is an interval. When both segments contain an
+exclusive point, their exclusive blocks are separated,
+in one of the two directions along their line. This
+uses literal incidence, since an exclusive point of
+a segment cannot lie in the other segment. The model
+permits a single hyperedge on a support as well.
+
+A contact triangle consists of three such support
+intervals with three distinct pair contacts, each
+excluded from the third interval. Its contacts are
+noncollinear~\cite{motion}. If they were collinear,
+the interval containing the two extreme contacts
+would contain the middle contact as well. We use
+this fact to choose affine coordinates in proofs
+about arbitrary realizations.
+
+Theorem~\ref{thm:two} gives the two-gadget gluing.
+Theorem~\ref{thm:straight} identifies the optional
+straight join's extension region. Theorem~\ref{thm:ring}
+derives an incidence-only contradiction on closing
+the three side constraints.
+
+\clearpage
+\section{Two compatible side constraints}
+
+The supports are \(T,A,Z,C\), and later \(B\).
+A name \(IJ\) denotes the marked contact between
+supports \(I,J\), except that we write \(U\) for \(AT\).
+The points \(V,W,D\) are named boundary vertices.
+Table~\ref{tab:rows} lists the exclusive blocks.
+Each split row has two new private vertices, one
+pair per support, shared by the two segments in
+that row. A missing row denotes no segment on that
+support.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{c|c|c|c|c}
+\toprule
+Support & Opposite-side piece & Same-side piece & Merged & Closed\\
+\midrule
+\(T\)&\(U,TZ\mid CT,V\)&\(U,TZ\mid V\)&\(U,TZ\mid CT,V\)&same\\
+\(A\)&\(U\mid AZ,AC\)&\(U,W\mid AZ\)&\(U,W\mid AZ,AC\)&same\\
+\(Z\)&\(CZ\mid AZ,TZ\)&\(D\mid AZ,TZ\)&\(CZ,D\mid AZ,TZ\)&same\\
+\(C\)&\(CZ\mid AC,CT\)&\(\text{--}\)&\(CZ\mid AC,CT\)&same\\
+\(B\)&\(\text{--}\)&\(\text{--}\)&\(\text{--}\)&\(D\mid V,W\)\\
+\bottomrule
+\end{tabular}
+\caption{Exclusive marks of each hyperedge, with
+the shared private pair implicit in each row.
+The optional straight join uses the merged column
+and adds the single hyperedge \(\{D,V,W\}\).}
+\label{tab:rows}
+\end{table}
+
+\begin{lemma}\label{lem:flip}
+In every legal realization of the opposite-side piece,
+\(U\) and \(V\) are strictly on opposite sides of \(Z\).
+\end{lemma}
+\begin{proof}
+For the contact triangle on \(A,C,Z\), choose
+affine coordinates
+\[
+ AZ=(1,0),\qquad AC=(0,1),\qquad CZ=(0,0).
+\]
+Then \(A:x+y=1\), \(C:x=0\), \(Z:y=0\).
+On \(Z\), the block containing \(AZ,TZ\)
+is separated from \(CZ\), so \(TZ=(a,0)\) with
+\(a>0\) and \(a\ne1\). On \(C\), the block
+containing \(AC,CT\) is separated from \(CZ\),
+so \(CT=(0,b)\) with \(b>0\).
+The line \(T\) is determined by \(TZ\) and \(CT\).
+
+On \(T\), the block containing \(U,TZ\) is the
+lower block in the \(y\)-coordinate. In particular
+\(y(U)<b\) and \(y(V)>0\). If \(y(U)\ge0\), then
+\(U\) belongs to the segment from \(TZ\) to \(CT\).
+This segment lies in the first quadrant. Since
+\(U\) also lies on \(A\), it then belongs to the
+segment from \(AZ\) to \(AC\). Those two points
+are on the other hyperedge of \(A\), which
+excludes \(U\). Therefore \(y(U)<0\).
+\end{proof}
+
+\begin{theorem}\label{thm:two}
+The two pieces in Table~\ref{tab:rows} glue by
+identifying \(U,V,AZ,TZ\), the private pairs on
+\(T,A,Z\), and the corresponding six hyperedges.
+Every legal drawing of the opposite-side piece
+extends to the merged hypergraph with all original
+point coordinates and all original segments fixed.
+The merged hypergraph has 17 vertices, eight
+hyperedges, rank four and maximum point degree two.
+Every legal drawing of it places \(U,W\) strictly
+on one side of \(Z\) and \(V\) strictly on the
+other side.
+\end{theorem}
+\begin{proof}
+The identified hyperedges take the union of their
+vertex sets. This adds \(W\) only to the segment
+of \(A\) containing \(U\), and adds \(D\) only
+to the segment of \(Z\) containing \(CZ\). The
+six common hyperedges agree on common vertex
+labels. The separate piece has 12 vertices and
+six hyperedges. The opposite-side piece has 15
+vertices and eight hyperedges. The two pieces
+share ten vertices, leaving 17 after gluing.
+The three vertices \(D,V,W\) have degree one.
+All other vertices have degree two, and the two
+extended blocks have two exclusive marks each.
+
+In a legal drawing of the opposite-side piece,
+there is an open subinterval of the segment
+near \(U\) on \(A\), between \(U\) and the shared
+private points, that avoids the other segment on
+\(A\). Indeed \(U\) is an exclusive point and that
+other segment is closed. The segment near \(CZ\)
+on \(Z\) similarly has an open portion exclusive to
+its own block. The four supporting lines are
+distinct. The contact triangle gives distinctness
+of \(A,C,Z\), and \(TZ,CT,U\) are distinct contacts
+on \(T\) with those lines. If \(T\) coincided with
+one of those lines, one of the other two lines
+would meet it in two distinct contacts. Thus
+crossings with the other supporting lines exclude
+only finitely many positions in each open portion.
+Choose \(W,D\) there, also avoiding all existing
+marked points. This adds exactly the desired
+incidences with no movement of the old geometry.
+For a rational input drawing the two additions
+can be rational.
+
+For soundness in any drawing of the merged
+hypergraph, the proof of Lemma~\ref{lem:flip}
+continues to hold. On \(A\), \(U,W\) are in the
+same block separated from \(AZ\). Since \(AZ\) is
+the unique intersection of \(A\) with \(Z\),
+the two marks are on the same side of \(Z\).
+The proof also gives the same-side statement in
+the second piece alone. There its triangle on
+\(T,A,Z\) forces \(A\ne Z\).
+\end{proof}
+
+\clearpage
+\section{An exact criterion for an optional straight join}
+
+We now add the single hyperedge \(\{D,V,W\}\) on \(B\).
+The normalized opposite-side drawing has inputs
+\(a=x(TZ)\), \(b=y(CT)\) and \(V=(x_V,y_V)\).
+A straight extension keeps those original contact
+positions, the \(V\) position and the four old support
+lines. Private overlap points and segment hulls can
+be chosen again. This is a stricter geometric request
+than choosing a fresh realization of the whole
+instance, but permits changing the geometric
+positions of the overlap pairs.
+
+\begin{theorem}\label{thm:straight}
+An arbitrary legal drawing of the opposite-side
+piece has exactly one of the two normalized
+intercept branches
+\[
+ 0<b<a<1\qquad\text{or}\qquad 1<a<b.
+\]
+It admits a straight extension, in the sense
+above, exactly on the first branch. For the
+anchor \(D=(d,0)\), the necessary interval is
+\[
+ x_V+y_V<d<a
+\]
+on that branch. Every value in this interval
+apart from finitely many collisions gives such
+an extension. For rational input contact
+positions the extension can be chosen rational.
+\end{theorem}
+\begin{proof}
+On \(T\) the equation is \(bx+ay=ab\).
+Since \(U\) also satisfies \(x+y=1\), we get
+\[
+ (a-b)y(U)=b(a-1).
+\]
+Lemma~\ref{lem:flip} gives \(y(U)<0\).
+Together with \(a,b>0\) and \(a\ne1\),
+this forces the two asserted branches.
+
+Write \(g=x_V+y_V\) and \(f=y_V>0\). If
+\(D,V,W\) are collinear and \(y(W)=w\), then
+the diagonal equation for \(W\) gives
+\[
+ (g-d)w=f(1-d).
+\]
+On \(Z\), \(D\) shares the block with \(CZ\),
+so \(d<\min(a,1)\). The merged relation on
+\(A\) gives \(w<0\). Hence \(g<d\).
+From \(V\in T\) we also have
+\(b(g-a)=(b-a)f\). In the large branch
+\(g>a>1\) is incompatible with \(d<1\).
+In the small branch \(g<a<1\) gives the
+necessary interval in the statement.
+
+Conversely choose \(d\in(g,a)\). Put \(D=(d,0)\),
+let \(B\) be the line through \(D,V\), and set
+\(W=B\cap A\). Its ordinate is
+\(f(1-d)/(g-d)<0\), so the extended \(A\) block
+has both \(U,W\) below \(AZ\). The extended
+\(Z\) block has \(CZ,D\) before \(AZ,TZ\).
+The other marked orders are untouched. Varying
+\(d\) in the open interval gives lines through
+the fixed point \(V\) off \(Z\). Only finitely
+many such lines go through another old mark or
+are parallel to an old support. Thus we can avoid
+all triple concurrence and parallelism with the
+four old lines. Place the overlap pairs in their
+gaps away from intersections with other supports
+and take the closed hulls of the prescribed
+vertex sets. Every true contact then lies on
+precisely its designated supports. This proves
+literal incidence and gives the rational choice.
+\end{proof}
+
+In the small example of Appendix~\ref{sec:witness},
+\(g=1/2\) while the original exclusive segment on
+\(Z\) ends at \(x=1/3\). A straight extension
+cannot keep that segment fixed. The two-piece
+gluing in Theorem~\ref{thm:two} keeps every old
+segment. The straight
+join also gives a three-contact support \(B\)
+with \(D\) between \(V\) and \(W\) in every
+legal drawing: they are collinear and on
+opposite sides of \(Z\) through \(D\).
+
+\section{Closing the three relations}
+
+\begin{theorem}\label{thm:ring}
+The closed column of Table~\ref{tab:rows} is an
+unrealizable rank-four, point-degree-two
+hypergraph. It is obtained from the merged
+hypergraph by adding the two \(B\) hyperedges
+with their shared private pair. All eight old
+hyperedges are preserved. The closed instance has 19 vertices
+and ten hyperedges. The second same-side
+gadget can be joined with the first without the
+opposite-side gadget.
+\end{theorem}
+\begin{proof}
+Before closing, \(D,V,W\) each has a single
+incidence. Adding the two hyperedges gives each
+of them one additional incidence. Both new
+private vertices have degree two. The two
+new segments have sizes three and four.
+
+In any legal drawing, \(U,W\) are on the same
+side of \(Z\) by Theorem~\ref{thm:two}, while
+\(U,V\) are on opposite sides. The support \(B\)
+is pinned by its two private marks and contains
+\(D,V,W\). It meets \(Z\) at \(D\) and is
+distinct from \(Z\) since \(V\) is off \(Z\).
+The block on \(B\) containing \(V,W\) is
+separated from \(D\). It follows that \(V,W\)
+are on the same side of \(Z\), a contradiction.
+
+For the two same-side pieces alone, the exact
+\(K_4\) witness in Appendix~\ref{sec:witness}
+realizes their joined incidences with all three
+state points above \(Z\). This proves that
+the closing piece is a realizable constraint
+when the opposite-side piece is absent.
+\end{proof}
+
+Each pair of the three side relations can also
+survive in the five-support carrier. Table~\ref{tab:deletion}
+gives exact drawings after removing one named incidence
+from the closed hypergraph. In each control the remainder
+of the incidence table is unchanged. Thus the obstruction
+comes from closing all three relations.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{clccc}
+\toprule
+Removed incidence & Adjustment & \(\mathrm{sgn}\,y(U)\) &
+\(\mathrm{sgn}\,y(V)\) & \(\mathrm{sgn}\,y(W)\)\\
+\midrule
+\(V\) on \(T\) & \(V=(1,-1/4)\) & \(-\)&\(-\)&\(-\)\\
+\(W\) on \(A\) & \(W=(1/5,1/4)\) & \(-\)&\(+\)&\(+\)\\
+\(W\) on \(B\) & no change to contact and port positions & \(-\)&\(+\)&\(-\)\\
+\bottomrule
+\end{tabular}
+\caption{The three single-incidence deletion controls.
+Use the five line equations and port positions of the small
+straight join in Appendix~\ref{sec:witness}, with the listed
+adjustment and new private pairs in the resulting gaps.}
+\label{tab:deletion}
+\end{table}
+
+The closed marked graph is \(K_5\) with its
+\(BC\) edge deleted. Relabeling the five supports by
+\[
+ (C,B,Z,T,A)\longmapsto(1,2,3,4,5)
+\]
+gives the first obstruction of~\cite{five}.
+The opposite-side proof uses the same contact
+triangle as the earlier within-block
+comparator~\cite{comparator}. The new statements
+here are the extension of every legal drawing
+under the first gluing and the exact criterion
+for the optional straight join.
+
+The closed split graph contains a \(K_{3,3}\)
+subdivision. Subscripts \(0,1\) denote the
+two listed blocks of a support. The branch
+parts are \(\{T_1,A_1,Z_0\}\) and
+\(\{B_1,C_1,Z_1\}\), with paths
+\[
+\begin{gathered}
+ T_1B_1,\quad T_1C_1,\quad T_1T_0Z_1,\\
+ A_1A_0B_1,\quad A_1C_1,\quad A_1Z_1,\\
+ Z_0B_0B_1,\quad Z_0C_0C_1,\quad Z_0Z_1 .
+\end{gathered}
+\]
+These are internally disjoint. The carrier is
+outside the split-planar class. The reference
+support already has four designated contacts
+in the closed carrier. Appending further arms
+by adding fresh contacts to it in this encoding
+would exceed that budget. The general recognition
+complexity in~\cite[Section 7]{dobler} remains
+open.
+
+\paragraph{Verification.}
+Run \texttt{python3 -B replay.py} from this directory.
+It checks literal hypergraph incidence for the
+rational test layouts, the rank and degree bounds,
+the gluing, the catalogue relabeling, and the
+split-graph subdivision.
+\texttt{SideTransmission.lean} checks the
+normalized opposite-side proof, the branch and
+straight-join criteria, and the closed-sign
+contradiction. The paper proves the reductions
+from arbitrary literal drawings to the Lean
+coordinate hypotheses and the geometric extension
+using finitely many exclusions.
+
+\paragraph{AI use.}
+OpenAI Codex assisted mathematical derivation,
+certification, formalization and drafting.
+
+\clearpage
+\appendix
+\section{Exact witness coordinates}\label{sec:witness}
+
+For both flip branches take \(Z:y=0\), \(C:x=0\)
+and \(A:x+y=1\).
+For the small branch use \(T:3x+6y=2\) and
+\(V=(1/3,1/6)\).
+For the large branch use \(T:3x+2y=6\) and
+\(V=(1,3/2)\).
+Put each private pair strictly in its gap,
+avoiding every intersection with another support.
+For these witnesses one may use the halfway and
+quarter positions along the gap, replacing a
+position by the next dyadic fraction if it meets
+another support.
+
+For the merged pair, use \(D=(1/10,0)\) in
+both layouts and \(W=(5/4,-1/4)\) in the small
+layout, \(W=(7/2,-5/2)\) in the large layout.
+Take the private points of the flip layouts.
+Both additions are interior to the corresponding
+old exclusive segment, so no old hull changes.
+The replay checks this equality with the old
+hulls before adding the two marks.
+
+For the straight join in the small layout, use
+\(B:5x+8y=3\). It has \(D=(3/5,0)\),
+\(V=(1/3,1/6)\) and \(W=(5/3,-2/3)\).
+Choose the private pairs in the new gaps.
+The segment on \(B\) contains precisely \(D,V,W\).
+
+For the two same-side pieces alone, use \(Z:y=0\),
+\(T:x-y=1\), \(A:x+2y=2\), \(B:x-3y=0\).
+Here
+\[
+  U=(4/3,1/3),\qquad V=(3/2,1/2),\qquad
+  W=(6/5,2/5),\qquad D=(0,0).
+\]
+Use the same-side column and the \(B\) row of
+Table~\ref{tab:rows}. All four splits hold.
+For every layout the replay records the rational
+point coordinates and exact segment endpoints
+and checks both required and forbidden incidences.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \&
+Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{five}
+C. C. Hsu. \emph{A Sharp Five-Line Obstruction to
+Block-Separated Segment Representations}. 2026.
+\href{https://doi.org/10.5281/zenodo.24854212}{Zenodo version 2}.
+
+\bibitem{comparator}
+C. C. Hsu. \emph{Forcing a Within-Block Contact Order at Rank Four}.
+Local research draft at Git revision \texttt{8a96ff2}, 2026.
+
+\bibitem{motion}
+C. C. Hsu. \emph{Disconnected Realizations and a Continuous
+Center Motion at Rank Four}. Local research draft at Git
+revision \texttt{5de9a5a}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={Triangle Attachments and Chart Changes at a Rank-Four Seam},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Triangle Attachments and Chart Changes at a Rank-Four Seam}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We attach three new supporting lines forming a marked triangle
+to a previously studied rank-four segment instance. Four old
+port supports each contribute one contact, in a \(2,1,1\)
+distribution. The new triangle survives relative degree-two
+peeling. All 162 fully split prescriptions and all 222
+prescriptions with at least one unsplit new support admit
+exact rational representations. All witnesses retain the old
+60 points, including the private overlap points. We also
+give an exact projective chart change that preserves the full
+incidence table while reversing the two axis signs relative
+to their unmarked intersection. An explicit convex
+combination rules out the same chart change in the region
+used for the earlier joint obstruction.
+\end{abstract}
+
+\section{The old instance and the new core}
+
+In the non-strict segment model of Dobler
+et al.~\cite[Sections 4.2 and 7]{dobler}, vertices are distinct
+plane points and hyperedges are distinct closed segments.
+Point-on-segment incidence agrees exactly with membership.
+Crossings and overlaps are allowed. Rank is at most four and
+point degree is at most two.
+
+The marked-support formulation~\cite[Theorem 1]{lineorders}
+uses one designated point per marked edge. A split support
+has two separated blocks of at most two contacts. Two private
+points in the gap lie on both segment hulls, each of which
+contains one contact block. An unsplit support carries one
+segment through its marked contacts. We use the old
+sixteen-support instance with contacts \(PR,QS\) present.
+It has 28 marked intersections, 32 private points, and
+32 segments~\cite{markers}. Its old blocks are listed in
+Table~\ref{tab:budget}.
+
+Only the ports \(E,F,G,H\) are used for the new core.
+Take new supports \(U,V,T\), with marked contacts
+\(UV,UT,VT\). Two ports attach to \(U\), and one each
+attaches to \(V,T\). Each port mark joins the old
+singleton block. All old marked contacts and all old
+partitions on restriction survive. The new degrees are
+\(4,3,3\), so no new support can be deleted first by
+relative degree-two peeling. The four bridge supports
+\(P,Q,R,S\) and the two shared supports \(Y,Z\) already
+have four contacts and receive none.
+
+Theorem~\ref{thm:coverage} gives the witness coverage.
+Proposition~\ref{prop:chart} distinguishes a successful
+projective chart change from an exact obstruction to that
+change. Both refer to fully specified segment incidences.
+
+\clearpage
+\section{Full coverage of the triangle attachments}
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{clc|clc}
+\toprule
+Old line&Old blocks&Added contact&Old line&Old blocks&Added contact\\
+\midrule
+\(X\)&\(AP\mid BQ\)&none & \(A\)&\(X\mid BH\)&none\\
+\(Y\)&\(ER\mid FP\)&none & \(B\)&\(C\mid AX\)&none\\
+\(Z\)&\(GS\mid HQ\)&none & \(C\)&\(B\mid DW\)&none\\
+\(W\)&\(CR\mid DS\)&none & \(D\)&\(E\mid CW\)&none\\
+\(P\)&\(XR\mid QY\)&none & \(E\)&\(D\mid FY\)&\(EU\)\\
+\(Q\)&\(XS\mid PZ\)&none & \(F\)&\(E\mid GY\)&\(FV\)\\
+\(R\)&\(YP\mid SW\)&none & \(G\)&\(Z\mid FH\)&\(GU\)\\
+\(S\)&\(ZQ\mid RW\)&none & \(H\)&\(Z\mid AG\)&\(HT\)\\
+\bottomrule
+\end{tabular}
+\caption{The old contacts are reused. The last column gives
+the four new port marks in the example with \(E,G\) attached
+to \(U\). Each port goes from three contacts to four.
+The other old contact counts are unchanged.}
+\label{tab:budget}
+\end{table}
+
+\begin{theorem}\label{thm:coverage}
+Every \(2,1,1\) triangle attachment described above is
+realizable for every choice, independently at each new
+support, of an admissible split or an unsplit row. The
+witnesses can keep all 60 points of the old positive-left
+example. In particular the whole hypergraph admits
+\[
+ EY<RY<PY<FY,\qquad GZ<SZ<QZ<HZ,\qquad
+ x(RW)=-1/100,\quad y(SW)=-1/20
+\]
+in the axes \(Y:x=0,\ Z:y=0\) of that example.
+With \(k\) unsplit new supports, the hypergraph has
+\(73-2k\) points and \(38-k\) segments.
+\end{theorem}
+
+\begin{proof}
+Choose the pair attached to the degree-four vertex \(U\).
+Call the singleton attachment with the earlier port label
+\(V\), and the other \(T\). This renames new supports in
+the whole instance, including their marked edges and their
+splits. It leaves six choices of pair. We carry all six
+through the verification. There are three possible
+two-by-two splits on \(U\), three singleton splits on each
+of \(V,T\), and the option of leaving any row unsplit.
+There are \(6\cdot3^3=162\) fully split cases and
+\(6\cdot4^3=384\) cases with the unsplit option.
+
+The whole-graph symmetry audit uses iterative refinement of
+neighbor colors starting from degree, followed by exact
+edge checks of every remaining bijection. Ignoring splits,
+the only additional bijections, up to inversion, are
+\[
+ EF\leftrightarrow GH,\qquad EG\leftrightarrow FH,\qquad
+ EH\leftrightarrow EH,\qquad FG\leftrightarrow FG .
+\]
+Each uses the same permutation of the support labels,
+\[
+ (A\,D)(B\,C)(E\,H)(F\,G)(P\,S)(Q\,R)(T\,V)(W\,X)(Y\,Z).
+\]
+It fails the old split data, for example by mapping the
+blocks of \(P\) to \(\{Q,W\}\mid\{R,Z\}\) on \(S\),
+where the prescribed split is \(\{Z,Q\}\mid\{R,W\}\).
+No allocation or split case is dropped by that symmetry.
+
+For each of the six allocations, the certificate file gives
+rational line arrangements with integer coefficients.
+All old line equations are shared. On \(U\) each arrangement
+has a unique separated split, and on \(V,T\) each permits
+the first or last contact as singleton. Thus a line
+arrangement can serve several prescribed hypergraphs.
+The replay computes this coverage from the marked orders
+and checks all 27 fully split prescriptions for each
+allocation. The arrangements per allocation are
+\[
+\begin{array}{c|rrrrrr}
+ & EF&EG&EH&FG&FH&GH\\ \hline
+\text{certificates}&10&11&10&11&10&11 .
+\end{array}
+\]
+There are 63 such arrangements.
+
+In each fully split case, construct the new overlap
+points in their exact gaps and use the original rational
+positions for all old private points. Identify each old
+segment by its original vertex set. Its old incidence and
+the four added singleton incidences are then explicit.
+Recompute the closed hulls and test every vertex against
+every segment over the rationals.
+There are 35 designated intersections and 38 private
+points, with 38 segments. Each has at most four vertices,
+and each point is incident to exactly two segments.
+Table~\ref{tab:example} gives the new coordinates for one
+case, whose segment map appears in the replay output.
+
+An unsplit row is obtained by deleting its two private
+points and merging its two same-line segments. They
+overlapped, so the merged segment is their union.
+All other incidences are preserved. The merged segment
+has three or four designated marks. This gives the counts
+\(73-2k\) and \(38-k\), and the replay checks these
+representations for each of the 384 cases.
+\end{proof}
+
+The old points in these witnesses are chosen for existence.
+The augmented hypergraphs themselves prescribe only
+incidences. In particular they impose no coordinates for
+the eight core lines or for the four port lines.
+
+\section{Signs at the unmarked intersection}
+
+Let \(O=Y\cap Z\) and use axes \(Y:x=0,\ Z:y=0\)
+with their directions chosen from the earlier to the later
+block on each shared line. The inequalities \(r<p\) and
+\(s<q\), for
+\[
+ r=y(RY),\quad p=y(PY),\quad s=x(SZ),\quad q=x(QZ),
+\]
+are comparisons of genuine marks. The requirements
+\(r>0,s>0\) also compare with \(O\), which is unmarked.
+The absolute side conditions \(x(RW)<0\) and \(y(SW)<0\)
+similarly use the common axes. A comparison that two
+specified marks lie on opposite sides of an axis is a
+product-of-signs test.
+
+For an affine function \(h(x,y)=a x+b y+c\) with \(c\ne0\),
+consider
+\[
+             (x,y)\longmapsto (-x/h(x,y),-y/h(x,y)).
+\]
+Its homogeneous matrix is invertible with determinant \(c\).
+If \(h\geq1\) on all marks, it has no zero on any closed
+segment hull. The projectivity maps each closed segment
+exactly to the closed segment between its transformed
+endpoints. Exact incidence follows from injectivity.
+On either axis, with coordinate \(t\) and coefficient
+\(a_0\), the map takes \(t\) to \(-t/(c+a_0t)\).
+For two marked values \(u<v\) with positive denominators,
+the difference of the new values is
+\[
+          \frac{-c(v-u)}{(c+a_0u)(c+a_0v)} .
+\]
+With \(c<0\) the original block directions are preserved
+on both axes, and the signs of their nonzero coordinates
+reverse relative to \(O\). More generally every protected
+point has both coordinate signs reversed. The product
+comparison for any two points with positive denominators
+therefore retains its sign.
+
+\begin{proposition}\label{prop:chart}
+For one exact old realization, the simultaneous
+chart change exists with \(h=40x+40y-1\), protecting
+all 60 points and the reference intersections
+\(XY,XZ,WY,WZ,QY,SY\).
+In the positive-left realization used for
+Theorem~\ref{thm:coverage}, no affine function satisfies
+\(h\geq1\) at all true marks and \(h(O)\leq-1\).
+\end{proposition}
+
+\begin{proof}
+Use the earlier exact realization with \(y(QX)=-3/20\)
+\cite{markers}. Its minimum \(h\) over the 60 points
+and the six reference intersections is 1.
+The replay transforms the points and the actual endpoints,
+and independently tests all \(60\cdot32\) point--segment
+pairs after the transformation. It also checks the six
+reference intersections against their transformed lines.
+The directed orders on both axes stay
+\(EY<RY<PY<FY\) and \(GZ<SZ<QZ<HZ\). The key
+quantities in these same directions are
+\[
+\begin{array}{c|rr}
+ &\text{before}&\text{after}\\ \hline
+r&3/25&-3/95\\
+s&1/5&-1/35\\
+x(RW)&-1/50&1/70\\
+y(SW)&1/20&-1/100\\
+x(PQ)&1/40&-1/360\\
+x(RS)&-1/125&1/355
+\end{array}
+\]
+The two opposite-side product tests stay negative.
+The joint positive-left hypothesis fails in each chart.
+The simultaneous sign reversal therefore does not
+place this realization inside that region.
+
+For the positive-left example, use the exact marked points
+\[
+ PQ=(-9/20,-7/10),\qquad PY=(0,1/5),\qquad QZ=(1/4,0).
+\]
+Their convex combination with weights \(10/63,35/63,18/63\)
+is \(O\). Hence an affine \(h\) that is at least 1
+at the three points is at least 1 at \(O\).
+These three points are retained in every triangle witness.
+\end{proof}
+
+There is also a geometric reason for this obstruction
+throughout the earlier positive region. Its bridge
+inequalities give \(x(PQ)<0\) and \(Q\) positive
+slope~\cite[Theorem 2]{bridges}.
+As \(QZ\) has positive abscissa, \(PQ\) lies in the lower
+left quadrant. Together with \(PY,QZ\) on the two positive
+axes, this puts \(O\) inside their triangle. This excludes
+the specified denominator trick in that region while
+leaving the general free realization problem open.
+
+\section{Planarity and reproducibility}
+
+The old support graph contains a \(K_{3,3}\) subdivision
+with branch parts \(\{A,Y,R\},\{D,H,P\}\) and paths
+\[
+ ABCD,\ AH,\ AXP,\qquad YED,\ YFGH,\ YP,\qquad RWD,\ RSZH,\ RP .
+\]
+Each augmentation retains these edges. Contracting the
+two block vertices of each split recovers the marked
+support graph, so the examples lie outside the split-planar
+class.
+
+Run \texttt{python3 -B replay.py} from this directory.
+The output includes a fully split and a fully unsplit
+triangle on the same three lines, with a complete vertex
+and segment map, and the transformed chart witness.
+\texttt{TriangleChart.lean} checks the enumeration
+counts and the scalar affine and projective inequalities.
+The 384 original segment representations are checked by
+exact rational arithmetic. The result rules out this
+particular three-support attachment as a right-side
+obstruction for every split choice. The general rank-four
+recognition problem remains open~\cite[Section 7]{dobler}.
+
+\paragraph{AI use.}
+OpenAI Codex assisted with mathematical derivation,
+certificate search, exact replay, formalization and drafting.
+
+\clearpage
+\appendix
+\section{A small triangle witness}
+
+Use the old positive-left chart of~\cite{markers}.
+The new equations are \(U:-7x+y+12=0\),
+\(V:-7x+6y-14=0\) and \(T:2x+5y+11=0\).
+The seven new designated intersections are in
+Table~\ref{tab:example}. Take the splits
+\(U:EG\mid TV,\ V:T\mid FU,\ T:U\mid HV\).
+The port rows become \(E:DU\mid FY,\ F:EV\mid GY,\)
+\(G:UZ\mid FH,\ H:TZ\mid AG\).
+For each new support its own two private points go
+between these contact blocks. The full exact coordinates,
+segment endpoints and incidence lists are in the replay.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c r r}
+\toprule
+Mark & \(x\) & \(y\)\\
+\midrule
+\(EU\)&\(241/1340\)&\(-14393/1340\)\\
+\(FV\)&\(-43/455\)&\(289/130\)\\
+\(GU\)&\(-191/840\)&\(-1631/120\)\\
+\(HT\)&\(157/191\)&\(-483/191\)\\
+\(TU\)&\(49/37\)&\(-101/37\)\\
+\(TV\)&\(-136/47\)&\(-49/47\)\\
+\(UV\)&\(86/35\)&\(26/5\)\\
+\bottomrule
+\end{tabular}
+\caption{The new marked points for the allocation \(EG\),
+keeping every old point.}
+\label{tab:example}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \&
+Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{lineorders}
+C. C. Hsu. \emph{A Line-Order Reduction for Rank-Four
+Segment Representability}. Research manuscript, 2026.
+
+\bibitem{markers}
+C. C. Hsu. \emph{Marker Additions Preserve the Right-Side Escape
+at Rank Four}. Local research draft at Git revision
+\texttt{c6fff45}, 2026.
+
+\bibitem{bridges}
+C. C. Hsu. \emph{Joint Bridge Constraints for Rank-Four Segment
+Realizations}. Local research draft at Git revision
+\texttt{afdf94d}, 2026.
+\end{thebibliography}
+\end{document}

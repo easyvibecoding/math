@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Segment Realizations of Subquartic Rigidity Circuits},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Segment Realizations of Subquartic Rigidity Circuits}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every rank-four contact profile on a plane rigidity circuit
+of maximum degree four has a rational straight-line realization.
+A degree-three reinsertion implements inverse Henneberg II
+in the contact model. A two-line separation can be
+joined by choosing compatible profiles on its added edge.
+Together with a rigidity-cluster reduction this proves
+realizability on every \((2,2)\)-sparse carrier, and reduces
+general recognition to carriers all of whose supports have
+degree four except for at most two of degree three.
+\end{abstract}
+
+\section{The recognition problem}
+
+A carrier is a simple graph \(G\) of maximum degree four.
+Its vertices represent distinct affine supporting lines.
+An edge marks the intersection of its two lines. A support
+is free or prescribes two blocks, each of size at most two,
+of its incident marks. A split requires all marks of one
+block to precede all marks of the other, in either line
+orientation. A generic layout has pairwise nonparallel
+lines and no three concurrent.
+
+The line-order reduction~\cite[Theorem 1]{orders} gives
+this model after local compatibility checks for the
+non-strict segment problem of Dobler et al.\
+\cite[Section 7]{dobler}. A split support is encoded with
+two segments sharing two private marks between the blocks.
+Marked points are distinct and the incidences must be
+exact. Ordinary crossings and overlaps are allowed. A
+generic rational layout gives rational marked points and
+segments in this encoding.
+
+Write \(e(S)\) for the number of induced edges on \(S\).
+A Laman circuit has at least two vertices, \(e(V)=2|V|-2\), and
+\(e(S)\le 2|S|-3\) for all proper \(S\) of size at least two.
+A carrier is \((2,2)\)-sparse if \(e(S)\le 2|S|-2\) for all
+nonempty \(S\).
+
+\begin{theorem}\label{thm:circuit}
+Every contact profile on a Laman circuit of maximum
+degree four has a generic rational layout.
+\end{theorem}
+
+\begin{theorem}\label{thm:sparse}
+Every contact profile on a \((2,2)\)-sparse carrier of
+maximum degree four has a generic rational layout.
+Recognition restricted to this class of carriers therefore
+accepts every valid profile. The class is recognizable
+in polynomial time.
+\end{theorem}
+
+\begin{corollary}\label{cor:dense}
+General rank-four, point-degree-two non-strict segment
+recognition reduces in polynomial time to checking
+profiles of maximum degree four with every support of
+degree four except possibly two of degree three. Every
+unrealizable carrier profile has an induced unrealizable
+subprofile on a carrier of this form, with blocks
+restricted to the retained contacts.
+\end{corollary}
+
+\section{Realizing a degree-three extension}
+
+\begin{lemma}\label{lem:pivot}
+Let \(v\) have three different neighbors \(a,b,c\) in a
+carrier of maximum degree four. Suppose \(ab\) is absent.
+Delete \(v\) and add \(ab\), placing the new contact
+on \(a,b\) in the block of the removed contact.
+At \(c\), restrict the profile, dropping a split if a
+block is empty. Every generic rational layout of this
+reduced instance extends to the original instance with
+all retained lines fixed and with \(ab\) unmarked.
+\end{lemma}
+\begin{proof}
+Let \(P\) be the artificial intersection of \(a,b\).
+The new line can meet \(c\) at a point \(Q\) in an open
+interval compatible with reinserting \(vc\). When its
+block has another mark, an interval next to that mark
+is available. When \(vc\) is alone in its block, an
+exterior interval works. A free support permits any
+open interval away from old marks. Choose \(Q\)
+rational and off the old pairwise intersections.
+By genericity \(P\notin c\), so \(P\ne Q\).
+
+For a local calculation, take \(P=(0,0)\) and
+\(Q=(1,0)\) in rational affine coordinates. The
+equations of \(a,b\) have the form \(x+\alpha y=0\)
+and \(x+\beta y=0\), with \(\alpha\ne\beta\);
+\(Q\) lies on neither. Give \(v\) the equation
+\(y=t(1-x)\). Its intersections with \(a,b\) have
+first coordinates
+\[
+ x_a=\frac{-\alpha t}{1-\alpha t},
+ \qquad x_b=\frac{-\beta t}{1-\beta t},
+ \qquad x_a-x_b=
+ \frac{(\beta-\alpha)t}{(1-\alpha t)(1-\beta t)}.
+\]
+For either sign of a sufficiently small \(t\ne0\),
+both marks precede \(Q\) and tend to \(P\).
+The sign of \(t\) chooses their order. Thus any
+designated singleton on \(v\) can be made extreme.
+On \(a,b\), replacing the artificial mark by a
+nearby one preserves the strict block separation.
+
+The pencil of lines through \(Q\) has only finitely
+many forbidden directions: those parallel to an
+old line and those through old pairwise intersections.
+A rational \(t\) arbitrarily close to zero on the
+required side avoids all of them. The old contact
+marks apart from the discarded artificial mark
+never moved.
+\end{proof}
+
+\section{Gluing across a pair of supports}
+
+\begin{lemma}\label{lem:pair}
+Suppose two carrier pieces share only \(x,y\), have no
+edges between the private sides, and do not mark \(xy\).
+Each shared support has two true contacts from each piece.
+On each piece add the marked edge \(xy\). One may choose
+a valid rank-four profile on each such piece, retaining
+the old profile away from \(x,y\), so that any two
+generic rational layouts of the augmented profiles
+combine to give a rational layout of the original union.
+\end{lemma}
+\begin{proof}
+On each split shared support label the desired blocks
+negative and positive. At a free shared support label
+all marks positive. On one piece, at either pole, let
+\(N\) and \(B\) be its true negative and positive marks.
+Write \(p=x\cap y\) for the added contact. If \(N\)
+is nonempty, impose the split
+\[
+                      N\ \big|\ (B\cup\{p\}).
+\]
+Each block has at most two marks, since the piece
+has only two true marks there. If \(N\) is empty,
+leave this three-mark support free.
+
+In any legal layout of the augmented piece, orient the
+pole and choose a separator \(q\) so that \(N\) is
+negative relative to \(q\) and all of \(B\cup\{p\}\)
+are positive. When all marks are positive, place
+\(q\) just outside their hull in the appropriate
+direction. When \(N\) is nonempty, use a point in
+the open split gap. These choices can be rational,
+and \(p\ne q\). Make such a choice independently at
+both poles in both pieces.
+
+In each piece the points \(p,q_x,q_y\) form an affine
+frame. Match these labelled frames by the unique
+affine map. On each pole the direction from \(q\)
+to \(p\) is positive in both pieces, so matching
+preserves the sign of every true mark. The shared
+line now separates the union's original blocks.
+Delete the artificial mark. All required
+separations persist in an open neighborhood.
+Keeping the shared lines fixed, perturb the other
+line coefficients to avoid cross-piece parallelism and
+triple concurrence. For any such forbidden equation
+at least one participating line is free to move.
+Finitely many nonzero polynomial equations cannot
+fill the open neighborhood. Rational perturbations
+are available by density.
+\end{proof}
+
+\section{Induction and consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circuit}]
+A circuit has minimum degree three, by deleting any
+vertex and comparing its remaining edge count with the
+proper-set bound. It is two-connected: if separated
+into two proper sides of size at least two with at most
+one common vertex, their respective bounds sum to at
+most \(2|V|-4\). A one-vertex component is prohibited
+by the minimum degree. The base \(K_4\) is covered by
+the subcubic layout theorem~\cite[Theorem 3]{orders}.
+
+If the circuit is three-connected and has at least
+five vertices, the inverse extension theorem of
+Berg and Jord\'an~\cite[Theorem 5.9]{berg}
+supplies a degree-three vertex and two nonadjacent
+neighbors to link so that the reduced graph is a
+smaller circuit. The two linked neighbors retain
+their degree, and the third neighbor loses a contact.
+The degree bound is preserved. Apply induction to
+the reduced profile and use Lemma~\ref{lem:pivot}.
+
+Otherwise there is a cut pair \(x,y\) and two
+proper sides \(X,Y\) sharing just that pair.
+The edge count is
+\[
+  2|V|-2=e(X)+e(Y)-\mathbf{1}_{xy\in E}
+     \le 2|V|-2-\mathbf{1}_{xy\in E}.
+\]
+Hence \(xy\) is absent and both sides are tight in
+the proper-set bound. Adding \(xy\) gives a circuit
+on each side. To check the proper-set bound on a
+side with the added edge, a violation would be a
+proper subset \(S\) containing \(x,y\) with
+\(e(S)=2|S|-3\) before augmentation. Then
+\(S\cup Y\) (or \(S\cup X\) on the other side)
+is a proper subset of the original circuit with
+\(2|S\cup Y|-2\) (respectively \(2|S\cup X|-2\))
+edges, a contradiction.
+Each pole now has degree at least three in each
+augmented circuit. Before augmentation it therefore
+had at least two contacts in each side. Original
+degree at most four makes this exactly two in each.
+The smaller circuits still have maximum degree at
+most four. Choose their profiles by
+Lemma~\ref{lem:pair}, realize them by induction,
+and apply the gluing conclusion of that lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse} and
+Corollary~\ref{cor:dense}]
+Use the exact rigidity-cluster reduction
+\cite[Theorem 1 and Lemma 2]{clusters}.
+Clusters are unions of Laman circuits connected by
+overlaps in their vertex sets, and are taken with
+their induced edges. A profile is realizable exactly
+when every restricted cluster profile is realizable.
+A cluster with two or more distinct circuits spans
+at least \(2|S|-1\) edges, and every support inside
+it has degree at least three. A single-circuit
+cluster has exactly the circuit's edges: an extra
+edge there would belong to a further circuit,
+because deleting any circuit edge leaves a
+spanning Laman basis. Thus a \((2,2)\)-sparse
+carrier has only single-circuit clusters and the
+previous theorem supplies all their layouts.
+
+For a direct test of \((2,2)\)-sparsity, add an
+auxiliary root with \(4-\deg(v)\) parallel edges
+to each old vertex \(v\). For any nonempty set
+\(S\) of old vertices, the resulting cut size is
+\(4|S|-2e(S)\). The sparsity condition is exactly
+that the minimum cut separating the root from each
+individual old vertex has size at least four.
+Integral max flow, stopped after four augmentations,
+gives a polynomial test. The empty carrier is
+accepted separately.
+
+For the general reduction, discard all single-circuit
+clusters from the list of decisions. For each
+remaining induced cluster on \(m\) supports, the
+degree sum is at least \(4m-2\) and each degree is
+three or four. The total deficit from degree four
+is either zero or two, by parity. These cluster
+profiles are exactly the instances to pass to
+the dense-case decision procedure. Local rejections
+in the initial line-order reduction can be decided
+at that step.
+\end{proof}
+
+The sparsity threshold already matters on five supports.
+The known \(K_5\) minus one edge profile
+in~\cite[Section 4]{cuts} is unrealizable and has
+\(2|V|-1\) edges, although its proper induced
+subsets satisfy the \((2,2)\)-bound. Recognition in
+the general dense class of Corollary~\ref{cor:dense}
+remains open.
+
+\section{Reproduction and proof scope}
+
+The attached Python replay implements the two
+geometric extension steps with rational arithmetic.
+It checks the sparsity tests against direct
+subset enumeration on small controls, exercises a
+chain of inverse extensions as well as nested
+two-line joins, and verifies both required and
+forbidden point--segment incidences. The 124 layouts
+check 68,872 point--segment pairs. The replay rounds
+layout coefficients on a dyadic grid between recursive
+steps, keeping an approximation only after exact
+genericity and block-order checks. From the repository root run
+\begin{verbatim}
+base=research/rank-four-segment-orders/laman-directions
+dir=$base/circuit-construction
+python3 -B "$dir/replay.py" > /tmp/rank-four-circuits.json
+cmp /tmp/rank-four-circuits.json "$dir/results.json"
+lake env lean -DwarningAsError=true "$dir/CircuitConstruction.lean"
+\end{verbatim}
+The Lean file checks the pivot coordinate identity,
+its two order orientations, the separator inequalities,
+and the size and degree consequences of the cut counts.
+It does not formalize the external rigidity theorem,
+the generic perturbation, or the complete recognition
+reduction. The decision bound above is for recognizing
+the sparsity class. The induction proves rational
+existence without a bound on the final bit lengths.
+
+\paragraph{AI use.}
+GPT-6.2 Sol assisted with the extension argument, proof
+writing, and exact replay. GPT-6.2 Astra independently
+checked the geometric pivot and the two-line join.
+
+\begin{thebibliography}{9}
+\bibitem{berg}
+A. R. Berg and T. Jord\'an.
+A proof of Connelly's conjecture on 3-connected circuits
+of the rigidity matroid.
+\emph{J. Combin. Theory Ser. B}, 88:77--97, 2003.
+\href{https://doi.org/10.1016/S0095-8956(02)00037-0}{DOI}.
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+Representing hypergraphs by point-line incidences.
+\emph{Discrete Mathematics \& Theoretical Computer Science}, 28(3), 2026.
+\href{https://arxiv.org/html/2411.13985v4#S7}{Section 7}.
+\bibitem{orders}
+C. C. Hsu. A line-order reduction for rank-four segment representability.
+Companion manuscript, 2026.
+\texttt{../../paper.pdf}.
+\bibitem{clusters}
+C. C. Hsu. Decomposing rank-four segment orders into rigidity clusters.
+Companion manuscript, 2026.
+\texttt{../rigidity-clusters/paper.pdf}.
+\bibitem{cuts}
+C. C. Hsu. Four interface states for rank-four segment representation.
+Companion manuscript, 2026.
+\texttt{../../two-separator/paper.pdf}.
+\end{thebibliography}
+\end{document}

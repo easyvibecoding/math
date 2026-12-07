@@ -1,0 +1,1433 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Four Interface States for Rank-Four Segment Representation}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the marked-line formulation of non-strict straight segment
+representation at hypergraph rank at most four and vertex degree at most
+two. Two pieces sharing two supporting lines can be joined exactly when
+their tables of at most four states intersect. A state records the signs
+of the common intersection relative to one oriented separator on each
+line. This gives a fixed-parameter decision algorithm in the largest
+bag size after splitting the contact graph at vertex cuts of size one and
+two. No planarity assumption is needed. Three shared lines are different.
+The three pair states can agree even when both pieces are feasible and the
+union is not. For a fixed triangle, we give an exact one-line extension
+whose feasibility depends on a product of separator ratios. On the
+square of a cycle, separating the contacts at distance one from those
+at distance two is possible exactly for even cycles. For odd cycles,
+removing any one contact or any one prescribed split makes the
+instance realizable. This gives arbitrarily large single-vertex-minimal
+obstructions even for four-uniform, two-regular hypergraphs.
+The unrestricted complexity remains open.
+A paired-support reduction and two-layer insertion settle all cyclic
+two-line layer prescriptions with at most three layers carrying a
+nonmixed split, at any length. Complete catalogues for four, five,
+and six layers apply with arbitrary splits. As a further consequence,
+every triangle-free 4-regular carrier on at most ten supports is
+realizable for every prescription. We also give a common-point
+construction that deletes several supports at once and proves
+realizability after subdividing all marked contacts, even for
+an originally unrealizable prescription. With a consistent
+contact two-coloring we characterize arbitrary partial
+subdivisions by the odd cycle-square components left intact.
+\end{abstract}
+
+\section{The problem and the interface}
+\label{sec:problem}
+
+Dobler, Kobourov, Mondal and N\"ollenburg ask for the complexity of non-strict
+segment representation at rank four and maximum vertex degree two
+\cite[Section 7]{dobler}. Vertices are distinct marked points. Each nonempty
+hyperedge is a distinct segment, and a point lies on a segment exactly when
+the corresponding vertex belongs to that hyperedge. Unmarked crossings
+and overlaps are allowed. In the previous reduction \cite[Theorem 1]{lineorder},
+this problem is polynomially equivalent to the following marked-line
+problem, with local rejection handled by a fixed no-instance.
+
+A simple \emph{contact graph} has one supporting line per vertex. Each edge
+marks the intersection of its two lines. The lines are pairwise nonparallel
+and no three are concurrent. Each vertex is free or specifies two blocks of
+incident marks, each of size at most two. The two blocks must occur in
+disjoint intervals in either orientation. To describe an interface, we
+orient each line and choose a point \(q_i\) on it so that the first block
+has negative and the second block positive parameter in coordinates
+\(q_i+t d_i\), where \(d_i\ne 0\) is the chosen direction. Ordering the
+block names is harmless since \(d_i\) is chosen in the solution. The
+orientation and the location of \(q_i\) are unconstrained at a free
+vertex, until any interface restrictions are imposed.
+
+For a pair \((i,j)\) write \(p_{ij}\) for its intersection and
+\(\sigma_{ij}\in\{-,+\}^2\) for the ordered signs of the parameters of
+\(p_{ij}\) on \(i\) and \(j\). We allow a predicate on a pair to specify
+any subset of these four states. A real contact supplies one or two
+sign restrictions, with a wildcard at each free endpoint. A \emph{virtual
+probe} on an unmarked pair restricts signs without introducing a mark.
+The separator can avoid all pairwise intersections on its line, because
+any sign constraints are strict and exclude only finitely many separator
+positions. Thus we need no zero state.
+
+\section{Exact gluing along two supporting lines}
+
+\begin{theorem}[Two-line gluing]\label{thm:glue}
+Let two instances of the oriented, separated line problem share exactly
+the support labels \(i,j\), with common sign conventions at the two
+poles. Every pair constraint of their union must lie entirely
+in one piece. One real contact on the shared pair, if present, may be
+imposed in either or both pieces. The union is feasible if and only if
+the sets of achievable states \(\sigma_{ij}\) of the two pieces intersect.
+The same condition holds for any finite number of pieces whose only
+shared lines are \(i,j\).
+\end{theorem}
+
+\begin{proof}
+Necessity follows by restricting a layout. For sufficiency, choose
+layouts with the same state. In each layout let \(p=p_{ij}\) and
+\(e=q_i-p\), \(f=q_j-p\). The vectors \(e,f\) are a basis because the
+two lines are nonparallel and neither anchor coincides with \(p\).
+There is a unique affine map from the second frame to the first frame
+sending \(p',q_i',q_j'\) to \(p,q_i,q_j\). If
+\(p=q_i+t_i d_i\) and \(p'=q'_i+t'_i d'_i\), its linear part
+maps \(d'_i\) to \((t_i/t'_i)d_i\), a positive multiple by agreement
+of the state. The same holds on \(j\). Hence one can use shared anchored
+lines with these common orientations, and every constraint inherited
+from either layout is satisfied.
+
+After alignment, lines belonging to different pieces can accidentally
+coincide, be parallel, or meet in a triple. Keep the two shared lines and
+anchors fixed and vary the internal anchors and direction vectors in a
+small open neighbourhood. Every crossing used in a pair constraint
+was transverse in its own piece, and every sign was strict, so all these
+constraints persist in a sufficiently small neighbourhood. A new
+parallelism, coincidence (included in parallelism), or triple concurrence
+is a polynomial equality in the free line coordinates. For each such
+condition at least one line is free and the polynomial is not identically
+zero, since the two fixed supports are distinct and intersect
+transversely. For example, an internal line in a prospective triple is
+free to miss the intersection of the other two after those are placed
+transversely. Finitely many such zero sets cannot fill the neighbourhood.
+Thus we obtain a generic layout. This can be done with rational
+coordinates when the starting layouts are rational. The argument also
+works when joining several pieces with the same common state.
+\end{proof}
+
+The same proof gives exact gluing across one line with no table, by
+aligning its anchor and a positive direction. For disjoint pieces there
+is also no table, by taking their union followed by a generic
+perturbation. A common state implicitly compares all marked contacts
+that use the same anchor. Trying to separate selected marks after
+gluing without carrying the anchor can lose this information.
+
+One simplification applies to unmarked cut pairs in the original
+undecorated problem, with no other virtual constraints. If a pole has at
+most one contact in a piece, its sign at the pair intersection is
+arbitrary independently of the other sign. With one contact, keep the
+geometry fixed and put the anchor between the two points for opposite
+signs, or outside them for equal signs. Choose the orientation to give
+the required label to the real contact. With no contact the sign is
+unconstrained. If at each pole at least one side has at most one contact,
+the nonempty tables necessarily intersect. If one side has both freedoms
+its table is full. Otherwise the tables have the forms
+\(\{-,+\}\times B\) and \(A\times\{-,+\}\), in either order. Thus an
+incompatibility at a proper two-cut of a biconnected degree-four carrier
+with an unmarked cut pair requires a \(2+2\) split of real contacts across
+the sides at one or both poles. No existence assertion for such an
+incompatible proper two-cut is needed for Theorem~\ref{thm:glue}.
+
+\section{Reduction to bounded three-connected cores}
+
+\begin{theorem}[Decision by small cores]\label{thm:algorithm}
+Let \(H\) have rank at most four and maximum vertex degree at most two.
+After the line-order reduction, split each biconnected carrier block
+recursively along two-vertex cuts, adding the separator edge to the
+structural graph on both sides but not as a real contact. Let \(k\) be the maximum number of vertices of a resulting terminal
+piece, with a floor of \(3\). Then the existence of a segment representation of
+\(H\) can be decided in
+\[
+  2^{O(k\log(k+2))}\operatorname{poly}(|H|).
+\]
+\end{theorem}
+
+\begin{proof}
+Cut vertices use the one-line gluing argument. For a two-vertex cut
+\(\{i,j\}\) in a biconnected block, partition the components after deletion
+into two nonempty sides. Keep both poles on each side, and add the edge
+\(ij\) structurally. Each resulting graph is biconnected. If a remaining
+vertex \(x\) is not a pole, paths in the old block after deleting \(x\)
+can be shortened across the other side using \(ij\). If \(x\) is a
+pole, any excursion outside the piece leaves and returns through the
+other pole, so can be dropped. Thus deletion of any one vertex leaves
+the side connected. All structural edges from prior splits survive in
+one or both children. Each proper split gives
+\((n_1-2)+(n_2-2)=n-2\) with \(n_i\geq 3\), so there are linearly many
+terminal pieces. They are triangles or three-connected graphs. The
+construction is a direct form of splitting by triconnected components
+\cite{hopcroft}. It only requires a polynomial-time search for cutting
+pairs.
+
+Inductively make a tree on the terminal bags by joining each child's two
+subtrees using one bag that contains the separator edge on each side.
+Every real edge is in a bag and bags containing a given vertex are
+connected. The latter holds at each split because only the two poles
+occur in both children and both connecting bags contain them. Assign
+each real predicate to one bag. In bottom-up order, a bag joins the
+constraints from its children to its own constraints, intersecting
+multiple restrictions on the same pair. For each of at most four parent
+states we ask whether its local line problem is feasible, with the
+child tables represented as virtual predicates. For adhesions of size
+zero or one the table is a single Boolean. Theorem~\ref{thm:glue} and
+one-line gluing prove the recurrence by induction. The common anchors
+inside each bag enforce all restrictions simultaneously. A standard
+SPQR decomposition can also be used. Cycle skeletons can be triangulated
+into bags of three vertices, parallel skeletons use two vertices, and
+only rigid skeletons can require large bags
+\cite[Section 2]{spqr}.
+
+For the local decision, a bag of \(k\) lines uses \(4k\) real variables
+for \(q_i,d_i\). Write \([a,b]\) for the planar determinant. With
+\(D=[d_i,d_j]\ne0\), the two intersection parameters are
+\[
+t_i=\frac{[q_j-q_i,d_j]}{D},
+\qquad
+t_j=\frac{[q_j-q_i,d_i]}{D}.
+\]
+Multiplying the two numerators by \(D\) preserves the signs of the
+respective parameters and gives degree-four polynomials. Nonzero
+directions, nonparallelism and nonconcurrence can also be stated with
+degree at most four. In particular the determinant of three line
+equations has two columns linear in the direction and a constant-term
+column of degree at most two in the anchor and direction. There are
+\(O(k^3)\) bounded-degree, small-integer-coefficient polynomials after
+restrictions on equal pairs are combined. The existential decision
+bound of Renegar \cite{renegar} gives the stated running time.
+\end{proof}
+
+A chain with two lines in each layer and the four edges of \(K_{2,2}\)
+between each consecutive pair of layers has maximum degree four.
+It is biconnected, with \(4m\) contacts, \(2m+2\) lines and cycle rank
+\(2m-1\) for \(m\) layers of contacts. It has a tree of bags of size
+four for every \(m\). The new parameter can therefore be bounded even
+when the previous parameter, the largest block cycle rank, is
+unbounded. The implementation checks \(m=9\) in exact arithmetic.
+
+\section{Three lines need more than the pair states}
+
+The five-line obstruction of \cite{five} gives a control wholly within
+the undecorated degree-four problem. Label the lines \(1,\dots,5\). Take
+all contacts except \(12\) and the following blocks, oriented with the
+left column negative.
+\[
+\begin{array}{c|c|c}
+\text{line}&\text{negative}&\text{positive}\\\hline
+1&3&4,5\\
+2&3&4,5\\
+3&1,2&4,5\\
+4&1,2&3,5\\
+5&1,3&2,4
+\end{array}
+\]
+The induced pieces on \(\{1,3,4,5\}\) and \(\{2,3,4,5\}\) are
+separately feasible. Each has all three boundary contacts, so they
+give the same fixed state triple on \(34,35,45\). Their union is
+infeasible, as shown for this prescription in \cite{five}. Here is a
+second, self-contained check. Normalize lines 3, 4 and 5 to
+\(y=0,x=0,x+y=1\), respectively. On each axis the contacts with lines
+1 and 2 must both be below coordinate 0 or both above 1. The split on
+line 5 forces the first added line's \(x\)-coordinate to be above some
+divider \(w\in(0,1)\) and the second to be below \(w\). An added
+line with axis intercepts \(A,B\) meets line 5 at
+\(C=A(1-B)/(A-B)\). Its contact with line 3 must be exterior to
+its other two contacts, so \(A(A-C)>0\), or equivalently
+\((A-1)/(A-B)>0\). If \(A,B<0\), this gives \(A<B\) and \(C>1\).
+If \(A<0,B>1\), then \(C<0\). If \(B<0,A>1\), then \(C>1\).
+If \(A,B>1\), then \(A>B\) and \(C<0\). Thus either choice of
+the two axis sides forces both new contacts on line 5 beyond the
+same end of \([0,1]\), a contradiction. Separate witnesses
+are \((A,B)=(-2,-1)\) for line 1 and \((3,2)\) for line 2,
+with \(w=1/2\) in both cases. Thus a joint table of all three
+pair states is not enough for a three-line separator. The assertion
+does not exclude a different finite interface invariant.
+
+\begin{proposition}[Metric test on a fixed boundary]\label{prop:probe}
+Fix the lines \(X:y=0,\ Y:x=0,\ Z:x+y=1\). Orient them along
+increasing \(x,y,x\), respectively. Put their separators at respective
+coordinates \(u,v,-s\) with \(0<u,v<1\) and \(s>0\). There exists a fourth
+line \(W\) meeting these supports at coordinates \(A<u,B>v,C<-s\),
+respectively, with the \(Z\) contact not between the other two on \(W\),
+if and only if
+\[
+ u(1-v)>s(v-u)
+ \quad\Longleftrightarrow\quad
+ \frac{u}{1-u}\frac{1-v}{v}>\frac{s}{1+s}.
+\]
+The arrangement is required to be generic.
+\end{proposition}
+
+\begin{proof}
+The axis intercepts are \(A,B\), so
+\(W\) has equation \(x/A+y/B=1\), and its \(Z\) intercept is
+\[
+ C=\frac{A(1-B)}{A-B}.
+\]
+The generic hypotheses give \(A\ne0\), \(B\ne0\), and \(A\ne B\).
+If \(A<0\), then \(C-A=A(1-A)/(A-B)>0\), and hence \(A<C<0\).
+Since \(x\) is a valid order coordinate on \(W\), the \(Z\) mark is
+then in the middle, contrary to the required order. We must have
+\(0<A<u<1\). The inequalities \(B>v>0\) and \(C<0\) now give
+\(A<B<1\). Indeed \(B<A\) would give \(C>0\), and when \(A<B\),
+negativity of \(C\) implies \(B<1\).
+
+The condition \(C<-s\) on this branch is equivalent to
+\[
+ A>\frac{sB}{s+1-B}.
+\]
+For \(0<B<1\) the right-hand side is positive and less than \(B\).
+It is also less than \(u\) exactly when
+\[
+ B< T=\frac{u(1+s)}{s+u}.
+\]
+Necessity follows from \(v<B<T\). Conversely, if \(v<T\), then
+\(T<1\) and one may pick \(B\) strictly between \(v,T\), then
+\(A\) strictly between \(sB/(s+1-B)\) and \(\min(B,u)\).
+This produces the desired line with \(C<0<A\). It is not parallel
+to the boundary lines, since the intercepts are nonzero and distinct,
+and it misses the three triangle corners. Finally \(v<T\) rearranges
+to the first inequality in the proposition, and multiplication by
+the positive denominators gives the ratio form.
+\end{proof}
+
+For \(v=1/2,s=1\) the boundary signs are identical at
+\(u=1/4,1/3,2/5\). The first two values do not extend, including the
+equality boundary. The last extends, for example with
+\(A=3/8,\ B=13/25,\ C=-36/29\). The local probe uses three contacts at
+each triangle line if both of its other boundary crossings are marked.
+All block sizes are then at most two. This construction tests an
+inequality, not a means to copy a real value between different
+triangles. If one glues two such fully marked triangles along just a
+signalling line by using disjoint remaining supports, that line would
+need six contacts, beyond the limit of four. There is also an
+openness obstruction to an exact anchor-value wire. Holding every
+other geometric quantity fixed, an anchor can move a little along its
+line and preserve all strict signs. Consequently an equality of one
+nonconstant anchor ratio to a quantity fixed by the other lines
+cannot be imposed in a feasible instance by these strict pair tests.
+
+\section{A reusable one-line extension test}
+
+\begin{proposition}[Local linear programming]\label{prop:lp}
+Given a fixed generic arrangement with rational anchors and directions,
+feasibility of inserting
+one new oriented line with \(r\) prescribed contacts and a prescribed
+relative order at those contacts is a union of at most \(2^r\)
+strict linear feasibility tests in three variables. Each contact may
+also prescribe a sign at its fixed support. A finite disjunction of
+orders gives the corresponding union of tests. Feasible tests admit a
+generic rational extension.
+\end{proposition}
+
+\begin{proof}
+Write the inserted line as \(W(x)=n\cdot x+c=0\) with direction
+\(d_W=(-n_2,n_1)\) and \(n\ne0\). Guess each
+\(\epsilon_i=\operatorname{sgn}(n\cdot d_i)\) at a contacted support,
+and impose that sign as a strict linear inequality. The intersection
+parameter there equals \(-W(q_i)/(n\cdot d_i)\), so its sign becomes
+a linear test in \(n,c\). For the order along \(W\), let \(p_{ij}\)
+be the intersection of fixed supports \(i,j\). Subtract the two
+intersection points of \(W\) with the fixed supports using \(p_{ij}\)
+as the origin on each fixed line. The difference from the \(i\)
+intersection to the \(j\) intersection is
+\[
+ \frac{-W(p_{ij})[d_i,d_j]}{(n\cdot d_i)(n\cdot d_j)}d_W.
+\]
+The sign of its scalar coefficient, and therefore the relative order,
+is linear after the guess. A feasible strict system gives an open set
+of coefficients, from which finitely many hyperplanes for parallelism
+or concurrence with any fixed supports can be avoided. The set
+contains rational points. With no contacts the conclusion is immediate
+by choosing a generic rational line.
+\end{proof}
+
+\section{An infinite family of minimal core obstructions}
+\label{sec:cycle-squares}
+
+For \(n\ge5\), index the lines cyclically. The carrier \(C_n^2\) has
+contacts between indices of cyclic distance one or two. At each line
+put the two distance-one contacts in a block and the two distance-two
+contacts in the other block. Call this the near--far prescription.
+There is no constraint on the order within either block.
+
+\begin{theorem}[Cycle-square parity and minimality]\label{thm:parity}
+The near--far prescription on \(C_n^2\) has a generic layout if and only
+if \(n\) is even. For every odd \(n\ge5\), deleting any one contact
+(with both blocks restricted to the remaining contacts), or dropping
+any one line's split while retaining its contacts, gives a rational
+generic layout. The underlying carriers \(C_n^2\) are four-connected.
+\end{theorem}
+
+\begin{proof}
+First suppose all contacts are present. In a putative generic layout
+let \(P_i=L_i\cap L_{i+1}\) and \(Q_i=L_i\cap L_{i+2}\). Define
+\(e_i=P_i-P_{i-1}\), with indices modulo \(n\). The vector \(e_i\)
+is nonzero and lies along \(L_i\). Write
+\[
+ Q_i=P_i+a_i e_i=P_{i+1}+b_i e_{i+2},
+ \qquad e_{i+1}=a_i e_i-b_i e_{i+2}.
+\]
+On \(L_i\) the near contacts have parameters \(0,1\) in the coordinate
+\(P_{i-1}+t e_i\). The far contacts have parameters \(b_{i-2}\) and
+\(1+a_i\). Both far contacts are strictly to the right of 1 or
+strictly to the left of 0. Thus \(a_i\) and \(b_{i-2}\) are both
+nonzero and have the same sign. Set \(\delta_i=[e_i,e_{i+1}]\ne0\)
+by pairwise nonparallelism. Taking determinants in the displayed
+vector relation gives
+\[
+ \delta_i=-b_i[e_i,e_{i+2}],\qquad
+ \delta_{i+1}=a_i[e_i,e_{i+2}].
+\]
+The product of \(\delta_{i+1}/\delta_i\) is \(1\). But the sign of
+the product of \(-a_i/b_i\) is \((-1)^n\) because shifting \(b\)
+by two places does not change the product of its signs. Therefore
+\(n\) is even.
+
+For the converse, pick distinct rational parameters in \((0,1/8)\)
+within each parity class. On an even label use \(y=a x+a^2\) and on
+an odd label use \(x=1+b(y-1)+b^2\). A pair of even supports
+meets at \(x=-(a+a')<0\), while a pair of odd supports meets at
+\(y=1-(b+b')>3/4\). At an even--odd crossing,
+\[
+ x=\frac{1-b+b^2+b a^2}{1-ab},\qquad y=a x+a^2.
+\]
+We have \(7/8<x<1\) and \(y<9/64\). For the first lower bound
+the numerator exceeds \(1-b>7/8\) and the positive denominator
+is less than one. For the upper bound use \(1-b-a^2>a\), so
+the numerator is less than \(1-ab\). These inequalities separate
+same-parity and cross-parity contacts at the anchors \(x=1/2\)
+and \(y=1/2\). No two lines are parallel, and any three from one
+family cannot concur since at any fixed point the defining equation
+is a monic quadratic in the family's parameter. A mixed triple also
+cannot concur, since the same-family intersection is outside the
+zone of every cross-family intersection. As distance one switches
+parity and distance two preserves it, this gives the required
+rational layout.
+
+To prove minimality, we extend a near--far cycle-square layout with
+possible defects away from the replaced contacts and the two doubled
+lines. Let four consecutive old indices be \(A,B,C,D\) and the consecutive
+subpath \(B,C\) is replaced by \(B,C',B',C\). Assume \(B,C\) have
+the standard near--far split and the three old contacts \(BC,AC,BD\)
+are present. The only changes in contacts are the replacement of
+\(BC\) by the three new near contacts, the replacement of \(AC,BD\)
+by the new far contacts \(AC',B'D\), and the addition of the far
+contacts \(BB',CC'\). Both new lines have the standard split.
+
+Let \(B'\) converge to \(B\) through lines meeting \(B\) at a
+chosen point in the open far half of \(B\), and let \(C'\) do the
+same for \(C\). These chosen points avoid all old intersections.
+Choose the new anchors and directions converging to the old ones.
+Every new near contact replacing \(BC\) tends to the old intersection
+of \(B,C\). The new contacts replacing \(AC,BD\) likewise tend to
+the old intersections, with the same block membership at the old
+supports. On each new line, its first far contact tends to an old
+far contact, and the second lies at the chosen point in the open far
+half. This preserves every strict separation between blocks for
+sufficiently small nonzero tilts. Contact coincidences within a
+block at the limit cause no problem for the strict separation.
+A further generic perturbation of the new lines alone can avoid all
+degeneracies while keeping these open conditions and every old line
+and anchor fixed. The construction is rational from
+rational input. It adds two lines without exceeding four contacts
+per line.
+
+The base case \(n=5\) is the complementary-pentagon prescription of
+\cite{lineorder}. Three witnesses in the table use supports
+\(y=m_i x+c_i\) for indices \(0,\dots,4\). They can be checked by
+sorting the surviving rational intersections, and are included
+in the earlier line-order catalogue.
+\[
+\begin{array}{c|c|c}
+\text{removed requirement} & (m_0,\ldots,m_4) & (c_0,\ldots,c_4) \\\hline
+\text{split at }0 &(2,0,1,3,4)&(-7,0,-8,-8,0)\\
+\text{near contact }01 &(0,2,4,3,1)&(0,-7,0,-8,-8)\\
+\text{far contact }02 &(0,3,2,1,4)&(0,-8,-7,-8,0)
+\end{array}
+\]
+For all three variants perform the two-line insertion between positions
+3 and 4. It leaves the defect on the first three positions and changes
+none of its required absence or freedom. The positions \(B,C\) are
+constrained and \(BC,AC,BD\) are present at every step. This handles
+every odd \(n\) by induction. Rotating indices transfers the witnesses
+to any one removed split and to any contact of a fixed distance type.
+
+Finally, after deleting at most three vertices there can be at most
+one gap of two or more deleted consecutive vertices on the original
+cycle. Across all other gaps consecutive surviving vertices remain
+adjacent in \(C_n^2\), so the surviving graph is connected. This gives
+four-connectivity, with equality by the degree bound.
+\end{proof}
+
+\begin{corollary}[Vertex-minimal hypergraph obstructions]\label{cor:hypergraph}
+For each odd \(n\geq5\) there is a four-uniform, two-regular hypergraph
+with \(4n\) vertices and \(2n\) hyperedges that has no non-strict
+segment representation. Deleting any one vertex and restricting all
+hyperedges gives a rational segment representation.
+\end{corollary}
+
+\begin{proof}
+Use the encoding from \cite{lineorder}. For each contact of \(C_n^2\)
+create a marked vertex. At each line create two fresh marks. They
+belong to both of that line's hyperedges, the near and far hyperedges,
+which otherwise contain their two respective contacts. Each hyperedge
+has four vertices and each vertex belongs to two hyperedges. The
+unmodified instance is infeasible by the line-order equivalence and
+Theorem~\ref{thm:parity}.
+
+Deleting a contact mark in the hypergraph gives exactly the
+contact-deletion problem, so Theorem~\ref{thm:parity} gives the
+representation by the same encoding. When one of the two private
+marks at line \(i\) is deleted, use a layout with the split at \(i\)
+dropped. Choose a rational point on \(L_i\) away from all other lines.
+Keep \(L_i\) for the near hyperedge and tilt the other hyperedge's
+support to a distinct, nearby rational direction through that point. Use the
+point as the remaining shared private mark. Transfer the two far
+contacts to the tilted line, keeping the supports of the other
+hyperedges unchanged. The original crossings were transverse, and
+the other block separations were strict, so all these constraints
+survive. A sufficiently small generic tilt keeps the transferred
+contacts distinct and away from all unincident supports. Choose the
+private mark pairs on the other supports inside their strict gaps and
+away from all crossings. Taking the hull of the marked points of each
+hyperedge then gives distinct segments with exactly the specified
+incidences, even if the near and far marks interleaved on the old
+unconstrained line.
+\end{proof}
+
+In the marked-line problem no fixed bound on the size of a
+contact-restricted subinstance can suffice to witness nonrealizability.
+Likewise Corollary~\ref{cor:hypergraph} rules out a fixed bound on
+a witness obtained by restricting the original hypergraph to a subset
+of its vertices. These results concern specified incidence and split
+labels, not carrier subgraphs without labels. They give no hardness
+bound, nor any claim under split planarity. The even
+construction generalizes to any prescribed split whose two blocks
+consist respectively of same-colour and opposite-colour neighbours
+for a single two-colouring. Such a colouring is sufficient, not
+necessary in general.
+
+A further consequence concerns a single deleted contact, viewed as
+a virtual probe at its endpoints. For convenience orient every line
+with near contacts positive and far contacts negative. At five lines
+the finite exact catalogue shows that for a deleted near contact all
+states except \((+,+)\) occur, and for a deleted far contact all
+states except \((-,-)\) occur. In the two-line insertion the endpoint
+supports and anchors of the deleted contact can be kept fixed (use
+indices 3 and 4 as above). A common virtual crossing and its signs
+are therefore preserved. This gives exactly the same three states at
+every odd size, since the fourth state would restore the forbidden
+complete instance. The endpoints have degree three after the
+deletion, so this does not provide two free contact slots at either
+end for further composition.
+
+A different parity argument in \cite{polygonparity} counts components
+of an alternating pairing on \emph{all} crossings of an arrangement
+to study large simple polygons. Here only the prescribed distance-one
+and distance-two crossings are marked, unmarked crossings are allowed,
+and the parity identity uses a product of signed affine turns. The
+simple-polygon result does not give Theorem~\ref{thm:parity}.
+
+\section{Verification, attribution and open case}
+
+The local \texttt{replay.py} solves small bags from the rational
+arrangement catalogue and checks that its order set agrees with an
+exhaustive adjacent-crossing sweep at fixed initial slope order.
+Relabelling accounts for the other orders. The checks include the
+20-line example, an incompatible edge-only interface (not a proper
+two-cut), the three-cut obstruction, and 196 comparisons between the
+ratio test and independently formulated exact rational linear
+feasibility. The code checks five even cycle squares and fifteen
+odd deletion layouts reconstructed from the three five-line seeds.
+For each deletion it also constructs the literal marked points and
+segments of Corollary~\ref{cor:hypergraph}, and tests every incidence
+by rational determinant and interval comparisons. The local solver
+uses the existing catalogue only up to five lines.
+The runtime bound for general bags is a written proof, not a performance
+claim.
+
+Lean 4.19.0 checks the following local statements.
+\begin{itemize}
+\item \texttt{twoPoleAffineAlignment} proves the affine alignment,
+its inverse and preservation of the two orientations.
+\item \texttt{completeProbeThreshold} proves scalar feasibility for the intercept formula.
+\item \texttt{threshold\_equiv} gives the ratio form of the same condition.
+\item \texttt{oddCycleSquareSignsInfeasible}\\
+This proves the determinant and
+cyclic-product contradiction once the near--far conditions are in
+their stated coordinates.
+\end{itemize}
+The geometric interpretation of the scalar tests, the pencil construction
+and deletion induction, general-position perturbation and graph
+decomposition are written proofs. The finite sweeps and linear
+feasibility checks are external exact computations.
+
+No complexity class is assigned here to the original unrestricted
+rank-four case beyond the known real-existential upper bound. This
+work isolates arbitrary-size three-connected cores and explicitly
+shows a limit of carrying only pair signs. A possible further reduction
+must overcome both the contact budget and the distinction between open
+conditions and exact equalities.
+
+\paragraph{AI use.}
+GPT-6.2 assisted with derivation, implementation, formal verification
+and editing of this research draft.
+
+\section{Paired supports and cyclic layers}
+
+\begin{theorem}[Smoothing paired supports]\label{thm:paired-smoothing}
+Let two unjoined supports have the same four marked
+neighbours and different two-by-two splits. View
+their split blocks as two distinct perfect matchings
+on their neighbour set. If none of the four
+edges in the union is already marked, deleting
+the two supports and marking the union preserves
+the degrees and permits a lift of every generic
+layout of the reduced instance. Each new virtual
+mark uses the old slot of the contact it replaces.
+The lift fixes the retained supporting lines and
+can use rational coordinates.
+\end{theorem}
+
+\begin{proof}
+The two matchings on four distinct labels are disjoint.
+At a marked virtual edge, its two supporting lines
+already give a point in the two required slots.
+For each deleted support, the points of its two
+virtual edges are distinct. The line joining them
+is transverse to the four neighbours by genericity
+of the retained layout. Choose the new support near
+this line so that each pair of contacts remains
+near its virtual point. This preserves the strict
+split on the new support and all strict comparisons
+at the receivers, including comparisons between the
+two restored contacts there. Generic rational
+perturbations of the new lines then give the exact lift.
+\end{proof}
+
+If the two splits agree, their virtual marks would
+coincide. A different criterion applies to copying
+one support near the other. Fix a generic layout
+with just one copy \(L\) present. If the two contacts
+at a receiver belong to the same block there, no
+extra order is needed at that receiver. If they
+belong to opposite blocks, assume the existing
+contacts determine the block orientation there.
+The retained contact must be the extreme of its
+block toward the gap, and the new contact must
+move in the prescribed direction on the receiver.
+The extremality test is necessary for a copy that
+can be taken arbitrarily close.
+
+Represent a nearby line by \(L+\epsilon D=0\),
+where \(L,D\) are affine forms and \(\epsilon>0\).
+If \(p_i\) is the old contact and \(r_i\) a
+direction on its receiver, the displacement is
+\[
+    \frac{-\epsilon D(p_i)}{L_{\mathrm{lin}}(r_i) +
+                                   \epsilon D_{\mathrm{lin}}(r_i)}.
+\]
+The denominator has the sign of
+\(L_{\mathrm{lin}}(r_i)\) near \(L\).
+Thus the required signs are a prescription
+for an affine function \(D\) restricted to
+\(L\). With strict signs at the receivers,
+such a function exists exactly when the requested
+signs change at most once along the old contacts.
+A constant or a function with one zero supplies
+the sufficient perturbation. This yields a fixed
+layout obstruction for alternating demands at
+three receivers. If all receivers use the same
+block for the two contacts, a close copy is
+always possible without any extremality tests.
+These are statements about cloning in a fixed
+layout. An arbitrary new layout can move the
+old supporting lines.
+
+\begin{theorem}[Cyclic two-line layers]\label{thm:paired-rings}
+Arrange \(m\geq4\) layers of two unjoined supports
+in a cyclic order, marking all four contacts
+between successive layers and no others. A split
+is mixed if each of its blocks contains one
+contact on the preceding layer and one on the
+following layer. Every prescription in which at
+most three layers contain a nonmixed split has a
+rational non-strict segment representation of
+rank at most four and point degree at most two.
+At lengths four, five, and six every prescription is
+realizable, with any number of nonmixed splits.
+\end{theorem}
+
+\begin{proof}
+The four-layer graph is \(K_{4,4}\). The replay
+checks all \(3^8=6{,}561\) labelled prescriptions
+via its 23 orbits. The five- and six-layer
+replays check all \(3^{10}=59{,}049\) and
+\(3^{12}=531{,}441\) prescriptions via 306 and
+1,108 orbits. The action consists of dihedral
+renumberings and independent interchanges of
+the two supports in each layer. Each orbit
+representative has an exact rational witness.
+The verifier checks covering, disjointness, and
+every literal point--segment pair in these witnesses.
+
+Label the two supports in each layer by
+\(0,1\). Each mixed split is specified by a bit
+\(t\) such that the preceding label \(p\) is
+paired with the following label \(p\mathbin{\oplus} t\).
+If a layer uses both different mixed bits,
+Theorem~\ref{thm:paired-smoothing} deletes the layer
+and marks all four contacts between its two
+neighbours. When the cycle is larger than the bases, the
+neighbours were not consecutive in the old layer cycle. At them a former
+contact to the removed layer is replaced in its
+old slot by a contact to the new neighbouring
+layer. This keeps the distinction between mixed
+and nonmixed splits, and any removed layer had only
+mixed splits. Continue this reduction until reaching
+a base or until the two mixed bits in any one
+layer agree when both are present.
+
+Give every remaining layer its common mixed bit
+\(t_i\), choosing a dummy bit if both splits are
+nonmixed. Interchanging the two support labels in
+layer \(i\) with bit \(\rho_i\) changes the mixed bit
+in layer \(i\) to
+\[
+                  t_i+\rho_{i-1}+\rho_{i+1}
+                  \pmod 2.
+\]
+This may exchange which support carries the
+nonmixed split, and never changes its type.
+For an odd number of layers we may place the
+only possible nonzero bit at any one designated
+layer. For an even number there may be one on
+each parity of layer. To see this, solve the
+displayed equation along each cycle of the
+step-two permutation. Its only consistency
+requirement is that the sum of changes on each
+such cycle is zero. Place any nonzero bit in a
+layer with a nonmixed split if its step-two
+cycle has one. Otherwise place it in one
+arbitrary layer of that cycle.
+
+Call a layer straight if both of its splits
+are mixed and use bit zero. Two consecutive
+straight layers can be deleted and reinserted.
+If the new seam is between \(U,V\), insert
+the layers \(P,Q\) in order \(U,P,Q,V\).
+Choose \(P\) near the two supports of \(V\),
+and \(Q\) near the two supports of \(U\),
+copying the two rail labels. At \(P\) the
+contact with \(U^i\) and the contact with
+\(Q^i\) approach the same old mark. At \(Q\)
+the contact with \(P^i\) and the contact with
+\(V^i\) do the same. Thus each new split
+separates the two clusters required by bit zero.
+The old slots on \(U,V\) are preserved.
+Generic rational choices give the lift at
+any position along the layer cycle.
+
+It remains to check when such a pair is available.
+If the number of layers is odd, at most three
+are nonstraight after relabelling. At odd length
+at least seven there are then consecutive straight
+layers. Stop at length five. If the number of
+layers is even, there are at most four nonstraight
+layers. At length at least ten there are consecutive
+straight layers. At length eight the only case to
+check is four nonstraight layers. This requires
+three layers carrying nonmixed splits on one parity
+and a nonzero bit on the other parity. With no
+consecutive straight layers, the two classes at
+length eight would alternate, putting all four
+nonstraight layers on one parity. This is impossible.
+Thus reduction continues to length six. Deleting
+two adjacent straight layers preserves the parity
+classes of the remaining layers up to a common
+exchange, and does not create new nonstraight
+layers.
+
+Use the bases and the two rational lifts
+in reverse order, then undo the label
+changes. The decoding of separated blocks
+places two private marks in each split gap, shared
+by the two segments there, and uses the literal point hulls. The rank and
+point-degree limits follow.
+\end{proof}
+
+For comparison, an open chain of such two-line
+layers has a direct construction with arbitrary
+splits. Once a layer is drawn, choose the
+four outgoing marks in open windows for their
+assigned blocks on its two lines. Each new
+support joins its two selected points. The
+new layer then has only two placed contacts
+per line, a configuration that can extend by
+the same rule. Strict choices can avoid all
+accidental degeneracies. The closing of the
+cycle is the extra requirement in
+Theorem~\ref{thm:paired-rings}.
+
+\begin{corollary}[Small triangle-free quartic carriers]
+Every simple triangle-free 4-regular contact graph
+on at most ten supports is realizable for every
+prescription of free rows and two-by-two splits.
+\end{corollary}
+
+\begin{proof}
+We can work componentwise and refine every free
+row into an arbitrary split. A bipartite component
+has equal parts of size at least four. Part size
+four gives \(K_{4,4}\). Part size five gives
+\(K_{5,5}\) minus a perfect matching. For that graph
+the verifier exhausts \(3^{10}=59{,}049\)
+prescriptions using 324 rational representatives.
+The symmetry permutes the five nonadjacent pairs
+and may exchange the two parts.
+
+For a nonbipartite component take a shortest odd
+cycle of length \(g\ge5\). It is induced. A vertex
+off the cycle has at most two neighbours on it.
+Otherwise choose three of its cycle neighbours.
+The arcs between the chosen vertices have length
+at least two by triangle-freeness. One arc has odd
+length at most \(g-4\), giving a shorter odd cycle
+after adding the two edges through the off-cycle
+vertex. Quartic degree now requires at least \(2g\)
+edges leaving the cycle, and each outside vertex
+accounts for at most two. With at most ten
+vertices this forces \(g=5\) and exactly five
+outside vertices, each with two cycle neighbours.
+
+Index the cycle by \(\mathbb{Z}/5\mathbb{Z}\).
+Call an outside vertex type \(i\) when its two
+cycle neighbours are \(i-1,i+1\). If \(a_i\)
+vertices have type \(i\), the degrees give
+\(a_{i-1}+a_{i+1}=2\) for each \(i\).
+The recurrence \(a_{i+4}=a_i\) around the
+5-cycle forces every \(a_i=1\). The outside
+vertices of types \(i\) and \(i+2\) share
+a cycle neighbour, so cannot be adjacent.
+Each outside vertex needs two outside neighbours,
+which must therefore have types \(i-1,i+1\).
+The resulting graph is exactly the five-layer
+graph in Theorem~\ref{thm:paired-rings}.
+\end{proof}
+
+The four-, five-, and six-layer replays check
+11,776, 244,800, and 1,276,416 literal
+point--segment pairs, respectively. The
+\(K_{5,5}\) minus a matching replay checks
+259,200. The replay also includes explicit
+longer cycles and a positive twin-copy control.
+Its alternating-sign contrast is an exact
+failure of arbitrarily close copying with the
+old lines fixed. Lean verifies the opposite
+matchings identity, the bit relabelling, and
+the affine sign obstruction. The graph
+classification, geometric lifts, and
+all-length argument are written proofs.
+The unrestricted problem and cyclic layers of
+unbounded length with four or more layers
+carrying nonmixed splits remain open here.
+
+\section{Elimination using a common point}
+
+\begin{theorem}[A simultaneous deletion and lift]\label{thm:pencil-delete}
+Let \(S\) be a set of supports. At every support in \(S\),
+the marked neighbours in \(S\) fit in one block and the
+marked neighbours outside \(S\) fit in the other, with at
+most two in each. Use the existing prescribed blocks
+whenever both classes are nonempty. Delete \(S\).
+For every deleted support with two outside neighbours
+\(a,b\), mark \(ab\) in the old slots for its two contacts.
+If several such pairs name the same \(ab\), or \(ab\)
+was already marked, identify these marks only when they
+all occupy the same block at \(a\) and the same block at
+\(b\). Suppose these identifications are allowed.
+Then the reduced prescription has degree at most four,
+and every generic layout of it lifts to a layout of
+the original. All retained supporting lines and their
+original marked crossings stay fixed. A rational
+retained layout admits a rational lift.
+\end{theorem}
+
+\begin{proof}
+Choose a separator on each retained split support
+that respects its reduced marks. A block that has
+become empty can still be given a nonempty open
+window on its own side of the separator. If needed
+choose the order of the blocks and the separator at
+this step. At each deleted support \(s\) with two
+outside neighbours, use their virtual intersection
+as an anchor \(A_s\). It lies strictly in the required
+window of each receiver. This also holds when
+several contacts use one virtual intersection,
+by the identification hypothesis. For a support
+with one outside neighbour choose \(A_s\) anywhere
+in its receiving window. When there are none,
+choose an arbitrary anchor.
+
+Choose a finite point \(O\) off the retained lines
+and distinct from the anchors. For each deleted
+support take a line through \(O\) close to \(OA_s\),
+using independent directions so these lines are
+all distinct. Their exterior marks lie near the
+old anchors, and each internal marked crossing
+is exactly at \(O\) in this preliminary arrangement.
+On each new line its exterior marks lie strictly on
+one side of the internal cluster, since its two
+exterior marks, if present, approach the same
+anchor away from \(O\).
+The contact pairs that have to meet are
+transverse, and every comparison between an
+internal and an external mark is strict. For
+two singleton blocks of the same class, any
+generic final position separates the two marks.
+All strict comparisons persist in a sufficiently
+small perturbation of the new lines.
+
+Choose the perturbation generically, leaving all
+retained lines fixed. Genericity excludes parallels
+and triple crossings. The distinctness and
+exact-incidence conditions then follow from the
+marked-line decoding. In particular, overlap
+pins in newly formed gaps can be chosen afresh.
+Each surviving receiver spends at most one
+slot for each old pair it loses, and identifications
+only decrease its count. The construction uses
+open choices over rational data when the retained
+layout is rational.
+\end{proof}
+
+For example an induced block cycle can be deleted at
+once if its other contacts go to retained supports and
+the two-receiver pairs pass the identification test.
+In girth at least five no pair is already marked and
+no two cycle supports share both receivers, since
+these would give a triangle and a four-cycle,
+respectively.
+
+\begin{theorem}[Realizing complete subdivisions]\label{thm:pencil-subdivide}
+Partition the supports into \(R,S\). At each \(s\in S\)
+the \(R\)-contacts and \(S\)-contacts fit in separate
+blocks of size at most two, respecting the prescription
+when both are present. No two \(s\) with two \(R\)-contacts
+have the same pair of receivers. At a support \(r\in R\)
+that has a marked \(R\)-neighbour, require the same
+separation of its \(R\)- and \(S\)-contacts. A support
+with only \(S\)-neighbours can have an arbitrary
+prescribed split. Then there is a rational layout.
+
+In particular, start with any simple split carrier
+of maximum degree four. Replace each contact
+\(ab\) by two contacts \(as_{ab},s_{ab}b\), which
+use the old slots at \(a,b\) and one block at
+\(s_{ab}\). Put any simple graph of maximum
+degree two on the \(s_{ab}\), using their other
+blocks. Every such prescription is realizable.
+\end{theorem}
+
+\begin{proof}
+Refine free rows as needed so that every relevant
+block has at most two contacts. Form a graph \(J\)
+whose vertices are the supports in \(S\) with at
+least one \(R\)-contact. A block at \(r\in R\)
+containing two of these labels gives one edge of
+\(J\) joining them. Every vertex has degree at
+most two and the two-receiver hypothesis rules
+out a repeated edge. The components of \(J\)
+are paths and cycles, including singleton paths.
+
+Order a path in path order. In a cycle, try
+deleting one ordering edge, namely the pair in
+a block at a receiver whose other block has no
+route label in that cycle. This cut gives a
+linear order around the opened cycle. The pair
+at the cut can enclose all the labels of its
+cycle because no label of its opposite block
+lies in that cycle. At every other block of
+the path or opened cycle, the pair is consecutive
+in the order. Concatenating these orders
+therefore separates the two blocks at all
+receivers served by them. In particular, a
+singleton cannot lie between a consecutive
+pair. At a receiver with \(R\)-contacts only
+its one block of \(S\)-contacts occurs in this
+ordering.
+
+Consider instead a cycle of \(J\) with no such
+cut. Each of its route labels has two receivers,
+since it is incident with two ordering edges.
+Each receiver it visits has both of its blocks
+in the cycle. Indeed, any opposite block that
+contains a route label in the cycle has size two:
+a singleton route at that receiver would have
+degree at most one in \(J\). The other label of a
+double block lies in the same cycle by the
+definition of \(J\). The receivers of a cycle
+with no cut thus have no direct \(R\)-neighbours
+and no \(S\)-neighbours outside that cycle.
+Replace each route in the cycle by the
+virtual contact between its two receivers.
+This gives a simple split quartic carrier
+with one block cycle. The one-cycle
+construction of \cite[Theorem 8]{block-cycle}
+gives a rational drawing of those receivers.
+Different cycles with no cut use disjoint
+receiver sets.
+
+Here is a single preliminary arrangement
+with a common point \(O=(0,0)\) for all
+new supports. Assign each line in the
+concatenated order an increasing positive
+rational slope through \(O\). For a receiver
+with no direct \(R\)-contacts, use a vertical
+line with positive abscissa. Its contacts are
+in the assigned slope order. For a receiver
+with direct \(R\)-contacts, use a line
+\(y=u x+1\) with a distinct negative slope \(u\).
+All its direct contacts are then at \((0,1)\),
+while each crossing with a route of slope \(t\)
+has abscissa \(1/(t-u)>0\). On every route of
+the ordered part all external contacts have
+positive abscissa, whether its receivers are
+vertical or have negative slopes.
+
+For each cycle with no cut, translate its
+rational receiver drawing to avoid \(O\) and
+to make the rays from \(O\) to all its virtual
+marks distinct as lines, including from all
+earlier route lines. A forbidden coincidence
+of two such directions or a retained line
+through \(O\) imposes at most a line in the
+translation plane. The virtual marks are
+distinct by genericity of their drawing.
+Draw its route lines through \(O\) and their
+respective virtual marks. Thus the two outside
+contacts of each such route coincide for now
+at one point away from \(O\). Assign arbitrary
+remaining distinct directions to the members of
+\(S\) without a receiver.
+
+In this arrangement every internal contact of
+\(S\) is at \(O\), and its external contacts are
+strictly on one side on each route. All required
+block separations are strict on \(R\), including
+those with a direct block at \((0,1)\).
+For two singleton blocks the generic final
+configuration suffices. All marked pairs are
+transverse. Generic rational perturbation of the
+lines preserves these separations and yields the
+required literal incidences. This construction
+only uses the rank-four contact budget and adds
+no restriction on ordinary crossings.
+\end{proof}
+
+\begin{corollary}[Reversing deletion can lose infeasibility]\label{cor:pencil-girth}
+There are arbitrarily large triangle-free
+4-regular carriers with realizable prescriptions
+whose reduction in Theorem~\ref{thm:pencil-delete}
+is unrealizable. This is possible at girth six.
+\end{corollary}
+
+\begin{proof}
+Start with an odd cycle square and its near--far
+split from Theorem~\ref{thm:parity}.
+It is unrealizable. Subdivide every contact and
+use it as the exterior block at its subdivider.
+Complete the subdividers of near contacts into
+one cycle and the subdividers of far contacts
+into another. Theorem~\ref{thm:pencil-subdivide}
+realizes the result. Deleting all subdividers by
+Theorem~\ref{thm:pencil-delete} recovers the
+original unrealizable instance.
+
+For girth six let \(n\) be any prime at least
+29. Index the near edge \(\{i,i+1\}\) and far
+edge \(\{i,i+2\}\) by \(i\), modulo \(n\).
+Link the near subdividers with step five and
+the far subdividers with step seven, each
+forming a cycle. In a cycle of length at most
+five with one old support, the two subdividers
+incident to it are one to three steps apart
+along one of the new cycles. Sharing the old
+support would require a near index difference
+of \(\pm1\) or a far difference of \(\pm2\).
+The step sizes and \(n\ge29\) exclude it.
+A four-cycle with two old supports would
+require two subdividers with the same receiver
+pair. A five-cycle with two old supports
+would use two consecutive subdividers on one
+new cycle and a third subdivider joining one
+receiver of each. The old cyclic distance
+between any receiver from the first pair and
+any from the second is greater than two,
+by the chosen steps. No third subdivider has
+such receivers. Three old supports need at
+least six edges because the old supports are
+independent. Cycles with no old support have
+length \(n\). Finally every original triangle
+becomes a six-cycle. All vertices have degree
+four and the literal encoding is four-uniform
+and two-regular.
+\end{proof}
+
+\paragraph{Boundary of the common-point construction.}
+Take two receivers and four routes with both of
+these receivers as exterior contacts. Ask for
+the splits \(01|23\) and \(02|13\) at the two
+receivers. A finite common-point seed with
+distinct route lines and both exterior contacts
+on the same ray of each route would give the
+same order of the four labels at both receivers,
+up to reversal. In coordinates centered at the
+common point, write a receiver as \(L(x)=1\).
+Its crossing with ray \(r_i\) is
+\(r_i/L(r_i)\) with \(L(r_i)>0\).
+On the receiver, the sign of the determinant
+of two crossing vectors determines their
+order with a fixed orientation. Its sign
+equals that of \(\det(r_i,r_j)\) at both
+receivers. The two demanded splits have no
+common linear order even up to reversal.
+
+The underlying original carrier can nevertheless
+be drawn. Let the two receivers be \(y=0\)
+and \(y=1\). The routes \(0,1,2,3\) have
+abscissas \(0,2,4,6\) at height zero and
+\(1/10,3/10,2/10,5/10\) at height one. Join
+the two pairs \(\{0,3\}\) and \(\{1,2\}\)
+of the routes by all four internal contacts.
+All these intersections have \(y>1\), so their
+route blocks are strict. A small rational
+perturbation removes the unmarked parallel
+receivers. This example tests the geometric
+restriction of the common-point construction.
+
+The replay gives five positive layouts and checks
+16,472 literal point--segment pairs. These include
+a fixed eleven-support return using both an
+identified virtual pair and an already marked pair,
+the subdivision of the complementary pentagons,
+and a 39-support instance of girth six. A separate
+input demonstrates the rejection of an identification
+between opposite receiving blocks. Lean checks the
+scalar crossing inequality and the order obstruction for a
+common-point seed. The deletion, the component argument,
+the girth proof, and the perturbations are written proofs.
+General recognition remains open.
+
+\section{Recognition after partial subdivisions}
+
+Call a two-coloring of the marked contacts
+consistent if opposite endpoints of a contact
+use the same color, while the two prescribed
+blocks at a support use opposite colors. Each
+color has maximum degree two. We use only
+prescribed splits when inferring impossibility.
+
+\begin{proposition}[Global separation for two colors]
+\label{prop:two-colors}
+Let the red and blue graphs be edge-disjoint,
+each of maximum degree two on the same
+support set. There is a rational generic
+layout with a single affine separator between
+the red and blue marks if and only if their
+union has no connected component consisting
+of an odd cycle and its distance-two cycle.
+The test is polynomial-time.
+\end{proposition}
+
+\begin{proof}
+Two linear orders on the supports are
+compatible if they compare the endpoints of
+a red contact the same way and of a blue
+contact oppositely. Put the \(i\)-th line
+at intercept rank \(i\) on \(x=0\) in the
+first order and give it slope rank in the
+second order. Each marked crossing lies on
+the prescribed side of \(x=0\).
+A small generic perturbation preserves its
+strict sign. Conversely a global separator
+gives compatible intercept and slope orders
+after a generic perturbation. This is a
+permutation graph sandwich with blue edges
+forced and red edges forbidden, in the sense
+of \cite{sandwich}. Here both constraint
+graphs have maximum degree two.
+
+If red is disconnected, solve its connected
+parts separately. Concatenate the parts
+in one order in the first permutation and
+in the reverse order in the second, keeping
+both internal orders of each part. Every
+cross-part comparison is blue. If blue is
+disconnected, do the same using the same
+part order in both permutations, since
+every cross-part comparison is red.
+Recursion ends at singletons and at subsets
+in which both colors are connected. They
+are spanning paths or spanning cycles
+there. The compatible orders exist by
+\cite[Theorems 12--14]{clustered}, except
+for the odd cycle-square pair. That pair
+saturates all four contacts at every vertex
+it uses, so it has no outgoing edge in
+the original union. Theorem~\ref{thm:parity}
+rules out even an ordinary layout of that
+component. There are at most linearly many
+subparts in the recursion. The terminal
+order constructions are polynomial-time,
+giving the stated test.
+\end{proof}
+
+\begin{theorem}[Fixed-layout return along a common separator]
+\label{thm:far-pencil}
+Partition the supports into retained and
+new ones, with the internal and external
+block condition of
+Theorem~\ref{thm:pencil-delete} at each
+new support. Give the retained supports
+a fixed generic arrangement and an affine
+separator that crosses each of them.
+Assign each retained block a side of
+this separator, using opposite sides
+where there are two blocks. Suppose
+the old marked crossings use the assigned
+sides. Every new support with two receivers
+must be assigned the same side at both.
+Then the arrangement extends with all
+retained lines and old marked crossings
+fixed. A rational retained arrangement
+and separator give a rational extension.
+\end{theorem}
+
+\begin{proof}
+Put the separator at \(x=0\). A receiver
+of slope \(m\) with intercept \(p\) supplies
+the open ray from \((0,p)\) of direction
+\(\sigma(1,m)\) for side \(\sigma\).
+For one new support with two receivers,
+write their intercepts as \(p,q\), and
+their ray directions as \(a,b\). The
+sides agree, so \(a-b\) is vertical.
+Swap the two receivers if necessary to
+make \(a_y-b_y>0\), which is possible
+because the retained lines are nonparallel.
+
+Choose one \(O=(0,T)\) above every
+retained intercept and every bound
+\(2p-q\) in the collection. For the
+chosen pair set
+\[
+ A=\frac{T-2p+q}{a_y-b_y}>0,\qquad
+ P=(0,p)+\frac{A}{2}a,\qquad
+ Q=(0,q)+A b .
+\]
+Then \(O=2P-Q\). Thus both receiver
+marks are in their allowed rays and
+lie on the same ray from \(O\), with
+\(P\) halfway from \(O\) to \(Q\).
+The argument permits different new
+supports to use different assigned sides.
+A new support with one receiver can
+use any point on its assigned ray.
+With none it can have any direction
+through \(O\).
+
+Small independent rotations about \(O\)
+preserve the strict ray choices. Take
+all new directions distinct. Every
+required internal crossing is then
+at \(O\) in this preliminary arrangement.
+At each new support its internal marks
+are strictly separated from its exterior
+marks. At retained supports the chosen
+half-planes give all the required
+comparisons. A sufficiently small
+generic perturbation of the new lines
+preserves the strict comparisons,
+keeping the retained lines fixed.
+The marked-line decoding gives the
+original exact point--segment incidences.
+\end{proof}
+
+\begin{corollary}[An exact test for a supplied set of supports]
+\label{cor:partial-subdivision}
+Suppose a given set \(S\) satisfies the
+hypotheses of Theorem~\ref{thm:pencil-delete},
+and its collapsed marked graph has a
+consistent two-coloring using the
+original receiving slots. Assume that
+the two blocks on a retained support
+with four original marks are prescribed.
+The original carrier is realizable if
+and only if there is no wholly
+retained odd cycle-square component
+with the near--far blocks in the
+graph on the retained supports alone.
+This is a polynomial-time test for
+the stated family.
+
+In particular, take any two consistently
+colored contact graphs of maximum
+degree two. Subdivide any subset \(D\)
+of their contacts and add arbitrary
+contacts of maximum degree two among
+the subdividers in their other blocks.
+The result is realizable exactly
+when \(D\) meets every odd cycle-square
+component of the original colored
+union.
+\end{corollary}
+
+\begin{proof}
+Color the real contacts between retained
+supports with their colors in the
+collapsed graph. Receiving slots of
+a virtual pair get the same color at
+both of its endpoints. This continues
+to hold if the pair reused an old
+real contact or other virtual pairs.
+Use the corresponding signs for all
+new supports with two receivers.
+Slots with only single-receiver
+returns can be assigned the unused
+color when their block is empty in
+the collapsed graph.
+
+If the real retained graph has no odd
+square, Proposition~\ref{prop:two-colors}
+gives a separated arrangement in which
+all its supports cross the separator.
+This uses intercept and slope orders,
+including at supports with an empty
+block. Theorem~\ref{thm:far-pencil}
+lifts it. If the real retained graph
+has an odd square, its four retained
+marks already fill every support in
+the component and have both of their
+original blocks. The component survives
+unchanged in the original carrier and
+is impossible by Theorem~\ref{thm:parity}.
+
+The consistent coloring can be checked
+before this test. Choose one flip bit
+per retained support on its two
+slots. Each real or collapsed edge
+asks for a prescribed XOR of the
+two bits. Propagation decides this
+system in polynomial time. Failure to
+color leaves the carrier outside the
+hypotheses of the corollary. For direct
+partial subdivisions the coloring is
+inherited. A saturated odd square among
+the retained contacts is necessarily
+an intact original obstruction, since
+both original color degrees were at
+most two. This proves the final claim.
+\end{proof}
+
+The replay keeps the retained diagrams fixed
+while attaching paths and cycles of new
+supports. These include contacts from both
+colors at the same old receivers and new
+edges linking subdivisions in different
+old odd squares. Leaving a second odd
+square untouched gives an exact negative
+control. A separate subcubic control has
+no consistent coloring and has an explicit
+rational drawing. The eight positive
+layouts check 18,254 literal incidences.
+Lean verifies the scalar far-point formula.
+The order construction, recognition argument
+and geometric perturbation are written
+proofs. Multiple block components with
+inconsistent colors still require other
+constructions.
+
+\begin{thebibliography}{9}
+
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\newblock Representing Hypergraphs by Point-Line Incidences.
+\newblock \href{https://arxiv.org/html/2411.13985v4}{arXiv:2411.13985v4},
+Section 7.
+
+\bibitem{lineorder}
+C. C. Hsu.
+\newblock A Line-Order Reduction for Rank-Four Segment Representability.
+\newblock \href{https://doi.org/10.5281/zenodo.24766918}{Zenodo, 2026,
+version 2}.
+
+\bibitem{five}
+C. C. Hsu.
+\newblock Five-Line Obstructions to Rank-Four Segment Representation.
+\newblock \href{https://doi.org/10.5281/zenodo.24854212}{Zenodo, 2026,
+version 2}.
+
+\bibitem{clustered}
+C. C. Hsu.
+\newblock Clustered Realizations of Block Cycles in Rank-Four Segment Orders.
+\newblock Local research manuscript, December 2026,
+Theorems 12--14. The matching source in this checkout is
+\texttt{../clustered-blocks/paper.tex}.
+
+\bibitem{sandwich}
+M. C. Golumbic, H. Kaplan, and R. Shamir.
+\newblock Graph Sandwich Problems.
+\newblock Journal of Algorithms 19(3):449--473, 1995.
+\newblock \href{https://doi.org/10.1006/jagm.1995.1047}{doi:10.1006/jagm.1995.1047}.
+
+\bibitem{block-cycle}
+C. C. Hsu.
+\newblock One Block Cycle in Rank-Four Segment Orders.
+\newblock Local research manuscript, December 2026,
+Theorem 8. The matching source in this checkout is
+\texttt{../single-block-cycle/paper.tex}.
+
+\bibitem{polygonparity}
+\emph{Simple polygons whose sides lie on \(n\) lines: a parity
+obstruction and constructions}.
+\newblock ProofXiv preprint, version 1, 16 November 2026.
+\newblock \href{https://proofxiv.org/papers/7ed7ffd5-e99a-4381-a4d8-df4feff145dd}{Preprint record}.
+
+\bibitem{hopcroft}
+J. E. Hopcroft and R. E. Tarjan.
+\newblock Dividing a Graph into Triconnected Components.
+\newblock \emph{SIAM Journal on Computing} 2(3):135--158, 1973.
+\newblock \href{https://doi.org/10.1137/0202012}{doi:10.1137/0202012}.
+
+\bibitem{spqr}
+J. Holm, G. F. Italiano, A. Karczmarz, J. {\L}\k{a}cki,
+and E. Rotenberg.
+\newblock Decremental SPQR-trees for Planar Graphs.
+\newblock \emph{ESA 2018}, article 46.
+\newblock \href{https://doi.org/10.4230/LIPIcs.ESA.2018.46}{doi:10.4230/LIPIcs.ESA.2018.46}.
+
+\bibitem{renegar}
+J. Renegar.
+\newblock On the Computational Complexity and Geometry of the
+First-Order Theory of the Reals, Part I.
+\newblock \emph{Journal of Symbolic Computation} 13(3):255--299, 1992.
+\newblock \href{https://doi.org/10.1016/S0747-7171(10)80003-3}{doi:10.1016/S0747-7171(10)80003-3}.
+
+\end{thebibliography}
+\end{document}

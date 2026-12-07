@@ -1,0 +1,1 @@
+{"additional_contact_in_overlap_path": 50, "cli": 16, "cycle_square": 70, "disjoint_components": 350, "high_cut_nearquartic": 36, "high_cut_quartic": 18, "invalid": 12, "multiple_contacts_between_overlap_paths": 50, "overlap_cycle": 50, "real_integer": 458, "small_quartic": 24}

@@ -1,0 +1,4120 @@
+{
+  "heptagons": {
+    "ACEBGDF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "C",
+          "B",
+          "E",
+          "D",
+          "F",
+          "G"
+        ],
+        [
+          "E",
+          "C",
+          "F",
+          "A",
+          "G",
+          "B",
+          "D"
+        ]
+      ],
+      "tested_orders": 127
+    },
+    "ACEGBDF": {
+      "decision": {
+        "deletions": [],
+        "obstruction": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "realizable": false
+      },
+      "literal_pairs": 0,
+      "separating_orders": null,
+      "tested_orders": 5040
+    },
+    "ACEGBFD": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "C",
+          "B",
+          "G",
+          "E",
+          "F",
+          "D"
+        ],
+        [
+          "E",
+          "C",
+          "D",
+          "A",
+          "G",
+          "F",
+          "B"
+        ]
+      ],
+      "tested_orders": 142
+    },
+    "ACEGDBF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "C",
+          "B",
+          "F",
+          "G",
+          "E",
+          "D"
+        ],
+        [
+          "F",
+          "E",
+          "C",
+          "A",
+          "D",
+          "B",
+          "G"
+        ]
+      ],
+      "tested_orders": 138
+    },
+    "ACFBDGE": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "C",
+          "B",
+          "F",
+          "G",
+          "D",
+          "E"
+        ],
+        [
+          "F",
+          "C",
+          "D",
+          "E",
+          "A",
+          "B",
+          "G"
+        ]
+      ],
+      "tested_orders": 137
+    },
+    "ACFBEGD": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "C",
+          "B",
+          "F",
+          "G",
+          "D",
+          "E"
+        ],
+        [
+          "F",
+          "C",
+          "D",
+          "A",
+          "E",
+          "B",
+          "G"
+        ]
+      ],
+      "tested_orders": 137
+    },
+    "ACFDBGE": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "C",
+          "B",
+          "D",
+          "F",
+          "G",
+          "E"
+        ],
+        [
+          "F",
+          "C",
+          "D",
+          "E",
+          "A",
+          "G",
+          "B"
+        ]
+      ],
+      "tested_orders": 124
+    },
+    "ACFDGBE": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "C",
+          "B",
+          "E",
+          "D",
+          "F",
+          "G"
+        ],
+        [
+          "E",
+          "F",
+          "C",
+          "A",
+          "G",
+          "B",
+          "D"
+        ]
+      ],
+      "tested_orders": 127
+    },
+    "ACGDFBE": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "G",
+          "C",
+          "B",
+          "E",
+          "F",
+          "D"
+        ],
+        [
+          "C",
+          "E",
+          "A",
+          "D",
+          "G",
+          "F",
+          "B"
+        ]
+      ],
+      "tested_orders": 628
+    },
+    "ACGEBDF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "F",
+          "G",
+          "C",
+          "B",
+          "D",
+          "E"
+        ],
+        [
+          "C",
+          "D",
+          "F",
+          "A",
+          "E",
+          "B",
+          "G"
+        ]
+      ],
+      "tested_orders": 583
+    },
+    "ACGEBFD": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "F",
+          "D",
+          "E",
+          "G",
+          "C",
+          "B"
+        ],
+        [
+          "D",
+          "C",
+          "A",
+          "B",
+          "F",
+          "G",
+          "E"
+        ]
+      ],
+      "tested_orders": 546
+    },
+    "ADBEGCF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "D",
+          "C",
+          "F",
+          "E",
+          "G"
+        ],
+        [
+          "D",
+          "F",
+          "A",
+          "G",
+          "E",
+          "B",
+          "C"
+        ]
+      ],
+      "tested_orders": 27
+    },
+    "ADBFCGE": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "D",
+          "C",
+          "F",
+          "G",
+          "E"
+        ],
+        [
+          "D",
+          "F",
+          "E",
+          "A",
+          "B",
+          "G",
+          "C"
+        ]
+      ],
+      "tested_orders": 28
+    },
+    "ADBGECF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "D",
+          "C",
+          "F",
+          "E",
+          "G"
+        ],
+        [
+          "D",
+          "F",
+          "A",
+          "G",
+          "B",
+          "E",
+          "C"
+        ]
+      ],
+      "tested_orders": 27
+    },
+    "ADFBGCE": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "D",
+          "C",
+          "F",
+          "E",
+          "G"
+        ],
+        [
+          "F",
+          "D",
+          "E",
+          "A",
+          "G",
+          "B",
+          "C"
+        ]
+      ],
+      "tested_orders": 27
+    },
+    "ADFCGBE": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "D",
+          "C",
+          "F",
+          "E",
+          "G"
+        ],
+        [
+          "F",
+          "D",
+          "E",
+          "A",
+          "G",
+          "B",
+          "C"
+        ]
+      ],
+      "tested_orders": 27
+    },
+    "ADGBECF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "C",
+          "B",
+          "E",
+          "F",
+          "G",
+          "D"
+        ],
+        [
+          "E",
+          "F",
+          "C",
+          "D",
+          "A",
+          "G",
+          "B"
+        ]
+      ],
+      "tested_orders": 130
+    },
+    "ADGBFCE": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "G",
+          "D",
+          "C",
+          "E",
+          "F"
+        ],
+        [
+          "D",
+          "E",
+          "A",
+          "G",
+          "F",
+          "B",
+          "C"
+        ]
+      ],
+      "tested_orders": 103
+    },
+    "ADGCEBF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "F",
+          "G",
+          "D",
+          "C",
+          "E"
+        ],
+        [
+          "D",
+          "F",
+          "A",
+          "E",
+          "B",
+          "C",
+          "G"
+        ]
+      ],
+      "tested_orders": 93
+    },
+    "ADGCFBE": {
+      "decision": {
+        "deletions": [],
+        "obstruction": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "realizable": false
+      },
+      "literal_pairs": 0,
+      "separating_orders": null,
+      "tested_orders": 5040
+    },
+    "AEBDGCF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "E",
+          "D",
+          "C",
+          "F",
+          "G"
+        ],
+        [
+          "E",
+          "F",
+          "A",
+          "G",
+          "D",
+          "B",
+          "C"
+        ]
+      ],
+      "tested_orders": 55
+    },
+    "AECGBDF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "D",
+          "C",
+          "F",
+          "E",
+          "G"
+        ],
+        [
+          "F",
+          "D",
+          "E",
+          "A",
+          "G",
+          "B",
+          "C"
+        ]
+      ],
+      "tested_orders": 27
+    },
+    "AECGDBF": {
+      "decision": {
+        "clustered_core": [],
+        "deletions": [
+          [
+            "isolated pair of heptagons",
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          ]
+        ],
+        "realizable": true
+      },
+      "literal_pairs": 392,
+      "separating_orders": [
+        [
+          "A",
+          "B",
+          "F",
+          "G",
+          "D",
+          "C",
+          "E"
+        ],
+        [
+          "D",
+          "F",
+          "E",
+          "A",
+          "B",
+          "C",
+          "G"
+        ]
+      ],
+      "tested_orders": 93
+    }
+  },
+  "six_support_returns": {
+    "cycle_path": {
+      "counts": {
+        "certified projection": 30
+      },
+      "profiles": {
+        "ACEBDF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3/200",
+                "1",
+                "0"
+              ],
+              "B": [
+                "3/100",
+                "1",
+                "-2/5"
+              ],
+              "C": [
+                "1/100",
+                "1",
+                "-1/5"
+              ],
+              "D": [
+                "1/40",
+                "1",
+                "-4/5"
+              ],
+              "E": [
+                "1/200",
+                "1",
+                "-3/5"
+              ],
+              "F": [
+                "1/50",
+                "1",
+                "-53/50"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "ECAFDB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEDF",
+            "ECAFDB"
+          ]
+        },
+        "ACEBFD": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3/304",
+                "1",
+                "0"
+              ],
+              "B": [
+                "5/304",
+                "1",
+                "-1/2"
+              ],
+              "C": [
+                "1/152",
+                "1",
+                "-1/4"
+              ],
+              "D": [
+                "3/152",
+                "1",
+                "-161/152"
+              ],
+              "E": [
+                "1/304",
+                "1",
+                "-3/4"
+              ],
+              "F": [
+                "1/76",
+                "1",
+                "-2"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "ECAFBD"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "D": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEDF",
+            "ECAFBD"
+          ]
+        },
+        "ACFDBE": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/50",
+                "1",
+                "0"
+              ],
+              "B": [
+                "3/100",
+                "1",
+                "-13/5"
+              ],
+              "C": [
+                "1/100",
+                "1",
+                "-9/5"
+              ],
+              "D": [
+                "1/20",
+                "1",
+                "-11/5"
+              ],
+              "E": [
+                "1/25",
+                "1",
+                "-28/25"
+              ],
+              "F": [
+                "3/50",
+                "1",
+                "-7/5"
+              ]
+            },
+            "orders": [
+              "AEFCDB",
+              "CABEDF"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "E": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "AEFCDB",
+            "CABEDF"
+          ]
+        },
+        "ADBECF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/115",
+                "1",
+                "0"
+              ],
+              "B": [
+                "2/115",
+                "1",
+                "-1/5"
+              ],
+              "C": [
+                "3/115",
+                "1",
+                "-3/5"
+              ],
+              "D": [
+                "1/230",
+                "1",
+                "-2/5"
+              ],
+              "E": [
+                "3/230",
+                "1",
+                "-4/5"
+              ],
+              "F": [
+                "1/46",
+                "1",
+                "-49/46"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DAEBFC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DAEBFC"
+          ]
+        },
+        "ADBFCE": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/84",
+                "1",
+                "0"
+              ],
+              "B": [
+                "5/168",
+                "1",
+                "-1/4"
+              ],
+              "C": [
+                "1/28",
+                "1",
+                "-3/4"
+              ],
+              "D": [
+                "1/168",
+                "1",
+                "-1/2"
+              ],
+              "E": [
+                "1/56",
+                "1",
+                "-59/56"
+              ],
+              "F": [
+                "1/42",
+                "1",
+                "-2"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DAEFBC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "E": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DAEFBC"
+          ]
+        },
+        "ADFBEC": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/152",
+                "1",
+                "0"
+              ],
+              "B": [
+                "141/9728",
+                "155653/155648",
+                "-155653/622592"
+              ],
+              "C": [
+                "3/152",
+                "1",
+                "-161/152"
+              ],
+              "D": [
+                "1/304",
+                "1",
+                "-3/4"
+              ],
+              "E": [
+                "1/76",
+                "1",
+                "-2"
+              ],
+              "F": [
+                "3/304",
+                "1",
+                "-1/2"
+              ]
+            },
+            "orders": [
+              "ABFDCE",
+              "DAFEBC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABFDCE",
+            "DAFEBC"
+          ]
+        },
+        "ADFCEB": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/84",
+                "1",
+                "0"
+              ],
+              "B": [
+                "1/56",
+                "1",
+                "-59/56"
+              ],
+              "C": [
+                "1/42",
+                "1",
+                "-2"
+              ],
+              "D": [
+                "1/168",
+                "1",
+                "-1/2"
+              ],
+              "E": [
+                "1/28",
+                "1",
+                "-3/4"
+              ],
+              "F": [
+                "5/168",
+                "1",
+                "-1/4"
+              ]
+            },
+            "orders": [
+              "AFDEBC",
+              "DABCFE"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "AFDEBC",
+            "DABCFE"
+          ]
+        },
+        "AEBDFC": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/104",
+                "1",
+                "0"
+              ],
+              "B": [
+                "5/208",
+                "1",
+                "-1/4"
+              ],
+              "C": [
+                "3/104",
+                "1",
+                "-113/104"
+              ],
+              "D": [
+                "1/52",
+                "1",
+                "-3/4"
+              ],
+              "E": [
+                "1/208",
+                "1",
+                "-1/2"
+              ],
+              "F": [
+                "3/208",
+                "1",
+                "-2"
+              ]
+            },
+            "orders": [
+              "ABEDCF",
+              "EAFDBC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABEDCF",
+            "EAFDBC"
+          ]
+        },
+        "AECFBD": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3/92",
+                "1",
+                "0"
+              ],
+              "B": [
+                "5/92",
+                "1",
+                "-1/2"
+              ],
+              "C": [
+                "3/46",
+                "1",
+                "-3/2"
+              ],
+              "D": [
+                "1/92",
+                "1",
+                "-95/92"
+              ],
+              "E": [
+                "1/46",
+                "1",
+                "-2"
+              ],
+              "F": [
+                "1/23",
+                "1",
+                "-5/2"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEAFBC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "D": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEAFBC"
+          ]
+        },
+        "AECFDB": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/76",
+                "1",
+                "0"
+              ],
+              "B": [
+                "3/76",
+                "1",
+                "-85/76"
+              ],
+              "C": [
+                "1/38",
+                "1",
+                "-1/2"
+              ],
+              "D": [
+                "5/152",
+                "1",
+                "-2"
+              ],
+              "E": [
+                "1/152",
+                "1",
+                "-3/2"
+              ],
+              "F": [
+                "3/152",
+                "1",
+                "-5/2"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "EAFCDB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEDF",
+            "EAFCDB"
+          ]
+        },
+        "BDAECF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/72",
+                "1",
+                "1"
+              ],
+              "B": [
+                "1/54",
+                "1",
+                "0"
+              ],
+              "C": [
+                "1/36",
+                "1",
+                "-1/2"
+              ],
+              "D": [
+                "1/216",
+                "1",
+                "-1/4"
+              ],
+              "E": [
+                "1/108",
+                "1",
+                "-3/4"
+              ],
+              "F": [
+                "5/216",
+                "1",
+                "-77/72"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEABFC"
+            ],
+            "ports": {
+              "B": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEABFC"
+          ]
+        },
+        "BDFCAE": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "5/92",
+                "1",
+                "-1/2"
+              ],
+              "B": [
+                "3/92",
+                "1",
+                "0"
+              ],
+              "C": [
+                "1/23",
+                "1",
+                "-5/2"
+              ],
+              "D": [
+                "1/46",
+                "1",
+                "-2"
+              ],
+              "E": [
+                "1/92",
+                "1",
+                "-95/92"
+              ],
+              "F": [
+                "3/46",
+                "1",
+                "-3/2"
+              ]
+            },
+            "orders": [
+              "BAEFDC",
+              "EDBCAF"
+            ],
+            "ports": {
+              "B": [
+                0,
+                0
+              ],
+              "E": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "AEFCBD",
+            "CEADBF"
+          ]
+        },
+        "BEACFD": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "2/115",
+                "1",
+                "-1/5"
+              ],
+              "B": [
+                "1/115",
+                "1",
+                "0"
+              ],
+              "C": [
+                "3/230",
+                "1",
+                "-4/5"
+              ],
+              "D": [
+                "1/46",
+                "1",
+                "-49/46"
+              ],
+              "E": [
+                "1/230",
+                "1",
+                "-2/5"
+              ],
+              "F": [
+                "3/115",
+                "1",
+                "-3/5"
+              ]
+            },
+            "orders": [
+              "BAEFCD",
+              "EBCADF"
+            ],
+            "ports": {
+              "B": [
+                0,
+                0
+              ],
+              "D": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "BAEFCD",
+            "EBCADF"
+          ]
+        },
+        "BEADFC": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/72",
+                "1",
+                "1"
+              ],
+              "B": [
+                "1/54",
+                "1",
+                "0"
+              ],
+              "C": [
+                "5/216",
+                "1",
+                "-77/72"
+              ],
+              "D": [
+                "1/108",
+                "1",
+                "-3/4"
+              ],
+              "E": [
+                "1/216",
+                "1",
+                "-1/4"
+              ],
+              "F": [
+                "1/36",
+                "1",
+                "-1/2"
+              ]
+            },
+            "orders": [
+              "ABEFDC",
+              "EDABCF"
+            ],
+            "ports": {
+              "B": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABEFDC",
+            "EDABCF"
+          ]
+        },
+        "BECADF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/38",
+                "1",
+                "4/3"
+              ],
+              "B": [
+                "5/152",
+                "1",
+                "0"
+              ],
+              "C": [
+                "1/76",
+                "1",
+                "2/3"
+              ],
+              "D": [
+                "3/152",
+                "1",
+                "-2"
+              ],
+              "E": [
+                "1/152",
+                "1",
+                "-1/2"
+              ],
+              "F": [
+                "3/76",
+                "1",
+                "-85/76"
+              ]
+            },
+            "orders": [
+              "ACBEFD",
+              "ECDABF"
+            ],
+            "ports": {
+              "B": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEFD",
+            "ECDABF"
+          ]
+        },
+        "BFCEAD": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3/92",
+                "1",
+                "1"
+              ],
+              "B": [
+                "5/92",
+                "1",
+                "0"
+              ],
+              "C": [
+                "3/46",
+                "1",
+                "-3/2"
+              ],
+              "D": [
+                "1/92",
+                "1",
+                "-95/92"
+              ],
+              "E": [
+                "1/46",
+                "1",
+                "-2"
+              ],
+              "F": [
+                "1/23",
+                "1",
+                "-5/2"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEAFBC"
+            ],
+            "ports": {
+              "B": [
+                0,
+                0
+              ],
+              "D": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEAFBC"
+          ]
+        },
+        "BFDACE": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "4/57",
+                "1",
+                "4/3"
+              ],
+              "B": [
+                "2/19",
+                "1",
+                "0"
+              ],
+              "C": [
+                "2/57",
+                "1",
+                "2/3"
+              ],
+              "D": [
+                "1/19",
+                "1",
+                "-7/3"
+              ],
+              "E": [
+                "1/57",
+                "1",
+                "-20/19"
+              ],
+              "F": [
+                "5/57",
+                "1",
+                "-5/3"
+              ]
+            },
+            "orders": [
+              "ACBEFD",
+              "ECDAFB"
+            ],
+            "ports": {
+              "B": [
+                0,
+                0
+              ],
+              "E": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEFD",
+            "ECDAFB"
+          ]
+        },
+        "BFDAEC": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3/152",
+                "1",
+                "-5/2"
+              ],
+              "B": [
+                "1/76",
+                "1",
+                "0"
+              ],
+              "C": [
+                "3/76",
+                "1",
+                "-85/76"
+              ],
+              "D": [
+                "1/38",
+                "1",
+                "-1/2"
+              ],
+              "E": [
+                "5/152",
+                "1",
+                "-2"
+              ],
+              "F": [
+                "1/152",
+                "1",
+                "-3/2"
+              ]
+            },
+            "orders": [
+              "BDCFEA",
+              "FBADEC"
+            ],
+            "ports": {
+              "B": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEFD",
+            "ECDAFB"
+          ]
+        },
+        "CADFBE": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/22",
+                "1",
+                "1"
+              ],
+              "B": [
+                "3/44",
+                "1",
+                "-1/2"
+              ],
+              "C": [
+                "1/88",
+                "1",
+                "0"
+              ],
+              "D": [
+                "3/88",
+                "1",
+                "-7/3"
+              ],
+              "E": [
+                "1/44",
+                "1",
+                "-47/44"
+              ],
+              "F": [
+                "5/88",
+                "1",
+                "-5/3"
+              ]
+            },
+            "orders": [
+              "ACBEFD",
+              "CEDAFB"
+            ],
+            "ports": {
+              "C": [
+                0,
+                0
+              ],
+              "E": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEFD",
+            "CEDAFB"
+          ]
+        },
+        "CAEBDF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3/160",
+                "1",
+                "1"
+              ],
+              "B": [
+                "3/80",
+                "1",
+                "-1/4"
+              ],
+              "C": [
+                "1/160",
+                "1",
+                "0"
+              ],
+              "D": [
+                "1/32",
+                "1",
+                "-3/4"
+              ],
+              "E": [
+                "1/80",
+                "1",
+                "-1/2"
+              ],
+              "F": [
+                "1/40",
+                "1",
+                "-43/40"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "CEAFDB"
+            ],
+            "ports": {
+              "C": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEDF",
+            "CEAFDB"
+          ]
+        },
+        "CAEBFD": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/68",
+                "1",
+                "1"
+              ],
+              "B": [
+                "5/204",
+                "1",
+                "-1/3"
+              ],
+              "C": [
+                "1/204",
+                "1",
+                "0"
+              ],
+              "D": [
+                "1/34",
+                "1",
+                "-37/34"
+              ],
+              "E": [
+                "1/102",
+                "1",
+                "-2/3"
+              ],
+              "F": [
+                "205/13056",
+                "13057/13056",
+                "-13057/6528"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "CEAFBD"
+            ],
+            "ports": {
+              "C": [
+                0,
+                0
+              ],
+              "D": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEDF",
+            "CEAFBD"
+          ]
+        },
+        "CEADBF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3/80",
+                "1",
+                "3/2"
+              ],
+              "B": [
+                "1/16",
+                "1",
+                "1"
+              ],
+              "C": [
+                "3/40",
+                "1",
+                "0"
+              ],
+              "D": [
+                "1/80",
+                "1",
+                "1/2"
+              ],
+              "E": [
+                "1/40",
+                "1",
+                "-1/2"
+              ],
+              "F": [
+                "1/20",
+                "1",
+                "-23/20"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEAFBC"
+            ],
+            "ports": {
+              "C": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEAFBC"
+          ]
+        },
+        "CFBDAE": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3/80",
+                "1",
+                "3/2"
+              ],
+              "B": [
+                "1/16",
+                "1",
+                "1"
+              ],
+              "C": [
+                "3/40",
+                "1",
+                "0"
+              ],
+              "D": [
+                "1/80",
+                "1",
+                "1/2"
+              ],
+              "E": [
+                "1/40",
+                "1",
+                "-43/40"
+              ],
+              "F": [
+                "1/20",
+                "1",
+                "-2"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEAFBC"
+            ],
+            "ports": {
+              "C": [
+                0,
+                0
+              ],
+              "E": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEAFBC"
+          ]
+        },
+        "CFBEAD": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/36",
+                "1",
+                "-1/2"
+              ],
+              "B": [
+                "1/72",
+                "1",
+                "1"
+              ],
+              "C": [
+                "1/54",
+                "1",
+                "0"
+              ],
+              "D": [
+                "5/216",
+                "1",
+                "-77/72"
+              ],
+              "E": [
+                "1/108",
+                "1",
+                "-3/4"
+              ],
+              "F": [
+                "1/216",
+                "1",
+                "-1/4"
+              ]
+            },
+            "orders": [
+              "BCFAED",
+              "FEBCDA"
+            ],
+            "ports": {
+              "C": [
+                0,
+                0
+              ],
+              "D": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEAFBC"
+          ]
+        },
+        "DACEBF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/25",
+                "1",
+                "8/5"
+              ],
+              "B": [
+                "3/50",
+                "1",
+                "4/5"
+              ],
+              "C": [
+                "1/50",
+                "1",
+                "6/5"
+              ],
+              "D": [
+                "3/100",
+                "1",
+                "0"
+              ],
+              "E": [
+                "1/100",
+                "1",
+                "2/5"
+              ],
+              "F": [
+                "1/20",
+                "1",
+                "-23/20"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "ECDAFB"
+            ],
+            "ports": {
+              "D": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEDF",
+            "ECDAFB"
+          ]
+        },
+        "DACFBE": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3/76",
+                "1",
+                "1"
+              ],
+              "B": [
+                "1/19",
+                "1",
+                "-5/2"
+              ],
+              "C": [
+                "1/38",
+                "1",
+                "-2"
+              ],
+              "D": [
+                "1/76",
+                "1",
+                "0"
+              ],
+              "E": [
+                "5/76",
+                "1",
+                "-91/76"
+              ],
+              "F": [
+                "3/38",
+                "1",
+                "-3/2"
+              ]
+            },
+            "orders": [
+              "ADEFCB",
+              "DCABEF"
+            ],
+            "ports": {
+              "D": [
+                0,
+                0
+              ],
+              "E": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ADEFCB",
+            "DCABEF"
+          ]
+        },
+        "DBEACF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "5/136",
+                "1",
+                "2/3"
+              ],
+              "B": [
+                "3/136",
+                "1",
+                "4/3"
+              ],
+              "C": [
+                "1/34",
+                "1",
+                "-2"
+              ],
+              "D": [
+                "1/136",
+                "1",
+                "0"
+              ],
+              "E": [
+                "1/68",
+                "1",
+                "-1/2"
+              ],
+              "F": [
+                "3/68",
+                "1",
+                "-77/68"
+              ]
+            },
+            "orders": [
+              "BADEFC",
+              "DEBCAF"
+            ],
+            "ports": {
+              "D": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "BADEFC",
+            "DEBCAF"
+          ]
+        },
+        "DBFCAE": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/32",
+                "1",
+                "-3/4"
+              ],
+              "B": [
+                "3/160",
+                "1",
+                "1"
+              ],
+              "C": [
+                "3/80",
+                "1",
+                "-1/4"
+              ],
+              "D": [
+                "1/160",
+                "1",
+                "0"
+              ],
+              "E": [
+                "1/40",
+                "1",
+                "-43/40"
+              ],
+              "F": [
+                "1/80",
+                "1",
+                "-1/2"
+              ]
+            },
+            "orders": [
+              "BDCFAE",
+              "DFBEAC"
+            ],
+            "ports": {
+              "D": [
+                0,
+                0
+              ],
+              "E": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "AEFCBD",
+            "CEADBF"
+          ]
+        },
+        "EBDACF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "5/68",
+                "1",
+                "1"
+              ],
+              "B": [
+                "3/68",
+                "1",
+                "3/2"
+              ],
+              "C": [
+                "1/17",
+                "1",
+                "-2"
+              ],
+              "D": [
+                "1/68",
+                "1",
+                "1/2"
+              ],
+              "E": [
+                "1/34",
+                "1",
+                "0"
+              ],
+              "F": [
+                "3/34",
+                "1",
+                "-43/34"
+              ]
+            },
+            "orders": [
+              "BADEFC",
+              "DEBCAF"
+            ],
+            "ports": {
+              "E": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "AFCBDE",
+            "CDAFEB"
+          ]
+        },
+        "ECADBF": {
+          "admissible_port_orders": 2,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1/23",
+                "1",
+                "3/2"
+              ],
+              "B": [
+                "3/46",
+                "1",
+                "1/2"
+              ],
+              "C": [
+                "1/46",
+                "1",
+                "1"
+              ],
+              "D": [
+                "3/92",
+                "1",
+                "-1/2"
+              ],
+              "E": [
+                "1/92",
+                "1",
+                "0"
+              ],
+              "F": [
+                "5/92",
+                "1",
+                "-107/92"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "ECDAFB"
+            ],
+            "ports": {
+              "E": [
+                0,
+                0
+              ],
+              "F": [
+                3,
+                1
+              ]
+            }
+          },
+          "sample_rank_pair": [
+            "ACBEDF",
+            "ECDAFB"
+          ]
+        }
+      }
+    },
+    "two_paths": {
+      "counts": {
+        "certified projection": 23,
+        "shared endpoint": 22
+      },
+      "profiles": {
+        "BDAFCE": {
+          "admissible_port_orders": 24,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1237/1228",
+                "2747/2456",
+                "0"
+              ],
+              "B": [
+                "4957/4912",
+                "2743/2456",
+                "-20357/4912"
+              ],
+              "C": [
+                "2483/2456",
+                "2739/2456",
+                "-35/8"
+              ],
+              "D": [
+                "4921/4912",
+                "2759/2456",
+                "-17/4"
+              ],
+              "E": [
+                "2465/2456",
+                "2755/2456",
+                "-2755/614"
+              ],
+              "F": [
+                "4939/4912",
+                "2751/2456",
+                "-24695/4912"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEFABC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEFABC"
+          ],
+          "simple_sweeps": 384
+        },
+        "BDFACE": {
+          "admissible_port_orders": 12,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "557/548",
+                "1217/1096",
+                "0"
+              ],
+              "B": [
+                "1123/1096",
+                "1209/1096",
+                "-2289/548"
+              ],
+              "C": [
+                "1105/1096",
+                "1225/1096",
+                "-33/16"
+              ],
+              "D": [
+                "2237/2192",
+                "1213/1096",
+                "-19/4"
+              ],
+              "E": [
+                "2201/2192",
+                "1229/1096",
+                "-1229/274"
+              ],
+              "F": [
+                "2219/2192",
+                "1221/1096",
+                "-11095/2192"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "ECFADB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 56,
+          "sample_rank_pair": [
+            "ACBEDF",
+            "ECFADB"
+          ],
+          "simple_sweeps": 384,
+          "square_without_recipe": {
+            "A": [
+              0,
+              0
+            ],
+            "B": [
+              0,
+              1
+            ],
+            "E": [
+              1,
+              1
+            ],
+            "F": [
+              1,
+              0
+            ]
+          }
+        },
+        "BDFAEC": {
+          "admissible_port_orders": 24,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3259/3232",
+                "903/808",
+                "0"
+              ],
+              "B": [
+                "13063/12928",
+                "1803/1616",
+                "-53613/12928"
+              ],
+              "C": [
+                "6545/6464",
+                "225/202",
+                "-450/101"
+              ],
+              "D": [
+                "6491/6464",
+                "453/404",
+                "-69/16"
+              ],
+              "E": [
+                "13009/12928",
+                "1809/1616",
+                "-6"
+              ],
+              "F": [
+                "12955/12928",
+                "1815/1616",
+                "-64775/12928"
+              ]
+            },
+            "orders": [
+              "ABDCFE",
+              "FDEABC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "C": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCFE",
+            "FDEABC"
+          ],
+          "simple_sweeps": 384
+        },
+        "BDFCAE": {
+          "admissible_port_orders": 20,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "557/548",
+                "1217/1096",
+                "0"
+              ],
+              "B": [
+                "1123/1096",
+                "1209/1096",
+                "-2289/548"
+              ],
+              "C": [
+                "2219/2192",
+                "1221/1096",
+                "-33/16"
+              ],
+              "D": [
+                "2237/2192",
+                "1213/1096",
+                "-19/4"
+              ],
+              "E": [
+                "2201/2192",
+                "1229/1096",
+                "-1229/274"
+              ],
+              "F": [
+                "1105/1096",
+                "1225/1096",
+                "-5525/1096"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "EFCADB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBDFE",
+            "FCDEAB"
+          ],
+          "simple_sweeps": 384
+        },
+        "BEACFD": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "671/656",
+                "1087/984",
+                "0"
+              ],
+              "B": [
+                "337/328",
+                "361/328",
+                "-343/82"
+              ],
+              "C": [
+                "331/328",
+                "1099/984",
+                "-33/16"
+              ],
+              "D": [
+                "665/656",
+                "365/328",
+                "-365/82"
+              ],
+              "E": [
+                "167/164",
+                "1091/984",
+                "-6"
+              ],
+              "F": [
+                "659/656",
+                "1103/984",
+                "-3295/656"
+              ]
+            },
+            "orders": [
+              "ACBDFE",
+              "FCDEAB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "D": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBDFE",
+            "FCDEAB"
+          ],
+          "simple_sweeps": 384
+        },
+        "BEADFC": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3259/3232",
+                "903/808",
+                "0"
+              ],
+              "B": [
+                "13063/12928",
+                "1803/1616",
+                "-53613/12928"
+              ],
+              "C": [
+                "6545/6464",
+                "225/202",
+                "-450/101"
+              ],
+              "D": [
+                "6491/6464",
+                "453/404",
+                "-69/16"
+              ],
+              "E": [
+                "13009/12928",
+                "1809/1616",
+                "-6"
+              ],
+              "F": [
+                "12955/12928",
+                "1815/1616",
+                "-64775/12928"
+              ]
+            },
+            "orders": [
+              "ABDCFE",
+              "FDEABC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "C": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCFE",
+            "FDEABC"
+          ],
+          "simple_sweeps": 384
+        },
+        "BECAFD": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3683/3656",
+                "4089/3656",
+                "0"
+              ],
+              "B": [
+                "14759/14624",
+                "4083/3656",
+                "-60609/14624"
+              ],
+              "C": [
+                "7339/7312",
+                "4101/3656",
+                "-33/16"
+              ],
+              "D": [
+                "7393/7312",
+                "4077/3656",
+                "-4077/914"
+              ],
+              "E": [
+                "14651/14624",
+                "4107/3656",
+                "-69/16"
+              ],
+              "F": [
+                "14705/14624",
+                "4095/3656",
+                "-73525/14624"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "ECFABD"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "D": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBEDF",
+            "ECFABD"
+          ],
+          "simple_sweeps": 384
+        },
+        "BECFAD": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "100/99",
+                "7955/7128",
+                "0"
+              ],
+              "B": [
+                "401/396",
+                "7939/7128",
+                "-29593/7128"
+              ],
+              "C": [
+                "67/66",
+                "2641/2376",
+                "-14/3"
+              ],
+              "D": [
+                "397/396",
+                "8003/7128",
+                "-8003/1782"
+              ],
+              "E": [
+                "199/198",
+                "7987/7128",
+                "-29/6"
+              ],
+              "F": [
+                "133/132",
+                "2657/2376",
+                "-665/132"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEFABC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "D": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEFABC"
+          ],
+          "simple_sweeps": 384
+        },
+        "BFCEAD": {
+          "admissible_port_orders": 20,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "133/132",
+                "2657/2376",
+                "0"
+              ],
+              "B": [
+                "401/396",
+                "7939/7128",
+                "-29593/7128"
+              ],
+              "C": [
+                "67/66",
+                "2641/2376",
+                "-14/3"
+              ],
+              "D": [
+                "397/396",
+                "8003/7128",
+                "-8003/1782"
+              ],
+              "E": [
+                "199/198",
+                "7987/7128",
+                "-29/6"
+              ],
+              "F": [
+                "100/99",
+                "7955/7128",
+                "-500/99"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEAFBC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "D": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEAFBC"
+          ],
+          "simple_sweeps": 384
+        },
+        "BFDACE": {
+          "admissible_port_orders": 20,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "2237/2192",
+                "1213/1096",
+                "0"
+              ],
+              "B": [
+                "1123/1096",
+                "1209/1096",
+                "-2289/548"
+              ],
+              "C": [
+                "1105/1096",
+                "1225/1096",
+                "-33/16"
+              ],
+              "D": [
+                "557/548",
+                "1217/1096",
+                "-19/4"
+              ],
+              "E": [
+                "2201/2192",
+                "1229/1096",
+                "-1229/274"
+              ],
+              "F": [
+                "2219/2192",
+                "1221/1096",
+                "-11095/2192"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "ECFDAB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBEDF",
+            "ECFDAB"
+          ],
+          "simple_sweeps": 384
+        },
+        "BFDAEC": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "3259/3232",
+                "903/808",
+                "0"
+              ],
+              "B": [
+                "13063/12928",
+                "1803/1616",
+                "-53613/12928"
+              ],
+              "C": [
+                "6545/6464",
+                "225/202",
+                "-450/101"
+              ],
+              "D": [
+                "6491/6464",
+                "453/404",
+                "-69/16"
+              ],
+              "E": [
+                "13009/12928",
+                "1809/1616",
+                "-6"
+              ],
+              "F": [
+                "12955/12928",
+                "1815/1616",
+                "-64775/12928"
+              ]
+            },
+            "orders": [
+              "ABDCFE",
+              "FDEABC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                1
+              ],
+              "C": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCFE",
+            "FDEABC"
+          ],
+          "simple_sweeps": 384
+        },
+        "CADFBE": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "9223/9088",
+                "1263/1136",
+                "0"
+              ],
+              "B": [
+                "4625/4544",
+                "315/284",
+                "-69/16"
+              ],
+              "C": [
+                "9115/9088",
+                "1275/1136",
+                "-37545/9088"
+              ],
+              "D": [
+                "2299/2272",
+                "633/568",
+                "-19/4"
+              ],
+              "E": [
+                "4571/4544",
+                "159/142",
+                "-318/71"
+              ],
+              "F": [
+                "9169/9088",
+                "1269/1136",
+                "-45845/9088"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "CEFDAB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBDFE",
+            "CFDAEB"
+          ],
+          "simple_sweeps": 384
+        },
+        "CAEBFD": {
+          "admissible_port_orders": 24,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "9223/9088",
+                "1263/1136",
+                "0"
+              ],
+              "B": [
+                "4625/4544",
+                "315/284",
+                "-69/16"
+              ],
+              "C": [
+                "9115/9088",
+                "1275/1136",
+                "-37545/9088"
+              ],
+              "D": [
+                "9169/9088",
+                "1269/1136",
+                "-1269/284"
+              ],
+              "E": [
+                "2299/2272",
+                "633/568",
+                "-6"
+              ],
+              "F": [
+                "4571/4544",
+                "159/142",
+                "-22855/4544"
+              ]
+            },
+            "orders": [
+              "ACBDFE",
+              "CFDEAB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ],
+              "D": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBDFE",
+            "CFDEAB"
+          ],
+          "simple_sweeps": 384
+        },
+        "CAFDBE": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "2299/2272",
+                "633/568",
+                "0"
+              ],
+              "B": [
+                "4625/4544",
+                "315/284",
+                "-69/16"
+              ],
+              "C": [
+                "9115/9088",
+                "1275/1136",
+                "-37545/9088"
+              ],
+              "D": [
+                "9223/9088",
+                "1263/1136",
+                "-19/4"
+              ],
+              "E": [
+                "4571/4544",
+                "159/142",
+                "-318/71"
+              ],
+              "F": [
+                "9169/9088",
+                "1269/1136",
+                "-45845/9088"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "CEFADB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBDFE",
+            "CFADEB"
+          ],
+          "simple_sweeps": 384
+        },
+        "CEAFBD": {
+          "admissible_port_orders": 20,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "857/848",
+                "473/424",
+                "0"
+              ],
+              "B": [
+                "2147/2120",
+                "2361/2120",
+                "-17/4"
+              ],
+              "C": [
+                "2129/2120",
+                "2377/2120",
+                "-2191/530"
+              ],
+              "D": [
+                "4267/4240",
+                "2373/2120",
+                "-2373/530"
+              ],
+              "E": [
+                "4249/4240",
+                "2381/2120",
+                "-35/8"
+              ],
+              "F": [
+                "1069/1060",
+                "2369/2120",
+                "-1069/212"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "ECDFAB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ],
+              "D": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEFABC"
+          ],
+          "simple_sweeps": 384
+        },
+        "CEBFAD": {
+          "admissible_port_orders": 24,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "857/848",
+                "473/424",
+                "0"
+              ],
+              "B": [
+                "2147/2120",
+                "2361/2120",
+                "-17/4"
+              ],
+              "C": [
+                "2129/2120",
+                "2377/2120",
+                "-2191/530"
+              ],
+              "D": [
+                "4267/4240",
+                "2373/2120",
+                "-2373/530"
+              ],
+              "E": [
+                "4249/4240",
+                "2381/2120",
+                "-35/8"
+              ],
+              "F": [
+                "1069/1060",
+                "2369/2120",
+                "-1069/212"
+              ]
+            },
+            "orders": [
+              "ACBEDF",
+              "ECDFAB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ],
+              "D": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEFABC"
+          ],
+          "simple_sweeps": 384
+        },
+        "CFADBE": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "529/520",
+                "577/520",
+                "0"
+              ],
+              "B": [
+                "425/416",
+                "115/104",
+                "-11/8"
+              ],
+              "C": [
+                "1067/1040",
+                "573/520",
+                "-4347/1040"
+              ],
+              "D": [
+                "2089/2080",
+                "583/520",
+                "-11/4"
+              ],
+              "E": [
+                "1049/1040",
+                "581/520",
+                "-581/130"
+              ],
+              "F": [
+                "2107/2080",
+                "579/520",
+                "-2107/416"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEFABC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEFABC"
+          ],
+          "simple_sweeps": 384
+        },
+        "CFAEBD": {
+          "admissible_port_orders": 24,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "553/544",
+                "151/136",
+                "0"
+              ],
+              "B": [
+                "1387/1360",
+                "753/680",
+                "-69/16"
+              ],
+              "C": [
+                "1369/1360",
+                "761/680",
+                "-5629/1360"
+              ],
+              "D": [
+                "2747/2720",
+                "759/680",
+                "-759/170"
+              ],
+              "E": [
+                "689/680",
+                "757/680",
+                "-6"
+              ],
+              "F": [
+                "2729/2720",
+                "763/680",
+                "-2729/544"
+              ]
+            },
+            "orders": [
+              "ACBDFE",
+              "FCDEAB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ],
+              "D": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEFABC"
+          ],
+          "simple_sweeps": 384
+        },
+        "CFBDAE": {
+          "admissible_port_orders": 20,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "2107/2080",
+                "579/520",
+                "0"
+              ],
+              "B": [
+                "425/416",
+                "115/104",
+                "-11/8"
+              ],
+              "C": [
+                "1067/1040",
+                "573/520",
+                "-4347/1040"
+              ],
+              "D": [
+                "2089/2080",
+                "583/520",
+                "-11/4"
+              ],
+              "E": [
+                "1049/1040",
+                "581/520",
+                "-581/130"
+              ],
+              "F": [
+                "529/520",
+                "577/520",
+                "-529/104"
+              ]
+            },
+            "orders": [
+              "ABDCEF",
+              "DEAFBC"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEAFBC"
+          ],
+          "simple_sweeps": 384
+        },
+        "CFBEAD": {
+          "admissible_port_orders": 12,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "553/544",
+                "151/136",
+                "0"
+              ],
+              "B": [
+                "1387/1360",
+                "753/680",
+                "-69/16"
+              ],
+              "C": [
+                "1369/1360",
+                "761/680",
+                "-5629/1360"
+              ],
+              "D": [
+                "2747/2720",
+                "759/680",
+                "-759/170"
+              ],
+              "E": [
+                "689/680",
+                "757/680",
+                "-6"
+              ],
+              "F": [
+                "2729/2720",
+                "763/680",
+                "-2729/544"
+              ]
+            },
+            "orders": [
+              "ACBDFE",
+              "FCDEAB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                3,
+                1
+              ],
+              "D": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 56,
+          "sample_rank_pair": [
+            "ABDCEF",
+            "DEAFBC"
+          ],
+          "simple_sweeps": 384,
+          "square_without_recipe": {
+            "A": [
+              0,
+              0
+            ],
+            "C": [
+              1,
+              1
+            ],
+            "D": [
+              0,
+              1
+            ],
+            "F": [
+              1,
+              0
+            ]
+          }
+        },
+        "DACFBE": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1487/1472",
+                "77/69",
+                "0"
+              ],
+              "B": [
+                "745/736",
+                "205/184",
+                "-35/8"
+              ],
+              "C": [
+                "371/368",
+                "617/552",
+                "-17/4"
+              ],
+              "D": [
+                "1475/1472",
+                "155/138",
+                "-18235/4416"
+              ],
+              "E": [
+                "739/736",
+                "619/552",
+                "-619/138"
+              ],
+              "F": [
+                "1481/1472",
+                "103/92",
+                "-7405/1472"
+              ]
+            },
+            "orders": [
+              "ADCBEF",
+              "DEFCAB"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "D": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBDFE",
+            "FCDAEB"
+          ],
+          "simple_sweeps": 384
+        },
+        "DBFACE": {
+          "admissible_port_orders": 24,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1259/1232",
+                "681/616",
+                "0"
+              ],
+              "B": [
+                "625/616",
+                "685/616",
+                "1"
+              ],
+              "C": [
+                "2509/2464",
+                "683/616",
+                "-69/16"
+              ],
+              "D": [
+                "2473/2464",
+                "691/616",
+                "-10183/2464"
+              ],
+              "E": [
+                "1241/1232",
+                "689/616",
+                "-689/154"
+              ],
+              "F": [
+                "2491/2464",
+                "687/616",
+                "-12455/2464"
+              ]
+            },
+            "orders": [
+              "BADCEF",
+              "DEFBCA"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "D": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBEDF",
+            "ECDFAB"
+          ],
+          "simple_sweeps": 384
+        },
+        "DBFCAE": {
+          "admissible_port_orders": 22,
+          "fixed_port_example": {
+            "coefficients": {
+              "A": [
+                "1259/1232",
+                "681/616",
+                "0"
+              ],
+              "B": [
+                "625/616",
+                "685/616",
+                "1"
+              ],
+              "C": [
+                "2509/2464",
+                "683/616",
+                "-69/16"
+              ],
+              "D": [
+                "2473/2464",
+                "691/616",
+                "-10183/2464"
+              ],
+              "E": [
+                "1241/1232",
+                "689/616",
+                "-689/154"
+              ],
+              "F": [
+                "2491/2464",
+                "687/616",
+                "-12455/2464"
+              ]
+            },
+            "orders": [
+              "BADCEF",
+              "DEFBCA"
+            ],
+            "ports": {
+              "A": [
+                0,
+                0
+              ],
+              "D": [
+                3,
+                1
+              ],
+              "E": [
+                0,
+                4
+              ],
+              "F": [
+                5,
+                0
+              ]
+            }
+          },
+          "missed_sweeps_with_ties": 0,
+          "sample_rank_pair": [
+            "ACBDFE",
+            "FCDEAB"
+          ],
+          "simple_sweeps": 384
+        }
+      }
+    }
+  }
+}

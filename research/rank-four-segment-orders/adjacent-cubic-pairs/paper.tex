@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reinserting Adjacent Cubic Supports with Four Distinct Neighbours},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Reinserting Adjacent Cubic Supports with Four Distinct Neighbours}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For non-strict segment realizability at hypergraph rank four and point degree two, consider two adjacent cubic supports whose remaining contacts lie on four distinct retained supports. In a fixed generic background, the pair extends exactly when two finite unions of open polygons intersect. Each polygon is given by strict affine inequalities for the mutual contact. The test uses at most \(2304\) constant-size feasibility systems for four specified open contact windows. Overlapping projective direction intervals suffice for extension with two mutual singletons, independent of the positions of the retained supports. Disjoint intervals admit backgrounds preventing such extension. Exact three-connected, triangle-free carriers show when changing chart and rebuilding the literal segments can enable extension, and when moving the retained supports outside their projective orbit is necessary.
+\end{abstract}
+
+\section{Setting and fixed-background criterion}
+
+We use the marked-carrier reduction~\cite{orders} of the non-strict segment recognition question of Dobler et al.~\cite[Section 7]{dobler}. Each carrier vertex is a support line. Each carrier edge specifies a marked crossing. A support is free or prescribes two strictly separated blocks of at most two marked crossings each. Block reversal is allowed. Generic layouts have no parallel lines or triple concurrence. For the original segment model, each split is realized with two fresh private overlap marks in its gap and a segment for each block and its overlap marks. Point membership is exactly the prescribed incidence. Ordinary crossings are allowed.
+
+Let \(P,Q\) be adjacent cubic supports. Denote their other neighbours by \(A,B\) and \(C,D\), respectively, with \(A,B,C,D\) all distinct. Fix a generic layout of the restriction. On each returning support specify an open interval for the new mark. It can arise by choosing one of the original block orientations and comparing against its surviving marks. The claims keep the retained lines and marked contacts fixed and allow private overlap marks to be reselected. Singleton choices refer to the one-mark block of the new cubic support, which must be an extreme. A free new support imposes no singleton constraint.
+
+\begin{theorem}\label{thm:branches}
+For each new support, its possible mutual marks, with generic attachments to the retained lines, are given off the retained lines by a union of at most \(48\) open convex polygons in the plane. The pair extends if and only if one polygon of \(P\) intersects one polygon of \(Q\). Each pair gives a constant-size system of strict affine inequalities. For rational input a successful test constructs an exact rational extension.
+\end{theorem}
+
+\begin{proof}
+Use affine coordinates in which the two retained supports of \(P\) are the coordinate axes. Let \(M=(x,y)\) be the proposed mutual mark in this chart and let \((a,0),(0,b)\) be the other two marks. First consider nonzero \(a,b,x,y\). If \(t\) is the parameter of \(M\) measured from the first mark toward the second, then
+\[
+      x=(1-t)a,\qquad y=tb,\qquad x/a+y/b=1 .
+\]
+Put \(U=x/a\) and \(V=y/b\), so \(V=t\) and \(U+V=1\). The three strict cells \(V<0,\ 0<V<1,\ V>1\) put the first old mark, the mutual mark, and the second old mark in the middle, respectively. Each singleton constraint forbids exactly one cell.
+
+Split each interval for \(a,b\) into negative and positive parts where present. Reciprocation on each part gives an open interval with constant endpoints, allowing infinite endpoints. For each sign of \(x,y\), the \(U,V\) bounds obtained by multiplying those reciprocal endpoints by \(x,y\) are affine in \(M\), with order reversed on multiplication by a negative number. Intersect the bounds for \(V\) with the selected cell and with the interval for \(1-U\). Dropping infinite ends, this is a finite list of affine lower bounds and a finite list of affine upper bounds. A \(V\) exists exactly when each lower bound is strictly less than each upper bound. This is a strict affine system, including the chosen signs of \(x,y\). There are at most \(2^2\) reciprocal choices, \(2^2\) coordinate sign choices and three cells. Use the independent affine chart of \(C,D\) for \(Q\) and express both sets of inequalities in the same global coordinates.
+
+For any nonempty intersection of two polygons, choose \(M\) off every retained support. The polygon intersection is open, so the excluded lines cannot fill it. Each branch leaves a nonempty open \(V\)-interval for its new line. The intercepts are \(a=x/(1-V),\ b=y/V\). As \(V\) varies in that interval, the new line through \(M\) varies through distinct directions because \(M\) is off the two retained axes. First choose \(P\) avoiding old directions and old intersections. Then choose \(Q\), also avoiding directions and intersections involving \(P\). The choices exclude only finitely many values in open intervals. Rational choices exist throughout for rational input. Strict affine feasibility in two variables is decidable here by elimination of one variable and a one-dimensional interval comparison.
+
+For completeness, permission to choose generic new lines does not lose a possibly degenerate extension satisfying the same strict contact windows. If the new supports are already distinct, the two labels of their old contacts on each support give distinct points. Perturb these contacts independently on their respective old supports. This keeps their supporting lines close and keeps the mutual intersection close because distinct intersecting lines are transverse. The strict inequalities persist, and generic choices then exist. If the new supports coincide, choose a common point \(M'\) close to their prescribed mutual mark and off the old supports. When their old common line is distinct from all four neighbours, vary both new lines slightly through \(M'\). Their contacts with the four retained supports vary continuously since all old crossings were transverse. If the common line equals one of the four neighbours, at most one such coincidence is possible. For the new line incident with that neighbour, use its corresponding old mark and \(M'\) to determine the line. They stay near distinct points on the common line. The contact with its other neighbour is transverse. Choose the remaining new line near the original through \(M'\). Small generic perturbations after these separations keep every inequality strict. This also removes \(a=0\) or \(b=0\) caused by a coincidence in the original drawing. The literal lift preserves exact memberships under the same carrier reduction.
+\end{proof}
+
+\section{A condition using directions alone}
+
+For oriented ray directions \(u,v\) on two distinct retained supports define the open interval of projective directions
+\[
+    I(u,v)=\{[-\alpha u+\beta v]:\alpha,\beta>0\}
+       \subset \mathbb{RP}^1 .
+\]
+Here brackets identify nonzero multiples. Every interior direction in this interval is the direction of a line meeting both open rays, for any pair of ray bases. Indeed, write the difference of the ray bases in the basis \(u,v\). The two ray parameters then admit choices with leading terms \(T\alpha,T\beta\) that make the difference of the contact points exactly \(T(-\alpha u+\beta v)\).
+
+\begin{proposition}\label{prop:directions}
+Suppose only the four oriented ray directions are prescribed and the remote support directions are distinct. When the singleton on each new support is the mutual mark, extension in every generic placement of the four retained rays is possible exactly when the two projective intervals intersect.
+\end{proposition}
+
+\begin{proof}
+If the intervals intersect, choose an interior direction common to both. Draw two distinct parallel lines in that direction through their corresponding rays. The positions of the parallel lines have open ranges since their contacts can move strictly inside the rays. Rotate one of these lines slightly around one of its contacts. The resulting intersection goes arbitrarily far along both lines as the rotation tends to zero, with the endpoint windows staying valid. It is extreme on both. An open neighborhood gives generic placements and rational solutions for rational data. Letting any one of the four marks use either tail suffices because reversing one ray interchanges the two complementary projective direction intervals and the other interval is open.
+
+If the intervals are disjoint, their closures are also disjoint, because the four directions are distinct and each interval is an open arc with endpoints equal to its two retained directions. Choose one projective separator in each of the two gaps. An invertible linear change of coordinates sends the separators to slopes \(1\) and \(-1\) and the two closed arcs into the horizontal and vertical sectors. There is a constant \(k<1\) that bounds the absolute slopes in the horizontal sector and absolute inverse slopes in the vertical one. The two horizontal rays point in opposite horizontal directions. Otherwise the vector \(-\alpha u+\beta v\) would be vertical for some positive \(\alpha,\beta\). The two vertical rays point in opposite vertical directions by the same argument.
+
+Place their bases in the corresponding opposite cones
+\[
+  |y|\le k|x|,\quad x\text{ of the prescribed sign},
+  \qquad
+  |x|\le k|y|,\quad y\text{ of the prescribed sign}.
+\]
+The bases may be chosen in open subsets and made generic. Every point on each ray stays in its cone. The slope of a line through one east and one west anchor in the horizontal cones has absolute value at most \(k\) because the vertical difference is at most \(k\) times the sum of the absolute horizontal coordinates. Beyond either anchor, the line stays in the cone by the same slope bound applied from the nearer anchor. The dual statement holds for the north and south anchors. A mutual point exterior on both supports would then satisfy \(|y|\le k|x|\) and \(|x|\le k|y|\) and have nonzero coordinates. This is impossible. Thus some generic placement obstructs the extension.
+\end{proof}
+
+\section{Changes of affine chart}
+
+Let \(F\) be a proposed projective line at infinity, with affine equation \(h(x,y)=0\). For a retained ray whose direction is fixed by the order of two retained marks \(A_i,B_i\), let
+\[
+             L_i(W)=\det(A_i^{\rm hom},B_i^{\rm hom},W).
+\]
+For \(W\in F\) a candidate projective direction in the new chart, the sign of its determinant with the ray direction is the sign of \(L_i(W)/(h(A_i)h(B_i))\), up to a common sign in the chart. To see this, apply a homogeneous matrix taking \(F\) to infinity and divide the coordinates of each finite transformed mark by its last coordinate. In the new affine plane the determinant is the sign test between the ordered segment direction and the vector at infinity. In either pair the common sign cancels in the product. The projective direction is in \(I(u,v)\) exactly when both such determinants have the same strict sign, since in that event its projective class is a positive combination of \(-u,v\).
+
+\begin{proposition}\label{prop:pole}
+Suppose the four returning ray directions are fixed by pairs of retained marks. Let a candidate line at infinity pass through exactly one of these marks, belonging to only one of the four direction pairs, and through no other retained marked contact. Suppose it misses the six pairwise crossings of the four ray supports, and that the retained blocks are legal on both sides of this line in sufficiently close generic charts. Then the mutual-singleton pair extends in one of those charts. In particular this applies if every split of the reduced carrier has one mark in each block and there is a direction mark belonging to just one direction pair.
+\end{proposition}
+
+\begin{proof}
+At the candidate infinity line, the other two returning rays have well-defined directions. Choose a projective point on that line strictly inside their direction interval and avoiding the four support directions. Vary the candidate line to either side, carrying that point continuously on the varying line. The product of the two signed determinants for the other pair keeps its positive sign. For the pair containing the crossed mark, \(h(A_i)h(B_i)\) changes sign for exactly one determinant, while the \(L_i(W)\) do not change sign. Exactly one of the two charts therefore satisfies the two arc conditions in Proposition~\ref{prop:directions} in an open neighborhood. In the stated particular case every generic chart preserves the required separations of one-mark blocks, and an infinity line through the chosen mark avoids the other finite restrictions. No three generic retained supports concur, so the chosen true mark cannot be a crossing of two of the four ray supports unless it belongs to both. The successful choices can be rational.
+\end{proof}
+
+The chart legality condition can be checked directly from the retained marks. On each original split, the marked contacts have a cyclic order on its projective line. A new infinity point cuts this cyclic order to obtain the new linear order. It separates the blocks exactly when it avoids the original within-block intervals joining the two marks of any two-mark block. Free supports and one-mark blocks add no such intervals. The pole line must also avoid all retained marks away from the one chosen for a boundary crossing. Thus for a fixed candidate mark, finding a two-sided crossing reduces to checking whether a line through it can avoid the finitely many closed within-block intervals and the required exceptional points.
+
+In particular, the local two-sided assumption holds when the crossed mark is strictly exposed among the old marks, and on both of its retained supporting lines it is in a one-mark block or the support is free. A supporting line through that mark can miss the other marks and all within-block intervals. On crossing this line the moved singleton travels from one extreme to the other on each of its incident supports.
+
+\section{Exact control with original incidences}
+
+A three-connected, triangle-free carrier has fourteen supports. Start with the rim cycle \(abcdefgha\) and its added contact \(ad\). Join the four retained supports \(A,B,C,D\) to the disjoint pairs \(ae,bf,cg,dh\), respectively. Join \(P\) to \(A,B,Q\) and \(Q\) to \(C,D,P\). The rim supports are free. At each of \(A,B,C,D\), the first rim mark is a singleton and the second rim mark shares the other block with the returning mark. The first and second positions are fixed by the old rational layout, so the returning mark must lie beyond the first in the direction of the second. At \(P,Q\), the mutual contact is the singleton on both. Thus the two four-degree rim supports and all remaining cubic supports obey the rank and point-degree limits.
+
+Use rays with the following bases and directions, paired in order.
+\[
+\begin{array}{c|cccc}
+ \text{Base} &(1,0)&(-1,0)&(0,1)&(0,-1)\\
+ \text{Direction}&(1,1/4)&(-1,1/5)&(1/6,1)&(1/7,-1)
+\end{array}
+\]
+The second old mark of each block is two ray units from the first. Generic rim lines realize these positions. The cone proof with \(k=1/4\) rules out every extension keeping this background. Independently, all 64 affine branch pairs reject. With the same four oriented directions and same complete block prescription, move the bases so that the four contact candidates \((-1,0),(-3,0),(0,3),(0,1)\) lie one unit into their respective rays. After the rim lines are redrawn, the exact replay finds an extension with 34 marks and 20 segments. Both reduced drawings and the full drawing are checked in the literal incidence model.
+
+\paragraph{Projective contrast.}
+For the frozen negative example, a change of chart with denominator positive on all old marked points still cannot extend it. Since the four ray bases enclose the origin, normalize the denominator to \(h=1+u x+v y\), with \(|u|,|v|<1\). An invertible affine map after the chart change can put it in the form \((x/h,y/h)\). Each ray base then stays on its original axis and on the same side of the origin. For an east or west ray with coefficient \(k\le1/4\), the transformed absolute slope is at most \(2k/(1-k)\le2/3\). For a north or south ray with coefficient \(k\le1/6\), the transformed inverse slope is at most \(2k/(1-k)\le2/5\). For example, the east direction becomes \((1-kv,k(1+u))\) up to positive scale. The other directions give the same bounds with sign changes or exchanged coordinates. The sign \(h(A_i)h(B_i)>0\) preserves their designated senses. Thus the exterior cone inequalities have product \(4/15<1\), which still precludes a common exterior point.
+
+A chart permitted to reselect the private overlap marks and rebuild the old segment hulls can do more. The rational choice \(h=1+8y/3\) keeps all true old contacts finite but cuts eight old rim segments. The retained splits still have two one-mark blocks and the rim supports are free. After lifting the retained contact layout anew, the same original hypergraph extends with mutual mark \((2,9/56)\), again with 34 marks and 20 segments. The replay checks the projective images of all true old marks, rechecks both lifts in the exact literal model, and records the eight old segments that the change of chart cuts. Two positive-denominator charts also reject in the replay, as the cone proof requires.
+
+\paragraph{A protected polygon excludes every chart.}
+Keep the negative retained layout and add the four support lines through the consecutive sides of the strictly convex quadrilateral with corners \((-8,-7),(7,-5),(6,8),(-6,6)\). Mark each corner by the two adjacent supports. At each new support, put its two corners in one block and an exterior mark in the other. Use four free spokes for the exterior marks. The spokes form another cycle and join four distinct free rim supports of the original carrier, using just one new contact on each such support. The added frame and spoke subgraph is a prism. Together with the four disjoint links to the original carrier it is still three-connected and triangle-free. Each support needs at most four contacts. The literal lift of each frame support uses the two private overlap marks in the gap and one segment for each block.
+
+The four closed side intervals belong to the within-block intervals that any legal pole line must avoid. Any affine line meeting the strictly convex quadrilateral's interior meets its boundary. Thus a legal pole has the same sign on all eight marks determining the four returning directions, which are strictly interior to the frame. After normalization at the origin, the four interior bases give \(|u|,|v|<1\) and the other four marks keep the designated ray directions. The transformed cone proof applies. Hence no projective image of this fixed retained layout permits extension, even when old segments may be rebuilt. The certificate covers all pole choices without a search.
+
+The exact rational reduced drawing has 49 vertices and 28 segments. The same marked carrier is realizable by moving the old original supports away from this protected layout, using the realizable retained layout from the previous control and adding the frame and free spokes. Its full lift has 58 vertices and 32 segments. The replay checks triangle-freeness and every vertex cut of size at most two, the eight interior marks, and all literal incidences. The smallest oriented side value over the eight marks and four sides of the negative frame is \(304/7\) in the displayed chart.
+
+The Lean file verifies the finite lower--upper bound test, the reciprocal contact identities, the chart difference identity, the scalar cone obstructions, and the positive side bounds in the named frame. The passage from the carrier to the original segments, the arbitrary placement statement, and the perturbation of degenerate extensions are written proofs. The same carrier and blocks extend a different retained layout. The exact criterion allows these pairs to be checked while other supports stay fixed. It does not settle the unrestricted recognition complexity with all support lines variable.
+
+\paragraph{AI assistance.}
+GPT-6.2 Sol assisted with the derivation, replay, Lean proof and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \& Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+\bibitem{orders}
+C. C. Hsu. \emph{A Line-Order Reduction for Rank-Four Segment Representability}.
+Research manuscript, 2026.
+\end{thebibliography}
+\end{document}

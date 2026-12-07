@@ -1,0 +1,38 @@
+{
+  "crossed_endpoint_insertion": {
+    "literal_pairs": 2312,
+    "points": 68,
+    "segments": 34,
+    "supports": 17
+  },
+  "gap_checks": 4064,
+  "literal_controls": {
+    "NNSSSSSSSSNNSSSNNNNNNS": {
+      "literal_pairs": 3872,
+      "near_far_pairs_reinserted": 5,
+      "pair_endpoints_SN": 2,
+      "pair_endpoints_SS": 3,
+      "points": 88,
+      "segments": 44,
+      "supports": 22
+    },
+    "NXXXXSXNXNXSSSXXNXNSNNXSSXNXXSNX": {
+      "crossed_supports_smoothed": 22,
+      "literal_pairs": 8192,
+      "near_far_pairs_reinserted": 1,
+      "pair_endpoints_SS": 1,
+      "points": 128,
+      "segments": 64,
+      "supports": 32
+    },
+    "XNSSNNSXNXXXNSS": {
+      "crossed_supports_smoothed": 8,
+      "literal_pairs": 1800,
+      "near_far_pairs_reinserted": 1,
+      "pair_endpoints_SS": 1,
+      "points": 60,
+      "segments": 30,
+      "supports": 15
+    }
+  }
+}

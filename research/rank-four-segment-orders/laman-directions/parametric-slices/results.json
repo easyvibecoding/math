@@ -1,0 +1,211 @@
+{
+  "complete_five": {
+    "first_certificate": [
+      [
+        0,
+        0,
+        1,
+        3,
+        1,
+        2,
+        2,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        -1,
+        -4,
+        -5,
+        -2,
+        0
+      ]
+    ],
+    "four_level_assignments_with_certificates": 92,
+    "literal_pairs": 200,
+    "minor_certificate_sha256": "c34006f62ed12933055c0148f8e9c87136904d03d9a7d589ac75da53a79ee656",
+    "points": 20,
+    "segments": 10,
+    "static_three_level_assignments": 0,
+    "supports": 5
+  },
+  "irrational_slice_parameter": {
+    "determinant_coefficients": [
+      -4,
+      0,
+      2
+    ],
+    "feasible_root_interval": [
+      "7/5",
+      "3/2"
+    ],
+    "literal_pairs": 112,
+    "no_root_interval": [
+      "1",
+      "7/5"
+    ],
+    "points": 14,
+    "rational_layout_parameter": "99/70",
+    "segments": 8,
+    "supports": 4
+  },
+  "nine_static_levels": {
+    "complete_five": {
+      "directed_cycles": 0,
+      "maximum_same_sign_height": 3,
+      "profiles": 243
+    },
+    "octahedron": {
+      "directed_cycles": 4,
+      "maximum_same_sign_height": 3,
+      "profiles": 729
+    },
+    "torus_13": {
+      "directed_cycles": 2,
+      "maximum_same_sign_height": 4,
+      "profiles": 16
+    },
+    "torus_4": {
+      "directed_cycles": 0,
+      "maximum_same_sign_height": 3,
+      "profiles": 16
+    },
+    "torus_7": {
+      "directed_cycles": 0,
+      "maximum_same_sign_height": 3,
+      "profiles": 16
+    }
+  },
+  "octahedron": {
+    "first_certificate": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        0,
+        0,
+        1,
+        4,
+        5,
+        2
+      ]
+    ],
+    "four_level_assignments_with_certificates": 808,
+    "literal_pairs": 288,
+    "minor_certificate_sha256": "a88294e28b9d3861cbf580c394e6b1d5c7b9a3e2637ceb8d1ac79840d65b954a",
+    "points": 24,
+    "segments": 12,
+    "static_three_level_assignments": 8,
+    "supports": 6
+  },
+  "two_ended_flags": {
+    "determinants": [
+      -40,
+      21
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "flag_signs": {
+      "-1": 256
+    },
+    "monomials": 28,
+    "order": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      2
+    ],
+    "tested_flags": 256,
+    "two_integer_assignments": [
+      [
+        0,
+        1,
+        7,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        3,
+        14,
+        4,
+        5,
+        9,
+        10,
+        11
+      ]
+    ]
+  }
+}

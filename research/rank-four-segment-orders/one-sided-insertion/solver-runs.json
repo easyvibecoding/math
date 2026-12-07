@@ -1,0 +1,158 @@
+{
+  "runs": [
+    {
+      "cases": [
+        {
+          "case": "five-line-positive-free",
+          "elapsed_ms": 6507.1,
+          "reason": "wall limit",
+          "solver_answer": null,
+          "status": "timeout"
+        },
+        {
+          "assertions": 406,
+          "case": "five-line-positive-model",
+          "elapsed_ms": 141.1,
+          "fixed_points": 19,
+          "fixed_segments": 10,
+          "mode": "endpoints",
+          "reason": null,
+          "solver_answer": "sat",
+          "status": "sat",
+          "z3": "4.15.4"
+        },
+        {
+          "case": "five-line-obstacle-free",
+          "elapsed_ms": 6506.2,
+          "reason": "wall limit",
+          "solver_answer": null,
+          "status": "timeout"
+        },
+        {
+          "assertions": 417,
+          "case": "five-line-obstacle-with-consequences",
+          "elapsed_ms": 155.2,
+          "fixed_points": 3,
+          "fixed_segments": 0,
+          "mode": "endpoints",
+          "reason": null,
+          "solver_answer": "unsat",
+          "status": "unsat",
+          "z3": "4.15.4"
+        },
+        {
+          "assertions": 55,
+          "case": "overlap-crossing-singleton-model",
+          "elapsed_ms": 95.4,
+          "fixed_points": 7,
+          "fixed_segments": 4,
+          "mode": "endpoints",
+          "reason": null,
+          "solver_answer": "sat",
+          "status": "sat",
+          "z3": "4.15.4"
+        },
+        {
+          "case": "shifted-buffered-free",
+          "elapsed_ms": 6506.7,
+          "reason": "wall limit",
+          "solver_answer": null,
+          "status": "timeout"
+        },
+        {
+          "assertions": 1830,
+          "case": "shifted-buffered-model",
+          "elapsed_ms": 292.9,
+          "fixed_points": 41,
+          "fixed_segments": 20,
+          "mode": "endpoints",
+          "reason": null,
+          "solver_answer": "sat",
+          "status": "sat",
+          "z3": "4.15.4"
+        }
+      ],
+      "engine_timeout_ms": 5000,
+      "logic": "QF_NRA",
+      "wall_timeout_ms": 6500,
+      "z3": "4.15.4"
+    },
+    {
+      "cases": [
+        {
+          "case": "five-line-positive-free",
+          "elapsed_ms": 6505.9,
+          "reason": "wall limit",
+          "solver_answer": null,
+          "status": "timeout"
+        },
+        {
+          "assertions": 406,
+          "case": "five-line-positive-model",
+          "elapsed_ms": 139.5,
+          "fixed_points": 19,
+          "fixed_segments": 10,
+          "mode": "endpoints",
+          "reason": null,
+          "solver_answer": "sat",
+          "status": "sat",
+          "z3": "4.15.4"
+        },
+        {
+          "case": "five-line-obstacle-free",
+          "elapsed_ms": 6507.0,
+          "reason": "wall limit",
+          "solver_answer": null,
+          "status": "timeout"
+        },
+        {
+          "assertions": 417,
+          "case": "five-line-obstacle-with-consequences",
+          "elapsed_ms": 170.3,
+          "fixed_points": 3,
+          "fixed_segments": 0,
+          "mode": "endpoints",
+          "reason": null,
+          "solver_answer": "unsat",
+          "status": "unsat",
+          "z3": "4.15.4"
+        },
+        {
+          "assertions": 55,
+          "case": "overlap-crossing-singleton-model",
+          "elapsed_ms": 109.0,
+          "fixed_points": 7,
+          "fixed_segments": 4,
+          "mode": "endpoints",
+          "reason": null,
+          "solver_answer": "sat",
+          "status": "sat",
+          "z3": "4.15.4"
+        },
+        {
+          "case": "shifted-buffered-free",
+          "elapsed_ms": 6508.2,
+          "reason": "wall limit",
+          "solver_answer": null,
+          "status": "timeout"
+        },
+        {
+          "assertions": 1830,
+          "case": "shifted-buffered-model",
+          "elapsed_ms": 302.0,
+          "fixed_points": 41,
+          "fixed_segments": 20,
+          "mode": "endpoints",
+          "reason": null,
+          "solver_answer": "sat",
+          "status": "sat",
+          "z3": "4.15.4"
+        }
+      ],
+      "engine_timeout_ms": 5000,
+      "logic": "QF_NRA",
+      "wall_timeout_ms": 6500,
+      "z3": "4.15.4"
+    }
+  ]
+}

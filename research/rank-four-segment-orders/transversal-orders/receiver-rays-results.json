@@ -1,0 +1,142 @@
+{
+  "all24_matchings": 24,
+  "cycles": {
+    "3": {
+      "links": [
+        [
+          0,
+          "X",
+          1,
+          "B"
+        ],
+        [
+          0,
+          "L",
+          1,
+          "R"
+        ],
+        [
+          1,
+          "X",
+          2,
+          "B"
+        ],
+        [
+          1,
+          "L",
+          2,
+          "R"
+        ],
+        [
+          2,
+          "X",
+          0,
+          "B"
+        ],
+        [
+          2,
+          "L",
+          0,
+          "R"
+        ]
+      ],
+      "literal_pairs_checked": 2592,
+      "perturbation_power": 10,
+      "profiles": [
+        "CCCD",
+        "CDCC",
+        "DCDD"
+      ]
+    },
+    "5": {
+      "links": [
+        [
+          0,
+          "X",
+          1,
+          "B"
+        ],
+        [
+          0,
+          "L",
+          1,
+          "R"
+        ],
+        [
+          1,
+          "X",
+          2,
+          "B"
+        ],
+        [
+          1,
+          "L",
+          2,
+          "R"
+        ],
+        [
+          2,
+          "X",
+          3,
+          "B"
+        ],
+        [
+          2,
+          "L",
+          3,
+          "R"
+        ],
+        [
+          3,
+          "X",
+          4,
+          "B"
+        ],
+        [
+          3,
+          "L",
+          4,
+          "R"
+        ],
+        [
+          4,
+          "X",
+          0,
+          "B"
+        ],
+        [
+          4,
+          "L",
+          0,
+          "R"
+        ]
+      ],
+      "literal_pairs_checked": 7200,
+      "perturbation_power": 12,
+      "profiles": [
+        "CCCD",
+        "CDCC",
+        "DCDD",
+        "DDDC",
+        "CCCD"
+      ]
+    }
+  },
+  "cyclic_quadrilaterals": {
+    "all_matchings_and_state_pairs": 96,
+    "literal_pairs_checked": 4096,
+    "state_preserving_rotation_orbits": {
+      "0123": 2,
+      "0132": 4,
+      "0213": 4,
+      "0231": 4,
+      "0312": 4,
+      "0321": 2,
+      "1032": 2,
+      "1230": 2
+    }
+  },
+  "matching_point_segment_checks": 27648,
+  "paired_point_segment_checks": 165888,
+  "paired_profiles": 144
+}

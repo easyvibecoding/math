@@ -1,0 +1,506 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Clustered Realizations of Block Cycles in Rank-Four Segment Orders},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Clustered Realizations of Block Cycles\\in Rank-Four Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a split quartic carrier, the two contact blocks at each support determine a graph of block occurrences whose components are cycles. When the two blocks of any support occur in different cycles, we characterize the ability to cluster every cycle's marks arbitrarily near its own prescribed center. The obstruction is a set of supports shared by one pair of cycles that is connected in each of the two colored contact graphs. We classify pairs of spanning paths or cycles with no length bound. If either color is a path, a global affine separator always exists. With two cycles, the odd cycle-square prescriptions are precisely the unrealizable pairs. For two spanning paths with four distinct ends, polynomial-time shortening lifts compatible orders of the reduced paths with the same four ends. The shortened paths have at most twelve supports, by a combinatorial count and 32 Lean-checked LRAT refutations. We obtain polynomial-time recognition at arbitrary block path and cycle lengths when each support belongs to two distinct block components. The only obstructions in this class are isolated odd cycle squares. Two edge-disjoint spanning paths also admit a single receiving support for all four ends when red ends are paired with blue ends. In that construction one block cycle visits every support twice. A separate repeated-occurrence obstruction shows the need for hypotheses on the carrier.
+\end{abstract}
+
+\section{Block components}
+
+We use the non-strict segment recognition problem of Dobler et al.~\cite[Section 7]{dobler} for hypergraph rank four and point degree two. Vertices have distinct points and each edge has a straight segment containing exactly its prescribed points. Ordinary crossings and overlaps are allowed. By the carrier reduction~\cite[Theorem 1]{orders}, a vertex of a simple marked graph is a support line. An edge prescribes the marked intersection of its two supports. A constrained support has two blocks of at most two contacts, separated in either order. A generic carrier uses distinct nonparallel lines and no triple concurrence. A literal split is recovered using two private overlap marks in the block gap and taking the respective hulls.
+
+Separate each constrained support into its two block occurrences. Connect the occurrences according to the carrier edges, by using the block containing each end's contact. In a split quartic carrier, each block occurrence has degree two, so the resulting graph is a disjoint union of cycles. The argument also allows smaller blocks and path components. Suppose every support belongs to two different components. For a pair of components \(i,j\), its bundle consists of the supports with one occurrence in each of \(i,j\). On the bundle let \(A\) and \(B\) be the two graphs whose edges are the marked contacts made within component \(i\) and component \(j\), respectively, restricted to the bundle. The colored edges are disjoint because the carrier is simple.
+
+Theorem~\ref{thm:cluster} gives the clustering criterion. Theorem~\ref{thm:protected-reduction} reduces four-port sweeps to twelve supports. Theorem~\ref{thm:unbounded-distinct} gives ordinary recognition with free mark positions and no length bound under the distinct-component hypothesis.
+
+\section{An exact criterion for arbitrary clustering}
+
+Choose distinct points \(p_i\) in affine general position, one per block component. A realization is \emph{clustered at radius \(\rho\)} if every marked contact of component \(i\) is within distance \(\rho\) of \(p_i\). Any fixed norm can be used for the arbitrarily small radius question.
+
+\begin{theorem}\label{thm:cluster}
+Under the distinct-component condition, generic clustered layouts exist for every \(\rho>0\) if and only if in every bundle there is no subset \(S\) of at least two supports such that both \(A[S]\) and \(B[S]\) are connected. This criterion is independent of the chosen distinct centers in affine general position. It is decidable in polynomial time. For rational centers and radius, a successful test constructs a rational realization.
+\end{theorem}
+
+\begin{proof}
+First suppose \(S\) is connected in both colors. Set the centers of its bundle to \((0,0)\) and \((1,0)\) by an affine change of coordinates. For sufficiently small clusters each support of the bundle has a marked point near each center and is nonvertical. Write its equation as \(y=m_i x+b_i\). Let \(R>0\) be the range of the slopes on \(S\), and let \(i,j\) achieve the minimum and maximum. If a color \(A\) intersection has \(|x|\le \delta_A\), it implies
+\[
+   |b_u-b_v|\le \delta_A |m_u-m_v|
+\]
+for the two corresponding supports. If a color \(B\) intersection has \(|x-1|\le\delta_B\), the corresponding bound is
+\[
+   |(m_u+b_u)-(m_v+b_v)|\le \delta_B |m_u-m_v|.
+\]
+Summing along shortest paths from \(i\) to \(j\) in the two induced color graphs bounds the corresponding endpoint differences by \(\delta_A R d_A(i,j)\) and \(\delta_B R d_B(i,j)\). Since subtracting the two endpoint differences gives the slope difference \(R\), a necessary condition is
+\begin{equation}\label{eq:metric}
+       1\le \delta_A d_A(i,j)+\delta_B d_B(i,j).
+\end{equation}
+In particular a common radius in the projected coordinate is at least \(1/\max_{i,j}(d_A(i,j)+d_B(i,j))\). Hence arbitrary clustering is impossible.
+
+For the other direction, recursively refine the bundle. For a current subset \(S\), partition it by the connected components of \(A[S]\) and \(B[S]\), taking the nonempty intersections of these two partitions. Stop on singletons. If a larger \(S\) does not split, both color graphs on \(S\) are connected and the test rejects. A doubly connected subset can never be separated by any step while contained in a current part. Thus the procedure accepts exactly when the obstruction is absent.
+
+To construct a layout in an accepting bundle, use the affine chart with the two centers at \((0,0)\) and \((1,0)\). Start every support with vertical coordinates zero at \(x=0,1\). Number the root depth one. At depth \(h\), within each current part add \(\epsilon^h a_C\) to the coordinate at \(x=0\), where \(C\) is its \(A\)-component. Add \(\epsilon^h b_D\) to the coordinate at \(x=1\), where \(D\) is its \(B\)-component. Choose distinct integer labels \(a_C\) between zero and the bundle size minus one, and let the distinct \(b_D\) be consecutive multiples of the bundle size plus one. Then different ordered component pairs give different slope coefficients \(b_D-a_C\). For two distinct lines, the leading difference of their slopes comes from the first step separating them. If the pair is an \(A\)-edge, their \(A\)-component is the same at that step, so the difference of intercepts is of strictly higher order and the intersection's \(x\)-coordinate tends to zero. For a \(B\)-edge their values at \(x=1\) instead agree at that step, so the intersection tends to the second center. In both cases the \(y\)-coordinate tends to zero.
+
+The construction starts each bundle on the line through its two centers. A required intersection between supports in different bundles comes from a shared component, and the two other centers are distinct. By noncollinearity the two limiting lines meet transversely at the common center. Such an intersection therefore also tends to its required center. Choose \(\epsilon>0\) small enough and perturb the full arrangement generically within the open point-closeness conditions. For sufficiently small radius the distinct block centers ensure separation on each support. Overlap points of the literal segments can then be placed in the gaps. Rational choices exist throughout with rational data.
+
+The partition recursion has only polynomially many nodes because every internal step gives at least two proper children. It uses connected components on induced graphs. The rational construction can also use polynomial bit lengths. With rational center coordinates and \(\rho\), every intermediate line coefficient is a polynomial of degree at most \(2N\) in \(\epsilon\), where \(N\) counts supports. After clearing rational denominators its coefficient bit lengths are polynomial in the input. The strict closeness conditions for marked pairs are signs of a polynomial-size list of such rational polynomials after forming determinants and clearing denominators. A dyadic \(\epsilon\) with polynomially many bits makes the leading nonzero coefficient dominate the other coefficients for each of them. In a fixed small rational box around the resulting line coefficients the strict inequalities then have polynomial-bit margins. Normalize each line by any nonzero direction coefficient, using a rational generic affine chart first if needed. At each line choose a slope from a small rational grid avoiding the previously chosen directions, then choose an intercept avoiding previously chosen pair crossings. Polynomially many choices per grid suffice, so exact rational points in a sufficiently small box can also be selected with polynomially many bits. Equivalently, halving and testing the strict inequalities finds such a box.
+\end{proof}
+
+\begin{corollary}
+If the two blocks of each support belong to different components and at most three supports are shared by any component pair, the carrier is realizable.
+\end{corollary}
+
+\begin{proof}
+For a doubly connected \(S\) of size \(s\ge2\), the two edge-disjoint induced graphs use at least \(2(s-1)\) different edges. For \(s=2,3\) the number \(\binom{s}{2}\) of available pairs is smaller. Hence a bundle of size at most three cannot obstruct clustering.
+\end{proof}
+
+This includes arbitrarily large split quartic carriers, for example the family having one support for each pair of centers with at least four centers, and an arbitrary cyclic ordering of the incident supports at each center. The construction checks the original marked contacts and permits nonmarked crossings.
+
+\section{Recognition when the block cycles have length at most five}
+
+\begin{theorem}\label{thm:short}
+Let the carrier be split quartic and every block cycle have at most five occurrences. Then it is realizable unless it has a connected component on five supports whose blocks are the two complementary pentagons of \(K_5\). Recognition and rational realization in the affirmative case are constructive using the indicated deletions and Theorem~\ref{thm:cluster}.
+\end{theorem}
+
+\begin{proof}
+A block cycle of length at most five contains no two occurrences of the same support. Their cyclic distance would be at most two, implying a loop or two copies of the same marked edge in the simple carrier. During the following reductions, peel any supports of degree at most two by fixed-layout reinsertion~\cite{orders}. All remaining supports retain two nonempty blocks, and their block components are induced fragments of the original cycles. Thus they are cycles of length at most five or paths on at most four occurrences. Their distinct-component condition remains valid.
+
+Apply Theorem~\ref{thm:cluster} to these components. If the criterion succeeds, realize the remainder. Otherwise consider a doubly connected set \(S\) in a bundle. Since the two induced color graphs are edge-disjoint and connected, each needs at least \(|S|-1\) edges, so \(|S|\ge4\). If \(|S|=5\), its two block components must be intact five-cycles on all five supports. Their edges form \(K_5\), and every support of this set already has degree four inside it. This is an original connected component. It is unrealizable by the common-support obstruction of~\cite[Theorem 4]{orders}.
+
+If \(|S|=4\), both colors must give exactly three edges since their union has at most six. Neither has degree above two. The two paths are complementary Hamiltonian paths on \(K_4\). In each color the surrounding block component is either precisely that path or a five-cycle closing it through one other support. If the two closure supports coincide, the five supports give the same complementary-pentagon component already treated. Otherwise we delete all four supports in \(S\). We prove that any generic drawing of that restriction extends.
+
+Relabel the four supports so the first path is \(A,B,C,D\) and its complement is \(C,A,D,B\). Call the two closure supports \(U,V\). Introduce any transverse unmarked auxiliary in place of a missing closure. If both are missing, choose any transverse pair. Normalize \(U:y=0,\ V:x=0\) at their common crossing. The following rational template satisfies the blocks, with the closures' contacts to \(S\) on the positive half-axes.
+\[
+\begin{array}{c|c|c|c}
+\text{Support}&\text{Line}&\text{First block}&\text{Second block}\\ \hline
+ A&7x+y-4=0 &\{U,B\}&\{C,D\}\\
+ B&10x+y-9=0&\{A,C\}&\{D,V\}\\
+ C&-4x+y-2=0&\{B,D\}&\{A,V\}\\
+ D&2x+y-10=0&\{C,U\}&\{A,B\}
+\end{array}
+\]
+Direct intersections give \(4/7,5\) on \(U\), and \(9,2\) on \(V\), within their respective returning blocks. Independent signed dilations of the two axes move these pairs arbitrarily far along the two chosen receiving ends of the retained supports. This is allowed because each closure receives a whole block. A missing closure contributes no marked contact, so dropping that mark preserves the separation condition. Strict inequalities allow small perturbations of the four new lines to avoid unrequired degeneracies while keeping the retained lines and marks fixed. Thus deletion preserves realizability and provides a rational lift.
+
+Since each step removes at least one support, the procedure terminates. It rejects only the explicitly identified original obstruction and constructs a realization otherwise.
+\end{proof}
+
+\section{Four prescribed ports and the six-step classification}
+
+\begin{theorem}\label{thm:fixedports}
+Consider four supports whose marked intersections form the red path \(A,B,C,D\) and blue path \(C,A,D,B\). Give each support one extra, prescribed point in the block in which it is a path endpoint. For any four prescribed points \(p_A,p_B,p_C,p_D\) with no three collinear, there are supports through those points having the two required strictly separated blocks on each line. The construction is rational when the points are rational.
+\end{theorem}
+
+\begin{proof}
+First suppose the four points are in strictly convex position and each color pair \(AD,CB\) is on an edge of the hull. The two possible cyclic orders up to reversal and rotation are \(ACBD\) and \(ABCD\). The following frames give the first and second order, respectively. In each column the equation and marked point belong to the support indicated by the row.
+\[
+\begin{array}{c|l|l}
+ &ACBD&ABCD\\ \hline
+ A&y=0,\ (50,0)&y=2x-8,\ (50,92)\\
+ B&y=x-8,\ (-50,-58)&y=0,\ (50,0)\\
+ C&y=2x-8,\ (50,92)&y=3x,\ (-50,-150)\\
+ D&y=3x,\ (-50,-150)&y=x-8,\ (-50,-58)
+\end{array}
+\]
+The intersections of the four lines satisfy both block orders. All six are strictly inside the marked quadrilateral, as is also checked by the signs of their four oriented edge determinants. For example the minimum absolute determinant in either frame is \(1700\).
+
+Map the template marked points to the prescribed marked points by the unique projectivity of the two frames. Use homogeneous affine lifts with last coordinate one. In each frame use the first three lifts as a basis. The coefficients of the fourth lift in these bases have the same nonzero signs, since the labelled convex orders agree up to reversing orientation. Consequently the three ratios of target to source coefficients are positive. Define the projectivity by mapping the first three lifts to the corresponding target lifts multiplied by these ratios. It maps the fourth lift to the fourth target lift. Its affine denominator is positive at all four template vertices, hence throughout their hull. On this hull the projective map sends every interval to the interval between the images of its endpoints. Therefore it preserves the required separation on all four supports.
+
+Otherwise the convex hull either has alternating colors or contains one point strictly inside the triangle of the other three. There exists a linear projection with increasing order \(ACBD\) or \(CDAB\). In the alternating case the two color segments meet in their interiors. At their intersection use the two diagonals as coordinate axes, with \(A\) at negative first coordinate and \(C\) at negative second coordinate. The functional \(x+\eta y\) gives \(ACBD\) for sufficiently small \(\eta>0\). For the interior case, suppose the color with both points on the hull supplies the base of the triangle. Project its two base points to \(-1,1\), in the order \(A,D\) for a red base or \(C,B\) for a blue base. Write the interior point as a strict convex combination of the apex and an interior base point. Choose the value at the apex a little above or below the value at that base point. This puts both remaining points inside the base's projected interval, in either prescribed order. Choose \(C,B\) as the inner order for a red base and \(D,A\) for a blue base.
+
+Use this projection as vertical coordinate \(Y\) and choose a transverse coordinate \(X\). Let \(r_v\) be the rank of \(v\) in \(CDAB\) if the projection is \(ACBD\), and in \(ACBD\) if the projection is \(CDAB\). In these two pairs of orders the rank comparison agrees on every red edge and reverses on every blue edge. Draw line \(v\) through \((X_v,Y_v)=p_v\) with slope \(\epsilon r_v\). Then its intersection with line \(w\) has abscissa
+\[
+ \frac{Y_w-Y_v}{\epsilon(r_v-r_w)}+
+ \frac{r_vX_v-r_wX_w}{r_v-r_w}.
+\]
+For sufficiently small positive \(\epsilon\), the first term puts all red intersections strictly to the left of all four marked points and all blue intersections strictly to their right. This gives the required split, including each line's extra point in its own block. The projection inequalities are strict and the template calculations use rational arithmetic, so with rational targets all choices can be made rational.
+\end{proof}
+
+The restriction on the ports matters. Four collinear ports in order \(ABCD\) are impossible. Put the ports at \((s_i,0)\), with \(s_A<s_B<s_C<s_D\), and by a small pivot write all four lines as \(x=s_i+r_i y\). Let \(h_{ij}\) be the crossing's height. At \(B,C\) the red heights must have the same sign because their ports are blue at height zero. Thus all three red heights have one sign. The same argument at \(A,D\) gives one blue sign. If the signs are both positive, the block inequalities force \(h_{AB}<h_{AC}<h_{CD}<h_{BD}<h_{AB}\). If both are negative, they force the reversed chain. If the signs differ, then \(h_{ij}=(s_j-s_i)/(r_i-r_j)\) forces the slope comparisons of \(AB,BC\) to agree and that of \(AC\) to go the other way, which is impossible. The perturbation preserves the strict block inequalities and keeps all four ports fixed.
+
+\begin{corollary}\label{cor:generalFour}
+Consider four supports in the same bundle whose red and blue induced graphs are complementary paths. Suppose no retained support receives boundary marks from this set in both colors. The four supports can be deleted and reinserted into every generic layout of the retained carrier. The surrounding block components may be arbitrarily long.
+\end{corollary}
+
+\begin{proof}
+There are at most four returning contacts, since only the two path ends in each color can have an outside neighbor in that color. A retained support can receive up to two contacts, only within one block. Choose the new marks in open intervals next to an existing mark of that block, or far on a receiving end when the whole block was removed. For two receiving marks, choose them distinct in this interval. Choose unused ports away from all retained supports. No retained line is assigned more than two target points, so successively avoiding finitely many points gives a choice with no three collinear and with each used port lying only on its intended retained support. Apply Theorem~\ref{thm:fixedports}. The block inequalities among the four introduced lines and their ports are strict. Small rotations about the ports can avoid parallel directions, unintended encounters at other ports and all triple concurrences while retaining the marks. In choosing each rotation, the directions forbidden by older crossings and still unprocessed ports are finite. This leaves all retained marks fixed and preserves the block conditions on their supports.
+\end{proof}
+
+\begin{proposition}\label{prop:fiveports}
+Consider five supports of one bundle, each of whose two induced color graphs is a path or a pentagon. Suppose at least one color is a path and every retained support receives at most two returning contacts from the set. The set can be deleted and reinserted into every generic layout of the retained carrier, even when the surrounding block components are arbitrarily long.
+\end{proposition}
+
+\begin{proof}
+There are only the path ends' returning contacts, and each retained support receives at most two. If it receives one in each color, choose disjoint receiving intervals. Place each return near a surviving mark of its block when one exists, or far on the appropriate end. If it has no surviving marks, choose any two disjoint intervals on the support. Choose unused ports freely off the retained lines. We can choose the four points with no three collinear as in Corollary~\ref{cor:generalFour}.
+
+First suppose both colors are paths with a common endpoint \(W\). Their union has eight edges and \(W\) has degree two, so the two missing pairs of \(K_5\) are both incident to \(W\). There is no second common endpoint. Deleting \(W\) leaves two complementary four-vertex paths. Place \(W\) through its two prescribed ports, which can be selected to avoid the retained pair crossings and the other two ports. At each of its two ports choose a distinct new point on \(W\) nearby, for an intersection of the matching color with a remaining line. The two points on \(W\), with the other two prescribed ports, can be chosen with no three collinear. Apply Theorem~\ref{thm:fixedports} to these four points.
+
+Next suppose one color is a pentagon. Call it red and let \(W\) be a blue path end. Removing \(W\) again leaves complementary four-vertex paths, now with three return contacts on \(W\) and the other blue port off \(W\). Choose \(W\) through its own blue port and avoiding the other one. Use affine coordinates with \(W:y=0\). On \(W\), place the new blue mark near its blue port and the two red marks together away from both. Label the four remaining supports by the notation of Theorem~\ref{thm:fixedports}. Choose the three new points' order along \(W\) to match the restriction of \(CDAB\). The projection \(x+\lambda y\) can put the fourth point at the missing extreme of \(CDAB\). The near-parallel argument in Theorem~\ref{thm:fixedports} works whenever the projection has this order. It therefore gives the four remaining lines despite the three collinear ports.
+
+It remains that both colors are paths with disjoint endpoint sets. For red path \(ABCDE\), the possible blue paths up to reversal are \(BDAEC\), \(BECAD\), and \(CAEBD\). For each profile enumerate pairs of orders on the five supports, requiring comparisons to agree on red and reverse on blue. Restrict the first order to the four port labels. This gives respectively 18, 12 and 18 distinct admissible projection orders. Starting at any order of the four labels, repeatedly swap one adjacent pair ordered as in the starting order, or swap both such disjoint pairs simultaneously. Stop at the reverse order. There are 672 sweeps over all starting orders, and every sweep hits an admissible order for each profile. The code enumerates the order pairs and the sweeps and verifies this finite statement in Lean. The rotations of a projection of the four points through a half-turn are among these sweeps. Each pair changes order exactly once, and a simultaneous change can only consist of two disjoint adjacent swaps because no three ports are collinear. Therefore some actual projection has an admissible order. Insert the fifth support's projected ordinate in the required open interval. Choose any finite transverse coordinate for it. The same near-parallel construction now separates all red from all blue crossings and gives the required blocks.
+
+In all three cases the relevant projected inequalities and the newly obtained block orders are strict. The positions on retained supports can be selected away from their old intersections. Generic perturbations inside the open conditions give an extension with the retained marks fixed.
+\end{proof}
+
+\begin{theorem}\label{thm:six}
+Let the carrier be split quartic with block cycles of length at most six, each visiting any given support at most once. It is realizable if and only if it has no component formed by complementary pentagons on \(K_5\). The decision takes polynomial time. Each affirmative instance has a constructive rational layout.
+\end{theorem}
+
+\begin{proof}
+Peel supports of degree at most two and apply the same partition recursion as in Theorem~\ref{thm:short}. Block components remain cycles of length at most six or paths on at most five occurrences. The distinct-component property persists. A failed part \(S\) is connected in both colors and has between four and six supports. If a support outside \(S\) had a marked neighbor in \(S\) in each color of this bundle, it would belong to the same bundle and \(S\) together with that support would be doubly connected. Such a set stays together through every refinement. Hence no outside support receives returns from \(S\) in both colors.
+
+For \(|S|=4\), each color is a path and the paths are complementary. Apply Corollary~\ref{cor:generalFour}, which covers intact hexagons whose part outside the four supports has two different retained supports.
+
+For \(|S|=5\), if both colors are pentagons their union is the indicated original isolated \(K_5\). Otherwise apply Proposition~\ref{prop:fiveports}. The twelve profiles also have the exact axial drawings in Appendix~\ref{sec:templates}.
+
+For \(|S|=6\), both colors must be intact six-cycles on all of \(S\). Every support of \(S\) already has its original four marks within \(S\). This is an isolated component. The complement of a six-cycle consists of two triangles and three matching edges between them. A second six-cycle uses two of these matching edges, and the paths inside the triangles are then forced. For fixed red order \(ABCDEF\), up to reversal of the blue order the three possibilities and their two separating orders are
+\[
+\begin{array}{c|cc}
+ \text{blue order} & \text{first order} & \text{second order}\\ \hline
+ ACEBFD & ACBEFD & ECDAFB\\
+ ACFDBE & BAEFDC & EDBCAF\\
+ ADBFCE & ABDCEF & DEAFBC
+\end{array}
+\]
+The comparisons agree on red and reverse on blue. The construction below for globally separated colors realizes this component independently. The three rows are also obtained by enumerating blue orders starting at \(A\) and keeping the smaller orientation of each edge-disjoint order.
+
+These steps remove a nonempty set or find the forbidden component. If no refinement fails, apply Theorem~\ref{thm:cluster} and lift every deleted set in reverse. Components without mutual marks may be drawn apart. All steps in the decision use only the partition, induced graphs and the bounded-size tests.
+\end{proof}
+
+Both deletions work in arbitrarily long cycles. In particular, if the two blocks of each support occupy different components and every doubly connected subset in a bundle has size at most five, the sole obstruction remains the complementary-pentagon component. The hypothesis persists under restriction, since a doubly connected set of a surviving pair of components was doubly connected in their original pair. It can be tested by refining each bundle and examining every terminal doubly connected part.
+
+\section{Six-support returns and seven-step recognition}
+
+\begin{proposition}\label{prop:sixports}
+Consider six supports of one bundle, each of whose two induced color graphs is a path or a hexagon. Suppose at least one color is a path and every retained support receives at most two returning contacts from the set. The set can be deleted and reinserted into any generic layout of its restriction.
+\end{proposition}
+
+\begin{proof}
+If both colors are paths and share an endpoint \(W\), choose its line through its two prescribed ports as in Proposition~\ref{prop:fiveports}. Removing \(W\) leaves two edge-disjoint paths on five supports. Keep \(W\) and its two port marks in the background. An auxiliary port can be marked by a temporary transverse line incident only to that port. The newly retained line \(W\) receives one mark in each block near its own two ports. Other receiving intervals can be made smaller after fixing the ports on \(W\), leaving a nonempty open choice in each required block. Each other retained support still receives at most two. Apply Proposition~\ref{prop:fiveports}, then discard the temporary marks and lines if present.
+
+If one color is a hexagon and the other a path, there are only two actual or auxiliary ports. For each of the 30 edge-disjoint blue path orders, up to reversal, with red hexagon \(ABCDEF\), the order test finds a pair agreeing on red and reversing on blue. Select a projection placing the two ports in the order required by the first order, and supply the other four ordinates accordingly. The near-parallel construction gives the desired blocks.
+
+Suppose both colors are paths with disjoint sets of ends. There are 23 blue paths up to reversal when red is \(ABCDEF\). For each profile the exact replay enumerates the first order on the six supports. For each candidate, an acyclicity test decides whether a compatible second order exists. It records the first order restricted to the four ports whenever the test succeeds. In all 23 profiles every one of the 384 four-label sweeps of single adjacent swaps meets one of the recorded orders. The replay checks this for each starting order and each succession of adjacent swaps up to the reverse, using the same recurrence as in Proposition~\ref{prop:fiveports} with simultaneous swaps omitted.
+
+For fixed retained lines, the four ports can be chosen so no three are collinear and no disjoint pairs of ports define parallel chords. For the second property, vary a point in each of its available open intervals independently. Parallelism of two chords gives a polynomial equation. If it held for all these choices, varying each point of the first chord after fixing a nonzero second chord would force both of its available supports to be parallel to the second chord. Varying the second pair forces all four directions to be parallel. The generic retained lines are pairwise nonparallel, so all four points would have to be assigned to the same line. This is excluded by the two-return bound. An auxiliary point has both coordinates free and cannot make the equation identically zero. Consequently avoiding all three chord-parallelism equations and the triple collinearities is possible within the open intervals. The actual projection sweep of the chosen points then uses single swaps only. Supply the remaining ordinates and apply the near-parallel construction, followed by generic pivots within the strict inequalities.
+\end{proof}
+
+There is a distinction from the five-support sweep argument. For six supports with red path \(ABCDEF\) and blue path \(BDFACE\), put the four ports at \(p_A=(0,0)\), \(p_B=(0,1)\), \(p_E=(1,1)\), and \(p_F=(1,0)\). None of the 12 recorded projection orders is attainable. For each recorded order the replay checks the resulting three strict homogeneous inequalities in two coordinates and finds them inconsistent. This rules out the near-parallel recipe for these prescribed ports. The deletion proof selects port locations in open windows, which allows it to avoid this tied sweep.
+
+\begin{theorem}\label{thm:seven}
+For a split quartic carrier with block cycles of length at most seven, each visiting any given support at most once, the only obstructions are isolated components given by complementary pentagons on five supports or the two color orders of the odd cycle-square prescription on seven supports. There is a polynomial-time decision algorithm and a constructive rational layout in the affirmative case.
+\end{theorem}
+
+\begin{proof}
+Use the refinement and deletions of Theorem~\ref{thm:six}. Every failed part still has disjoint exterior receivers across colors by the same argument. Each receiver has at most two contacts from that part. If the part has six supports and a path color, use Proposition~\ref{prop:sixports}. If both colors are hexagons, it is an isolated component with the three already verified positive profiles. A seven-support failed part must be exactly two intact heptagons and is also an original isolated component.
+
+For fixed red \(ABCDEFG\) and blue starting at \(A\), test every blue cyclic order up to reversal. There are 23 edge-disjoint blue orders. For 21 of them the order test finds a global separator and hence a rational realization. The two other blue orders are \(ACEGBDF\) and \(ADGCFBE\), the steps two and three modulo seven. The first is the cycle-square prescription. For the second, swap the colors and number the supports in order of the step-three cycle. Distance one in the former red order then has distance two in the new indexing, because \(3^{-1}\equiv-2\pmod 7\). Both fail by the odd cycle-square theorem~\cite{cycleParity}, which applies to the original line orders. The replay enumerates every profile and checks the separating orders of the positive cases by exact literal realizations.
+
+Every step removes supports or identifies a forbidden component. Clustering followed by reverse insertion gives the ordinary non-strict representation in the affirmative case.
+\end{proof}
+
+For arbitrarily long block cycles with no repeated support, if every doubly connected subset in a bundle has size at most six, the same reductions give the sole obstruction of complementary pentagons. The absence of larger doubly connected sets can be checked by refinement as above.
+
+\section{Two components and a global separator}
+
+\begin{proposition}
+Suppose there are exactly two block components, one of each color per support. A layout putting all color \(A\) marks on one side of one affine line and all color \(B\) marks on the other side exists exactly when there is a permutation graph containing the color \(B\) edges and omitting the color \(A\) edges.
+\end{proposition}
+
+\begin{proof}
+Put the separating line at \(x=0\), with the \(A\) marks to its left. Each support crosses the separator and can be written \(y=m_i x+b_i\). A marked crossing has negative \(x\)-coordinate exactly when the two slope and intercept orders agree. It has positive coordinate exactly when the orders disagree. A generic perturbation can give distinct slopes and distinct intercepts. The inverse pairs of the resulting two permutations define a permutation graph containing \(B\) and omitting \(A\). Conversely any two orders with these agreements and reversals are realized by assigning the slopes and intercepts their ranks. Every marked crossing lies strictly on the desired side, so a generic perturbation preserves all requirements.
+\end{proof}
+
+This is a special permutation graph sandwich instance~\cite{sandwich}. The general sandwich hardness theorem places no such degree constraints on the forced and forbidden edge sets. The equivalence here uses a global separator. The original carrier asks only for block separation along each individual support.
+
+\section{Complete classification of two spanning cycles}
+
+Call two orders on a colored graph \emph{compatible} if red comparisons agree and blue comparisons reverse. A \emph{shortcut} at a support in a cycle drops the support and joins its two cycle neighbors. At a support in both cycles we perform both shortcuts together. They are allowed when neither new pair is already an edge of the other color.
+
+\begin{lemma}\label{lem:signedshortcut}
+If the two shortcuts at a support are allowed, any compatible order pair of the shorter carrier extends to a compatible order pair of the original carrier. The extension preserves the orders of all remaining supports.
+\end{lemma}
+
+\begin{proof}
+The red shortcut makes the relative order of the two red neighbors agree and the blue shortcut makes that of the two blue neighbors reverse. Restrict each order to the dropped support's neighbors. We need two prefixes whose symmetric difference is the set of blue neighbors. In the first order follow the lattice path of prefix counts \((r,b)\), where \(r\) counts red neighbors and \(b\) counts blue neighbors. For the second use \((r,2-b)\). The first path runs from \((0,0)\) to \((2,2)\), and the second from \((0,2)\) to \((2,0)\). They must share a lattice point. At each column their attained heights are intervals of integers. If these intervals were disjoint, the first would be below the second at column zero and above at column two. Each path crosses between adjacent columns at a common height of its own two intervals, so the two intervals cannot switch their relative order without meeting. At a common lattice point the red prefixes are the same since their relative orders agree. The blue prefixes are complementary because their orders reverse. Inserting the support after the two indicated prefixes produces the desired comparisons. The argument also applies when either color has only one or no neighbor, with the corresponding rectangle dimensions.
+\end{proof}
+
+\begin{theorem}\label{thm:closedpairs}
+Let the red and blue edges be two edge-disjoint spanning cycles on the same \(n\) supports. The carrier is realizable exactly when neither color is the distance-two cycle of the other for odd \(n\). Every affirmative instance has a compatible order pair, computable by a polynomial-time shortening algorithm.
+\end{theorem}
+
+\begin{proof}
+The negative cases follow from the ordinary cycle-square obstruction~\cite[Theorem 5]{cycleParity}. At \(n=5\) the only possibility is this obstruction. At \(n=6\) the three positive cases and their certificates are given in Theorem~\ref{thm:six}. Assume \(n\ge7\).
+
+First analyze a carrier with no allowed shortcut. Say a vertex is \emph{red-blocked} if its two red neighbors are joined by a blue edge, and define blue-blocked symmetrically. Each vertex is of at least one type. If every vertex is red-blocked, all distance-two red pairs form the blue cycle. This forces \(n\) odd and gives the stated obstruction. The all-blue case is symmetric. In the remaining case there are both types, and neither covers all vertices. Number the vertices cyclically along red, and write \(t_i=1\) for red-blocked and \(t_i=0\) otherwise.
+
+If \(t_{i-1}=t_{i+1}=1\), the two blue neighbors of \(i\) are \(i-2,i+2\). They are not red-adjacent, so \(i\) is red-blocked. Therefore every zero run has length at least two. If \(t_i=0\) and \(t_{i-1}=1\), one blue neighbor of \(i\) is \(i-2\). Since \(i\) is blue-blocked, the other is red-adjacent to \(i-2\). It cannot be \(i-1\), which already has a red edge to \(i\). It must be \(i-3\). Symmetrically a zero followed by a one has blue neighbors \(i+2,i+3\).
+
+A run of at least four ones ending just before a zero at \(i\) would give \(i-3\) three blue neighbors, namely \(i-5,i-1,i\). A run of three ones bracketed by zeros, on indices \(0,1,2,3,4\) after translating the indices, would give the blue cycle \(0,2,4,1,3\). This would be a proper cycle inside the blue Hamilton cycle. Thus a one run has length at most two. Symmetrically, runs of blue-blocked vertices along blue have length at most two. If there were an isolated one at index \(1\), then \(-1,0,2,3\) would all be zeros. The forced blue edges form the path \(-1,2,0,3\), so those four blue-blocked vertices are consecutive on blue. This contradicts the two-run bound. Every one run has length exactly two.
+
+For a run \(0,1,1,0\) on successive indices \(0,1,2,3\), blue now contains the path \(2,0,3,1\). Its middle vertices are blue-blocked. Neither end can also be blue-blocked, since that would give a blue run of at least three. Thus the blocking types are disjoint. If a zero run on red had an interior vertex, that vertex would have one blue-blocked blue neighbor and one red-blocked blue neighbor, since the entire length-two run argument also applies with colors exchanged. The first of these must itself be interior to a zero run: every zero at a boundary of a red one run already has both blue edges on one of the four-vertex paths above. But an interior zero cannot be red-adjacent to a red-blocked vertex. This contradicts the requirement that the two blue neighbors of a blue-blocked vertex be red-adjacent. All zero runs thus have length two as well.
+
+In this mixed case the red cycle is made of successive groups \(u_i,a_i,b_i,j_i\), with \(a_i,b_i\) red-blocked. Blue has paths \(b_i,u_i,j_i,a_i\), plus a matching among their endpoints that joins different groups. This has an explicit compatible order pair. Use comparison coordinates \((X,Y)\), set \(t_i=-8(i-1)\), and let \(e_1=1\) and \(e_i=-1\) in all other groups. There are at least two groups. For \(a_i,b_i\) use coordinates \((t_i-2e_i,-t_i-2e_i)\) and \((t_i+2e_i,-t_i+2e_i)\). The red comparisons within groups agree, and the blue matching between groups reverses. Give \(u_i,j_i\) the \(X\)-coordinates \(t_i-e_i,t_i+e_i\). Give \(u_i\) a \(Y\)-coordinate above all the endpoint coordinates if \(e_i=1\), below otherwise. Give \(j_i\) a coordinate in the opposite band. These choices give the required red and blue comparisons in each group, including reversal on \(u_i j_i\). The remaining red edges are \(j_i u_{i+1}\), with indices cyclic. For equal signs the \(X\)-order agrees with their different bands, since successive negative groups have decreasing \(t_i\) and there is only one positive group. For unequal signs both points are in the same band. Choose their order within that band to agree with their \(X\)-order. These same-band comparisons are disjoint pairs, so the choices never conflict.
+
+It remains to consider an allowed shortcut. If shortening at a chosen support produces a pair other than an odd cycle square, use induction and Lemma~\ref{lem:signedshortcut}. Otherwise the shorter size \(m\) is odd with \(m\ge7\). Possibly swapping colors, index the shorter red cycle by step one modulo \(m\), and blue by step two. The removed support \(v\) was inserted into one red edge and one blue edge. Take the red edge as \(01\), and call the blue edge \(\{c-1,c+1\}\). Their endpoints are disjoint, so \(c\notin\{-1,0,1,2\}\). At \(c\) the red shortcut joins \(c-1,c+1\), the subdivided blue edge, which is absent. Its blue shortcut joins \(c-2,c+2\), which are not red neighbors. Thus \(c\) also permits shortening. After shortening at \(c\), the red neighbors \(0,1\) of \(v\) are not a blue edge. There is also an old vertex outside \(\{c,c-1,c+1,c-2,c+2\}\). Its blue neighbors still differ by \(\pm4\) modulo \(m\), and neither a red step-one edge nor the new red step-two shortcut joins them. So neither blocking type covers the shortened carrier. In particular it is not an odd square in either color order. Apply induction to this second shortening.
+
+The algorithm tests the shortcut pairs against the other cycle, checks whether removing a vertex gives a shorter odd square, and lifts the returned order pair. If all shortcuts are blocked, it reads off the groups and their comparison coordinates. Each step uses polynomial work and lowers the number of supports by one or gives an explicit answer. Compatible orders yield the claimed globally separated realization.
+\end{proof}
+
+For an arbitrary carrier with distinct block components at each support, a doubly connected part that consists of two spanning cycles therefore has a complete solution at every size. It has no outgoing contacts and is an isolated component. The other kind of part can have outgoing contacts and still requires a return construction.
+
+\begin{theorem}\label{thm:cyclepath}
+An edge-disjoint spanning cycle and spanning path on the same supports always admit a compatible order pair. In a bundle this part can be deleted and reinserted at any two distinct prescribed positions for the path's ports, with genericity relative to the retained carrier obtained by choosing the ports in the receiving windows.
+\end{theorem}
+
+\begin{proof}
+Call the cycle red and the path blue. The bases on five and six supports use exhaustive finite order tests. For five supports the five paths are listed in Appendix~\ref{sec:templates}, which also gives their separating orders. For six supports the 30 positive profiles were checked in Proposition~\ref{prop:sixports}. For the induction let the blue endpoints be \(v,w\). If a red shortcut at one endpoint has no existing blue edge on its neighbor pair, shorten at that endpoint. The blue path only loses an end, so the result is again a cycle and a path. Induction and the rectangular prefix argument of Lemma~\ref{lem:signedshortcut} lift the orders. The blue neighborhood of this endpoint has only one element.
+
+If both endpoints are red-blocked and are red-adjacent, the red order locally is \(q,v,w,r\). Red-blocking forces the last blue edge at \(w\) to go to \(q\), and the first blue edge at \(v\) to go to \(r\). Delete \(v,w\), shorten red by adding \(qr\), and leave the shorter blue path from \(r\) to \(q\). The new red edge is absent from this path because it would join its two endpoints and the path has at least five vertices. By induction use compatible comparison coordinates with \(q=(0,0)\) and \(r=(1,1)\), reversing both coordinate orders if needed. Put \(w\) and \(v\) in increasing \(X\)-order between zero and one, with \(Y_w<0<1<Y_v\). The three red comparisons along \(q,v,w,r\) agree, and the blue comparisons on \(q w\) and \(v r\) reverse.
+
+Otherwise the blue closing edge is not red. If adding it gives a positive pair of cycles, apply Theorem~\ref{thm:closedpairs} and drop the added comparison. The remaining case is a closed odd square with both path ends red-blocked. Then the closed blue cycle is distance two along red. The other color order would make the red shortcuts at the two blue endpoints have step \(\pm4\) along the closed blue cycle, so neither could be blocked. Number red cyclically from zero so the absent blue edge is \(\{-1,1\}\). Write \(n=2m+1\ge7\). Construct the second order with zero at ordinate zero. Put the even indices other than zero at distinct negative ordinates below \(-1\), except put index \(2\) at \(1\). Put the odd indices at distinct positive ordinates above \(1\), except put \(2m-1\) at \(-1\). Every red comparison away from zero still puts its even neighbor below its odd neighbor. In particular the two exceptional indices are nonadjacent. For the first order put the nonzero evens below zero and the odds above, reversing the second order within each of these two groups. The red comparisons then agree, including the two incident to zero. The blue distance-two comparisons within either group reverse, and the remaining blue edges \(02\) and \(0(2m-1)\) reverse by the two exceptions. This constructs the required orders.
+
+There are only the two path ports. Choose a linear projection that gives their relative order in the first order, which is possible for any two distinct points. Choose the unassigned projected ordinates to fill the intervals specified by that order, and apply the near-parallel construction of Theorem~\ref{thm:fixedports}. When used for reinsertion, choose the points in their receiving windows and perturb generically through the selected ports. This leaves the retained lines and marks fixed.
+\end{proof}
+
+\begin{theorem}\label{thm:paths}
+Two edge-disjoint spanning paths admit a compatible order pair at every size. If at most three actual boundary ports lie on distinct supports, their prescribed positions can be accommodated whenever these points are affinely independent. Consequently such parts can be deleted and reinserted into a generic retained layout when the receiving windows allow that choice of ports.
+\end{theorem}
+
+\begin{proof}
+At four supports the blue path is the complement of the red path, with compatible orders as in Theorem~\ref{thm:fixedports}. At five supports the seven compatible order pairs are given in Appendix~\ref{sec:templates}. Suppose there are at least six supports. If the two paths have a common end, delete it and use induction. Its two neighbors are of different colors, so the prefix insertion of Lemma~\ref{lem:signedshortcut} applies without adding an edge. If either path can be closed by an edge that is absent from the other, use Theorem~\ref{thm:cyclepath}. If it is blue that is closed, exchange colors for that theorem and reverse the second order afterwards.
+
+Otherwise both closing edges are already edges of the other color, and the path ends are disjoint. At a red end, if the blue shortcut is free, delete the end, shorten the blue path, and apply induction and the prefix insertion with one red and two blue neighbors. In the remaining case both red ends \(v,w\) are blocked. The blue path contains \(q,v,w,r\) consecutively because \(vw\) is its edge. The two blue shortcuts must be red edges, namely \(qw\) and \(vr\). As \(v,w\) are red ends, \(r,q\) are exactly the new red ends after deleting \(v,w\). Blue is shortened by \(qr\), which is absent from the shortened red path on at least four supports. Use induction. With colors exchanged, the restoration is the same two-end insertion used in Theorem~\ref{thm:cyclepath}. This yields compatible orders for the original two paths.
+
+To insert at up to three prescribed points on distinct supports, choose an affine projection taking those points to distinct values in the order specified by the first order. This is possible by affine independence. Assign all other projected ordinates to the appropriate open intervals. The near-parallel construction then puts every port on its support with the correct internal block. Choose the ports away from unintended retained crossings and keep the chosen positions fixed during generic pivots.
+\end{proof}
+
+If a two-path part has a common endpoint with two real ports, choose its support through those two marks and retain that line, as in the proof of Proposition~\ref{prop:fiveports}. The shorter pair of paths sends two new contacts to this retained support, in different blocks. The number of outside contacts stays the same. Each retained support still receives at most two. Repeat while there are two real ports on the same support, or stop upon reaching six supports and use Proposition~\ref{prop:sixports}, which permits receivers with two different colors. This reduces fixed-layout insertion for large two-path parts to four ports on distinct supports. The sweep argument below accommodates these ports in their open receiving windows. Repeated block occurrences on one support lie outside the clustering premise.
+
+\begin{corollary}\label{cor:ten}
+Consider a split quartic carrier with block cycles of length at most ten, each visiting any given support at most once. The only obstructions are components given by odd cycle squares on five, seven or nine supports, in either color order. Recognition is polynomial-time and every affirmative instance has a constructive rational realization.
+\end{corollary}
+
+\begin{proof}
+If a failed refinement part has both colors closed, use Theorem~\ref{thm:closedpairs}. If it has just one color closed, use Theorem~\ref{thm:cyclepath}. If both colors are paths, each bounded block component contains at most ten occurrences. An open part with an outgoing marked contact therefore contains at most nine supports. Use Theorem~\ref{thm:paths} for at most three real ports, after the common-end reduction if needed. It remains that four real ports lie on distinct supports on between seven and nine supports, since smaller parts have already been covered.
+
+For each of these sizes, run the disjoint-end test from Proposition~\ref{prop:sixports}. Fix the red path order, and enumerate all blue orders with disjoint edges, up to reversal. For each first order, form the directed inequalities of the second order and use a topological sort to test their consistency. Keep the first order's projection onto the four ports whenever the test succeeds. All 192 distinct sets of orders arising in a simple four-label sweep contain a kept order for every profile with four distinct ends. The test examined 177 such profiles at size seven, 1,553 at size eight and 14,963 at size nine. It can stop a profile as soon as all sweep sets are hit. Its only numerical data are the finite permutations and the directed comparison tests. Each retained support receives at most two contacts from the failed part, and the common-end removal preserves that bound. Choose the real port points in general position with nonparallel disjoint chords as in Proposition~\ref{prop:sixports}. A projection realizing a kept order then yields a lift into any generic retained layout.
+
+The bounded test is independent of total carrier size. As in the shorter classification, remove a nonempty set at each step or return the identified odd-square obstruction. The remaining partitions and the decision run in polynomial time.
+\end{proof}
+
+The shortcut of Lemma~\ref{lem:signedshortcut} can be used at an interior vertex of both paths without disturbing any of the four port comparisons. Therefore the bounded four-port test also applies to arbitrarily large pairs which shorten to a tested profile while keeping the four ends. Such a shortening need not start. Take any mixed terminal pair of spanning cycles in Theorem~\ref{thm:closedpairs} and remove one support from both cycles without adding edges. This gives two spanning paths with four distinct ends. Every support other than those ends has exactly the same neighbors and blocking edges as before. Thus no interior shortcut is allowed. This gives arbitrarily large terminal path pairs, with the 27-support case in the replay. Their free realizability already follows from Theorem~\ref{thm:paths}. Their fixed-layout port orders give a separate test for further extensions.
+
+\section{Shortening with four protected ends}
+
+\begin{lemma}\label{lem:largershortcuts}
+The following changes preserve the ability to lift compatible orders while leaving both orders of all retained supports fixed. Each row displays the affected monochromatic paths. Different paths of one color are separated by a comma.
+\[
+\begin{array}{llll}
+\text{red before}&\text{blue before}&\text{red after}&\text{blue after}\\ \hline
+bcde&ace,\ bdf&be&ae,\ bf\\
+bcde&ecadb&be&eab\\
+puabjq&rbujas&pq&rs\\
+puabjq&pbujas&pq&ps\\
+puabjq&rbujap&pq&rp\\
+axbyzc&bzxyd&abc&bd
+\end{array}
+\]
+In the first two rows remove \(c,d\). In the next three remove \(u,a,b,j\). In the last remove \(x,y,z\). Different letters in one row label distinct vertices. Removed vertices have no other colored edges. The new edges are distinct and each must be absent from the opposite color. The colors can also be interchanged. For the four-vertex change, reversing both walks exchanges both pairs of ends, so the two rows with an identification also cover an identification at the other red end.
+\end{lemma}
+
+\begin{proof}
+Restrict both orders of the shortened graph to the retained vertices in the row. The first five rows have respectively 56, 4, 144, 8, and 8 permitted pairs of restrictions. Each has a local extension with the signed comparisons of the original paths. For each first order before deletion, orient red comparisons in its direction and blue comparisons in the reverse direction. Add the chain of the retained vertices in their prescribed second order. A topological sort of this graph gives an extension of that second order exactly when the comparison constraints are consistent. The replay gives a full witness for every permitted pair. Lean checks the restrictions and both signed comparisons of each witness, and checks coverage of all permitted pairs. Insert the local witnesses in the appropriate gaps of the existing orders. The relative orders of all retained vertices are fixed, and all restored edges are among the displayed edges. A color exchange corresponds to reversing the second order.
+
+For the last row, reverse both orders if needed so \(a<b\) in each, and exchange the orders if needed so \(d<b\) in the first and \(b<d\) in the second. These normalizations follow from red \(ab\) and blue \(bd\). In the first order insert \(y,z,x\) immediately before \(b\). In the second insert \(x,y\) immediately before \(b\), and \(z\) immediately after \(b\). The red comparisons \(ax,xb,by,yz\) agree. The comparison \(zc\) agrees since in both orders its sign is determined by where \(c\) lies relative to \(b\). The blue comparisons \(bz,zx,xy,yd\) all reverse, since \(d\) lies before the new vertices in the first order and after \(y\) in the second. Undo the normalizations. Lean independently checks the explicit insertion on all 64 permitted anchor states, and the exact replay also checks them by topological sorting.
+\end{proof}
+
+\begin{lemma}\label{lem:terminal-bound}
+Let two edge-disjoint spanning cycles have a distinguished vertex \(z\). Protect \(z\) and its four neighbors. If the cycles admit no shortening away from those five vertices by Lemmas~\ref{lem:signedshortcut} and~\ref{lem:largershortcuts}, their common size is at most 45. A shortening must leave at least seven vertices.
+\end{lemma}
+
+\begin{proof}
+Suppose \(n\ge14\). Use the two blocking flags from Theorem~\ref{thm:closedpairs}. A vertex with neither flag is a defect. The defect set \(D\) is contained in the protected set, since the single-vertex change is available at every unprotected defect. Write \(p=5\), \(d=|D|\), and let \(k\) count edges with two defect ends across the two cycles. If every vertex has the red flag, the blue cycle is the distance-two cycle along red. At \(n>2p\) there are consecutive unprotected red vertices, and the first row of Lemma~\ref{lem:largershortcuts} applies. The blue case is identical. We may therefore assume that each nonempty run of flags has a boundary.
+
+\emph{Charging exceptional flags.} A good red run has length two along red, with blue-flagged vertices at both boundaries. Write \(E_R\) for the red flags outside good runs. Define good blue runs and \(E_B\) by exchanging colors. Use cyclic red indices. An unflagged vertex between two red flags is a defect, since its blue neighbors differ by four red steps and thus cannot be red-adjacent. A non-red-flagg-ed, blue-flagged vertex \(i\) immediately after a red flag has blue neighbors \(i-2,i-3\): one neighbor is forced by the red flag, and the other is one red step away from it and cannot be \(i-1\). The reverse statement holds before a red flag. A run of length at least four has defects at both boundaries. An ordinary boundary would force three blue edges at one vertex by the boundary rule. A run of length three has at least one defect boundary: two ordinary boundaries close a proper blue five-cycle. A bad run of length two has a defect boundary by definition.
+
+If a run of length \(L\ge4\) occupies red positions \(0,\ldots,L-1\), it has no consecutive unprotected pair among positions \(2,\ldots,L-2\). For such a pair \(c,d'\), write the surrounding red path as \(a,b,c,d',e,f\). The red flags at \(a,b,c,d',e\) give the two blue paths \(a,c,e\) and \(b,d',f\) and force the other blue neighbor of \(b\) to be the red predecessor of \(a\). The first row of Lemma~\ref{lem:largershortcuts} applies: \(be\) is absent from blue and the new blue shortcuts have red distance four. With \(t\) protected positions there, \(L-3\le2t+1\), hence \(L\le2t+4\). For each color, the sum of these \(t\)'s is at most \(p-d\).
+
+An isolated red flag at \(0\) has a defect within red distance two. Otherwise the vertices at \(\pm1\) are blue-flagged, and those at \(\pm2\) are also blue-flagged: a red flag at either would make the intermediate vertex a defect. The boundary rule gives the blue path \(-2,1,-1,2\). Since \(-2\) is blue-flagged, its exterior blue neighbor is red-adjacent to \(1\), so it is \(0\) or \(2\). Choosing \(2\) closes a proper four-cycle, and symmetry forces both exterior neighbors to be \(0\), closing a proper five-cycle. Both cases contradict the spanning blue cycle.
+
+A directional slot at a defect means one of the two directions along one color cycle. Charge each non-good run of length two or three to one of its adjacent defect slots, with weight its length. Charge a long run two at each adjacent slot, and count the additional \(2t\) separately. Charge each isolated flag one at a nearest defect in its color. A slot can receive at most three. If its adjacent vertex is in a non-isolated run then the second vertex is in that run, so the slot cannot receive an isolated flag. If its adjacent vertex is isolated then its second vertex cannot be another isolated flag. If its adjacent vertex is unflagged then the slot can receive at most the flag at distance two. Slots along defect-defect edges are unused: a flag at distance two has the adjacent defect as a nearer choice. These edges remove \(2k\) slots across the two colors.
+
+\emph{Charging good blocks.} A good red block consists of its two red-flagged centers \(a,b\) and the two blue-flagged brackets \(u,j\), in red order \(u,a,b,j\). The blue order on the block is \(b,u,j,a\), and the six edges form a \(K_4\). Blocks of one color are disjoint: a shared bracket would be a defect by the two-neighbor rule. A good block of the other color either coincides with this block or is disjoint. If neither \(a\) nor \(b\) is blue-flagged, then \(u,j\) form a good blue run with brackets \(b,a\). Otherwise \(u,j\) belong to a blue run of length at least three. They cannot belong to a good blue block. Each blue-flagged center also belongs to that same long run. A non-blue-flagged center already borders the long run. It cannot bracket a different good blue run, as it would then have two blue-flagged blue neighbors and would be a defect. Thus the distinct blocks from both colors form a disjoint family.
+
+Write \(P,Q\) for the exterior red neighbors and \(R,S\) for the exterior blue neighbors of \(b,a\), respectively. If \(\{P,Q\}\) and \(\{R,S\}\) are disjoint, the triple change can retain any one member. To retain \(a\), use the red walk \(P,u,a,b,j,Q\) and blue walk \(a,j,u,b,R\). The new red edges \(Pa,aQ\) are absent from blue, whose old neighbors of \(a\) are \(j,S\). The new blue edge \(aR\) is absent from red, whose old neighbors of \(a\) were removed. To retain \(u\), exchange colors and use the blue walk \(R,b,u,j,a,S\) and red walk \(u,a,b,j,Q\). The new blue edges \(Ru,uS\) are absent from red, whose old neighbors of \(u\) are \(P,a\). The new red edge \(uQ\) is absent from blue, whose old neighbors of \(u\) were removed. The opposite-color new edges cannot coincide because the exterior sets are disjoint. Reversing the red order gives the two other retentions. The two exterior blue vertices are distinct since otherwise the blue walk closes a proper five-cycle.
+
+If an exterior red vertex equals an exterior blue vertex then the common vertex is a defect. To see this for \(P\), its red neighbors are \(u\) and a second vertex outside the block, whereas the blue neighbors of \(u\) are internal. Hence \(P\) has no red flag. Its blue neighbor in the block is a center. If \(P\) has a blue flag, its other blue neighbor is red-adjacent to the center and so is also in the block. Neither bracket has a blue edge to spare, so that neighbor is the other center. This would close a proper blue five-cycle. The same reasoning applies to \(Q\) and with colors exchanged.
+
+Let \(g_2\) count good blocks with at least two protected vertices and \(g_1\) the remaining good blocks. Then \(2g_2\le p-d\). Assign to each of the latter blocks one common exterior defect; a collision is required since otherwise the triple change retains the protected vertex if present. Such a block cannot contain \(z\): if it contains \(z\), its other three vertices are all neighbors of \(z\) in the \(K_4\) and all are protected. The defect \(z\) itself cannot be assigned, since its red and blue contacts into one block would be two distinct protected vertices. Each other defect has an edge to \(z\) in one color. That leaves at most one pair of differently colored edges into these disjoint blocks. Thus the assignments are injective and \(g_1\le d-\delta\), where \(\delta=1\) if \(z\in D\) and \(0\) otherwise.
+
+Each assignment also removes another directional slot from the count of exceptional flags. In the primary color of the block the assigned defect first meets an unflagged bracket, and its vertex at distance two is a center of a good run. This slot can receive none of the charges. It is neither a defect-defect slot nor a slot directed from a defect to \(z\). Altogether, using the charge bound and the fact that every vertex outside the blocks is in \(D\cup E_R\cup E_B\), we obtain
+\[
+ n\le 4g_2+g_1+4p+9d-6k-S.
+\]
+Here \(S\) is any further reduction in the charge bound for slots directed from a defect to a nondefect root.
+
+\emph{The five protected vertices.} If \(z\) is a defect, then \(k\ge d-1\), giving
+\(n\le4\lfloor(5-d)/2\rfloor+25+4d\le45\).
+If \(z\) is not a defect and \(d\le2\), the bound without any further savings is at most 44. If \(d=3\), the root has only one nondefect neighbor and cannot belong to a good \(K_4\). There is only one other nondefect protected vertex, so \(g_2=0\). In one color both root neighbors are defects. The two slots directed from those vertices to the root can charge at most one in total, namely the root if it is flagged in that color and hence is an isolated flag. With no flag in that color they charge zero, giving \(S=6\) and \(n\le44\). With the flag, \(S=5\) and the opposite edge between those two neighbors gives \(k\ge1\), so \(n\le39\). Finally if \(d=4\), all four root neighbors are defects. If the root has \(f\in\{1,2\}\) flags, the four slots directed to it charge at most \(f\), and the flags supply \(f\) different defect-defect edges. Now \(g_2=0\), \(S\ge12-f\), and \(k\ge f\), so \(n\le48-5f\le43\). This proves the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:terminal-certificates}
+No protected cycle pair of augmented size 14 through 45 is terminal under these changes.
+\end{lemma}
+
+\begin{proof}
+Fix the red cycle as \(0,1,\ldots,n-1\) with arithmetic modulo \(n\), and put the root at \(0\). The Boolean variable \(B(a,b)\) says that \(ab\) is blue and is taken to be false on red edges and loops. Constrain each vertex to blue degree two. The root, its two red neighbors and the blue neighbors of the root are protected. At every unprotected vertex at least one blocking flag is necessary. For a red flag, use \(B(i-1,i+1)\). For a blue flag, take the disjunction that two consecutive vertices in red are both blue neighbors of \(i\).
+
+All remaining clauses forbid terminality checks from witnessing a local change, as follows. An assignment from actual terminal spanning cycles satisfies every clause. The upper bound only needs this implication, so the generator need not require that the blue assignment is connected.
+
+\begin{itemize}
+\item For a two-vertex change along the red walk \(p,u,a,b,j,q\), the required blue edges are \(aj,bu\). If \(a,b\) are unprotected, a conflict must occur. The new red edge \(uj\) can already be blue. The blue continuation out of \(a\) can be \(q\), or that out of \(b\) can be \(p\). These are the only possibilities for the new blue edges to be old red edges. The continuations may coincide and are covered by the shared-anchor row. For the color-exchanged change, enumerate the two consecutive blue positions \(c,d\) and red neighbors \(e\) of \(c\) and \(b\) of \(d\). The red exits out of \(c,d\) are known from the numbered red cycle. With four distinct walk vertices and absent red edge \(be\), the conflict must be on one of the two new red edges. A repeated outer walk vertex would close a proper triangle and does not occur in a spanning cycle of this size.
+\item For a four-vertex change the known red walk is \(p,u,a,b,j,q\) and the known blue subwalk is \(b,u,j,a\). The blue exits \(r,s\) from \(b,a\) are outside the four-vertex block and distinct. With the block unprotected, a conflict occurs if \(pq\) is blue, if the exit pair \(r,s\) is red, or if its unordered endpoints equal \(\{p,q\}\). Use the disjunction of these possibilities. The color-exchanged clause starts with the red walk \(r,b,u,j,a,s\) and enumerates the opposite exits \(p,q\). Equality of the two exits in either color would close a proper five-cycle. One coincident anchor is allowed by the four-vertex rows with an identification.
+\item For a triple in the red walk \(a,x,b,y,z,c\), check the blue subwalk \(b,z,x,y\). The next blue vertex \(d\) must equal \(a\) or \(c\) to prevent distinctness of the seven labels. Otherwise a conflict requires one of \(ab,bc\) to be blue, since \(bd\) cannot be red. For the color-exchanged change the red walk \(l,b,z,x,y,d\) is fixed. Check the blue subwalk \(x,b,y,z\); its exits \(a,c\) are unknown. Apart from the possible conflicts with \(d\), their only possible equality with each other closes a proper blue five-cycle. The new red edge \(bd\) can already be blue, and a new blue edge from \(b\) to an exit can already be red only if that exit is \(l\). This gives the clauses for the other orientation of the triple.
+\end{itemize}
+
+The generator writes these formulas with definitional conjunction variables. Its degree-two counter tracks ``at least one'' and ``at least two'' and forbids selecting a third blue edge. The 32 archived LRAT derivations each produce the empty clause. The replay independently regenerates the DIMACS inputs and verifies every LRAT derivation using Lean's checker. No connectivity clauses or other input-dependent cuts are added. The numerical certificates check the Boolean refutations. The necessity of the clauses is the graph argument above.
+\end{proof}
+
+\begin{theorem}\label{thm:protected-reduction}
+Two edge-disjoint spanning paths with four distinct ends can be shortened in polynomial time to at most twelve supports, with the same four ends. Every compatible order pair for the shortened paths lifts without changing the orders on retained supports.
+\end{theorem}
+
+\begin{proof}
+Close both paths with a common new vertex \(z\). Protect \(z\) and its four neighbors, and keep applying the local changes until none remains. Lemma~\ref{lem:terminal-bound} leaves at most 45 supports with \(z\) still present. Lemma~\ref{lem:terminal-certificates} rules out every remaining size from 14 through 45. The vertex \(z\) is not an anchor of any change since each anchor is adjacent to a removed vertex. Discarding \(z\) therefore keeps the local lifting proofs valid and leaves at most twelve supports. Each change can be found by scanning the two cycles and lowers the number of vertices.
+\end{proof}
+
+\begin{corollary}\label{cor:blocked-root}
+If the common-vertex completion of a two-path part has no vertex with both shortcuts allowed, the four-port return is guaranteed for arbitrary length. Here the four selected ports are in general position with nonparallel disjoint chords, as in Proposition~\ref{prop:sixports}.
+\end{corollary}
+
+\begin{proof}
+If the completion has at most eight supports, use the earlier four- through seven-support return proofs after discarding \(z\). In particular the five-support completion uses the projective four-port construction of Theorem~\ref{thm:fixedports}. For a larger input, Theorem~\ref{thm:closedpairs} identifies the fully blocked completion as an odd cycle square or an alternating arrangement of its four-vertex blocks. In an odd square the five protected vertices occupy consecutive positions along the step-one cycle. Remove two consecutive unprotected vertices by the first row of Lemma~\ref{lem:largershortcuts}. The step-two cycle of the shorter step-one cycle is exactly its shorter blue cycle. The two new step-two edges across the gap are the two edges in the template. Repeat to seven vertices. In an alternating arrangement the protected set touches at most two blocks. The root's neighbors outside its block consist of at most one of a blue matching partner or a bracketing vertex in an adjacent red block. As long as there are at least three blocks, remove an unprotected block by the distinct-anchor four-vertex row of Lemma~\ref{lem:largershortcuts}. The matching on the remaining blocks is shortened and the block description persists. This reduces the completion to eight vertices. Discard \(z\). The resulting six- and seven-support pairs satisfy the known sweep criterion. Lift their compatible orders and apply the near-parallel construction at the chosen four ports.
+\end{proof}
+
+\begin{corollary}\label{cor:thirteen}
+Consider a pure split quartic carrier with block cycles of length at most thirteen, each visiting any given support at most once. Its only obstructions are isolated odd cycle squares on five, seven, nine, eleven or thirteen supports, in either color order. Recognition is polynomial-time and affirmative instances have constructive rational realizations.
+\end{corollary}
+
+\begin{proof}
+In the proof of Corollary~\ref{cor:ten}, the only step that uses the ten-step bound is the fixed-layout return of two spanning paths with four distinct real ends. An actual outside mark of either path uses a further occurrence of that block component. A thirteen-step bound therefore leaves at most twelve supports in the two-path part. The earlier sweep tests cover sizes six through nine, and the smaller cases have their own return proofs.
+
+For ten through twelve supports, add \(z\), number the red cycle consecutively starting at \(z\), and enumerate blue spanning cycles starting at \(z\) up to reversal. Discard any with a red edge. Apply induction and lift the compatible orders whenever a protected change removing one, two or four vertices is possible. Keep the other profiles for the finite certificate. The numbers of all profiles at the three sizes are 157,931, 1,814,453 and 22,566,237. The respective residual counts are 85, 132 and 148. For each retained profile the certificate contains explicit compatible order pairs after omitting \(z\), and their first orders hit all 192 simple sweep sets. The C++ verifier enumerates the same profiles and checks every retained order pair directly against the original open paths and their four ends. An optional SAT generator supplies witnesses. Its output is checked by the integer verifier. Geometric lifting and all other cases use the same argument as in Corollary~\ref{cor:ten}.
+\end{proof}
+
+\section{Unbounded recognition with distinct block components}
+
+\begin{theorem}\label{thm:unbounded-distinct}
+Consider a simple marked carrier with two prescribed blocks of at most two contacts at every support. Blocks of size zero give isolated occurrences. Suppose the two occurrences of each support lie in distinct components of the block graph. Then the carrier is realizable if and only if it has no isolated odd cycle-square component, in either color order. It admits polynomial-time recognition and a constructive rational realization in the affirmative case. There is no bound on the lengths of the block paths or cycles.
+\end{theorem}
+
+\begin{proof}
+Peel supports of degree at most two and restrict the two blocks at every remaining support. Restriction cannot merge block components or place the two surviving occurrences of a support in the same component. In a surviving bundle, choose any nonsingleton part at which the refinement of Theorem~\ref{thm:cluster} fails. The two induced color graphs on this part \(S\) are connected. Each is thus a spanning path or a spanning cycle, and \(|S|\ge4\) since the colors have disjoint edges. As in Theorem~\ref{thm:six}, no retained support receives returns from \(S\) in both colors. A retained support with both such returns would be in the same bundle, and adjoining it to \(S\) would give a larger doubly connected set that the refinement could never separate from \(S\). Each retained support therefore receives at most two marks, both in one block.
+
+If both colors are cycles, \(S\) already has four marks per support and can have no contact outside \(S\) in the original carrier. Solve the independent component by Theorem~\ref{thm:closedpairs}. If just one color is a cycle, use Theorem~\ref{thm:cyclepath} with its two ports and delete \(S\). If both are paths, provide four actual or auxiliary ports. A shared endpoint can be placed through its two ports and retained as a receiver for two marks in different blocks. For actual ports the two receivers of this endpoint are distinct by simplicity of the carrier. Unused ports can be chosen freely, with a temporary transverse receiver for each missing contact if needed. Generic choices in the receiving intervals give a new line distinct from the retained supports. The new returning marks on that line can be chosen in small disjoint windows near its two original ports. The smaller two-path part still has four ports and at most two marks at each receiver, counting any auxiliary receivers. Repeat for shared endpoints down to size six. The four- through six-support constructions already cover all smaller parts.
+
+With four distinct ends, choose the port locations in their receiving intervals or freely for auxiliary ports. They can have no three collinear and no parallel disjoint chords, as in Proposition~\ref{prop:sixports}. Their projections give a simple sweep. Use Theorem~\ref{thm:protected-reduction} to shorten to at most twelve supports. The checked sweeps and constructions for four through twelve supports give a compatible order hitting the selected sweep for sizes at least five, and the four-support projective construction covers its needed ports directly. In a shortening of a larger part the minimum retained size is six, so only the simple sweep checks are needed to lift those orders. The rules keep the relative order of the four chosen port labels. The resulting compatible orders give a near-parallel realization at the same port locations. Generic pivots preserve all strict block inequalities and all actual boundary marks.
+
+Each deletion can thus be reversed in a generic realization with the retained lines and marks fixed. Apply the clustering construction when no refinement fails and reverse all deletions. All operations deciding whether to delete or reject are graph operations or bounded tables, including the constant bound of twelve in the four-port step. The only rejection occurs at the identified odd cycle-square component. Each positive construction can choose its open coordinates rationally. The carrier reduction then gives literal distinct points and closed segments with the required incidences.
+\end{proof}
+
+\section{A receiver with four collinear ports}
+
+\begin{theorem}\label{thm:crossed-receiver}
+Let two edge-disjoint spanning paths on a set of supports have four distinct ends. Add one support \(Z\) joined to those four ends, in the one-contact block of its own path color at each end. At another support the two blocks are the red and blue contacts. At \(Z\) pair each red end with a blue end, forming two prescribed blocks. Either pairing is realizable. The line of \(Z\) and disjoint open receiving intervals for its two blocks may be prescribed. The carrier has a single block cycle that visits every support twice.
+\end{theorem}
+
+\begin{proof}
+First consider the compatible comparison orders. For either of the two mixed-color pairings, there is a compatible first order in which the four ends project as two disjoint ordered pairs, with the order of the two pairs and the order within each pair allowed to vary. For sizes four through nine the integer replay enumerates every edge-disjoint blue path up to reversal, fixes the red path order, and checks the two target pairings. For each first order it tests existence of a second order by acyclicity of the directed comparisons. The counts with four different ends are 1, 3, 23, 177, 1,553 and 14,963. For sizes ten through twelve use the protected shortening by one-, two- or four-vertex changes or read the 365 residual profiles. The order witnesses for sweeps suffice in all but six of these profiles. For those six the additional table gives explicit compatible order pairs. The same integer checker tests membership of each pair in the appropriate projected order and the signed comparisons on both paths. Larger sizes reduce to the checked range by Theorem~\ref{thm:protected-reduction}, whose lifting preserves the end order. Reversing both orders can put either block first.
+
+Set \(Z:x=0\). Choose distinct ordinates for the four ends in the two given open intervals, in the first order just obtained. Supply the other ordinates in the gaps so that the full first order is realized by intercept values on \(Z\). Put one line of each remaining support through its intercept and assign slopes increasing in the second order. An internal red crossing then lies strictly to the left of \(Z\), and an internal blue crossing strictly to its right, by the signed comparisons. The four contacts with \(Z\) are at the designated ordinates. Each other support has separated color blocks, including its possible endpoint contact at \(x=0\). At \(Z\) the chosen intervals separate the two prescribed blocks. The inequalities are strict, allowing generic perturbations through the four contact points with \(Z\) fixed. Rational coordinates suffice for rational input data. Following the red path into \(Z\) now leads through its opposite-color partner to the blue path, then back through the other block of \(Z\). This visits both occurrences of every support in one block cycle.
+\end{proof}
+
+When the two blocks of \(Z\) instead pair the ends by color, the same graph consists of two edge-disjoint spanning cycles with their original color blocks. Theorem~\ref{thm:closedpairs} decides that assignment, with precisely the odd cycle-square obstruction. Thus all three support pairings are classified for this carrier family. This also gives a special case of repeated block occurrences, where the two spanning paths are recovered after deleting \(Z\).
+
+\section{Exact controls and scope}
+
+The seven-support transition cycles \(ABCDE\), \(ACFBG\), and \(DFEG\) require two refinement levels in the three-support bundle \(A,B,C\). Its exact lifts cluster at both radii \(1/128\) and \(1/4096\). Two more rational controls use the constructions with one support for each pair of centers. The replay independently verifies 729 two-color tests on four labels by comparing the recursion to subset enumeration.
+
+A six-support split quartic carrier with underlying graph \(K_6\) minus a perfect matching has two connected induced color graphs on the full six-support bundle. Inequality~\eqref{eq:metric} gives a common normalized projected radius of at least \(1/6\). The same carrier has an exact non-strict segment realization and also permits a global separator. Thus the clustering obstruction does not settle its ordinary realizability. The complementary pentagons on \(K_5\) give a clustering radius lower bound \(1/3\), and the separate order test finds no globally separated drawing. Its ordinary unrealizability is from the geometric argument of~\cite{orders}.
+
+The twelve-support control deletes four supports around two five-cycles and lifts the realization to 48 points and 24 segments. The replay fixes all marks of the retained eight-support drawing. A second replay verifies the four-port construction on nonalternating, alternating and interior-point configurations and checks all twelve five-support templates and the three isolated six-support profiles. It also gives an exact counterexample to extending the sole-obstruction statement to repeated supports. The projected block cycles \(UABUCD\) and \(ACBD\) form a split \(K_5\). Of the 62 distinct five-wire orders at fixed initial order, none of the \(62\cdot120\) labelled orders satisfies it. The sweep is exhaustive for generic five-line arrangements by sweeping all adjacent pair crossings~\cite[Section 4]{orders}. The corresponding literal rank-four, degree-two hypergraph has 20 points and 10 segments. Its six-step cycle visits \(U\) twice.
+
+The Lean files check the five-step template orders, the telescoping path bound, the two variations at a marked intersection, the slope-range obstruction, the distinct slope digit rule, and the two far-crossing inequalities. They check the three five-support sweep profiles, including all the encoded simultaneous swaps, the rank-four prefix condition, and 284 anchor states of the larger shortcuts. The counts of 672 sweeps per five-support profile and 384 simple sweeps per six-support profile come from the Python replays. A separate integer C++ verifier checks seven- through twelve-support certificates. The rational controls lift a 27-support mixed pair from seven supports and a 24-support odd-square cut from six supports. Two other pairs, on thirteen and sixteen supports, have no change removing one, two or four unprotected supports of the allowed forms. The three-vertex change shortens these to seven and ten supports, respectively, and the replay lifts literal layouts through the original ports. A further control inserts twelve new supports into six fixed supports, recovering a literal drawing with 72 points and 36 segments. The unbounded control inserts 27 supports into the same retained lines, checking 8,712 point-segment pairs. A restriction with degree-three supports checks 8,646 pairs, and the decision procedure rejects an isolated nineteen-support odd square. Two further realizations put four collinear ports on one fixed receiving line, checking both mixed-color pairings of the 27-support paths.
+
+In the four-support control \(p_A=(0,0),p_B=(2,2),p_C=(0,1),p_D=(1,0)\), the projections in orders \(ACBD\) and \(CDAB\) and their reverses are all impossible. For direction \((x,y)\) the four projected values are \(0,2x+2y,y,x\), which violate at least one required comparison in either order. The projective construction still realizes those ports. Lean also checks the arithmetic of the protected count and the LRAT refutations for augmented sizes 14 through 45. The structural count, the interpretation of the Boolean clauses, the geometric sweeps and the literal carrier reductions are written proofs. General rank-four recognition remains open.
+
+\paragraph{AI assistance.}
+GPT-6.2 Sol assisted with the derivation, replay, Lean proof and drafting.
+
+\appendix
+\section{Five-support templates}\label{sec:templates}
+
+For each row the line at label \(v\) has equation \(a_vx+y+c_v=0\). In the path rows the first path is \(ABCDE\), with both ends on \(U:y=0\), and the second path has its ends on \(V:x=0\). Both pairs of axis marks have positive coordinates. In the cycle rows the first color is the pentagon \(ABCDE\), and only the second path has marks on \(V\). The table lists every edge-disjoint second path, with its orientation chosen lexicographically first. Intersecting the indicated lines gives strict separation of the two blocks on each support. Thus each row can be checked by comparing rational numbers.
+\[
+\begin{array}{ll|rrrrr}
+\text{first color}&\text{second path}&(a_A,c_A)&(a_B,c_B)&(a_C,c_C)&(a_D,c_D)&(a_E,c_E)\\ \hline
+\text{path}&ACEBD&(8,-13)&(-1,-7)&(17,-15)&(10,-3)&(21,-16)\\
+&ADBEC&(9,-13)&(5,-7)&(10,-18)&(-22,-5)&(1,-22)\\
+&BDACE&(8,-13)&(-1,-7)&(17,-15)&(10,-3)&(21,-16)\\
+&BDAEC&(9,-13)&(5,-7)&(10,-18)&(-22,-5)&(1,-22)\\
+&BECAD&(19,-11)&(-20,-8)&(-14,-17)&(7,-22)&(2,-1)\\
+&CADBE&(-14,4)&(-13,10)&(8,-5)&(12,-21)&(7,-7)\\
+&CAEBD&(-14,4)&(-13,10)&(8,-5)&(12,-21)&(7,-7)\\ \hline
+\text{cycle}&ACEBD&(4,20)&(17,-5)&(-2,-4)&(-19,-6)&(22,4)\\
+&ADBEC&(7,18)&(2,11)&(-7,-1)&(20,15)&(3,-16)\\
+&BDACE&(18,16)&(-3,18)&(1,-15)&(-24,5)&(24,-8)\\
+&BECAD&(-15,-9)&(-14,20)&(-21,9)&(21,-5)&(-2,-2)\\
+&CADBE&(-9,4)&(23,-9)&(-18,6)&(-13,-19)&(20,-20)
+\end{array}
+\]
+
+The following orders also give the five-support bases for the unrestricted shortening arguments. In the first pair the red edges form the path \(ABCDE\), and in the second pair they form the pentagon \(ABCDE\). The blue edges form the indicated path throughout.
+\[
+\begin{array}{c|cc|cc}
+ \text{blue path}&\multicolumn{2}{c|}{\text{red path}}&\multicolumn{2}{c}{\text{red cycle}}\\ \hline
+ ACEBD&ACBED&ECADB&AECDB&CABED\\
+ ADBEC&ABDCE&DAEBC&ABDCE&DAEBC\\
+ BDACE&ACBED&ECDAB&BADEC&DBCAE\\
+ BDAEC&ABDCE&DEABC&-&-\\
+ BECAD&ACBED&ECDAB&ADECB&DCABE\\
+ CADBE&ACBDE&CDAEB&ACBDE&CDAEB\\
+ CAEBD&ACBDE&CDEAB&-&-
+\end{array}
+\]
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \& Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+\bibitem{orders}
+C. C. Hsu. \emph{A Line-Order Reduction for Rank-Four Segment Representability}.
+Research manuscript, 2026.
+\bibitem{sandwich}
+M. C. Golumbic, H. Kaplan and R. Shamir.
+\emph{Graph Sandwich Problems}.
+\href{https://doi.org/10.1006/jagm.1995.1047}{Journal of Algorithms 19(3), 449--473}, 1995.
+\bibitem{cycleParity}
+C. C. Hsu. \emph{Four Interface States for Rank-Four Segment Representation}.
+Research manuscript, 2026, Theorem 5.
+\end{thebibliography}
+\end{document}

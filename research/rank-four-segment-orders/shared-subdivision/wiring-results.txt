@@ -1,0 +1,5 @@
+5 2 2 allowable=0 states=48496
+7 4 3 allowable=0 states=71850780
+7 2 3 allowable=1 states=34461
+6 rewired allowable=0 states=1632594
+4 open blue allowable=0 states=2850

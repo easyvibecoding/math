@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Decomposing Rank-Four Segment Orders into Rigidity Clusters},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Decomposing Rank-Four Segment Orders\\into Rigidity Clusters}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A rank-four contact profile on a simple carrier graph of
+maximum degree four is realizable exactly when each induced
+cluster of intersecting Laman circuits is realizable. The
+clusters are disjoint and can be found in polynomial time.
+Given rational drawings of their restricted profiles,
+weighted flips on the contracted graph and a change of
+projection axis at a full-degree root give a polynomial
+construction for the entire profile. For a \((2,2)\)-sparse
+carrier, each cluster consists of a single Laman circuit.
+The recognition problem thus reduces to the separate circuits
+in that class and to circuit clusters in general.
+\end{abstract}
+
+\section{The decomposition}
+
+Dobler et al.\ ask about recognition of non-strict
+straight-segment realizations of hypergraphs of rank at most
+four and point degree at most two \cite[Section 7]{dobler}.
+We use the carrier reduction \cite[Theorem 1]{orders}.
+The carrier \(G\) is simple, with maximum degree four.
+Each edge marks the intersection of its two supporting
+lines. A support is either free or splits its incident
+contacts into two blocks of size at most two. Either
+block can precede the other. A generic line drawing
+has distinct nonparallel support lines and no triple
+concurrence. The canonical segment lift puts private
+overlap pins between the two blocks on each split support
+and uses the resulting marked point hulls. Free
+supports can be padded with private points when needed.
+Ordinary crossings and overlaps are allowed.
+
+An edge set is Laman-sparse if each vertex set \(S\)
+of size at least two spans at most \(2|S|-3\) of its
+edges. A Laman circuit is a minimal dependent edge set
+in this sparsity matroid. Define clusters by joining
+circuits that share a vertex, taking connected components
+of this relation, and taking the union of the support
+vertices of the circuits in each component. On a cluster
+use the \emph{induced} graph and restrict each prescribed
+block by deleting its external contacts. Forget a split
+if a block becomes empty.
+
+\begin{theorem}[Exact cluster reduction]\label{thm:glue}
+A rank-four contact profile on a simple graph of maximum
+degree four has a generic rational line drawing if and
+only if the restricted profile on each of its clusters
+has one. The clusters can be found in polynomial time.
+Given rational layouts for the clusters, the proof
+constructs a rational layout of the full profile in time
+polynomial in the input and supplied coordinate bit lengths.
+\end{theorem}
+
+\paragraph{Rank and circuit facts.}
+Use a nonvertical chart \(y=s_vx+b_v\), and denote by \(t_e\)
+the proposed abscissa of contact \(e\).
+For each induced \(S\) with \(|S|\ge2\), the direction
+matrix has one row
+\((s_u-s_v)t_{uv}+b_u-b_v=0\) for each induced edge.
+Pin one vertex's two coefficients. The
+closure criterion \cite[Theorem 1]{abscissas} says that
+the vector \(t\) can be approximated by the abscissas of
+generic rational lines exactly when each such matrix has
+rank at most \(2|S|-3\). It gives a polynomial-time rational
+lift of a rational candidate within a specified tolerance.
+
+Equivalently, every Laman circuit's pinned determinant
+must vanish at \(t\). One direction follows by applying
+the rank bound to the circuit's vertex set. For the reverse,
+zero determinant makes that circuit's rows dependent even
+in a larger direction matrix. Pinning does not alter the
+row relations, since the two pinned columns are negative
+sums of the corresponding remaining columns. An independent
+set of rows therefore contains no entire Laman circuit.
+It is a Laman-sparse edge set, so has at most \(2|S|-3\)
+rows in any tested induced graph on \(S\).
+
+\begin{lemma}[The size of the interface]\label{lem:degree}
+Each cluster \(W\) induces at least \(2|W|-2\) edges,
+each of its supports has internal degree at least three,
+and there are at most four external contacts.
+The external contacts occur at distinct supports of \(W\).
+If a cluster contains at least two circuits, then it
+induces at least \(2|W|-1\) edges and has at most two
+external contacts.
+\end{lemma}
+\begin{proof}
+A circuit has \(2|S|-2\) edges on its support set \(S\),
+and all proper vertex subsets of size at least two meet the
+Laman bound. Its minimum degree is at least three, since
+deleting a vertex of degree at most two would leave a
+dependent subgraph. Two circuits sharing exactly one vertex
+would contribute at least six distinct incident edges there.
+Thus circuits in a cluster can be added successively, with
+each new circuit sharing at least two vertices with the union.
+When a circuit introduces \(j>0\) new vertices, its old
+vertices induce at most \(2(|S|-j)-3\) of its edges.
+It adds at least \(2j+1\) edges. When \(j=0\), the
+edge count does not decrease. The second distinct circuit
+either introduces vertices or contributes at least one edge
+on the old support set, since one circuit cannot contain
+the edge set of another distinct circuit.
+These bounds give the claimed counts. Each cluster support
+lies in some circuit, so retains its internal degree
+at least three. By maximum degree four, the number of
+external contacts is at most \(4|W|-2|E(G[W])|\) and each
+support contributes at most one.
+\end{proof}
+
+\section{Choosing macro centers}
+
+Contract each cluster to one vertex and keep the remaining
+supports as singletons. The resulting loopless multigraph
+has maximum degree four by Lemma~\ref{lem:degree}.
+There can be parallel edges, each representing a different
+marked contact. A port is an incidence of one such edge
+at one quotient vertex. Assign each port an outward sign.
+Later, sign \(+\) means its contact has abscissa above the
+center of the quotient vertex, and sign \(-\) means below.
+A joint flip at a quotient vertex changes all its signs.
+
+\begin{lemma}[Centers from signed ports]\label{lem:macro}
+Consider any connected loopless multigraph of maximum degree
+four with a sign at each port. Suppose it has a vertex of
+degree smaller than four, or a vertex of degree four whose
+four signs do not split two against two. Then joint flips
+permit rational distinct centers and rational contact labels
+satisfying all the port signs. This takes polynomial time.
+\end{lemma}
+
+\begin{proof}
+Root the graph at one of the indicated vertices and let
+\(d(v)\) be its distance from the root. Put \(N=|V|\).
+Give edge \(uv\) weight \(2N+2\min(d(u),d(v))\).
+If the root has four ports of signs three against one, add
+one to the weight of its singleton-sign edge.
+Call an edge mixed if its two signs differ. Flip any vertex
+whose flip strictly decreases the sum of mixed edge weights.
+Each decrease is by at least one. The weights are positive
+integers less than \(4N\), and the number of edges is at most
+\(2N\), so there are \(O(N^2)\) flips.
+At termination every vertex of degree at most three
+has at most one mixed edge, and every other vertex has
+at most two. Indeed two weights at least \(2N\) exceed
+any one, and three exceed any one.
+
+Orient each mixed edge from its positive port to its negative
+port. A directed cycle not through the root has a vertex
+\(v\) of least distance \(d\ge1\) on the cycle. Its two
+cycle edges both weigh \(2N+2d\), and are its only mixed
+edges. A shortest-path parent edge is outside the cycle
+and has weight at most \(2N+2d-1\), even with the possible
+bonus. Any other edge at \(v\) has weight at most
+\(2N+2d\), since an edge with the bonus meets the root.
+Flipping \(v\) would thus lower the potential.
+This argument includes a directed cycle of length two on a
+parallel pair. If a directed cycle contains the root,
+it needs two mixed edges of opposite port signs there.
+A deficient root cannot have two mixed edges, and a
+root with all four signs the same cannot have opposite
+ports. At a root with signs three against one the cycle
+must use the bonus edge. Flipping the root replaces two
+mixed edges of weight \(4N+1\) in total by two of
+weight \(4N\), again a strict decrease.
+
+The directed mixed graph is acyclic. Give quotient
+vertices distinct centers increasing in a topological
+order. Put a mixed contact strictly between its two
+centers. For equal signs put the contact above both centers
+or below both, as indicated. All choices can be integers
+or half-integers of polynomial bit length.
+\end{proof}
+
+\section{Matching the center signs to cluster geometry}
+
+Suppose a cluster has a drawing of its restricted profile.
+Every port is at a different original support. At a split
+support with an external contact, the original degree is
+four and its restricted split has one singleton block
+and one pair. The external contact belongs to the singleton's
+block. Place it beyond the whole cluster, to the side of
+the singleton on its supporting line. Its outward sign is
+then prescribed by the chosen projection. A free
+support's sign may be chosen either way. For a singleton
+quotient vertex one can use negative signs for one block
+and positive for the other, with arbitrary choices if free.
+
+In a component of the quotient with a vertex of degree
+at most three, Lemma~\ref{lem:macro} already applies.
+If the component is four-regular, it has at least one
+cluster: otherwise it is an original four-regular component
+with no Laman circuit, which violates the Laman edge bound.
+Choose one such cluster as root. Its four ports occur at
+four distinct original supports. If some port is free,
+choose its sign to make the pattern different from two
+against two. Otherwise use the projection
+\(X=x+\lambda y\) on the root's generic layout.
+The order on \(y=s_vx+b_v\) changes sign when
+\(1+\lambda s_v\) changes sign. The four port supports
+have different slopes, so their finite nonzero flip
+parameters \(-1/s_v\) are distinct. At least one slope
+is nonzero. If the pattern at \(\lambda=0\) is balanced,
+choose a half-axis containing a port flip, move just past
+its first port flip and avoid all vertical-support
+parameters. Precisely one port sign changes. A rational
+\(\lambda\) between the first flip and the next larger
+parameter on that half-axis suffices, taking into account
+all supports after the first port flip. If no later parameter
+exists, use any rational value farther along. The shear
+\((x,y)\mapsto(X,y)\) is invertible, preserves genericity
+and the unoriented split orders, and makes the root
+unbalanced. All parameters and transformed coefficients
+have polynomial bit lengths.
+
+\begin{proof}[Proof of Theorem~\ref{thm:glue}]
+Restriction of a generic layout proves necessity.
+For sufficiency, use the preceding port choices and
+Lemma~\ref{lem:macro} on each quotient component, with
+distinct centers across components as well. The joint
+flips are implemented inside the clusters by reflecting
+the horizontal coordinate. All external abscissas lie
+strictly on their designated sides of the centers.
+Within each cluster take its transformed internal
+abscissas, scale them by a sufficiently small positive
+rational factor, and translate them to that cluster's center.
+This fits all internal abscissas in an interval whose
+radius is smaller than all external contact gaps at that
+center. With no external contacts any positive radius works.
+Each old restricted order persists. Every restored
+split is strict because its one external mark is farther
+out on the singleton side. For singleton quotient
+vertices the port constraints give the required separation
+directly.
+
+Every Laman circuit remains inside one cluster. On that
+cluster all internal abscissas come from a geometric
+layout, since the common scale, translation and reflection
+are affine coordinate changes. Each circuit determinant
+thus vanishes. The rank criterion supplies a generic
+rational lift, choosing a tolerance less than one third
+of the minimum required cross-block gap, or any positive
+rational tolerance if there are no split constraints. The quotient
+choices, local coordinate changes and tolerance have
+polynomial bit lengths.
+
+To find the clusters, compute a basis of the
+\((2,3)\)-sparsity matroid and the fundamental circuit
+of each nonbasis edge using a polynomial sparsity oracle,
+for example the pebble game \cite{pebbles}.
+The fundamental circuits suffice to find the clusters.
+In a linear representation of the rigidity matroid,
+each nonbasis row lies in the span of the basis rows in
+its fundamental circuit. Joining the edges of each
+fundamental circuit makes an edge partition whose basis
+parts span disjoint coordinate subspaces. Hence every
+circuit lies in one of those edge parts. The maximal
+unions of overlapping \emph{vertex} sets of the fundamental
+circuits therefore give exactly the clusters defined using
+all circuits.
+\end{proof}
+
+\begin{corollary}\label{cor:sparse}
+On a \((2,2)\)-sparse simple carrier of maximum degree four,
+recognition is equivalent to recognition of the
+restricted profiles on its individual Laman circuits.
+The circuits are vertex-disjoint and polynomially many.
+\end{corollary}
+\begin{proof}
+A cluster with at least two circuits has more than
+\(2|W|-2\) induced edges by Lemma~\ref{lem:degree}, contrary
+to \((2,2)\)-sparsity. A single circuit's vertex set can
+have no other induced edge for the same sparsity bound.
+Apply Theorem~\ref{thm:glue}.
+\end{proof}
+
+\section{Remaining cores and checks}
+
+The decomposition can leave the whole input as one
+cluster. For example, in a simple four-regular graph
+whose cuts with both sides of size at least two have
+size at least six, deleting any one support leaves
+a Laman circuit. These circuits overlap and cover the
+whole graph. Thus Theorem~\ref{thm:glue} gives a
+general preprocessing reduction and leaves the internal
+realizability of such cores for the original open
+complexity question.
+
+The replay exercises parallel quotient edges,
+deficient roots and a four-regular quotient for which
+fixed port signs give a cyclic obstruction before the
+root chart is changed. It constructs rational literal
+drawings through 36 supports and checks 15,756
+point--segment pairs.
+Lean checks the local flip inequalities, the numerical
+part of the circuit contact budget and the affine
+formula for the chart change. The cluster reduction,
+threshold construction and rank lift are written proofs.
+
+\begin{verbatim}
+base=research/rank-four-segment-orders/laman-directions
+dir=$base/rigidity-clusters
+out=$(mktemp -d)
+python3 -B "$dir/replay.py" > "$out/results.json"
+cmp "$dir/results.json" "$out/results.json"
+lake env lean -DwarningAsError=true "$dir/RigidityClusters.lean"
+\end{verbatim}
+
+\paragraph{AI use.}
+GPT-6.2 Astra developed the weighted port flip construction
+and audited the decomposition. GPT-6.2 Sol developed the
+chart change at a full-degree root, applied the circuit
+rank criterion and implemented the literal replay.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. G. Kobourov, D. Mondal and M. N\"ollenburg,
+\emph{Representing Hypergraphs by Point-Line Incidences},
+\href{https://dmtcs.episciences.org/en/articles/15876}{DMTCS, 2026}.
+\bibitem{orders}
+C. C. Hsu, \emph{A Line-Order Reduction for Rank-Four Segment
+Representability}, \href{https://doi.org/10.5281/zenodo.24766918}{v2}.
+\bibitem{abscissas}
+C. C. Hsu, \emph{Contact Abscissas and Rigidity in Rank-Four
+Segment Orders}, companion \texttt{../paper.pdf}.
+\bibitem{pebbles}
+A. Lee and I. Streinu, \emph{Pebble Game Algorithms and
+Sparse Graphs}, \href{https://doi.org/10.1016/j.disc.2007.07.104}
+{Discrete Mathematics 308 (2008), 1425--1437}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,536 @@
+{
+  "old_controls": {
+    "XZ": {
+      "PQ": {
+        "outside-closure": {
+          "bank_index": 188,
+          "prescription": "00000000",
+          "blocked_corner": {
+            "interval": [
+              "1",
+              null
+            ],
+            "corner": 0,
+            "status": "outside-closure",
+            "distance_to_closure": "1"
+          },
+          "other_remote": {
+            "interval": [
+              "7/61",
+              null
+            ],
+            "corner": 1,
+            "status": "interior",
+            "distance_to_closure": "0"
+          },
+          "singletons": [
+            "mutual",
+            "mutual"
+          ],
+          "anchor_order": null,
+          "solver_positions": [
+            "-13837/3294",
+            "-72/61",
+            "88/61",
+            "2263/7015"
+          ],
+          "restored_lines": {
+            "X": [
+              0,
+              1,
+              0
+            ],
+            "Y": [
+              1,
+              0,
+              0
+            ],
+            "Z": [
+              1,
+              1,
+              -1
+            ],
+            "R": [
+              549,
+              305,
+              -585
+            ],
+            "S": [
+              183,
+              122,
+              -135
+            ],
+            "U": [
+              183,
+              -61,
+              33
+            ],
+            "P": [
+              289872,
+              -844057,
+              1217656
+            ],
+            "Q": [
+              289872,
+              -643123,
+              342144
+            ]
+          }
+        }
+      },
+      "RS": {
+        "endpoint": {
+          "bank_index": 188,
+          "prescription": "00000000",
+          "blocked_corner": {
+            "interval": [
+              "1",
+              null
+            ],
+            "corner": 1,
+            "status": "endpoint",
+            "distance_to_closure": "0"
+          },
+          "other_remote": {
+            "interval": [
+              "1",
+              null
+            ],
+            "corner": 0,
+            "status": "outside-closure",
+            "distance_to_closure": "1"
+          },
+          "singletons": [
+            "mutual",
+            "mutual"
+          ],
+          "anchor_order": null,
+          "solver_positions": [
+            "9/8",
+            "7/4",
+            "2",
+            "3"
+          ],
+          "restored_lines": {
+            "X": [
+              0,
+              1,
+              0
+            ],
+            "Y": [
+              1,
+              0,
+              0
+            ],
+            "Z": [
+              1,
+              1,
+              -1
+            ],
+            "P": [
+              4,
+              9,
+              -10
+            ],
+            "Q": [
+              2,
+              12,
+              -1
+            ],
+            "U": [
+              183,
+              -61,
+              33
+            ],
+            "R": [
+              2257,
+              549,
+              -801
+            ],
+            "S": [
+              1037,
+              305,
+              -557
+            ]
+          }
+        },
+        "outside-closure": {
+          "bank_index": 327,
+          "prescription": "00000000",
+          "blocked_corner": {
+            "interval": [
+              null,
+              "0"
+            ],
+            "corner": 1,
+            "status": "outside-closure",
+            "distance_to_closure": "1"
+          },
+          "other_remote": {
+            "interval": [
+              "1",
+              null
+            ],
+            "corner": 0,
+            "status": "outside-closure",
+            "distance_to_closure": "1"
+          },
+          "singletons": [
+            "mutual",
+            "mutual"
+          ],
+          "anchor_order": null,
+          "solver_positions": [
+            "-11/23",
+            "-45/46",
+            "2",
+            "-3"
+          ],
+          "restored_lines": {
+            "X": [
+              0,
+              1,
+              0
+            ],
+            "Y": [
+              1,
+              0,
+              0
+            ],
+            "Z": [
+              1,
+              1,
+              -1
+            ],
+            "P": [
+              9,
+              1,
+              -12
+            ],
+            "Q": [
+              12,
+              4,
+              -3
+            ],
+            "U": [
+              16,
+              24,
+              -1
+            ],
+            "R": [
+              192,
+              -264,
+              517
+            ],
+            "S": [
+              2960,
+              2232,
+              4047
+            ]
+          }
+        }
+      }
+    },
+    "YZ": {
+      "PQ": {
+        "outside-closure": {
+          "bank_index": 271,
+          "prescription": "00000000",
+          "blocked_corner": {
+            "interval": [
+              "1",
+              null
+            ],
+            "corner": 0,
+            "status": "outside-closure",
+            "distance_to_closure": "1"
+          },
+          "other_remote": {
+            "interval": [
+              "0",
+              null
+            ],
+            "corner": 1,
+            "status": "interior",
+            "distance_to_closure": "0"
+          },
+          "singletons": [
+            "mutual",
+            "mutual"
+          ],
+          "anchor_order": null,
+          "solver_positions": [
+            "-579/26",
+            "-135/13",
+            "3/2",
+            "1/4"
+          ],
+          "restored_lines": {
+            "X": [
+              0,
+              1,
+              0
+            ],
+            "Y": [
+              1,
+              0,
+              0
+            ],
+            "Z": [
+              1,
+              1,
+              -1
+            ],
+            "R": [
+              13,
+              -26,
+              122
+            ],
+            "S": [
+              13,
+              -104,
+              56
+            ],
+            "U": [
+              65,
+              104,
+              -560
+            ],
+            "P": [
+              26,
+              -386,
+              579
+            ],
+            "Q": [
+              39,
+              -553,
+              405
+            ]
+          }
+        }
+      },
+      "RS": {
+        "outside-closure": {
+          "bank_index": 271,
+          "prescription": "00000000",
+          "blocked_corner": {
+            "interval": [
+              null,
+              "13/165"
+            ],
+            "corner": 1,
+            "status": "outside-closure",
+            "distance_to_closure": "152/165"
+          },
+          "other_remote": {
+            "interval": [
+              "211/198",
+              null
+            ],
+            "corner": 0,
+            "status": "outside-closure",
+            "distance_to_closure": "211/198"
+          },
+          "singletons": [
+            "mutual",
+            "mutual"
+          ],
+          "anchor_order": null,
+          "solver_positions": [
+            "-5/66",
+            "-19/33",
+            "409/198",
+            "-310/99"
+          ],
+          "restored_lines": {
+            "X": [
+              0,
+              1,
+              0
+            ],
+            "Y": [
+              1,
+              0,
+              0
+            ],
+            "Z": [
+              1,
+              1,
+              -1
+            ],
+            "P": [
+              4,
+              9,
+              -10
+            ],
+            "Q": [
+              2,
+              12,
+              -1
+            ],
+            "U": [
+              65,
+              104,
+              -560
+            ],
+            "R": [
+              650,
+              11674,
+              4625
+            ],
+            "S": [
+              1265,
+              797,
+              -19865
+            ]
+          }
+        },
+        "endpoint": {
+          "bank_index": 359,
+          "prescription": "00000000",
+          "blocked_corner": {
+            "interval": [
+              null,
+              "1"
+            ],
+            "corner": 1,
+            "status": "endpoint",
+            "distance_to_closure": "0"
+          },
+          "other_remote": {
+            "interval": [
+              null,
+              "5/24"
+            ],
+            "corner": 0,
+            "status": "interior",
+            "distance_to_closure": "0"
+          },
+          "singletons": [
+            "mutual",
+            "mutual"
+          ],
+          "anchor_order": null,
+          "solver_positions": [
+            "-3/2",
+            "1/2",
+            "-1",
+            "0"
+          ],
+          "restored_lines": {
+            "X": [
+              0,
+              1,
+              0
+            ],
+            "Y": [
+              1,
+              0,
+              0
+            ],
+            "Z": [
+              1,
+              1,
+              -1
+            ],
+            "P": [
+              4,
+              9,
+              -10
+            ],
+            "Q": [
+              2,
+              12,
+              -1
+            ],
+            "U": [
+              57,
+              19,
+              -21
+            ],
+            "R": [
+              576,
+              448,
+              135
+            ],
+            "S": [
+              3648,
+              6080,
+              -3945
+            ]
+          },
+          "one_sided_near_line": {
+            "a_d_r_tau_b_c": [
+              "-3",
+              "-2",
+              "25/24",
+              "1/16",
+              "9/194",
+              "140/149"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "interior_crosscheck": {
+    "seed": 2026120610,
+    "window_configurations": 160,
+    "decisions": 7680,
+    "feasible": 5176,
+    "infeasible": 2504
+  },
+  "exterior_witness_crosscheck": {
+    "seed": 2026120611,
+    "explicit_witness_decisions": 236,
+    "explicit_remote_projection_checks": 120
+  },
+  "frozen_ratio": {
+    "windows": {
+      "a": [
+        "1/5",
+        "1/4"
+      ],
+      "d": [
+        "3/5",
+        "2/3"
+      ],
+      "b": [
+        "3/4",
+        "4/5"
+      ],
+      "low_c": [
+        "1/5",
+        "1/4"
+      ],
+      "high_c": [
+        "3/5",
+        "2/3"
+      ]
+    },
+    "low_determinant_at_most": "-1/16",
+    "high_determinant_at_least": "1/75"
+  },
+  "two_port_dependence": {
+    "b_only_witness": [
+      "199/960",
+      "197/272",
+      "89/240",
+      "47/136"
+    ],
+    "c_only_witness": [
+      "13/64",
+      "107/144",
+      "7/16",
+      "37/72"
+    ],
+    "required_b_upper": "2/5",
+    "joint_threshold_at_least": "2/5"
+  },
+  "generic_reconstruction_control": [
+    "1/2",
+    "3/2",
+    "3/2",
+    "-2"
+  ]
+}

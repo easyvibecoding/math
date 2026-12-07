@@ -1,0 +1,458 @@
+{
+  "prior_negative_control": {
+    "b_only_witness": [
+      "199/960",
+      "197/272",
+      "89/240",
+      "47/136"
+    ],
+    "c_only_witness": [
+      "13/64",
+      "107/144",
+      "7/16",
+      "37/72"
+    ],
+    "required_b_upper": "2/5",
+    "joint_threshold_at_least": "2/5"
+  },
+  "strip_membership": {
+    "seed": 2026120622,
+    "decisions": 814,
+    "feasible": 607,
+    "exceptional_checks_set_aside": 26,
+    "explicit_m_equal_one_control": true
+  },
+  "quadratic_tangency": {
+    "marginals_pass_at_tangency": true,
+    "joint_feasible_at_tangency": false,
+    "raised_witness": [
+      [
+        "511/512",
+        "66015/65408"
+      ],
+      [
+        "33/32",
+        "33247/32704"
+      ]
+    ]
+  },
+  "two_orientations": {
+    "max_input_windows": 2,
+    "single_orientation_at_goal_feasible": false,
+    "two_orientations_at_goal_feasible": true
+  },
+  "marked_path": {
+    "patches": 4,
+    "fixed_supports": 27,
+    "marked_contacts": 56,
+    "supports": 35,
+    "points": 126,
+    "segments": 70,
+    "max_input_windows": 1
+  },
+  "parabolic_path": [
+    {
+      "patches": 1,
+      "max_input_windows": 1,
+      "upper_endpoint": "5/8",
+      "strict_cut_at_endpoint_feasible": false,
+      "max_coordinate_bits_explicit_witness": 21
+    },
+    {
+      "patches": 2,
+      "max_input_windows": 1,
+      "upper_endpoint": "7/12",
+      "strict_cut_at_endpoint_feasible": false,
+      "max_coordinate_bits_explicit_witness": 25
+    },
+    {
+      "patches": 8,
+      "max_input_windows": 1,
+      "upper_endpoint": "19/36",
+      "strict_cut_at_endpoint_feasible": false,
+      "max_coordinate_bits_explicit_witness": 36
+    },
+    {
+      "patches": 32,
+      "max_input_windows": 1,
+      "upper_endpoint": "67/132",
+      "strict_cut_at_endpoint_feasible": false,
+      "max_coordinate_bits_explicit_witness": 53
+    },
+    {
+      "patches": 64,
+      "max_input_windows": 1,
+      "upper_endpoint": "131/260",
+      "strict_cut_at_endpoint_feasible": false,
+      "max_coordinate_bits_explicit_witness": 62
+    }
+  ],
+  "midpoint_max_coordinate_bits": {
+    "1": 11,
+    "2": 23,
+    "4": 109,
+    "6": 513
+  },
+  "marked_cycle_after_one_order_reversal": [
+    {
+      "patches": 3,
+      "reversed_seam": 0,
+      "supports": 24,
+      "fixed_supports_sha256": "ec5c3d8539800f72178eaad2621e329c3448b01ebb85c8973000549f07939ffc",
+      "points": 87,
+      "segments": 48
+    },
+    {
+      "patches": 3,
+      "reversed_seam": 1,
+      "supports": 24,
+      "fixed_supports_sha256": "ec5c3d8539800f72178eaad2621e329c3448b01ebb85c8973000549f07939ffc",
+      "points": 87,
+      "segments": 48
+    },
+    {
+      "patches": 3,
+      "reversed_seam": 2,
+      "supports": 24,
+      "fixed_supports_sha256": "ec5c3d8539800f72178eaad2621e329c3448b01ebb85c8973000549f07939ffc",
+      "points": 87,
+      "segments": 48
+    },
+    {
+      "patches": 6,
+      "reversed_seam": 0,
+      "supports": 48,
+      "fixed_supports_sha256": "e710a763bc6485262e24917e87ab9343e978bca1f6dad5a7bf7fc31a034d333e",
+      "points": 174,
+      "segments": 96
+    }
+  ],
+  "unrefined_eight_support_overlap": {
+    "lines": {
+      "X": [
+        1,
+        1,
+        -1
+      ],
+      "Y": [
+        1,
+        0,
+        0
+      ],
+      "Z": [
+        0,
+        1,
+        0
+      ],
+      "W": [
+        3,
+        2,
+        -6
+      ],
+      "P": [
+        12224,
+        9408,
+        -7791
+      ],
+      "Q": [
+        2720,
+        2016,
+        -1785
+      ],
+      "R": [
+        22704,
+        4768,
+        -2235
+      ],
+      "S": [
+        645,
+        106,
+        -75
+      ]
+    },
+    "points": {
+      "P0": [
+        "147/256",
+        "21/256"
+      ],
+      "P1": [
+        "147/512",
+        "233/512"
+      ],
+      "PQ": [
+        "147/128",
+        "-85/128"
+      ],
+      "PX": [
+        "-147/256",
+        "403/256"
+      ],
+      "PY": [
+        "0",
+        "53/64"
+      ],
+      "Q0": [
+        "231/256",
+        "-85/256"
+      ],
+      "Q1": [
+        "399/512",
+        "-85/512"
+      ],
+      "QX": [
+        "-21/64",
+        "85/64"
+      ],
+      "QZ": [
+        "21/32",
+        "0"
+      ],
+      "R0": [
+        "745/8256",
+        "5/128"
+      ],
+      "R1": [
+        "745/16512",
+        "65/256"
+      ],
+      "RS": [
+        "745/4128",
+        "-25/64"
+      ],
+      "RW": [
+        "-149/192",
+        "533/128"
+      ],
+      "RY": [
+        "0",
+        "15/32"
+      ],
+      "S0": [
+        "1225/8256",
+        "-25/128"
+      ],
+      "S1": [
+        "2185/16512",
+        "-25/256"
+      ],
+      "SW": [
+        "-1/2",
+        "15/4"
+      ],
+      "SZ": [
+        "5/43",
+        "0"
+      ],
+      "W0": [
+        "-1/4",
+        "27/8"
+      ],
+      "W1": [
+        "-3/8",
+        "57/16"
+      ],
+      "WY": [
+        "0",
+        "3"
+      ],
+      "WZ": [
+        "2",
+        "0"
+      ],
+      "X0": [
+        "-21/128",
+        "149/128"
+      ],
+      "X1": [
+        "-63/256",
+        "319/256"
+      ],
+      "XY": [
+        "0",
+        "1"
+      ],
+      "XZ": [
+        "1",
+        "0"
+      ],
+      "Y0": [
+        "0",
+        "117/128"
+      ],
+      "Y1": [
+        "0",
+        "223/256"
+      ],
+      "Z0": [
+        "53/64",
+        "0"
+      ],
+      "Z1": [
+        "95/128",
+        "0"
+      ]
+    },
+    "segments": {
+      "P0": [
+        [
+          "147/512",
+          "233/512"
+        ],
+        [
+          "147/128",
+          "-85/128"
+        ]
+      ],
+      "P1": [
+        [
+          "-147/256",
+          "403/256"
+        ],
+        [
+          "147/256",
+          "21/256"
+        ]
+      ],
+      "Q0": [
+        [
+          "399/512",
+          "-85/512"
+        ],
+        [
+          "147/128",
+          "-85/128"
+        ]
+      ],
+      "Q1": [
+        [
+          "-21/64",
+          "85/64"
+        ],
+        [
+          "231/256",
+          "-85/256"
+        ]
+      ],
+      "R0": [
+        [
+          "745/16512",
+          "65/256"
+        ],
+        [
+          "745/4128",
+          "-25/64"
+        ]
+      ],
+      "R1": [
+        [
+          "-149/192",
+          "533/128"
+        ],
+        [
+          "745/8256",
+          "5/128"
+        ]
+      ],
+      "S0": [
+        [
+          "2185/16512",
+          "-25/256"
+        ],
+        [
+          "745/4128",
+          "-25/64"
+        ]
+      ],
+      "S1": [
+        [
+          "-1/2",
+          "15/4"
+        ],
+        [
+          "1225/8256",
+          "-25/128"
+        ]
+      ],
+      "W0": [
+        [
+          "-149/192",
+          "533/128"
+        ],
+        [
+          "-1/4",
+          "27/8"
+        ]
+      ],
+      "W1": [
+        [
+          "-3/8",
+          "57/16"
+        ],
+        [
+          "2",
+          "0"
+        ]
+      ],
+      "X0": [
+        [
+          "-147/256",
+          "403/256"
+        ],
+        [
+          "-21/128",
+          "149/128"
+        ]
+      ],
+      "X1": [
+        [
+          "-63/256",
+          "319/256"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "Y0": [
+        [
+          "0",
+          "15/32"
+        ],
+        [
+          "0",
+          "117/128"
+        ]
+      ],
+      "Y1": [
+        [
+          "0",
+          "223/256"
+        ],
+        [
+          "0",
+          "3"
+        ]
+      ],
+      "Z0": [
+        [
+          "5/43",
+          "0"
+        ],
+        [
+          "53/64",
+          "0"
+        ]
+      ],
+      "Z1": [
+        [
+          "95/128",
+          "0"
+        ],
+        [
+          "2",
+          "0"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+4 by 4 active masks checked 41503
+useful empty cell: supports 12 contacts 24 minimum cut 6 rank 21 ranks deleting one [19, 19, 19, 19, 19, 19, 19, 18, 19, 19, 19, 19]

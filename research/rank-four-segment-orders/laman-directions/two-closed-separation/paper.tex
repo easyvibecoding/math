@@ -1,0 +1,1127 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Separating Closed Block Trails in Rank-Four Segment Orders},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Separating Closed Block Trails in Rank-Four Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every simple four-regular rank-four
+segment-order carrier admits a rational drawing if
+every cut with at least two supports on each side
+has at least six edges and the block occurrence graph
+has at least three cycles. This includes trails
+that revisit supporting lines. Our construction
+groups the cycles into two reference frames or
+obtains one direction-row relation from each of
+three cycles. In a star of cycles it uses a weighted
+subpath test and reversible smoothing. With the same
+cut bound, two cycles also suffice when each has
+at least two private supports. We use two distinct
+formal lines or a grid of bands. We exhibit
+separate low-cut and one-private obstructions.
+\end{abstract}
+
+\section{Two colors of marked contacts}
+
+For the non-strict segment problem~\cite[Section 7]{dobler}
+at rank four and point degree two, the contact
+reduction~\cite[Theorem 1]{orders} gives a simple
+carrier of maximum degree four. Each support is a
+line, each edge marks its intersection, and each
+split requires two blocks to be strictly separated
+on that line, in either orientation. Here every
+support has degree four and is split into two pairs.
+Use one occurrence per block, with an edge between
+the occurrences containing each marked contact.
+The resulting degree-two graph is a union of cycles,
+each projecting to a closed trail of the carrier.
+Theorems~\ref{thm:many} and~\ref{thm:two-high} give
+the main results for three or more cycles and for
+two cycles with private supports, respectively. We start with the case of two cycles,
+colored red and blue. A support is shared if it meets both
+colors and is private to a color if it occurs
+twice in that color. Each color will have at
+least one private support. If there are no shared
+supports, the two pieces may be realized separately
+by the one-cycle construction~\cite[Theorem 8]{cycles}.
+We assume there is a shared support below.
+
+The private transition word of a color is its cyclic
+word with all shared labels erased. Every remaining
+label occurs twice. A link of the word is the chain
+of original occurrences between successive remaining
+private occurrences, including the endpoints. A link
+with equal endpoints is a loop. The graph of links
+allows parallel edges. Keep the two blocks at each
+private label from its two occurrences. The two
+exceptional loopless graphs in the following theorem
+are the parallel-bundle exceptions of~\cite[Lemma 3]{short}:
+an entire doubled cycle with inconsistent relative
+flips, and two supports joined by four links
+with different unordered splits.
+
+\begin{theorem}\label{thm:separation}
+Assume the subgraphs induced by red and blue private
+supports are Laman-sparse. Further assume that for
+each color its private transition word satisfies
+at least one of the following two conditions:
+\begin{enumerate}
+\item Its graph of links is loopless and outside the two
+parallel-bundle exceptions.
+\item Two occurrences of a private label are adjacent
+in the cyclic private word, and there is at least one
+other private label.
+\end{enumerate}
+Then the profile has a generic rational layout with
+all red marks to the left of a common vertical
+separator and all blue marks to its right.
+\end{theorem}
+
+The sparsity assumption holds, for example, if every
+cut with at least two supports on both sides has
+size at least six. Indeed, a private set misses a
+shared support and a private support of the other
+color, so the cut bound gives \(e(S)\le2|S|-3\)
+for every nonsingleton subset of a private set.
+
+\section{A sufficient test with specified ranks}
+
+For each shared support \(i\) choose horizontal-frame
+ordinates \(p_i,q_i\) at \(x=-1,+1\), respectively.
+Draw its line as
+\[
+                2y=(p_i+q_i)+(q_i-p_i)x .
+\]
+For shared supports \(i,j\), let \(\Delta p=p_j-p_i\),
+and use analogous differences \(\Delta q,\Delta d,
+\Delta m\), with \(d=p+q\) and \(m=q-p\).
+A red shared contact then lies at \(x<0\) when
+\(\Delta d\,\Delta m>0\), equivalently
+\(\lvert\Delta p\rvert<\lvert\Delta q\rvert\).
+For blue the inequality reverses. Neither slope
+nor intercept difference vanishes in the strict
+case.
+
+\begin{lemma}\label{lem:shared}
+Suppose \(p,q\) are rational and their paired
+ordinates differ at the two ends of every marked
+shared--shared edge. Use the weak inequalities
+\(\lvert\Delta p\rvert\le\lvert\Delta q\rvert\) on red
+edges between shared supports, and the reverse on blue
+edges. For each tie, prescribe the sign of the zero
+difference among \(\Delta d,\Delta m\) so its product
+with the other difference has the desired sign.
+If each set of such tie comparisons is acyclic in
+its equal-value class, choose perturbations satisfying
+all these comparisons. Also suppose rational ordinates
+can be assigned to the private--private contacts of
+each color so every private support has its two
+blocks strictly separated, using \(p_i\) or \(q_i\)
+as the ordinate for a private--shared contact
+to \(i\). Under the private sparsity assumption,
+these conditions give a generic rational layout
+with global color separation.
+\end{lemma}
+
+\begin{proof}
+For each equality class of \(d\) and of \(m\), take
+a topological order of the required comparisons.
+Perturb by small rational increments respecting
+each order, distinguishing all entries. Nonzero
+differences used previously keep their signs.
+The perturbed values of \(p=(d-m)/2\) and
+\(q=(d+m)/2\) retain all private-support inequalities
+involving shared ordinates.
+
+On the red private graph, use the Laman-sparse
+contact-abscissa result~\cite[Corollary 2]{abscissas}
+in the swapped coordinate frame. It realizes
+private--private contact ordinates arbitrarily
+near their assigned values, with nonhorizontal
+support lines \(x=a y+b\).
+Compress these lines by \(x\mapsto -1+\eta x\).
+For sufficiently small \(\eta>0\), each
+private--private mark is in \(x<0\) and its
+ordinate is unchanged by compression. Each
+private--shared intersection approaches the
+point of that shared support at \(x=-1\), since
+the two limiting lines meet transversely.
+The block comparisons at private supports
+persist. Do the same on the blue side at
+\(x=+1\). Shared supports see their two colors
+on opposite sides of \(x=0\). All conditions are
+strict and every marked pair is transverse.
+Generic rational perturbations avoid remaining
+parallelisms and triple concurrences. The literal
+point--segment lift keeps every original
+incidence and the stated rank and degree bounds.
+\end{proof}
+
+If the shared supports get consecutive integer ranks
+in each color, with every true shared--shared edge
+consecutive in its own order, the weak inequalities
+hold automatically. In a tie both rank differences
+have absolute value one. Within a fixed equality
+class the required comparisons can only join
+consecutive ranks of \(p\). A pair has at most one
+color by carrier simplicity, so those comparisons
+are a directed subgraph of a path. The same
+argument applies to the classes for \(m\).
+
+\section{Constructing the color orders}
+
+Within an original chain keep a token for every
+shared occurrence and for every private--private
+contact. A private--shared contact uses the token
+of its shared support. For a monotone chain these
+tokens are in occurrence order; a contact between
+two private occurrences is placed between them.
+After choosing a linear order of all tokens, give
+shared tokens the consecutive integer ranks and
+give the private--private tokens distinct rationals
+in the intervening gaps. Nonempty bands of tokens
+thus preserve their order. A true shared--shared
+adjacency inside a band remains consecutive if
+no band is inserted between its two tokens.
+
+\paragraph{Loopless compatible links.}
+If the link graph is loopless and outside the two
+exceptions, use the static assignment for
+parallel bundles~\cite[Lemma 3]{short}.
+The proof of that lemma supplies a strict
+block assignment without retaining any extra
+support. Order its link values, breaking any tied
+values without affecting the strict comparisons.
+Give every expanded chain a separate band in this
+order, with monotone tokens inside the band.
+This satisfies each private split. All true
+shared--shared edges are consecutive.
+
+\paragraph{Cancelling a pair of private occurrences.}
+If two successive private occurrences in the
+reduced cyclic word have the same label \(a\),
+remove both, provided some other private label
+remains. Replace the incoming chain, the loop
+chain and the outgoing chain by their concatenation.
+Retain the entire original ordered chain in the
+record. Repeat until no loop remains or only one
+private label remains. Both visits of every removed
+support occur together in one expanded chain and
+are always retained there under a later merge.
+In a monotone expansion each removed support's
+two blocks are separated. Indeed the last contact
+of its first visit and the first contact of its
+second visit have distinct tokens: equality could
+come only from an original loop or the same
+shared neighbor forming an original repeated edge.
+Monotonicity gives strict separation. If the
+remaining loopless link graph is compatible, the
+preceding band construction therefore suffices
+also for the removed supports.
+
+\paragraph{A gap within a recorded chain.}
+Consider an expanded chain containing a removed
+private occurrence at an interior position. It has
+tokens on both sides of that position. Inserting
+another band's tokens there does not break any
+true shared--shared adjacency of either band,
+because the insertion position is a private
+occurrence of the original word. Each original
+chain is still internally monotone. We use such an
+insertion to make one chain run from low to high
+with the entire other chain in between.
+
+If only one private label remains, the two expanded
+loops each have one end in each block at that label.
+Some loop contains a removed occurrence, by the
+hypothesis of an actual cancellation. Orient it
+from its lower-block end to its upper-block end.
+Put the other loop in an interior private gap,
+orienting it also from lower to upper. Its two
+endpoint tokens are distinct by simplicity. The
+first loop spans the other, and the two blocks
+are strictly separated.
+
+If the remaining graph is an inconsistent doubled
+cycle, choose a link containing a removed occurrence
+and call its bundle the exceptional bundle. On
+the other bundles, choose the names lower and
+upper for the two blocks so that both links match
+names at their ends. Removing the exceptional
+bundle breaks the cycle of relative-flip conditions,
+so these choices exist. In the exceptional bundle
+the selected link is lower at one end and upper
+at the other, and its mate has the reverse roles.
+Give all ordinary lower links bands below the
+selected link and all ordinary upper links bands
+above it. Orient the selected chain from lower
+to upper, and place its mate strictly inside the
+private gap. At each endpoint every mark in the
+lower block then precedes every mark in the upper
+block. The same argument works in the four-parallel
+exception: at the two endpoints name blocks so the
+selected link is lower at the first and upper at
+the second. The four links give exactly one each
+of lower--lower, upper--upper, lower--upper and
+upper--lower, since the partitions differ. Use
+the lower--upper link as transition and the
+upper--lower link as its mate.
+
+These constructions keep all true shared--shared
+adjacencies consecutive in each color. Apply the
+acyclic tie observation and Lemma~\ref{lem:shared}
+to obtain Theorem~\ref{thm:separation}.
+
+\section{Grouping along the interaction graph}
+
+The interaction graph has one vertex per original
+block cycle. A support used by two different cycles
+gives an edge between them. Multiple edges can be
+discarded in this graph. After partitioning the
+cycles into two groups, call a support shared when
+its two occurrences are in different groups, and
+private otherwise. Edges inherit the group of their
+cycle. Lemma~\ref{lem:shared} applies verbatim:
+private supports are compressed in the frame of
+their own group.
+
+\begin{lemma}\label{lem:groups}
+Suppose every cycle in one group shares a support
+with another cycle of the same group. Then this
+group has a scalar token order as in
+Section~3. Every true shared--shared contact joins
+consecutive shared ranks in the group.
+\end{lemma}
+
+\begin{proof}
+Erase the shared labels in each cycle of the group
+and apply the same cancellation, independently for
+each cycle. Each original cycle contains a private
+label occurring once in it and once in another
+group member. Call such a label a connector. That
+occurrence cannot be cancelled. If a reduced cycle
+has just one occurrence, its chain begins and ends
+in the same block at its connector. Set these chains
+aside. All other reduced links are loopless, and all
+retained blocks have their original two ports.
+
+Join all remaining links into one multigraph with
+their block pairs. Omitting a same-block loop leaves
+both ports of that block unused and does not affect
+the relative-flip test of~\cite[Lemma 3]{short}.
+By the proof there, a failing connected component
+must be a saturated doubled cycle with inconsistent
+flips or a four-parallel bundle with different splits
+at the ends. In a saturated doubled cycle each visit
+leaves along the other neighboring bundle. On a
+round trip the two slots are swapped, so the
+component has exactly one closed occurrence trail.
+In the four-parallel case the two different matchings
+on the four links also give just one closed trail.
+Yet each retained original cycle contains a connector.
+If a saturated connected component contains that
+cycle, it contains the other occurrence of its
+connector as well. The other occurrence belongs to
+a different original cycle. Cancellation preserves
+this distinction. A saturated component has no omitted
+same-block loop. Both failures are therefore excluded.
+
+Use static edge values for the remaining links and
+expand each chain in a separate band. Put any omitted
+loop in a band below all remaining links. If a support
+has two omitted loops, place one below and one above.
+Each omitted loop is an entire block at its endpoint.
+The resulting comparisons are strict, including
+those of cancelled supports by the monotone expansion
+argument. A true shared--shared adjacency is internal
+to its band. Converting the result to consecutive
+shared ranks proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:matching}
+Suppose the interaction graph is connected and has
+two vertex-disjoint edges. Its cycles can be
+partitioned into two groups to which
+Lemma~\ref{lem:groups} applies. If the private
+subgraph in each group is Laman-sparse, the
+profile has a rational layout with the groups'
+marks on opposite sides of a line.
+\end{corollary}
+
+\begin{proof}
+Seed the two groups with the ends of the two edges.
+Grow them by adjoining an unassigned cycle to a
+group containing a neighbor until no cycle is left.
+Each cycle now has a same-group neighbor.
+Apply Lemmas~\ref{lem:groups} and~\ref{lem:shared},
+using consecutive ranks and the acyclic tie test.
+\end{proof}
+
+\section{Highly connected carriers with at least three trails}
+
+\begin{theorem}\label{thm:many}
+Let \(G\) be a connected simple four-regular carrier
+with a full two-pair split at each support. Assume
+every edge cut with at least two supports on each
+side has size at least six. If the block occurrence
+graph has at least three components, the profile
+has a generic rational layout. The associated
+rank-four, point-degree-two hypergraph has a faithful
+non-strict segment representation.
+\end{theorem}
+
+A private induced subgraph is Laman-sparse whenever
+at least two original supports are outside it.
+For every subset \(S\) of its vertices of size at
+least two, the cut identity gives
+\(2|E(G[S])|=4|S|-|\delta(S)|\le4|S|-6\).
+In Corollary~\ref{cor:matching} there is a connector
+in each group and at least one shared support.
+Thus both private subgraphs meet this sparsity
+condition. A connected simple graph on at least three
+vertices whose edges pairwise intersect is a star or
+a triangle. This follows by choosing two adjacent
+edges and checking whether any edge omits their
+common vertex. It remains to handle these two
+interaction graphs.
+
+In each case a chosen cycle can be isolated into
+the red group so the remaining blue group is connected
+and has at least two cycles. In a star choose a leaf.
+In a triangle choose any cycle. Each blue cycle
+has a connector, so Lemma~\ref{lem:groups} gives
+blue bands. The blue graph on shared supports is a
+union of paths, allowing singletons. Every shared
+support occurs once in blue, and each original
+blue cycle contains a private connector. Call these
+paths the blue runs. Each has consecutive ranks in
+the blue order of Lemma~\ref{lem:groups}.
+
+If the red cycle has private supports, its support
+set has size at least two. If at least two supports
+are outside this set, its cut size is twice the
+number of blue runs. It has at least three runs
+by the cut bound. If there is only one support
+outside a chosen cycle in a triangle, the only
+blue private support is a connector. Neither
+remaining cycle revisits any support. In that
+case isolate one of those simple cycles instead.
+For a star the complement of an isolated leaf
+contains the entire trail of another leaf, with
+at least three distinct supports.
+
+\paragraph{A simple isolated cycle.}
+Let the red cycle visit \(m\) distinct shared supports
+in cyclic order \(i\in\mathbb Z/m\mathbb Z\).
+There are fewer than \(m\) blue shared--shared
+edges. Choose \(a\) modulo \(m\) avoiding every
+sum \(i+j\) of the ends of a blue edge. Take \(p_i\)
+to be the circular distance of \(i\) from \(a/2\)
+on the circle of circumference \(m\).
+Red edges change this distance by at most one.
+Equal distances at distinct vertices require
+\(i+j=a\bmod m\). The distances are all on the
+same integer or half-integer grid, so every blue
+edge changes distance by at least one. The blue
+ranks \(q\) are injective, with blue edges at unit
+distance. Thus the weak comparisons hold and ties
+only join consecutive \(q\) values. These comparisons
+are acyclic in each equality class. The injective blue coordinate excludes
+\(\Delta d=\Delta m=0\) on every tested edge. There are no red private
+supports and the blue private set misses the \(m\)
+shared supports. The lemma gives the layout.
+
+\paragraph{Red private bands.}
+With at least two red private supports, a red
+transition word meeting Theorem~\ref{thm:separation}'s
+test gives consecutive red shared ranks. Otherwise
+it is loopless and one of the two parallel-bundle
+exceptions. With one red private support the two
+links are loops using both blocks. We give a
+weighted construction first.
+
+\begin{lemma}\label{lem:weighted}
+Fix distinct red shared ordinates \(p\) and a
+blue band order from Lemma~\ref{lem:groups}.
+There is a choice of blue ordinates, in the same
+band order and satisfying the strict shared-edge
+inequalities, exactly when the following holds.
+For each red shared--shared edge whose ends lie
+in one blue run, the sequence of \(p\) values
+along the blue subpath between its ends is
+not monotone.
+\end{lemma}
+\begin{proof}
+Each blue edge requires \(\lvert\Delta q\rvert<
+\lvert\Delta p\rvert\). If a red edge has a monotone
+blue subpath, summing the strict bounds along that
+subpath gives an upper bound strictly smaller than
+the required lower bound for its blue-frame
+distance. Conversely make the successive blue
+gaps within each run slightly smaller than the
+corresponding \(\lvert\Delta p\rvert\).
+Use gaps larger than the full range of \(p\)
+between consecutive runs. The strict triangle
+inequality provides positive slack for each red
+edge with ends in a single run. A sufficiently
+small rational common decrease of the blue gaps
+keeps all those inequalities strict. Use a strictly
+increasing piecewise affine map on the old blue
+rank axis to place the private--private tokens.
+Every old private comparison persists.
+\end{proof}
+
+\paragraph{Two interleaved chains.}
+With one red private support, orient the two loops
+from the same block toward the other. They each
+contain at least two shared labels, since a loop
+with just one repeats a marked pair. For an
+exceptional doubled cycle, choose one parallel
+bundle. Set the block names consistently along all
+other bundles. The two chosen chains then have
+opposite mixed roles at the ends. For an exceptional
+four-parallel bundle, choose any one chain and
+its unique chain opposite at both ends. The other
+two have matching roles after choosing the names.
+As before, place all lower--lower bands well below
+and all upper--upper bands well above. Orient each
+mixed chain from its lower port toward its upper
+port. In either exception we make this choice when
+one of the two chains contains at least two shared
+labels. The chains have no other private support
+in their interior.
+
+Write the two ordered lists of shared labels as
+\(A_0,\ldots,A_{n-1}\) and \(B_0,\ldots,B_{m-1}\),
+with \(n\ge2\). Give them red ordinates \(i\) and
+\(j+c\), respectively. When both contain at least
+two labels, choose \(c=k+1/2\) for
+\(1-m\le k\le n-2\). Then the two intervals have
+strict overlap of their interiors, exactly what is
+needed to put both lower ends below both upper
+ends. If the second link is direct, put its one
+private--private token in an open gap of the
+first. If it contains just one shared label,
+put its ordinate at the midpoint of one of the
+first chain's gaps. Other bands have consecutive
+shared tokens as before.
+
+Each red shared edge has at most one shared
+ordinate between its ends. In a monotone blue
+subpath (Lemma~\ref{lem:weighted}), its ends would
+therefore have to be joined by two blue edges
+through that single interposed vertex. When
+\(n,m\ge2\), one possible middle vertex rules
+out at most one of the \(n+m-2\) proposed
+half-integer shifts: its two blue neighbors
+must be consecutive positions in the other
+chain. If all shifts fail, the graph induced
+by the two lists in blue must be one path on
+all \(n+m\) vertices. Indeed a disconnected
+linear forest on at least four vertices has
+at most \(n+m-3\) vertices of degree two.
+Furthermore every interior vertex must have
+its two neighbors on the other list, and those
+neighbors must be consecutive there. The path
+is therefore alternating between the lists.
+In the case of one shared label on the second
+chain, at most one gap fails. The only
+all-failure case is the three-vertex path
+\(A_0,B_0,A_1\). A direct second link causes
+no failure. When there is just one red private
+support, the two lists exhaust the shared set.
+At least three blue runs exclude the
+all-failure case.
+
+\paragraph{Returning a smoothed support.}
+If both pairs of neighbors of a support are
+unmarked, delete it and replace each of its two
+visits by a shortcut contact between that visit's
+neighbors. The four neighbors are distinct.
+A generic drawing of the shortened profile has
+two distinct marks for the shortcuts. Draw the
+returning support arbitrarily near the line
+joining these two points. Shortcuts are discarded
+and their two contacts are restored arbitrarily
+near the respective marks. Each old strict block
+comparison and each strict side assignment
+persists. One can choose a rational returning
+line avoiding all old directions and all old
+crossings. This is the two-shortcut lift of
+\cite[Lemma 1]{smoothing}. It preserves the
+original profile and the rational genericity
+required by the segment lift.
+
+If all shifts fail at two distinct private
+endpoints, smooth an endpoint \(X\) of the
+alternating blue path. Choose \(X\) in a list
+of length at least two, which is possible also
+for the three-vertex path. Its red shortcut
+cannot be a marked red edge. If it joins
+two shared neighbors, those neighbors are
+nonconsecutive on the same red list and have
+no blue edge between them by alternation.
+If it joins a private end to a shared neighbor,
+that private support has no blue edges and the
+red edge is absent because the two ends of the
+chain are distinct. The blue shortcut joins the
+neighbor \(Y\) inside the alternating path to
+a vertex outside the two lists. The other blue
+neighbor of \(Y\) is inside, and all its red
+neighbors are in the lists or on private red
+supports. Thus this shortcut is absent as well.
+The blue private graph gains no edge and no blue
+run disappears. Neither shortcut increases the
+red private induced graph. The two red links
+now have fewer shared vertices.
+
+\paragraph{Short exceptional leaves in a star.}
+Suppose every red link is direct or has
+one shared support, and there are at least
+three red private supports. The private
+quotient is a doubled cycle of length \(k\ge3\).
+Each bundle has one or two shared taps,
+since two parallel direct contacts are impossible.
+Each block at a private support uses one link
+towards each neighbor. If a private support
+can be smoothed, do so. The two concatenated
+links have at most two shared labels each. If
+\(k=3\) the result is a four-parallel bundle.
+The red occurrence trail remains one cycle,
+and the private induced graph is a subgraph
+of the shortened simple ring, or has at most
+one edge on two supports.
+
+A private support incident with a two-tap
+bundle cannot be blocked by a shortcut joining
+two private neighbors. A private--shared
+shortcut there is unmarked because the two
+remote private ends are distinct and a tap
+only meets its own red bundle. Thus if such
+a support is blocked, a pair of taps from
+the two adjacent bundles has a blue edge
+between them. Call this edge a lock. The same
+conclusion holds for every blocked private
+support when \(k\ge4\): its two private
+neighbors have no marked edge. For \(k=3\)
+with one tap per bundle, an inconsistent cycle
+cannot pair the two direct links together at
+every support, since those direct links
+would themselves form a separate occurrence
+cycle. Hence some private support has two
+unmarked private--shared shortcuts.
+
+For any lock \(AB\) with \(A\) in a two-tap
+bundle, the red shortcut for \(A\) is unmarked.
+Its blue shortcut is unmarked unless the blue
+word contains \(W A B W\), up to reversal.
+Indeed, let \(W\) be \(A\)'s other blue
+neighbor. The vertex \(W\) is not a private
+red support, so the possible shortcut \(WB\)
+can only be an existing blue contact. In a
+star, every blue visit to a red shared
+support lies on the central cycle. This cycle cannot close on
+just these three labels, since it has at least
+three runs of leaf shared supports. Thus \(W\)
+occurs twice and is private to the center.
+Neither \(A\) nor \(B\) then belongs to
+another lock.
+
+Assume all the private supports under
+consideration are blocked and that no tap of
+a two-tap bundle can be smoothed at a lock.
+For \(k\ge4\), a one-tap bundle neighboring a
+two-tap bundle would require its tap to participate
+in two locks, which has just been excluded.
+All bundles with one tap would force a whole
+blue cycle on those taps, contradicting the
+blue runs. The remaining case has two taps
+per bundle, each covered by a lock in a
+subword \(W A B W\). For \(k=3\) with two
+two-tap bundles a sole one-tap bundle again
+needs two locks. With one two-tap bundle
+all four taps would be used by the two locks
+at its endpoints, giving only two runs.
+With three two-tap bundles all taps are in
+the locked subwords. This leaves precisely
+the all-two-tap case for the following move.
+
+The \(k\) selected locks in the all-two-tap
+case are distinct, as each uses a different
+pair of adjacent bundles. No tap belongs to
+two locks, so they exhaust the \(2k\) taps.
+Write one of their subwords as \(D W A B W E\).
+If \(D\) is a tap, its lock must also end at
+the two occurrences of \(W\). Its neighbor
+\(W\) is private and cannot be its lock partner.
+The other run at \(W\) would
+then be \(E,D\). The central cycle would
+close as \(D W A B W E\), with just two
+blue runs. This contradicts the preserved
+three-run bound. The argument for \(E\) is
+the same. Thus both are outside the red
+shared set. They are distinct because the
+carrier is simple. Smooth \(W\) via
+\(DA,BE\), which are unmarked. Now smooth
+\(A\) using its red shortcut and the blue
+shortcut \(DB\). The two old blue neighbors
+of \(B\) before this move were \(A,E\), and
+its private red neighbors cannot be \(D\).
+Thus \(DB\) is unmarked. These steps remove
+only the blue private support \(W\) and the
+tap \(A\). The surviving tap \(B\) preserves
+their blue run. No edge is added between
+blue private supports, and no connector of
+the blue group is removed.
+
+\paragraph{The short four-parallel terminal.}
+With just two red private supports \(U,V\),
+the four links contain either four taps, or
+three taps and a direct mark \(T=UV\).
+All blue runs survive the preceding
+shortenings. Thus among the taps there is
+at most one blue shared--shared edge in
+the four-tap case, and none in the three-tap
+case. Use blue shared ranks \(1,\ldots,s\)
+where \(s\) is three or four. Scale these ranks
+and the blue private ordinates by \(1/100\).
+
+In the three-tap case name the taps so
+\(U\) requires \(TA\mid BC\) and \(V\) requires
+\(TB\mid AC\). Set \(p_A=p_B=0,p_C=1\).
+In the four-tap case name them so \(U\)
+requires \(AB\mid CD\) and \(V\) requires
+\(AC\mid BD\). The two pairs \(BC,AD\)
+are in different blocks at both supports.
+At least one pair is not a blue edge, so
+use the names making that pair \(BC\).
+Set \(p_B=p_C=0,p_A=-1,p_D=1\).
+Draw the shared lines with the frame formula
+of Section~2. Draw \(U,V\) as
+\[
+               x=-1\pm (y+2)/100 ,
+\]
+assigning the signs to obtain the proper order
+of the tied pair on \(U\). The signs give
+opposite orders of that pair. Explicitly,
+the intersection ordinate satisfies
+\(y+2=(p_i+2)/(1\mp(q_i-p_i)/200)\).
+It lies within \(31/1000\) of the line
+\(x=-1\) in horizontal distance, and the
+untied \(p\)-levels keep their order.
+In the three-tap case \(T=(-1,-2)\)
+is below all hits. In the four-tap case
+\(T\) is unmarked. A blue shared edge has
+\(\lvert\Delta p\rvert\ge1>\lvert\Delta q\rvert\).
+The blue private compression and the
+generic rational perturbation of
+Lemma~\ref{lem:shared} finish the drawing.
+
+\paragraph{End of the proof.}
+If the interaction graph is a star, the
+simple-cycle or band constructions finish all
+regular cases. The exceptional cases use the
+long-chain step or the short-ring step until
+the weighted construction or the terminal
+drawing applies. Each shortening decreases the
+support count, preserves the blue runs and
+leaves its same-group connectors. The red
+private induced graph stays Laman-sparse:
+in the exceptional case it is a subgraph of
+the current simple ring or has two vertices.
+The blue private induced graph only loses
+vertices and edges. Return all shortened
+supports in reverse order.
+
+In a triangle, use any isolated cycle that is
+simple, has one private support or admits the
+red private band construction. Otherwise all
+three original cycles are loopless parallel-bundle
+exceptions. Treat them separately, keeping one
+shared degree-two tap in a parallel path of
+each exceptional quotient. Simplicity ensures
+an indirect path is available. The subdivision
+part of~\cite[Lemma 3]{short} gives a compatible
+scalar assignment on each resulting multigraph.
+With \(r\) private supports it has \(r+1\)
+vertices and \(2r+1\) edges, so has at least
+one direction-row relation. Lift that relation
+through the remaining suppressed paths.
+Put the three assignments in disjoint intervals;
+each support with two colors then separates
+its blocks. The three nonzero row relations
+are independent because their edge sets are
+disjoint. The full direction matrix has rank
+at most \(2|V|-3\). If one support is removed,
+its two columns in the full matrix are independent
+on its incident rows, since its two blocks give
+distinct labels. The remaining matrix has rank
+at most \(2|V|-5\). Every smaller induced
+nonsingleton set has at most \(2|S|-3\) edges
+by the cut bound. The prescribed-abscissa
+closure theorem~\cite[Theorem 1]{abscissas}
+gives a nearby generic rational layout
+with all comparisons preserved. This proves
+Theorem~\ref{thm:many}.
+
+\begin{corollary}\label{cor:near}
+Consider a connected simple carrier with
+exactly two degree-three supports and all
+other supports of degree four. Assume every
+cut with at least two supports on each side
+has size at least five. Prescribe full
+\(1+2\) splits at the cubic supports and
+\(2+2\) splits elsewhere. If its occurrence
+graph has at least two closed cycles, the
+profile has a generic rational layout.
+\end{corollary}
+\begin{proof}
+The two singletons are the ends of one occurrence
+path. The cubic supports cannot be adjacent since
+the essential cut around the two would have
+size four. Add the edge between the two singleton
+ports to close the path. By the degree-sum parity
+of a cut, every old cut of size five separates the
+two cubic supports, so the new edge raises each
+such cut to six. Other essential cuts stay at
+least six. Apply Theorem~\ref{thm:many} and delete
+the added mark.
+\end{proof}
+
+\paragraph{A low-cut control.}
+For three taps \(A,B,C\) in the short terminal,
+suppose \(AB\) and \(BC\) are both blue.
+With the terminal splits \(TA\mid BC\) and
+\(TB\mid AC\), this restriction on five supports
+is impossible even without a separator.
+The generic carrier reduction~\cite[Theorem 1]{orders}
+allows us to assume transverse marked intersections
+when ruling out the original segment representation.
+Write \(UA\) for the marked point of \(U,A\),
+and similarly for the other pairs. Since \(T,VB\)
+are in one block on \(V\), they are on the same
+side of each of the lines \(A,C\).
+So are \(UB,VB\), by the blocks on \(B\).
+Hence neither \(UA\) nor \(UC\) is between
+\(T\) and \(UB\). The split on \(U\) forces
+the order \(UA,T,UB,UC\) up to reversal.
+It follows that \(UA,UC\) are on opposite sides
+of \(B\), and the blocks at \(A,C\) transfer this
+to \(VA,VC\). The split on \(V\) puts \(VA,VC\)
+in one block away from \(VB\), a contradiction.
+One can complete the occurrence graph to three
+cycles by continuing \(A,B,C\) through five
+new supports and using a distance-two cycle
+on those five. The original negative restriction
+persists, and the cut around the five old
+supports has size two.
+
+\section{Two trails with private supports}
+
+\begin{theorem}\label{thm:two-high}
+Under the essential cut bound of Theorem~\ref{thm:many},
+let there be exactly two original block cycles.
+A generic rational layout exists if either
+\begin{enumerate}
+\item one cycle has at least two private supports and
+      satisfies the private transition test of
+      Theorem~\ref{thm:separation}, or
+\item each cycle has at least two private supports.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{One cycle supplies consecutive ranks.}
+Use the suitable cycle as blue. If red has no
+private supports, use the circular fold. Otherwise
+all red shared visits in blue are on the one blue
+cycle. Its runs on shared supports form a linear
+forest. There are at least three runs, since the
+proper cut around the supports touched by red has
+at least two blue private supports outside it.
+The red band proof, overlap proof, and short
+exceptional-leaf shortening apply with this single
+blue cycle in place of a star center.
+There is one new invariant to verify. Most
+shortenings leave the private transition word of
+blue unchanged. In the move using \(W A B W\),
+one blue private label \(W\) is removed. This move
+is used only when all the shared taps lie in such
+locked runs. Both ends of each run are the same
+blue private label. Different locked runs use
+different blue private labels, since a cyclic
+word with at least two private labels cannot have
+the same adjacent repeated pair in two places.
+There are at least three runs, so removing
+one such label leaves at least two private labels
+and another adjacent repeated pair. Thus the
+original private-word test remains applicable.
+All blue private sparsity conditions survive
+as before. This proves the first claim.
+
+If both sides have at least two private supports,
+the remaining case is that both private transition
+words are loopless parallel-bundle exceptions. Here
+we give two further constructions.
+
+\paragraph{Pairs and cells.}
+In an inconsistent doubled cycle, pair the two
+links of each bundle. For four parallel links with
+different splits, pair links that belong to opposite
+blocks at both ends. This gives two pairs. In both
+types, prescribing one pair as the exceptional pair
+permits naming the blocks so all other links have
+matching names at their two ends. Each of the
+exceptional pair has opposite names, and orient it
+from its low end to its high end. Every pair contains
+a link with a shared support, since it cannot contain
+two direct edges. Call a link with a shared support
+active. There are at least two pairs per color.
+
+Make a table whose rows are active red links and
+columns active blue links. Its cell at a pair of
+links contains their shared supports, each of which
+has one occurrence of each color. Consider an empty
+cell \((R,B)\). It is useful if \(R\) has a shared
+support in a blue link outside the pair of \(B\),
+and \(B\) has a shared support in a red link outside
+the pair of \(R\).
+
+\paragraph{A useful empty cell.}
+Let \(y\) be the first shared support just specified
+on \(R\), and \(x\) the second on \(B\).
+Use the red pair of \(x\)'s link as exceptional,
+and the blue pair of \(y\)'s link as exceptional.
+On red, divide the oriented link of \(x\) at \(x\)
+into a low and a high part. Give all low, middle
+and high paths constant abscissas, with the mate
+at the middle and all the rest according to their
+names. Choose three strictly ordered negative
+values initially. Reverse their order if needed
+to make the ordinary link \(R\) extreme high,
+and set its label to zero. On blue, do the same
+with \(y\), three strictly ordered positive values,
+and \(B\) as the unique extreme low link at zero.
+All comparisons at private supports are strict.
+At \(x\) and \(y\) the two contacts of the divided
+color are separated from the other color's
+zero label. At every other shared support its
+red and blue labels differ because \(R\cap B\)
+is empty. Thus the assignment has strict block
+separation everywhere.
+
+Give all red private supports and \(x\) the formal
+line \(y=0\), and give all blue private supports and
+\(y\) the line \(y=X\), where \(X\) denotes the
+horizontal coordinate. The two lines agree at
+zero. At any other shared support let its labels
+be \(a\) in red and \(b\) in blue. Use the line
+through \((a,0)\) and \((b,b)\). It has slope
+\(b/(b-a)\), since \(a\ne b\). All rows of the
+prescribed-abscissa matrix vanish on these line
+coefficients. The two different formal lines give
+a nonzero pinned solution. For an induced set
+missing one support, choose a pin in that set.
+Its rows are zero on the two deleted columns.
+The two columns are independent on the incident
+rows of the deleted support, since its two blocks
+have distinct labels. So the induced rank is at
+most the full rank minus two. Smaller induced
+sets satisfy the six-cut edge count.
+Apply the prescribed-abscissa closure theorem
+to obtain the required generic rational layout.
+
+\paragraph{If there is no useful empty cell.}
+First the table between whole pairs has no
+empty cell. If a red pair and a blue pair share
+nothing, take any active link in each.
+Their positive entries are outside the opposite
+pair, so they give a useful empty cell.
+Now take an active red link \(R\) with some
+neighbor in blue pair \(D\). For every other
+blue pair \(E\), there is a nonempty cell
+between \(E\) and another red pair, by
+completeness between whole pairs. Choose one
+blue link \(B\) in that cell. If \(R,B\) were
+empty it would be useful. Thus \(R\) has a
+neighbor in every blue pair. The same holds
+in the other direction. Any empty cell would
+now be useful. The active-link table is full.
+
+\paragraph{A full table.}
+Choose a pair in each color as exceptional,
+choose an active member as the transition link
+and an active ordinary link in a different pair.
+Give each ordinary red link a different constant
+\(p\)-ordinate in its required low or high range,
+at least ten away from zero and the other ordinary
+values. The red mate has ordinate zero. Along the
+red transition link, choose a change from \(-1\)
+to \(+1\) where two consecutive shared supports
+lie in the designated ordinary blue link and
+outside it, respectively, in either order.
+There is a change of membership along this link,
+because its row meets all active blue links.
+The transition is oriented from low to high
+as previously. Do the symmetric construction
+for \(q\) on the blue links.
+On private--private contacts use the specified
+constant for their direct link. Both private
+block comparisons are strict.
+
+The one red shared edge whose \(p\) value jumps
+has a difference of at least nine in \(q\),
+so it satisfies the strict red inequality.
+Symmetrically for the blue jump. Other edges have
+zero change in their own ordinate and thus satisfy
+the strict inequality unless both endpoint pairs
+\((p,q)\) are equal. For each class of equal pairs,
+the red and blue shared-edge graphs are linear
+forests. This follows because each color's
+original trail is interrupted by private supports.
+Order each of these forests consecutively on
+its own perturbed \(p\) or \(q\) axis, by ordering
+the disjoint paths one after another.
+A sufficiently small common rational scale for
+these ranks preserves all earlier strict inequalities
+and private comparisons. Within a class each
+true edge has a unit rank gap in its own order,
+and any gap in the other order has size at least
+one. The tie comparisons can again occur only on
+a path of consecutive ranks, as in Section~2.
+There are no tie comparisons across the original
+classes. The needed nonzero paired differences
+hold on all tested edges.
+Lemma~\ref{lem:shared} produces the layout.
+The private subgraphs in this full-table argument
+are subgraphs of cycles, or single edges, so that
+part of the proof works without the essential
+cut bound. This finishes Theorem~\ref{thm:two-high}.
+
+For a nearquartic carrier with the essential
+five-cut bound, one closed cycle and an occurrence
+path, the same argument as
+Corollary~\ref{cor:near} applies whenever the
+closed profile obtained by adding the path-end
+contact satisfies Theorem~\ref{thm:two-high}.
+
+\paragraph{A one-private high-cut obstruction.}
+The threshold of Theorem~\ref{thm:two-high} is
+substantive. On supports \(0,\ldots,6\), give
+each \(i<4\) the blocks
+\(\{i\mathbin{\mathrm{xor}}1,6\}\mid\{4,5\}\).
+Use \(02\mid13\) at supports 4 and 6, and
+\(03\mid12\) at support 5.
+There are two occurrence cycles, and the one
+containing 6 has just that one private support.
+The other has two private supports and the
+four-parallel exception. The carrier has every
+essential cut of size at least six. The smaller
+shore of every essential cut has size two or
+three, and simplicity gives the bound directly.
+The exact determinant-sign checker of~\cite{chart}
+refutes this profile from the comparison
+equations and three forced Grassmann--Pl\"ucker
+choices. The final failed identity has common
+line 6 and other lines \(0,1,2,5\).
+The replay records the complete profile, the
+three units and the contradiction, and checks
+the replayed refutation without using a failed
+geometric search.
+\section{Limits and checks}
+
+If the original word has only one private support,
+an actual cancellation need not be possible.
+For the original red trail \(U,A,B,U,C,D\), the
+red blocks at \(U\) receive \(\{D,A\}\) and
+\(\{B,C\}\). Disjoint scalar bands for \(\{A,B\}\)
+and \(\{C,D\}\) cannot separate these required
+blocks. Some examples admit broader ranks by
+Lemma~\ref{lem:shared}, allowing an overlapping
+band while maintaining the weak distance tests.
+The replay contains one such example and separate
+positive controls for the automatic reductions.
+It checks exact rational incidences and the
+difference in scope between an order test and
+geometry. Neither a failed order test nor an
+excluded word in Theorem~\ref{thm:separation}
+proves geometric impossibility.
+
+The multi-cycle replay checks the simple fold,
+a one-private overlap, both short four-parallel
+terminals, a saturated alternating run, a locked
+triangle shortening, two groups with same-block
+loops, and the three independent row relations.
+It also checks a nearquartic carrier of essential
+cut five and the restriction in the low-cut
+control. A third replay checks the empty-cell and
+complete-table constructions, the repeated-label
+shortening with two cycles and the one-private
+obstruction. The three replays check 63,284 literal
+point--segment pairs in 24 rational drawings.
+
+From the repository root run
+\begin{verbatim}
+base=research/rank-four-segment-orders/laman-directions
+dir=$base/two-closed-separation
+python3 -B "$dir/replay.py" > /tmp/rank-four-two-closed.json
+cmp /tmp/rank-four-two-closed.json "$dir/results.json"
+python3 -B "$dir/many_cycles_replay.py" > /tmp/rank-four-many.json
+cmp /tmp/rank-four-many.json "$dir/many-cycles-results.json"
+python3 -B "$dir/two_private_replay.py" > /tmp/rank-four-two-private.json
+cmp /tmp/rank-four-two-private.json "$dir/two-private-results.json"
+lake env lean -DwarningAsError=true "$dir/TwoClosed.lean"
+\end{verbatim}
+Lean checks the shared-line distance identity,
+scalar gap bounds, the monotone straddle inequality,
+the terminal order deduction, the two-line
+coefficient interpolation and the five-cut parity.
+The main
+construction and the unrestricted geometric
+smoothing are written proofs. Other two-cycle
+profiles and carriers with smaller essential cuts
+remain outside the main theorem.
+
+\paragraph{AI use.}
+GPT-6.2 Astra supplied the two-frame construction,
+the first loop argument, the grouping, the circular
+fold, the short-leaf reductions and the complete-table
+construction. GPT-6.2 Sol developed the weighted
+subpath test and the empty-cell coefficient
+construction, integrated and checked the arguments
+and implemented the replays.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+Representing hypergraphs by point-line incidences.
+\emph{Discrete Math. Theor. Comput. Sci.}, 28(3), 2026.
+\href{https://arxiv.org/html/2411.13985v4#S7}{Section 7}.
+\bibitem{orders}
+C. C. Hsu. A line-order reduction for rank-four segment representability.
+Companion manuscript, 2026. \texttt{../../paper.pdf}.
+\bibitem{cycles}
+C. C. Hsu. One block cycle in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../../single-block-cycle/paper.pdf}.
+\bibitem{short}
+C. C. Hsu. Short block cycles in quartic segment orders.
+Companion manuscript, 2026. \texttt{../high-connectivity-stress/paper.pdf}.
+\bibitem{chart}
+C. C. Hsu. Common affine charts for split segment orders.
+Companion manuscript, 2026. \texttt{../../projective-chart/paper.pdf}.
+\bibitem{smoothing}
+C. C. Hsu. Shared subdivisions of rank-four segment carriers.
+Companion manuscript, 2026. \texttt{../../shared-subdivision/paper.pdf}.
+\bibitem{abscissas}
+C. C. Hsu. Contact abscissas and rigidity in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../paper.pdf}.
+\end{thebibliography}
+\end{document}

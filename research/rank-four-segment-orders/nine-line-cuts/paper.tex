@@ -1,0 +1,1597 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={Exact Triangle Insertion for Rank-Four Segment Orders},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Exact Triangle Insertion for Rank-Four Segment Orders}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We certify all \(19{,}683\) block prescriptions on a nine-support
+carrier with two private triangles and a shared marked path.
+We give an exact rule for restoring two adjacent degree-three
+supports of a triangle after fixing the remaining layout. It
+decides feasibility in arbitrary open intervals for their four
+external contacts using strict linear inequalities in two variables.
+An exact projection to one contact gives a gluing rule across a
+shared support. We also give a linear feasibility test for
+inserting any two missing supports of degree at most four
+over a fixed generic layout. One returning point across a
+tree of small pieces admits a polygonal description. For
+two remote contacts the affine boundary can be curved,
+while a separated reciprocal chart restores linear tests.
+A fixed-window example forces the poles of that chart.
+Two prescribed remote marks in the original model
+admit tests by bilinear parameter signs.
+Theorem~\ref{thm:patch-networks} gives polynomial-time
+fixed-layout tests for forests of such patches and for
+cacti with fixed split orientations.
+For one fixed five-support layout, both sides are
+individually feasible but cannot be glued in the prescribed order.
+Moving the five supports permits a rational realization of the
+same prescription. The unrestricted recognition problem remains open.
+\end{abstract}
+
+\section{Model and the nine-support carrier}
+
+Dobler, Kobourov, Mondal and N\"ollenburg \cite[Sections 4.2 and 7]{dobler}
+ask for the recognition complexity of non-strict segment representations
+for hypergraphs of rank at most four and vertex degree at most two.
+Points and segments are individually distinct. A point lies on a
+segment exactly when specified by incidence. Segment crossings and
+overlaps are permitted. Theorem~\ref{thm:patch-networks}
+addresses the fixed-layout extension problem for a network
+of two-support patches.
+
+We use the marked line-order model of \cite[Theorem 1]{orders}. A
+simple carrier graph of maximum degree four has a support at each
+vertex and a marked line intersection for each edge. At a vertex
+with a prescribed split, each of its two nonempty blocks has at
+most two contacts, and the two blocks appear consecutively in
+either orientation. A free vertex permits any order. Layouts use
+pairwise nonparallel supports with no triple concurrence. The
+model distinguishes the geometric intersection of two supports
+from a marked contact. For the fully split instances here, put two
+private points in the gap between the two blocks of every support.
+Make one segment for each block by spanning that block and the
+two private points. Choose the private points away from all other
+supports. Then each segment has rank at most four and each point
+has degree two. An unused line crossing adds no incidence since
+no point was placed there.
+
+Consider the carrier on \(X,Y,Z,P,Q,V,R,S,U\) with contacts
+\[
+\begin{split}
+ &XY,\ YZ,\\
+ &PQ,\ PV,\ QV,\ XP,\ YQ,\ XV,\ ZV,\\
+ &RS,\ RU,\ SU,\ YR,\ ZS,\ XU,\ ZU .
+\end{split} \tag{1}\label{eq:carrier}
+\]
+The private triangles are \(PQV\) and \(RSU\).
+Both \(V\) and \(U\) meet \(X,Z\) in marked points. There is no
+mark at \(XZ\).
+
+\begin{theorem}[The nine-support carrier]\label{thm:nine}
+The carrier in \eqref{eq:carrier} is three-connected. Every legal
+block prescription on it has a rational realization and hence a
+representation by non-strict segments with the prescribed incidences.
+\end{theorem}
+
+\begin{proof}
+The connectivity check deletes every subset of up to two supports,
+with \(1+9+\binom92=46\) connected residual graphs. At degree
+three a full prescription chooses a singleton. At degree four it
+chooses one of the three pairings. There are \(3^9\) prescriptions,
+which suffice because a split can be imposed and then forgotten at
+any free vertex.
+
+On the five degree-four vertices, the induced graph is \(K_{2,3}\)
+with parts \(\{X,Z\}\) and \(\{Y,V,U\}\). The degree-three vertices
+induce the two edges \(PQ,RS\). Among \(Y,V,U\), only \(Y\) has
+its lower-degree neighbors on different edges. The placement of
+their neighbors uniquely ties the exchange of \(X,Z\) to the
+exchange of \(V,U\). Thus the only nonidentity automorphism is
+\((X\ Z)(V\ U)(P\ S)(Q\ R)\). It fixes the three pairings at \(Y\)
+and has four two-element orbits on the other supports, so the number
+of prescription orbits is \((3^9+3^5)/2=9963\).
+
+The supplied certificate uses the previous bank of rational
+six-support placements on both sides \cite{five}. Normalize both triangles of
+separator supports to
+\[
+  X\cap Y=(0,0),\qquad X\cap Z=(1,0),\qquad Y\cap Z=(0,1).
+\]
+The point \(X\cap Z\) fixes the affine chart. It bears no mark.
+The builder compares the contacts from the two sides, retains a
+layout when it adds a prescription orbit and perturbs one side
+rationally to avoid parallelism and unwanted concurrence.
+
+The verifier reads \(1938\) final integer-coefficient layouts,
+independently of the builder. It recomputes intersections,
+checks no parallel pair or concurrent triple, and enumerates the
+prescriptions each layout realizes, including relabelings. The
+union is all \(19{,}683\) prescriptions. For one representative
+of every orbit it constructs the \(34\) points and \(18\) segments
+and compares every point--segment pair with the required
+incidences by exact rational arithmetic.
+\end{proof}
+
+\section{Two new supports on a fixed layout}\label{sec:rule}
+
+Fix any finite generic layout containing three supports whose
+mutual intersections form a triangle. Work in its affine chart
+\(X:y=0\), \(Y:x=0\), \(Z:x+y=1\). An adjacent pair
+\(P,Q\) of degree three has contacts \(PX,QX,PY,QZ,PQ\).
+The three contacts on each new support are its \emph{common}
+contact on \(X\), its \emph{remote} contact on \(Y\) or \(Z\),
+and its \emph{mutual} contact \(PQ\).
+
+Write \(P=\overline{(a,0)(0,b)}\) and
+\(Q=\overline{(d,0)(c,1-c)}\) for the supporting lines.
+The external coordinates \(a,d,b,c\) belong to prescribed open
+intervals \(A,D,B,C\) of \(\mathbb R\), which may be unbounded.
+We may additionally prescribe the order of \(a,d\). For a
+missing contact whose block is below the other contacts as
+oriented in the chart, its window ends at the smallest surviving
+mark in the upper block. A contact in the upper block must be
+above the largest surviving mark in the lower block. A missing
+bound imposes no inequality. Enumerating both orientations of
+each split and comparing the two new \(X\)-contacts when their
+blocks differ gives exactly the allowed block orders. One
+can also restrict the intervals to preserve finer orders relative
+to existing marks.
+
+\begin{theorem}[Interval insertion]\label{thm:insert}
+For any four such intervals, any prescribed singleton or free
+choice on each new support, and either choice of optional order
+on \(X\), generic extension of the fixed layout is equivalent to
+feasibility of at most \(96\) systems of strict affine inequalities
+in two real variables. The translation is independent of the
+number of fixed supports. With rational interval endpoints and
+a rational fixed layout, every feasible system gives a rational
+extension after an arbitrarily small generic perturbation of the
+two new supports. Every existing support and every surviving
+marked point stays fixed.
+\end{theorem}
+
+\begin{proof}
+Parameterize \(P,Q\) from their common to their remote contact,
+so these contacts are at parameters \(0,1\). Solving the two
+coordinate equations for their mutual intersection gives
+\[
+ K=a(1-c)+b(c-d),\qquad
+ t_P=\frac{(1-c)(a-d)}{K},\qquad
+ t_Q=\frac{b(a-d)}{K}. \tag{2}\label{eq:t}
+\]
+A prescribed singleton is valid precisely when it is extreme.
+The common contact is middle for \(t<0\), the mutual contact for
+\(0<t<1\), and the remote contact for \(t>1\).
+
+Set \(m=b/(1-c)\), \(n=-mc\), and \(g(x)=mx+n\).
+In a generic extension \(b\ne0,c\ne1\), and we may exclude
+\(m=1\) by a small perturbation because every prescribed inequality
+is strict. Let \(r=n/(1-m)\) be the fixed point of \(g\).
+Equation \eqref{eq:t} becomes
+\[
+ t_P=\frac{a-d}{a-g(d)},\qquad t_Q=m t_P,\qquad
+ t_P-1=\frac{(m-1)(d-r)}{a-g(d)},\qquad
+ t_Q-1=\frac{(m-1)(a-r)}{a-g(d)}. \tag{3}\label{eq:fixed}
+\]
+Choose a sign regime for \(m\) and \(1-m\), one of the three
+possibilities separated by \(0,1\). Choose the signs of
+\(a-d,a-g(d),a-r,d-r\), and \(b\). These are at most
+\(3\cdot 2^5=96\) branches. The signs determine the middle
+contact on each new support. Discard branches inconsistent with
+the singleton or order requirements. The remote interval
+constraints are already affine once the sign of \(m\) is fixed,
+since \(b=m+n\) and \(c=-n/m\).
+
+For the remaining constraints use the following elimination.
+First intersect \(A,D\) with their respective chosen sides of \(r\).
+Take the finite lower and upper bounds on \(a\) from this
+truncated \(A\), and append \(d,g(d)\) on their specified sides
+of \(a\). For some such \(a\) to exist, every lower bound must
+be less than every upper bound. Comparisons of one static
+bound with \(d\) or \(g(d)\) give additional lower or upper
+bounds on \(d\). For \(g(d)\) apply \(g^{-1}\) and reverse the
+sense when \(m<0\). A comparison between \(d\) and \(g(d)\)
+is decided by the chosen signs, since
+\(g(d)-d=(m-1)(d-r)\).
+Existence of \(d\) now again means that every lower bound
+is below every upper bound. The static comparisons on \(a\)
+are retained.
+
+All endpoints to be compared are constants, \(r\), or
+\(g^{-1}(k)\) for a constant \(k\), since \(g^{-1}(r)=r\).
+A comparison involving an inverse can be reduced by applying
+\(g\) with its known orientation. Constants compared with \(r\)
+are handled by multiplication by \(1-m\), of known sign.
+Thus every remaining constraint is strict and affine in \(m,n\).
+Conversely, from a feasible \((m,n)\), choose \(d\) and then
+\(a\) between their reconstructed bounds. This gives the real
+extension before genericity requirements. For rational data,
+strict linear feasibility and both choices between bounds can be
+done in rational arithmetic.
+
+The chart contact coordinates on the two independent new lines
+vary over an open set when all strict conditions hold. Being
+parallel to an old support, passing through a fixed intersection
+or placing the new mutual intersection on an old support each
+excludes a proper algebraic locus. For example, we can move one
+new line through arbitrarily close pairs of independent contacts
+while holding the other new line and the fixed arrangement
+stationary. There are finitely many such loci, so the open
+feasible set contains rational choices avoiding all of them.
+The existing marks keep their coordinates throughout.
+\end{proof}
+
+\begin{corollary}[Two patches with one common contact support]\label{thm:glue}
+The allowable values of either remote contact of a patch, in
+the open parameter chambers of Theorem~\ref{thm:insert}, form
+a finite union of open intervals. For rational data the finite
+endpoints are rational. Suppose two patches have no marked
+contact between their new supports and their only joint
+requirement is strict order between one remote contact from each
+on the same fixed support. They can be inserted together exactly
+when their two unions allow that order.
+\end{corollary}
+
+\begin{proof}
+For \(b\), make the linear change \(n=b-m\) and eliminate
+\(m\). For \(c\), put \(y=1/m\) and \(n=-c/y\).
+Multiplying each affine inequality by \(y\) with its known
+sign gives a strict affine system in \(c,y\).
+In either case compare all lower and upper bounds of the
+eliminated variable to obtain the interval of retained
+coordinates. Use an affine change of parameter to express the
+two intervals on the common support in the same orientation.
+If the lower contact comes from interval \(I\) and the upper
+from \(J\), their order is feasible exactly when
+\(\inf I<\sup J\). A strict cut \(s\) between these two bounds
+lets the patches be solved separately with their shared contacts
+on opposite sides of \(s\). Both contact inequalities survive
+a small generic perturbation of the four new supports. There is
+no need to realize an exceptional exact coordinate fixed in
+advance. For two contacts in the same block, strict
+inter-block restrictions can be checked individually and
+genericity can make the two contacts distinct.
+\end{proof}
+
+\section{Fixed-layout obstruction with a global positive witness}\label{sec:negative}
+
+In \eqref{eq:carrier}, remove \(P,Q,R,S\). On the remaining five
+supports, use the default chart and fix
+\[
+             V:3x-9y+7=0,\qquad U:56x-70y+61=0 .
+\]
+Use the following splits in the full carrier.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\toprule
+X & \{P,Y\}\mid\{U,V\} & Y & \{R,X\}\mid\{Q,Z\}\\
+Z & \{S,Y\}\mid\{U,V\} & V & \{P,Q\}\mid\{X,Z\}\\
+U & \{R,S\}\mid\{X,Z\} & P,Q,R,S & \text{common contact as singleton}\\
+\bottomrule
+\end{array}
+\]
+The common contact of \(P,Q\) is on \(V\) and that of
+\(R,S\) is on \(U\). Each block lists the other supports.
+
+\begin{proposition}[An incompatible shared order]\label{thm:barrier}
+With these five fixed supports, both private pairs can satisfy
+their individual constraints, including either allowed orientation
+at their common support. The pairs cannot be glued in the specified
+order on \(Y\) even in the literal non-strict segment model.
+The full marked prescription has a rational segment representation
+when the five supports may move.
+\end{proposition}
+
+\begin{proof}
+For the left use local chart \((V,Y,X)\) with pair \((Q,P)\).
+On the old \(X\), the marks with \(U,V\) have \(x\)-coordinates
+\(-61/56,-7/3\) and \(Y\) has \(x=0\). Thus \(P\) must have
+global \(x>-61/56\). Its local coordinate satisfies
+\(c<183/392<1\), since global \(x=(-7/3)c\).
+For the right use \((U,Y,Z)\) with pair \((R,S)\). On the old
+\(Z\), the marks with \(U,V,Y\) have \(x\)-coordinates \(1/14,1/6,0\).
+Thus \(S\) must have \(x<1/14\), or local \(c<1\).
+
+The two common contacts must be extreme in each wing.
+This means \(t_P,t_Q>0\) for the corresponding local pair of
+supports parametrized by their distinct common and remote marks.
+The equality \(b\,t_P=(1-c)t_Q\) is equality of the heights of
+their shared marked point. It also holds in the literal
+encoding with overlaps allowed, since the two private shared
+points pin each support and exclusive marks occupy separate
+blocks by the interval argument of \cite[Theorem 1]{orders}.
+As \(c<1\),
+each wing has \(b>0\) in its own chart. Global \(y\)-coordinates
+on the shared \(Y\) therefore satisfy
+\[
+ y(QY)=\tfrac79-\tfrac79 b_{\rm left}<\tfrac79,\qquad
+ y(RY)=\tfrac{61}{70}+\tfrac9{70}b_{\rm right}>\tfrac{61}{70}.
+\]
+The prescribed blocks on \(Y\), containing the respective old
+corners \(0\) and \(1\), require \(y(RY)<y(QY)\). This
+contradicts the displayed inequalities with strict gap \(59/630\).
+
+The replay checks independent rational insertions for both
+orientations of each wing. When only the split on \(Y\) is changed
+to \(\{Q,X\}\mid\{R,Z\}\), the common-order test finds an exact
+extension with the five supports kept fixed. For the original
+split, the rational line bank of Theorem~\ref{thm:nine} supplies
+an explicit witness with all \(34\) points and \(18\) segments.
+These controls distinguish the obstruction for a fixed layout
+from feasibility of the original instance.
+\end{proof}
+
+\section{Relation to corner insertion and further composition}
+
+The two earlier eight-support carriers \cite{eight} each have
+\(4\cdot 3^6=2916\) prescriptions in which \(YP\) is across
+from \(YX\) at \(Y\) and \(ZS\) is across from \(ZU\) at \(Z\).
+The older sufficient condition for using unchanged corners
+fails there. The precise window for a returning mark is
+computed from the surviving marks in the opposite block.
+The old corner is an endpoint when it is the nearer of the
+two opposite-block marks, viewed from the returning block.
+When its partner is nearer, the old corner misses the closure
+by the distance between those two marks. Changing which mark
+is nearer would change their within-block order.
+For example, in the older \(YZ\) carrier at certificate index
+271, the \(Y\)-window for \(P\) has \(b>1\) although the old
+corner is \(b=0\). No motion converging to that corner with
+the rest fixed can work. The exact rule reinserts \(P,Q\)
+into that frozen layout. On the other side of the same
+control bank, at index 359 the window for \(S\) is \(c<1\)
+and the old corner is \(c=1\). The companion \(R\)-window
+contains its old corner. In that case even one-sided near-line
+insertion succeeds, with new contacts \(b=9/194\) and
+\(c=140/149\). Both controls reuse the existing witness bank.
+
+\paragraph{Three-connected carriers of unbounded size.}
+Start with the \(YZ\) control at index 271 and the blocked
+pair \(P,Q\). Replace a degree-three support away from
+\(X,Y,Z,P,Q\) by a triangle, attaching its three old
+neighbors to three distinct new vertices. Such replacement
+preserves three-connectivity. If no vertex of the new triangle
+is deleted, collapse it to the old vertex. If one or two are
+deleted, the old graph minus the replaced vertex and any
+other deletion stays connected, and the surviving triangle
+part retains an attachment to it. The maximum degree is
+unchanged outside the new triangle and is three on it.
+
+Choose the three new supports arbitrarily close to the replaced
+one in line coordinates. All their external contacts approach
+the corresponding old contacts and preserve the outside orders.
+One explicit choice in coordinates \((u,v)\) along and
+transverse to the old support is
+\(v=\eta(ju+j^2)\) for \(j=1,2,3\) and small positive rational
+\(\eta\). The three mutual intersections have distinct limiting
+coordinates \(-3,-4,-5\) along the old support. Choose the
+origin on that support so these limits avoid all its other old
+crossings. An extreme contact gives a valid singleton at each
+new support. Start the replacement at \(R\), which has no
+contact at \(Y\) in this carrier, and repeat on new triangle
+vertices. The window \(b>1\) stays fixed at \(Y\). Hence the
+new rule applies to a family of unbounded size in which the
+fixed-corner limit for this pair always fails. The constructive
+replay checks \(8,10,14,20\) supports.
+
+\paragraph{A restriction on replacing two remote coordinates by their marginals.}
+When \(0<a,d,b,c<1\), both intersection parameters in
+\eqref{eq:t} lie between \(0\) and \(1\) if \(d<a\).
+For \(a<d\), both are negative when \(K>0\), and both
+exceed \(1\) when \(K<0\). To see this, the differences
+\(K-(1-c)(a-d)\) and \(K-b(a-d)\) equal
+\(x(1-b)(1-c)+(1-x)bc>0\) at \(x=d,a\), respectively.
+In particular, two common singletons with \(a<d\) require
+\(K<0\), or \(b(d-c)>a(1-c)\).
+
+The final control takes
+\(A=(1/5,1/4)\), \(D=(2/3,3/4)\), and two common
+singletons. One can restrict \(b\) to \((1/3,2/5)\) while
+leaving \(c\) free in \((0,1)\), or restrict \(c\) to
+\((1/2,3/5)\) while leaving \(b\) free in \((0,1)\).
+Exact witnesses are supplied for both. Imposing both
+restrictions simultaneously is impossible. A negative
+determinant requires \(c<d\), in which case
+\[
+  b>\frac{a(1-c)}{d-c}
+    >\frac{(1/5)(1-1/2)}{3/4-1/2}=\frac25 .
+\]
+The strict second inequality follows from the bounds on \(a,d,c\)
+and monotonicity of \((1-c)/(d-c)\) in \(c\) for \(d<1\).
+Thus if both remote coordinates matter in a subsequent
+composition, separate projections can lose necessary information.
+An explicit next question is whether the \emph{joint} two-port
+relation can be propagated through overlapping interfaces while
+preserving the four-contact budget. Substituting
+\(m=b/(1-c),\,n=-bc/(1-c)\) turns each affine chamber
+inequality into a bilinear inequality on either side of \(c=1\),
+giving a starting description. Here the fixed-layout test and
+finite classification leave the unrestricted recognition
+complexity unresolved.
+
+\section{Inserting two supports of degree at most four}
+
+The preceding interval calculation used the
+two fixed receivers of each deleted support.
+We now allow every prescribed contact of
+two missing supports \(P,Q\), including a mutual
+mark when present. Other supports, and all
+marks between them, are fixed in a generic
+layout. The host graph and its prescribed
+splits are part of the input.
+
+\begin{theorem}\label{thm:quartic-insertion}
+For every marked rank-four carrier and fixed
+generic rational layout of the supports other
+than \(P,Q\), the existence of a generic
+extension can be decided by strict linear
+feasibility tests in two variables.
+This includes degree four on either or both
+missing lines, an unmarked mutual intersection,
+and receivers that compare contacts from
+both lines. An affirmative test constructs
+a rational extension with the retained lines
+and their mutual marks fixed.
+\end{theorem}
+
+\begin{proof}
+Write a line as \(p=(p_0,p_1,p_2)\), so its
+equation at an affine point \(r=(x,y,1)\)
+is \(p\cdot r=0\). Choose the oriented
+tangent \((-p_1,p_0)\). Perturb within a
+generic solution to make both first
+coefficients nonzero, then normalize them
+to \(1\). The equation has no orientation
+restriction since each prescribed block order
+is checked in either direction.
+
+For an old receiving line \(L\), the third
+coordinate \(D_L(p)\) of \(p\times L\) is both
+the affine denominator at the crossing and
+the derivative of the value of \(L\) along
+\(p\)'s tangent. For a marked old point \(M\)
+on \(L\), the sign of the change of the
+oriented parameter from \(M\) to \(p\cap L\)
+on \(L\) is the sign of \(p\cdot M\) times
+the sign of \(D_L(p)\).
+For two old lines \(L,L'\) receiving \(P\),
+the comparison between their marks on \(P\)
+has sign equal to the sign of the value of
+\(L\) at \(P\cap L'\) times the sign of
+\(D_L(p)\). That value is
+\(\det(L,p,L')/D_{L'}(p)\).
+Include the corresponding linear functionals
+of \(p\), all \(D_L(p)\), and the three
+coordinate functionals in a finite
+arrangement of homogeneous planes.
+Every open sign cell of this arrangement is
+a full-dimensional cone. The orthant cuts
+make its closure pointed. Use the analogous
+construction for \(Q\). Comparisons not
+involving \(R=P\cap Q\) or both new marks
+on an old line follow from one of these
+cones at a time.
+
+For a proposed common intersection \(R=(x,y,1)\),
+the position of \(R\) relative to \(P\cap L\)
+on \(P\) has sign \(\operatorname{sgn}(L\cdot R)
+\operatorname{sgn}(D_L(p))\).
+Use the same check for \(Q\).
+Write \(p\times q=\rho R\). On a shared
+receiver \(L\) with tangent \((-L_1,L_0)\),
+the comparison from its \(P\)-mark to its
+\(Q\)-mark has sign
+\begin{equation}\label{eq:joint-quartic-order}
+ -\operatorname{sgn}(\rho)\operatorname{sgn}(L\cdot R)
+  \operatorname{sgn}(D_L(p))\operatorname{sgn}(D_L(q)).
+\end{equation}
+Indeed \(p\) evaluates to zero at its own
+mark, and to
+\(\det(p,q,L)/D_L(q)=\rho(L\cdot R)/D_L(q)\)
+at the other mark. Its derivative along
+\(L\) is \(-D_L(p)\).
+Thus fixing the two cones, the signs of
+\(R\) against the receivers, and the sign of
+\(\rho\) determines all required comparisons.
+The comparisons include the cases in which
+an old line has marks of \(P,Q\) in opposite
+blocks. A block order survives exactly when
+all its cross-block comparisons have the
+same strict orientation.
+
+It remains to realize an allowed sign branch.
+Let \(C_P,C_Q\) be the two closed pointed cones,
+with finite lists of extreme rays.
+For \(R\) to meet the interior of a cone in
+the pencil \(p\cdot R=0\), the functional
+\(R\) must take both signs on its extreme rays.
+An interior point of the cone in that plane
+can then be found between two cone-interior
+points with opposite evaluations.
+
+Away from the finitely many planes at which an
+extreme ray evaluates to zero, the cone cut
+by the pencil is generated by the vectors
+\[
+ (u\cdot R)v-(v\cdot R)u=(u\times v)\times R,
+ \qquad u\cdot R>0>v\cdot R,
+\]
+for positive and negative extreme rays \(u,v\).
+To verify generation, express an arbitrary
+point of the cut as a nonnegative sum of
+extreme rays. The total positive and negative
+evaluations cancel. Match the positive
+weights of evaluation to the negative weights
+by a nonnegative matrix with those row and
+column sums. For example, take the outer
+product of the two weight vectors divided by
+their common total. Dividing each paired amount
+by the product of the two absolute evaluations
+gives the displayed cut-ray combination.
+Extreme rays with zero evaluation can simply
+be included as generators when considering
+such boundary points.
+
+For any two cut rays let \(e=u\times v\) and
+\(f=w\times z\) be the corresponding fixed
+vectors from their original pairs. Then
+\[
+  (e\times R)\times(f\times R)
+   =\big((e\times f)\cdot R\big)R.
+\]
+The coefficient of \(R\) is bilinear in the
+two chosen line-equation vectors.
+If interior equations in the two sections
+give the required strict sign, some pair of
+section generators gives that sign. Otherwise
+every term of the bilinear expansion would
+have the wrong weak sign. Conversely, if a
+pair of generators gives the strict sign,
+move each slightly toward a section-interior
+point to keep that sign and attain the chosen
+open cones.
+
+Consequently for each choice of a pair of
+extreme rays on each cone, with one positive
+and one negative evaluation, feasibility is
+tested by the strict linear inequalities
+\[
+ \begin{gathered}
+ u\cdot R>0>v\cdot R,\qquad
+ w\cdot R>0>z\cdot R,\\
+ \sigma\, (e\times f)\cdot R>0
+ \end{gathered}
+\]
+and the chosen receiver sides, where
+\(\sigma\) is the required sign of \(\rho\).
+This is a linear system in \(x,y\).
+For deciding existence one may discard zeros
+of extreme-ray evaluations because any
+feasible strict layout permits \(R\) to
+move in an open set. Indeed, slightly moving
+\(R\) and translating both lines to contain
+the moved point preserves genericity and
+all strict orders.
+If an explicit set of possible common
+intersections is needed even on those
+auxiliary lines, add branches using the
+zero-evaluation rays directly. A zero ray
+and a paired ray have orientation coefficient
+\(-u\cdot f\) or \(e\cdot v\), respectively,
+by the vector triple product. For two zero
+rays the coefficient is the third coordinate
+of their cross product. These signs are
+constant and the extra zero constraints
+are linear. Exclude all retained support
+lines from this projected region to keep
+the common intersection generic.
+
+The number of active old receivers is at most
+eight. Only their prescribed marks enter the
+cone signs or the linear systems. After reading
+the retained drawing and the marked profile,
+the number of linear tests is bounded in
+terms of the local degree. They use rational
+arithmetic with polynomial bit length.
+For an accepted branch choose the two
+interior line equations rationally.
+Perturb them slightly with all retained lines
+fixed to remove any remaining unmarked
+parallelism or concurrence. All marked positions
+used in the strict tests vary continuously.
+One can avoid the finitely many proper
+polynomial degeneracy conditions by rational
+choices, as in the earlier insertion argument.
+The literal decoding uses exactly the original
+point--segment memberships.
+\end{proof}
+
+\paragraph{A fixed obstruction with both degrees four.}
+Let the retained lines \(A,B,C,D\) have slopes
+\(1,2,3,4\) and intercepts \(1,4,9,16\)
+respectively. Prescribe the blocks
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ A& BP\mid DC & B& AP\mid DQ\\
+ C& PD\mid QA & D& CB\mid QA\\
+ P& CB\mid AQ & Q& PD\mid CB .
+\end{array}
+\]
+Use the point \(B\cap C\) as origin and affine
+axes along \(B,C\) with directions
+\((1,2)\) and \((1,3)\) in the original
+coordinates. Write \(b,c\) for the two
+intercepts of \(P\) on these axes and \(d,e\)
+for those of \(Q\).
+The old \(B\)- and \(C\)-block orders give
+\(b>d\) and \(c<e\). Since \(PQ\) is
+outside the near interval of \(P\)
+from its \(B\)-mark to its \(C\)-mark,
+the two values of \(Q\) there have
+the same strict sign. These are
+\((b-d)/d\) and \((c-e)/e\).
+Thus \(de<0\).
+
+In these coordinates \(D\) has equation
+\(-s-t/2=1\).
+The \(C\)-block restriction gives \(e>-2\).
+The \(D\)-mark on \(Q\) is outside its
+\(B,C\) interval. The values of the
+equation of \(D\) minus its right-hand side
+on its two ends must have the same sign.
+They are \(-d-1\) and \(-e/2-1<0\), so \(d>-1\).
+The \(s\)-coordinate of \(Q\cap D\) is
+\(d(e+2)/(e-2d)\), which is greater than
+\(-1\) since
+\[
+ \frac{d(e+2)}{e-2d}+1=\frac{e(d+1)}{e-2d}>0.
+\]
+On \(D\) the original abscissa is
+\(-7-s\), and its \(B\)-mark has
+\(s=-1\). The prescribed \(D\)-blocks
+require the \(Q\)-mark to have larger
+original abscissa than the \(B\)-mark,
+or \(s<-1\). This contradicts the
+previous inequality.
+
+The same profile has the following rational drawing.
+\[
+\begin{array}{c|rrrrrr}
+    & A & B & C & D & P & Q\\ \hline
+m & 3 & 4 & 2 & 1 & 0 & 5\\
+b & -6 & 7 & 18 & 8 & -17 & -12
+\end{array}
+\]
+The replay reconstructs a second extension
+over those moved old lines and independently
+checks all literal incidences.
+
+\section{Passing one returning point along a tree}
+
+Keep the old supports and their mutual marks fixed.
+At each prescribed contact of a new support with an old
+support, prescribe an independent open interval on the
+old line. It may have an infinite end. Such intervals
+arise by choosing the orientations of the old blocks
+and reading the bounds from fixed marks, provided that
+no two new marks are compared across different blocks
+of the same old receiver. One may also impose independent
+windows as part of the fixed-layout input.
+If an old receiver compares marks from different new
+pieces, a joint test is needed. Below, a comparison
+within one two-support piece is permitted.
+
+\begin{theorem}\label{thm:tree-point-region}
+Suppose the new supports form a tree, with the
+prescribed block orders and independent windows just
+described. The tree can be decided and reconstructed
+by passing sets of possible parent contacts.
+It suffices to represent each set as a finite union
+of open planar polyhedra, with at most three
+inequalities per piece for single-support nodes.
+Rational input has rational witnesses.
+
+The same finite polyhedral method suffices for
+generic existence if each node consists of
+one support or two supports joined at a marked
+contact, and an edge of the tree specifies one
+marked crossing between its two nodes. Comparisons
+of both new marks of a two-support node on an old
+receiver may also be prescribed.
+\end{theorem}
+
+\begin{proof}
+Root the tree. At a leaf or internal node, the
+parent mark may initially be any point of the
+plane. A child supplies a union of allowable
+regions for its parent mark. Work through each
+choice of one component from each such union.
+A mark on a fixed old support is instead a
+singleton on the new line once the new line is
+chosen. Its admissible window can be written by
+two linear inequalities or fewer.
+
+For a single new support choose an orientation
+and use the chart in which its first line
+coefficient is \(1\). The ordinate increases
+along its oriented tangent. Partition the
+two-dimensional space of line equations by the
+signs of intersections with all boundary lines
+of the chosen target polygons and old windows.
+Record the denominators for intersections with
+these boundary lines. Record also the linear
+tests that the new line avoids each pairwise
+crossing of boundary lines, including the
+crossing at infinity for a parallel pair.
+Equivalently, use the signs of the new line's
+coefficients applied to all these homogeneous
+points. Include the coefficient orthants.
+These are affine tests in the normalized
+coefficient chart. In one open cell, the
+boundary crossings along the new line have a
+fixed order. Each child's polygon thus intersects
+the line in an empty set or one open interval
+with identified ends, possibly infinite.
+A fixed-receiver mark is either in its window
+throughout the cell or outside it throughout.
+
+Choose a direction of the prescribed block order.
+For each mark other than the parent mark, the
+allowable positions are the singleton or open
+interval found above. A separating parameter
+must be above every lower end in the first
+block and below every upper end in the second.
+This condition is sufficient as well. Choose a
+parameter in that strict interval, and then
+choose each mark on its required side, keeping
+distinct marks distinct. The test throughout
+the coefficient cell therefore compares a largest
+lower end with a smallest upper end. If a
+finite parent position is supplied, it contributes
+one additional lower or upper end to the same
+test. When the parent is in the first block,
+its ordinate must precede the smallest upper
+end of the second block. When it is in the
+second block, it must follow the largest lower
+end of the first block. An irrelevant infinite
+end needs no bound. The finite active end
+comes from an identified boundary line, so the
+additional condition is one linear inequality
+on the actual parent point.
+
+The open coefficient cell is the interior of
+a pointed cone after taking its homogeneous
+closure in its orthant. The pencil through a
+candidate parent point crosses that interior
+exactly when its functional has both signs
+on the extreme rays. Taking all ordered
+positive--negative pairs gives two strict
+linear inequalities per piece. Include the
+one inequality from the separating parameter
+when relevant. This gives the claimed
+three-inequality representation.
+
+Excluding the coefficient-cell boundaries can
+omit a parent point when its whole pencil is
+contained in one of the test planes. Only the
+finitely many homogeneous points defining
+those planes need be considered for this
+exception. They do not affect global
+existence. Every nonempty allowed intersection
+with an ancestor support used for a child
+mark contains an open interval around the
+mark, since the prescribed windows and block
+inequalities are strict. A mark can be chosen
+off the exceptional points. Equivalently,
+when reconstructing an entire generic layout,
+perturb all the new lines slightly so that
+their marked positions avoid all such
+auxiliary exclusions. Old lines remain fixed.
+The root has no parent cut and tests only a
+coefficient cell and the bound comparisons.
+
+For a node with two supports \(P,Q\), let \(s\)
+be the parent point on \(P\) and \(R=P\cap Q\)
+their mutual mark. Combine the same interval
+description for the children with the cone
+description from Theorem~\ref{thm:quartic-insertion}.
+On \(P\) there may now be two specified
+positions, \(s,R\), plus its other target
+intervals. The bound comparison uses both
+positions in the same manner. The relative
+order of \(s,R\) on \(P\) is their ordinate
+comparison in the chosen chart. If that
+comparison is used, its boundary in \(R\)
+is a horizontal line through \(s\).
+A comparison of either position to a target
+end uses the corresponding fixed boundary
+line. The cone of \(Q\) is treated using
+the signs of \(R\) as before.
+
+For fixed \(s\), \(p\) is proportional to
+\(s\times R\). Branch on the sign of that
+proportionality. Membership in its prescribed
+coefficient cone now consists of linear tests
+on \(R\), whose moving boundary lines all pass
+through \(s\). For \(Q\) choose a cut ray
+\(f\times R\), as in the previous theorem.
+The sign of the orientation coefficient of
+the two equations is the sign of
+\[
+ (s\times f)\cdot R
+\]
+up to the chosen proportionality sign.
+The new boundary also passes through \(s\).
+A successful placement can move \(R\) slightly
+with \(s\) fixed, by moving \(P\) in its pencil
+through \(s\) and placing \(Q\) through the
+moved \(R\). The strict comparisons persist.
+Thus auxiliary zero evaluations of the extreme
+rays can be avoided. Each resulting branch
+uses a linear system in \(R\) with row
+vectors fixed or of the form \(s\times a\)
+up to sign, where \(a\) is fixed. The
+horizontal test also has this form, with a
+fixed direction at infinity. Guard conditions
+on \(s\) itself are linear.
+
+To project out \(R\), regard an affine
+solution as a homogeneous solution with
+\(R_2>0\), then normalize \(R_2=1\).
+A strict system \(A R>0\) is infeasible
+exactly when some nonnegative nonzero row
+combination is zero. This follows by
+separating the column space of \(A\) from
+the open positive orthant. In dimension
+three a minimally supported such combination
+has at most four rows. Indeed all its
+weights are positive on the support. If
+there were two independent linear relations
+on the support, varying a relation until
+one weight reached zero gives a smaller
+support. The row rank on its support is
+therefore one less than its size. Signs of
+minors of orders one, two and three detect
+such a minimally supported relation by
+cofactor expansion.
+
+For the row vectors here, all minor signs
+are constant on the cells of finitely many
+affine lines in the parameter \(s\).
+A minor with one moving row is linear in \(s\).
+For two moving rows, use
+\[
+ (s\times a)\times(s\times b)
+  =\big((a\times b)\cdot s\big)s .
+\]
+A two-row minor is one coordinate of this
+vector. With a third fixed row the determinant
+is the product of the two resulting linear
+factors. Three moving rows are dependent.
+Constant rows cause no further changes.
+Hence strict feasibility on every branch is
+constant on these cells. At the root there is no parent
+constraint, so the internal intersection is
+handled as in Theorem~\ref{thm:quartic-insertion}.
+In an existence search retain the interiors
+of feasible parameter cells. There are only
+finitely many excluded auxiliary lines at
+each elimination. For an existing generic
+layout, a small perturbation of the two
+new supports defining a parent mark can
+avoid those lines, while preserving all
+strict inequalities. The tree therefore
+admits an exact existence test using these
+open pieces and rational reconstruction.
+This proof gives no polynomial bound on
+the number of pieces.
+\end{proof}
+
+\paragraph{A nonconvex return set.}
+Let one leaf meet the positive coordinate axes
+at \((a,0),(0,b)\) with \(a,b>1\).
+Its parent mark is the singleton, so it lies
+outside the interval between the two receiver
+marks on the leaf. The two independent windows
+can be imposed by an old mark at coordinate
+\(1\) in the opposite block and a mark at
+coordinate \(2\) in the leaf's block.
+The return region is exactly
+\[
+ \{x<0,\ y>1\}\ \cup\ \{x>1,\ y<0\}.
+\]
+For example, \(x<0\) and \(x/a+y/b=1\)
+imply \(y>b>1\). Conversely for \(x<0,y>1\)
+choose \(a>1\) sufficiently large that
+\(1-x/a<y\), and take \(b=y/(1-x/a)>1\).
+The reflected argument gives the other part.
+The two returns \((-1,5/2),(5/2,-1)\) have an
+inadmissible midpoint. Replacing the message
+by its convex hull would give a false positive.
+
+\section{Keeping two remote contacts}
+
+For the adjacent cubic pattern of
+Theorem~\ref{thm:insert}, keep the two
+remote parameters \(b,c\) from
+\eqref{eq:t}. Even in a fixed background,
+their feasible relation can be curved in
+the ordinary affine port coordinates.
+
+\begin{proposition}\label{prop:curved-remote-pair}
+Use the common singleton on both supports,
+\(a\in(1/5,1/4)\) and \(d\in(2/3,3/4)\).
+In the rectangle
+\[
+  b\in(1/4,3/4),\qquad c\in(2/5,3/5),
+\]
+the allowed pairs \((b,c)\) are exactly
+\[
+  b>\frac{1-c}{5(3/4-c)} .
+\]
+In these affine coordinates the region is not
+a finite union of polyhedra. In the separated
+reciprocal coordinates \(u=1/b,\ v=1/(1-c)\)
+the same region is polyhedral. More generally,
+the full two-remote-coordinate relation of
+Theorem~\ref{thm:insert} is a finite union
+of polyhedra in these reciprocal coordinates.
+\end{proposition}
+
+\begin{proof}
+Here \(a<d\), \(b>0\), and \(1-c>0\).
+The common contact is extreme on both
+supports exactly when both mutual parameters
+in \eqref{eq:t} are positive, which is
+equivalent to \(K<0\).
+For fixed \(b,c\) the supremum of
+\(b(d-c)-a(1-c)\) over the two open
+windows is \(b(3/4-c)-(1-c)/5\).
+This supremum is approached by
+\(a\downarrow1/5\) and \(d\uparrow3/4\).
+A positive supremum therefore gives a
+strict feasible placement, and a nonpositive
+one excludes it. The graph of the stated
+fraction stays inside the rectangle and
+is part of the boundary. A vertical line
+meets it at most once. A nonvertical affine
+line meets it at most twice, by
+cross multiplication. No affine function
+is equal to this fraction on an interval,
+as comparing coefficients after
+multiplication by \(3/4-c\) shows.
+A finite union of polyhedra has boundary
+contained in finitely many affine lines.
+
+In the new coordinates the inequality is
+\(u/5+v/4<1\), and the rectangle bounds
+are again linear after the reciprocal
+change. For the full result use
+\(m=b/(1-c)\) and \(n=-bc/(1-c)\) as
+in Theorem~\ref{thm:insert}. Substitution
+gives
+\[
+ m=v/u,\qquad n=(1-v)/u .
+\]
+Thus an affine inequality in \(m,n\) is
+affine in \(u,v\) after fixing the sign
+of \(u\) and clearing that denominator.
+The two poles \(b=0,c=1\) coincide with
+the two crossings of the remote receivers
+with the common receiver \(X\), which
+are excluded in a generic marked layout.
+The sign choices produce a finite union
+of polyhedra. On the additional slice
+\(m=1\), where \(u=v\), the two mutual
+parameters are both
+\((a-d)/(a-d+c)\), with difference from
+\(1\) equal to \(-c/(a-d+c)\).
+After fixing signs, the window and
+order tests on this slice are therefore
+linear in \(a,d,c\). Eliminating \(a,d\)
+gives intervals of \(c\), which give
+intervals on \(u=v\).
+For fixed remote parameters, exclude any
+remote mark coinciding with a retained
+intersection on its receiver. After those
+finitely many coordinate cuts, the open
+choices of \(a,d\) can avoid the remaining
+genericity exclusions.
+\end{proof}
+
+This transformation has a geometric compatibility condition.
+If two different patches compare their contacts on
+one fixed old receiver, their reciprocal coordinates
+have the same pole precisely when their common
+receiving line is the same. Three distinct fixed
+lines have no concurrence. With a shared pole,
+the two choices of normalized reciprocal
+coordinate are related affinely, and the contact
+order becomes an affine comparison after fixing
+the sides of that pole. Each patch uses two marks
+on its common receiver. In rank four at most two
+patches can use one common receiver when their
+marks are distinct. Thus direct repeated
+identification of equal poles does not supply
+an unbounded chain of patches. A remaining question
+is whether distinct poles can be reconciled using
+several active boundary comparisons.
+
+\section{Two specified remote points}
+
+In the setting of Theorem~\ref{thm:quartic-insertion},
+pin one marked point of \(P\) on a fixed receiver and
+one marked point of \(Q\) on a fixed receiver.
+They may range independently along their respective
+fixed lines. Write their affine coordinates as \(b,c\)
+and their homogeneous vectors as \(s=s(b)\), \(t=t(c)\).
+The prescribed points are subject to genericity.
+
+\begin{theorem}\label{thm:bilinear-pins}
+The allowable pairs \((b,c)\) admit a finite
+Boolean description by inequalities of the form
+\[
+ A b c+B b+C c+D>0
+\]
+and their equalities. For a fixed rational pair,
+the generic extension is decidable by strict
+linear systems in the coordinates of \(R=P\cap Q\).
+An affirmative test gives rational lines that
+pass through the two specified marks exactly.
+\end{theorem}
+
+\begin{proof}
+Discard a pin at a retained crossing, and discard
+coincident pins. A line through \(s\) and \(R\)
+has equation proportional to \(s\times R\);
+analogously the second is proportional to
+\(t\times R\). Choose the signs of these
+two proportionalities and branch on the two
+open coefficient cones used in
+Theorem~\ref{thm:quartic-insertion}.
+Their membership rows in the variable \(R\)
+are of the form \(a\times s\) or \(d\times t\)
+up to sign. Signs needed at \(R\) against
+fixed receiving lines are also linear tests.
+The cross product of the two new line
+equations is proportional to
+\[
+ ((s\times t)\cdot R)R .
+\]
+Thus the condition on the orientation coefficient
+in \eqref{eq:joint-quartic-order} contributes
+one more row, \(s\times t\) up to sign.
+This gives the strict systems in the two
+coordinates of the common intersection.
+
+At a feasible \(R\), perturb it within the
+strict inequalities and use the same pencils
+through the fixed pins. A parallelism or
+a triple concurrence involving a new line
+is a proper polynomial condition unless a
+pin already lies on a retained crossing.
+The two pins are distinct, so the common
+intersection can move over an open set.
+One can therefore choose a rational generic
+point and retain both pins exactly.
+
+For the parameter description, use the
+sign test for linear feasibility from
+Theorem~\ref{thm:tree-point-region}.
+The normals of its homogeneous system
+are fixed rows, rows of the pencil in
+\(s\), rows of the pencil in \(t\), and the
+row \(s\times t\) belonging to both pencils.
+Each minor of at most three rows is either
+a polynomial linear in each of \(b,c\)
+or a product of such polynomials. Indeed
+a determinant with one row from each
+pencil and a fixed row is bilinear, unless
+two rows belong to the same pencil.
+In that case take their cross product
+using
+\[
+ (s\times a)\times(s\times d)
+   =((a\times d)\cdot s)s
+\]
+or its \(t\)-counterpart. Taking the dot
+product with the remaining row gives a
+second factor linear in each parameter.
+This applies also when \(a\) or \(d\)
+is the other pin, because \(s\times t\)
+belongs to both pencils. A determinant
+with all rows from one pencil vanishes.
+Smaller minors use fixed coordinate
+vectors in place of the other rows.
+All feasibility decisions therefore follow
+from the signs of finitely many bilinear
+or affine polynomials, including zeros.
+Conditions on the pins themselves add
+only linear tests or the equalities for
+coincidence.
+\end{proof}
+
+The cyclic transversal carrier of the
+single-block-cycle manuscript gives a
+five-line control with no artificial
+contact windows. Its sides \(A,B,C\)
+are cyclically oriented. The \(P\)-mark
+comes before the \(Q\)-mark on every
+side. Use no \(PQ\)-mark, and specify a
+positive side ratio \(r\) for \(P\) at
+\(A\) and a positive side ratio \(s\)
+for \(Q\) at \(B\).
+The possible pairs satisfy
+\[
+ r>s\quad\text{or}\quad rs\ne1 .
+\]
+Indeed \(P\)'s unique exterior side is
+\(B\) or \(C\), and \(Q\)'s is \(A\)
+or \(C\). They differ by the cyclic
+ratio argument. For exterior pair \(B,A\),
+the two positive \(C\)-ratios must be
+above \(1/r\) for \(P\) and below
+\(1/s\) for \(Q\), respectively.
+There is room for their strict order
+exactly when \(r>s\).
+For exterior pair \(B,C\), the free
+\(A\)-ratio of \(Q\) must lie between
+\(r\) and \(1/s\), giving \(rs<1\).
+For exterior pair \(C,A\), the \(B\)-ratio
+of \(P\) must lie between \(1/r\) and
+\(s\), giving \(rs>1\).
+In each case recover the remaining ratios
+by the signed product of \(-1\).
+Thus \((1/2,2)\) is excluded even
+though close pins on either side are
+allowed. The exact fixed-pins solver
+checks these cases independently.
+
+\section{A forced chart for a fixed-window response}
+
+Consider again the adjacent cubic pattern
+of Theorem~\ref{thm:insert}. Impose the
+common singleton on \(P\) and the mutual
+singleton on \(Q\). Take
+\[
+ -3<a<d<-2 .
+\]
+These are fixed open intervals and a fixed
+ordering of the common contacts. Retain the
+reciprocal coordinates \(u=1/b,\ v=1/(1-c)\)
+on the two remote receivers.
+
+\begin{proposition}\label{prop:forced-reciprocal-pole}
+In the positive \(u,v\) quadrant the following
+three portions of affine lines are boundary
+arcs of the response:
+\[
+ 2u-3v+1=0,\qquad 3u-4v+1=0,\qquad 3u-3v+1=0.
+\]
+They have no common finite point. Any
+separate projective changes of the two port
+coordinates that give a finite polyhedral
+representation of this response must
+therefore be affine in \(u,v\).
+Equivalently, their poles in the original
+affine coordinates must be the two
+crossings of the remote receivers with
+the common receiver.
+\end{proposition}
+
+\begin{proof}
+Here \(m=v/u>0\) and \(n=(1-v)/u\).
+Since \(a<d\), the condition \(t_P>0\)
+gives \(a-g(d)<0\). The required extreme
+position for \(Q\) now means \(t_Q>1\),
+since \(t_Q=m t_P>0\).
+Multiplying by the known denominator
+sign gives just
+\[
+ ua-vd+v-1<0,\qquad
+ (v-u)a+1-v<0 .
+\]
+The first inequality is easiest as
+\(d\) approaches \(-2\) from below.
+For \(u<v\), both are easiest as
+\(a\) approaches \(-3\) from above.
+The exact conditions are
+\(u>v-1/3\) and \(3u<4v-1\).
+For \(u>v\), the second inequality
+instead gives a lower bound of
+\((v-1)/(v-u)\) on \(a\).
+This lower bound must be below
+\(-2\) and \((1-3v)/u\), the two possible
+upper bounds. Both comparisons reduce to
+\(2u<3v-1\); the lower bound \(-3\)
+causes no further restriction because
+\(u>v\). At \(u=v\) feasibility is
+equivalent to \(v>1\).
+Thus within the positive quadrant the
+lower boundary is \(v-1/3\) when positive.
+The upper boundary is \((4v-1)/3\)
+for \(v<1\) and \((3v-1)/2\)
+for \(v>1\), where those strips are nonempty.
+This gives open arcs of all three lines.
+The first two lines meet at \(u=v=1\),
+which is not on the third.
+
+Each oblique arc is part of the graph
+of a projectivity from one port coordinate
+line to the other. A product of two
+projective coordinate changes again maps
+it to such a graph. If an open subarc
+lies in a finite union of affine lines,
+it lies on one of them identically, by
+clearing denominators. The affine graph
+must carry the new infinity on the first
+coordinate line to the new infinity on
+the second. Thus the two new poles must
+give a projective pair common to the
+three original graphs. Each affine graph
+contains the pair of infinities of
+\(u,v\), and there is no common finite
+point or mixed finite--infinite pair.
+Hence these infinities are forced.
+\end{proof}
+
+For example, use \(X:y=0\), \(Y:x=0\),
+\(Z:x+y=1\) for the first patch. Use
+the image under
+\[
+ (x,y)\longmapsto (x,\,2+x+3y)
+\]
+for a second patch. The shared receiver
+is \(Y\); its two common-receiver
+crossings have ordinates \(0,2\).
+The fixed windows in the two normalized
+charts are the same, and both local
+relations have the three active arcs.
+No one projective coordinate on \(Y\)
+can give polygonal responses on both
+patches by separate port changes.
+The replay also gives a simultaneous
+rational layout of the two patches.
+This incompatibility concerns the
+specified windows in a fixed background.
+In particular the bounded common-contact
+windows used here are inputs to the
+interval test.
+
+\section{Networks with different reciprocal poles}
+
+A patch consists of two new supports with a marked mutual
+intersection and the adjacent cubic pattern of
+Theorem~\ref{thm:insert}. Its common receiver belongs to the
+fixed layout, has only this patch's two new marks, and may
+constrain them by retained marks and a strict comparison.
+Its two distinct remote receivers also belong to the fixed
+layout. Common receivers are used by one patch only.
+Different patches share only remote receivers.
+There are no specified intersections between patches away
+from those receivers. Each remote receiver has at most four
+marks altogether, including retained ones. In any chosen
+orientation of its split, require every mark of one block
+to precede every mark of the other. Within a block require
+only distinctness. A free receiver imposes no comparison.
+The fixed supports and retained marks are generic and rational.
+
+Let the receiver graph have a vertex for each remote receiver
+and an edge for each patch. Common receivers are internal
+to the patches. A cactus is a graph whose blocks are bridges
+or simple cycles. Two parallel patches may be regarded as
+a cycle of length two.
+
+\begin{theorem}[Strict cuts in a fixed layout]\label{thm:patch-networks}
+The following generic extension problems have exact
+polynomial-time decision algorithms.
+\begin{enumerate}
+\item The receiver graph is a forest. Split orientations
+need not be chosen in advance.
+\item The receiver graph is a cactus and each split receiver
+has a fixed block orientation in an affine coordinate.
+\end{enumerate}
+On a consistently directed cycle, an open interval for a
+cut can be imposed by requiring the previous output to lie
+below the interval's upper end and the next input to lie
+above its lower end. Incorporate these bounds into the local
+relations. With the order directed from each patch's output
+to the next patch's input, let \(F_i(t)\) be the infimum of the
+output coordinates of patch \(i\) when its input mark
+is above \(t\). For empty feasible output use \(+\infty\).
+The cycle can be closed exactly when
+\[
+    (F_m\circ\dots\circ F_1)(t)<t
+    \quad\text{for some finite }t ,
+\]
+using the same receiver coordinate for the last output
+and the first input. No common reciprocal pole is required
+at any receiver.
+\end{theorem}
+
+\begin{proof}
+\emph{Forest.}
+Root the bipartite incidence tree of patches and remote
+receivers. A message delivered to a receiver is a union of
+open intervals for the single contact contributed by that
+patch. At a receiver, try each permitted orientation of the
+two blocks. In the first block, replace each child message
+by its infimum. In the second, replace it by its supremum.
+Include the fixed marks as constants. Empty child messages
+reject. These extrema express exactly whether a strict cut
+can be placed between the blocks. More explicitly, a
+first-block message can choose a value below the cut
+exactly when its infimum is below it. The second block
+uses the dual test. Children are independent once these
+bounds are imposed. A parent contact contributes another
+bound to the cut and therefore receives one open interval
+per orientation. Free receivers test only nonemptiness.
+
+At a patch, the input message clips one port of the finite
+union in Proposition~\ref{prop:curved-remote-pair}. Use each
+component of that message separately. On either side of a pole,
+its reciprocal image is an interval. Project the resulting
+fixed number of planar polyhedra to the other coordinate
+and transform the intervals back. The projection
+may be done on the open chambers: an extension obeys
+strict orders, so a small perturbation of the private lines
+can avoid the exceptional slice and all accidental incidences.
+The same argument gives global genericity after the independently
+constructed patches are assembled. Each intended order is strict.
+
+There are constantly many intervals per message.
+In the linear chart an endpoint after clipping is fixed
+or comes from a fixed projected boundary evaluated at one
+clipping endpoint. After the two reciprocal changes it is
+therefore fixed or a rational fractional linear transform
+of one old endpoint. Such transforms compose by multiplying
+two-by-two matrices. Clearing denominators, coefficient
+bit lengths grow by at most the sum of the local matrix
+bit lengths plus a constant per multiplication. The receiver
+steps only select and compare endpoints. This gives
+polynomial bit cost as well as a polynomial number of steps.
+
+\emph{Fixed orientations.}
+Give each split receiver a scalar cut, in its specified
+orientation. A retained mark puts an open lower or upper
+bound on that cut. A cut can be reflected together with its
+coordinate for one local calculation. A patch whose input
+mark is above its input cut and whose output mark is below
+its output cut is directed from input receiver to output
+receiver in those coordinates.
+At a free receiver no cut is needed. A patch incident to
+one free receiver gives only a one-sided cut bound on its
+other receiver. This follows by projecting onto the single
+constrained mark and taking the appropriate extremum. A
+patch incident to two free receivers is independent. Thus
+we may remove all free receivers before processing the
+cactus, with these unary bounds retained.
+
+Let \(R_i\) be the local relation of two remote marks
+of a directed patch in the chosen affine coordinates.
+Common-receiver restrictions and any static mark windows
+are part of \(R_i\). If \(R_i\) is empty reject.
+Define
+\[
+  F_i(t)=\inf\{ x: y>t,\ (y,x)\in R_i\}.
+\]
+A patch between given cuts \(t\) and \(s\) is feasible
+exactly when \(F_i(t)<s\): that strict inequality
+means that an attainable \(x<s\) exists.
+The function is nondecreasing. At a finite argument
+\(t\), it equals its right limit, since the set defining it
+is the union of the sets defining \(F_i(t+h)\) for \(h>0\).
+At \(-\infty\) use its limit from finite arguments.
+Set \(F_i(+\infty)=+\infty\), so an empty
+predecessor state stays empty.
+
+Each \(F_i\) is a piecewise constant or rational fractional
+linear function with a bounded number of pieces. Its finite
+breakpoints are real algebraic numbers of degree at most two.
+To see this, in each fixed reciprocal chamber the condition
+\(y>t\) adds one bound to the input coordinate, fractional
+linear in \(t\). If \(t\) crosses the pole it can also be
+vacuous or impossible. Project the local polyhedron after that
+clipping. Every finite output endpoint in its reciprocal
+coordinate is fixed or affine in the added bound.
+Inverting the output chart makes it fractional linear
+in \(t\). Include unbounded endpoints and endpoints at
+chart limits. Testing whether a branch is nonempty and taking
+the envelope requires only comparing constantly many
+fractional linear expressions. Cross multiplication after
+checking denominator signs uses polynomials of degree at most
+two.
+
+Write \(S\) for any finite union of permitted open cut
+intervals at an intermediate vertex and define
+\[
+   C_S(h)=\inf\{z\in S:z>h\}.
+\]
+It is nondecreasing, with pieces that are identities or
+constants. The value is \(+\infty\) when the set is empty.
+If the current reachable cut set is \(S\cap(h,\infty)\),
+the next cut must be strictly above
+\(F_i(C_S(h))\). In fact monotonicity gives necessity, and
+the right-limit property lets one choose a permitted
+predecessor arbitrarily near its infimum to achieve any
+strictly larger next cut. This proves iterated propagation.
+Starting at a cut \(t\) and propagating around a consistently
+directed cycle, including each intermediate \(C_S\), yields
+a function \(H\). The cut values that close the cycle are
+exactly \(t>H(t)\). With unrestricted intermediate cuts
+this is the displayed test. For a nonempty open interval
+\((a,b)\), existence of a cut in \((a,b)\) between marks
+\(x,y\) is equivalent to \(x<y,\ x<b,\ y>a\). This
+justifies moving the static cut interval into the mark
+windows in the statement.
+
+\emph{Cactus.}
+Eliminate leaf blocks at their one articulation receiver.
+At each receiver keep its current open domain, initially
+given by retained marks. A patch is helped at an end by
+increasing its cut if its mark must lie below it, or by
+decreasing the cut if its mark must lie above it. For a
+bridge, existence of a cut in the eliminated endpoint's
+domain gives a one-sided bound at the remaining end.
+It is computed from the appropriate infimum or supremum
+by evaluating a transfer or taking a preimage. An empty
+internal cut domain rejects immediately.
+
+For a leaf cycle, suppose that at an internal vertex the
+same motion of its cut helps both incident patches. Any
+two separately feasible choices of this cut can then be
+combined by taking the more helpful of them, which is
+still in its domain. Deleting that vertex and sending two
+independent one-sided bounds is therefore exact.
+The block becomes a path. Successively eliminating its
+leaves leaves one-sided bounds at the articulation.
+
+Otherwise at every internal vertex the two incident
+patches are helped in opposite directions. Traverse the
+cycle starting at the articulation. Reflect each internal
+cut coordinate as needed so that the arrival mark is
+below the cut and the departure mark above it. At the
+initial articulation choose coordinates so that the
+departure mark is above its cut \(t\). At the last arrival
+use the same coordinate for a required lower mark, or
+the reflected coordinate for a required upper mark.
+The exact return test is then \(H(t)<\sigma t\) with
+\(\sigma=1\) or \(-1\), respectively. For \(\sigma=-1\)
+this already defines a one-sided bound. Impose the
+articulation's own domain separately.
+
+\emph{Complexity of a directed return.}
+When successive nondecreasing piecewise functions are
+composed, the inverse image of each new breakpoint has at
+most two boundary points, even at a jump or plateau.
+Thus the number of pieces is bounded by a linear function
+of the total number of input pieces along the path.
+On nonconstant pieces the maps compose by rational
+two-by-two matrices. A constant piece carries one algebraic
+number, transformed by rational matrices. Hence coefficients
+remain of polynomial bit length and all piece endpoints and
+constant values have degree at most two. Compare these
+numbers by rational root isolation. The strict test
+\(\sigma t>H(t)\) adds roots of degree at most two on nonconstant
+pieces, and adds only the constant cut on a constant piece.
+Open projection ensures that the resulting allowed domain
+is a union of open intervals.
+
+For a bound over many nested cycles, consider the complement
+of the allowed return domain. Before inserting inherited
+cut gaps at non-articulation vertices, its number of interval
+components is linear in the length of the cycle. Insert one
+gap in one intermediate cut domain. It replaces a monotone
+prefix value by the upper endpoint of that gap on an interval
+of initial cut values, possibly unbounded. The suffix
+consequently has a constant value on that interval. The
+return function only increases. Inside the affected interval
+the new forbidden set, \(\sigma t\leq H(t)\), is an interval.
+Inserting the gap therefore adds at most one forbidden
+component. Disjoint gaps can be inserted one by
+one, including a half-line gap or an empty allowed domain.
+Intersections of permitted domains at the articulation
+take unions of their complements and charge inherited
+components only once. Thus the number of components of
+any message is linear in the size of its eliminated subtree
+of blocks. All matrix products and rational root operations
+described above have polynomial bit cost.
+
+Every projected choice has local witnesses with strict
+orders. Joint genericity and the original point--segment
+lift follow by perturbation just as in the forest case.
+\end{proof}
+
+\section{Reproduction and verification scope}
+
+Run the following commands from this note's directory.
+\begin{verbatim}
+python3 -B build_nine.py | diff -u certificates.json -
+python3 -B replay_nine.py | diff -u results.json -
+python3 -B controls.py | diff -u control-results.json -
+python3 -B two_wings.py | diff -u two-wing-results.json -
+python3 -B growth.py | diff -u growth-results.json -
+python3 -B adjacent-quartics.py | diff -u adjacent-quartics-results.json -
+python3 -B tree-returns.py | diff -u tree-returns-results.json -
+python3 -B pinned-ports.py | diff -u pinned-ports-results.json -
+python3 -B patch-networks.py | diff -u patch-network-results.json -
+python3 -B replay_nine.py --witness 222110110
+\end{verbatim}
+The last command returns the full point and segment witness of
+the unfrozen prescription.
+The Lean~4.19 file \texttt{ChordWindows.lean} verifies the
+intersection and fixed-point identities, elimination of finite
+strict lower and upper bounds, existence of strict cuts,
+interior order implications and the frozen-window sign
+obstruction. The marked line-order reduction, generic
+perturbation, carrier orbit coverage and tests are supported
+by the written proofs or the exact Python replay as
+specified above.
+The two-support replay checks nine fixed-triangle
+prescriptions and three further controls. Nine
+exact drawings give 2,432 point--segment tests.
+The file \texttt{QuarticSections.lean} verifies the
+vector identities for the pencil cut, its
+orientation and the sign bound in the fixed obstruction.
+The cone decomposition and extension theorem
+are written proofs. The tree replay implements
+single-support messages and checks 4,911 literal
+incidences and nonincidences across the branching
+and nested examples. It also checks the exact
+nonconvex leaf, a blocked transversal and nine
+samples around the curved two-port boundary.
+The projection for two-support nodes is a
+written proof. Lean checks the vector
+factorization for moving rows, the scalar
+threshold and the reciprocal-coordinate identity.
+The pinned-port replay checks the five pure carrier
+pin choices, nine decisions near the three active
+boundary lines, and 620 literal incidences and
+nonincidences. The full bilinear parameter
+description and the uniqueness of the chart
+are written proofs.
+The network replay restores two open chains with four and
+seven patches and a four-patch ring at a supplied strict
+cut. The checker verifies 10,225 literal point--segment pairs.
+The Lean file \texttt{ThresholdPaths.lean} checks the
+strict threshold identity, its list composition over
+extended reals, monotonicity, and elimination when
+both constraints are helped in the same direction.
+The geometric projection, piece count, and cactus
+complexity bound are written proofs.
+
+\paragraph{AI use.}
+OpenAI Codex (GPT-6) assisted with the derivations,
+implementation, verification and drafting of this local note.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://arxiv.org/html/2411.13985v4#S7}{arXiv:2411.13985v4},
+Sections 4.2 and 7.
+\bibitem{orders}
+C.\,C. Hsu. \emph{Line Orders for Rank-Four Segment Representability}.
+\href{https://doi.org/10.5281/zenodo.24766918}{Zenodo, version 2}, 2026.
+\bibitem{five}
+C.\,C. Hsu. \emph{Block-Separated Segment Obstructions}.
+Repository folder \texttt{research/value-ranked-extensions-2026-12-03/segments},
+including the rational six-support witness bank.
+\bibitem{eight}
+C.\,C. Hsu. \emph{Two Eight-Line Carriers and an Adjacent-Pair
+Elimination Rule}. Predecessor local note, Git revision
+\texttt{cfe12c4}, 2026.
+\end{thebibliography}
+\end{document}

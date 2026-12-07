@@ -1,0 +1,3593 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One Block Cycle in Rank-Four Segment Orders},
+pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{One Block Cycle in Rank-Four Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A rank-four marked line carrier has up to two blocks at
+each support. Splitting supports into block occurrences
+produces paths and cycles. We show that a single block
+cycle always satisfies the determinant parity relaxation.
+The proof orients marked edges using interlacement of the
+two occurrences of each support. It also applies when
+the edges participating in parity constraints form paths
+after splitting. For chord drawings of a single block
+cycle we give a sufficient circular-distance condition
+and an infinite family meeting it. A seven-support
+example has incompatible chord orders at the regular
+polygon, and a nonregular rational polygon in the same
+cyclic order realizes the carrier.
+Exact certificates settle every quartic single-cycle
+prescription through nine supports. At arbitrary size
+we classify the case in which both pairs at every
+support are already marked, and all such carriers
+are realizable.
+We also prove realizability of every single-cycle
+prescription on a cycle square. Theorem~\ref{thm:full-square-classification}
+classifies every split prescription on a cycle square
+of at least seven supports by a parity condition.
+Corollary~\ref{cor:square-deletion} gives exponentially
+many vertex-minimal obstructions in this class.
+An explicit chord-and-tangent construction handles every
+single block cycle and every union of paths at arbitrary
+size, and gives a polynomial algorithm for these cases.
+Any block path or cycle attached to the rest through
+at most two supporting lines can be deleted and restored,
+with retained lines and marks fixed. A three-line
+interface already has a complete five-support obstruction.
+A diagonal projective test decides alignment of two fixed
+three-line interfaces. A different five-support carrier
+forces unequal exterior indices of two cyclic transversals.
+Theorem~\ref{thm:exterior-triangles} gives an exact
+three-ray relation and a joined pair with one forbidden
+output sign pair. Proposition~\ref{prop:exterior-capacity}
+bounds direct overlaps of these fully marked pieces.
+Several disjoint two-line interfaces can be prescribed
+together. This settles forest-shaped interaction between
+block components and yields a reduction through the
+shared supports for some cyclic interactions.
+We also construct rings in which each piece attaches to
+two pairs of shared lines, including some recurrent private
+supports that meet both members of a pair.
+A two-scale construction treats components with
+three neighbors, and cross-ratio identities describe
+the first obstruction to prescribing four directions
+independently. Choosing the centers on conics handles
+four-neighbor components when these form an independent
+set, and open direction choices along a tree cover
+a forest of high-interaction components. When such
+components form one cycle, a local ratio equation
+controls the closing directions. Some networks
+with several interaction cycles can instead place
+low-degree components after receiving one or two
+independent directions. Local smoothing to private
+matched pairs removes the interaction-graph restriction
+for another class of carriers. A fixed-guide
+construction also covers private paths with both
+blocks used, some branching private trees, and every
+private cycle for any generic fixed drawing of its free supports.
+\end{abstract}
+
+\section{Determinant parity as an orientation constraint}
+
+In the marked-line reduction of the rank-four segment
+question of Dobler et al.~\cite{dobler,orders}, the carrier
+is a simple graph with degree at most four. Each edge
+marks the intersection of two generic supporting lines.
+A prescribed split demands that one block of at most
+two contacts precede another block of at most two.
+A carrier may also have free supports. Here we work
+with two blocks per support, allowing empty blocks
+and completions of the free supports. Any realization
+of a completed prescription realizes the original.
+The original closed segments permit ordinary crossings
+and overlaps.
+
+Let \(\beta_i(j)\) equal \(+1\) or \(-1\) according
+to which block contains the contact with \(j\) on
+support \(i\). A triangle is crossed at \(i\) if
+its two \(i\)-contacts belong to different blocks.
+The determinant parity relaxation~\cite{chart} takes
+an alternating sign \(\chi(i,j,k)\) for each triple,
+with a sign \(s(i,j)=-s(j,i)\) for its triple with
+the line at infinity. Its equation at a crossed site is
+\begin{equation}\label{eq:sign}
+ \chi(i,j,k)=t_i\,\beta_i(j)\,s(i,j)\,s(i,k).
+\end{equation}
+The row sign \(t_i\) accounts for the choice of direction
+of the block comparison. These equations only impose pairwise comparisons.
+A satisfying assignment may still violate the three-term
+Grassmann--Pl\"ucker sign conditions.
+
+\begin{proposition}\label{prop:orient}
+The parity relaxation is satisfiable if and only if
+the marked edges admit an antisymmetric orientation
+sign \(w(i,j)\) such that, for each marked triangle
+crossed at both \(i\) and \(j\),
+\begin{equation}\label{eq:pivot}
+ w(i,k)\,w(j,k)=\beta_k(i)\,\beta_k(j).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At the two sites the equations for the same alternating
+triple agree precisely when
+\[
+ t_i\beta_i(k)s(i,k)
+ = t_j\beta_j(k)s(j,k).
+\]
+Here \(s(j,i)=-s(i,j)\) cancels the sign change for
+interchanging the first two arguments of \(\chi\).
+Crossing at each of \(i,j\) changes the sign of its
+block label when substituting the contact with \(k\).
+Set
+\[
+ w(i,k)=t_it_k\,\beta_i(k)\beta_k(i)\,s(i,k).
+\]
+This is antisymmetric, and the preceding equation is
+equivalent to \eqref{eq:pivot}. Conversely choose
+all \(t_i=1\) and recover \(s\) from this formula.
+Every unordered triple can be assigned its \(\chi\)
+value from any available comparison. With more than
+one comparison, \eqref{eq:pivot} gives equality
+after sign normalization. A triple with at most one
+comparison has no compatibility restriction.
+\end{proof}
+
+\section{Circular orders from the block graph}
+
+Make one vertex for each occurrence of a block
+and connect the occurrences of every marked edge.
+Retain the edges of all marked triangles crossed
+at two or three supports. This graph has maximum
+degree two. Only these edges appear in the tests
+of Proposition~\ref{prop:orient}.
+
+\begin{theorem}\label{thm:circle}
+Suppose the retained block-occurrence graph is a
+union of paths, allowing isolated vertices, or one
+cycle containing all occurrences. Then the parity
+relaxation is satisfiable. In particular this
+holds if the full block-occurrence graph is one
+cycle containing all occurrences.
+\end{theorem}
+
+\begin{proof}
+Put the occurrences around a circle, using the cycle
+or concatenating the paths in any order. Every
+retained marked edge connects consecutive positions.
+Each support's two occurrences are endpoints of a
+chord in this order. Orient each retained edge in the
+forward cyclic direction when its two chords do not
+interlace, and in the reverse cyclic direction when their
+endpoints alternate. The orientations of edges outside
+the retained graph are arbitrary.
+
+Consider a triangle crossed at \(i,j\) and not at \(k\).
+The two contacts at the same occurrence of \(k\) form
+a consecutive run \(i,k,j\) or its reverse. The other
+occurrences of \(i,j\) are adjacent, by their marked
+edge, and hence lie on the same arc between the two
+occurrences of \(k\). Exactly one of the two chords
+\(i,j\) interlaces with chord \(k\). Reversing exactly
+one of the two edges of the run makes both edges enter
+its middle occurrence, or both leave. This is the
+same-block case of \eqref{eq:pivot}.
+
+If the triangle is crossed at all three supports, its
+edges occupy three disjoint adjacent pairs \(ij,jk,ki\)
+of positions. For the cyclic order \(ij,jk,ki\) of the
+pairs, the orientation rule directs \(i\) to \(j\),
+\(j\) to \(k\), and \(k\) to \(i\). At pair \(ij\)
+the other occurrence of \(j\) precedes that of \(i\)
+along the complementary arc. Thus the pair order \(ij\)
+gives nested endpoints, while the order \(ji\) gives
+interlaced endpoints and is reversed. The same argument
+applies at the other pairs. Reversing the cyclic
+order of the pairs reverses the directed triangle.
+One edge therefore enters and one leaves at every
+pivot, as demanded by the opposite-block case of
+\eqref{eq:pivot}. These cases give all required
+equalities. Deleting retained edges from a spanning
+cycle leaves only paths unless the whole cycle remains.
+\end{proof}
+
+The orientation argument gives an explicit satisfying
+assignment to the parity equations. It leaves the
+three-term sign relations and straight realizability
+as further decisions in general.
+
+\section{A sufficient condition for straight chords}
+
+In a single spanning block cycle of length \(N\),
+index the occurrences modulo \(N\). For every
+position \(a\), write \(a'\) for its partner occurrence
+of the same support. For each adjacent pair \(a,b\)
+consider the three circular distances
+\begin{equation}\label{eq:distances}
+ \operatorname{dist}(a,b'),\qquad
+ \operatorname{dist}(a',b),\qquad
+ \operatorname{dist}(a',b').
+\end{equation}
+Circular distance is the shorter number of steps
+along the cycle.
+
+\begin{theorem}\label{thm:chords}
+If all distances in \eqref{eq:distances} are at
+least \(d\), and \(28d^2>22N\), the prescription
+has a rational line layout and hence a non-strict
+segment representation. The initial limiting
+construction uses chords of a regular \(N\)-gon.
+\end{theorem}
+
+\begin{proof}
+Let \(p_a\) be the unit-circle point in position \(a\)
+and use one chord for each occurrence pair. With
+\(t=\pi/N\), the affine function of the chord \(bb'\)
+evaluated at \(p_x\), up to a nonzero constant
+independent of \(x\), equals
+\[
+ l(p_x)=\sin((x-b)t)\sin((x-b')t).
+\]
+For \(a,b\) consecutive the absolute value at \(p_a\)
+is at most \(\sin(\pi/N)\le\pi/N\). At \(p_{a'}\)
+it is at least \(\sin^2(d\pi/N)\). Since \(d\le N/2\),
+the latter is at least \(4d^2/N^2>\pi/N\)
+using concavity of sine and \(\pi<22/7\).
+Thus \(\lvert l(p_a)\rvert<\lvert l(p_{a'})\rvert\).
+
+On the affine line \(p_a+u(p_{a'}-p_a)\), the
+intersection parameter is \(u=A/(A-B)\)
+where \(A=l(p_a)\), \(B=l(p_{a'})\).
+The strict bound \(A^2<B^2\) gives \(u<1/2\),
+by multiplying \(2u-1=(A+B)/(A-B)\) by the positive
+\((A-B)^2\). Therefore each marked intersection
+adjacent to \(a\) is on the \(a\)-side of the chord
+midpoint. Interchanging \(a,a'\) gives the
+opposite half-line for its other block.
+Every marked pair is transverse. A sufficiently
+small generic perturbation of the lines preserves
+these strict separations and avoids all unmarked
+parallel or multiple intersections. The lines
+can be chosen rational.
+\end{proof}
+
+\begin{proposition}\label{prop:modular}
+For every integer \(h\ge2\) there is a simple
+four-regular carrier on \(h(2h+1)\) supports
+with one block cycle satisfying
+Theorem~\ref{thm:chords}.
+\end{proposition}
+
+\begin{proof}
+Let \(g=2h+1\), \(N=2gh\), and pair the occurrences
+by
+\[
+ P(i)=(1-2g)i+g\pmod N .
+\]
+The composition differs from \(i\) by
+\(N(4i-2)\), so this is an involution.
+Its displacement \(g(1-2i)\) is an odd multiple
+of \(g\) modulo \(N\), giving circular distance at
+least \(g\) to its partner. For consecutive \(i,j\),
+the partners are at distance \(2g-1\), since
+\(2g-1\le N/2\). Then all three distances in
+\eqref{eq:distances} are at least \(g-1=2h\).
+The inequality \(28(2h)^2>22(2gh)\) holds for \(h\ge2\).
+
+Distinct occurrence positions next to each other
+cannot represent the same support. If two cycle edges
+represented the same support pair and shared one
+position, the other two positions would be partners
+at distance two. If the cycle edges were disjoint,
+the two partners of consecutive positions would be
+consecutive. Both contradictions follow from the
+distance bounds. Thus each support has four
+distinct neighbors, and each of its two occurrences
+supplies one pair of contacts.
+\end{proof}
+
+\section{A regular polygon control}
+
+Use the following block cycle as a fixed-geometry control. The superscript is the occurrence number
+of that support.
+\[
+ 0^0,\,3^0,\,5^1,\,1^1,\,6^0,\,3^1,\,1^0,\,
+ 4^1,\,6^1,\,2^1,\,5^0,\,0^1,\,4^0,\,2^0 .
+\]
+The blocks of support \(1\) are \(\{3,4\}\)
+and \(\{5,6\}\).
+In the regular polygon, with parameter increasing
+from \(1^0\) toward \(1^1\), let \(u_j\) denote the
+intersection parameter with support \(j\). The
+replay encloses \(u_5-u_3\) in \([1.056,1.057]\)
+and \(u_6-u_3\) in \([-0.032,-0.031]\).
+The two marks of the second block straddle one
+of the first. The enclosures use the chord
+formula, alternating arctangent sums for Machin's
+identity for \(\pi\), and a rational Taylor
+remainder bound for sine. This is a certificate
+for the regular polygon.
+
+A rational assignment of circle points with the same
+cyclic order, using the stereographic parameters in
+the replay, realizes all the required separations.
+The lift has 28 points and 14 segments. The three
+modular examples at \(h=2,3,4\) add 14,696 literal
+point--segment checks. All incidences and
+nonincidences in these lifts are checked with
+rational arithmetic.
+
+The earlier checks cover the two local orientation
+templates, the midpoint inequality, and the modular
+involution and bound. The determinant reduction,
+circular order argument, and general chord
+construction are written proofs. The full one-cycle construction is stated in Theorem~\ref{thm:circular-offset}. The general recognition problem remains open.
+
+\section{A complete finite range}
+
+\begin{theorem}\label{thm:nine}
+Every simple four-regular carrier on at most nine supports
+whose block occurrences form one cycle has a rational
+line layout.
+\end{theorem}
+
+\begin{proof}
+For five through nine supports, the carrier counts up to
+isomorphism are \(1,1,2,6,16\). The checker verifies
+the counts independently by computing the number of
+labeled graphs with a given degree vector.
+Remove one vertex of degree \(d\) from the vector.
+If \(c_j\) other vertices have degree \(j\), choose
+\(r_j\) of them as its neighbors, with \(\sum_j r_j=d\).
+Their degrees decrease by one. The number of choices
+is \(\prod_j\binom{c_j}{r_j}\); the number of completions
+depends only on the sorted remaining vector. The recursion
+ends at the all-zero vector. In the resulting degree-four
+case at most nine supports, disconnection is impossible
+since each component would have at least five. The checker
+verifies that the archived carriers have degree four,
+are pairwise nonisomorphic, and that the sum of
+\(n!/\lvert\operatorname{Aut}(G)\rvert\) equals the
+labeled count. Thus every carrier type is represented.
+
+For each carrier, enumerate the three ways of dividing
+four neighbors into two pairs at every support.
+Keep precisely the profiles whose occurrence graph
+is connected and hence a cycle. For each profile
+orbit under the carrier automorphisms, the archive
+gives integer slopes and intercepts. The checker
+verifies all triple nonconcurrences and all block
+comparisons by integer arithmetic. It checks that
+the orbits exhaust the requested profiles. There are
+26,314 rational representatives and 156,544 profiles
+with labels fixed on their representative carriers.
+At nine supports the corresponding counts are
+24,611 and 135,900. Each exact line layout
+gives the original segment representation.
+\end{proof}
+
+\section{When both pairs at every support are marked}
+
+For a split support with blocks \(\{a,b\}\) and \(\{c,d\}\),
+the elementary shortening rule replaces its occurrences
+with marked edges \(ab\) and \(cd\) when both pairs are
+unused \cite{smooth}. This section treats the fully
+obstructed case where both pairs are already marked at
+every support.
+
+\begin{theorem}\label{thm:blocked}
+Let a simple four-regular carrier have two prescribed
+pairs at every support and a single cycle on its
+block occurrences. Suppose both pairs are marked
+edges at every support. The carrier is \(K_5\),
+\(K_{2,2,2}\), or \(C_n^2\) with \(n\ge7\).
+In the \(C_n^2\) case the split is forced.
+In every case the given prescription has a rational
+realization.
+\end{theorem}
+
+\begin{proof}
+A triangle whose two contacts at each support lie in
+the same block would give an entire separate three-cycle
+on the block occurrences. This is impossible here.
+
+Suppose four supports form a clique. Each of the four
+has one neighbor outside the clique. At each support
+that neighbor must share a block with a clique neighbor,
+so every outside neighbor used this way is adjacent
+to at least two of the four clique vertices.
+The multiplicities are either four or two and two.
+With four, the carrier is \(K_5\) by connectivity and
+degree four. With two and two, let \(X\) serve \(A,B\)
+and \(Y\ne X\) serve \(C,D\). The blocks at \(A,B\)
+must pair their contact with \(X\) with their mutual
+contact. At \(X\) the contacts with \(A,B\) cannot
+be paired, by the three-cycle condition. To pair
+either of them with another neighbor of \(X\), that
+neighbor must be \(C\) or \(D\). Neither has a
+slot for \(X\), a contradiction.
+
+We may therefore assume the carrier is \(K_4\)-free.
+The induced graph on the four neighbors of a support
+has a perfect matching formed by its two prescribed
+pairs, and it has no triangle. If it consists of
+two disjoint edges, then each contact in either
+pair lies in exactly one triangle with the support.
+The other two supports of that triangle are then
+forced to pair its two contacts as well. This would
+give a three-cycle of blocks. The remaining possible
+induced neighbor graphs are \(P_4\) and \(C_4\).
+
+Take the simplicial complex of vertices, edges and
+triangles of the carrier. The vertex links \(P_4\)
+and \(C_4\) make it a connected compact
+triangulated surface, with boundary vertices of
+the first type. Let \(b\) and \(i\) be the counts
+of boundary and interior vertices. Its edge count
+is \(2(b+i)\) and the triangle count is
+\((3b+4i)/3\). Thus the Euler characteristic is
+\(i/3\). If the surface is closed it has at most
+six vertices, giving the four-regular
+six-vertex graph \(K_{2,2,2}\). If it has boundary
+and \(i>0\), the positive Euler characteristic
+forces a disk, with \(i=3\).
+
+To rule out the disk, embed it on the sphere with
+one outer face. This even-degree plane graph has
+a checkerboard coloring of faces. Color the outer
+face black. At a vertex, the two possible adjacent
+pairings in its circular order either follow the
+two black corners or the two white corners.
+Think of the black faces as disks. Whenever a
+pairing follows the white corners, add a narrow
+band joining the two incident black disks across
+the vertex. The boundary components of these
+disks and bands are exactly the smoothed block
+cycles. This follows locally at each vertex,
+since adding the band replaces the two black
+corner arcs by the two white corner arcs.
+If \(B_{\mathrm{sel}}\) is the multigraph of
+selected bands, the number of boundary components
+is \(c+(\lvert E(B_{\mathrm{sel}})\rvert-\lvert V(B_{\mathrm{sel}})\rvert+c)\), where
+\(c\) is its component count. The disks and bands
+have Euler characteristic \(\lvert V\rvert-\lvert E\rvert\),
+and each connected component is a genus-zero
+surface in the sphere. The two terms \(c\) and
+\(\lvert E\rvert-\lvert V\rvert+c\) thus count components
+and cycle rank, respectively. One boundary component
+requires a tree.
+
+At a boundary support, the perfect matching in
+its link \(P_4\) pairs the two corners adjacent
+to the outer corner. Both are white. Each of
+the \(b\) boundary vertices therefore forces a
+selected band from the outer black face to the
+opposite black triangle. A tree has no parallel
+edges, so those \(b\) bounded black faces are
+distinct. If \(M\) denotes the number of bounded
+black faces, counting the face-side incidences
+of black faces gives \(b+3M=2(b+3)\).
+Together with \(M\ge b\) this implies \(b\le3\).
+A simplicial boundary cycle has length at least
+three. If its length is three, its vertices form
+a triangle of the clique complex whose three
+edges are all on the boundary. It cannot share
+an edge with any other face, so the connected
+triangulated surface would be a single face.
+This contradicts degree four.
+
+The last case has all links \(P_4\). By the
+locally \(P_4\) classification of Hall \cite{hall,laskar},
+the graph is \(C_n^2\) with \(n\ge7\).
+A short way to see this is to call an edge double
+if it lies in two triangles. At a support \(v\)
+with link \(a,b,c,d\) in path order, its double
+neighbors are \(b,c\). The edge \(bc\) cannot be
+double. Otherwise the two double neighbors of
+\(b\) would be \(v,c\), making \(ba\) single.
+The two single neighbors \(v,b\) of \(a\)
+would then be adjacent, contrary to the
+nonadjacent endpoints of its link. The double
+edges form cycles with every distance-two edge
+in such a cycle present and single. Length three
+would identify a double and a single edge. Length
+four gives a distance-two edge with two common
+neighbors. At lengths five and six, the required
+distance-two edges also give at least two common
+neighbors to a single edge. Thus the length is
+at least seven. The four specified contacts on
+each such cycle account for all neighbors, leaving
+one cycle by connectivity.
+
+The \(P_4\) link has a unique perfect matching.
+Along the underlying cycle this pairs
+\(v-2,v-1\) and \(v+1,v+2\) at \(v\).
+Give support \(v\) the tangent line to the unit
+circle at angle \(2\pi v/n\).
+On the oriented tangent at \(v\), the intersection
+with a tangent at angle difference \(\theta\) has
+coordinate \(\tan(\theta/2)\) measured from the
+tangency point. For the four marked neighbors
+the angles are \(\pm2\pi/n,\pm4\pi/n\).
+The two required blocks lie on opposite sides
+with distinct contacts. A generic rational
+perturbation of the tangents preserves strict
+separations. The \(K_5\) and \(K_{2,2,2}\)
+cases follow from Theorem~\ref{thm:nine}.
+\end{proof}
+
+Tangent replays on seven, twelve and twenty-three
+supports check a further 5,776 literal point--segment
+pairs. Lean verifies the disk Euler count and
+the boundary-count inequality. The topological
+argument and tangent construction are written
+proofs. Theorem~\ref{thm:blocked} leaves the carriers with only
+one occupied shortcut at some support to further analysis.
+
+\section{All single block cycles on a cycle square}\label{sec:single-squares}
+
+Write the four neighbors of a support \(v\) in
+\(C_n^2\) as \(v-2,v-1,v+1,v+2\), with indices
+modulo \(n\ge5\). There are three splits. The
+same-side split pairs the two negative and the
+two positive steps. The near--far split pairs
+the two steps of absolute value one and the
+two of absolute value two. The third split pairs
+\((-2,+1)\) and \((-1,+2)\).
+
+\begin{theorem}\label{thm:all-squares}
+For every \(n\ge5\), every split prescription
+on \(C_n^2\) whose block occurrences form a
+single cycle has a rational segment realization.
+\end{theorem}
+
+\begin{proof}
+First suppose the prescription has only same-side
+splits and near--far splits. If every split is
+near--far, the distance-one edges form their own
+block cycle and the distance-two edges form one
+or two further cycles. Otherwise, list the
+same-side supports in cyclic order, and consider
+each gap between successive ones. A cut
+immediately before a support meets the three
+wires in the following order, which is a choice
+of labels rather than a geometric placement.
+\[
+ \text{near edge},\qquad
+ \text{far edge ending there},\qquad
+ \text{far edge bypassing it}.
+\]
+A near--far support keeps the first wire and
+swaps the other two. A same-side support pairs
+the first and second left wires, pairs the
+first and third right wires, and connects the
+third left wire to the second right wire.
+For a gap of even length, the cup at its
+left end and cap at its right end connect to the
+remaining wire as a single path. For a gap of
+odd length the swap of the far wires lets the
+cup and cap close a separate circuit, and
+leaves one path. Thus there is one overall
+cycle plus one extra circuit per odd gap.
+In particular, when a near--far support occurs
+in a single cycle with same-side supports,
+its run of near--far supports has positive
+even length.
+
+We record an insertion valid for an arbitrary
+split prescription on a cycle square. For four
+consecutive retained supports \(A,B,C,D\),
+replace the subpath \(B,C\) by \(B,C',B',C\).
+The lost marks are \(BC,AC,BD\).
+The new near marks are \(BC',C'B',B'C\),
+and the new far marks are \(AC',BB',CC',B'D\).
+The added supports \(B',C'\) take near--far
+splits. Every retained support keeps its split
+of step positions. This generalizes the local
+near--far insertion of~\cite{cycle-square}.
+
+Keep all old lines fixed. Choose \(p\) on \(B\)
+sufficiently near \(BD\), avoiding every old
+intersection on \(B\). Choose \(q\) on \(C\)
+near \(AC\) in the same way. Let \(B'\) approach
+\(B\) by tilting it through \(p\), and let
+\(C'\) approach \(C\) through \(q\).
+There is a sufficiently small open choice in
+which every retained contact replacing \(BC\),
+\(AC\) or \(BD\) is inside the old block at
+which it is received. At \(B'\) the two near
+contacts approach \(BC\), and the two far
+contacts approach \(p\) and \(BD\).
+These sets are separated because \(p\) was
+chosen near \(BD\) and \(BD\ne BC\).
+The same argument applies at \(C'\) with
+\(q,AC\). After the strict inequalities hold,
+a further generic perturbation of the two new
+lines gives rational lines and leaves the old
+lines fixed. This proves the insertion even
+when the retained endpoint splits differ
+from near--far.
+
+Now induct on \(n\), with Theorem~\ref{thm:nine}
+providing the bases \(n=5,6\).
+If a support uses the third split, its two
+pairs are at distance three from each other
+along the old cyclic order, so neither pair
+is marked when \(n\ge7\).
+Apply the smoothing rule of~\cite{smooth} with
+the two virtual contacts in the original block
+slots. The new carrier is \(C_{n-1}^2\)
+in the shortened cyclic order. The only pairs
+that become newly adjacent in the square are
+\(\{v-2,v+1\}\) and \(\{v-1,v+2\}\).
+The block cycle is shortened by replacing each
+of the two occurrences of \(v\) by an edge
+between its two former neighbors on the block
+cycle. It therefore remains one cycle.
+Use induction and reinsert \(v\) near the line
+joining the two virtual marks, as in the
+smoothing rule.
+
+If every split is same-side, the tangent
+construction in Theorem~\ref{thm:blocked} applies.
+In the remaining case, the gaps contain a
+pair of consecutive near--far supports.
+Delete such a pair, taking \(C_{n-2}^2\) on
+the remaining cyclic order with the retained
+step prescriptions. The count of odd gaps
+stays zero, so it still has one block cycle.
+Induction and the two-support insertion
+restore the original prescription.
+All constructions give rational layouts.
+\end{proof}
+
+The replay tests the gap count on all 4,064 binary
+prescriptions from five through eleven supports
+and constructs exact lifts on 15, 22 and 32
+supports. A separate control inserts a near--far
+pair between two retained supports of the third
+split, with all retained lines fixed. These
+four controls check 16,176 literal point--segment
+pairs. Lean checks the two gap wirings.
+The general cycle-square argument is a written
+proof.
+
+\section{Realizing one cycle or a union of paths}
+
+The preceding chord-distance criterion can be
+dispensed with. For a support used twice, translate
+only its shortest chords to tangents. A support
+with one nonempty block uses a tangent at its
+one occurrence.
+
+\begin{theorem}\label{thm:circular-offset}
+If the graph of nonempty block occurrences is a
+union of paths or one cycle, the rank-four block
+prescription has a rational realization.
+A rational layout can be constructed in polynomial
+time. The theorem permits empty blocks and does
+not assume a particular underlying carrier.
+\end{theorem}
+
+\begin{proof}
+Place the occurrences in equally spaced slots
+around a circle. For a cycle, use its cyclic
+order and all slots. For paths, put each path
+in consecutive slots and leave at least two
+empty slots between the paths, including the
+last and first. In either case every marked
+edge joins consecutive slots. Two occurrences
+of the same support are separated by at least
+three steps in both directions. Adjacent ones
+would give a loop, and ones at distance two
+with a marked common neighbor would repeat an
+unordered pair of supports. In the path
+construction the extra slots rule out short
+distances across path boundaries.
+
+Let \(N\) be the number of slots and \(t=\pi/N\).
+Represent a support whose present occurrence
+has angle \(\alpha\) and whose other occurrence
+is \(k\) steps forward by a unit normal at
+angle \(\alpha+kt\) and signed offset
+\[
+ f(k)=
+ \begin{cases}
+  1 & k=3,\ N>6,\\
+ -1 & k=N-3,\ N>6,\\
+ \cos(kt)&\text{otherwise}.
+ \end{cases}
+\]
+In the antipodal case \(N=6,\ k=3\) both
+orientations use offset zero. Because
+\(f(N-k)=-f(k)\), either occurrence gives
+the same line with opposite orientation.
+Use the tangent direction obtained by rotating
+the current normal by \(+\pi/2\). Along this
+direction a contact is assigned to the current
+occurrence when its parameter from the perpendicular
+foot of the origin is negative. Reversing the
+orientation assigns positive parameters to the
+other occurrence. For a support with only one
+nonempty block, use the unit-circle tangent at
+that slot, with offset \(1\).
+
+Consider consecutive slots belonging to distinct
+supports, both used twice, and orient from those
+slots toward their partners. Let the two forward
+partner distances be \(k,l\) respectively.
+The angle from the first normal to the second is
+\(\theta=(2+l-k)t\). The signed tangent parameters
+of their intersection are
+\begin{equation}\label{eq:tangentpar}
+ T_1=\frac{f(l)-f(k)\cos\theta}{\sin\theta},
+ \qquad
+ T_2=\frac{f(k)-f(l)\cos\theta}{-\sin\theta}.
+\end{equation}
+The other endpoints are distinct and nonadjacent
+in the circular slots, since adjacency would
+repeat the same marked edge. Therefore \(l-k\)
+is neither \(0,-1\), nor \(-2\).
+The distances satisfy \(3\le k,l\le N-3\).
+It follows that \(\theta\) is nonzero and is
+strictly between \(-\pi\) and \(\pi\).
+
+For \(k<l\) it suffices to show
+\begin{equation}\label{eq:absolute}
+ f(l)<f(k)\cos\theta,\qquad
+ f(k)>f(l)\cos\theta .
+\end{equation}
+If \(l\le N/2\), the offsets are nonnegative
+and decreasing, so the second inequality follows
+from the first. For \(k=3\) use
+\(f(l)=\cos(lt)<\cos((l-1)t)\), and here
+\(\theta=(l-1)t\). Otherwise put
+\(x=kt\ge4t\) and \(y=(l-k)t\ge t\), with
+\(x+y\le\pi/2\). The needed inequality is
+\(\cos(x+y)<\cos(y+2t)\cos x\).
+Since \(\tan x>x\ge4t>4\sin t\) and
+\(\sin(y+t)\le\sin y+\sin t\le2\sin y\),
+\[
+ \cos y-\cos(y+2t)
+ =2\sin(y+t)\sin t
+ \ \le\ 4\sin y\sin t
+ \ <\ \tan x\sin y .
+\]
+Use the cosine addition formula.
+The case \(k\ge N/2\) follows by replacing
+\((k,l)\) with \((N-l,N-k)\) and reversing
+the signs of the offsets.
+
+If \(k<N/2<l\), the offsets have opposite signs.
+For \(\cos\theta\ge0\) both inequalities are
+immediate. Otherwise set \(u=N/2-k\),
+\(v=l-N/2\). Both are positive and at most
+\(N/2-3\). The angle
+\(\theta-\pi/2=(u+v+2-N/2)t\) is positive
+and smaller than both \(ut\) and \(vt\).
+Consequently \(\lvert\cos\theta\rvert\)
+is smaller than both \(\sin(ut)\) and
+\(\sin(vt)\). These bound the respective
+offset magnitudes from below, and both
+magnitudes are at most one.
+This yields \eqref{eq:absolute}.
+
+For \(k>l\), interchange \(k,l\) in this
+comparison. The positive angle for the
+interchanged pair is \((2+k-l)t\), whereas
+the absolute value of the original angle is
+\((k-l-2)t\). The required inequalities persist
+at the smaller angle. For nonnegative offsets,
+the bound on the smaller offset weakens and the
+other inequality is automatic. Nonpositive
+offsets follow by sign reversal. For opposite
+signs, either the absolute value of the negative
+cosine decreases or the cosine becomes
+nonnegative. Thus both parameters in
+\eqref{eq:tangentpar} are negative.
+
+If one support uses only a tangent at its slot,
+use the same calculation with partner distance
+zero and offset one for that support. When
+the first support is used twice and the second
+is tangent, the first parameter has numerator
+\(1-f(k)\cos((2-k)t)>0\) and negative
+denominator. When the roles are reversed, the
+second parameter has positive numerator and
+negative denominator. Each of the used-twice
+supports therefore receives its contact on the
+correct half-line. Two tangent supports need
+only a transverse intersection, which adjacent
+distinct angles give.
+
+This proves strict block separation and
+transversality at every marked pair. Unmarked
+parallelisms and concurrences at the initial
+layout can be removed by an arbitrarily small
+generic rational perturbation. The strict
+conditions leave an open neighborhood.
+
+For the bit bound, \(N\) is linear in the number
+of supports, and all sine and cosine values used
+above belong to the cyclotomic field generated by
+a primitive \(4N\)-th root of unity. Twice each
+coefficient is an algebraic integer. The nonzero
+numerators and denominators testing the marked
+half-lines are bounded-degree expressions in
+these coefficients, with bounded integer
+multipliers. Multiplying by a fixed denominator
+makes them algebraic integers whose conjugates
+have absolute values bounded by an absolute
+constant. Their nonzero norms, in a field of
+degree at most \(4N\), give an absolute lower
+bound of the form \(2^{-O(N)}\) for the
+nonzero values. Thus \(O(N)\) bits of precision
+suffice to keep all strict signs in a rational
+box around the construction. Sines and cosines
+at these bounded angles can be enclosed to that
+precision by rational series. Inside the
+box, the parallel and concurrence polynomials
+can be avoided by the sequential bounded-degree
+grid method of~\cite{fixed-free}. All of these
+steps use polynomially many bit operations.
+\end{proof}
+
+\begin{proposition}\label{prop:euler-free}
+In the carrier, split only the supports whose
+block order is prescribed, and keep free
+supports as single vertices. Discard isolated
+vertices in the resulting graph.
+If it is connected, or every component has an
+odd-degree vertex, the instance admits a
+polynomial-time rational realization.
+\end{proposition}
+
+\begin{proof}
+A connected graph with only even degrees has
+an Euler circuit. Pair the incoming and outgoing
+edges at each visit to a free support, taking
+these pairs as its blocks. A degree-two free
+support uses one block and degree four uses two.
+Each prescribed degree-two occurrence is traversed
+as a pair already. The resulting block graph has
+one cycle. If each component has an odd-degree
+vertex, split an Euler circuit at auxiliary edges
+from a common new vertex to all the odd vertices.
+On deleting the auxiliary edges and vertex, each
+free support gets a block of at most two contacts
+for each visit, with singletons at path ends.
+Its degree at most four yields at most two blocks.
+Prescribed blocks are again kept. The resulting
+block components are paths. Theorem~\ref{thm:circular-offset}
+gives a rational layout in either case.
+\end{proof}
+
+The exact replay checks the angle inequalities on
+finitely many slot counts and constructs rational
+layouts for independent single-cycle and path
+examples. Its rounding of the analytic lines and
+its read-back of all marked half-lines use
+rational arithmetic. Lean checks the two-parameter
+sign step, the cosine identity and the inequality
+for positive offsets of long chords. The
+remaining cases and the graph-to-layout argument
+are written proofs. Multiple closed components
+of the prescribed transition system are still
+outside the general construction.
+
+\section{Deleting a block component with two shared supports}
+
+A support is shared by a block component if it has another
+occurrence outside that component. Throughout this section
+a retained drawing is a generic marked-line drawing. It
+provides a fixed line for every retained support. On each
+constrained support we may orient the line and choose a
+separator so that the first block lies on its negative side
+and the second on its positive side. If one block is empty,
+the orientation of the nonempty block is still free.
+
+\begin{proposition}\label{prop:two-pole-states}
+Suppose the nonempty block graph is one cycle or a union
+of paths. Let \(X,Y\) occur in one nonempty block each,
+and let \(XY\) be unmarked. There is a rational generic
+layout in which \(X\cap Y\) lies outside the convex hull
+of the active marks on each of \(X,Y\).
+In particular, the two signs of \(X\cap Y\) relative to
+the oriented separators at \(X,Y\) can be assigned
+independently.
+\end{proposition}
+
+\begin{proof}
+Use the slots in Theorem~\ref{thm:circular-offset}.
+If the two slots have circular distance at least three,
+both supports are unit tangents. When their intersection
+is finite, its tangent parameters have absolute value at
+least \(\tan(3t)\), where \(t=\pi/N\) and \(N>6\).
+Indeed, for slot distance \(d< N/2\) the absolute
+parameter is \(\tan(dt)\). An antipodal pair starts
+with distinct parallel lines. A sufficiently small
+nonparallel perturbation makes the intersection arbitrarily
+far along both supports while all their marked crossings
+remain near their original positions. This covers also
+the antipodal case \(N=6\).
+
+For \(N>6\), all marked crossings on either unit tangent
+have absolute tangent parameter strictly less than
+\(\tan(3t)\). A marked tangent neighbor gives
+\(\lvert T\rvert=\tan t\).
+For a following marked neighbor used twice, with
+forward distance \(l\), the parameter on the tangent is
+\[
+ T=\frac{f(l)-\cos((l+2)t)}{\sin((l+2)t)}.
+\]
+Here \(3\le l\le N-3\). At the two extreme distances
+\(3,N-3\) the values are \(\tan(5t/2)\) and
+\(-\tan(t/2)\), respectively. Otherwise
+\[
+ T=2\sin t\,\frac{\sin((l+1)t)}{\sin((l+2)t)}
+ \le 2\sin t\,\frac{\sin(3t)}{\sin(2t)}
+ =\frac{\sin(3t)}{\cos t}
+ <\tan(3t).
+\]
+The middle inequality uses that
+\(\sin(\theta-t)/\sin\theta=\cos t-\cot\theta\sin t\)
+is increasing for \(0<\theta<\pi\) and
+\((l+2)t\le\pi-2t\). The preceding neighbor has
+the reflected estimate. The bounds are strict, so they
+persist under the rational generic perturbation.
+
+The remaining case has distance two. There is an
+intervening occurrence on some support \(M\), joined
+to \(X,Y\) through the same block. Ignore \(X,Y\) for
+now. The rest of the block graph is a union of paths
+and isolated slots. At the other neighbor of \(X\)
+or \(Y\), if present, add a temporary one-edge leaf
+in the block that lost the mark. This keeps that block
+nonempty and still leaves a union of paths. Any two
+such leaves are distinct. There is at most one
+remaining nonempty occurrence of \(M\).
+
+Apply the path construction. If \(M\) has an active
+occurrence, it is a unit tangent. The foot of every
+other line lies strictly on its inward side. For a
+line whose offset has absolute value below one, its
+foot is in the open unit disk. For another unit
+tangent the tangency points are distinct: tangents
+used at a single slot meet the circle at integer
+slots, whereas a translated length-three chord
+touches at a half-integer slot. Two different
+single-slot tangents cannot use the same slot.
+Two translated chords may share a tangency point,
+but \(M\) is a single-slot tangent. These inward
+inequalities are open and can be preserved in
+the rational perturbation. If \(M\) has no active
+occurrence, place it with the required feet in
+one open half-plane. Erase the temporary leaves.
+
+On each other neighbor, choose a new return point
+near its foot in the correct half-line if it
+has two active blocks, or on either side of the foot
+if it has just one. If that neighbor does not exist,
+choose an auxiliary point anywhere in the inward
+half-plane of \(M\). Thus both return points are
+strictly on the same side of \(M\). They can be
+chosen distinct and off every other retained line.
+Choose a point on \(M\) clear of the surviving
+block, if there is one. Draw \(X,Y\) toward two
+nearby points on \(M\) on this free part.
+The two new lines can be arranged to intersect
+beyond both contacts on \(M\), across \(M\) from their
+return points. To see this take the chosen pivot
+as the origin and put \(M:y=0\). Let the two
+return points be \((a,\alpha),(b,\beta)\) with
+\(\alpha,\beta>0\), and arrange
+\(a/\alpha\ne b/\beta\) by choosing the pivot off
+the line through the return points. If \(X\) meets \(M\)
+at zero and \(Y\) at abscissa \(s\), their crossing
+has height
+\[
+ y=\frac{s}{a/\alpha-(b-s)/\beta}.
+\]
+Take \(s\ne0\) sufficiently small with sign opposite
+to \(a/\alpha-b/\beta\). The crossing height
+is negative. In each new line it is outside
+the interval between its mark on \(M\) and its
+return point. The marks on \(M\) lie together
+in their prescribed block. The two returns, when
+both are on the same support, may be chosen
+distinct in the appropriate one or two half-lines.
+A generic perturbation preserves all strict
+conditions. All choices can be made rationally.
+
+Finally, with just one nonempty block on a pole and
+the crossing outside it, a separator may be placed
+between the crossing and the block or beyond both.
+Orient it so the nonempty block has its prescribed
+sign. This gives either sign at the crossing,
+independently on the two poles.
+\end{proof}
+
+\begin{theorem}\label{thm:two-pole-reduction}
+Delete the private supports of any one block path
+or block cycle with at most two shared supports.
+Retain a marked contact between the two shared
+supports, if present, in its original blocks.
+The resulting instance is realizable if and only
+if the original instance is realizable.
+Every generic drawing of the retained instance
+extends with all retained supports and marked
+contacts fixed. A rational retained drawing admits
+a rational extension.
+\end{theorem}
+
+\begin{proof}
+Restriction gives necessity. Delete empty occurrences
+when considering the removed piece.
+If there are two shared supports \(X,Y\), a contact
+\(XY\) assigned to the removed piece is put in the
+retained piece instead. Removing this edge from a
+block cycle gives a path, and removing it from a
+path leaves at most two paths. We can disregard
+from the returning piece any shared support which
+has no contacts there. Thus the returning piece
+always has a single cycle or a union of paths, and
+each of its shared supports has a single nonempty
+occurrence.
+
+Choose separators in the given retained drawing
+away from all crossings. If both \(X,Y\) are
+active in the returning piece, match the resulting
+two signs at their unmarked intersection by
+Proposition~\ref{prop:two-pole-states}. The affine
+gluing rule of~\cite[Theorem 1]{cycle-square}
+maps the intersection and the two local separators
+to their retained positions. In these coordinates
+both directions agree since the signs agree.
+Consequently all marks on each shared line
+have their required signs about the same separator.
+If only one support is active, align its separator
+and oriented line by an affine map. If neither
+is active, take the two layouts together.
+In both cases use
+Theorem~\ref{thm:circular-offset} for the returning
+piece. Finally perturb the private lines away from
+parallels and triple concurrences with retained
+lines. Each mixed degeneracy is a proper polynomial
+equality in the private line coefficients, while
+the separation constraints are open. This fixes all
+retained lines and therefore all their old marks.
+This proof in the carrier model gives an exact
+decision equivalence for the original hypergraph
+by the line-order reduction of~\cite{orders}.
+\end{proof}
+
+Iteration takes polynomially many graph operations
+as long as each removal deletes a private support.
+The residual carrier can still have several interacting
+components. Theorem~\ref{thm:matched-interfaces} and
+Corollary~\ref{cor:interface-forest} address simultaneous
+interfaces between components.
+
+\section{Three shared supports can obstruct the return}
+
+\begin{proposition}\label{prop:three-pole-obstruction}
+Three shared supports suffice for a failed return.
+On the complete five-support carrier with labels
+\(A,B,C,P,Q\), put the two triangle contacts of
+\(A,B,C\) in one block at each of those supports,
+and put the contacts with \(P,Q\) in its other block.
+At each of \(P,Q\), pair the contact with the other
+of \(P,Q\) with one of \(A,B,C\). The carrier
+is realizable exactly when the selected triangle
+support is the same at \(P\) and \(Q\).
+In the negative case its two block cycles share
+precisely \(A,B,C\), and each cycle alone is realizable.
+\end{proposition}
+
+\begin{proof}
+The three shared lines bound a finite triangle
+in any generic affine drawing. Index its corner
+opposite side \(U\) by \(U\), and let \(\lambda_U\)
+be its affine barycentric coordinate.
+The line \(P\) meets each side outside the triangle
+side segment. It therefore avoids the closed triangle.
+The same holds for \(Q\). Choose affine equations
+for \(P,Q\) with positive values \(p_U,q_U\) at
+the three corners. On side \(U\), the zeros of
+the two affine equations lie on the same exterior
+ray, because both new marks are in the block
+separated from the two triangle contacts. Along
+side \(U\) this is equivalent to the differences
+of the corner values at its two endpoints having
+the same strict sign. Thus the orders of
+\(p_A,p_B,p_C\) and \(q_A,q_B,q_C\) agree.
+
+Write \(L,M,H\) for the labels with increasing values.
+On \(P\), the \(\lambda_M\) values of its crossings
+with the three side lines \(L,M,H\), respectively, are
+\[
+ \frac{p_H}{p_H-p_M}>0,\qquad 0,\qquad
+ -\frac{p_L}{p_M-p_L}<0 .
+\]
+The same formula with \(q\) holds on \(Q\).
+In particular the \(M\)-contact is the middle of the
+three on both lines and cannot belong to a block
+together with the mutual contact.
+If the two selected labels are different, they must
+be \(L,H\) in some order. This would require
+\(\lambda_M(P\cap Q)>0\) from one partition and
+\(\lambda_M(P\cap Q)<0\) from the other.
+
+If the selected label is the same, relabel it \(A\).
+An explicit witness is
+\[
+ A:x=0,\quad B:y=0,\quad C:x+y=1,\quad
+ P:2x+y=-2,\quad Q:(17/8)x+y=-15/8.
+\]
+The mutual crossing is \((1,-4)\). On both new lines
+the \(x\)-order is \(C,B,A,P\cap Q\). On each triangle
+line the two new crossings are on the same exterior
+ray. These five lines are generic. For selections
+\(A\) at \(P\) and \(B\) at \(Q\) the two block cycles
+are \(ABC\) and \(APQBPCQ\), written cyclically.
+Each has a rational drawing by Theorem~\ref{thm:circular-offset}.
+The carrier fails the full test by the preceding sign
+contradiction. Its literal rank-four, point-degree-two
+hypergraph uses one shared mark per pair of supports
+and two private overlap points for each split support.
+\end{proof}
+
+The exact replays hold the retained lines and all retained
+marked contacts fixed. They include the distance-two
+return with a repeated middle support, an antipodal
+tangent pair, two returns to the same remote support,
+and a retained shared contact.
+The Lean checks below use the real scalar formulas for
+the construction and obstruction. The rational
+perturbation, the determination of the block graph
+and the carrier reduction are written proofs.
+
+\section{Several interfaces in one block component}
+
+\begin{theorem}\label{thm:matched-interfaces}
+Suppose the nonempty block graph is a single cycle
+or a union of paths. Let \(\mathcal M\) be a matching
+of unmarked pairs of supports, each support in the
+matching having one nonempty block. There exists
+one rational generic layout in which, for every
+\(XY\in\mathcal M\), the crossing \(X\cap Y\) lies
+outside the active block on each of \(X,Y\).
+Consequently each pair can be given any of the
+four separator sign states simultaneously.
+\end{theorem}
+
+\begin{proof}
+Use the slot order of Theorem~\ref{thm:circular-offset}.
+Call a pair close if its two slots are two steps
+apart and the intervening occurrence belongs to a
+support having two nonempty blocks. A repeated
+intervening support cannot be one of the poles,
+since each pole has only one occurrence.
+Two close pairs cannot use the same intervening
+occurrence, because its two neighbors would be
+the same poles. A support can be intervening
+at one or at both of its occurrences.
+
+Remove the poles of all close pairs. On each
+retained neighbor of a removed pole, except on
+the intervening occurrence of that pole's own
+pair, add a temporary one-edge leaf in the
+vacated slot of its block. The remaining occurrence
+graph is a union of paths if any pair was
+removed. Deleting actual marks cannot bring
+two poles together along a path, and slots in
+different paths have circular distance at least
+three. Thus each unaffected pair is separated
+by at least three slots or has a single-slot
+intervening support. The first case of
+Proposition~\ref{prop:two-pole-states} puts its
+pole crossing outside the hull of the two
+active blocks, even with the perpendicular
+foot included on each line.
+
+For an unaffected pair two steps apart with a
+single-slot intervening support, suppose first
+that the slot count is greater than four. On
+the first tangent the pole crossing has parameter
+\(\tan(2t)\), with the tangent oriented toward
+the next slot. The marked contact with the
+intervening tangent has parameter \(\tan t\).
+The other contact, if present, has parameter
+at most \(\tan(t/2)\). Indeed the formula for
+a following neighbor in Proposition~\ref{prop:two-pole-states}
+is nonnegative except for the value
+\(-\tan(t/2)\) at the longest partner distance.
+Reflecting gives the stated bound for the
+preceding neighbor. Thus both contacts and
+the foot precede the pole crossing. The other
+pole satisfies the reflected bounds. At four
+slots the two poles are antipodal. The
+far-crossing perturbation of
+Proposition~\ref{prop:two-pole-states} applies
+there.
+
+Every close pair's intervening support with a
+remaining nonempty occurrence is now a unit
+tangent. Each foot on any other support is
+strictly in its inward half-plane, by the
+tangency argument in Proposition~\ref{prop:two-pole-states}.
+These inward half-planes have a common open
+neighborhood of the origin. For an intervening
+support with no remaining marks, choose a
+new line with the origin and the needed feet
+in its inward open half-plane. The same
+strict conditions hold after a rational
+generic perturbation. Erase the temporary
+leaves.
+
+Each removed pole has at most one marked
+contact in addition to its contact with its
+intervening support. If its other neighbor was
+retained, reserve the return mark on that line,
+near its foot and on the required side of the
+foot whenever there are two active blocks.
+Including the feet in the preceding bounds
+means these new marks preserve the exteriority
+of every unaffected pole crossing. If a mark
+joins two removed poles, reserve one common
+return point in the open neighborhood of the
+origin. If a pole has no other neighbor, use
+an auxiliary return point there. Choose
+distinct points for distinct marks, off
+unintended retained lines. Both return
+points of each close pair are now on the
+inward side of its own intervening support.
+
+On each intervening support choose a pivot
+for each removed occurrence in a distinct
+open returning interval, clear of all its
+retained marks and reserved returns. At each
+pivot use the two-ray construction of
+Proposition~\ref{prop:two-pole-states}.
+If two poles from different pairs share a
+return point, their chosen pivot lines can
+be made transverse by avoiding a single
+direction at the second pivot. The same
+avoidance keeps that pencil off all unrelated
+reserved points. Pivot choices range over
+open intervals and exclude only finitely
+many points. Choose the two actual pivots
+near the reference pivot so that the poles
+of each repaired pair cross on the outward
+side of their intervening support.
+All marked intersections are now transverse,
+with the required block separation and exterior
+unmarked crossings. Remaining degeneracies
+can be removed by an open rational perturbation.
+The independently oriented separators give
+the claimed states.
+\end{proof}
+
+\begin{corollary}\label{cor:interface-forest}
+Make one node for each nonempty block component
+and join two nodes by one edge for each support
+that occurs in both. If the underlying simple
+graph is a forest and each adjacent pair of
+nodes shares at most two supports, the carrier
+is realizable. Marked crossings between shared
+supports are allowed.
+\end{corollary}
+
+\begin{proof}
+Give a pair of shared supports the separator
+state forced by its marked crossing, if any.
+The crossing belongs to one of the two pieces.
+When neither piece marks that crossing choose
+any state. At each piece the unmarked shared
+pairs form a matching: a support occurs in
+at most one other piece. Theorem~\ref{thm:matched-interfaces}
+realizes all requested states for the piece
+simultaneously. Starting at a root, apply
+the one- or two-line alignment for each child.
+There is no cycle of alignments, and both
+pieces of each cut use the same oriented
+separators. After alignment of all pieces, small
+perturbations avoiding mixed degeneracies
+preserve the strict signs about these separators
+and the transversality of all marked contacts.
+The underlying forest and edge multiplicities
+can be tested in polynomial time.
+\end{proof}
+
+\section{Keeping the shared supports of the carrier}
+
+A support is shared if its two occurrences
+lie in different nonempty block components.
+Form a restricted carrier by keeping every
+shared support and each original marked
+crossing between two of them, with its
+original block label at each line.
+Within a block component call a shared
+support active if it has a marked contact
+with a private support of that component.
+
+\begin{theorem}\label{thm:shared-restriction}
+If each block component has at most two
+active shared supports, the full carrier
+is realizable if and only if its restriction
+to the shared supports is realizable.
+Every generic drawing of the restriction
+extends, fixing its lines and all its
+marked contacts.
+\end{theorem}
+
+\begin{proof}
+Restriction gives necessity.
+Fix a generic drawing of the shared supports
+and choose oriented separators for the retained
+marks. They can avoid all intersections of
+retained lines. For each original block
+component, drop all marks between two shared
+supports. What remains is a single cycle
+or a union of paths on its private supports
+and its at most two active shared supports.
+A component's active shared supports occur
+once there, and their crossing is unmarked
+in that piece. Theorem~\ref{thm:two-pole-reduction}'s
+alignment argument places the piece relative
+to the fixed shared lines and separators,
+via Proposition~\ref{prop:two-pole-states}
+if there are two.
+Every private support belongs to only one
+of these pieces and every remaining mark
+to only one piece. Thus we can align them
+independently, even when the interaction
+graph has cycles. The signs agree about
+the fixed separators. Perturb private lines
+to make the entire drawing generic,
+leaving all shared supports fixed.
+\end{proof}
+
+For example, applying the degree-three
+case of the line-order reduction of~\cite{orders}
+to the restricted carrier gives a polynomial
+recognition class when that restriction has
+maximum degree three. A triangle of shared
+supports with three block cycles attached
+pairwise along its three edges illustrates
+the cyclic case. On the other hand, in
+Proposition~\ref{prop:three-pole-obstruction}
+the restricted triangle is drawable, while the
+other cycle has three active shared supports
+and fails the return. This is a limit of
+the hypothesis in Theorem~\ref{thm:shared-restriction}.
+
+The exact replay checks three matching
+profiles, including distinct removed pairs
+sharing an intended return point and a
+support serving as intervening at two
+occurrences. It checks all requested signs
+in the tested matchings. Further controls
+verify restriction and return for the cyclic
+case and for a component with three shared
+supports of which only two are active.
+Lean checks the independent interval
+separator choices. The geometry of the
+multiple returns and the graph decompositions
+are written proofs.
+
+\section{Closing a cycle of two-line interfaces}
+
+Suppose the simple interaction graph of the nonempty
+block components is a cycle of length at least three.
+Each neighboring pair may share one or two supports.
+Call this set of supports a bundle. Each component
+then meets two bundles, each on different supports.
+A private support has a conflict if its contacts with
+the two members of a bundle belong to opposite blocks
+of the private support. Each bundle has at most two
+such private supports in one component, since each of
+its members has at most two local contacts.
+
+\begin{theorem}\label{thm:cyclic-interfaces}
+Every such cycle of components is rationally realizable
+under the following condition on each component.
+Remove its conflicting private supports that have no
+private neighbors. Of the conflicting private supports
+remaining, there may be at most one. If present, this
+support \(V\) has neighbors \(X,Y,A,B\), with \(X,Y\)
+in one bundle and \(A,B\) private, and its blocks are
+\(XA\mid YB\). After identifying the two members of
+each bundle, discard \(V\), loops, and repeated edges.
+In this restriction the contacts from the identified
+line of \(X,Y\) to \(A,B\) must both be unused.
+No constraint is imposed on whether a crossing
+between two members of a bundle is itself marked.
+\end{theorem}
+
+\begin{proof}
+Choose generic rational guide lines, one for each
+bundle. On each guide the intersections with its
+previous and next guides are distinct. The center
+of a component is the intersection of its two
+guides. Choose small, mutually disjoint open balls
+around the centers. We will put all real marks of
+each component inside its ball.
+
+First remove the private supports to be reinserted.
+Collapse the members of each bundle to its guide
+label, preserving the occurrence slots. Suppress
+loops and keep just one representative of each repeated
+contact. At a retained private support every such
+class of repeated contacts belongs to the same block,
+since all conflicts were removed. For each chosen
+representative, keep its occurrence slots at both
+ends. If \(V\) is removed in the second case of
+the hypothesis, add one virtual contact from
+its guide to \(A\) and one to \(B\). At \(A,B\)
+use the original block of the contact with \(V\).
+At the guide use the slots of \(X,Y\), respectively,
+that lost the contacts with \(V\).
+At the occurrence level these steps delete edges
+or shorten the two paths through the removed
+occurrences of \(V\). Thus the nonempty block graph
+of the resulting simple carrier is one cycle or a
+union of paths. Its blocks still have at most two
+marks each. A guide with no remaining marks can
+be included as an isolated supporting line.
+
+Use Theorem~\ref{thm:circular-offset} on each
+resulting carrier. Align its two guide lines
+with the prescribed ones by an affine transformation,
+and shrink the whole piece about their intersection.
+This puts the marks of the collapsed drawing strictly
+inside the component's ball while fixing both
+guide lines as lines. The shared supports impose
+no additional within-component block order.
+On the other hand, the separate blocks on a private
+support obey strict separation. A suppressed duplicate
+will converge to its representative, in the same
+block.
+
+Write \(L_e=0\) for the affine form of guide \(e\).
+A two-member bundle will use the distinct lines
+\(L_e+\delta M_e=0\) and \(L_e-\delta M_e=0\)
+for a small positive rational \(\delta\).
+If their mutual crossing is marked, choose \(M_e\)
+so its zero on the guide is in the prescribed
+component's ball. This zero may avoid both centers
+on the guide and all virtual contact points from
+the preceding step. There are only finitely many
+excluded points. For an unmarked pair take \(M_e=1\).
+A one-member bundle simply uses \(L_e=0\).
+Every cross-bundle mark within a component tends
+to its center. All marks between aliased supports
+and retained private supports converge to their
+collapsed positions. The mutual crossing of a
+marked bundle remains at its chosen point.
+
+Reinsert the removed isolated private supports
+by working in rescaled coordinates \(x=p+\delta z\)
+at the relevant center \(p\). If an adjacent
+guide has linear part \(n_e\), its limiting pair
+in \(z\) is
+\[
+ n_e\cdot z+M_e(p)=0,\qquad
+ n_e\cdot z-M_e(p)=0.
+\]
+These are distinct parallel lines. The two guides
+give two transverse directions. On a private line,
+any two blocks of contacts with at most two
+levels of each direction can be separated.
+To see this, add unused levels if needed to get
+two in each direction, and fill the blocks to two.
+If the blocks pair the two levels of each direction,
+choose a sloped line crossing the two bands
+in disjoint intervals. For a mixed pairing, draw
+a line through the two corresponding opposite corners
+of the resulting parallelogram. Perturb away from
+the corners. The two contact pairs remain separated.
+Discard the unused levels. Rational choices are
+available in the strict neighborhoods.
+Each removed support has no private neighbor,
+so these choices can be made independently.
+Continuity gives all their real marks in the ball
+with the proper block orders for small \(\delta\).
+
+For the possible remaining removed support \(V\),
+write \(a,b\) for the two distinct virtual contacts
+on its guide. They are distinct by genericity of
+the collapsed drawing and the unused-pair
+condition. Let signs \(\eta_X,\eta_Y=-\eta_X\)
+record the two alias forms \(L_e+\delta\eta M_e\).
+Choose an affine function \(H\) whose restriction
+to the guide satisfies
+\[
+ H(a)=\eta_X M_e(a),\qquad
+ H(b)=\eta_Y M_e(b).
+\]
+Put \(V\) on \(L_e+\delta H=0\).
+Subtracting the form of \(X\) and dividing by
+\(\delta\) shows that \(V\cap X\) tends to \(a\).
+Indeed \(H-\eta_XM_e\) has zero at \(a\) and
+nonzero value at \(b\), since \(M_e(b)\ne0\).
+The other alias crossing tends to \(b\) by
+the same argument. The \(A,B\) contacts converge
+to \(a,b\), respectively. Thus each receiving block
+keeps its mark near the old virtual contact, and
+the two blocks on \(V\) are strictly separated.
+
+Take \(\delta\) small enough for all pieces at once.
+A shared support has its blocks in the disjoint
+balls of its two pieces. On the private supports
+the separation was enforced locally. All marked
+crossings used in these conclusions are transverse.
+The remaining coincidences and parallels, including
+parallel unmarked aliases, are removed by a sufficiently
+small generic rational perturbation. All the required
+conditions are open once the true crossings are
+transverse.
+\end{proof}
+
+A fixed collapsed layout can fail even for one
+conflicting private support. On that support,
+if the common guide contact is strictly to one
+side of both of the retained contacts, two
+perturbed alias contacts near it give each block
+a mark on both sides of a common gap.
+No sufficiently small perturbation of this
+collapsed layout will separate the blocks.
+For instance, take the private line \(y=0\)
+and put its retained contacts at \(x=1,2\) and
+its alias contacts at \(x=-1/100,1/100\),
+one near-zero contact in each block.
+The virtual contacts in Theorem~\ref{thm:cyclic-interfaces}
+construct a different collapsed layout.
+
+The exact replay constructs rings of five, nine
+and twenty-one components, each with four active
+shared supports. It checks a within-bundle mark,
+collapsed duplicate classes, returns in the
+two-direction grid, and the virtual-contact
+return to two private supports. Lean checks
+the interval separation and the affine interpolation
+conditions for the latter return. The geometric
+positioning, the generic perturbation, and
+the graph collapse are written proofs.
+Two interacting conflicting private supports
+attached to the same guide, or more than two
+distinct neighboring bundles, are left open
+by this construction.
+
+\section{Three neighboring components and the first direction obstruction}
+
+\begin{theorem}\label{thm:three-directions}
+In the simple interaction graph of nonempty block
+components, suppose every component has at most three
+neighbors, with at most two shared supports per pair
+of neighbors. In each component remove its isolated
+conflicting private supports, and impose the same
+remaining-conflict and virtual-contact conditions
+as in Theorem~\ref{thm:cyclic-interfaces}.
+Then the entire carrier has a rational generic
+layout. The interaction graph need not be a forest
+or a cycle.
+\end{theorem}
+
+\begin{proof}
+Choose rational centers \(p_i\) for the components,
+no three collinear. For each bundle \(e=ij\) we will
+use a guide close to the line through \(p_i,p_j\).
+Write this limiting line as \(L_e=0\) with
+linear part \(n_e\).
+
+Construct the simple collapsed carrier of each
+component as in Theorem~\ref{thm:cyclic-interfaces},
+including its two virtual contacts when needed.
+It has a rational generic drawing by
+Theorem~\ref{thm:circular-offset}.
+Apply a nonsingular rational linear map to
+each local drawing to align its at most three
+guide directions with the prescribed directions
+at its center. To see the three-direction case,
+write source representatives \(u,v,w\) with
+\(w=a u+b v\), and target representatives
+\(U,V,W\) with \(W=A U+B V\). All four scalar
+coefficients are nonzero. Sending
+\(u\) to \((A/a)U\) and \(v\) to \((B/b)V\)
+sends \(w\) to \(W\). For fewer than three
+directions, use any completion to bases.
+This places no restriction on the offsets.
+Normalize each local guide equation to have
+linear part \(n_e\), and write \(c_{i,e}\)
+for its constant coefficient at component \(i\).
+
+Choose a rational affine function \(D_e\) with
+\[
+ D_e(p_i)=c_{i,e},\qquad D_e(p_j)=c_{j,e}.
+\]
+The two evaluation constraints are independent,
+since \(p_i\ne p_j\). Use the single global guide
+\(L_e+\delta D_e=0\), with small rational
+\(\delta>0\). In the coordinates \(x=p_i+\delta z\),
+its equation after division by \(\delta\) tends to
+\(n_e\cdot z+c_{i,e}=0\), the local guide
+included in the aligned drawing. For each
+retained private line, use its local line in
+these rescaled coordinates. All true and
+virtual contacts tend in rescaled coordinates
+to their prescribed transverse crossings.
+The crossings of every pair of guides meeting
+a component also have finite limits there.
+Thus for small \(\delta\) all these marks and
+guide crossings lie in disjoint small balls
+about the respective centers and keep their
+needed strict orders.
+
+Fix this value of \(\delta\). Apply the alias
+perturbations of Theorem~\ref{thm:cyclic-interfaces}
+to the resulting guides at a second, smaller
+scale. A marked same-bundle crossing is placed
+in the appropriate component's ball.
+For each removed isolated private support that
+contacts at most two bundles, apply the
+two-direction grid construction at the crossing
+of those two guides. With one guide, take any
+transverse line near a point in its ball away
+from a marked same-bundle crossing. An isolated
+conflicting support that meets three bundles
+has exactly two alias neighbors from one guide
+\(g\) and one neighbor from each of the other
+two guides \(h,k\). The blocks each pair one
+alias of \(g\) with one of the other neighbors.
+Use \(g\cap h,g\cap k\) as the two virtual
+contacts for alias interpolation. They are
+distinct in the chosen generic local guide
+arrangement and both lie inside the same
+component ball. They are avoided when choosing
+the same-bundle crossing, so interpolation is
+transverse as in Theorem~\ref{thm:cyclic-interfaces}.
+The possible remaining nonisolated conflict
+uses its original two virtual contacts.
+After all returns, blocks of shared supports
+lie in different balls. A final generic
+rational perturbation preserves the strict
+conditions, as in the previous proof.
+\end{proof}
+
+At four distinct directions, a single linear
+map preserves a labeled cross ratio. There
+are compatibility conditions even when
+all the individual requested ratios are
+attainable at their separate centers.
+
+\begin{proposition}\label{prop:five-direction-ratios}
+Consider five projective points \(p_0,\ldots,p_4\),
+no three collinear, with all indices read modulo
+five. Let \([ijk]\) be their homogeneous determinant.
+The four directions at \(p_i\) defined by the other
+points have labeled cross ratio
+\[
+ r_i=\frac{[i,i+1,i+2][i,i+3,i+4]}
+           {[i,i+1,i+3][i,i+2,i+4]} .
+\]
+Five specified values occur exactly when
+\(r=r_0\), \(s=r_1\) satisfy
+\(r,s\notin\{0,1\}\), \(r+s\ne1\), and
+\begin{equation}\label{eq:pentagon-ratios}
+ r_2=\frac{1-r-s}{1-r},\qquad
+ r_3=\frac{rs}{(1-r)(1-s)},\qquad
+ r_4=\frac{1-r-s}{1-s}.
+\end{equation}
+Rational compatible values admit rational affine
+centers.
+\end{proposition}
+
+\begin{proof}
+The ratios are invariant under projective changes of
+coordinates and rescaling the point representatives.
+Normalize the first four points to the projective
+frame \(e_1,e_2,e_3,(1,1,1)\), in that order,
+and write the fifth as \((x,y,1)\).
+The noncollinearity conditions reduce to
+\(x,y\notin\{0,1\}\) and \(x\ne y\).
+Evaluation of the ten ordered determinants gives
+\[
+ (r_0,r_1,r_2,r_3,r_4)
+ =\left(1-\frac1y,\ \frac1x,\ 1-\frac yx,\
+        \frac{y-1}{x-1},\ \frac{x-y}{y(x-1)}\right).
+\]
+The first two determine \(x=1/s\) and
+\(y=1/(1-r)\). Substitution gives
+\eqref{eq:pentagon-ratios} in both directions.
+A rational projective frame can be put in an
+affine chart containing all five points by
+choosing a rational line at infinity that
+misses them.
+\end{proof}
+
+For example, a cross ratio of \(1/2\) at any one
+center can be realized by directions represented
+by \((1,0),(0,1),(1,1),(2,1)\).
+It cannot be prescribed at all five centers.
+In fact the equations imply
+\(\prod_i r_i=\prod_i(1-r_i)^2\).
+Prescribing all five ratios in \((2/5,3/5)\)
+is incompatible because \((1-r_i)^2<r_i\)
+throughout that interval.
+This obstructs the normalization at five
+centers with these prescribed local directions.
+It does not assert that an unannotated carrier
+forces any chosen four directions or has
+to admit clustered drawings.
+
+The replay verifies networks with interaction
+graphs \(K_4\) and \(K_{3,3}\), with six active
+shared supports per component. It checks
+contacts within a marked bundle, isolated
+returns using three directions, and virtual
+returns to private supports. It also verifies
+the determinant formulas on rational controls.
+Lean checks the two independent offset
+evaluations, the scalar direction matching,
+and the substitution in the five-center
+formulas. The geometric clustering and
+the projective frame normalization are
+written proofs.
+
+\section{Choosing rather than prescribing four-direction centers}
+
+\begin{corollary}\label{cor:independent-four}
+Theorem~\ref{thm:three-directions} still applies
+if some components have four neighbors, provided
+the four-neighbor components form an independent
+set of the interaction graph. The other hypotheses
+are unchanged.
+\end{corollary}
+
+\begin{proof}
+Prepare each local collapsed drawing before
+choosing the centers. A four-neighbor component
+then requests the cross ratio of its four guide
+directions in the order of its neighboring
+components. First choose generic rational centers
+of the components having at most three neighbors.
+Each remaining component has four already
+placed neighbors. The center can be added
+without affecting any previously required ratio.
+
+For one such choice, normalize the four
+neighbor centers to \(e_1,e_2,e_3,(1,1,1)\)
+by a projective map. A viewpoint with
+coordinates \((x,y,1)\) sees them with
+the cross ratio
+\[
+ \frac{y-x}{y(1-x)} .
+\]
+For any requested \(r\notin\{0,1\}\) take
+\[
+ x=\frac{y(1-r)}{1-ry}
+ \qquad\text{with}\qquad y\notin\{0,1,1/r\}.
+\]
+The viewpoint avoids the lines between
+neighbor centers. It can also avoid any
+finite list of lines, including the original
+line at infinity and all lines between
+already placed centers. Indeed the
+restriction of \(a x+b y+c=0\) to this
+parameterized conic has, after clearing
+the denominator, the polynomial
+\[
+ -br y^2+\bigl(a(1-r)+b-cr\bigr)y+c .
+\]
+The polynomial is nonzero for every
+nonzero line form. A rational \(y\)
+can therefore avoid all excluded values.
+
+Repeat to obtain generic rational centers.
+For a four-neighbor component the affine
+direction alignment of
+Theorem~\ref{thm:three-directions} maps the first
+three directions to their targets and must map
+the fourth as well, by cross-ratio equality.
+The offset interpolation and the subsequent
+returns remain unchanged. An isolated conflicting
+support still has contacts with at most three
+different bundles because it uses two contacts
+in at least one bundle.
+\end{proof}
+
+An adjacency of four-neighbor components can
+introduce a new condition. For an exact small
+example, let the two prospective centers \(P,Q\)
+each have the same three other neighbors \(A,B,C\).
+Compare at both centers the direction ratio with
+the ordered neighbors \(A,B,C,\text{other center}\).
+Equal prescribed ratios cannot be realized by
+distinct generic centers. For unequal ratios
+outside \(\{0,1\}\), a rational realization exists
+when the prescribed ratios are rational.
+
+To prove this, take \(A=e_1,B=e_2,C=e_3\),
+and let \(\ell\) be the line \(PQ\).
+The three vertices are off \(\ell\).
+For \(P=(x,y,z)\) the ratio is
+\[
+ -\frac{z}{y}\frac{\ell_C}{\ell_B},
+\]
+where \(\ell_C\) and \(\ell_B\) are the values of
+the line form at \(C,B\). This follows by factoring
+the two determinants that contain \(P,Q\) through
+the line form. The expression for \(Q\) is the same
+projective coordinate on \(\ell\). It is injective
+on \(\ell\), since \(\ell\) misses \(A\).
+Conversely take the line \(x+y+z=0\);
+for a prescribed \(r\), the point
+\((1/r-1,-1/r,1)\) has ratio \(r\).
+For two distinct ratios the two points are
+distinct, and any three of the five centers
+are noncollinear. A rational generic affine
+chart completes the construction.
+This is a compatibility test for fixed directions.
+A carrier that permits different choices of local
+directions can evade it.
+
+The replay includes two nonadjacent four-neighbor
+components with all eight shared supports active
+at each, and verifies the adjacent pair with
+unequal prescribed ratios. Lean checks the
+equation of the viewpoint conic in the normalized
+frame.
+
+\section{A forest among the components of high interaction degree}
+
+\begin{theorem}\label{thm:high-direction-forest}
+Retain the bundle and private-return hypotheses
+of Theorem~\ref{thm:three-directions}.
+Let \(H\) be the graph induced by components
+that have at least four neighbors in the
+simple interaction graph.
+Suppose \(H\) is a forest.
+Each vertex of degree zero or one in \(H\)
+has total interaction degree four.
+Every other vertex of \(H\) has at most two
+neighbors outside \(H\).
+Then the full carrier has a rational generic
+realization. In particular this handles
+interaction degree at most four whenever
+the four-neighbor components induce a forest.
+\end{theorem}
+
+\begin{proof}
+As before, prepare each collapsed local drawing
+first. All genericity and order conditions
+in a local drawing are strict. Varying a single
+guide direction by a sufficiently small amount
+while keeping its other coefficients and the
+rest of the drawing fixed therefore preserves
+these conditions. This supplies an open choice
+of direction for any one guide after three
+other directions have been aligned.
+
+First place all centers outside \(H\) in
+generic rational position. An isolated vertex
+of \(H\) can be placed by
+Corollary~\ref{cor:independent-four}.
+Root each nontrivial tree of \(H\). Its root
+may be placed generically until its children
+are placed. At a vertex that still has children
+to place, at most three neighbor centers are
+already chosen: the parent, if present, and
+at most two outside \(H\). A root of degree
+one in \(H\) also has only three already chosen
+neighbors by its total degree condition.
+
+Place individual children until three neighbor
+directions are known. For a child with its own
+children, choose its center freely in generic
+position. A leaf child has three neighbors
+outside \(H\), as well as its chosen parent.
+Choose the leaf center on its viewpoint conic
+with these four fixed neighbors, using
+Corollary~\ref{cor:independent-four}.
+This keeps its originally prescribed cross
+ratio. Either placement avoids any line
+through earlier centers and the finite list
+of already placed points.
+
+Align the current vertex's three known directions by
+the rational linear map of Theorem~\ref{thm:three-directions}.
+For each further child, the corresponding guide
+direction may now be varied over a small open
+interval of rays. If the child has its own children,
+choose its center on that ray, away from the finitely
+many forbidden lines and points. A ray lying on any
+of those lines can be avoided by the open choice
+of direction.
+
+For a leaf child the ray passes through the parent,
+which is one of the four points of the viewpoint
+conic. It meets that conic in one further point,
+except in the finite set of exceptional directions.
+This point can be chosen rationally and avoids any
+fixed finite list of lines after varying the ray.
+One explicit check takes the three other neighbors
+as \(e_1,e_2,e_3\), and writes the ray's whole line
+as \(u x+v y+w z=0\).
+The required leaf point for the ratio \(r\)
+on ordered neighbors \(e_1,e_2,e_3,\text{parent}\)
+is
+\[
+ [(r-1)vw:uw:-ruv].
+\]
+Substitution places it on the ray line
+and gives the prescribed ratio by the formula
+for two neighboring centers in the previous
+section. It is the unique generic point on
+that line with the required ratio.
+The rational parameterization of the
+viewpoint conic is nonconstant along a pencil
+through one of its vertices. Consequently the
+preimage of each forbidden line or point
+excludes only finitely many rays.
+The extra center again introduces no
+collinearity among the chosen centers.
+
+Update the local drawing of the current
+vertex by the chosen small change of that
+guide direction. Other already aligned guide
+directions are untouched. Continue down
+the tree. A component outside \(H\) has at
+most three directions and remains unrestricted.
+All local shapes now respect their directions.
+The independent offset interpolation and
+alias returns in Theorem~\ref{thm:three-directions}
+give the full rational drawing.
+\end{proof}
+
+The adjacent-pair exact incompatibility in the
+previous section applies to \emph{fixed} local
+ratios. The open movement of one guide used
+above can remove that incompatibility. The
+replay verifies it on two neighboring
+four-neighbor components with the same
+three other neighbors, and on a star in \(H\)
+whose center has five total neighbors.
+The remaining case with cycles in \(H\)
+requires coordinating the closing directions.
+
+\section{Closing a high-interaction cycle}
+
+\begin{theorem}\label{thm:high-pseudoforest}
+Keep the local bundle and private-return conditions
+of Theorem~\ref{thm:high-direction-forest}.
+Allow each connected component of \(H\) to have at
+most one cycle. Keep the same vertex-degree conditions
+as in that theorem. A vertex on the cycle with a
+neighbor in \(H\) off the cycle has at most one
+neighbor outside \(H\).
+If a cycle has no attached tree and all its vertices
+have the same pair of neighbors outside \(H\),
+require the following condition.
+There are local collapsed drawings whose adjacent
+guide ratios, as defined in the proof, have product one.
+Then the full carrier has a rational realization.
+For interaction degree at most four, the only
+extra ratio test under the pseudoforest hypothesis is
+for a triangle of four-neighbor components with the
+same two other neighbors.
+\end{theorem}
+
+\begin{proof}
+Consider one cycle of \(H\), indexed cyclically.
+The low-interaction centers were chosen before
+the high-interaction centers. Let \(g_i\) be the
+guide for the edge from \(i\) to \(i+1\).
+The cycle center \(p_i\) will be \(g_{i-1}\cap g_i\).
+At a cycle vertex with no off-cycle child there
+are two fixed other centers \(A_i,B_i\).
+Use the cross ratio of the local directions
+ordered as the incoming guide, outgoing guide,
+and the directions toward \(A_i,B_i\).
+If this cross ratio is \(r_i\), put
+\(\lambda_i=1-r_i\). In terms of the affine
+guide forms the condition is
+\begin{equation}\label{eq:guide-transfer}
+ \frac{g_i(A_i)}{g_i(B_i)}
+ =\lambda_i\frac{g_{i-1}(A_i)}{g_{i-1}(B_i)} .
+\end{equation}
+Indeed in a basis of the two guide directions
+at \(p_i\), if the displacements of \(A_i,B_i\)
+have coordinates \((a,b),(c,d)\), then
+\(r_i=(ad-bc)/(-bc)\). On the other hand the
+ratio of the two sides of~\eqref{eq:guide-transfer}
+is \(ad/(bc)\) before multiplication by
+\(\lambda_i\).
+
+For any fixed local collapsed drawing,
+\(\lambda_i\) can vary over a nonempty open
+interval inside \(\mathbb R\setminus\{0,1\}\).
+Vary one of the four guide directions while
+keeping the rest of that local drawing fixed.
+The order and genericity conditions are
+strict and hold on a small open interval.
+The cross ratio is a nonconstant fractional
+linear function of the changed direction.
+For rational directions in its image,
+the new local guide is rational as well.
+At a cycle vertex with an off-cycle child
+there is no restriction on the two cycle guides
+at this stage.
+
+For fixed incoming \(g_{i-1}\), imposing
+\eqref{eq:guide-transfer} with an exact
+prescribed ratio requires that \(g_i\) pass
+through one specified projective point on
+\(A_iB_i\). This point varies on an open
+interval of that line as \(\lambda_i\) varies.
+The other coordinate of \(g_i\) is free.
+When some cycle vertex has a child, start the
+cyclic order at that vertex and choose \(g_0\)
+freely. Then choose the remaining guides in
+order using their pencils whenever needed.
+The first vertex makes no closing demand.
+
+If every cycle vertex is constrained, and
+the pairs \(\{A_i,B_i\}\) are not all the same,
+choose the first and last vertices with
+different pairs. Choose \(g_0\) freely and
+successively choose \(g_1,\ldots,g_{m-2}\)
+using their pencils. The last guide
+\(g_{m-1}\) now has two conditions, one from
+each of those end vertices. The conditions
+allow one open interval of points on each of
+two distinct low-center lines.
+Join a point of one interval to a point of
+the other. Avoid their common point and any
+of the finitely many unwanted lines in the
+dual plane. In particular the last guide
+can miss the fixed centers and be transverse
+to its incident guides. The choices generate
+a nonempty open set of guide arrays.
+
+If every pair is the same, consistently
+label it as \(A,B\). The product of the ratios
+in~\eqref{eq:guide-transfer} must be one, by
+cancellation. Conversely, take any nonzero
+initial evaluation ratio and use the prescribed
+successive factors to choose the pencil
+of each guide. Product one closes the cycle.
+Adjacent pencils are distinct because
+\(\lambda_i\ne1\), allowing adjacent guides
+to be transverse. The same construction works
+when product one is obtained by small changes
+of the local ratios inside their permitted
+intervals. If the initial product-one choices
+are real, approximate the local drawings by
+rational ones. Varying one direction in each
+drawing gives overlapping permitted intervals
+about the original choices. Select rational
+ratios for all but the last and set the last
+to the reciprocal of their product.
+With low-interaction centers of
+degree at most three, a cycle with the same
+two outside neighbors has length at most three.
+
+In each case the inequalities specifying
+the permitted intervals are strict and hold
+in an open neighborhood of the obtained
+guide array. Choose the guides rationally,
+avoiding coincidences, parallels at consecutive
+guides, and collinearities among the centers
+and earlier chosen points. After determinants
+of consecutive guides have been cleared,
+these excluded equalities are proper
+polynomials: a generic polygon of rational
+centers supplies a guide array outside all
+of them. Thus the chosen centers are in
+generic position. At every constrained cycle
+vertex adjust its local drawing to the realized
+ratio inside its interval and align its four
+directions. At the other cycle vertices
+there are now at most three known directions,
+counting the two cycle neighbors and at most
+one outside neighbor. Continue the tree
+construction of
+Theorem~\ref{thm:high-direction-forest}
+with all cycle vertices as roots for the
+off-cycle branches. The same subsequent
+offset and alias constructions give a
+rational realization of the carrier.
+\end{proof}
+
+The exact replay covers a four-cycle whose
+low-neighbor pairs differ, a three-cycle with
+an off-cycle child, and the product-one
+closure in the common-neighbor case.
+For that last case it also rejects an
+interval prescription with product bounded
+away from one. This rejection concerns the
+supplied direction intervals. Whether the
+combinatorial carrier forces any such
+intervals, or whether a different drawing
+avoids clustering, is a separate question.
+Lean checks the scalar ratio identity
+and the product cancellation.
+
+\section{Using a low-interaction neighbor for an adjustable direction}
+
+\begin{theorem}\label{thm:movable-low}
+Keep the local bundle and private-return hypotheses
+of Theorem~\ref{thm:three-directions}.
+Suppose there is a set \(W\) of components of
+interaction degree at most three such that
+each component of degree at least four has at
+most three neighbors outside \(W\).
+Suppose each member of \(W\) has at most two
+neighbors of degree at least four.
+Then the full carrier has a rational realization.
+No acyclicity hypothesis on the higher-degree
+components is needed.
+\end{theorem}
+
+\begin{proof}
+Fix generic rational centers for all components
+outside \(W\), in particular for all the
+higher-degree components. Prepare their collapsed
+local drawings. At a higher-degree component
+align the guide directions to the centers of
+its at most three fixed neighbors. Complete to
+three directions by freely choosing tentative
+directions for some of the as-yet unplaced
+neighbors, if needed. The projective action on
+directions used in Theorem~\ref{thm:three-directions}
+aligns all three.
+
+The remaining guide directions in the local
+drawing, including those tentatively set,
+can vary independently in sufficiently small
+open intervals while all known directions are
+held fixed. This is because the local marked
+order conditions and all marked transversality
+conditions are open in the individual line
+coefficients. The intervals can be shrunk so that
+every simultaneous choice preserves them.
+
+Now consider one member of \(W\). A single
+higher-degree neighbor gives one open interval
+of permitted rays based at its center, whose
+union contains an open planar set.
+Two higher-degree neighbors give two independent
+open intervals of rays from two distinct
+centers. Choose two nonparallel rays, neither
+along the line between the two centers.
+Their intersection moves over a nonempty open
+set when the two directions vary independently.
+Indeed the inverse map, sending such a point
+to the two rays that reach it, is continuous
+and defined off the line between the centers.
+With no higher-degree neighbor the new center
+can be chosen freely. Thus members of \(W\)
+can be placed one at a time in generic rational
+position. Make the chosen local guide changes
+at their higher-degree neighbors.
+All components of degree at most three can
+then align their directions by the original
+three-direction argument. The two scales for
+offsets and alias returns complete the drawing.
+\end{proof}
+
+For example \(W\) can be the set of all
+components of degree at most three if each
+other component has at most three high-degree
+neighbors and a low-degree component has
+at most two high-degree neighbors.
+The high-degree subgraph can in that case
+be a connected cubic graph with attached
+low-degree components. The replay uses
+a complete graph on four high-degree components,
+with two low-degree components receiving
+two rays each.
+
+Three independent ray intervals need not
+admit a common point. As a fixed-center
+control use centers \((0,0),(0,1),(3,0)\),
+with slopes in
+\((-1/10,1/10)\), \((-11/10,-9/10)\),
+and \((9/10,11/10)\), respectively.
+A point on the first two rays has
+\(5/6<x<5/4\) and \(y>-1/8\).
+At those abscissas the third ray has
+\(y<-63/40\). Thus all three intervals
+cannot be used simultaneously. These
+directions are prescribed in the control;
+the example does not rule out an
+unrestricted carrier drawing. Lean checks
+the inequalities of this control.
+
+\section{Arbitrary interaction when the private constraints can be simplified}
+
+\begin{theorem}\label{thm:all-interactions-matching}
+Keep the local bundle and private-return conditions
+of Theorem~\ref{thm:three-directions}.
+In each local collapsed carrier, make its guides
+unrestricted. Suppose the remaining constrained
+private supports induce a matching and isolated
+vertices, possibly after the following smoothings.
+A private split support with a two-mark block may
+be removed when the pair of neighbors in each
+two-mark block is unmarked. For each such block
+put in the corresponding virtual contact, in
+the old receiving blocks. If the other block is
+a singleton, drop that contact during smoothing.
+Then the carrier has a rational generic layout
+for any interaction graph.
+\end{theorem}
+
+\begin{proof}
+At a guide, only the separation of marks of its
+two original components will matter. The order
+inside either component can be discarded.
+A virtual contact for a two-mark block keeps
+one mark in each of the receiving blocks on
+the two neighboring supports. All sizes
+remain at most their old sizes. Suppression
+uses distinct pairs because the carrier is
+simple and the blocks are disjoint.
+
+The return with two pairs is the usual smoothing
+lift~\cite{smooth}: join the virtual intersections
+and perturb the new support near the resulting
+line. Both virtual crossings are finite and
+distinct. Transversality to the receivers follows
+from genericity of the retained lines.
+For a singleton return, keep the two-pair block's
+one virtual intersection as an anchor.
+On the singleton receiver choose a point in the
+open allowed interval of its original block,
+avoiding all other retained lines.
+Such an interval exists after deleting that mark:
+if its block still has marks, use a neighborhood
+inside its side of the separator; otherwise
+use any open ray beyond the opposite block.
+Join the chosen point to the virtual anchor
+and vary the new line slightly in the pencil
+through the chosen point. Its two crossings
+near the virtual anchor remain in their
+receiving blocks. All old supports and marks
+stay fixed. Both kinds of return are rational
+and can be iterated in reverse order.
+
+Now choose generic rational centers for all
+components. This fixes all intended limiting
+guide directions through their respective
+pairs of centers. Within each simplified
+component choose generic rational offsets
+for these guide directions and generic lines
+for the other free supports. The directions
+of the guides at a given component are distinct
+because no three centers are collinear.
+Individual offset choices avoid only
+finitely many degeneracies.
+The fixed-free-support matching theorem
+of~\cite{fixed-free} supplies the private
+constrained lines, keeping the chosen
+guide directions and offsets exactly.
+Reverse the local smoothings.
+We now have collapsed local drawings that
+already match the globally required directions.
+The offset interpolation and the local
+alias returns of Theorem~\ref{thm:three-directions}
+apply without any bound on the number of
+directions. An isolated conflict still involves
+at most three bundles by its four-contact
+budget. A sufficiently small common
+perturbation produces a generic rational
+realization of the full carrier.
+\end{proof}
+
+The exact controls use five components whose
+interaction graph is \(K_5\), with eight active
+shared supports at every component. There is no
+lower-degree center available to move. One control
+uses five private matched pairs. The other
+passes through three singleton smoothings and
+two two-pair smoothings before restoring all
+the marks. The construction treats these
+particular carriers without prescribing their
+cross ratios in advance.
+
+\section{Private paths and trees with fixed free supports}
+
+\begin{proposition}\label{prop:private-common-block}
+Fix any generic drawing of the free supports of a
+marked carrier. Suppose that each constrained
+support puts all its constrained neighbors in one
+block. Then the fixed drawing extends to a generic
+drawing of the carrier. Rational input admits a
+rational extension.
+\end{proposition}
+
+\begin{proof}
+The induced graph of constrained supports consists
+of paths, cycles, and isolated vertices. The isolated
+vertices can be inserted by the fixed-free-support
+construction of~\cite{fixed-free}.
+For each other component choose a joint point \(R\).
+Each support has an opposite block containing only
+free contacts. Choose its anchor \(C\) at the
+two receiver lines' crossing, or on the one
+receiver away from all other free supports.
+Its initial line will be \(CR\).
+
+Only an endpoint of a path can have a free
+companion in the same block as its constrained
+neighbor. Let \(L=0\) be that companion line
+and \(a=L(C)\ne0\). The intersection of \(CR\)
+with \(L\) has parameter
+\(a/(a-L(R))\) in coordinates based at \(C\)
+with \(R\) at one.
+The parameter is strictly positive when
+\(\operatorname{sign}(a)(L(R)-a)<0\).
+This open half-plane contains the whole receiver
+line \(L\). There are at most two such conditions
+for one component. Two distinct receivers are
+nonparallel, so a neighborhood of their crossing
+satisfies both. If the receivers are the same,
+a neighborhood of any point on that line works.
+Thus \(R\) can be chosen off all fixed lines.
+
+Slightly rotate each new line about \(R\)
+so that the directions are all distinct and
+the free contacts stay on their prescribed sides.
+The active contacts of the component coincide at
+\(R\) initially, all in the intended block on
+each support. Every intended crossing is
+transverse. A small rational displacement of
+the new lines makes these contacts distinct
+and the drawing generic, while fixing all
+free lines and preserving the strict
+block separations.
+\end{proof}
+
+A tree of constrained supports also admits a
+construction when a support uses both blocks
+for constrained contacts. The auxiliary graph
+used below is built by splitting every vertex
+into its two blocks, retaining the private marks,
+and adding a link between the occurrences of each
+support. Each original private tree gives an
+auxiliary tree. Contract its private-mark edges
+and remove the leaves consisting of isolated
+occurrences. Each surviving node is a group
+of blocks tied by private marks. A surviving
+link corresponds to one support whose two
+blocks each have a private mark.
+
+\begin{theorem}\label{thm:private-forests}
+Fix any generic drawing of the free supports.
+Suppose the constrained supports induce a forest.
+For each nontrivial tree, consider a support
+whose private contacts are all in one block.
+If it has a free companion in that block, let
+\(L=0\) be its line and let \(C\) be an anchor
+for the other block as in
+Proposition~\ref{prop:private-common-block}.
+Require that the corresponding open half-planes
+\[
+ \operatorname{sign}(L(C))(L(p)-L(C))<0
+\]
+on \(p\) have a common interior point for
+that tree. Then the given free drawing extends.
+In particular every induced forest of paths
+extends, for arbitrary assignments of private
+neighbors to the two blocks. Rational
+input and feasible half-planes give a
+rational extension.
+\end{theorem}
+
+\begin{proof}
+It suffices to work one nontrivial private
+tree at a time; isolated supports follow
+as above. Choose a common \(p\) off all
+fixed lines in the indicated open region.
+For a fixed free support \(L=0\) write
+\(s_L=\operatorname{sign}L(p)\) and
+\(n_L\) for its normal.
+
+Place each surviving group of blocks at
+a point close to \(p\).
+For a link, orient it from group \(i\) to
+group \(j\). The corresponding support's
+proposed line will join their chosen centers.
+The cell of \(p\) fixes all needed signs on
+the centers for sufficiently small motions.
+The two blocks at this support each have
+at least one private contact, hence at most
+one free companion. For a companion \(L\)
+at end \(i\), require the center difference
+\(d\) from \(i\) to \(j\) to satisfy
+\(s_L n_L\cdot d>0\). For a companion \(M\)
+at end \(j\), require
+\(s_M n_M\cdot d<0\).
+There is an open cone of allowed differences:
+if both receivers are present they are
+distinct nonparallel fixed lines.
+
+Root the tree of groups and choose each
+difference independently in its cone,
+avoiding parallel directions and repeated
+partial sums. Place the root at \(p\),
+and take all the sums of differences at a common
+small scale. The resulting centers are
+distinct in the same cell as \(p\).
+With parameter zero at end \(i\) and one at
+end \(j\), the free companion at \(i\) has
+negative parameter and the one at \(j\) has
+parameter greater than one. To see this,
+multiply free line evaluations by their
+common sign. At end \(i\), the two positive
+evaluations increase toward \(j\); at end
+\(j\), the two positive evaluations decrease.
+The zero of each affine interpolation is
+therefore beyond its assigned end.
+This separates the blocks on every link.
+
+A nonlink support uses just one group center
+and its opposite anchor \(C\).
+The half-plane conditions, which are still
+strict at the center near \(p\), let it
+receive any free companion in the block
+with private marks. As in the previous proof,
+the line through its center and \(C\) can
+be rotated slightly around its center to
+make every direction distinct while keeping
+the required free contacts. All marked
+crossings are now transverse and lie in
+the prescribed separated blocks, with
+within-block coincidences at the group
+centers. Displace the new lines slightly
+to make the entire layout generic while
+fixing the free lines. All steps can be
+performed rationally. If the private tree
+is a path, it has at most two endpoint
+half-planes and their intersection is
+nonempty by the previous argument.
+\end{proof}
+
+Either proposition can replace the private
+matching step in
+Theorem~\ref{thm:all-interactions-matching}.
+In the path case this permits arbitrary
+guide directions and offsets at any local
+component, even when a private support uses
+both blocks for private contacts.
+The other drawing and smoothing steps
+remain unchanged. The replay uses a
+closed \(K_5\) interaction network with
+mixed-block private paths in all five
+components. It also verifies a branching
+private tree, and a private cycle whose
+fixed-free transversality test fails because
+two opposite anchors coincide.
+Lean checks the inequalities placing
+the free companions beyond the two centers.
+
+\section{Private cycles with fixed free supports}
+
+\begin{theorem}\label{thm:private-degree-two}
+Let the graph induced by the constrained supports
+have maximum degree two. Every generic drawing
+of the free supports extends to a generic drawing
+of the entire marked carrier, fixing the free
+supports and their mutual marked crossings.
+Rational input admits a rational extension.
+\end{theorem}
+
+\begin{proof}
+Handle each private component independently
+before a final generic perturbation that fixes
+the free lines. Theorem~\ref{thm:private-forests}
+handles the path components, including isolated
+supports. For a cycle, a switching support is one
+whose two private neighbors lie in different blocks.
+The remaining supports have the two neighbors in one
+block and at least one free receiver in the other.
+A gap between switching supports will be assigned a
+common temporary point. The supports in the gap
+can be drawn through that point and near the anchor
+line of their opposite free block, as in
+Proposition~\ref{prop:private-common-block}.
+Except in the explicit two-switch case below,
+these temporary points will be off all fixed free lines.
+The two private marks then start at the temporary point,
+with the opposite free contacts strictly separate.
+Distinct small rotations make the intended crossings
+transverse before the final displacement.
+
+With no switches, apply
+Proposition~\ref{prop:private-common-block}.
+With one switch, put its free contacts on either
+side of a joint point on that support. Add temporary
+generic free lines if needed to complete its two contacts.
+Place the other supports as above. Displace the two
+neighbors of the switching support to meet it immediately
+on opposite sides of the joint point, according to their
+blocks. The remaining strict separations persist.
+
+Suppose there are at least three switches.
+Index them cyclically. Let \(p_i\) be the temporary
+point between switches \(i\) and \(i+1\).
+On switch \(i\) the two private block references are
+\(p_{i-1},p_i\). The two free receivers \(L_i,M_i\)
+belong to the first and second blocks, respectively.
+Fill each missing receiver by a fresh temporary generic
+line and discard those lines at the end. Put
+\[
+ a=L_i(p_{i-1}),\quad b=L_i(p_i),\quad
+ c=M_i(p_{i-1}),\quad d=M_i(p_i).
+\]
+In the affine parameter from \(p_{i-1}\) to \(p_i\),
+the free crossings have parameters \(-a/(b-a)\)
+and \(-c/(d-c)\). The two blocks separate precisely
+when
+\[
+ \max\{0,-a/(b-a)\}<\min\{1,-c/(d-c)\}.
+ \tag{*}\label{eq:private-cycle-parameters}
+\]
+If both evaluations change sign, the crossings lie
+in \((0,1)\) and the inequality is equivalent to
+\(\lvert d/b\rvert<\lvert c/a\rvert\).
+If the left evaluation has the same sign and
+increases in absolute value while the right one
+changes sign, the left crossing has negative
+parameter, so the inequality also holds.
+
+First suppose every switch uses the same pair of
+receivers. Write their evaluations as coordinates
+\(x,y\), with \(y\) the first receiver on an ordinary
+switch and \(x\) the second. If some switches are
+reversed, choose \((x,y)=(2^j,2^{-j})\), decreasing
+\(j\) on each ordinary step by the number of reversed
+steps and increasing it on each reversed step by the
+number of ordinary steps. The total change is zero,
+and on every edge the two free crossings are beyond
+their respective ends. If all switches use the same
+order, use a positive run of points with \(x\) decreasing
+linearly from \(3/2\) to \(1\) and \(y\) increasing from
+\(1/2\) to \(1\), followed by \((-1,2)\) and \((2,-5)\).
+For a single positive point use \((3/2,1/2)\).
+Within the positive run the two crossings are beyond
+their respective ends. On leaving the run the left
+crossing is before zero and the right crossing is
+in \((0,1)\). The next two crossings have parameters
+\(2/7<1/3\). Returning to the run, the left
+crossing is in \((0,1)\) and the right crossing is
+beyond one. Thus~\eqref{eq:private-cycle-parameters}
+holds for the entire circuit.
+
+Otherwise at least three different receivers occur.
+Place \(p_i\) near \(L_i\cap M_i\). For a receiver
+used in a run of consecutive pairs, begin with the
+opposite sign from its evaluation at the previous
+corner and alternate signs within the run. The
+previous evaluation is nonzero by genericity.
+At most one line can belong to all the pairs. If it
+does, alternate its signs around an even cycle. On
+an odd cycle allow one nonflip at an edge where it
+is the left receiver. Reverse the traversal and
+exchange both ends of every switch first if the
+common line occurs only on the right.
+
+Choose the absolute evaluations at each \(p_i\) to be
+\(\eta^{B_i}\) on \(L_i\) and \(\eta^{B_i+D_i}\)
+on \(M_i\), for small positive \(\eta\).
+Take \(B_i=2\) except \(B_i=1\) at the nonflip,
+if present. Let \(D_i=5+3r_i\), where \(r_i\) is
+the number of consecutive preceding occurrences
+of \(M_i\) as the right receiver. This run is finite
+because the right receiver is not constant after
+the possible reversal. On an edge with two flips,
+\(\lvert d/b\rvert=\eta^{D_i}\). If the right
+receiver repeats on consecutive edges, the
+exponent for \(\lvert c/a\rvert\) is at most
+\(B_{i-1}+D_{i-1}<D_i\). If it was previously
+the left receiver, that exponent is at most
+\(B_{i-1}<D_i\). Otherwise the right receiver
+has a nonzero limiting value at the previous
+corner, and the exponent is nonpositive.
+All these estimates give the strict comparison
+for sufficiently small \(\eta\). At the single
+nonflip, the left evaluation grows in magnitude
+and the right one flips. Solve the two independent
+affine evaluation equations for each point.
+The open inequalities allow a generic perturbation
+of the polygon of these points. Choose the vertices
+off the free lines and the connectors transverse
+by moving a small distance toward the crossing
+polygon of any generic set of connector lines.
+The vertices of that latter polygon show that
+the polynomial degeneracy conditions are not
+identically zero. Then insert the gap supports
+at the corresponding temporary points.
+
+It remains to handle two switches. There are two
+gaps. The switches connect the same pair of
+temporary points in opposite directions of the
+cycle traversal. Each gap receives the pair of
+free companions assigned to it, as a set. Each
+switch uses two different receivers. If the two
+sets are disjoint, choose two distinct limiting
+points at their respective receiver intersections,
+or on the receiver itself for a singleton. Shift
+both points slightly off all free lines. The
+line joining them has the appropriate free
+companion close to each end. Tilt the switches
+separately near that line, rotating through the
+point of their marked gap if they are neighbors.
+If both receiver sets coincide, use two points on
+opposite sides of the common receiver intersection
+on a line transverse to both receivers. Rotating
+about the marked gap's point, or either point if
+unmarked, in opposite directions separates the
+two receiver crossings in the required opposite
+orders. Indeed together with the reference line
+through the pivot, the two distinct receivers
+give two crossing parameters equal at zero tilt.
+In local coordinates write the tilt as \(y=t(x-r)\)
+and the receivers as \(x=m_i y\), where \(r\ne0\)
+and \(m_1\ne m_2\). Their crossing coordinates are
+\(-m_i t r/(1-m_i t)\), so their difference has a
+simple zero at \(t=0\).
+In these two cases the tilted switches and the
+gap supports maintain their strict block intervals
+after small displacements.
+
+Suppose the sets share exactly one line \(X\).
+Its two contacts belong to different switches
+and different gaps. Choose affine coordinates in
+which \(X\) is \(y=0\) and its intersections with
+the other receivers of the first and second gaps
+have \(x\)-coordinates \(0\) and \(1\), respectively.
+Choose \(0<u<\alpha_0<\alpha_1<1<v\),
+with the two \(\alpha_j\) different from the
+\(X\)-crossing of every other fixed or temporary
+receiver. Put the switch receiving \(X\) in
+the first gap on \(y=t^2(x-u)\) and the other
+switch on \(y=t^2 k(v-x)\).
+Choose \(k=(\alpha_j-u)/(v-\alpha_j)>0\) at the
+gap where the switches share a true private mark,
+or at either gap if there is no such mark.
+Then the two switches meet at the required gap
+coordinate. Their heights are both positive
+near each \(\alpha_j\). Each switch's first
+and second free receivers converge in
+\(x\)-coordinate to points on the correct sides
+of the gap between \(\alpha_0\) and \(\alpha_1\).
+Use \(p_j=(\alpha_j,t^2(\alpha_j-u))\) for
+the gap supports.
+
+A gap support with opposite anchor off \(X\) is
+a small rotation of the line from that anchor
+to \(p_j\). Its fixed crossings stay away from
+the limiting temporary point, by the choice of
+\(\alpha_j\). If the opposite block contains
+\(X\), use slope \(\sigma c_0 t\) through \(p_j\),
+for \(\sigma\in\{-1,1\}\) and distinct positive
+\(c_0\) on these gap supports. Its crossings
+with the switches have \(x=\alpha_j+O(t)\) and
+positive heights. Crossings with adjacent
+gap supports at \(p_j\) have positive height
+as well. If the opposite block also has
+another receiver, with \(X\)-crossing \(x_E\),
+choose \(\sigma\) so that
+\(\sigma(x_E-\alpha_j)<0\).
+Its crossing height is
+\(\sigma c_0 t(x_E-\alpha_j)+O(t^2)<0\).
+Together with the zero-height \(X\) crossing,
+this strictly separates the two blocks.
+The slopes on the switches are of order \(t^2\)
+and the slopes on these added gap supports
+are of order \(t\), so their marked crossings
+are transverse. Rotate the other gap lines
+slightly through their temporary points
+to avoid any remaining coincident directions.
+
+All constructions have strict block gaps and
+transverse marked crossings before their final
+displacement. The perturbation then makes all
+supports generic and all marked crossings
+distinct, retaining the fixed lines. Use rational
+coordinates and rational small parameters for
+rational input.
+\end{proof}
+
+This also replaces the private matching step in
+Theorem~\ref{thm:all-interactions-matching} when
+the smoothed constrained private graph has
+maximum degree two. The rational replay covers
+zero, one, two and several switches and two
+distinct fixed free arrangements per case.
+In particular the two-switch examples include
+opposite blocks that also receive the common line.
+Lean verifies the parameter difference and its
+ordering under normalized sign flips. The
+construction and perturbation are written proofs.
+
+\paragraph{AI assistance.} GPT-6.2 Sol assisted with the
+proof, rational replay, Lean checks, and exposition.
+
+\section{Projective alignment along three shared lines}
+
+Let two marked line drawings have exactly three common
+support labels. Each must be generic within its own
+affine chart. A mark pairs supports that occur
+together in at least one drawing. Keep the first
+drawing fixed. In the second drawing apply a projective
+transformation carrying the three named lines to their
+counterparts. Check the resulting strictly separated
+blocks in the fixed affine chart. Marks on pairs
+of shared lines have a single label and the common
+transformation fixes their prescribed position.
+
+\begin{theorem}\label{thm:triangle-alignment}
+For two given rational generic layouts and a marked
+profile on their union, one can decide in polynomial
+time whether any such projective alignment produces a
+generic layout of the union. The test allows changes
+in the affine order of the returning marks when their
+projective image crosses the old line at infinity.
+An affirmative test produces a rational alignment
+fixing all retained lines and marks.
+\end{theorem}
+
+\begin{proof}
+Use the three triangle corners as the homogeneous
+coordinate points in each input drawing. Use the
+coordinates in which the respective affine chart
+has denominator \(u_0+u_1+u_2\). This is possible
+because neither triangle has any corner at infinity.
+Every projective identification fixing the three line
+labels is given in these coordinates by
+\[
+ D=\operatorname{diag}(1,s,t),\qquad st\ne0.
+\]
+On a marked point \(q\) from the second input,
+the new denominator is \(d_D(q)=(1,s,t)\cdot q\).
+Its zero set in \(s,t\) is an affine line or is empty.
+Also record \(s=0\) and \(t=0\).
+
+Choose a nonconstant affine coordinate on each of the
+three fixed shared lines. Its projective numerator
+in triangle coordinates is a linear form \(L(u)\).
+A transformed mark \(q\) and a retained mark whose
+coordinate is \(c\) compare according to
+\[
+ \operatorname{sgn}\left(\frac{L(Dq)}{d_D(q)}-c\right)
+ =\operatorname{sgn}\big(L(Dq)-c\,d_D(q)\big)
+  \operatorname{sgn}\big(d_D(q)\big).
+\]
+Add the affine zeros of the numerator to the test.
+These forms are nonzero: a mark of a private returning
+line on a shared line is never a triangle corner, so its
+diagonal orbit is nonconstant along that side.
+The finite retained marks can be anywhere on the
+three fixed lines.
+
+For two transformed marks on the same shared line,
+their coordinate difference has numerator equal to
+a fixed nonzero factor times the product of the two
+scales of its corner coordinates. Its denominator is
+the product of their two new denominators. Thus that
+comparison is constant under the recorded signs.
+On a private returning line, put a local parameter
+\(z\) in the original drawing. Its projected parameter
+after applying \(D\) is a fractional linear function.
+For any two marked parameters, the sign of their
+difference after applying the map is the old sign times
+the product of their two new denominator signs and one
+factor common to the whole support. The latter factor
+only reverses the entire order. Consequently in all
+cases the new block separation is constant throughout
+each open parameter cell.
+
+There are linearly many tests in the size of the carrier.
+To hit every open cell, collect the abscissas of the
+vertical test lines and of all pairwise intersections
+of nonvertical test lines. At a rational interior
+abscissa in each resulting strip, take one ordinate in
+each open gap between the test lines. A cell contains
+a point away from the finitely many strip boundaries
+and has the same consecutive order of its two
+boundary graphs throughout that strip. These rational
+choices therefore suffice. The procedure uses at most
+cubically many samples. Affine and rational
+comparisons in this fixed two-dimensional parameter
+space use polynomial bit length.
+
+An accepted cell can be made generic by a rational
+perturbation inside that cell. A returning private line
+has all three corner evaluations nonzero, and its
+diagonal orbit contains an open set of lines. Thus it
+cannot be forced parallel to a fixed line or through
+a fixed crossing. Two returning private lines meet
+at a point with all three triangle coordinates
+nonzero. Its diagonal orbit contains an open set of
+points, so it cannot be forced onto a retained line.
+All degeneracies wholly within the fixed or returning
+piece are already excluded projectively, except
+parallelism caused in the returning piece by the new
+affine chart. Two returning lines could be forced
+parallel only if their fixed projective intersection
+were at infinity for every diagonal choice, which is
+impossible since its homogeneous coordinates are not all
+zero. Mixed conditions, and these chart conditions,
+are proper polynomial exclusions of bounded degree.
+Avoid them at a rational point in the cell. For example,
+after clearing denominators their degrees are at most
+six. A sufficiently small rational motion
+\((s+\delta,t+\delta^9)\) avoids every such exclusion
+except at finitely many choices of \(\delta\).
+Choose a radius inside the sign cell by the linear
+tests, then try polynomially many smaller rational
+values. The powers separate monomials of total degree
+at most six, so a nonzero polynomial cannot vanish
+on that motion. This gives a generic rational layout
+with exactly the prescribed point--segment incidences
+by the marked-line decoding.
+\end{proof}
+
+The individual one-line windows do not determine the
+joint answer, even when each has a single returning
+mark. For a cyclic side from corner \(i\) to corner
+\(i+1\), normalize the coordinate \(x\) so that the
+two corners are \(0,1\). Put the returning mark in
+the block of \(0\). The other block consists of the
+corner \(1\) and a retained mark at \(1/3\).
+These choices use four marked contacts on each
+shared line. Each returning or retained leaf meets
+only its one designated side.
+
+In the returning input put all three marks at
+\(1/2\). Writing \(r=x/(1-x)\), the scaling
+multiplies the ratio on side \(i\) by the ratio
+of the scale at corner \(i+1\) to that at corner \(i\).
+Their product over the three sides is therefore
+invariant and equals \(1\), even for mixed signs
+of the scales. The full prescribed blocks require
+each transformed mark at \(x<1/3\), equivalently
+\(-1<r<1/2\). This forces the absolute value of
+each ratio to be less than one, a contradiction.
+Any one of the three comparisons admits an
+alignment. The original carrier also has an ordinary
+drawing, obtained by choosing all three returning
+marks at \(1/4\) and their incident leaves generically.
+The impossibility applies to the two specified
+projective shapes.
+
+\section{Cyclic transversals in the original carrier}
+
+Here the three returning marks come from one line
+\(P\), and the three other marks from one line \(Q\).
+Use side names \(A,B,C\) in cyclic order around their
+triangle. On each side prescribe the pair consisting
+of its initial corner and its \(P\) mark as one block,
+and the pair consisting of its terminal corner and
+its \(Q\) mark as the other. The two labelled
+corners force this block order in the cyclic side
+coordinate. The support graph is \(K_5\) with
+\(PQ\) unmarked. The nonsplit \(P,Q\) each
+have one available contact.
+
+\begin{theorem}\label{thm:cyclic-transversals}
+In every realization, \(P\) and \(Q\) each meet
+exactly one side outside the triangle side segment.
+The exterior index of \(P\) differs from that of
+\(Q\). Every distinct pair of exterior indices can
+occur in a rational realization.
+
+If \(PQ\) is marked, pair it at each transversal
+with one selected side and pair the other two sides
+at that transversal. Exactly the following
+six pairs of selections are realizable:
+\[
+  (A,A),(B,B),(C,C),(A,B),(B,C),(C,A).
+\]
+If the selections differ, they are the respective
+exterior sides. If the selections agree at side \(S\),
+the exterior sides of \(P,Q\) are the predecessor
+and successor of \(S\), respectively.
+\end{theorem}
+
+\begin{proof}
+Use a generic drawing by the line-order reduction,
+and write \(p_i,q_i\) for the two marked parameters on
+the cyclic side \(i\). The prescribed order gives
+\[
+ p_i<1,\qquad 0<q_i,\qquad p_i<q_i.
+\]
+All these parameters are finite and different
+from the two corner parameters. For any transversal
+take its three nonzero corner evaluations \(a_0,a_1,a_2\).
+The ratio on its \(i\)-th side is \(-a_i/a_{i+1}\),
+with indices cyclic. Thus the product of its three
+ratios is \(-1\), the signed Menelaus identity.
+For \(P\) a negative ratio occurs exactly when
+\(p_i<0\), and has absolute value less than one.
+For \(Q\) it occurs exactly when \(q_i>1\), and
+has absolute value greater than one.
+The negative product requires an odd number of
+negative factors. In each case there cannot be
+three, by the product of the absolute values.
+This proves uniqueness of the exterior side for
+each line. If their exterior side were the same,
+\(P\) would have a smaller absolute ratio than \(Q\)
+on that side. On the other two sides both parameters
+are in \((0,1)\), and \(p_i<q_i\) gives the same
+strict inequality between the positive ratios.
+The products would differ, contrary to Menelaus.
+
+For distinct exterior indices \(i,j\) and remaining
+index \(k\), take the respective triples
+\[
+ \begin{array}{c|ccc}
+       &i&j&k\\ \hline
+ r_P &-1/2&6&1/3\\
+ r_Q &1&-2&1/2 .
+ \end{array}
+\]
+Their products are \(-1\), so one obtains each
+line by recovering its three corner values from
+two consecutive ratios. The third ratio agrees
+by the product. The parameters \(r/(1+r)\) satisfy
+all three required strict comparisons. The choices
+are rational. They may also be perturbed to avoid
+any unplanned geometric degeneracy.
+
+We next determine the block containing \(PQ\).
+By a cyclic relabelling suppose \(P\)'s exterior
+side is \(A\), from corner \(0\) to corner \(1\).
+Its corner values can be written
+\((a,b,-c)\) with \(0<a<b\) and \(c>0\).
+On \(P\), increasing the barycentric coordinate
+of corner \(2\) orders the three marked sides
+as \(A,C,B\). In fact the values at the two
+interior marks are \(a/(a+c)<b/(b+c)\).
+An exterior point has third coordinate zero.
+On \(Q\) with exterior side \(B\), the values
+can be written \((-d,e,f)\), with \(d>0\) and
+\(e>f>0\). Its marked order from the exterior
+mark is \(B,C,A\), using the barycentric
+coordinate of corner \(0\).
+At the exterior \(A\)-mark of \(P\) the value
+of \(Q\) is negative. At the interior
+\(C\)-mark of \(P\) that value is positive,
+since \(p_C<q_C\) and \(Q\) has decreasing
+values from \(f\) to \(-d\) along \(C\).
+At the exterior \(B\)-mark of \(Q\) the value of
+\(P\) is negative, and at its \(C\)-mark it is
+positive because \(p_C<q_C\) and \(P\) is
+increasing along \(C\).
+Hence the mutual intersection lies on each
+line between its exterior mark and its first
+interior mark. The only possible selections are
+the two exterior sides \(A,B\).
+
+If \(Q\)'s exterior side is \(C\), its values
+are \((f,-d,e)\) with \(0<f<e\) and \(d>0\).
+Its mark order from the exterior is \(C,A,B\).
+The value of \(Q\) at \(P\)'s interior
+\(C\)-mark is positive, and at \(P\)'s
+interior \(B\)-mark it is negative by
+\(p_B<q_B\). Thus \(PQ\) is strictly between
+these two interior marks of \(P\). It also
+lies inside the triangle, hence between the
+two interior marks of \(Q\).
+The only possible selection on each line is
+its last interior mark, namely side \(B\) on
+both. The exact rational choices above, and
+cyclic relabellings, realize both cases.
+This accounts for all six and excludes the
+other three in every legal drawing.
+\end{proof}
+
+\begin{proposition}\label{prop:cyclic-transversal-capacity}
+Two copies of the five-support carrier with \(PQ\)
+unmarked have no proper nonempty overlap obtained by
+identifying individual support labels and keeping
+all other labels and all marked contacts.
+Any such overlap preserving maximum marked degree
+four must identify all five supports.
+\end{proposition}
+
+\begin{proof}
+A pair of identified degree-four supports must
+already have the same four neighbors. This identifies
+all five supports.
+
+If a degree-four support is identified with a
+degree-three support, the three neighbors of the
+latter must be among the four neighbors of the
+former. All three are degree-four supports in
+their original gadget. At most two can map to
+degree-three supports of the other copy, so one
+pair consists of two degree-four supports.
+
+If two degree-three supports are identified,
+at least two of their neighbors must coincide.
+All these neighbors have degree four in both
+copies. Again the entire overlap is forced.
+\end{proof}
+
+
+\begin{proposition}\label{prop:unmarked-corner}
+Remove one triangle contact from the cyclic-transversal
+carrier, and leave \(PQ\) unmarked. For every split
+prescription on this carrier there is a rational
+drawing in which at least one of \(P,Q\) misses the
+triangle, meeting all three side extensions.
+\end{proposition}
+
+\begin{proof}
+By a cyclic relabelling, the unmarked triangle
+contact is \(AB\). There are four choices on each
+support. Degree three permits the unsplit row or one
+of three designated singletons. Degree four permits
+the unsplit row or one of three paired partitions.
+The replay gives a covering certificate of
+\(4^5=1024\) profiles from 29 rational arrangements.
+For a candidate line that misses the triangle,
+each crossing on side \(i\) has two nonzero
+barycentric coordinates of opposite signs at the
+side's two corner coordinates. The opposite signs
+are tested directly for all three sides. Restrict
+each arrangement to its designated contacts, test
+the block separations for its recorded profiles,
+and decode the literal point--segment incidences.
+The recorded profile IDs cover all base-four
+strings of length five. The conclusion uses only
+the positive rational witnesses and this coverage.
+It gives a failure of the unique exterior index
+after freeing one corner, even with arbitrary new
+splits on the surviving contacts.
+\end{proof}
+
+The replay checks the joint failure and all three
+marginal alignments, a mixed-sign alignment,
+and a private returning split. It independently
+checks the six selection pairs against the complete
+five-line order catalogue. Nine rational layouts
+give 1,756 literal point--segment checks. The
+released-corner certificate adds 140,800 such checks.
+The 1,545 nonempty partial identifications are checked
+at the degree level. The module
+\texttt{TriangleInterface.lean} verifies the cyclic
+ratio and affine cut identities
+and the strict product contradiction. The chart
+enumeration, geometric ordering and capacity
+argument are written proofs. The three-line
+alignment test keeps both input projective shapes
+fixed. The cyclic transversal constraint is an
+ordinary carrier result, and its direct-overlap
+bound leaves open other methods of transmission
+using more than one temporary support.
+
+\section{Three exterior rays and two joined triangles}
+
+A fully marked triangle with a transversal has four
+supports: three cycle sides and a transversal meeting
+all three sides. Every pair of supports has a distinct
+marked contact. On a cycle side put its two corners in
+one block and its transversal mark in the other. Orient
+each side cyclically by the two labelled corners. Its
+mark has sign \(+\) beyond the terminal corner and sign
+\(-\) before the initial corner. The split forces one of
+these cases by literal incidence. The sign records the
+chosen ray and is unaffected by affine reflection.
+
+\begin{theorem}[Exterior-ray relations]\label{thm:exterior-triangles}
+In a fully marked triangle with a transversal, the
+three ray signs have exactly the six nonconstant
+patterns.
+
+Two copies can share two side supports \(X,Y\) and
+one transversal \(T\), with distinct closing sides
+\(P,Q\). Use these contact blocks, where a name is
+the support of the other member of that contact:
+\[
+\begin{array}{c|c}
+ \text{support}&\text{blocks}\\ \hline
+ X & \{Y,P\}\mid\{T,Q\}\\
+ Y & \{X,Q\}\mid\{T,P\}\\
+ T & \{X,Y,P,Q\}\\
+ P & \{X,Y\}\mid\{T\}\\
+ Q & \{X,Y\}\mid\{T\}
+\end{array}
+\]
+Let \(O=XY\). Orient both closing sides from their
+\(X\)-contact to their \(Y\)-contact. In every legal
+drawing the transversal is exterior on all three
+sides of both triangles. Normalize \(O,XT,YT\)
+to \((0,0),(1,0),(0,1)\), and let \(a_1,a_2\)
+be the \(X\)-intercepts of \(P,Q\), and \(b_1,b_2\)
+their \(Y\)-intercepts. Write \(g=\operatorname{sgn} a_1\)
+and \(h=\operatorname{sgn} b_2\). The following
+are exactly the possible ray signs on \(P,Q\) for
+each pair \((g,h)\).
+\[
+\begin{array}{c|c}
+(g,h) & \text{rays on }(P,Q)\\ \hline
+(+,+) & (+,+),(+,-),(-,-)\\
+(+,-) & (+,-),(-,-)\\
+(-,+) & (+,+),(+,-)\\
+(-,-) & (+,-)
+\end{array}
+\]
+All positive cases have rational realizations in
+the original segment model, with rank at most four
+and point degree at most two.
+\end{theorem}
+
+\begin{proof}
+The three distinct labelled corners of a contact triangle
+cannot be collinear. If they were, the side through the two
+extreme corners would contain the middle corner, which is
+excluded from both segments on that support. The same
+argument applies to \(O,XT,YT\) in the joined carrier.
+For a triangle with corners \(v_i\) and transversal equation
+\(f=0\), let \(u_i=f(v_i)\). Each \(u_i\) is nonzero.
+On a cyclic side, an exterior crossing is equivalent to
+the two endpoint values having the same sign. The exterior
+crossing's parameter from \(v_i\) to \(v_{i+1}\) is
+\(u_i/(u_i-u_{i+1})\). In particular, when all three
+crossings are exterior, the three endpoint values have
+one sign. Make them all positive by rescaling \(f\).
+The ray sign is \(+\) precisely when \(u_i>u_{i+1}\).
+Three cyclic strict comparisons cannot all point the same
+way. Conversely, for each of the other six patterns
+assign the corner values \(1,2,3\) in their indicated
+linear order. They define an affine transversal which
+realizes exactly those exterior rays. They also show
+that two exterior crossings on a triangle force the third:
+two same-sign endpoint comparisons connect all three
+nonzero corner values.
+
+In the joined carrier the split on \(X\) implies
+\(a_1<1\), \(0<a_2\) and \(a_1<a_2\): the block
+containing \(O\) must precede the one containing \(XT\).
+The split on \(Y\) similarly gives
+\(b_2<1\), \(0<b_1\) and \(b_2<b_1\).
+The crossing with \(T\) is therefore exterior on
+\(X\) for triangle \(XYP\) and on \(Y\) for
+triangle \(XYQ\). Each closing side has its own
+exterior split. The two-exterior rule now gives the
+third exterior side in each triangle, so
+\[
+       a_1<a_2<1,\quad b_2<b_1<1,\quad
+       0<a_2,\quad 0<b_1 .
+\]
+On closing side \(i\) the parameter from its
+\(X\)-contact to its \(Y\)-contact is
+\((1-a_i)/(b_i-a_i)\) at \(T:x+y=1\).
+The denominator cannot vanish because the transversal
+contact exists and \(a_i<1\). Its sign is the ray sign.
+Since
+\[
+ b_2-a_2<b_1-a_1,
+\]
+the rays cannot be \((-,+)\). If \(a_1<0\) the first
+sign is \(+\); if \(b_2<0\) the second sign is \(-\).
+These are exactly the restrictions in the table.
+
+For \((+,+)\) rays choose
+\(a_2=2/5, b_2=3/5, b_1=4/5\), and take
+\(a_1\) to be \(1/5\) or \(-1/5\) according to
+the allowed \(g\). For \((-,-)\) choose
+\(b_1=2/5, a_1=3/5, a_2=4/5\), and use
+the two signs of \(1/5\) for \(b_2\).
+For \((+,-)\) choose \(a_2=b_1=3/5\), with
+the two signs of \(1/5\) independently for \(a_1,b_2\).
+All required comparisons are strict and survive rational
+perturbation off the finitely many parallelism and
+concurrence equations. The contact budget is four on
+\(X,Y,T\) and three on \(P,Q\). In the single
+triangle it is three on every support. Decode a split
+using its shared private pair of gap marks, as in the
+line-order reduction. Their incidence is exactly two
+per mark, the displayed block sizes give rank at most
+four, and the generic layouts allow all ordinary
+crossings. This also shows that no fixed geometry or
+extra labelled order entered the negative statements.
+\end{proof}
+
+\begin{proposition}[Limits of direct exterior-triangle joins]\label{prop:exterior-capacity}
+In a contact graph of maximum degree four, each component
+of overlapping marked four-cliques is supported on at most
+five vertices. Here cliques are adjacent if they share any
+support. Thus direct repeated identification of fully
+marked triangle-transversal pieces cannot carry a chain
+past the two copies in the five-support construction.
+
+For a single such piece in a marked carrier, at most four
+contacts can join it to other supports. If the external
+pieces are pairwise disjoint graph components after
+deleting the four-clique, any one of them attached by only
+one contact puts no additional restriction on the existing
+ray patterns except the split restrictions induced on the
+old side itself.
+\end{proposition}
+
+\begin{proof}
+If two four-cliques share a vertex, the union of its
+neighbors in them has size \(7-k\), where \(k\) is
+the number of shared vertices. Thus \(k\geq3\).
+Two different overlapping cliques share three supports
+and their union has five. Each of the three common
+vertices already has degree four. Any new clique
+overlapping one of the first two must share at least
+three labels with it, so it contains at least one of
+these saturated vertices. All the new clique's labels
+must already be in the five. The same reasoning applies
+to any further clique within the five: it uses at least
+two saturated vertices and has at most two others.
+A connected component cannot grow past this set.
+
+A four-clique leaves only one spare marked contact per
+support. For an external component with a single joining
+edge, choose a new contact at each end in the open
+allowed interval relative to its old blocks. Such an
+interval exists in each old layout satisfying the induced
+split prescriptions. Fix the clique drawing. Translate
+and shrink the outside drawing to match the chosen
+contacts and put it in a small disk around the new mark
+of the clique. Choose the orientation to avoid all
+accidental incidences with the attaching line. This is
+possible since the disk misses all old marks and the
+other old supports, and a finite set of directions
+is excluded for the outside marks. Distinct branches
+can use disjoint disks. This proves independence
+for a single joining edge. The proposition does not
+exclude extensions sharing multiple new contacts.
+\end{proof}
+
+The exterior-ray replay compares the closed form with all
+96 labelled four-line orders and all 3,720 labelled
+five-line orders. It verifies the six single-triangle
+states and eight joined states with 1,728 literal
+point--segment checks. It also compares 120 potential
+third-clique overlaps with the degree bound.
+The Lean module \texttt{TriangleInterface.lean}
+checks the affine exterior and terminal-ray tests,
+the third same-sign implication, and the crossed
+intercept comparison. The two-piece construction and
+the geometric and graph capacity arguments are written
+proofs. Run from this note's directory:
+\begin{verbatim}
+python3 -B exterior-rays-replay.py | diff -u exterior-ray-results.json -
+\end{verbatim}
+
+\section{Classification of all splits on a cycle square}
+
+Use the three splits of Section~\ref{sec:single-squares}:
+\(S\) pairs the two negative steps and the two positive
+steps, \(N\) pairs the near and the far contacts, and \(X\)
+pairs \((-2,+1)\) and \((-1,+2)\).
+
+\begin{theorem}[Cycle-square classification]\label{thm:full-square-classification}
+For \(n\geq7\), a full split prescription on \(C_n^2\)
+is realizable if and only if it has at least one \(S\)
+or an even number of \(N\)'s. A free support always
+permits a realization, whatever the splits on the other
+supports. Positive cases have rational drawings and
+give literal non-strict segment representations of rank
+at most four and point degree at most two.
+The cycle-square subclass admits a linear-time
+recognition test in its marked carrier.
+\end{theorem}
+
+\begin{proof}
+\emph{Obstruction.}
+Suppose every split is \(N\) or \(X\). For a generic drawing
+write \(P_i=L_i\cap L_{i+1}\), \(e_i=P_i-P_{i-1}\) and use
+the far mark
+\[
+ Q_i=L_i\cap L_{i+2}=P_i+a_i e_i=P_{i+1}+b_i e_{i+2}.
+\]
+Taking determinants of \(e_{i+1}=a_i e_i-b_i e_{i+2}\)
+as in~\cite[Theorem 5]{cycle-square}, the consecutive turn
+determinants \(\delta_i=[e_i,e_{i+1}]\) satisfy
+\(\delta_{i+1}/\delta_i=-a_i/b_i\).
+The near marks of \(L_i\) have parameters \(0,1\).
+The far marks have parameters \(b_{i-2},1+a_i\).
+An \(N\) split requires \(a_i,b_{i-2}\) to have the
+same sign. An \(X\) split joins \(1+a_i\) to the block
+of \(0\) and \(b_{i-2}\) to the block of \(1\).
+Thus \(a_i<0<b_{i-2}\). The determinant identities
+telescope, giving
+\[
+  1=(-1)^n\prod_i\operatorname{sgn}(a_i b_i)
+   =(-1)^{n+\#X}=(-1)^{\#N}.
+\]
+This excludes odd \(\#N\). The line-order reduction
+makes the obstruction apply to the original segments
+even when their supporting lines in a proposed solution
+are not generic.
+
+\emph{Reduction to binary words with isolated \(N\)'s.}
+The seven-line base uses exact rational witnesses for
+all 189 dihedral classes satisfying the stated criterion.
+Coverage checks all \(3^7\) labelled prescriptions.
+For size six, every binary \(S,N\) word has a
+rational witness in the octahedral bank of~\cite{chart}.
+Only this restricted size-six base is needed.
+
+For \(n\geq8\), an \(X\) support can be smoothed as
+in Theorem~\ref{thm:all-squares}. With consecutive
+supports \(A,B,W,C,D\), smoothing \(W\) introduces
+\(AC,BD\) as the two virtual contacts. At \(B\),
+the old mark with \(W\) becomes the far mark with
+\(D\), while the mark with \(C\) changes from far to
+near. At \(C\) the analogous two slots exchange.
+Therefore the two neighbours exchange \(N\) and
+\(X\), leaving an \(S\) unchanged. All other retained
+types stay the same. Smoothing preserves the presence
+of an \(S\). In a word with no \(S\), both neighbours
+toggle between \(N\) and \(X\), so the parity of \(\#N\)
+is preserved. Hence the stated criterion is invariant.
+Smoothing followed by induction and reinsertion proves
+the result when there is an \(X\). For a binary word, the uniform
+cases follow from the same-side tangent construction
+and the even near--far construction. A consecutive
+pair of \(N\)'s can be removed and reinserted by
+the two-support construction in
+Theorem~\ref{thm:all-squares}, keeping the retained
+step types. This uses size six only when starting at
+size eight, with all retained types binary.
+
+We can also insert a new \(S\) after the middle
+line \(B\) of three consecutive \(S\) supports \(A,B,C\).
+Let \(D\) follow \(C\). To see this, retain the old drawing
+and tilt a new line \(B'\) towards \(B\) through a
+point in the open gap between \(B\)'s two blocks.
+Orient \(B\) from its predecessor block towards its
+successor block. The new \(B'\) has predecessor
+contacts tending to \(AB\) and the gap point, and
+successor contacts tending to \(BC,BD\). These
+are strictly separated. At \(B\) the new gap point
+joins its successor block. At \(A\) the two successor
+contacts tend to \(AB\); at \(C\) the two predecessor
+contacts tend to \(BC\). At \(D\) the replaced far
+contact tends to \(BD\). All retained splits survive.
+Small generic rational tilts suffice. Thus if there
+is only one \(N\), start with the seven-line base and
+insert missing \(S\)'s in its same-side run. With
+two or more isolated \(N\)'s, it suffices to draw
+the circular word in which the gaps of \(S\)'s
+have length at most three. If shortening would pass
+size seven, use the base at seven.
+
+\emph{Angle construction.}
+Assume now that the \(N\)'s are isolated, with each
+gap containing \(k=1,2,3\) copies of \(S\).
+Number supports starting at an \(N\). Write equations
+\(u_i\cdot x=h_i\) with unit normals at angle \(i\theta\).
+In a half-turn use \(\theta=\pi/n\); the normals
+and heights extended by \(u_{i+n}=-u_i\),
+\(h_{i+n}=-h_i\) describe the same lines.
+Use a full turn, \(\theta=2\pi/n\), only if all gaps
+have size one and the number of \(N\)'s is even;
+extend heights periodically in that case.
+
+Set \(d_i=h_{i+1}-h_i\), with \(h_0=0\). In
+the gap from an \(N\) at \(i\) to the next one at
+\(j=i+k+1\), assign \((d_i,\ldots,d_{j-1})\)
+from this table or its negative. The first and last
+entries give the signs of the two endpoint \(N\)'s.
+\[
+\begin{array}{c|c|l}
+ k & \text{endpoint signs} & \text{differences}\\ \hline
+ 1 & \text{opposite}& -1,1\\
+ 2 & \text{opposite}& -1,0,1\\
+ 3 & \text{opposite}& -1,-1/3,1/3,1\\
+ 2 & \text{same}& -1,2,-1\\
+ 3 & \text{same}& -1,7/3,-1/3,-1
+\end{array}
+\]
+If there are an odd number of \(N\)'s, use opposite
+signs in every gap. For half a turn with an even
+number, choose one gap of length at least two to
+have the same endpoint signs. In both cases the
+sign at the copy of the first vertex has flipped,
+as required. In the full-turn case it has stayed
+the same. Each row sums to zero, so the height
+at every \(N\) is zero and the sequence closes
+with the required sign convention.
+
+Put \(c=\cos\theta\). Coordinates on line \(i\)
+are measured in its positive tangent direction
+from \(h_i u_i\), then multiplied by
+\(2c\sin\theta>0\). The four contact coordinates,
+listed with the near contact first on either side,
+are
+\[
+\begin{array}{ll}
+ 2c(d_{i-1}-h_i(1-c)),&
+ d_{i-2}+d_{i-1}-2h_i(1-c^2),\\
+ 2c(d_i+h_i(1-c)),&
+ d_i+d_{i+1}+2h_i(1-c^2).
+\end{array}
+\]
+For an \(N\), the unrescaled two near values
+after multiplying only by \(\sin\theta\) are both
+its sign \(v\in\{-1,1\}\). The other two difference
+values used in its far-contact formula are at least
+\(-1/3\) when \(v=-1\), or at most \(1/3\) when
+\(v=1\). Thus its far contacts are strictly above
+the near values for \(v=-1\), or below for \(v=1\),
+using \(c>2/3\). In the full-turn case those far
+coordinates are zero, which suffices.
+
+For an \(S\) in a gap, order the two rows according
+to the sign of \(d_i-d_{i-1}\). With a half-turn,
+\(c>4/5\) from \(\cos t\geq 1-t^2/2\), \(\pi^2<10\), and \(n\geq5\). Each of the four
+required pairwise differences is a quadratic
+\(p(c)\) with positive value and nonnegative
+derivative at \(4/5\) and a nonnegative
+quadratic coefficient. These checks use precisely the
+five rows of the table, with the endpoint
+differences repeated just outside a gap. They can
+be reproduced with rational arithmetic and are also
+checked in Lean. Negating a row reverses both the
+coordinates and the chosen sense of comparison.
+For a full turn only the first row is used, and
+all four differences there are \(4c^2>0\).
+This proves every required strict split.
+Same-block coincidences or nonadjacent parallels
+are harmless at this stage. All strict comparisons
+survive a small generic rational perturbation.
+The line-order lift then gives the exact incidences.
+
+Completing a free row as an \(S\) and forgetting
+that split proves the free-support assertion.
+To recover the cyclical order in an unlabelled
+square with \(n\geq7\), take the edges belonging
+to two marked triangles. They are exactly its
+distance-one edges. Testing that these edges
+give one cycle and that its square is the carrier,
+then checking the word, takes linear time at
+degree at most four.
+\end{proof}
+
+\begin{corollary}[Vertex-minimal square obstructions]\label{cor:square-deletion}
+For \(n\geq7\), every nonrealizable word in
+Theorem~\ref{thm:full-square-classification} becomes
+realizable upon deleting any one marked contact and
+restricting its two incident splits. Its canonical
+four-uniform, two-regular hypergraph becomes realizable
+upon deleting any one point. For each such \(n\) there
+are at least \(2^{n-1}/(2n)\) pairwise nonisomorphic
+vertex-minimal obstructions of this form.
+\end{corollary}
+
+\begin{proof}
+The seven-support deletion bank covers every deletion at
+a near or far edge of a negative prescription, grouped into
+72 dihedral classes. For a larger word containing an \(X\),
+smooth one such support \(W\). If the erased edge does
+not touch \(W\), retain that erasure in the smaller carrier
+and apply the usual smoothing lift. Otherwise one block of
+\(W\) has become a singleton. Add the virtual edge from the
+other block and leave the virtual edge for the singleton
+block absent. The result is a smaller cycle square with
+one edge deleted and the splits restricted from the
+ordinary smoothing. The type changes at the neighbours
+are the same as in the full construction. In either case
+the full prescription of the smaller square still has
+only \(N,X\) and an odd number of \(N\)'s.
+
+To lift the singleton case, let \(p\) be the crossing
+for the complete block and \(M\) the receiving line
+of the singleton. The remaining contact in the singleton
+receiver's own block provides an open slot on \(M\)
+for the new mark. Choose a point of that slot distinct
+from all old marks and crossings. The line through
+this point and \(p\) meets the desired lines
+transversely, since \(p\) is off \(M\) by genericity.
+A small generic perturbation places two distinct
+contacts near \(p\) and the singleton inside its slot.
+The two blocks on the new line remain separated.
+All other marks keep their prescriptions.
+If no \(X\) remains, the odd near--far deletion
+construction of~\cite[Theorem 5]{cycle-square}
+gives a rational drawing. This completes the induction.
+
+To delete one of the two private overlap points
+from a row, first use a drawing with that row free.
+Replace its support by two nearby nonparallel lines
+meeting near a point of the old line away from
+all other supports. Put each of the two old contact
+pairs on its respective new line, by using their
+intersections with the retained neighbours. All
+orders at retained supports survive sufficiently
+small perturbations. Put the single shared private
+point at the new intersection. Each new segment
+has three incident points and no block-order
+requirement. The choices can be generic and rational.
+This gives the exact incidences of the point-deleted
+hypergraph. Deleting a contact point is already
+covered by the first part.
+
+The encoded hypergraph recovers its split carrier
+by joining precisely the hyperedges that share
+two points, then contracting each such pair.
+The contact graph recovers the near cycle from
+triangle counts, so its automorphism group is
+dihedral. There are \(2^{n-1}\) words on
+\(N,X\) with odd \(\#N\), and each isomorphism
+class has at most \(2n\) labelled words.
+\end{proof}
+
+The cycle-square replay checks every seven-support
+base, their 72 deletion classes, and all 64 binary
+size-six prescriptions.
+It gives explicit exact controls for the angle
+construction, both kinds of insertion, smoothing,
+a free row, and a negative word with odd \(\#N\).
+The deletion controls include both distances of contact
+at an incident crossed support and two private-point
+deletions.
+The Lean module \texttt{CycleSquareClassification.lean}
+checks the scalar parity obstruction and the
+44 local polynomial inequalities used in the
+angle construction. The square reduction and
+angle realization are written proofs. The original
+recognition problem for other carriers is still open.
+From the note's directory:
+\begin{verbatim}
+python3 -B cycle-square-classification.py > /tmp/square-results.json
+cmp cycle-square-results.json /tmp/square-results.json
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+Representing Hypergraphs by Point-Line Incidences.
+\emph{Discrete Mathematics \& Theoretical Computer Science} 28(3), 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4,
+Section 7}.
+\bibitem{orders}
+C. C. Hsu. A Line-Order Reduction for Rank-Four Segment Representability.
+\href{https://doi.org/10.5281/zenodo.24766918}{Research manuscript, 2026.}
+\bibitem{chart}
+C. C. Hsu. Common Affine Charts for Split Segment Orders.
+Research manuscript, 2026, Sections 4--6.
+\bibitem{smooth}
+C. C. Hsu. Smoothing Split Supports and Shared Subdivision.
+Research manuscript, 2026.
+\bibitem{hall}
+J. I. Hall. Graphs with constant link and small degree or order.
+\emph{Journal of Graph Theory} 9(4), 419--444, 1985.
+\href{https://doi.org/10.1002/jgt.3190090313}{DOI 10.1002/jgt.3190090313}.
+\bibitem{laskar}
+R. C. Laskar and H. M. Mulder. Path-neighborhood graphs.
+\emph{Discussiones Mathematicae Graph Theory} 33(4), 731--745, 2013.
+\href{https://bibliotekanauki.pl/articles/30098149.pdf}{Theorem 17 and the preceding discussion}.
+\bibitem{cycle-square}
+C. C. Hsu. Four Interface States for Rank-Four Segment Representation.
+Research manuscript, 2026, Section 5.
+\bibitem{fixed-free}
+C. C. Hsu. Extending Fixed Free Supports in Rank-Four Segment Arrangements.
+Research manuscript, 2026, Theorem 2.
+\end{thebibliography}
+\end{document}

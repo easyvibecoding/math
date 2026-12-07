@@ -1,0 +1,2109 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Extending Fixed Free Supports in Rank-Four Segment Arrangements},
+ pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Extending Fixed Free Supports in Rank-Four Segment Arrangements}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the marked-line reduction of non-strict segment
+representability for hypergraphs of rank at most four and
+vertex degree at most two. If the supports with nontrivial
+block constraints induce a matching and isolated vertices,
+any generic drawing of the other supports extends. More
+generally, with the free supports fixed, a transverse
+clustering construction has a polynomial-time feasibility
+test. A sign test on the free receivers handles additional
+branching arrangements, including repeated pinned corners.
+When no private support has both blocks in the same private
+group, we obtain a polynomial-time recognition result. The
+only obstructions in this class are isolated odd cycle squares,
+and affirmative instances extend every generic free drawing.
+The classification also allows arbitrarily many folded private
+supports, provided all of them have three contacts.
+It also decides every carrier with at most one folded support,
+including one with four contacts. Two alternating four-contact folds
+admit additional constructive tests and an exact obstruction on
+single-support gaps. We also construct arbitrarily large realizable
+three-connected bipartite carriers for which every face of
+every generic projective layout omits at least one seventh
+of the supports. Adding the infinity line preserves this
+obstruction to finding a face incident to nearly all lines.
+\end{abstract}
+
+\section{Model}
+
+Dobler, Kobourov, Mondal and N\"ollenburg ask for the
+recognition complexity of rank-four segment representations
+when each vertex belongs to at most two hyperedges
+\cite[Section 7]{dobler}. Points are distinct and belong to
+segments exactly as specified. Segment overlap and ordinary
+crossings are allowed.
+
+In the marked-line formulation \cite{orders}, a carrier is a
+simple graph of degree at most four. A generic line layout
+has pairwise nonparallel supports, no three concurrent.
+Each carrier edge specifies a marked intersection. A split
+support prescribes two nonempty blocks of up to two contacts
+each. All marks of a block must precede all marks of the
+other block along the support, in either direction.
+A split into two singleton blocks is automatic on generic
+supports. Call the supports that impose a split of three
+or four marks \emph{constrained}. Call the rest \emph{free}.
+The line-order reduction preserves existence even for
+non-generic segment realizations, by its generic perturbation
+argument. A generic layout gives the original segment incidences
+by putting two private shared marks in the gap at each
+split support and taking the marked hull of each segment.
+Unsplit supports with fewer than two marks can be padded
+for this decoding. The unused intersections of the supports
+are allowed crossings and carry no mark.
+
+We fix the lines of all free supports. Their mutual
+contacts already have known positions. Their segments for
+the full instance are chosen after the remaining contacts
+are placed.
+
+\begin{theorem}\label{thm:matching}
+If the graph induced by the constrained supports has maximum
+degree one, every generic assignment of the free supports
+extends. With rational free lines, there is a rational
+extension fixing those lines and all of their mutual contacts.
+\end{theorem}
+
+\begin{proof}
+Insert isolated constrained supports and constrained pairs
+one at a time. At an isolated support, choose the intersection
+of the two receiving lines for each block with two receivers.
+For a singleton choose a point on its receiver avoiding the
+other fixed lines. The two chosen points are distinct, and
+the line through them is transverse to all intended receivers.
+The disjoint labels of the two blocks and genericity of the
+receivers guarantee these facts. A small generic perturbation
+leaves each block clustered around its chosen point.
+
+For a constrained pair \(P,Q\), each row has one block
+containing \(PQ\). For \(v\) in the pair, choose \(C_v\)
+from the other block, using the same intersection or
+singleton rule. The block containing \(PQ\) has at most one
+free receiver \(L_v\). Write the receiver's equation as
+\(l_v(x)=0\), with \(l_v\) affine linear. It has
+\(l_v(C_v)\ne0\). For a proposed joint mark \(R\), the ray
+\(C_v+t(R-C_v)\), \(t>0\), meets \(L_v\) if
+\[
+ l_v(C_v)\bigl(l_v(R)-l_v(C_v)\bigr)<0.
+\]
+This strict half-plane contains every point of \(L_v\).
+If both rows have a receiver in the joint-mark block,
+start at the intersection of the two receivers, or any
+point on their common line if they are the same receiver.
+With one receiver start on it. The strict
+conditions then hold in a neighborhood. Choose \(R\) in
+that neighborhood off all the already placed lines.
+If there are no conditions, choose any \(R\) off those
+lines.
+
+The limiting line \(C_vR\) puts the opposite-block marks
+at \(C_v\), and the joint mark and any additional
+same-block contact strictly on the forward ray. It is
+transverse to its marked free receivers. Perturb the
+limiting lines independently in their pencils through \(R\).
+There is an open choice with all marked orders preserved.
+Among it, avoid the finitely many pencil lines parallel to
+an already placed line or passing through an old intersection.
+The second new line is also chosen with a direction different
+from the first. Any old crossing involving the first has
+position different from \(R\), since \(R\) was off all old
+lines. This argument also applies when \(C_P=C_Q\) and the
+two limiting lines coincide. The actual mutual mark is
+\(R\). The choices for a new pair can be rational because all
+requirements other than collinearity in its pencil are open.
+This preserves previously drawn supports and their contacts.
+\end{proof}
+
+\section{Clustering with fixed free supports}
+
+Split every constrained support into its blocks and keep
+only the marked edges between constrained supports.
+The result is a graph on block occurrences, of maximum
+degree two. Its components are paths, including isolated
+blocks, and cycles. A component \(B\) has at most two
+contacts to free supports, counting both when they use
+the same receiver. This follows by adding the unfilled
+slots \(2-\deg\) of its vertices. Let \(T_B\) be the set
+of distinct free receivers. Choose a point \(c_B\) on
+all lines in \(T_B\). The choice set is a plane, a line,
+or one point.
+
+A constrained support has two incident block-occurrence
+components, counted with multiplicity. For component
+labels \(B,D\) its proposed limiting support joins
+\(c_B,c_D\). This construction is transverse when all
+the following quantities are nonzero.
+
+\begin{itemize}
+\item For each support with components \(B,D\),
+\(\|c_B-c_D\|^2\).
+\item For a mark between constrained supports using the
+  same component \(B\), and respective other components
+  \(D,E\), the determinant
+  \(\det(c_D-c_B,c_E-c_B)\).
+\item For a mark between a constrained support at
+  component \(B\) and a free line \(l=0\), the value
+  \(l(c_D)\) at its other component \(D\).
+\end{itemize}
+
+\begin{theorem}\label{thm:transverse}
+Given generic rational free supports, it is decidable
+in polynomial time whether the component centers admit
+a transverse construction. In the affirmative they give
+an extension to the original marked carrier, with generic
+rational lines and the free supports fixed.
+\end{theorem}
+
+\begin{proof}
+Parametrize each center independently on its affine space
+of dimension zero, one or two. Each nonvanishing condition
+is a polynomial of degree at most two involving the
+coordinates of at most three centers. A simultaneous
+choice exists exactly when none of these polynomials is
+identically zero in its parameters. Indeed, the product of
+nonzero real polynomials is nonzero. This includes the case
+where two occurrences of a support have the same component.
+
+For an exact test of an individual polynomial it suffices
+to substitute all values in \(\{0,1,2\}\) for each of its
+at most six scalar parameters. For construction, select
+the parameters one at a time while keeping every restricted
+polynomial nonzero as a polynomial in the remaining
+parameters. For each relevant polynomial there are at most
+two forbidden values at a step, by inspecting any nonzero
+coefficient in its expansion in the other parameters.
+Thus \(2m+1\) successive integer candidates suffice with
+\(m\) relevant polynomials. Every check has bounded degree
+and scope.
+
+The nonzero quantities ensure every marked intersection of
+the limiting supports is defined and is the assigned center.
+A limiting configuration may have other parallel lines or
+several marks at one center. Perturb all constrained
+supports independently to achieve genericity, while requiring
+each marked intersection to remain near its assigned center.
+The latter are open conditions by marked transversality.
+On each constrained line its two centers are distinct.
+A coordinate that separates them still separates the two
+blocks after sufficiently small perturbation. The other
+intersections carry no constraints.
+
+This perturbation can use rational numbers of polynomial
+bit length. In a local affine coefficient chart around
+each limiting line, the separation and transversality
+conditions have fixed nonzero signs for finitely many
+bounded-degree polynomials. Each polynomial depends on
+a bounded number of coefficients, obtained by clearing
+the denominators of the marked intersections. The sum
+of its absolute nonconstant coefficients in the translated
+chart bounds its change on a cube of radius at most one,
+times that radius. A rational radius of polynomial bit
+length thus preserves every required sign. Avoid the
+finitely many parallel and concurrence polynomials inside
+this cube by the same sequential bounded-degree polynomial
+test. These polynomials are not identically zero, since the
+new supports are independent variables and the fixed lines
+are generic.
+\end{proof}
+
+Theorem~\ref{thm:transverse} is an exact test of the given
+construction. Its negative answer allows other placements
+of the constrained supports. The first matched-pair fixture
+has equal opposite-block centers because both rows use the
+same pair of free receivers. The transverse test fails
+at \(PQ\) and the pencil construction in
+Theorem~\ref{thm:matching} supplies a rational lift.
+
+\section{A bound on the largest face}
+
+An arrangement with a face bounded by all but at most one
+line is stretchable by Goodman, Pollack, Wenger and
+Zamfirescu \cite{spread}. The following applies to using
+that sufficient criterion when only the rank-four block
+prescription is known.
+
+\begin{proposition}\label{prop:faces}
+For every even \(r\ge4\) there is a realizable
+three-connected bipartite carrier with \(7r\) supports.
+In every generic projective arrangement compatible with
+its affine block prescription, with or without the designated
+line at infinity included in the arrangement, every face
+omits at least \(r\) of the \(7r\) supports from its boundary.
+\end{proposition}
+
+\begin{proof}
+Use a disjoint copy of \(K_{3,4}\) per module. Prescribe
+the three different partitions into pairs of the same four
+free receivers at its other three supports. Link successive
+modules in a circle by two edges between free supports,
+with two distinct incoming and two distinct outgoing
+receivers at each module. The maximum degree is four.
+Alternating which bipartition class is called left makes
+the cyclic construction bipartite. Removing at most
+two vertices leaves each module connected. Each deleted
+vertex destroys at most one intermodule edge, so at most
+one of the neighboring module pairs loses both edges.
+The remaining module connections still connect the
+carrier. All constrained supports are isolated in their
+induced graph, so Theorem~\ref{thm:matching} gives
+realizability. In the partial block graph that retains
+the free supports, the six partner pairs from the three
+splits connect all four receivers in a module. Thus the
+two blocks of a constrained support need not lie in
+different components of that earlier construction.
+
+Take any face and a point \(f\) inside it. Orient and
+normalize the homogeneous line normals on the dual
+affine plane \(f\cdot u=1\). Each line bounding the face
+gives a vertex of the convex hull of the normalized
+normals. In fact, a point in the relative interior of its
+boundary edge gives a linear functional that vanishes on
+its normal and is positive on all other oriented normals.
+
+Suppose all seven supports of one module bound the face.
+Their seven dual points are then in strictly convex
+position and inherit the cyclic hull order. The rays from
+any one of the three constrained dual points to the four
+receiver points have the same cyclic order on the
+projective line of directions, up to reversal. To see this,
+the rays lie in the interior angle at that hull vertex,
+of size less than \(\pi\). They sweep the other hull
+vertices in boundary order. Projective duality identifies
+the four ray directions with the four primal intersections
+on that constrained support. Among the three pairings of
+the four receivers, exactly one alternates along this
+cyclic order. Its prescribed support cannot separate
+those two blocks in any affine chart, since a linear
+sweep separating the blocks would make each block
+consecutive in the cyclic order. This contradicts
+compatibility. Each of the \(r\) disjoint modules must
+therefore omit a support from the face.
+\end{proof}
+
+\section{A sign test for clusters on the same receiver}
+
+Make one node for every connected group of constrained
+block occurrences, retaining only marked contacts between
+constrained supports. For a constrained support \(u\),
+let \(B_0(u),B_1(u)\) denote its two groups.
+Each group is a path, an isolated block, or a cycle.
+Each block has at most two contacts. A group on \(m\)
+blocks spends at least \(2(m-1)\) of its contact slots
+on private contacts, so at most two slots remain for
+free receivers. Let \(R(A)\) be the set of free receiver
+labels at group \(A\). A label may use both of the two
+slots.
+
+For each free line \(X\), draw a directed arc
+\(A\to B\) when a support joins groups \(A,B\),
+meets \(X\) in its \(A\)-block, and \(X\in R(B)\).
+Use a single arc if the condition occurs more than once.
+There are at most four arcs per receiver because each
+arc consumes a marked contact of that free line.
+A support imposes an additional sign condition if it
+has one such arc \(A\to B\) for \(X\) and another
+\(B\to A\) for \(Y\) at its other end. Call this a
+coupled pair of arcs. Necessarily \(X\ne Y\) and
+\(R(A)=R(B)=\{X,Y\}\). In particular there is only one
+such pair on a given support.
+
+\begin{theorem}\label{thm:receiver-sign}
+Suppose \(B_0(u)\ne B_1(u)\) for every constrained
+support. Whenever two constrained supports have a
+marked contact in a group, suppose their other groups
+are distinct. If the following sign test succeeds,
+every generic fixed drawing of the free supports
+extends while keeping those supports and their
+mutual contacts fixed.
+\begin{enumerate}
+\item For each free receiver, give its arc endpoints
+two signs so that the arcs with equally signed
+endpoints contain no directed cycle.
+\item At each coupled pair of arcs, at least one of
+the two arcs has equally signed endpoints in its
+own receiver's assignment.
+\end{enumerate}
+The sign test takes polynomial time. When there
+are no coupled pairs, it always succeeds. With
+rational free lines, a successful test gives a
+polynomial-time rational construction.
+\end{theorem}
+
+\begin{proof}
+For each receiver choose a sign assignment and use
+positive integer magnitudes increasing in topological
+order along its equally signed arcs. Groups not
+involved in an arc may have any nonzero height for
+that receiver. Write the resulting heights \(h_X(A)\).
+We have either opposite signs on \(A\to B\) or
+\(\lvert h_X(A)\rvert<\lvert h_X(B)\rvert\) with the
+same sign.
+
+Place a base point \(q_A\) at the intersection of its
+two free receivers when it has two distinct labels.
+With one label put it anywhere on its line away
+from other free lines and other base points. With no
+label choose a point off all free lines, distinct
+from the other base points. Different groups can have
+the same base point when they have an identical pair
+of distinct receivers. For each group take a vector
+\(d_A\) with receiver evaluation derivatives equal
+to its chosen heights. There are at most two such
+equations, and two different receiver normals are
+linearly independent. The requirements on these
+derivatives are strict, so perturb the vectors slightly
+to make them all distinct while preserving the signs
+and required magnitude increases. Define the moved
+points \(p_A=q_A+\epsilon d_A\). For small positive
+\(\epsilon\) all these points are distinct, even when
+some bases coincide.
+
+On a prospective support from \(p_A\) to \(p_B\)
+use affine parameters zero and one at the two points.
+Every intended free crossing in the \(A\)-block
+tends to zero unless its line \(X\) also receives
+group \(B\). In that case the exact parameter is
+\[
+ \frac{h_X(A)}{h_X(A)-h_X(B)},
+\]
+using the perturbed heights. The parameter is
+negative if the signs agree, and strictly between
+zero and one if they differ. The corresponding
+parameters in the \(B\)-block either tend to one
+or are greater than one for like signs and in
+\((0,1)\) for unlike signs. Thus in the absence of
+a coupled pair the two block intervals, including
+their endpoint references, separate strictly for
+small \(\epsilon\). At a coupled pair at least
+one of the two potentially interior crossings
+instead lies beyond its own end. The block
+intervals again separate.
+
+Perturb the moved points so that no three are
+collinear, preserving all the strict free-contact
+inequalities. At a private marked contact the
+two lines meet at their shared moved point,
+and their two distinct other groups make
+this meeting transverse. Once all marked
+contacts are transverse, a sufficiently small
+generic perturbation of the new lines, fixing
+the old free lines, separates all marked
+points and retains all strict block orders.
+
+For the combinatorial time bound, each receiver
+has at most four arcs and therefore at most eight
+relevant sign variables. Enumerate its sign
+assignments and retain those with an acyclic
+same-sign subgraph. A receiver can couple to at
+most two other receivers. Each distinct partner
+uses a pair of different groups, both receiving
+this line, and each such group spends a different
+one of its four contact slots. Groups used for
+different partners have different receiver sets.
+Thus the graph of coupled receivers is a union
+of paths, cycles and isolated vertices. Consecutive
+assignments on an edge must satisfy the stated
+condition on all its pairs of arcs. Dynamic
+programming along a path decides compatibility.
+On a cycle, enumerate the first receiver's
+assignment and check compatibility back to it.
+All domains have constant size.
+
+Without coupled pairs, a loopless directed graph
+of at most four arcs always has a permitted
+two-sign assignment. If there are two directed
+two-cycles, color their two underlying edges
+properly with two signs. If there is exactly one,
+give its endpoints different signs. Every other
+cycle must use an arc of that pair, since at most
+two arcs remain, so it is broken as well. With
+no two-cycle there is at most one directed cycle.
+Indeed two different simple directed cycles of
+length at least three require at least five arcs.
+If there is a single cycle give one vertex the
+opposite sign from the others.
+
+The rational construction uses only a fixed
+number of stages. Base points can be found by
+testing integer parameters in a line pencil or
+on a parabola, avoiding the polynomially many
+forbidden points. Derivatives and pinned bases
+require only linear systems on at most two
+variables. For each perturbation choose a
+generic rational target, on a parabola for
+points or on a coefficient parabola for
+supports, and interpolate toward it.
+The tests for degeneracy and strict contact
+ordering along any interpolation are signs
+of rational univariate polynomials of bounded
+degree, after testing denominator signs.
+This also applies as \(\epsilon\) decreases
+to zero in the initial placement. Every
+nonzero polynomial of bounded degree with
+polynomial-bit coefficients, after removing
+any zero root and clearing denominators, has
+all nonzero roots bounded away from zero by
+\(2^{-B}\) for polynomial \(B\). This follows
+by bounding all nonconstant terms against the
+nonzero constant term when \(t\) is small.
+Thus polynomially many exact dyadic trials
+per stage suffice, with polynomial-bit
+coordinates throughout.
+\end{proof}
+
+Failure of the sign test does not decide
+unrealizability. Two groups pinned to the
+same pair of receivers can be joined by two
+supports assigning the receivers in opposite
+orders. The directed graphs of both receivers
+then contain the same two-cycle and force
+opposite signs at its ends. The sufficient
+test fails. In the exact control the private
+lines form a four-cycle, and a direct
+two-switch layout realizes it while keeping
+the four free lines fixed. This layout
+places both disputed crossings inside their
+reference intervals, using their actual
+relative order.
+
+\section{Recognition without folded private supports}
+
+A private support is folded if its two block occurrences
+belong to the same group after discarding the free
+supports. The condition is inherited by induced
+restrictions, since no deletion merges groups.
+
+\begin{theorem}\label{thm:unfolded}
+Consider a rank-four marked carrier with no folded
+private support. It is realizable if and only if it
+has no isolated odd cycle square with its two cycles
+as the prescribed block colors, in either order.
+Recognition on this class takes polynomial time.
+In the affirmative case every generic drawing of the
+free supports extends, fixing their mutual marked
+crossings. Rational input has a rational extension.
+\end{theorem}
+
+\begin{proof}
+First treat the case in which no bundle of supports
+between the same two groups has a nonsingleton part
+connected in both groups' marked graphs. We will remove
+this additional hypothesis at the end.
+
+Use the receiver arcs from Theorem~\ref{thm:receiver-sign}.
+For two receivers \(X,Y\) let \(H_{XY}\) have an edge
+\(A\to B\) for a coupled support receiving \(X\) in
+group \(A\) and \(Y\) in group \(B\).
+Each participating group receives exactly these two
+labels. Its two free contact slots can supply at most
+one outgoing and one incoming edge, so \(H_{XY}\)
+is a disjoint union of directed paths and cycles.
+At most four groups receive a given line, because
+its total number of contacts is at most four.
+
+We assign independent nonzero displacement heights
+for each receiving line at each group. As before,
+along an arc \(A\to B\) either the signs differ or
+the magnitude increases. For an individual coupled
+support \(A\to B\) in \(H_{XY}\) we now test the
+actual strict order of the two receiver crossing
+parameters
+\[
+ \frac{h_X(A)}{h_X(A)-h_X(B)}
+ <
+ \frac{h_Y(A)}{h_Y(A)-h_Y(B)}.
+ \tag{5}\label{eq:unfolded-corner}
+\]
+It suffices together with the arc conditions.
+We reserve one geometric construction for a directed
+two-cycle of \(H_{XY}\), because its two supports
+require opposite comparisons on the same line
+between the group centers.
+
+For each such two-cycle, assign \(+16,-16\) to its
+two groups for both \(X\) and \(Y\), in the same
+group order. The two groups have no outgoing arcs
+for either receiver other than the two-cycle arcs,
+since their contacts to both fixed lines are used
+in its two supports. Treat them as fixed-height
+targets for any other arcs entering them.
+Similarly, if a single remaining coupled edge
+\(A\to B\) has a reciprocal arc in each receiver
+graph, give \(X\) heights \((16,-48)\) and \(Y\)
+heights \((48,-16)\) at \((A,B)\). Its
+crossing parameters are \(1/4<3/4\). When this
+rule is used on a single-edge component, all arc
+sources there for both receivers are already used.
+Such fixed-height targets can be dropped from any
+remaining arc test, because all other heights are
+at most eight in magnitude. Neither kind of pair
+shares a group with another coupled edge for either
+receiver. In the second case the reciprocal arcs
+use the remaining port at each end. When the pair
+of receivers has more than one remaining coupled
+edge, use the next paragraph instead of the
+single-edge rule.
+
+If \(H_{XY}\) has at least two coupled edges after
+setting aside directed two-cycles, those edges
+involve at least three groups. No other receiver
+can couple with \(X\) or \(Y\), as a different
+partner would require two additional contacts.
+Also no two-cycle could have been set aside for
+this pair, since that would use two more groups.
+There are five possible shapes up to relabelling.
+They are paths on three and four nodes, two
+disjoint edges, and cycles on three and four nodes.
+For each receiver independently allow a fourth
+node when only three participate. This node either
+represents the actual additional group receiving
+that line or has no arcs. Each node uses at most
+one outgoing arc in either receiver graph here.
+On participating nodes this follows from the
+two distinct receiver labels. A fourth
+nonparticipating node has at most one contact
+because the other three have already used three
+of the four slots. Thus every remaining outgoing
+choice is either absent or selects one of the
+other three nodes. The shapes respectively give
+\(256,16,256,16,1\) cases by making these choices
+for \(X\) and \(Y\), while retaining their forced
+coupled arcs. The accompanying table gives
+nonzero integer heights in
+\(\{\pm1,\pm2,\pm3,\pm4,\pm5,\pm8\}\)
+in each of these 545 cases. Lean checks both
+arc conditions and the comparison
+\eqref{eq:unfolded-corner} using cross
+multiplication with positive denominators.
+The fourth node can denote different groups
+for the two receivers. Their two height
+assignments never constrain one another except
+on the participating nodes.
+
+Only single-edge demands remain for any other
+receiver. After discarding the fixed-height
+targets described above, such a receiver sees
+at most two requests to keep a pair the same
+sign, one per partner. Use a common sign on
+every requested pair that does not have two
+reciprocal arcs in its own receiver graph.
+For one request this is possible. With a
+reciprocal pair elsewhere, assign opposite
+signs to that pair and cut any cycle using
+it. No further cycle can coexist with the
+requested arc and its at most one remaining
+arc unless it includes the reciprocal pair.
+If there is no reciprocal pair, there is
+at most one directed cycle. It has a vertex
+outside the requested pair, whose sign can
+break the cycle. If the requested pair itself
+is reciprocal, cut it and use any assignment
+on the rest that breaks their cycles.
+With two requests, the four groups are distinct,
+and each supplies at most one outgoing arc.
+Any reciprocal pair among them is closed to
+outgoing arcs and must be cut. Keep the signs
+equal on each unforced pair. If neither is
+reciprocal, give the two pairs opposite signs
+to cut every cycle that crosses between them.
+If one or both is reciprocal, every remaining
+cycle is inside an unforced pair or crosses
+between reciprocal and unforced pairs. The first
+is impossible and the second cannot leave a
+closed reciprocal pair. This gives admissible
+topological magnitudes in all cases. Each
+remaining coupled edge has a common sign
+at one receiver, since the case with reciprocal
+arcs in both receiver graphs was set aside.
+The crossing on that receiver is outside
+its own end, which implies
+\eqref{eq:unfolded-corner}.
+
+Place the group centers as in
+Theorem~\ref{thm:receiver-sign}, using the assigned
+heights as evaluation derivatives. For a reserved
+two-cycle, the two groups are based at
+\(O=X\cap Y\), and their displacements are opposite
+vectors by the independent evaluation equations.
+Retain that reflection during the small perturbations.
+It is compatible with affine general position of the
+moved centers. The reflected pairs are disjoint and
+each has two independent displacement coordinates,
+and every unpaired center has two independent
+coordinates. No coincidence or collinearity of
+three centers is identically forced within this
+affine space. For a triple containing a reflected
+pair the third point has independent coordinates
+from that pair. A triple without one uses three
+independent pairs or unpaired points. All arc
+inequalities, nonzero evaluations, and nonreserved
+crossing inequalities are strict, so the generic
+choice preserves them. At this stage the virtual
+block intervals are separated except for the two
+coupled supports of each reserved two-cycle.
+
+Now perturb the supports within each bundle while
+keeping all free lines fixed. Use the two-color
+digit refinement of~\cite[Theorem 1]{distinct}.
+There is no doubly connected part. In local
+coordinates take the centers to have abscissas
+\(0,1\) on the horizontal axis, and give each line
+the two small endpoint heights from the digit
+refinement. When a pair is first separated, its
+slope difference has a nonzero leading term.
+A marked crossing within the bundle approaches
+the appropriate group center. A marked crossing
+between different bundles is already transverse
+in the limit. The finite set of nonreserved
+free crossings is continuous in the new lines,
+so all their strict block separations persist.
+
+For a reserved two-cycle choose the coordinate
+origin at \(O\) instead, so its two centers have
+abscissas \(-1/2,1/2\).
+Both \(X,Y\) are transverse to the common guide
+through the reflected points, which lie off
+both receivers. In these coordinates the fixed
+lines have equations \(x=m_Xy\), \(x=m_Yy\) with
+distinct coefficients. On a new support
+\(y=sx+b\), their crossing abscissas differ by
+\[
+ \frac{(m_X-m_Y)b}{(1-m_Xs)(1-m_Ys)}.
+\]
+The denominator is positive for small slopes.
+The two opposed supports have different values
+of \(b\) after digit refinement, for all sufficiently
+small perturbation parameters. At their first
+distinct digit the sum of the two endpoint values
+differs. The first endpoint labels lie in an
+interval shorter than the separation between any
+two second-endpoint labels. As a result that
+first difference cannot cancel in the average.
+Negate every digit height within the bundle if
+necessary, then subtract the midpoint of the
+two opposed supports' values at \(O\) from every
+height. The two values now have the required
+opposite signs. The common translation and sign
+change preserve the abscissas of all bundle
+crossings, and their ordinates still approach
+zero. Each disputed free pair now lies in the
+proper order between the two private groups.
+All marked contacts are transverse. Finish with
+a sufficiently small generic perturbation of
+the private lines. These steps can all be
+performed rationally for rational free lines.
+
+Finally remove the hypothesis excluding doubly
+connected parts. In a failing bundle, let \(S\)
+be a terminal part of the refinement.
+Each of its two induced color graphs is a
+spanning path or a spanning cycle. The edge
+sets are disjoint, so \(|S|\ge4\). If a
+retained constrained support receives marks
+from both colors, its two occurrences are in
+the same pair of groups as \(S\). Adjoining
+it would be connected in both colors. Such
+a larger set could never have been separated
+from \(S\) by the refinement. Therefore every
+retained constrained support receives all
+its returning contacts in just one block,
+with at most two contacts. A formerly
+constrained support that now has at most
+two contacts cannot receive three returns.
+A retained free line with three or four
+returns has no order constraint on them.
+
+When both colors are cycles, \(S\) is an isolated
+carrier component and the known two-cycle
+classification~\cite[Theorem 12]{distinct} applies.
+With a path and a cycle there are only two
+boundary ports and the existing
+return~\cite[Theorem 13]{distinct} applies.
+With two paths there are at most four boundary
+ports. For up to two returns on each retained
+line, select ports in open receiving intervals
+and use the general port return from
+\cite[Theorem 22]{distinct}. It uses the bounded
+four-port shortening and keeps the retained
+lines and their old marks. If an endpoint
+belongs to both paths, first place its line
+through its two allowed port points, as in
+that return. The two actual receivers of this
+endpoint cannot be the same because the
+carrier is simple. If three ports were on
+one free receiver, this shared endpoint uses
+one of those three and the remaining problem
+has at most two ports on that receiver.
+Four returns to one line necessarily use
+four different endpoints.
+
+The remaining extra case has four distinct
+path ends and three or four freely movable
+ports on a single free receiver. If just three
+ports exist, give the fourth end a temporary
+auxiliary port and discard it after the return. Choose any
+compatible pair of projection and slope
+orders for the two paths, which exists by
+\cite[Theorem 14]{distinct}. Take a projection
+nonconstant on the receiver. Place the
+movable ports on its line so that their
+projection values appear in the chosen
+order, with the fourth projection value
+inserted at its required position if that
+port is on a different line. This requires
+only choosing open intervals on the free
+receiver and avoiding finitely many marks
+and crossings. The near-parallel construction
+of~\cite[Theorem 4]{distinct}, with slopes
+in the chosen order, sends the two colors
+to opposite sides of the entire range of
+ports while passing through them. A small
+generic rotation of the new lines keeps
+all the ports fixed. Thus this case also
+returns without moving a retained line or
+old marked crossing.
+
+Delete each such part, and reverse the
+returns after placing the remaining carrier.
+Deleting lines or peeling supports of at
+most two contacts from the constrained
+set cannot introduce a folded support.
+Any new free line in the reduction is free
+to choose before using the given extension,
+as only the initially free lines were prescribed.
+The only negative case at a deletion is an
+isolated odd cycle square, which was already
+an original component. A negative square
+cannot be formed newly by cutting a part,
+since all its supports use all four contacts
+inside the square. The refinement and
+deletions take polynomial time, and the
+local order certificates are of bounded
+size. This proves the recognition claim and
+the extension for arbitrary generic fixed
+free lines.
+\end{proof}
+
+The exact replay tests marked parallel bundles,
+both kinds of opposite arcs on a corner, long
+paths and cycles in the companion graph of a fixed
+pair, and the high-collinearity returns. Lean checks
+the finite integer-height certificates, their
+exhaustive table of local cases, and the formula for
+the sign when a reserved two-cycle is perturbed.
+The conversion into block groups and the geometric
+extension are written proofs. Folded private supports
+remain outside Theorem~\ref{thm:unfolded}.
+
+\section{Recognition with three-contact folds}
+
+\begin{theorem}\label{thm:cubic-folds}
+The classification of Theorem~\ref{thm:unfolded}
+continues to hold if all folded private supports
+have degree three. There is no bound on their number
+or on the sizes of the carrier and the block groups.
+\end{theorem}
+
+\begin{proof}
+Temporarily treat the folded supports as free
+lines, choosing them generically alongside the
+prescribed free supports. Retain their actual
+incidence marks. A three-contact fold has
+blocks of sizes one and two. Its singleton
+has one private neighbor, since otherwise
+it could not be in the same group as the
+other occurrence. Thus each fold uses an end
+of its original private block path. A group has
+at most two such folds, one at each end. Every
+group after removing the folded occurrences is
+inside one original group. No remaining private
+support links two surviving groups of the
+same original group, since it would itself have
+been folded. In particular, the receiver arc
+graphs of all temporarily free lines are empty.
+Changing the positions of their receiving groups,
+independently of the other receiver derivatives
+when a group has a second label, does not alter
+the arc and coupled corner conditions.
+
+As in Theorem~\ref{thm:unfolded}, first assume
+all two-color bundle refinements succeed. We
+place the group centers and refine their bundles,
+with extra order requirements along each
+temporarily free line \(Z\). Write \(P\) for
+the neighbor at its singleton and \(Q,R\)
+for its other two neighbors.
+
+For one fold on an original path, one surviving
+group contains both \(P\) and one heavy neighbor
+\(Q\). Call this a paired receiving group.
+The two marks use both of its free slots,
+so it has only the receiver \(Z\).
+The third port \(R\) is in a different group
+or is the fixed intersection with a free
+support. Two folds on a path have their
+singleton occurrences at the two ends.
+If the two heavy occurrences are in the
+same order as the singletons, the start
+and end gaps give one paired receiving
+group per fold. The middle gap either has
+one remaining port for each fold, or is
+empty and the remaining marks coincide at
+the fixed intersection of the two folded
+lines. The positions of the middle ports on
+their respective free lines are unconstrained.
+
+In all these cases choose the base center
+of each paired receiving group freely along
+its line \(Z\), away from intersections with
+other fixed free lines and from the third
+port's limiting position. This is possible
+even when the third port belongs to a group
+pinned at a fixed crossing. The required
+local order is that the mark of \(P\) be
+farther from the third mark than that of
+\(Q\), on the same side of the third mark.
+It is enough to put the mark of \(P\) just
+before that of \(Q\) when viewed toward the
+third mark. Both will remain near the
+paired receiving center.
+
+To establish this order, provisionally put
+the paired receiving centers exactly on
+their receivers, and fix the other moved
+centers. Choose the provisional points on
+their receivers in affine general position.
+There is an open interval for each choice.
+Each pair of other centers can exclude at
+most one point of a receiver, unless both
+points are on it. Such coincidences are
+avoided for the moved centers. The only
+other groups with this receiver are in the
+same original group and are not joined
+to it. Any such center can move off its
+receiver without invalidating its own mark
+orders. Choose the paired receiving centers
+to avoid finitely many such collinearities
+simultaneously. The virtual block
+inequalities are strict at each relevant
+support. For a guide to a paired receiving
+center, the other end is based off its
+receiver. For any receiver at that other
+end the paired receiving center was chosen
+off that receiver. Thus these virtual
+crossings approach their own ends.
+
+If \(P,Q\) in a paired receiving group
+have different other centers, a small
+normal displacement of the receiving
+center to either side of \(Z\) orders the
+two crossings as desired. In coordinates
+\(Z:y=0\), for a receiving point \((a,y)\)
+and the other points \((c,h),(d,k)\), the
+crossing coordinates differ by
+\[
+ -y\left(\frac{c-a}{h-y}-\frac{d-a}{k-y}\right).
+\]
+The bracket is nonzero at the provisional
+point, by noncollinearity. If other paired
+centers also move at this scale, they only
+change the bracket by a term tending to
+zero. Hence these choices of signs are
+independent.
+
+Two returning supports can instead belong to
+one bundle. Let \(\tau\) be the parameter of
+the receiver crossing of its guide, with
+zero and one at the two centers. At the first
+digit separating the two returning supports,
+let the differences in the endpoint heights
+be \(D_0,D_1\). In local coordinates where
+the receiver is \(x=\tau-\beta y\), the leading
+difference of their crossing ordinates is
+proportional to \((1-\tau)D_0+\tau D_1\).
+Indeed, the crossing ordinate of
+\(y=sx+b\) is \((s\tau+b)/(1+\beta s)\).
+The product terms in the difference contain a
+factor of strictly higher order than the
+first differing digit. Changing the
+ordinate sign changes the order along the
+receiver. Consequently if the first
+different digit at the receiving end is
+nonzero, choose its sign by negating all
+digit heights at that end of the bundle
+as necessary. This can be done at the two
+ends independently. The slope differences
+still have nonzero first differing digits,
+because the labels at one end exceed the
+range of the labels at the other end in
+spacing. If the receiving-end difference
+is zero, use the sign of the receiver
+parameter measured from that end.
+A displacement to either side of its
+receiver chooses that sign independently
+of all other centers. To see this, the
+receiver crossing parameter from the
+receiving end is \(-Z(p)/(Z(q)-Z(p))\);
+the other center \(q\) lies off \(Z\).
+Fix the two digit signs at each bundle
+before choosing these secondary displacement
+signs. There is at most one prescribed
+comparison at each end of a bundle.
+Both paired groups therefore work even when
+they share the same bundle. No bundle receiving
+one of these comparisons is reserved for a
+coupled two-cycle, since its paired
+receiving group only has one receiver label.
+
+It remains to treat two folds whose heavy
+occurrences reverse the order of their
+singletons. Call the folded lines \(Z,W\);
+their ordered occurrences are
+\(Z_{\rm single},W_{\rm heavy},
+Z_{\rm heavy},W_{\rm single}\).
+The three resulting gaps are \(A,B,C\).
+Each nonempty gap receives both \(Z\) and \(W\)
+once, and is based at their intersection
+\(O\). At most one gap is empty, since each
+empty gap requires a mark shared by \(Z,W\),
+and the carrier is simple. An empty gap
+supplies the fixed port \(O\) on both lines.
+We need the mark of \(A\) extreme on \(Z\)
+and that of \(C\) extreme on \(W\).
+
+For a nonempty gap based at \(O\), its two
+temporary guides join the gap center to
+other centers whose bases are off the
+respective receivers. There is no link
+within the original folded group. If a gap
+center moves by \(\epsilon d\) and the
+limiting direction to the other endpoint
+is \(g\), the crossing derivative on its
+receiver \(L=0\) is
+\[
+ d-\frac{n_L\cdot d}{n_L\cdot g}g
+\]
+as a vector on the receiver, where \(n_L\)
+is the receiver's normal. Motion of the
+other endpoint has no first-order effect
+because the original gap center lies on
+the receiver. Choose one displacement
+direction at each gap making both
+crossing derivatives nonzero. Each
+disallows only one one-dimensional
+subspace. Scaling that direction produces
+arbitrary values along one receiver,
+proportionally along the other.
+
+If neither \(A\) nor \(C\) is empty, give
+\(B\) zero first displacement, give \(A\)
+a negative displacement of its mark along
+\(Z\), and give \(C\) a positive one large
+enough in magnitude that its mark along
+\(W\) is also extreme. If \(A\) is empty,
+give \(B,C\) positive values along \(Z\)
+and make \(C\)'s value large enough in
+magnitude that it is extreme on \(W\).
+If \(C\) is empty, do the symmetric
+construction along \(W\).
+These are strict inequalities at the
+first order. Both relative orders persist
+after small generic changes of the centers.
+They also persist after the finer bundle
+perturbations. They involve only the
+groups receiving the two temporarily free
+lines of this original group. Thus all
+crossed pairs can be assigned simultaneously.
+Neither their receiver labels nor these
+groups are used in another folded path.
+
+Place all other centers by the method of
+Theorem~\ref{thm:unfolded}. The conditions
+on crossed pairs are chosen at the first
+displacement scale, and are independent
+of the smaller displacements used for
+the paired receiving groups. For any
+remaining coincident bases choose a
+generic perturbation of still smaller
+order. Their first-order requirements
+for the ordinary external receivers are
+the ones already handled in that theorem.
+Every required free contact has either
+a strictly separated virtual order or
+one of the verified orders at a folded
+line. The bundle digits, followed by a
+generic perturbation of the private lines,
+therefore give the desired realization.
+In particular two true contacts that
+coincide at a provisional center become
+distinct. All open choices may be rational.
+
+If a two-color bundle has a nonsingleton
+doubly connected part, delete it as before.
+It can use at most two ports from any
+one temporarily free line. In a paired
+receiving group, two ports are in that
+group and any third private port lies
+in a different group of the same original
+path. No bundle has members joining these
+two groups. In a crossed pair, the three
+ports are in different groups or one
+is already fixed. Thus temporarily free
+folds never need the unrestricted
+three-port branch of the return argument.
+Choose the at most two returning ports
+in the open windows of their actual
+prescribed blocks on the folded line.
+A retained order on two surviving contacts
+is unconstrained if they are separated
+singleton blocks, and can always be
+extended within the required blocks.
+The other receivers and closed two-color
+parts follow the same cases as in
+Theorem~\ref{thm:unfolded}. Deleting
+supports cannot create folds, and a
+remaining former fold either still has
+degree three or becomes unconstrained.
+Induction and reverse insertion therefore
+give the claimed recognition and extension.
+\end{proof}
+
+The exact replay includes both orders of the heavy
+occurrences with two folds, each possible location
+of a fixed shared mark in a crossed pair, and two
+folded paths sharing a bundle whose order requires
+the secondary displacement sign. A separate control
+reverses deletion of a doubly connected bundle,
+with two returning marks on a prescribed folded
+line and an old marked crossing fixed. Lean checks
+the scalar crossing difference and shared-bundle
+comparison.
+
+\section{A signed localization test for four-contact folds}
+
+A four-contact fold in a private cycle leaves two
+gaps when treated as a free receiver \(Z\).
+Each gap has one contact from each original
+block of \(Z\). The two intervals of returning
+contacts on \(Z\) must overlap across some common
+cut. They cannot be placed in disjoint neighborhoods
+and then corrected by reordering the marks within
+each neighborhood. If both gaps use one limiting
+guide, intersections along that guide and this
+receiver order can be tested together.
+
+\begin{theorem}\label{thm:signed-local}
+Let \(R_e,S_e,P_j\) be rational linear forms.
+We require
+\[
+ S_e(v)\ne0,\qquad |R_e(v)|<\rho |S_e(v)|,\qquad P_j(v)>0.
+\]
+The following test decides whether this is possible
+for every \(\rho>0\). Keep active edges \(F\) and
+unsettled observations \(J\), initialized to
+all indices. Form the cone
+\[
+ K(F,J)=\{v:R_e(v)=0\ (e\in F),\quad P_j(v)\ge0\ (j\in J)\}.
+\]
+Release all edges whose \(S_e\) is not identically
+zero on this cone and all observations whose
+\(P_j\) is positive somewhere on the cone.
+Repeat. The test succeeds exactly when everything
+is released. Each step uses rational linear
+feasibility. On success the solutions can be
+chosen as polynomials in one small positive
+parameter. At a terminal nonempty set with
+an active slope, a rational certificate gives
+a positive radius below which no solution exists.
+If only observations remain, the certificate
+rules out their strict sign constraints.
+\end{theorem}
+
+\begin{proof}
+At each nonterminal step choose a vector in
+the relative interior of the cone such that
+each just released slope form is nonzero.
+Each just released observation is positive in
+the relative interior, and a finite union of
+proper linear hyperplanes cannot cover it.
+Take this vector as the next coefficient in
+a polynomial with successively higher positive
+powers of one parameter. At the first nonzero
+coefficient of a slope, its anchor form is
+still zero. The ratio of anchor to slope tends
+to zero. Each observation has positive first
+nonzero coefficient. Thus all required inequalities
+hold for sufficiently small positive parameters.
+
+Conversely, suppose the test stops with nonempty
+indices. Put \(R=(R_e)_{e\in F}\) and
+\(P=(P_j)_{j\in J}\).
+Every remaining slope vanishes on the cone.
+By the linear-inequality alternative, for either
+sign of every slope there are rational coefficients
+\(a_e\) and nonnegative \(b_j\) with
+\[
+ \pm S_f=\sum_{e\in F}a_e R_e-\sum_{j\in J} b_j P_j.
+\]
+Thus on any proposed solution with the required
+signs, \(|S_f(v)|\le C\max_{e\in F}|R_e(v)|\)
+for a common finite \(C\).
+If \(M=\max_{e\in F}|S_e(v)|>0\),
+the requested strict radius condition gives
+\(M<C\rho M\) when \(C>0\), and no solution
+when \(C=0\). This is the announced obstruction.
+The same bound also follows directly from the
+linear system error bound of~\cite{hoffman}.
+If there are no remaining edges, the cone
+already forbids the strict positivity of any
+remaining observation.
+
+For the exact implementation, take coordinates on
+the common kernel of the active anchor rows.
+The image under the observation rows is a
+linear subspace \(V\). Test the coordinate faces
+of the normalized nonnegative section
+\(V\cap\{y\ge0:\sum y_i=1\}\). Its vertices
+show which observations can be positive.
+The linear span of the cone is the kernel
+of the active anchors and the observations
+that are always zero. For an explicit terminal
+certificate, take a nonnegative vector in
+\(V^\perp\) with all entries positive on the
+remaining observation coordinates. Such a vector
+exists by the same linear-inequality alternative.
+Its linear combination of observation rows lies
+in the span of the active anchors. With each
+observation positive, its value is bounded by
+the resulting sum of absolute anchor coefficients
+divided by its multiplier. Expand the terminal
+slope rows in the active anchors and the
+always-zero observations to obtain an explicit
+\(C\). The implemented port test has four
+observations and checks each of these row
+identities over the rationals.
+\end{proof}
+
+For coincident limiting guides, choose affine
+coordinates with the guide on \(y=0\) and
+\(Z\) on \(x=0\). On a moving support
+\(y=m_vx+b_v\), the mark on \(Z\) has height
+\(b_v\). If a marked crossing \(uv\) belongs
+to a cluster at abscissa \(a_e\), set
+\(S_e=m_u-m_v\) and
+\(R_e=a_e S_e+b_u-b_v\).
+For a return across the prescribed cut on
+\(Z\), use the four differences of a
+second-block intercept minus a first-block
+intercept as the observations.
+The two possible orders of the blocks are
+equivalent under negating the perturbations.
+The ratio in Theorem~\ref{thm:signed-local}
+is precisely the absolute horizontal
+displacement from the cluster assigned to
+the contact. A positive answer gives nearby
+drawings with the stated cut after small
+generic rational perturbations as long as the
+other contacts were already separated
+and transverse. The negative answer concerns
+the prescribed centers and common limiting guide.
+
+For example, use four private supports \(A,B,C,D\)
+and a folded receiver \(Z\). The two contacts on
+each of the gaps are \(AZ,BZ\) and \(CZ,DZ\).
+The near pairs are \(AB,CD\), with limiting
+abscissas \(-2,-1\), respectively. The far
+contacts \(AC,CB,BD\) all have limiting abscissa
+\(2\). On \(Z\) require \(AC\mid BD\), listing
+the neighboring supports. The unsigned test
+succeeds. The signed test certifies a projected
+radius of at least \(2/11\). The same carrier
+has an ordinary drawing with \(Z:x=0\):
+\[
+ A:y=-2x-1,\quad B:y=-x+2,\quad
+ C:y=-2,\quad D:y=x+1.
+\]
+The red contacts are on the negative side of
+\(Z\), and the three far contacts are on its
+positive side. The \(Z\)-marks have heights
+\(-2,-1\mid1,2\) in their prescribed blocks.
+The literal replay checks all point--segment
+incidences and nonincidences. This example
+separates the existence of an arbitrarily
+local return from ordinary rank-four
+representability. It also rules out a
+proof that would rely exclusively on this
+localization when both gaps use the same guide. The Lean file verifies
+the terminal row identities and the bound on the
+maximum slope difference.
+
+\section{A common-guide obstruction and reduction}
+
+The shared-guide case has two types of private supports.
+Their near centers \(a,b\) are distinct and their far
+center is the same point \(c\) of the guide. Use a chart
+where the fixed port line is \(x=0\), so \(a,b,c\) denote
+nonzero abscissas. The two port supports of each type
+have one mark in each of the required blocks on the
+fixed line. Each marked contact of one type is assigned
+either to its own near center or to the far center.
+Contacts between types can only belong to the far center.
+
+\begin{theorem}\label{thm:common-guide-core}
+Suppose neither type has a nonsingleton part connected
+both by its near marks and by its own far marks.
+There exist choices of \(a,b\) arbitrarily close to zero
+for which the positions and port order can be realized
+with arbitrarily small localization radius, if and only
+if there are no subsets \(S_0,S_1\) satisfying all three
+conditions below.
+\begin{enumerate}
+\item Each \(S_i\) contains both port supports of its type.
+\item Each \(S_i\) is connected by the induced near marks of its type.
+\item \(S_0\cup S_1\) is connected by the induced far marks.
+\end{enumerate}
+The test is polynomial time. It is enough to test one
+placement of the near centers on the same side of zero
+and one on opposite sides.
+\end{theorem}
+
+\begin{proof}
+We can require negative intercepts at both first-block
+ports and positive intercepts at both second-block
+ports. Subtracting a common ordinate between the two
+blocks converts any solution of the relative order
+condition to that form. It does not change the edge
+displacement and tends to zero with the offsets.
+
+Use the test of Theorem~\ref{thm:signed-local}. At a
+given step take the common ordinate at each component
+of the active near graph, and at each component of the
+active far graph. These variables are independent,
+because every support is prescribed ordinates at
+exactly two distinct abscissas.
+After scaling each near variable, the intercept of
+each support can be written
+\[
+ k_i(U-V),\qquad
+ k_0=\frac{a}{c-a},\quad k_1=\frac{b}{c-b},
+\]
+where \(U\) and \(V\) are the variables of its near
+and far components. Both constants are nonzero and
+\(k_0\ne k_1\). This follows by interpolating between
+the ordinates at the two anchors.
+The unsettled observations assert weak orders of some
+near and far variables. The directions depend only on
+the signs of \(k_i\). They force equality exactly in
+strongly connected components of this order graph:
+contract those components and use strictly increasing
+values on the resulting acyclic graph. Its linear span
+has independent variables at all different contracted
+vertices.
+
+An active marked edge at abscissa \(x\ne0\) has a
+nonzero slope difference precisely when it has a
+nonzero intercept difference. At a near edge this is
+possible if its endpoints' far variables are not forced
+equal. At a far edge of one type it is possible if its
+two near variables are not forced equal. At a far edge
+joining types, the two lines share the same far variable
+\(V\), and their intercept difference is
+\(k_0(U_0-V)-k_1(U_1-V)\).
+This can vanish identically only when both near variables
+are forced equal to \(V\). If both instead equal a
+common variable different from \(V\), their unequal
+coefficients prevent cancellation. Thus the release
+tests depend only on the two signs. Simultaneous
+reversal of all signs reverses all order arrows and
+leaves the forced equalities unchanged.
+
+If \(S_0,S_1\) as in the statement exist, keep their
+near and far edges active. Their far ordinate is
+common and each near ordinate is common on its own
+type. The opposite observation signs within a type
+force both of its intercepts to zero, and the four
+port supports consequently have the same slope.
+All other supports of this part have the same
+near and far values as the ports of their own type.
+No edge or observation of the part can ever release.
+This proves necessity for either sign choice.
+
+For sufficiency start with the four observations.
+As long as both port pairs are connected in their
+respective near graphs and all four ports are in one
+active far component, the order graph has a directed
+two-cycle for each type, sharing their far vertex.
+This step is sign independent. If nothing can be
+released, every active near edge stays within one
+far component, and a far edge of one type stays in
+one near component. The only unreleased cross-type
+far edges have both endpoints in the port near
+components and the common far component. It
+follows that the far component containing the ports
+consists exactly of the two port near components.
+Their lines give \(S_0,S_1\), contrary to the
+hypothesis. Hence this sign-independent phase
+eventually ends.
+
+At its end the observation graph has four edges
+between near and far vertices. A cycle other than
+a two-cycle must be a directed four-cycle using
+all four edges. There can be one only when each
+near pair has one common near variable, and the
+far variables are paired across the types. If
+such a four-cycle occurs, reverse the sign on one
+type. The two paths between the far variables
+then point in the same direction and the cycle
+disappears. This does not affect the preceding
+sign-independent steps.
+
+Any remaining directed two-cycles use one type
+each. If there are two, they now use different
+far vertices. In either case they identify no two
+far variables and no two near variables within
+one type. No cross-type far edge is kept by
+such equalities, since there is no common far
+vertex identified to both types' near variables.
+Therefore all cross-type edges release and all
+observations outside two-cycles release.
+Subsequent refinement cannot merge components.
+The same-type release rule is now just the
+ordinary two-color refinement, which succeeds
+by hypothesis. Any pending observation becomes
+free once its two identified occurrences split.
+The test thus succeeds for one of the two
+relative sign choices. Either relative sign
+can be obtained with distinct near abscissas
+arbitrarily close to zero.
+
+To detect the forbidden part, repeatedly keep only
+the near components containing the two ports of
+each type and the common far component containing
+all four. If a component with its required ports
+does not exist the test finds no obstruction.
+Otherwise intersect the three requirements and
+continue until stationary. Any forbidden part
+survives all deletions, and any stationary part
+satisfies the three conditions. This takes
+polynomial time.
+\end{proof}
+
+\begin{theorem}\label{thm:quartic-cycle-clean}
+Suppose the only folded support \(Z\) has four contacts
+and belongs to a private block cycle. After treating it
+as free, suppose no two-type bundle has a nonsingleton
+doubly connected part. Then either the carrier has a
+rational construction for every rational generic drawing
+of its original free supports or its recognizability
+reduces by a cut of at most two marked contacts to the
+following part. The part consists of the folded support,
+two disjoint near paths supplying its four contacts, and
+one far spanning path or cycle on the supports of those
+paths. At \(Z\) each prescribed block receives one end
+of each near path. The rest of the carrier has the
+recognition algorithm of Theorem~\ref{thm:unfolded}.
+\end{theorem}
+
+\begin{proof}
+After removing the two occurrences of \(Z\), the original
+private cycle becomes two nonempty paths, \(A,B\).
+The two ends of each path receive \(Z\), one from each
+of its prescribed blocks. No other constraint support
+joins those two groups, since it would previously have
+been folded. The receiver set of each group is therefore
+just \(Z\), with two marks and no directed receiver
+arcs. Fix \(Z\) generically with the original free
+lines. Choose a common reference point \(q\) on \(Z\)
+away from the other lines and the guides through pairs
+of other group centers. Place the other group centers
+near their anchors by the construction of
+Theorem~\ref{thm:unfolded}. The freedom to move the
+two groups near \(q\) affects no corner comparison
+with the other receivers: the bases of their other
+ends are off \(Z\) and \(q\) is off their other
+receivers. This maintains the virtual block gaps.
+
+If the two receiving guides of a group have distinct
+other centers, move its center off \(Z\) so that the
+two port marks straddle \(q\). The two first-order
+projections on \(Z\) are independent linear functionals,
+as their kernels are the two distinct guide directions.
+Hence the two crossing displacements can be assigned
+opposite signs in the desired order. If both receiving
+guides have the same other center, put the group's
+center on the line joining that center to \(q\).
+In its bundle, use the usual digit refinement.
+Choose the group's position so the first difference
+of the two port lines' heights at \(q\) is nonzero.
+Only one parameter is forbidden by that first
+differing digit. Negate the perturbation if necessary
+and subtract the average height of the two port lines
+at \(q\) from the entire bundle. The two actual port
+crossings then straddle \(q\) in the required order
+and the localized bundle contacts are preserved.
+
+If these tied guides use different other centers,
+all other bundle guides can be placed transverse
+where required. The chosen \(q\) avoids the line
+through any pair of other centers. A center on a
+tied guide can avoid all other nonforced
+collinearities by sliding on its guide. Centers
+with distinct receiving guides have open
+two-dimensional choices and can be placed generically.
+If both groups are tied to the same other center,
+three centers must lie on the line from \(q\) to it.
+No other center is on that line. Its two bundles
+are precisely the setting of Theorem~\ref{thm:common-guide-core}.
+In the absence of its obstruction, choose the
+appropriate relative sides and use the signed
+localization construction. This gives a rational
+layout in all the constructive cases.
+
+Finally, if there is a forbidden part, its two near
+subsets must be the entire near paths. A connected
+induced subgraph of a path containing both ends
+contains every vertex. The far graph on their
+union is therefore a spanning path or cycle;
+it is an induced connected subgraph of one block
+group. Every near contact slot is used within
+the part after including \(Z\). All far slots
+are used if it is a cycle, and only the two
+endpoints can have an outside mark if it is a
+path. Thus the part is joined to its complement
+by at most two marked contacts.
+By the two-contact factorization
+of~\cite[Theorem 1]{contactcuts}, realizability
+is equivalent to realizability of the part and
+its complement. This gluing can move the part
+while keeping the original free lines fixed,
+since the only temporarily free line within
+the part was the constrained support \(Z\).
+The complement has no folded support.
+\end{proof}
+
+The code checks 4,765 finite far graphs and both
+relative signs against the exact linear-cone test.
+It also verifies 2,462 literal point--segment
+pairs in five full drawings. One full control
+requires opposite relative sides; the common
+five-support rejected template has an ordinary
+rational drawing by the construction preceding
+Theorem~\ref{thm:common-guide-core}. The remaining
+part in Theorem~\ref{thm:quartic-cycle-clean}
+asks for ordinary recognition, in which
+no common guide or affine separator is assumed.
+
+\begin{corollary}
+There is polynomial-time recognition for all carriers
+satisfying the hypotheses of Theorem~\ref{thm:quartic-cycle-clean}.
+\end{corollary}
+
+\begin{proof}
+In the case reduced to two near paths, use Corollary 13
+of~\cite{sharedorders} for a far cycle. For a far path
+apply Theorems 14 and 34 of the same manuscript. In
+particular the red-adjacent blue-end case has a positive
+order-preserving shortening, and the other blue-path
+cases have just the given five-support exception.
+Combine these decisions with the complement via the
+two-contact factorization.
+\end{proof}
+
+\section{A four-contact fold on a private path}
+
+\begin{theorem}\label{thm:quartic-path}
+Suppose the only folded support \(Z\) has four contacts
+and belongs to a private block path. After treating \(Z\)
+as free, suppose no bundle has a nonsingleton doubly
+connected part. Any generic drawing of the original
+free lines extends to the carrier. In the construction
+\(Z\) itself may also be fixed generically with those
+free lines.
+\end{theorem}
+
+\begin{proof}
+Removing the two occurrences of \(Z\) leaves a middle
+group, with two ports on \(Z\), one in each prescribed
+block. Each of the two other ports lies in an outside
+group or is a marked crossing with an original free
+line. The surviving groups of this path have no
+private support joining one to another: such a support
+would previously have been folded. The middle group's
+only receiver is \(Z\). The two outside ports on \(Z\)
+must be distinct. Their open interval can receive
+the two middle ports in the required order, with each
+next to its original outside partner.
+
+If the bases for the two outside ports are distinct,
+choose the base of the middle group in the open
+interval on \(Z\) between them, away from the other
+fixed free lines. Place the other groups near their
+bases by Theorem~\ref{thm:unfolded}. Both actual
+outside crossings remain respectively on the two
+sides of the middle point. The same provisional
+choice is possible when both outside ports are
+already fixed, since they lie on two different
+free lines.
+
+Suppose the two outside bases coincide at a point
+\(O\) of \(Z\). At most one outside port is fixed.
+The other receiver of each variable outside group
+is the same line \(X\) through \(O\). Indeed distinct
+pinned pairs cannot give the same point in a generic
+fixed arrangement, and a singleton receiver on \(Z\)
+has a freely chosen base away from the other free lines.
+Call a group an observer for \(X\) if an actual
+\(X\)-contact is at its end of a guide to the middle
+group. A middle group choice near \(O\) must account
+for those crossings even though \(X\) is not itself
+a middle receiver.
+
+The outside references use two of the four marked
+contact slots of \(X\), one for each reference.
+A fixed outside reference uses the \(XZ\) mark.
+A variable outside group spends its slot on a mark
+on \(X\). An observer uses another slot on its
+contact, which supplies no outgoing arc in the
+ordinary receiver graph of \(X\), since the middle
+group is not an \(X\) receiver. If there are any
+observers, give the variable outside groups negative
+\(X\)-evaluation derivatives, and give every other
+\(X\)-receiving group positive derivatives.
+Along equally signed arcs choose increasing
+magnitudes as before. There is no arc between the
+outside groups. At most two other groups can
+receive \(X\). If there are two, at least one has
+its only available \(X\) contact as an observer,
+so it has no outgoing arc. Thus the positive
+subgraph is acyclic as well. A coupled comparison
+using \(X\) can only join those external groups.
+They now have equal signs, so this supplies
+the outward crossing required for any such
+comparison. An external directed two-cycle
+requiring reserved geometry is impossible in
+this case, because an observer's outgoing
+contact is unavailable. Hence the other
+receiver assignments of Theorem~\ref{thm:unfolded}
+can be retained. If there are no observers,
+use their ordinary assignments throughout.
+
+We arrange for the two outside marks to have
+different first-order positions on \(Z\).
+Consider a variable outside group, with
+displacement \(d\) from \(O\), and its port
+guide to a distinct base in direction \(g\).
+The first derivative of the \(X\) evaluation
+at its \(Z\)-crossing is
+\[
+ n_X\cdot d-\frac{n_Z\cdot d}{n_Z\cdot g}\,
+ n_X\cdot g.
+\]
+Here \(n_X,n_Z\) are the fixed receiver normals.
+If \(n_X\cdot g=0\), the derivative is precisely
+the chosen \(X\)-height. Otherwise choose the
+\(Z\)-height to give any desired derivative.
+There are no ordinary \(Z\)-arcs and this
+choice does not change any \(X\)-height.
+If two tangent guides need unequal heights,
+choose distinct \(X\)-magnitudes for the two
+groups. Without observers this can be done
+by a small perturbation. Neither group occurs
+in a coupled comparison of \(X\), and all
+its ordinary arc requirements are strict.
+With observers use distinct negative
+derivatives for the variable outside marks.
+A fixed mark stays at derivative zero.
+
+We can therefore choose the provisional
+middle center on \(Z\) between the two outside
+crossings. With observers it has negative
+first-order \(X\) evaluation. On a guide from
+this center to an observer the two \(X\)
+evaluations have opposite signs, so its
+\(X\)-mark lies strictly between the two
+center references and on the correct side
+of the middle block. In the absence of
+observers there is no such crossing to
+control. Every other virtual free comparison
+still has a strict gap. Choose the middle
+center away from the finitely many
+collinearities with the moved centers.
+The two middle marks are provisionally
+at this center. If they have different
+guides, use the smaller normal displacement
+of Theorem~\ref{thm:cubic-folds} to put them
+in the required order. If they have the
+same guide, use that theorem's digit
+comparison at its receiver crossing.
+The middle marks remain strictly within
+the interval of the outside marks.
+Refine all bundles and perturb generically
+with the free lines fixed. This preserves
+all strict orders and proves the extension.
+All choices have rational versions.
+\end{proof}
+
+\begin{corollary}\label{cor:one-four-contact-fold}
+There is a polynomial-time recognition algorithm
+when the original private block graph has at most one
+folded support, including a folded support of degree four.
+\end{corollary}
+
+\begin{proof}
+Use Theorems~\ref{thm:unfolded} and~\ref{thm:cubic-folds}
+if the fold is absent or has degree three.
+Otherwise treat the sole four-contact fold as
+temporarily free and remove doubly connected
+bundle parts as in Theorem~\ref{thm:unfolded}.
+A removed part can use at most two ports on
+\(Z\). Indeed each surviving group receives
+at most two ports on that line and a bundle
+cannot use two groups from the original folded
+group. The return argument therefore keeps
+\(Z\)'s true blocks when restoring such a part.
+Neither the true carriers nor the other lines
+change their allowed overlap and crossing rules.
+There can be no new folded support after a
+deletion. The sole folded support may become
+unfolded, lose a contact, stay on a private
+cycle, or remain folded on a private path.
+If no more bundle part can be deleted, use
+Theorems~\ref{thm:unfolded},~\ref{thm:cubic-folds},
+Theorem~\ref{thm:quartic-path}, or the complete
+single-cycle classification of the preceding
+corollary, according to the remaining type.
+Negative restrictions are genuinely negative
+for the original carrier. Every positive
+return preserves the required incidence
+and nonincidence and the fixed original
+free supports. The restriction steps and
+all final recognition tests are polynomial
+time.
+\end{proof}
+
+The path-fold replay includes distinct outside limits,
+two fixed outside marks, two coincident limits with
+two observers, a fixed and a moving mark with
+two observers, and two reciprocal receiver cycles
+with no observer. The last case allows the two
+outside heights to have the same sign. The
+open comparison proof and the incidence
+read-backs use exact rational arithmetic.
+
+\section{Two alternating four-contact folds}
+
+Suppose the only folded supports are \(Z,W\). Both have all four
+marks on the same private block cycle. Their occurrences
+alternate on that cycle. On treating \(Z,W\) as free,
+the cycle breaks into four gaps. Let \(A,B,C,D\) name the
+gaps such that \(Z\) has the partition \(AD\mid BC\) and
+\(W\) has \(AB\mid CD\). Every nonempty gap is a path of
+block occurrences with one receiving mark on each of \(Z,W\).
+There can be a single empty gap, which gives the actual
+mark \(ZW\). Interchanging the blocks permits calling
+the empty gap \(A\).
+
+Every support of a nonempty gap has its other block
+outside the four gaps. Otherwise it would have been a
+third fold in the original component. The \emph{far group}
+of a port is the group containing the other block of its
+support. Call a gap tied when its two port supports have
+the same far group. These definitions use the privately
+split graph after \(Z,W\) have been made free.
+
+\begin{theorem}\label{thm:alternating-folds}
+In the preceding setting suppose that, after treating
+\(Z,W\) as free, no bundle between two groups has a
+nonsingleton induced part connected in both of its
+groups' marked graphs. Any generic layout of the
+original free supports extends in either of the
+following cases.
+\begin{enumerate}
+\item The far groups of the ports are not all the same.
+\item They are all the same, and one of the two opposite
+pairs of nonempty gaps has disconnected induced far graph
+on the union of its support labels. With an empty gap \(A\),
+the test uses only the pair \(B,D\).
+\end{enumerate}
+These are polynomial-time sufficient tests. In (2)
+the indicated common-guide construction with two
+separated cuts succeeds precisely when the stated
+disconnection condition holds. Rational free lines
+admit rational extensions in the affirmative cases.
+\end{theorem}
+
+\begin{proof}
+First lay out the groups outside the four gaps by the
+receiver-height construction of
+Theorem~\ref{thm:unfolded}. There are no original
+free receivers for a nonempty gap, and a support from a
+gap goes to an exterior group. Hence the original
+receiver arcs and coupled comparisons involve only the
+exterior groups. Their generic centers and any reflected
+pairs can be chosen as in that theorem, with the centers
+arbitrarily close to their initial receiver spaces.
+Choose the new reference geometry transverse to the
+original fixed receivers and to relevant exterior guides
+at their limiting centers. Such choices exclude only
+finitely many directions or lines. Thus any actual mark
+on an original fixed receiver still comes near its exterior
+anchor. In a later perturbation its comparison with the
+other block remains strict. At an exterior group,
+distinct guides still give its intended contacts, while
+coincident guides are refined by the two-color construction
+unless handled by the common-guide perturbation below.
+No exterior group receives \(Z\) or \(W\).
+
+For (1), choose a rational \(O\) off the original free
+lines, exterior centers and the lines of every pair of
+exterior centers. Choose \(Z,W\) through \(O\) with
+nonparallel tangents \(t_Z,t_W\) that are transverse to
+the guides. For a gap center initially at \(O\), move
+it by \(\epsilon d\). If its guide to a far group has
+direction \(g\) from \(O\), the first-order crossing
+coordinate on \(Z\) is
+\[
+ \frac{\det(d,g)}{\det(t_Z,g)},
+\]
+and analogously on \(W\). This follows by solving the
+two-line intersection. When the two far groups differ,
+the two numerators are independent linear forms in \(d\).
+We may assign an arbitrary pair of derivatives. When
+they agree, the possible derivatives form the line
+\(y=rx\) for
+\[
+ r=\frac{\det(t_Z,g)}{\det(t_W,g)}.
+\]
+All these ratios are nonzero. For two independent
+guides \(g_+,g_-\), the choice
+\(t_Z=g_++g_-\) and \(t_W=g_--g_+\) gives ratios
+\(1,-1\) respectively. Perturb the tangents to
+avoid the remaining finite degeneracies, preserving
+these signs.
+
+With low coordinates named first, the four gaps
+must lie respectively southwest, southeast, northeast
+and northwest of cuts \((s,t)\). For fixed nonzero
+ratios \(r_A,r_B,r_C,r_D\), the lower bounds on \(t\)
+are \(r_Bs\) when \(r_B>0\) and \(r_As\) when \(r_A<0\).
+The upper bounds are \(r_Ds\) when \(r_D>0\) and
+\(r_Cs\) when \(r_C<0\).
+These are obtained by intersecting the two required
+open half-lines on \(y=r_i x\). Reversing the
+orientation of \(W\) replaces all \(r_i\) by \(-r_i\).
+With mixed signs there is always a choice after
+possibly making that reversal. With a unique minority
+sign, one orientation has an empty bound list. With
+two signs of each kind, a diagonal set of positive
+signs leaves both lists empty in one orientation.
+Otherwise the positive signs are adjacent, and one
+list is empty or the two lists have one bound each of
+opposite signs. In the latter case choose a suitable
+sign of \(s\). For ratios of one sign only, the test
+succeeds in one of the two orientations exactly when
+\(r_A\ne r_C\) or \(r_B\ne r_D\).
+
+For an empty southwest gap the point is fixed at
+\(x=y=0\), so the two cuts must be positive. The
+necessary and sufficient condition is \(r_C>0\) and
+either at least one of \(r_B,r_D\) is negative or
+\(r_B<r_D\). For example, take \(s=1\) and use the same
+bounds, with \(t>0\). Whenever the three ratios are
+from tied groups with different far directions, arrange
+\(r_C>0\) and at least one negative ratio on \(B,D\)
+by the tangent choice above. If some gap is untied,
+choose its effective ratio freely. In particular,
+one can make \(C\) positive if it is untied and
+make one of \(B,D\) negative, using a global
+tangent orientation if both of those gaps are tied.
+If \(C\) is tied and one of \(B,D\) is untied,
+only the positive sign for \(C\) needs to be enforced.
+
+In all of these cases, choose rational interior
+coordinates in the resulting quadrants. They give
+strict first-order block orders on the new receivers.
+For small \(\epsilon>0\) the actual orders follow,
+with the true mark \(ZW=O\) if present. Make the new
+gap centers distinct and avoid unplanned collinear
+triples by a smaller perturbation of order
+\(\epsilon^2\). This is possible independently at the
+gap centers and does not change the strict
+first-order comparisons. Refine the bundles while
+preserving these orders and the exterior ones.
+A final generic perturbation takes place with all free
+lines, now including \(Z,W\), fixed.
+
+For (2), the far group is \(F\). Take a guide through
+its displaced center transverse to the exterior guides
+there. Use an affine chart for the guide in which
+\(F=(1,0)\) and the guide is horizontal. Use distinct
+near abscissas \(a_i\in(0,1/4)\), one per gap, and
+cuts \(Z\cap\{y=0\}=(0,0)\),
+\(W\cap\{y=0\}=(1/2,0)\).
+Choose \(Z:x=\alpha y\) and \(W:x=1/2+\beta y\)
+with \(\alpha<\beta\), avoiding parallels and
+concurrences with the original free lines.
+Their intersection has \(y<0\), which supplies the
+empty gap if present. For \(f(x)=mx+b\) near the guide,
+the signs of its two crossing heights are the signs
+of \(f(0)\) and \(f(1/2)\). The denominators in these
+height formulas are \(1-m\alpha\) and \(1-m\beta\),
+both positive for small \(m\). The marks on the
+exterior free receivers near \(x=1\) are separated
+from both cut abscissas and from all near abscissas.
+The nonempty gaps have both port marks in their
+near blocks. Their other marks lie near the far
+anchor.
+
+Use Theorem~\ref{thm:signed-local} with linear
+observations of these two heights. With the signs
+labelled southwest through northwest in order,
+\(A,C\) each require the same signs at both cuts.
+At the first scale assign each such type the
+common function \(f(x)=k(1-x)\), \(k<0\) at \(A\)
+and \(k>0\) at \(C\), and zero to \(B,D\).
+All lines have far ordinate zero, and near ordinates
+are equal within each gap. This settles the
+observations at \(A,C\) and releases every far
+edge between types touching \(A\) or \(C\).
+Omit \(A\) if it is empty.
+
+The unresolved types are now \(B,D\) with opposite
+switches of sign between the cuts. If their union is
+connected in the induced far graph, all of its lines
+still share a far ordinate. Their near paths, if held,
+also give one shared near ordinate in each type.
+The weak inequalities in the cone force the far
+ordinate to be nonpositive by extrapolation from the
+two cuts on \(B\), and nonnegative on \(D\).
+It must be zero. An affine function vanishing at
+\(x=1\) with opposite weak signs at \(0,1/2\)
+is identically zero. None of the spanning edges or
+these observations can ever be released:
+the same argument applies at each scale while these
+rows remain active. This proves the necessity for
+this construction.
+
+For sufficiency, suppose the induced far graph on
+the two switch types is disconnected. View the active
+near and far components as independent ordinate
+variables at their anchors. If a type's near path
+has already split, its two endpoint constraints can
+be handled with distinct near variables. If its
+endpoints share a near ordinate \(U\), let \(V_0,V_1\)
+be their possibly equal far variables. Eliminating
+\(U\), its strict observation condition is
+\[
+ a_iV_0+(1-2a_i)V_1<0
+ \quad\text{for }B,
+ \qquad
+ a_iV_0+(1-2a_i)V_1>0
+ \quad\text{for }D.
+\]
+To obtain the first inequality, the two bounds on
+\(U\) are \(a_iV_0<U<-(1-2a_i)V_1\).
+The second uses the reversed bounds.
+The two linear forms are not proportional unless
+all four endpoint variables coincide. If their sets
+of variables differ, use positivity of both
+coefficients. If two distinct variables are shared,
+the ratio \(a_i/(1-2a_i)\) varies strictly with
+\(a_i\) and is less than one, so equality is
+impossible both with and without swapping them.
+Nonproportional forms can take the values \(-1,1\)
+on a common vector. When one near path is already
+split, only the other single restriction on the far
+variables needs to hold.
+
+In the remaining case all four endpoint variables
+are one far variable but some interior support has a
+different far variable, since the far graph on these
+types is disconnected. Set the common far variable
+and both near ordinates to zero. Vary the different
+far variable to release a near edge at which its
+component first meets the common one along the
+near path. The corresponding slopes differ while the
+near ordinates agree. Removing that edge splits
+the path between its original endpoints.
+At the next scale the strict observations are feasible
+by the preceding argument. After the observations are
+settled, any far edge connecting different types can
+be released by changing a near ordinate. Within
+each type the remaining test is precisely the
+two-color refinement without an induced part
+connected in both colors. It succeeds by hypothesis.
+The signed localization test now gives functions
+whose crossings approach all their assigned anchors
+while preserving the strict receiver signs. Every
+contact to an exterior guide persists by
+transversality. A final generic perturbation preserves
+all established orders.
+
+When there is no empty gap, reversing the second
+receiver block order interchanges the switch pair
+\(B,D\) with \(A,C\). This is permitted for the
+undirected block order. If \(ZW\) is a mark and is
+placed below both cuts, relabel so that \(A\) remains
+empty and use only \(B,D\).
+Both constructive tests require only component
+calculations on the profile. The geometric choices
+and the coefficients from signed refinement may all
+be rational.
+\end{proof}
+
+\begin{proposition}\label{prop:alternating-singleton-core}
+Suppose each nonempty gap consists of a single support.
+If the far graph induced by these three or four supports
+is connected, then a layout is impossible in either of
+the following cases.
+\begin{enumerate}
+\item There are four nonempty gaps and both far edges
+\(AC,BD\) occur.
+\item \(A\) is empty and the far edge \(BD\) occurs.
+\end{enumerate}
+This is a restriction on every original segment drawing.
+No common-guide assumption is needed.
+\end{proposition}
+
+\begin{proof}
+By the marked-line reduction, assume the support lines
+are generic, and use \(Z,W\) as affine axes with origin
+\(Z\cap W\). Orient each axis so that its first block
+is low. For each nonempty gap support \(u\) write its
+nonzero axis intercepts as \(x_u,y_u\). Its near
+block is the interval with endpoints \((x_u,0)\)
+and \((0,y_u)\). A far edge \(uv\) intersects neither
+near interval, since each prescribed far block is
+disjoint from its near block along its support.
+The values of \(x/x_v+y/y_v-1\) at the two near
+marks of \(u\) must therefore have the same strict
+sign. Evaluating the equation and using the symmetric
+condition on \(v\) gives
+\[
+ \operatorname{sgn}(x_u y_u)
+ =\operatorname{sgn}(x_v y_v)
+ =\operatorname{sgn}\big((x_u-x_v)(y_u-y_v)\big).
+\]
+The connected far graph gives one product sign.
+For \(AC\), both intercept orders agree, forcing
+that sign positive. For \(BD\) they are opposite,
+forcing it negative. If \(A\) is empty, its true mark
+\(ZW\) is at the origin in the first block on both
+axes. The \(C\) intercepts are both positive,
+which substitutes for the far edge \(AC\).
+\end{proof}
+
+With singleton gaps and a connected far graph on
+their supports, Theorem~\ref{thm:alternating-folds}
+and Proposition~\ref{prop:alternating-singleton-core}
+give a complete test, under the theorem's other
+hypotheses. The same contradiction does not pass
+through a support with no marked contact on the
+two axes. For example, use the far path \(A,C,P,B,D\),
+with \(P\)'s other block on a free line.
+The exact replay has intercept pairs
+\(A=(1,1), B=(3,-3), C=(4,5), D=(-2,4)\).
+The line \(P\) meets \(C\) at \((15,-55/4)\) and
+\(B\) at \((-6,-9)\), both strictly in their far
+blocks. Its additional free line is
+\(7x+3y=68\). The two diagonal edges are present,
+so neither switch pair can be localized in the
+two-cut geometry. The displayed lines do realize
+the original marked carrier. The connectivity
+needed in the proposition must be induced on the
+supports with both marked intercepts.
+
+The alternating-fold replay supplies nine rational
+drawings and the two singleton obstructions.
+It checks 3,249 literal point--segment pairs and 320
+scalar ratio cases. One affirmative case initially
+connects all four switch ports in the induced far
+graph. An interior support outside that component
+is needed to release a near edge. The Lean file
+\texttt{DoubleFoldSigns.lean} proves the affine
+extrapolation and terminal opposite-switch
+equalities, and the intercept-product law and its propagation along
+far paths. The full geometric constructions and
+reductions are written proofs.
+
+\section{Checks and scope}
+
+The replay uses exact rational arithmetic. It checks
+two paired insertions, one with equal center points and
+one with a common receiving line and opposite pivot signs.
+It then fixes the free supports in three cyclic examples
+for Theorem~\ref{thm:transverse}, with 12, 27 and 48
+supports. The two large-face fixtures have 28 and 56
+supports. The replay examines all vertex cuts of size at
+most two and verifies each literal point--segment pair.
+For the particular 28-support layout it also enumerates
+all 407 projective faces after including the infinity line.
+The largest in that layout uses seven lines. The bound for
+every drawing follows from Proposition~\ref{prop:faces}.
+
+The receiver-sign replay checks 6,196 loopless directed graphs
+on five vertices with at most four arcs, six constructive
+fixtures, and a rational witness outside the sign test.
+It verifies 4,095 literal incidences and nonincidences across
+those seven drawings. A marked parallel bundle is a separate
+scope control.
+
+The Lean file checks the scalar outward and interior bounds,
+combination of the two crossing parameters, the positive-ray inequality, its
+receiver-centered feasible value, and the alternating
+partition calculation for the three pairings. The
+extension, polynomial-time argument, and duality proof
+are written proofs. The finite fixtures do not establish
+the unrestricted recognition complexity. One next
+question is when coincident limiting lines admit a common
+rate of perturbation while returning all marked contacts to
+their assigned clusters.
+
+\paragraph{AI assistance.} GPT-6.2 Sol assisted with the
+proofs, exact replays, Lean, and the written presentation.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+Representing Hypergraphs by Point-Line Incidences.
+\emph{Discrete Mathematics \& Theoretical Computer Science} 28(3), 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4,
+Section 7}.
+\bibitem{orders}
+C. C. Hsu. A Line-Order Reduction for Rank-Four Segment Representability.
+\href{https://doi.org/10.5281/zenodo.24766918}{Research manuscript, 2026.}
+\bibitem{distinct}
+C. C. Hsu. Recognition for Carriers with Distinct Block Components.
+Research manuscript, 2026.
+\bibitem{sharedorders}
+C. C. Hsu. Shared Subdivisions of Cycle-Square Segment Orders.
+Research manuscript, 2026.
+\bibitem{contactcuts}
+C. C. Hsu. Three-Contact Cuts in Rank-Four Segment Arrangements.
+Research manuscript, 2026.
+\bibitem{hoffman}
+A. J. Hoffman. On approximate solutions of systems of linear inequalities.
+\emph{Journal of Research of the National Bureau of Standards} 49(4), 263--265, 1952.
+\href{https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf}{Article}.
+\bibitem{spread}
+J. E. Goodman, R. Pollack, R. Wenger and T. Zamfirescu.
+Every arrangement extends to a spread.
+\emph{Combinatorica} 14(3), 301--306, 1994.
+\href{https://doi.org/10.1007/BF01212978}{DOI 10.1007/BF01212978}.
+\end{thebibliography}
+\end{document}

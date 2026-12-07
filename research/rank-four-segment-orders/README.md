@@ -4,7 +4,10 @@ English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [TeX](paper.
 
 For hypergraphs with rank at most four and vertex degree at most two, segments forced to one line form a path, with at most two contacts at each end. Segment representability reduces to separating the two contact blocks on each line of a graph of maximum degree four.
 
-Every subcubic residual graph has a layout. A \(K_5\) instance with the two complementary pentagons as contact blocks has no layout. Its ten-hyperedge encoding passes the local tests but would force five common supporting lines of two disjoint convex polygons. The exact check finds 147 feasible and 96 infeasible paired splits on \(K_5\). The complexity of the general rank-four problem remains open. [Dobler et al., Section 7](https://dmtcs.episciences.org/en/articles/15876/download#page=21)
+Every subcubic residual graph has a layout. A \(K_5\) instance with the two complementary pentagons as contact blocks has no layout. Its ten-hyperedge encoding passes the local tests but would force five common supporting lines of two disjoint convex polygons. The exact check finds 147 feasible and 96 infeasible paired splits on \(K_5\). The [follow-up theorem](three-contact-cuts/pairing-caps/README.md) gives a deterministic polynomial-time decision algorithm for the general rank-four, point-degree-two problem. This earlier paper remains the equivalence reduction and its initial obstruction. [Dobler et al., Section 7](https://dmtcs.episciences.org/en/articles/15876/download#page=21)
+
+
+[Final proof, code and replay](three-contact-cuts/pairing-caps/README.md) · [Rigidity and high-cut classification](laman-directions/low-private-trail/README.md) · [Contact-cut proofs](three-contact-cuts/README.md)
 
 ## Verification
 

@@ -1,0 +1,487 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,
+  pdftitle={Joint Contact Orders for Rank-Four Segment Realizations},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Joint Contact Orders for Rank-Four Segment Realizations}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two adjacent supports in a marked triangle have a joint feasible
+relation on their remote contacts. With the remaining supports
+fixed, we represent this relation by vertical intervals with
+fractional-linear boundaries. Two triangles sharing both remote
+supports can be joined in prescribed orders exactly when a finite
+set of univariate quadratic tests contains a positive case.
+Rational examples separate joint feasibility from feasibility
+of the two individual orders. For a path joined through one
+support per seam, at most two scalar thresholds suffice when
+each seam offers at most two orientations. We also construct
+arbitrarily long cyclic failures of fixed marked orders, with
+literal segment lifts after reversing any one seam order.
+\end{abstract}
+
+\section{Model}
+
+We work with rank at most four and vertex degree at most two
+in the non-strict segment representation problem of Dobler et
+al.\ \cite[Sections 4.2 and 7]{dobler}. The marked points and
+segments are individually distinct. Each point belongs to
+exactly its incident segments. Segment crossings and overlaps
+are allowed. The marked line-order reduction
+\cite[Theorem 1]{lineorders} uses a support graph of maximum
+degree four. An edge marks the intersection of its endpoints.
+A split of a support puts its contacts in two consecutive
+nonempty blocks each of size at most two, in either orientation.
+In a generic layout, the fully split graph is encoded by
+placing two private marks between the blocks on each support
+and making one segment per block. Both segments contain the
+two private marks. This gives rank at most four, point degree
+two, and exact incidence.
+
+The constructions below work with a fixed generic background
+of supports and marked points. At times we require their full
+marked orders, which give stricter conditions than the unordered
+blocks. Section~\ref{sec:fixture} gives a fixed example where
+that distinction changes feasibility. Theorems~\ref{thm:join}
+and~\ref{thm:path} address the resulting interval problems.
+Proposition~\ref{thm:ring} gives an unbounded family in the
+refined model. Each result uses a fixed background.
+
+\section{Two simultaneous contact orders}
+
+Use an affine chart with a center \(X:y=0\) and remote
+supports \(Y:x=0,\ Z:x+y=1\). A private pair \(P,Q\) has
+contacts \(PX,QX,PY,QZ,PQ\). Its two lines go through
+\((a,0),(0,b)\) and \((d,0),(c,1-c)\), respectively.
+Fix open windows \(A,D,B,C\) for \(a,d,b,c\) and optionally
+the order of \(a,d\). On either private support the singleton
+may require the common, remote, or mutual contact to be
+extreme. Free supports impose no singleton.
+
+The previous interval elimination \cite[Theorem 2]{triangle}
+uses
+\[
+m=\frac{b}{1-c},\qquad n=-mc,\qquad K=a(1-c)+b(c-d).
+\]
+For fixed \(b,c\), the common and remote contacts are at
+parameters \(0,1\) on each line and the mutual intersection
+has parameters \((1-c)(a-d)/K\) and \(b(a-d)/K\).
+Eliminating \(a,d\) in at most \(96\) open sign chambers
+gives strict affine systems in \(m,n\), with fixed signs of
+\(m\) and \(b\). The exceptional equation \(m=1\) can be
+avoided for an open realization decision. A separate exact
+membership test at designated \(b,c\) uses that \(K\), both
+numerators, and their differences with \(K\) are affine in
+\(a,d\). Enumerating their signs and testing strict linear
+feasibility treats \(m=1\) as well. This test checks the marked
+order before exclusion of incidental degeneracies in the
+surrounding arrangement.
+
+\paragraph{Keeping the joint relation.}
+Substitute \(n=b-m\) in one chamber. Eliminating \(m\) by
+pairwise comparison of its lower and upper bounds gives
+an open interval \(I\) for \(b\), with the original bounds
+on \(m\) retained as affine functions of \(b\). Between the
+rational crossing coordinates of these affine bounds, the
+active lower and upper functions are fixed. As \(c=1-b/m\)
+and \(\partial c/\partial m=b/m^2\), each such open piece
+gives a vertical interval
+\[
+         b\in I,\qquad \ell(b)<c<u(b) . \tag{1}\label{eq:strip}
+\]
+Here either boundary is fractional-linear or infinite.
+At \(m\to\pm\infty\) the corresponding boundary is \(c=1\).
+At \(m\to0\) it is infinite. Each finite boundary is
+monotone on its piece, since its derivative has the fixed
+sign of a constant divided by a square. Affine changes of
+coordinates on the two fixed remote supports preserve this
+representation, with the bounds exchanged under a reversal
+of the vertical coordinate.
+
+One may omit the finite vertical switch coordinates when
+using the pieces for a strict feasibility decision. A genuine
+solution with strict orders can be perturbed away from these
+coordinates and \(m=1\). On the remaining open pieces, the
+two-dimensional relation \eqref{eq:strip} retains the full
+dependence between the contacts. The finite omission matters
+for pointwise membership, for which we use the separate
+test above.
+
+\begin{theorem}[Exact two-support joining]\label{thm:join}
+Fix a rational generic background. Suppose two private pairs
+as above share their two remote supports. Their other contacts
+lie in open windows and the only joint conditions concern
+the relative order of their two arriving marks on each
+shared support. There is an exact joining test using the
+joint pieces \eqref{eq:strip} and univariate rational
+polynomials of degree at most two. A positive decision gives
+rational line and literal segment witnesses for the marked
+instance under the four-contact budget.
+\end{theorem}
+
+\begin{proof}
+Try the admissible orientations at the shared supports.
+When both arriving contacts are in the same block, either
+mutual order is permitted. Apply affine reflections so the
+desired orders are \(x_1<x_2\) and \(y_1<y_2\). For chosen
+pieces of the two relations, let \(x_i\in I_i\) and
+\(\ell_i(x_i)<y_i<u_i(x_i)\). An \(x_2\in I_2\) can
+participate exactly when
+\[
+  x_2>\inf I_1,\qquad
+  \inf_{\substack{x_1\in I_1\\x_1<x_2}}\ell_1(x_1)
+            < u_2(x_2). \tag{2}\label{eq:criterion}
+\]
+The first condition makes the index set nonempty. The second
+condition allows a \(y_2\) above both its own lower bound and
+some \(\ell_1(x_1)\). Then a \(y_1\) below \(y_2\) can be
+chosen in its open interval. Necessity follows by reading
+the two inequalities from a realization.
+
+If \(\ell_1\) is nondecreasing the infimum in
+\eqref{eq:criterion} is its lower-end limit. If it is
+decreasing, use its limit at the smaller of \(x_2\) and
+\(\sup I_1\). Thus, after at most one additional cut at
+\(\sup I_1\), the comparison is between a fractional-linear
+function and a constant or between two fractional-linear
+functions. Infinite bounds can be handled directly. Finite
+denominators have fixed nonzero signs on the open interval.
+After multiplication with the correct signs the test is
+strict positivity of a polynomial of degree at most two.
+Its existence test uses its endpoint limits, and its vertex
+when concave and the vertex lies in the interval. Omitting
+the isolated cut coordinate preserves existence because every
+successful pair satisfies the two orders strictly.
+
+For a positive polynomial test, choose a rational point
+inside the corresponding open interval. Choose \(x_1\)
+and the two heights by the strict inequalities. Put one
+strict rational cut between the two ports on each shared
+support. Each pair can then be solved using only its own
+windows and the selected sides of the two cuts. The
+resulting open conditions survive generic perturbation of
+the four new lines with every old support fixed.
+\end{proof}
+
+For example, on \(I=(1/2,2)\) let the first strip have lower
+bound \(1/x\) and no upper bound. Let the second strip have
+upper bound \(2-x\) and no lower bound. Both orders are
+separately possible. The joint test demands \(1/x<2-x\).
+The inequality \((x-1)^2\geq0\) gives \(2-x\leq1/x\).
+The exact checker also tests a strictly raised upper bound.
+
+\section{A marked fixture where the marginals fail}\label{sec:fixture}
+
+In global coordinates let \(Y:x=0,\ Z:y=0\), and take
+\[
+            X:x+y=1,\qquad W:24x+25y=30 .
+\]
+The private pairs are \(P,Q\) attached to \(X\) and \(R,S\)
+attached to \(W\). Their shared contacts are \(PY,RY\) on
+\(Y\) and \(QZ,SZ\) on \(Z\). Their other marked contacts
+are \(PX,QX,PQ,RW,SW,RS\). The charts are \((X,Y,Z)\)
+and \((W,Y,Z)\). In either chart a local \(b,c\) denotes
+global contact coordinates \(y=\alpha(1-b)\) on \(Y\) and
+\(x=\beta c\) on \(Z\). The pole pairs \((\alpha,\beta)\)
+are \((1,1)\) and \((6/5,5/4)\).
+
+Fix two extra marked points on each of \(X,W,Y,Z\), with
+each such point placed on its own fixed marker support.
+On \(X\) the two markers are at local parameters \(1/4,2/3\)
+and the full order is marker, \(PX,QX\), marker.
+On \(W\) the markers are at \(1/5,3/4\) and the order is
+\(RW\), marker, marker, \(SW\).
+On \(Y\) the markers have global parameter \(1/20,9/10\)
+and on \(Z\) they have \(1/20,4/5\).
+Each shared support's two arrivals must be between its
+markers, with \(RY<PY\) on \(Y\) and \(SZ<QZ\) on \(Z\).
+On \(P,Q\) the common contacts are the singletons. On
+\(R,S\) the remote contacts are the singletons.
+For the encoded instance each carrier split groups the first
+two and last two of its four contacts. The marker supports
+are connected in an eight-cycle, giving three contacts each.
+Their own splits are selected from their fixed rational layout.
+
+\begin{proposition}[Fixed full orders can obstruct a two-support join]
+\label{thm:fixture}
+For the above fixture, each of the two shared comparisons is
+feasible when imposed alone within the four window restrictions.
+Imposing both is impossible. The same fixed background has
+a literal rational realization of the underlying block
+prescription when the finer orders are relaxed.
+\end{proposition}
+
+\begin{proof}
+Use subscripts \(L,R\) for the two charts and \(a,d,b,c\)
+as above. The markers on the common supports give
+\(1/4<a_L<d_L<2/3\) and \(a_R<1/5<3/4<d_R\).
+The remote windows give \(0<b,c<1\) in both charts.
+On the left, with \(a_L<d_L\), two common singletons
+force \(K_L<0\), so
+\[
+  b_L\,\frac{d_L-c_L}{1-c_L}>a_L>1/4 . \tag{3}\label{eq:left}
+\]
+On the right, if \(K_R<0\) then both mutual parameters are
+positive. Two remote singletons would require both
+parameters below \(1\). The identity
+\[
+ K_R-(1-c_R)(a_R-d_R)=f(d_R),\quad
+ K_R-b_R(a_R-d_R)=f(a_R),\quad
+ f(x)=x(1-b_R-c_R)+b_Rc_R
+\]
+would give \(f(a_R),f(d_R)<0\). This contradicts
+\(f(1/2)>0\) since \(a_R<1/2<d_R\).
+Thus \(K_R>0\) and
+\[
+  b_R\,\frac{d_R-c_R}{1-c_R}<a_R<1/5 . \tag{4}\label{eq:right}
+\]
+The required global orders give \(b_L<b_R\) and \(c_R<c_L\).
+From \eqref{eq:left}, \(d_L>c_L\). Since \(d_L<1\), the
+function \((d_L-c)/(1-c)\) is strictly decreasing in \(c\).
+Using \(d_R>d_L\) shows that the left-hand quantity in
+\eqref{eq:right} exceeds the left-hand quantity in
+\eqref{eq:left}. This is impossible.
+
+These coordinate arguments apply to the prescribed orders
+in the literal segment model. The two private shared points
+per split fix the supporting line. The two distinct contacts
+on the common support and the interior remote contacts keep
+the two new lines of a pair distinct. Their required mutual
+marked point then gives \(K\ne0\).
+
+The exact replay gives a rational witness for each comparison
+when the other is relaxed and verifies all point--segment
+incidences for the resulting order. It also gives a literal
+witness for the original grouped instance with no extra
+full-order restrictions. Every witness for this fixture has
+16 supports, 58 points, and 32 segments. The earlier example
+from \cite{triangle} with \(b\in(1/3,2/5)\) and
+\(c\in(1/2,3/5)\) is replayed as a separate control.
+\end{proof}
+
+\section{A bounded interface on paths}
+
+Consider a sequence of patches with two remote contacts
+each. Consecutive patches share exactly one remote support.
+Every internal seam has two arriving contacts and at most
+two fixed contacts. A seam orientation gives a window
+for each arrival, together with a strict comparison or
+permission for either order. We consider at most two
+allowed orientations per seam. All other inequalities
+are local to a patch and its fixed background.
+
+\begin{theorem}[Threshold transfer]\label{thm:path}
+The existence decision on this path needs at most two incoming
+open windows per patch. Each window has the original fixed
+limits and at most one propagated rational threshold. For a
+rational fixed background the decision uses a constant number
+of rational projections per seam and polynomial bit complexity.
+\end{theorem}
+
+\begin{proof}
+For an orientation of the next seam, let \(S\) be the
+attainable outgoing port values of the solved prefix,
+intersected with that orientation's prefix window.
+The joint relation at the current patch is used after
+restricting its incoming port. The earlier affine chart
+elimination gives \(S\) as a finite union of rational open
+intervals \cite[Corollary 3]{triangle}.
+
+If the successor arrival \(t\) must exceed the prefix
+arrival, a prefix extends to it precisely when \(S\) is
+nonempty and \(t>\inf S\). In the opposite order the test
+is \(t<\sup S\). No comparison just requires \(S\ne
+\varnothing\). Intersect the resulting condition with the
+successor's fixed window. This replaces all solved
+prefixes by a half-line inside the designated window.
+The union over at most two orientations gives at most two
+windows for the next patch. With the final window checked,
+the equivalences can be read backward to reconstruct a
+witness.
+
+For the bit bound, choose the local chart so the input is
+\(b=m+n\) and the output is \(c=-n/m\).
+In one incoming window only the carried threshold \(t\)
+may be a new coefficient. Change variables to
+\((c,u)=(c,1/m)\). The extra inequality in that chart
+has coefficients affine in \(t\), and there is just one
+such inequality. Eliminating \(u\) combines it only
+with fixed rows. In a sign branch where its coefficient
+of \(u\) vanishes it already bounds \(c\) directly.
+Every possible output endpoint is consequently either
+infinite, static rational, or a ratio of two affine
+functions of \(t\) with static rational coefficients.
+Taking an extremum selects an endpoint. The next affine
+port-coordinate conversion preserves this form.
+After clearing the static denominators, applying a
+fractional-linear map to \(t=p/q\) takes two integer
+linear combinations of \(p,q\). The bit length increases
+by at most the size of the static coefficients plus a
+constant. The number of rows and orientation choices per
+patch is bounded, so the sum of these local bit costs
+gives the claimed polynomial decision bound.
+\end{proof}
+
+There is a distinction between a constant number of rational
+thresholds and a fixed finite alphabet of messages.
+Take \(A=D=(1/4,3/4)\) with \(a<d\), two common singletons
+and \(b,c\in(0,1)\). The joint relation is
+\[
+ b>1/3,\qquad 0<c<T(b),\qquad T(b)=\frac{3b-1}{4b-1}.
+ \tag{5}\label{eq:parabolic}
+\]
+This follows by taking the strict determinant inequality
+\(b(d-c)>a(1-c)\) at the limiting anchors \(a=1/4,d=3/4\).
+Conversely, whenever the limiting inequality is strict,
+interior anchors sufficiently close to the limits work.
+Starting from \(b<3/4\), join with \(b_{i+1}<c_i\) in the
+interval model. Then after \(n\) patches the exact output
+supremum is \(1/2+1/(4(n+1))\). Indeed,
+\(T(b)-1/2=(b-1/2)/(1+4(b-1/2))\).
+A rational terminal cut between any two different suprema
+distinguishes the corresponding prefixes. A message chosen
+from a fixed finite alphabet therefore cannot be exact for
+all such prefixes and terminal cuts.
+
+\section{A cyclic family with exact witnesses after one reversal}
+
+\begin{proposition}[Cyclic descent in a fixed marked layout]\label{thm:ring}
+For every \(n\geq3\) there is a fixed rational background
+supporting \(n\) copies of \eqref{eq:parabolic} along a
+cycle of shared supports. A prescribed full order on each
+seam makes the cyclic instance infeasible. Reversing any
+one seam order, with the same background and all other
+full orders retained, gives an exact rational segment
+representation. These are rank-four, degree-two encodings.
+\end{proposition}
+
+\begin{proof}
+Choose generic fixed rails \(L_0,\ldots,L_{n-1}\) with cyclic
+indices. On \(L_i\), use global coordinate \(s_i\) with
+\(L_{i-1}\cap L_i\) at \(0\) and \(L_i\cap L_{i+1}\) at
+\(1\). The center \(X_i\) of patch \(i\) crosses \(L_i\)
+at \(D_i>0\) and \(L_{i+1}\) at \(A_{i+1}<1\), with
+\(D_i,A_{i+1}\in(0,1)\). Choose \(D_i\) close to \(0\)
+and \(A_i\) close to \(1\). The two intersections defining
+each center can vary independently in open intervals, so
+choose rational generic centers. Put two fixed marks at
+\(1/4,3/4\) in the anchor chart on each center.
+Put two fixed marks at \(s_i\) values in \((1/4,1/3)\)
+and \((4/5,7/8)\) on each rail. Choose all marker supports
+generically and join them by a marked cycle, giving each
+three contacts. The fixed center marks and genericity
+conditions can be met together, since coincidences and
+concurrences exclude finitely many proper algebraic
+conditions on the chosen center endpoints and marker
+directions.
+
+The required full order puts the two private anchors
+between the center marks, in order \(a_i<d_i\).
+Give each private support its common singleton.
+The full order on rail \(L_{i+1}\) puts the next input
+before the preceding output, with both between its
+fixed marks. Choose \(D_i<1/4\) and \(A_i>7/8\)
+so the local contacts are in \((0,1)\).
+In the global rail parameter the order requires
+\[
+         D_{i+1}+(1-D_{i+1})b_{i+1}<A_{i+1}c_i .
+\]
+The left side is strictly greater than \(b_{i+1}\), and
+the right side is strictly less than \(c_i\).
+Since \(T(b)\le b\) for \(b>1/3\),
+\eqref{eq:parabolic} gives \(b_{i+1}<c_i<b_i\).
+A finite cyclic strict descent is impossible.
+
+After a reversal, enumerate the \(n\) patches from the
+seam just reversed and set \(\delta=1/(128(n+1)^3)\).
+At position \(j\) use
+\[
+b_j=\tfrac12+\frac1{4j}-(2j-1)\delta,\qquad
+c_j=\tfrac12+\frac1{4(j+1)}-2j\delta.
+\]
+All these coordinates are in \((1/2,3/4)\).
+The derivative of \(T\) is at most \(1\) on this interval,
+so \(c_j<T(b_j)\) by comparing with the unperturbed
+sequence. Also \(c_j-b_{j+1}=\delta\) for each remaining
+seam. The same frozen background works for every reversal
+if \(D_i<\delta/8\) and \(1-A_i<\delta/8\).
+Those shifts change each physical comparison by less than
+\(\delta/4\). Across the reversed seam \(b_1>c_n\) and
+the shifts preserve that inequality as well. All arrivals
+stay between the fixed marks.
+
+Choose rational anchors satisfying \eqref{eq:parabolic},
+and perturb the private lines generically while preserving
+these strict orders. Each center and rail has four marked
+contacts, each private support and marker support has
+three, and the literal encoding stays within the required
+rank and degree. Reversing the comparison changes the
+blocks on the reversed rail. The cyclic obstruction is
+for the original fixed full orders on all the seams.
+\end{proof}
+
+\section{Evidence and scope}
+
+Run these commands from this note's directory.
+\begin{verbatim}
+python3 -B marked_fixture.py | diff -u fixture.json -
+python3 -B replay.py | diff -u results.json -
+\end{verbatim}
+The replay checks the exact two-seam fixture, a quadratic
+tangency, both branches of a two-orientation path, a
+35-support marked path, and all three seam reversals of
+a three-patch cycle plus a six-patch reversal. Compact
+explicit rational coordinates verify the interval chain
+through \(64\) patches. Generic midpoint backtracking
+can produce much larger coordinates. The replay measures
+maximum coordinate bit lengths \(11,23,109,513\) at
+chain lengths \(1,2,4,6\), respectively. For the explicit
+64-patch interval witness the maximum is \(62\) bits.
+This distinction is why Theorem~\ref{thm:path} bounds
+the decision cost while the generic witness replay is
+limited to small examples.
+
+The Lean~4.19 file \texttt{JointPorts.lean} checks the
+strict-cut equivalence, scalar infimum and supremum
+transfer, order cross multiplication, the tangency,
+the ratio comparison and the algebra and finite descent
+behind the cyclic obstruction. The fixed geometry,
+strip elimination and rational literal lifts are written
+proofs or exact Python checks.
+
+For the unrestricted problem a representation may move the
+background and choose its own orders inside each block.
+The positive grouped control of Proposition~\ref{thm:fixture}
+already shows that a frozen full-order obstruction can
+disappear under that freedom. A remaining question is whether
+the relevant port windows or comparisons can be forced by
+incidences alone under the four-contact budget. The unrestricted
+recognition complexity remains open.
+
+\paragraph{AI use.}
+OpenAI Codex (GPT-6) assisted with the derivations, implementation,
+verification, and drafting of this local note.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://arxiv.org/html/2411.13985v4#S7}{arXiv:2411.13985v4},
+Sections 4.2 and 7.
+\bibitem{lineorders}
+C.\,C. Hsu. \emph{Line Orders for Rank-Four Segment Representability}.
+\href{https://doi.org/10.5281/zenodo.24766918}{Zenodo version 2}, 2026.
+\bibitem{triangle}
+C.\,C. Hsu. \emph{Exact Triangle Insertion for Rank-Four Segment
+Orders}. Preceding local note, Git revision \texttt{f4ed792}, 2026.
+\end{thebibliography}
+\end{document}

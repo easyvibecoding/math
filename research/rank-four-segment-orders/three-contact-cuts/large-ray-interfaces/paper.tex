@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A Six-Contact Obstruction to Gluing Fixed Segment Layouts}
+\author{Chia Chuan Hsu}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a six-contact instance in the rank-four, point-degree-two
+non-strict segment model. With one side's supporting lines and old
+contact points fixed, the other side cannot be inserted. The same
+fixed side allows insertion after any one of the six contacts is
+omitted. A uniform chord comparison proves the obstruction for every
+placement of the three new supports, even without an imposed far-tail
+condition on those supports. Allowing both sides to move restores a
+rational realization. We also show that positive projective matching
+of a finite list of exact rays can be replaced by affine matching
+after rescaling the points on the source rays.
+\end{abstract}
+
+\section{Setup and affine matching of rays}
+A carrier has one vertex per supporting line and one edge for each
+marked intersection. At a split support its marks are divided into
+two blocks of at most two, with all marks of either block preceding all
+marks of the other. A free support has at most four marks in any
+order. Generic layouts lift to distinct marked points and closed
+segments of a hypergraph of rank at most four and point degree at
+most two~\cite{orders}. In that encoding a split support uses two
+segments with two private shared marks. The two shared marks force
+the segments to have the same supporting line. The segment model
+requires exact incidences and permits overlaps and ordinary
+crossings~\cite{dobler}.
+
+We fix the receiver side's lines and its old carrier contacts.
+Returning marks vary and the segments may extend to them. The
+rest of the carrier, including the three returning supports in
+Theorem~\ref{thm:obstruction}, can be chosen freely. We first
+record a tool for positive gluing witnesses.
+
+\begin{lemma}[Affine replacement]\label{lem:affine}
+Let \(u_i,v_i\in\mathbb R^2\setminus\{0\}\) be labelled directions.
+Suppose a projectivity sends \(t_i u_i\) to \(s_i v_i\), with
+\(t_i,s_i>0\), and its affine denominator has the same nonzero
+sign at the source origin and all the source points. Then an
+invertible affine map sends \(t'_i u_i\) to the same target points,
+for some \(t'_i>0\). For labels on the same directed ray,
+the relative order of \(t_i,t_j\) is preserved.
+\end{lemma}
+\begin{proof}
+Normalize the homogeneous matrix so the denominator at the origin
+is one. Write the map as \(T(x)=(c+B x)/(1+\ell x)\) with row
+vector \(\ell\). Put \(A=B-c\ell\), which is invertible by
+subtracting multiples of the last row of the homogeneous matrix.
+Then \(T(t_i u_i)=c+t'_i A u_i\), where
+\(t'_i=t_i/(1+t_i\ell u_i)>0\).
+For a common ray direction the difference of the new parameters
+is the old difference divided by the positive product of the
+two denominators. This proves the asserted order after
+using a common parametrization of any shared ray.
+\end{proof}
+
+If the source origin is in the closed hull of the source ray
+points, a common nonzero denominator sign there follows from
+the common sign on the ray points. The assumption on the
+origin is relevant when it is outside that hull.
+
+Given \(c,A\), with \(\det(Au_i,v_i)\ne0\), the positive rays
+intersect at unique parameters
+\begin{equation}\label{eq:params}
+ t_i=\frac{\det(v_i,c)}{\det(Au_i,v_i)},\qquad
+ s_i=\frac{\det(Au_i,c)}{\det(Au_i,v_i)} .
+\end{equation}
+Suppose these parameters are positive and meet any specified
+strict radial orders. For receiving lines through bounded
+anchors with those directions, apply \(x\mapsto Ax+Rc\) to the
+source layout. After dividing by \(R\), the new contact equations
+differ from the exact ray equations by terms tending to zero.
+Since the transverse determinants are nonzero, all parameters
+divided by \(R\) converge to those in~\eqref{eq:params}.
+For large enough \(R\) the prescribed tails and orders hold,
+including fixed lower thresholds on the target. Generic rational
+perturbations of the affine map preserve the strict conditions
+and avoid new parallelisms and concurrences. This uses the
+same far-tail limit as~\cite{cuts}, with an arbitrary finite
+number of contacts and a given transverse ray witness.
+
+For rational directions and prescribed strict radial orders, a
+transverse exact ray match can be decided in polynomial time in the
+number and bit lengths of the inputs. Substitute~\eqref{eq:params}
+into the positive-parameter and order requirements. Split each
+denominator test into its signs, which can be written as a
+disjunction local to that test. The result is a quantifier-free
+Boolean combination of bounded-degree polynomial inequalities in
+the six entries of \(A,c\), including the nonsingularity of \(A\).
+Degree is at most three after local sign tests. There are no
+quantified radii. Fixed-dimensional real feasibility gives the
+polynomial bound~\cite{renegar}. This decision concerns the exact
+ray model and gives sufficient conditions for fixed anchored layouts.
+
+\section{A six-contact interface}
+
+Use the directions below. Each pair of adjacent labels in
+the source column has one receiving support with opposite tails.
+Targets have six distinct supports.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Label&Source \(u_i\)&Target \(v_i\)&Target threshold \(a_i\)\\
+\midrule
+0 & \((1,0)\) & \((1,-3)\) & \((10,-24)\)\\
+1 & \((-1,0)\) & \((1,3)\) & \((5,14)\)\\
+2 & \((0,1)\) & \((2,3)\) & \((3,4)\)\\
+3 & \((0,-1)\) & \((-3,-1)\) & \((-11,-2)\)\\
+4 & \((-1,-1)\) & \((-3,1)\) & \((-26,12)\)\\
+5 & \((1,1)\) & \((2,-3)\) & \((33,-44)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the exact ray model, there is no affine match of all six labels.
+If \(u_j=-u_i\), then the translation \(c\) belongs to the
+open positive cone generated by \(v_i,v_j\). Indeed it is a
+strict convex combination of the target endpoints with positive
+parameter ratios. The pair \(0,1\) implies \(c_x>0\). The pair
+\(2,3\) implies \(2c_y-3c_x>0\), by evaluating this functional
+on \((2,3),(-3,-1)\). The pair \(4,5\) implies \(3c_x+2c_y<0\),
+by evaluation on \((-3,1),(2,-3)\). These conditions contradict
+one another. By Lemma~\ref{lem:affine} they also exclude a
+projective ray match in the stated positive chart. All proper
+subsets have affine matches, as verified by the six five-label
+certificates below.
+
+\begin{theorem}[Fixed receivers with one-contact deletion]\label{thm:obstruction}
+There is a simple carrier of maximum degree four with a six-contact
+cut and a generic rational layout of the target side such that the
+full instance has no extension of that target layout. Deleting any
+one of the six contacts, and restricting the blocks accordingly,
+gives an extension with the same target lines and old contact points.
+The full carrier admits a rational layout when the target side can move.
+The conclusions concern rank-at-most-four, point-degree-at-most-two
+non-strict segment representation.
+\end{theorem}
+
+\begin{proof}
+Make the source a triangle of three support lines, denoted \(X,Y,Z\).
+Their external contacts have labels \(0,1\) on \(X\), \(2,3\) on
+\(Y\), and \(4,5\) on \(Z\). On \(X\) prescribe the blocks
+\(\{1,XZ\},\{0,XY\}\), using the label \(XY\) for the marked
+intersection of \(X,Y\), and similarly for \(XZ\).
+For the remaining source rows, take the reference drawing
+\(X:y=0,\ Y:x=1,\ Z:y=x\).
+On each line associate its earlier corner in the direction of
+\(u_{2j}\) with the negative ray label \(2j+1\), and its later
+corner with the positive ray label \(2j\).
+This rule gives the displayed partition on \(X\).
+It defines the combinatorial prescription and leaves the source
+geometry free for the obstruction proof.
+
+The target line for label \(i\) passes through \(a_i\) with
+direction \(v_i\). Put old marks at \(a_i\) and \(a_i+v_i\),
+each using a separate degree-one leaf support. The target
+partition groups the returning mark \(q_i\) with \(a_i+v_i\)
+and puts \(a_i\) in the other block. Every allowed returning
+mark has \(q_i=a_i+r_i v_i\) with \(r_i>0\). These are
+distinct simple carrier edges. No target has more than three
+contacts. Each source has four, two corner marks and two
+external marks. Degree-one leaves can be chosen generically
+through their indicated points, as in the exact replay.
+
+Write \(q_i=(x_i,y_i)\). The six target windows imply
+\begin{align*}
+&x_0>0,\quad y_0<-2x_0,\qquad x_1>0,\quad y_1>2x_1,\\
+&x_2>0,\quad x_2<y_2<2x_2,\qquad x_3<0,\quad x_3<y_3<0,\\
+&x_4<0,\quad 0<y_4<-x_4,\qquad x_5>0,\quad -2x_5<y_5<-x_5 .
+\end{align*}
+Each statement follows directly from the strict linear
+inequalities for both \(a_i\) and \(v_i\); no value of \(r_i\)
+is fixed.
+
+The line \(Y\) through \(q_2,q_3\) has slope strictly between
+\(0\) and \(2\) and positive vertical intercept. The slope bounds
+follow by subtracting the inequalities at the endpoints. At
+abscissa zero the numerator of the intercept is
+\((-x_3)y_2+x_2 y_3>0\), since \(y_2>x_2\) and \(y_3>x_3\).
+Reflecting in the horizontal axis gives the corresponding bounds
+for \(Z\) through \(q_4,q_5\): its slope is between \(-2\) and \(0\)
+and its intercept negative.
+
+If \(X\) through \(q_0,q_1\) is vertical, its positive abscissa
+gives \(y(XY)>0>y(XZ)\).
+Otherwise its slope has magnitude greater than \(2\) because
+\(y_1-y_0>2(x_1+x_0)\).
+If its slope is positive, \(X\) has a negative intercept
+and for abscissas at most zero lies strictly below \(Y\).
+Thus \(XY\) has positive abscissa and positive ordinate.
+For \(XZ\), positive abscissa implies negative ordinate
+by the \(Z\) bounds, and nonpositive abscissa implies negative
+ordinate by the \(X\) bounds.
+If the slope of \(X\) is negative, its intercept is positive
+and it lies strictly above \(Z\) at all nonpositive abscissas.
+The same reasoning gives \(y(XZ)<0\) and \(y(XY)>0\).
+The crossings are transverse in every case.
+But \(y_1>y_0\) and the two blocks on \(X\) require
+\(y(XZ)>y(XY)\). This excludes every source drawing.
+The argument only used the placement windows on the target side.
+The two shared private points in each split support give the same
+obstruction in the literal hypergraph.
+
+For deletion, the table gives the affine ray map \(x\mapsto Ax+c\)
+for each omitted label. Matrices are listed by rows.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Omitted&\(c\)&\(A\)\\
+\midrule
+0&\((-1,0)\)&\(\left(\begin{smallmatrix}-1&2\\[-2pt]-2&1\end{smallmatrix}\right)\)\\
+1&\((-1,0)\)&\(\left(\begin{smallmatrix}1&1\\[-2pt]-2&1\end{smallmatrix}\right)\)\\
+2&\((1,-2)\)&\(\left(\begin{smallmatrix}0&1\\[-2pt]-1&0\end{smallmatrix}\right)\)\\
+3&\((1,-2)\)&\(\left(\begin{smallmatrix}13&23\\[-2pt]-84&57\end{smallmatrix}\right)\)\\
+4&\((1,2)\)&\(\left(\begin{smallmatrix}-13&36\\[-2pt]-84&27\end{smallmatrix}\right)\)\\
+5&\((1,2)\)&\(\left(\begin{smallmatrix}0&1\\[-2pt]-1&1\end{smallmatrix}\right)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution in~\eqref{eq:params} verifies positive parameters
+and transversality for all retained labels.
+Use the reference source triangle and the affine far-tail lift
+proved above. Remaining source contacts are then in their
+assigned blocks. The exact replay gives rational scales and
+perturbations, with the target geometry unchanged, and checks
+literal point--segment incidences.
+
+For the movable case choose the six external marks on the
+reference source triangle's required tails. Through each draw a
+generic target line and put its two old markers behind the port
+on that line. Place generic leaves through these markers.
+Then all block constraints hold. The replay gives an explicit
+rational full layout of 51 marked points and 30 segments.
+\end{proof}
+
+The sector inequalities are strict. Small perturbations of the
+receiving lines and their two defining old marks preserve the
+obstruction, because \(a_i\) and the direction from \(a_i\) to the
+other old mark can stay in the same open sectors. The six positive
+deletion witnesses also have strict comparisons and are stable
+under sufficiently small such perturbations.
+
+\section{Scope and verification}
+The affine replacement concerns exact rays and yields a sufficient
+lift to anchored tails. It places no restriction on the general
+layout of an unpinned side. The geometric obstruction of
+Theorem~\ref{thm:obstruction} is stronger than a failure of that
+affine construction under its fixed target assumptions.
+Its movable control shows that the carrier alone has no such
+obstruction. A possible use in the original unrestricted problem
+would require a separate incidence argument forcing suitable
+sectors in every target layout.
+
+The exact replay checks all five-label ray parameters and
+10,530 literal point--segment pairs across the six deletion lifts
+and the movable control. \texttt{LargeRayInterfaces.lean} verifies
+the rescaling inequality, the cone contradiction and the
+scalar slope, intercept and intersection-height inequalities.
+The affine replacement and the reduction from literal incidences
+are written proofs. The general complexity classification remains
+open.
+
+\paragraph{AI assistance.}
+GPT-6.2 Sol assisted with the derivation, manuscript, replay and Lean checks.
+
+\begin{thebibliography}{9}
+\bibitem{dobler} A. Dobler, S. Kobourov, D. Mondal and
+M. N\"ollenburg, \emph{Representing Hypergraphs by Point-Line Incidences},
+Section 7, \href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4}.
+\bibitem{orders} C. C. Hsu, \emph{A Line-Order Reduction for Rank-Four Segment
+Representability}, companion manuscript.
+\bibitem{cuts} C. C. Hsu, \emph{Three-Contact Cuts in Rank-Four Segment
+Representation}, companion manuscript.
+\bibitem{renegar} J. Renegar, \emph{On the computational complexity
+and geometry of the first-order theory of the reals, Part I},
+Journal of Symbolic Computation, 1992,
+\href{https://www.sciencedirect.com/science/article/pii/S0747717110800033}{published article}.
+\end{thebibliography}
+\end{document}

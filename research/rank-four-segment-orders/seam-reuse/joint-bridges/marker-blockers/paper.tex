@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,
+  pdftitle={Marker Additions Preserve the Right-Side Escape at Rank Four},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Marker Additions Preserve the Right-Side Escape at Rank Four}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a sixteen-support rank-four segment instance, two marked
+contacts couple the orders at two shared supports and force
+two right-hand contacts to change sides in a specified affine
+region. The eight outer supports each have one spare contact.
+We verify exact realizations for all 71 maximal ways of
+adding contacts between them. Deletion covers all 326
+admissible matchings. The witnesses retain both full shared
+orders and the original left-hand conditions while allowing
+the right-hand contacts to change sides. The result extends
+to arbitrarily many further supports that can be removed
+by degree-two peeling relative to the old supports.
+We also give intrinsic orientation conventions and exact
+countermodels for the geometric sign assumptions.
+\end{abstract}
+
+\section{The incidence model and the candidate blocker}
+
+Use the non-strict segment model of Dobler
+et al.~\cite[Sections 4.2 and 7]{dobler}.
+Points are distinct, segments are distinct and each point
+lies on exactly its incident closed segments. Crossings
+and overlaps are allowed. A simple marked support graph
+has one designated point per edge. Each row in
+Table~\ref{tab:budget} is split into two separated contact
+blocks, in either orientation. Place two fresh points in
+the open gap on each generic supporting line, avoiding all
+other support intersections. Each segment is the hull of
+one block and both fresh points. The construction gives
+rank at most four and point degree two
+\cite[Theorem 1]{lineorders}.
+
+The base, denoted \(G_0\), is the sixteen-support instance
+with bridges \(PR,QS\) of~\cite{bridges}. The eight supports
+\(X,Y,Z,W,P,Q,R,S\) have all four marked contacts.
+Each of \(A,\ldots,H\) has one spare contact. These eight
+marker supports meet their assigned central or shared
+supports and form the old cycle \(ABCDEFGHA\).
+The test is to use the spare marks to join the two
+center-marker pairs and the two shared-marker pairs as
+directly as possible. The explicit four-chord test adds
+\(AC,BD,EG,FH\). We compare it with every possible direct
+marker addition preserving the base contacts and splits.
+
+Theorem~\ref{thm:all} gives the full realizability result
+for that class of augmentations. Section~\ref{sec:orientation}
+specifies the coordinate choices and audits the previous
+side-change hypothesis. The displayed witness for the
+four-chord test is a literal 64-point, 32-segment counterexample
+to the proposed blocker.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c l c | c l c}
+\toprule
+Support&Old blocks&New mark& Support&Old blocks&New mark\\
+\midrule
+\(X\)&\(AP\mid BQ\)&none & \(A\)&\(X\mid BH\)&\(AC\)\\
+\(Y\)&\(ER\mid FP\)&none & \(B\)&\(C\mid AX\)&\(BD\)\\
+\(Z\)&\(GS\mid HQ\)&none & \(C\)&\(B\mid DW\)&\(AC\)\\
+\(W\)&\(CR\mid DS\)&none & \(D\)&\(E\mid CW\)&\(BD\)\\
+\(P\)&\(XR\mid QY\)&none & \(E\)&\(D\mid FY\)&\(EG\)\\
+\(Q\)&\(XS\mid PZ\)&none & \(F\)&\(E\mid GY\)&\(FH\)\\
+\(R\)&\(YP\mid SW\)&none & \(G\)&\(Z\mid FH\)&\(EG\)\\
+\(S\)&\(ZQ\mid RW\)&none & \(H\)&\(Z\mid AG\)&\(FH\)\\
+\bottomrule
+\end{tabular}
+\caption{The base and the four-chord test. All 28 base contacts
+are reused. In each marker row the new mark joins the singleton
+block. The two shared supports and four bridge supports stay at
+four contacts. The marker supports go from three to four.}
+\label{tab:budget}
+\end{table}
+
+\section{Coordinate choices and which comparisons follow}
+\label{sec:orientation}
+
+For transverse \(Y,Z\), let \(O=Y\cap Z\) and take affine
+coordinates \(Y:x=0,\ Z:y=0\). Write
+\[
+ p=y(PY),\quad r=y(RY),\quad q=x(QZ),\quad s=x(SZ).
+\]
+Choosing the direction from block \(ER\) to \(FP\) fixes
+the positive sense on \(Y\) and yields \(r<p\).
+Choosing the direction from \(GS\) to \(HQ\) on \(Z\) yields
+\(s<q\). These inequalities follow from the block data in
+every generic realization with that convention. The origin
+is \(O\), an unmarked intersection. Its location relative
+to the two blocks requires further information.
+
+An invertible affine map preserves collinearity, closed-segment
+incidence and betweenness. Once the labelled axes are
+normalized, the remaining affine changes without axis
+exchange are \((x,y)\mapsto(\lambda x,\mu y)\).
+Each factor can initially have either sign. Reversing a
+factor reverses the corresponding axis order and side signs.
+After the block orientations above are fixed, both factors
+are positive. Reversing the direction in which one reads a
+separate support interchanges its block order and preserves
+the unordered partition. That convention cannot change the
+signs of two points measured against a common axis.
+
+In the eight-support core, a labelled axis exchange
+\[
+ (Y\,Z)(P\,Q)(R\,S),\qquad (x,y)\longmapsto(y,x)
+\]
+preserves the core partitions, fixes \(X,W\), and interchanges
+\((p,r)\) with \((q,s)\) and \(x(RW)\) with \(y(SW)\).
+The eight-support graph has a private four-cycle
+\(P,Q,S,R\), with one central or shared support attached
+to each side. At \(P,Q\) each incident cycle contact is
+grouped with the support attached to the other side.
+At \(R,S\) each is grouped with the support attached to
+its own side. An automorphism must preserve the adjacent
+pair \(\{P,Q\}\); the only dihedral choices are the identity
+and the exchange displayed above. In the full base, the
+degree-three markers form a cycle. Their consecutive pairs
+have attachment labels \(X,W,Y,Z\) in cyclic order.
+Exchanging \(Y,Z\) while fixing \(X,W\) would turn the
+\(W,Y\) adjacency into a \(W,Z\) adjacency. Hence it does
+not extend. With the four attachment labels fixed, the
+two members of each pair are distinguished by their
+neighbouring pair in the marker cycle. Thus only the
+identity acts on the full marked support graph. The two
+fresh points on one support may be interchanged in the
+literal hypergraph, with all marked contacts unchanged.
+
+A projectivity fixing both axes setwise and keeping \(O\)
+finite has the form
+\[
+ (x,y)\longmapsto
+ \left(\frac{\lambda x}{1+\alpha x+\beta y},
+       \frac{\mu y}{1+\alpha x+\beta y}\right).
+\]
+It maps the segments and their incidences faithfully when
+the denominator has the same nonzero sign at all marked
+points. Indeed each closed hull segment then stays in a
+single affine chart through the transformation. If all
+old segments are to lie in this chart, the sign requirement
+propagates from their endpoints to the marks and along
+the connected incidence graph. On either axis the derivative
+of its new coordinate is the corresponding scale factor
+divided by a square. On labelled marked points the sign
+of a product such as \(x(PX)x(RW)\) is preserved because
+both denominators have the same sign. Ratios of distances
+between projected marks can change, and the unmarked
+origin is a separate chart constraint.
+
+\begin{proposition}\label{prop:guards}
+In the base \(G_0\), the full directed orders
+\(EY<RY<PY<FY\) and \(GZ<SZ<QZ<HZ\) are additional
+conditions. Each of \(r>0\), \(s>0\), and the four inequalities
+\[
+ x(PX)>0,\quad x(PX)<x(QX),\quad
+ y(QX)>0,\quad y(QX)<y(PX)
+\]
+can fail while the other five hold and both complete
+directed orders hold. Under the additional hypotheses
+\[
+ p>r>0,\qquad q>s>0,\qquad
+ x(PX)>0,\qquad x(QX)>q,\qquad y(QX)>0,
+\]
+the base forces \(x(PQ)<x(RS)<0,\ x(RW)<0,\ y(SW)<0\).
+\end{proposition}
+
+\begin{proof}
+The exact guard certificates give the following cases.
+The replay reconstructs the literal base instance for each
+new case and checks its remaining inequalities.
+\[
+\begin{array}{ll}
+\toprule
+\text{Condition that fails}&\text{Exact coordinate data}\\
+\midrule
+r>0&r=-1/40\\
+s>0&s=-1/40\\
+x(PX)>0&x(PX)=-19/60\quad\text{(the earlier independent witness)}\\
+x(PX)<x(QX)&x(PX)=4/5,\ x(QX)=3/5\\
+y(QX)>0&y(QX)=-3/20\\
+y(QX)<y(PX)&y(QX)=9/20,\ y(PX)=3/10\\
+\bottomrule
+\end{array}
+\]
+Another base witness reverses all four within-block
+comparisons at once. Its directed orders are
+\(RY<EY<FY<PY\) and \(SZ<GZ<HZ<QZ\).
+
+For the implication, write \(P(x)=p+h x\), \(R(x)=r+kx\),
+\(Q(x)=m(x-q)\) and \(S(x)=n(x-s)\). Since \(x(QX)>q\),
+the \(Q\) split puts \(x(QS)\) to the right of \(q\).
+As \(y(QX)>0\), \(m>0\) and \(S(x(QS))=Q(x(QS))>0\).
+This shows \(n>0\) because \(x(QS)>q>s\).
+The two bridges put \(0,x(PQ)\) on the same side of \(x(PR)\)
+and \(q,x(PQ)\) on the same side of \(x(QS)\).
+Consequently \(P>R\) and \(S>Q\) at \(x(PQ)\), by checking
+the respective signs at \(0\) and \(q\).
+At zero \(R>S\). Thus \(x(RS)\) is strictly between
+zero and \(x(PQ)\). The \(P\) split and \(x(PX)>0\) give
+\(u=x(PR)>0\) and \(x(PQ)<u\). If \(x(RS)>0\), the
+\(R\) split implies \(u<x(RS)<x(PQ)\), a contradiction.
+Hence \(x(PQ)<x(RS)<0\), and the \(R,S\) splits give
+\(x(RW)<0\) and \(x(SW)<s\), so \(y(SW)<0\).
+\end{proof}
+
+The earlier independent witness has \(x(QX)=1891/4900<49/100=q\).
+A new witness with \(x(QX)>q\) has negative \(QX\) height and
+\(n=-1/2\). The sign calculation in the proof can also be run
+using \(n>0,\ s\geq0,\ R(0)>S(0)\) directly. Another exact
+base witness has \(n=1/2\) and \(R(0)-S(0)=-1/10\).
+These tests retain the complete shared orders. They identify
+the sign assumptions as restrictions of a geometric region.
+
+\section{Every direct addition leaves an escape}
+
+\begin{theorem}\label{thm:all}
+Keep the marks and splits of \(G_0\), allow a compatible
+augmentation with support degree at most four, and suppose
+that all new supports can be peeled at degree at most two
+while keeping the sixteen old supports. Then the augmented
+marked instance has a rational realization with the full
+orders \(EY<RY<PY<FY\) and \(GZ<SZ<QZ<HZ\), all six positive
+region inequalities of Proposition~\ref{prop:guards}, and
+\[
+ x(RW)=-1/100,\qquad y(SW)=-1/20.
+\]
+In particular the corresponding rank-four, degree-two
+hypergraph is segment representable. The theorem includes
+every admissible set of direct contacts between the eight
+old marker supports.
+\end{theorem}
+
+\begin{proof}
+Any new direct contact has both endpoints among \(A,\ldots,H\),
+as all other old supports are saturated. Each marker has
+at most one new direct neighbour. Such edges are therefore
+a matching in the complement of the old eight-cycle.
+At a marker the new mark must join the old singleton
+block, because the other block has two contacts.
+
+A maximal matching leaves either zero unused labels or
+two unused labels adjacent on the old cycle. Three unused
+labels would contain a nonadjacent pair. The number of
+four-edge matchings is
+\[
+105-8\cdot15+20\cdot3-16+2=31.
+\]
+The coefficients \(1,8,20,16,2\) count the matchings of
+each size on the old cycle. Inclusion-exclusion forbids
+all its edges. For a three-edge maximal matching, choose
+one of eight old adjacent pairs as the unused pair.
+The remaining old edges form a path on six labels, with
+matching counts \(1,5,6,1\). Thus there are
+\(8(15-5\cdot3+6-1)=40\) such matchings.
+The same inclusion-exclusion with matchings of any size
+on the remaining complete graph gives 326 in total.
+
+The certificate file supplies integer marker-line
+coefficients for all 71 maximal matchings. The eight
+core lines used in the certificates are the same displayed
+lines in every case, as a choice of witnesses in the
+free realization problem. To verify each one, intersect all
+pairs over the rationals, check every prescribed block and
+the full orders and guards, and lift each support to two
+literal segments. Test all point--segment incidences by
+the line determinant and inclusive bounds. Each certificate
+passes and retains the displayed negative right-side
+coordinates. Table~\ref{tab:witness} gives the case
+\(AC,BD,EG,FH\). Removing any of the additional marked
+contacts leaves a valid representation for the corresponding
+submatching. Every matching extends to a maximal one.
+
+It remains to restore the new supports peeled from the
+augmentation. Reinsert them in reverse order. At a retained
+neighbour, the returning mark can be chosen in an open
+interval preserving its prescribed block. If its block
+was empty on restriction, use an exterior interval.
+There are at most two such surviving neighbours. With
+two, choose a rational point on the first line away from
+all old intersections, then choose a rational point on the
+other line avoiding the finite set causing coincidences,
+concurrence or parallelism. With one or zero, a generic
+rational direction is available. The new support's at-most-two
+present marks satisfy its restricted split in either case.
+The restoration leaves the positions of all old marks
+fixed and lifts to the segment model by the same encoding.
+\end{proof}
+
+\section{Planarity and the boundary of the result}
+
+The support graph of \(G_0\) contains a subdivision of \(K_{3,3}\).
+Its branch classes are \(\{A,Y,R\}\) and \(\{D,H,P\}\).
+The internally disjoint paths are
+\[
+ ABCD,\ AH,\ AXP,\qquad YED,\ YFGH,\ YP,\qquad
+ RWD,\ RSZH,\ RP.
+\]
+All edges are old marked contacts of \(G_0\). The split graph
+gives the support graph by contracting the two adjacent
+block vertices of each split. Thus any augmentation in the
+theorem lies outside the split-planar class.
+
+The two-bridge constraint continues to exclude the positive
+placement at the right center under its left and shared
+hypotheses. Theorem~\ref{thm:all} shows that direct marker
+contacts and relatively two-degenerate additions cannot
+make that exclusion an incidence obstruction in this seam.
+A remaining approach would have to keep a new part that
+survives degree-two peeling or change the old marks or
+splits. This describes the scope of the obstruction test
+for this base. The rank-four recognition question of
+Dobler et al.\ remains open~\cite[Section 7]{dobler}.
+
+\section{Exact replay}
+
+Run \texttt{python3 -B replay.py} from this directory.
+\texttt{marker-certificates.json} contains one exact
+marker layout per maximal matching.
+\texttt{guard-certificates.json} contains the new base
+countermodels. The replay outputs the full incidence list,
+points and segment endpoints for the four-chord test.
+\texttt{MarkerCoverage.lean} checks the matching counts,
+and \texttt{JointBridges.lean} in the parent directory checks
+the weakened side-change lemma. The geometric lifting,
+extension to all submatchings and the degree-two restoration
+are the written arguments.
+
+\paragraph{AI use.}
+OpenAI Codex assisted with derivation, certificate search,
+exact verification, Lean proofs and drafting. The earlier
+two-bridge result is documented in~\cite{bridges}.
+
+\clearpage
+\appendix
+\section{The four-chord witness}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrr@{\qquad}crrr}
+\toprule
+Line & \(a\)&\(b\)&\(c\)& Line & \(a\)&\(b\)&\(c\)\\
+\midrule
+\(X\)&1&1&-1 & \(A\)&-27000&-10000&9677\\
+\(Y\)&1&0&0 & \(B\)&7000&-10000&1109\\
+\(Z\)&0&1&0 & \(C\)&159500&-11000&-8611\\
+\(W\)&240&220&-13 & \(D\)&-660&-1100&-43\\
+\(P\)&10&-5&1 & \(E\)&-11900&-1000&31\\
+\(Q\)&4&-4&-1 & \(F\)&-6700&-1000&961\\
+\(R\)&30&-10&1 & \(G\)&-125&-1250&2\\
+\(S\)&5&-10&-1 & \(H\)&-31000&-5000&25203\\
+\bottomrule
+\end{tabular}
+\caption{The lines \(ax+by+c=0\) for \(AC,BD,EG,FH\)
+added to \(G_0\). The \(Y\) coordinates in order are
+\(31/1000,1/10,1/5,961/1000\); the \(Z\) coordinates are
+\(2/125,1/5,1/4,813/1000\). The old marks \(RW,SW\) equal
+\((-1/100,7/100)\) and \((1/10,-1/20)\), respectively.}
+\label{tab:witness}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \&
+Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{lineorders}
+C. C. Hsu.
+\emph{A Line-Order Reduction for Rank-Four Segment Representability}.
+Research manuscript, 2026.
+
+\bibitem{bridges}
+C. C. Hsu.
+\emph{Joint Bridge Constraints for Rank-Four Segment Realizations}.
+Local research draft at Git revision \texttt{afdf94d}, 2026.
+\end{thebibliography}
+\end{document}

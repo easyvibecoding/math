@@ -1,0 +1,9 @@
+supports four_distinct_ends shared_ends\n4 1 0
+5 3 4
+6 23 22
+7 177 146
+8 1553 1068
+9 14963 8848
+augmented 11 path pairs 157931 residuals 85
+augmented 12 path pairs 1814453 residuals 132
+augmented 13 path pairs 22566237 residuals 148

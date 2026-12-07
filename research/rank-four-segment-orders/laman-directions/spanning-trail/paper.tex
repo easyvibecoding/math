@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Spanning Block Trail with Two Cubic Supports},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A Spanning Block Trail\\with Two Cubic Supports}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider rank-four contact orders on a carrier with exactly
+two cubic supports and all other supports quartic. If the block occurrence graph consists
+of one path and a closed trail visiting every support, then
+every such profile on at least seven supports has a rational
+realization. Mixed inverse Henneberg moves merge the two
+components. If those moves are repeatedly blocked, cut counts
+force the underlying carrier to be the square of a cycle
+with one distance-two edge removed. Explicit five- and six-
+support counterexamples show the size threshold is sharp.
+\end{abstract}
+
+\section{A near-quartic case of segment recognition}
+
+In the non-strict segment problem of Dobler et
+al.~\cite[Section 7]{dobler}, distinct planar points and
+straight segments must have exactly the specified
+incidences. Overlap and ordinary crossing are allowed.
+For rank at most four and point degree at most two,
+the contact reduction~\cite[Theorem 1]{orders} uses a
+simple graph of maximum degree four. Vertices represent
+supporting lines and edges mark their intersections.
+At a split support its two nonempty blocks have size at
+most two and must appear in disjoint intervals in
+either order. We consider split supports throughout.
+A generic rational line layout gives a literal segment
+layout using two shared private points in each split gap.
+
+Replace each support by two occurrences, one for each
+block. Connect occurrences using the specified contact
+edges. In the degree class below all occurrences have
+degree two except for the singletons at the two cubic
+supports, which have degree one. The occurrence graph
+therefore consists of one path and closed cycles.
+A closed occurrence cycle projects to an edge-simple
+closed trail in the carrier. Its support labels can
+repeat. It is called spanning here if it uses every
+support at least once.
+
+\begin{theorem}\label{thm:spanning}
+Let \(G\) have exactly two degree-three supports and
+all other supports of degree four. Assume \(n=|V(G)|\ge7\). If the occurrence graph of the prescribed splits
+consists of one path and one cycle and that cycle is
+spanning, then the profile has a generic rational
+realization.
+\end{theorem}
+
+Every path label in this case occurs exactly once
+on the path, because it already occurs on the cycle
+and no support has more than two occurrences.
+
+\section{The two possible reductions at a path endpoint}
+
+Let \(u\) be the first support on the occurrence path.
+Its singleton contact joins it to the next support \(c\).
+Its other occurrence is on the cycle, with contacts to
+\(a,b\). These three neighbors are distinct by simplicity.
+For any pair of nonadjacent neighbors of \(u\), remove
+\(u\) and add their contact in the same respective blocks
+as their old contacts with \(u\). The degree-three
+extension theorem~\cite[Lemma 4]{circuits} proves
+that every generic rational layout of the result lifts,
+with all retained lines fixed. This result permits the
+new contact to join neighbors from different blocks at
+\(u\).
+
+If \(ac\) or \(bc\) is absent, use that pair. Deleting
+\(u\)'s paired occurrence opens the cycle into one
+path, and deleting its singleton just shortens the
+original path at the end. The new contact connects an
+end of each remaining component. The result is one
+occurrence path. If the old path has one edge, its
+other endpoint supplies the vacated singleton slot and
+the same conclusion holds. The one-path layout
+theorem~\cite[Theorem 8]{cycles} and the extension
+lemma then realize the original instance.
+
+If both mixed shortcuts already exist, use the
+pair \(a,b\) whenever \(ab\) is absent. This shortens
+the spanning cycle and discards the first contact
+of the path. The new contact is assigned to cycle
+blocks, so every remaining support is still on
+the closed trail. In the proof below, every time
+this step is needed the next path endpoint is
+still distinct from the far endpoint. In particular
+the path does not disappear.
+
+\section{Small cuts and the terminal triangle}
+
+Every proper nonempty shore is crossed by the spanning
+closed trail at least twice. In particular there are
+no bridges. If a cut of size two or three has at least
+two supports on both sides, it breaks the occurrence
+cycle into paths. Neither restriction has a closed
+occurrence cycle, since the original path also only
+breaks into paths. Each side is realizable by the
+one-path or union-of-paths theorem.
+A three-contact cut cannot have all three contacts
+at one support \(w\) on either side. The remaining
+supports on that side would then have at most one
+contact leaving their set, since \(w\) has degree
+at most four. This contradicts the spanning closed
+trail. Hence the two- and three-contact gluing
+theorem~\cite[Theorem 1]{smallcuts} gives a
+rational layout across any such cut.
+
+We may now assume that every cut with at least
+two supports on both sides has size at least four.
+The following terminal step will be used when an
+original prefix absorbs both cubic supports.
+Suppose an original shore \(S\) has both cubic supports,
+\(2|S|-3\) induced edges, and at least two supports
+outside. Its cut has size four. On the outside shore
+\(T\) all supports are quartic, so it has \(2|T|-2\)
+internal edges and \(|T|\ge4\) by simplicity.
+No support outside \(S\) can have three contacts into
+\(S\): adjoining it would give a nontrivial cut of size
+at most two by the degree sum.
+
+Suppose a sequence of same-block shortcuts inside
+\(S\) has left a triangle \(b,x,v\). The surviving
+contacts to the outside are two at \(b\) and one each
+at \(x,v\), and the shortened path begins at \(x\) and
+ends at \(v\). Denote the exterior neighbor of \(x\)
+by \(Z\). The triangle and exterior slots leave only
+two possibilities for the next path contact, \(xv\) or
+\(xZ\), since the redirected edge \(xb\) is on the
+cycle. If the path next uses \(Z\), its mixed shortcuts
+are \(bZ,vZ\). Both cannot be edges since \(Z\) already
+has the original contact \(xZ\). If the path is \(x,v\),
+use the mixed shortcut \(vZ\) when it is absent. If
+that edge is present, \(bZ\) is absent by the same
+cut argument. Smooth the cycle pair \(b,Z\) at \(x\).
+The path then disappears and only the closed occurrence
+cycle remains, with the pair at \(v\) preserved. In
+every case the union-of-paths or one-cycle theorem
+applies after the last shortcut. Lift all steps.
+
+\section{All remaining blocked shortcuts force one carrier}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spanning}]
+After the small-cut case above, let \(t_0=u\), \(t_1=c\),
+and initially call the
+two other neighbors \(a,b\). Write \(v\) for the far
+cubic endpoint. If the mixed step is available the
+theorem follows. Otherwise \(\{t_0,t_1,a,b\}\)
+already spans five edges, from the three neighbors
+of \(t_0\) and the edges \(t_1a,t_1b\).
+The cut bound in the \emph{original} carrier
+forces exactly these five edges: the degree sum
+is at most \(15\), so another edge gives a cut
+of size at most three. In particular \(ab\) is
+absent and the same-block shortcut at \(t_0\)
+is available. If \(v=t_1\), this shortcut deletes
+the only path contact and the result is one
+closed occurrence cycle. If \(v\) is instead one
+of \(a,b\), the four-support set has both cubic
+supports and cut size four. Smoothing \(t_0\)
+leaves the terminal triangle of the preceding
+section, with \(x=t_1\) and the other neighbor
+as \(b\). This finishes both cases with \(v\)
+inside the initial set.
+
+Otherwise, after the first shortcut, the endpoint \(t_1\) has neighbors
+\(a,b,z\), where \(z\) is its sole original neighbor
+outside the four-support set. If a mixed step is
+available now, use it and lift the two reductions.
+Otherwise the next support on the path cannot be \(z\).
+That choice would require \(za,zb\) also to be edges,
+both in the original carrier. The set of five supports
+would have at least eight edges and degree sum at most
+\(19\), violating the cut bound. This comparison is
+legal for \(n\ge7\). Thus the next path support is one
+of \(a,b\); name it \(t_2\) and keep \(b\) for the
+other. The mixed blockage requires the original
+edge \(t_2z\).
+
+At this point the original set
+\(S_3=\{b,t_0,t_1,t_2\}\) has the structure in the
+invariant below. Set \(k=3\). In general suppose
+\[
+ S_k=\{b,t_0,\dots,t_{k-1}\},\qquad
+ E(G[S_k])=E(P_k^2)\ \cup\ \{bt_0,bt_1\},
+\]
+where \(P_k^2\) is the square of the path in the
+listed \(t\)-order. Only \(t_0\) is cubic inside
+\(S_k\). The original path starts
+\(t_0,\dots,t_{k-2}\). In the shortened carrier
+the first \(k-2\) supports \(t_0,\dots,t_{k-3}\)
+are gone. The only modifications among the
+survivors are the redirected cycle contacts
+from \(b\) to \(t_{k-2},t_{k-1}\), including an
+unchanged contact when \(k=3\). The shortened
+path starts at \(t_{k-2}\). It has neighbors
+\(b,t_{k-1},z\), where \(z\) is its sole original
+neighbor outside \(S_k\). The initial case above
+sets the next path support to \(t_2\) when \(k=3\).
+For \(k\ge4\), the neighbor \(b\) cannot continue
+the path since the contact to it is an added
+cycle contact.
+
+If \(|S_k|<n-2\) and the mixed step is available,
+finish with the one-path construction. Otherwise,
+if the next path support is \(z\), the blockage
+requires both \(zt_{k-1}\) and \(zb\).
+Those edges would be original edges. Then \(z\)
+has at least three neighbors in \(S_k\).
+The enlarged set, with at least two outside
+supports, would have at least
+\(2|S_k|-3+3=2(|S_k|+1)-2\) edges and already
+has the cubic support \(t_0\). Its cut would
+have at most three edges.
+
+The next path support is therefore \(t_{k-1}\),
+and the blockage requires the original edge
+\(t_{k-1}z\). The missing mixed edges refer to
+the shortened carrier; the count of induced
+edges still concerns the original carrier.
+The enlarged set has at least \(2|S_k|-1\)
+original edges. The cut bound forces equality,
+since another edge would shrink the cut
+below four. In particular \(bz\) is absent.
+The contacts from \(t_{k-2}\) to \(b,z\) are
+its two cycle contacts. Smooth them with the
+new contact \(bz\) and put \(t_k=z\).
+If \(z=v\), the original enlarged shore has
+both cubic supports and cut size four. The
+remaining vertices in it are \(b,t_{k-1},v\),
+forming the terminal triangle with \(x=t_{k-1}\):
+the redirected contacts are \(b x,b v\), and
+\(xv\) is original. The exterior slots are
+two, one, one, respectively. That case is
+settled above.
+Otherwise the induced squared path gains its two end
+edges, the original path prefix is extended
+through \(t_{k-1}\), and the redirected contacts
+now go to \(t_{k-1},t_k\). This proves the
+invariant for the next step.
+
+If no mixed step was available before
+\(|S_k|=n-2\), call the two original outside
+supports \(Z,v\), with \(v\) cubic. The original
+cut of \(S_k\) has size five. Since \(Z,v\) have
+degree sum seven, \(Zv\) is an edge. The five
+exterior slots of \(S_k\) are two at \(b\),
+two at \(t_{k-1}\), and one at \(t_{k-2}\).
+Simplicity forces \(b,t_{k-1}\) to touch both
+outside supports, and the last slot to touch
+\(Z\). Thus the entire \emph{original} carrier is
+\[
+  C_n^2-\{t_0v\},\qquad
+  (t_0,t_1,\ldots,t_{k-1},Z,v,b)
+  \text{ its near-cycle order}.
+\]
+The missing contact is a distance-two edge.
+Restore it temporarily by putting it in the
+singleton block of each cubic endpoint.
+The resulting full cycle-square profile either
+has a rational realization or is one of the
+nonrealizable words of the cycle-square
+classification~\cite[Theorem 33]{cycles}.
+In either case deleting the restored contact
+gives a rational layout, using the single-edge
+deletion theorem~\cite[Corollary 34]{cycles}
+in the negative-completion case. No claim about
+a cut in a shortened graph was needed.
+\end{proof}
+
+\section{Small boundary examples and reproduction}
+
+For five supports the carrier \(K_5\) minus one edge has
+a negative profile with occurrence path \(1,3,2\)
+and closed trail \(1,4,2,5,4,3,5\), in the labeling of
+the five-line obstruction~\cite{small}. For six supports
+the edge-deleted octahedron has a negative profile
+with path \(0,3,1,2\) and trail
+\(0,4,1,5,3,4,2,5\). Both have the stated degrees
+and are in the spanning-cycle
+class. The exact geometric obstructions and
+catalogues are given in~\cite{small}.
+
+There is no simple carrier in this degree class with fewer
+than five supports. On five supports the missing edge is
+unique. On six supports the complement has degrees
+\(2,2,1,1,1,1\), so it is a four-vertex path and a separate
+edge, or two three-vertex paths. The first is the edge-deleted
+octahedron. The cited exact catalogues, restricted to the
+occurrence condition, give respectively 18 negative
+labelled profiles on five supports, two on the
+edge-deleted octahedron, and none on the other six-support
+carrier. The recorded replay checks the restriction for
+all 1,701 labelled full profiles of these three carriers.
+
+The replay checks 28 rational layouts through 31 supports,
+with 48,440 point--segment tests. It includes two- and
+three-contact gluing, four-contact terminal triangles,
+mixed shortcuts, and blocked prefixes of up to 26 steps.
+The terminal branch reuses the exact cycle-square
+construction. The cycle-square families have the requisite
+cut bound at every size: on a cycle with a partition into
+two sets of size at least two, three or more runs of one
+part already contribute six near edges. One run
+contributes two near and four far edges. With two runs
+there are four near and at least two far edges: zero
+far edges would mean periodicity by two, which either
+makes the parts trivial or makes all near edges
+cross. Deleting a single edge thus leaves at least five.
+
+Arbitrary cubic shortcuts do not give a necessary test.
+On the same six-support carrier, change only the last
+split of the cited negative example from \(02|13\) to
+\(03|12\). The six lines \(y=m_i x+c_i\) with
+\[
+ (m_i,c_i)=(0,0),(1,-31),(3,-10),(2,4),(4,-22),(5,0)
+\]
+give a rational layout. The path and the spanning trail
+are still of the required form. At either cubic support
+only the pair \(45\) is absent. Both shortcuts give the
+five-support negative profile above up to relabeling.
+Across all 729 split profiles of the edge-deleted
+octahedron, 12 of the 727 feasible profiles have this
+failure. Four of these twelve meet the spanning-trail
+hypothesis. An infeasible profile cannot have a
+feasible shortcut by the extension lemma.
+The displayed positive example adds 276 literal incidence
+checks.
+From the repository root run
+\begin{verbatim}
+base=research/rank-four-segment-orders/laman-directions
+dir=$base/spanning-trail
+python3 -B "$dir/replay.py" > /tmp/rank-four-spanning-trail.json
+cmp /tmp/rank-four-spanning-trail.json "$dir/results.json"
+lake env lean -DwarningAsError=true "$dir/SpanningTrail.lean"
+\end{verbatim}
+Lean checks the cut inequalities and final slot sums.
+The occurrence changes, geometric lifts, and induction
+on the original cuts are written proofs. This theorem
+covers one spanning closed trail and one occurrence path in
+the stated degree class. Other near-quartic profiles and the unrestricted
+recognition problem remain open.
+
+\paragraph{AI use.}
+GPT-6.2 Astra derived the mixed-shortcut case and
+the squared-path induction. GPT-6.2 Sol independently
+checked the induction, wrote the proof, and verified
+the replay and exact counts.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+Representing hypergraphs by point-line incidences.
+\emph{Discrete Math. Theor. Comput. Sci.}, 28(3), 2026.
+\href{https://arxiv.org/html/2411.13985v4#S7}{Section 7}.
+\bibitem{orders}
+C. C. Hsu. A line-order reduction for rank-four segment representability.
+Companion manuscript, 2026. \texttt{../../paper.pdf}.
+\bibitem{circuits}
+C. C. Hsu. Segment realizations of subquartic rigidity circuits.
+Companion manuscript, 2026. \texttt{../circuit-construction/paper.pdf}.
+\bibitem{cycles}
+C. C. Hsu. One block cycle in rank-four segment orders.
+Companion manuscript, 2026.
+\texttt{../../single-block-cycle/paper.pdf}.
+\bibitem{smallcuts}
+C. C. Hsu. Three-contact cuts in rank-four segment representation.
+Companion manuscript, 2026. \texttt{../../three-contact-cuts/paper.pdf}.
+\bibitem{small}
+C. C. Hsu. A sharp five-line obstruction to block-separated segment representations.
+Companion manuscript, 2026.
+\texttt{../../../value-ranked-extensions-2026-12-03/segments/paper.pdf}.
+\end{thebibliography}
+\end{document}

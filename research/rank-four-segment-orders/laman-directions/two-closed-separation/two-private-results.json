@@ -1,0 +1,415 @@
+{
+  "compatible_repeated": {
+    "blue_runs": 3,
+    "high_cut_checked": true,
+    "literal_pairs": 1800,
+    "mode": "compatible_repeated",
+    "points": 60,
+    "routes": [
+      "short_ring_step",
+      "short_ring_step",
+      "weighted_bands"
+    ],
+    "segments": 30,
+    "smoothed": [
+      "x",
+      "B",
+      "v"
+    ],
+    "supports": 15,
+    "words": [
+      [
+        "u",
+        "A",
+        "v",
+        "C",
+        "z",
+        "E",
+        "u",
+        "B",
+        "v",
+        "D",
+        "z",
+        "F"
+      ],
+      [
+        "e",
+        "x",
+        "B",
+        "D",
+        "x",
+        "f",
+        "y",
+        "C",
+        "E",
+        "y",
+        "g",
+        "w",
+        "A",
+        "F",
+        "w",
+        "e",
+        "f",
+        "g"
+      ]
+    ]
+  },
+  "complete_3x3": {
+    "coarse_cells": 9,
+    "color_modes": [
+      {
+        "route": "grid_red"
+      },
+      {
+        "route": "grid_blue"
+      }
+    ],
+    "compression_halvings": 8,
+    "generic_halvings": 8,
+    "high_cut_checked": true,
+    "literal_pairs": 1352,
+    "mode": "complete_grid",
+    "points": 52,
+    "segments": 26,
+    "supports": 13,
+    "tie_constraints_checked": 0,
+    "words": [
+      [
+        "u",
+        "x00",
+        "x01",
+        "x02",
+        "v",
+        "x10",
+        "x11",
+        "x12",
+        "u",
+        "x20",
+        "x21",
+        "x22",
+        "v"
+      ],
+      [
+        "w",
+        "x00",
+        "x10",
+        "x20",
+        "z",
+        "x01",
+        "x11",
+        "x21",
+        "w",
+        "x02",
+        "x12",
+        "x22",
+        "z"
+      ]
+    ]
+  },
+  "complete_3x4": {
+    "coarse_cells": 12,
+    "color_modes": [
+      {
+        "route": "grid_red"
+      },
+      {
+        "route": "grid_blue"
+      }
+    ],
+    "compression_halvings": 8,
+    "generic_halvings": 7,
+    "high_cut_checked": true,
+    "literal_pairs": 2048,
+    "mode": "complete_grid",
+    "points": 64,
+    "segments": 32,
+    "supports": 16,
+    "tie_constraints_checked": 0,
+    "words": [
+      [
+        "u",
+        "x00",
+        "x01",
+        "x02",
+        "x03",
+        "v",
+        "x10",
+        "x11",
+        "x12",
+        "x13",
+        "u",
+        "x20",
+        "x21",
+        "x22",
+        "x23",
+        "v"
+      ],
+      [
+        "w",
+        "x00",
+        "x10",
+        "x20",
+        "z",
+        "x21",
+        "x11",
+        "x01",
+        "w",
+        "x02",
+        "x12",
+        "x22",
+        "z",
+        "x23",
+        "x13",
+        "x03"
+      ]
+    ]
+  },
+  "complete_4x4": {
+    "coarse_cells": 16,
+    "color_modes": [
+      {
+        "route": "grid_red"
+      },
+      {
+        "route": "grid_blue"
+      }
+    ],
+    "compression_halvings": 8,
+    "generic_halvings": 7,
+    "high_cut_checked": true,
+    "literal_pairs": 3200,
+    "mode": "complete_grid",
+    "points": 80,
+    "segments": 40,
+    "supports": 20,
+    "tie_constraints_checked": 0,
+    "words": [
+      [
+        "u",
+        "x00",
+        "x01",
+        "x02",
+        "x03",
+        "v",
+        "x10",
+        "x11",
+        "x12",
+        "x13",
+        "u",
+        "x20",
+        "x21",
+        "x22",
+        "x23",
+        "v",
+        "x30",
+        "x31",
+        "x32",
+        "x33"
+      ],
+      [
+        "w",
+        "x00",
+        "x10",
+        "x20",
+        "x30",
+        "z",
+        "x31",
+        "x21",
+        "x11",
+        "x01",
+        "w",
+        "x02",
+        "x12",
+        "x22",
+        "x32",
+        "z",
+        "x33",
+        "x23",
+        "x13",
+        "x03"
+      ]
+    ]
+  },
+  "empty_cell": {
+    "blue_breaker": "D",
+    "high_cut_checked": true,
+    "literal_pairs": 512,
+    "mode": "empty_cell",
+    "pinned_rank": 13,
+    "points": 32,
+    "red_breaker": "A",
+    "segments": 16,
+    "supports": 8,
+    "words": [
+      [
+        "u",
+        "A",
+        "v",
+        "B",
+        "u",
+        "C",
+        "v",
+        "D"
+      ],
+      [
+        "w",
+        "A",
+        "z",
+        "C",
+        "w",
+        "B",
+        "z",
+        "D"
+      ]
+    ]
+  },
+  "multi_support_cell": {
+    "coarse_cells": 9,
+    "color_modes": [
+      {
+        "route": "grid_red"
+      },
+      {
+        "route": "grid_blue"
+      }
+    ],
+    "compression_halvings": 8,
+    "generic_halvings": 8,
+    "high_cut_checked": true,
+    "literal_pairs": 1568,
+    "mode": "complete_grid",
+    "points": 56,
+    "segments": 28,
+    "supports": 14,
+    "tie_constraints_checked": 1,
+    "words": [
+      [
+        "u",
+        "x00",
+        "x01",
+        "x02",
+        "v",
+        "x10",
+        "x11",
+        "extra",
+        "x12",
+        "u",
+        "x20",
+        "x21",
+        "x22",
+        "v"
+      ],
+      [
+        "w",
+        "x00",
+        "x10",
+        "x20",
+        "z",
+        "extra",
+        "x01",
+        "x11",
+        "x21",
+        "w",
+        "x02",
+        "x12",
+        "x22",
+        "z"
+      ]
+    ]
+  },
+  "one_private_negative": {
+    "decision_nodes": 1,
+    "high_cut_checked": true,
+    "plucker_certificate": {
+      "contradiction": 212,
+      "units": [
+        [
+          223,
+          0
+        ],
+        [
+          226,
+          0
+        ],
+        [
+          211,
+          0
+        ]
+      ]
+    },
+    "profile": [
+      [
+        [
+          1,
+          6
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "status": "nonrealizable",
+    "supports": 7
+  }
+}

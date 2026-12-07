@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-Direction Realizations of Cyclic Pairs of Supports},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Two-Direction Realizations of Cyclic Pairs of Supports}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a cycle of pairs of supporting lines with all four contacts
+marked between consecutive pairs. Each support specifies two
+separated blocks of two contacts. For even cycles of unbounded length,
+we give rational constructions with arbitrarily many layers having
+nonmixed splits. The first construction applies whenever the rail
+labels can be chosen to make all mixed splits match the same labels
+on the two neighbouring layers. A single nonparallel pair removes
+the parity obstruction whenever some layer has two nonmixed splits,
+provided the cycle has at least ten layers and the mixed rows within
+each layer agree. Staggering two overlapping bands also handles
+some cases where every layer has a mixed row. The constructions
+give faithful rank-four, point-degree-two segment representations.
+
+\end{abstract}
+
+\section{Problem and results}
+
+We use the non-strict segment model of Dobler et al.~\cite[Section 7]{dobler}.
+The labelled points and closed segments are respectively distinct.
+A labelled point is on exactly the segments containing it in the
+hypergraph. Ordinary crossings and overlaps are allowed.
+
+Take a cyclic sequence of \(m\) layers \(L_i\), each with two distinct
+support names \(L_i^0,L_i^1\), with indices modulo \(m\).
+All four pairwise contacts between \(L_i\) and \(L_{i+1}\) are marked.
+There are no other marked contacts. At each support specify one of the
+three splits of the four contacts into two unordered blocks of size two.
+The nonmixed split separates the two contacts from \(L_{i-1}\) from
+the two from \(L_{i+1}\). The mixed split of bit \(t\in\{0,1\}\)
+puts the contact with \(L_{i-1}^r\) in the same block as the contact
+with \(L_{i+1}^{r\oplus t}\) for each \(r\).
+The two prescribed blocks must be strictly separated along the support,
+in either order.
+
+The literal hypergraph has a point at every marked contact.
+On each support it has two hyperedges, each containing one exclusive
+block and the same two private overlap points. In a generic supporting
+arrangement with the required separated blocks, choose the two private
+points strictly between the blocks, avoiding other supports, and take the
+two closed marked-point hulls. The result has \(8m\) distinct points and
+\(4m\) distinct segments. Every point belongs to exactly two segments,
+and each hyperedge has four points.
+
+Call the mixed bits of a layer compatible if its mixed rows, if any,
+use one common bit \(t_i\). A layer with two nonmixed splits has no
+constraint on \(t_i\). The earlier two-layer smoothing theorem
+handles some other cases~\cite{cut}; this paper assumes compatible
+mixed bits throughout.
+
+\begin{theorem}\label{thm:main}
+Let \(m\geq 8\) be even, and let every layer have compatible mixed bits.
+Suppose the undefined bits can be chosen so that the XOR of \(t_i\)
+on each parity of \(i\) is zero. Then the literal hypergraph has a
+rational realization.
+If \(m\geq10\), the existence of at least one layer with both rows
+nonmixed suffices even without this XOR condition.
+Suppose instead \(m\geq10\), every layer has a mixed row, and exactly
+one of the two parity sums is nonzero. A rational realization exists
+if a layer with two mixed rows on the zero-sum parity is adjacent
+to a layer with just one mixed row on the nonzero-sum parity.
+All parts construct a rational realization in polynomial time, with
+polynomial bit length for the coordinates.
+\end{theorem}
+
+The proof makes all prescribed separations strict. Its first part
+starts from parallel pairs in alternating near-horizontal and
+near-vertical directions. The other parts use one nonparallel
+pair as explained in Section~\ref{sec:twist}.
+
+\section{Intervals for the alternating layers}\label{sec:intervals}
+
+Use one base band \(I_j=[h_j-w_j,h_j+w_j]\) per layer,
+where \(w_j\) is its half width. For even length, the bands of each
+parity form a cycle of \(k=m/2\) vertices, in step-two order.
+An edge \(j\) of this cycle corresponds to the intervening target
+layer in the other parity. We ask the two bands to overlap strictly
+when both target rows are mixed, to be disjoint with a strict gap
+when both are nonmixed, or to touch in exactly one endpoint when
+the target has one row of each type. Write \(O,D,T\) for these
+three requirements. Strict overlap here means
+\[
+ |h_{j+1}-h_j|<w_j+w_{j+1}.
+\]
+When one band has width zero this means its point is in the
+interior of the other band. Disjointness uses the reversed strict
+inequality; touching uses equality.
+
+For a touch let \(\eta_j=\operatorname{sgn}(h_{j+1}-h_j)\).
+Each touch also carries a given label \(\sigma_j=+1\) if the
+target's lower row is mixed and \(-1\) if its higher row is mixed.
+The names lower and higher refer to its two limiting levels,
+not to the order of contacts along the row.
+Two additional conditions will be used when \emph{all} edges
+are touches. The products \(\eta_j\sigma_j\) must take both
+signs, and at some positive-width band its two touching edges
+must use different endpoints.
+
+\begin{lemma}\label{lem:bands}
+For a cycle of length \(k\geq4\) with arbitrary \(O,D,T\) labels,
+there are positive rational half widths and rational centers
+satisfying these conditions.
+If \(k\geq 5\) and the labels use only \(O,T\), one specified
+half width can instead be zero, with all other widths positive.
+Both constructions have polynomial cost and bit length.
+\end{lemma}
+
+\begin{proof}
+Assign signed center increments \(d_j=h_{j+1}-h_j\), with zero
+total sum, and obtain centers by partial sums starting at zero.
+For positive widths, start with all widths one. With two or more
+disjoint edges, assign \(+2\) to the touches, zero to overlaps,
+and \(+3\) to all but the last two disjoint edges. Use \(+3\)
+on one of the two and the negative of the preceding total on
+the other. With just one disjoint edge, assign \(+2\) to each touch
+and \(+1\) to each overlap and use the negative total on the
+disjoint edge. At least three increments contribute, so its
+magnitude exceeds two.
+
+Suppose there is at least one overlap and no disjoint edge.
+An even number of touches can be balanced by signs with zero
+increments on overlaps. For an odd number of touches, assign
+signs to leave a total of two. With at least two overlaps, split
+the cancelling increment equally among them. With just one overlap,
+orient all but the last touch positively on the path between the ends
+of the overlap. If there are \(r\) touches, set the width at the
+end reached by the last touch to \(2r-2\), and take that touch
+negative. The total over the touches is \(2(r-1)-(1+2r-2)=-1\).
+The overlap can return by \(+1\) with slack.
+
+For the case in which every edge is a touch, start with sign
+sequences that are cyclic rotations of \(k-2\) consecutive plus
+signs and two consecutive minus signs. Every such sequence has
+a pair of consecutive equal signs of each kind. With one
+zero-width band, at \(k\geq5\) at most one rotation has all
+minus-minus adjacencies at that band, and every rotation has
+a plus-plus adjacency away from it. Avoid the at most two
+rotations \(\eta=\sigma\) or \(\eta=-\sigma\). There remain
+eligible rotations in either the positive-width or the zero-width
+case. Put \(c_j=\eta_{j-1}+\eta_j\). Among the positive-width
+positions the list of \(c_j\) has both signs. Assign the same
+width \(\sum_{c_j<0,\ w_j\ne0}|c_j|\) at each positive
+coefficient, and \(\sum_{c_j>0,\ w_j\ne0}c_j\) at each
+negative coefficient, omitting the specified zero-width
+position. Give coefficient-zero positions width one, except for
+the zero-width position if present. With \(d_j=\eta_j(w_j+w_{j+1})\),
+the sum of increments is \(\sum_j c_jw_j=0\).
+A plus-plus or minus-minus adjacency uses different endpoints
+at that band. The allowed rotations ensure both slope signs
+\(\eta_j\sigma_j\) occur.
+
+It remains to handle one zero width with some overlap and no
+disjoint edge. The touch edges form a union of paths. If there
+are at least two nonempty paths, give the edges on one path
+one sign and the edges on another path the opposite sign.
+Assign one uniform sign on each remaining path. The coefficient
+list \(c_j\), with zero contributions from overlap edges, then
+has both signs at nonzero-width positions. For a single path of
+length at least three, use positive increments at its beginning
+and negative increments at its end. If the zero-width position
+is an endpoint, assign the first two path edges as seen from that
+endpoint the same sign as its end edge, so that the next
+position has a nonzero coefficient of that sign. For a path of
+length two with neither endpoint of width zero, give the two
+edges opposite signs. These choices also produce both signs
+at positive-width positions. Use the preceding coefficient
+balance and zero increments on overlaps.
+
+For the exceptional single paths of length one or two, keep
+all nonzero widths equal to one, and for length two give the
+edges opposite signs. The unbalanced increment has magnitude
+at most two. The total overlap capacity \(\sum_{j\in O}(w_j+w_{j+1})\)
+is at least \(2(k-2)-2\ge4\). Distribute the cancelling increment
+among overlaps in proportion to their capacities. Each overlap
+remains strict. When there are no touches, every increment can
+be zero. All assignments use bounded integer sums and rational
+divisions on \(O(k)\) entries.
+\end{proof}
+
+\begin{lemma}\label{lem:stagger}
+In a cycle of at least five bands with only overlap or touch
+requirements, choose any one overlap edge and either sign.
+There is a solution with both half widths on that edge equal
+to one and center increment equal to the chosen sign times \(1/2\).
+\end{lemma}
+\begin{proof}
+If there is a second overlap edge, set all half widths to one.
+Choose the touch signs to leave total increment zero for an
+even number of touches, and total magnitude two with sign
+opposite the specified edge for an odd number. After adding the
+specified increment, distribute the cancellation equally among
+the other overlaps. Its total magnitude is at most \(3/2\).
+If there is only the specified overlap edge, the other edges are
+a touch path of length at least four. Give its first four edges
+signs \(+,+,-,-\). Choose any signs for the rest. In the sum
+of touch increments, a width at an interior path vertex has
+coefficient equal to the sum of the adjacent touch signs.
+There is an interior coefficient \(+2\) and an interior
+coefficient \(-2\). Begin with all widths one, then increase
+one of those interior widths until the increment on the touch
+path cancels the fixed half-unit increment. These changes
+preserve the unit widths at the selected overlap.
+\end{proof}
+
+\section{From intervals to supporting lines}\label{sec:coordinates}
+
+First suppose the layer labels have been chosen so that every
+mixed bit is zero. Place even layers close to horizontal bands
+and odd layers close to vertical bands. For a small \(\epsilon>0\),
+with \(b_i^r=h_i+(2r-1)w_i\), use
+\begin{align}
+ L_i^r &: y=b_i^r+\epsilon(f_i^r+a_i x)
+     &&\text{if }i\text{ is even},\\
+ L_i^r &: x=b_i^r+\epsilon(f_i^r+a_i y)
+     &&\text{if }i\text{ is odd}.\label{eq:strip}
+\end{align}
+The common first-order tilt \(a_i\) and shifts \(f_i^r\)
+are determined below. A horizontal target row \(L_i^r\)
+intersects a vertical neighbour \(L_j^s\) at abscissa
+\begin{equation}\label{eq:intersection}
+ \frac{b_j^s+\epsilon(f_j^s+a_jb_i^r)+\epsilon^2a_jf_i^r}
+      {1-\epsilon^2 a_i a_j}.
+\end{equation}
+For a vertical target the ordinate obeys the same formula.
+For small \(\epsilon\), the two neighbouring pairs are ordered
+internally by band label on the target row, and all intersections
+are transverse between neighbouring layers. Two ordered pairs
+of contacts \(p_0<p_1\), \(q_0<q_1\) separate the aligned
+mixed blocks precisely if
+\(\max(p_0,q_0)<\min(p_1,q_1)\). They separate the nonmixed blocks
+precisely if their intervals are strictly disjoint. Thus strict
+overlap and strict disjointness of the base bands already give
+the desired two rows.
+
+For a touching pair with predecessors \(j\) and successor \(j+2\)
+around target \(i=j+1\), take the two touching endpoint labels
+\(s,t\) from the predecessor and successor. Their first-order
+difference on target row \(r\) is
+\begin{equation}\label{eq:touch}
+   f_{j+2}^t-f_j^s+(a_{j+2}-a_j)b_i^r.
+\end{equation}
+Here the gap, taken from the right endpoint of the interval on
+the left to the left endpoint of the interval on the right, has
+first-order coefficient \(\eta_j\) times this difference.
+Set \(f_{j+2}^t-f_j^s=-(a_{j+2}-a_j)h_i\). With the slope condition
+\begin{equation}\label{eq:slope}
+ \operatorname{sgn}(a_{j+2}-a_j)=\eta_j\sigma_j ,
+\end{equation}
+the two target rows resolve the touch in opposite directions,
+as specified. A negative small gap gives strict overlap because
+the other two endpoints have slack. A positive one separates the
+bands.
+
+The slope inequalities are on subsets of the edges of the two
+step-two cycles. They are acyclic when some edge of that cycle
+has no inequality. With all edges present, the sign condition
+in Lemma~\ref{lem:bands} ensures they do not form a directed cycle.
+Take \(a_j\) to be increasing integers in a topological order.
+Each shift equation connects two endpoints of successive bands.
+The graph with an individual endpoint as a vertex is a forest.
+Indeed any cycle in it would project to a closed walk of distinct
+edges in the step-two cycle, so would use every edge.
+A band at which the two incident touches use different endpoints
+prevents such a cycle. The lemma supplies this band if all edges
+are present. Thus shifts along the forest can be chosen by sums
+of the specified increments.
+
+\section{A single nonparallel pair}\label{sec:twist}
+
+Let \(\rho_i\) be the label swap bit for layer \(i\). At any layer
+with a mixed split the new mixed bit is
+\[
+       t_i+\rho_{i-1}+\rho_{i+1}\pmod 2.
+\]
+For a desired list of mixed bits, the recurrence for \(\rho\)
+has one consistency equation on each step-two cycle, which
+requires that the XOR of the old bits equal that of the desired
+bits. At a layer with two nonmixed rows one can use a dummy bit
+to meet the equation. This proves that the first condition of
+Theorem~\ref{thm:main} permits choosing all mixed bits zero.
+
+For the second assertion, either the previous condition holds or
+exactly one parity of target layers has incompatible XOR and no
+layer with two nonmixed rows. Choose a layer \(k\) of the other
+parity with two nonmixed rows. For the third assertion instead
+choose \(k\) with two mixed rows and a neighbour with just one
+mixed row, as allowed by the theorem.
+In either case use the recurrence to choose all actual mixed bits
+zero except the one at \(k+1\), whose mixed rows now have bit one.
+On the bands of the parity of \(k\), use
+Lemma~\ref{lem:bands} with \(w_k=0\); its edges have only \(O,T\)
+requirements because the other parity has no layer with two
+nonmixed rows. On the other band cycle use positive widths.
+
+For the touch shift equations, impose \(f_k^0=f_k^1\) as well.
+This contracts the two endpoints of the zero-width band in the
+shift forest. The contraction cannot create a cycle, because any
+new cycle before contraction would project, together with the added
+link between the zero-width endpoints, to the whole step-two cycle.
+When all its edges are touches, the lemma supplies a positive-width
+band where the two edges use different endpoints. If some edge
+is not a touch the projected cycle is impossible.
+
+We now choose the center of the rotation on layer \(k\).
+If its two rows are nonmixed, its two neighbouring bands are
+strictly disjoint, and we choose a scalar \(\theta\) in their open gap.
+For the other case, choose the bands on the opposite parity
+by Lemma~\ref{lem:stagger} with the overlap edge corresponding to
+\(k\) staggered. Both bands have unit half width and one is
+shifted by half a unit from the other. For the neighbour with
+one mixed row, put its band on the left if its mixed row is its
+lower endpoint, and on the right if it is its higher endpoint.
+Its mixed endpoint is then outside the entire other band.
+Choose \(\theta\) strictly between the sets of levels of the two
+neighbours' mixed rows, avoiding all their endpoint levels.
+Nonmixed rows only test disjointness and can use either label order.
+
+Replace the two equations at \(k\) by those of
+\eqref{eq:strip} or the horizontal equation preceding it,
+as appropriate, with the added terms
+\begin{equation}\label{eq:twist}
+ (2r-1)\epsilon^2\kappa(z-\theta),\qquad r=0,1,
+\end{equation}
+where \(z=x\) for a horizontal pair and \(z=y\) for a
+vertical pair. Choose \(\kappa\in\{-1,1\}\) so that
+\(\kappa(z-\theta)\) is negative at the relevant mixed levels
+of \(k+1\). The rail order of layer \(k\) on the mixed rows of
+target \(k+1\) then reverses, and it stays aligned on the
+mixed rows of \(k-1\).
+In fact the difference of the two contact coordinates along
+a target row, in label order, has leading nonzero term
+\(2\epsilon^2\kappa(b_i^r-\theta)\) by the same intersection formula,
+with the slope and intercept corrected at order \(\epsilon^2\).
+Every endpoint of the two bands at \(k-1,k+1\) is strictly
+away from \(\theta\). Thus the matched blocks have bit one
+only where required.
+
+The affecting perturbation in \eqref{eq:twist} is of second order
+and preserves every strict first-order touch resolution.
+If a zero-width band lies strictly inside the other base band,
+both of its contacts stay within that band's contact interval,
+and the two new contacts are distinct by \eqref{eq:twist}.
+If the bands touch and the first-order gap is negative, the
+whole thin interval shifts into the other interval at first
+order; if positive it stays outside. The target rows at \(k\)
+keep their nonmixed splits from disjoint base bands or their
+mixed splits from strictly overlapping base bands, according to
+which construction was used.
+All comparisons used here are therefore strict for small enough
+positive \(\epsilon\).
+
+\section{Exact construction and the remaining phase}
+
+The coefficients in the interval and shift constructions have
+polynomial bit length. Once the decisions on signs and shifts
+are made, the line coefficients are fixed bounded-degree
+polynomials in \(\epsilon\). For a prescribed strict comparison,
+clear the denominators of its two intersections using their
+known signs near zero. The resulting nonzero polynomial has
+polynomial coefficient bit length. A sufficiently small dyadic
+\(\epsilon\) with polynomial bit length makes the leading nonzero
+term dominate the higher terms in every comparison. A halving
+search with an exact sign test therefore takes polynomially many
+steps.
+
+After this choice the required determinants and comparison
+numerators are nonzero rationals. Their degrees in the line
+coefficients are at most four. Their minimum nonzero magnitude
+and coefficient-size bounds give a rational box of polynomial bit
+length in which the signs remain fixed. Choose normalized slopes
+and intercepts sequentially inside the box, excluding parallelism
+with earlier lines and passage through any earlier crossing.
+Each check excludes at most a polynomial number of candidates on
+a rational grid in the box. This gives distinct nonparallel
+supports with no triple concurrence while keeping the strict
+separations proved above. Decode by the private overlap points
+and marked hulls described in Section 1. This completes the proof
+of Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:pari}
+If every layer has at least one mixed row and is drawn as a
+pair of distinct parallel supports, then
+\(\sum_i t_i\equiv m\pmod 2\).
+\end{proposition}
+\begin{proof}
+Orient a normal \(n_i\) of each pair so that the level of
+label 1 exceeds the level of label 0. On a row of layer \(i\),
+the order of the neighbouring labels from layer \(j\) in
+direction \(Jn_i\) has sign \(\operatorname{sgn}\det(n_i,n_j)\),
+where \(J\) is the counterclockwise quarter rotation.
+The adjacent supports are transverse because all four contacts
+are marked. A mixed split must match the two lower contacts
+and the two higher contacts in either line direction. Thus
+\((-1)^{t_i}\) is the product of the signs from \(j=i-1,i+1\).
+In the product over \(i\), the two determinants on each
+adjacency have opposite signs. The result is \((-1)^m\).
+\end{proof}
+
+At even \(m\), opposite parity sums of the two step-two classes
+can therefore require leaving the parallel-pair model. The one-pair
+construction uses a strict gap between the mixed-row levels to
+make room for the reversal at one neighbour. The case with a
+nonzero parity sum and no suitable layer remains open in this
+construction, as does the general recognition problem.
+
+\section{Verification}
+
+The exact replay \texttt{replay.py} constructs and checks the rational
+line equations and the literal incidences, including the required
+absence of all other point--segment pairs. The per-cycle checks
+cover the interval, slope and shift conditions through size seven
+in the regimes of Lemma~\ref{lem:bands}. The replay also includes
+a parallel-pair obstruction from Proposition~\ref{prop:pari}.
+Lean 4 checks the intersection numerator, the scalar touch formula,
+and the signs in the separated gap. The all-length combinatorial
+construction and polynomial bit argument are written proofs.
+
+\paragraph{AI use.}
+GPT-6.2 Sol assisted with the construction, proof, implementation and
+writing.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. G. Kobourov, D. Mondal and M. N\"ollenburg,
+\emph{Representing Hypergraphs by Point-Line Incidences}, Section 7,
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4}.
+\bibitem{cut}
+C. C. Hsu, \emph{Four Interface States for Rank-Four Segment
+Representation}, local companion, \texttt{../paper.pdf}, section
+\emph{Paired supports and cyclic layers}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,111 @@
+{
+  "doubled_path_2": {
+    "chart_change": null,
+    "cluster_sizes": [
+      4,
+      4
+    ],
+    "fixed_signed_centers_impossible": false,
+    "literal_pairs": 480,
+    "orientation_flips": 1,
+    "pinned_rank_levels": [
+      12
+    ],
+    "points": 30,
+    "root_degree": 2,
+    "segments": 16,
+    "supports": 8
+  },
+  "doubled_path_5": {
+    "chart_change": null,
+    "cluster_sizes": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "fixed_signed_centers_impossible": false,
+    "literal_pairs": 3120,
+    "orientation_flips": 1,
+    "pinned_rank_levels": [
+      33,
+      19,
+      5
+    ],
+    "points": 78,
+    "root_degree": 2,
+    "segments": 40,
+    "supports": 20
+  },
+  "doubled_path_9": {
+    "chart_change": null,
+    "cluster_sizes": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "fixed_signed_centers_impossible": false,
+    "literal_pairs": 10224,
+    "orientation_flips": 1,
+    "pinned_rank_levels": [
+      61,
+      5,
+      47,
+      5,
+      33,
+      19,
+      5
+    ],
+    "points": 142,
+    "root_degree": 2,
+    "segments": 72,
+    "supports": 36
+  },
+  "fully_regular_doubled_triangle": {
+    "chart_change": {
+      "flipped_port": 3,
+      "parameter": "-7/24"
+    },
+    "cluster_sizes": [
+      4,
+      4,
+      4
+    ],
+    "fixed_signed_centers_impossible": true,
+    "literal_pairs": 1152,
+    "orientation_flips": 1,
+    "pinned_rank_levels": [
+      21
+    ],
+    "points": 48,
+    "root_degree": 4,
+    "segments": 24,
+    "supports": 12
+  },
+  "multiple_circuits_in_one_cluster": {
+    "chart_change": null,
+    "circuits": 8,
+    "cluster_sizes": [
+      6,
+      4
+    ],
+    "fixed_signed_centers_impossible": false,
+    "literal_pairs": 780,
+    "orientation_flips": 1,
+    "pinned_rank_levels": [
+      16,
+      5
+    ],
+    "points": 39,
+    "root_degree": 2,
+    "segments": 20,
+    "supports": 10
+  }
+}

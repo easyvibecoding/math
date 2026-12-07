@@ -1,0 +1,401 @@
+{
+  "7": {
+    "order": 7,
+    "carrier_class": "minimum degree 3, maximum degree 4",
+    "connected_cores": 24,
+    "planar_cores": 11,
+    "split_planar": 10053,
+    "witnessed": 10053,
+    "arrangements": 611,
+    "carriers": {
+      "FBjN_": {
+        "edges": 11,
+        "split_planar": 1458,
+        "witnessed": 1458,
+        "unresolved": []
+      },
+      "FEl~?": {
+        "edges": 12,
+        "split_planar": 648,
+        "witnessed": 648,
+        "unresolved": []
+      },
+      "FFhmo": {
+        "edges": 12,
+        "split_planar": 648,
+        "witnessed": 648,
+        "unresolved": []
+      },
+      "FJe~O": {
+        "edges": 13,
+        "split_planar": 288,
+        "witnessed": 288,
+        "unresolved": []
+      },
+      "FKN^O": {
+        "edges": 12,
+        "split_planar": 648,
+        "witnessed": 648,
+        "unresolved": []
+      },
+      "FL~Cg": {
+        "edges": 12,
+        "split_planar": 648,
+        "witnessed": 648,
+        "unresolved": []
+      },
+      "F`urg": {
+        "edges": 12,
+        "split_planar": 648,
+        "witnessed": 648,
+        "unresolved": []
+      },
+      "Fb]lg": {
+        "edges": 13,
+        "split_planar": 288,
+        "witnessed": 288,
+        "unresolved": []
+      },
+      "Ffwhg": {
+        "edges": 12,
+        "split_planar": 1134,
+        "witnessed": 1134,
+        "unresolved": []
+      },
+      "Frq_w": {
+        "edges": 11,
+        "split_planar": 1458,
+        "witnessed": 1458,
+        "unresolved": []
+      },
+      "F{cZG": {
+        "edges": 11,
+        "split_planar": 2187,
+        "witnessed": 2187,
+        "unresolved": []
+      }
+    }
+  },
+  "8": {
+    "order": 8,
+    "carrier_class": "minimum degree 3, maximum degree 4",
+    "connected_cores": 117,
+    "planar_cores": 49,
+    "split_planar": 125536,
+    "witnessed": 125536,
+    "arrangements": 2894,
+    "carriers": {
+      "GKdbMo": {
+        "edges": 13,
+        "split_planar": 6561,
+        "witnessed": 6561,
+        "unresolved": []
+      },
+      "GL~CjK": {
+        "edges": 16,
+        "split_planar": 256,
+        "witnessed": 256,
+        "unresolved": []
+      },
+      "GMs`KK": {
+        "edges": 12,
+        "split_planar": 6561,
+        "witnessed": 6561,
+        "unresolved": []
+      },
+      "GMs`Kk": {
+        "edges": 13,
+        "split_planar": 4374,
+        "witnessed": 4374,
+        "unresolved": []
+      },
+      "GMs`LK": {
+        "edges": 13,
+        "split_planar": 5103,
+        "witnessed": 5103,
+        "unresolved": []
+      },
+      "GMs`MK": {
+        "edges": 13,
+        "split_planar": 6561,
+        "witnessed": 6561,
+        "unresolved": []
+      },
+      "GOx{ec": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "G`NB]g": {
+        "edges": 14,
+        "split_planar": 1944,
+        "witnessed": 1944,
+        "unresolved": []
+      },
+      "Gfw`G{": {
+        "edges": 14,
+        "split_planar": 3969,
+        "witnessed": 3969,
+        "unresolved": []
+      },
+      "Ggkxec": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GhEJ]o": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GhEKzW": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GhEK~G": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GhEK~_": {
+        "edges": 14,
+        "split_planar": 2268,
+        "witnessed": 2268,
+        "unresolved": []
+      },
+      "GhELQg": {
+        "edges": 12,
+        "split_planar": 6561,
+        "witnessed": 6561,
+        "unresolved": []
+      },
+      "GhELUg": {
+        "edges": 13,
+        "split_planar": 2916,
+        "witnessed": 2916,
+        "unresolved": []
+      },
+      "GhEMLo": {
+        "edges": 13,
+        "split_planar": 2916,
+        "witnessed": 2916,
+        "unresolved": []
+      },
+      "GhEM`W": {
+        "edges": 12,
+        "split_planar": 6561,
+        "witnessed": 6561,
+        "unresolved": []
+      },
+      "GhEM`w": {
+        "edges": 13,
+        "split_planar": 2916,
+        "witnessed": 2916,
+        "unresolved": []
+      },
+      "GhEMbW": {
+        "edges": 13,
+        "split_planar": 2916,
+        "witnessed": 2916,
+        "unresolved": []
+      },
+      "GhEMdW": {
+        "edges": 13,
+        "split_planar": 2916,
+        "witnessed": 2916,
+        "unresolved": []
+      },
+      "GhEMlo": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GhEMnO": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GhFIlo": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GhFI|o": {
+        "edges": 15,
+        "split_planar": 576,
+        "witnessed": 576,
+        "unresolved": []
+      },
+      "GhFJ\\o": {
+        "edges": 15,
+        "split_planar": 576,
+        "witnessed": 576,
+        "unresolved": []
+      },
+      "GhMJMo": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GhNHug": {
+        "edges": 15,
+        "split_planar": 576,
+        "witnessed": 576,
+        "unresolved": []
+      },
+      "GhcW~G": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "Ghe}BS": {
+        "edges": 15,
+        "split_planar": 576,
+        "witnessed": 576,
+        "unresolved": []
+      },
+      "Ghoglc": {
+        "edges": 13,
+        "split_planar": 2916,
+        "witnessed": 2916,
+        "unresolved": []
+      },
+      "Ghowks": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GhowlS": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "Ghowlc": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "Ght@Kk": {
+        "edges": 13,
+        "split_planar": 2916,
+        "witnessed": 2916,
+        "unresolved": []
+      },
+      "GjSKLK": {
+        "edges": 13,
+        "split_planar": 2916,
+        "witnessed": 2916,
+        "unresolved": []
+      },
+      "Gmo`G{": {
+        "edges": 13,
+        "split_planar": 4374,
+        "witnessed": 4374,
+        "unresolved": []
+      },
+      "Gms`LK": {
+        "edges": 14,
+        "split_planar": 3969,
+        "witnessed": 3969,
+        "unresolved": []
+      },
+      "Gowtak": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "Gowtaw": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GpNDYw": {
+        "edges": 15,
+        "split_planar": 576,
+        "witnessed": 576,
+        "unresolved": []
+      },
+      "Gpq_is": {
+        "edges": 13,
+        "split_planar": 5103,
+        "witnessed": 5103,
+        "unresolved": []
+      },
+      "Gpq`is": {
+        "edges": 14,
+        "split_planar": 2268,
+        "witnessed": 2268,
+        "unresolved": []
+      },
+      "Gpq`iw": {
+        "edges": 14,
+        "split_planar": 2268,
+        "witnessed": 2268,
+        "unresolved": []
+      },
+      "GxSI[k": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GxSOk[": {
+        "edges": 13,
+        "split_planar": 5103,
+        "witnessed": 5103,
+        "unresolved": []
+      },
+      "GxVD?{": {
+        "edges": 14,
+        "split_planar": 1296,
+        "witnessed": 1296,
+        "unresolved": []
+      },
+      "GxaGis": {
+        "edges": 13,
+        "split_planar": 2916,
+        "witnessed": 2916,
+        "unresolved": []
+      },
+      "Gxqgis": {
+        "edges": 15,
+        "split_planar": 576,
+        "witnessed": 576,
+        "unresolved": []
+      }
+    }
+  },
+  "9": {
+    "order": 9,
+    "carrier_class": "4-regular",
+    "connected_cores": 16,
+    "planar_cores": 1,
+    "split_planar": 512,
+    "witnessed": 512,
+    "arrangements": 512,
+    "carriers": {
+      "HhEKzZo": {
+        "edges": 18,
+        "split_planar": 512,
+        "witnessed": 512,
+        "unresolved": []
+      }
+    }
+  }
+}

@@ -1,0 +1,1360 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Common Affine Charts for Split Segment Orders},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Common Affine Charts for Split Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize when a fixed projective arrangement of marked
+supports admits one affine chart that separates all its prescribed
+contact blocks. The criterion combines sign relations on the marked
+arcs with strict linear feasibility. It gives a polynomial test and
+an equivalent Boolean formula with clauses on at most four
+components. An exact example has disjoint embedded paths as its
+forbidden arcs, but no common affine chart. The same abstract
+carrier admits an affine realization with different geometry.
+Without fixed positions, determinant signs give polynomial
+parity refutations. Adding the three-term sign relations
+gives an exact Boolean test through eight supports,
+using a finite certificate for the nine-pseudoline exception.
+A realizable eight-support prescription has a component
+of two compatible sign tables sealed under single-basis flips,
+and both tables in that component are nonstretchable. A rotating
+projection gives a further combinatorial test that matches the
+complete five-line and octahedral catalogues. Comparisons at
+unmarked crossings can exclude a proposed projection witness.
+A triangular prism imposes a product inequality on slopes in
+one prescribed direction order and phase. Two glued prisms
+show that a pseudoline wiring can survive while every straight
+drawing in that chamber is impossible.
+\end{abstract}
+
+\section{Fixed projective supports}
+
+The rank-four, point-degree-two segment question of Dobler,
+Kobourov, Mondal and Nöllenburg asks for distinct points and closed
+segments with the prescribed incidences, allowing overlaps and
+ordinary crossings~\cite{dobler}. We use the line-order reduction
+of~\cite{orders}. A simple marked carrier has a line for each
+support, a marked intersection for each of its edges, and on each
+split support two prescribed blocks of size at most two. The convex
+hulls of the two blocks must be disjoint in the chosen affine chart.
+Unsplit supports impose no order constraint. Throughout this note
+the projective lines and their marks are initially fixed. Marked
+points are distinct, and a mark occurs on exactly the supports
+specified by the carrier. An earlier chart-change lemma used the
+within-block intervals in a given affine layout~\cite{adjacent}.
+Theorem~\ref{thm:atlas} tests all choices of affine chart for a
+fixed projective layout, even when no legal chart has been found.
+
+On each support, the marked points have a cyclic order in
+\(\mathbb{RP}^1\). If two two-point blocks alternate, no affine
+chart separates them. Otherwise, when both blocks are nonempty,
+a two-point block determines the unique closed arc joining its
+marks without meeting a mark of the other block. Call it a forbidden
+arc. A singleton block determines no arc. With an empty block
+there is no separation constraint. The affine chart has a line
+at infinity. Its intersection with a split support must avoid the
+forbidden arcs, since cutting the projective line at an interior
+point of a forbidden arc separates the two marks of that block
+by an opposite mark. Conversely a cut missing the arcs and all
+marks makes each block contiguous. These tests also cover a
+two-point block with a single opposite mark.
+
+Choose a nonzero homogeneous lift \(u_v\in\mathbb R^3\) of
+each mark \(v\). A forbidden arc with ends \(v,w\) is the
+projectivization of the convex segment joining \(u_v\) and
+\(\sigma_{vw}u_w\) for exactly one \(\sigma_{vw}\in\{-1,1\}\).
+For example, use \(u_v,u_w\) as a basis in the vector plane
+of their support. A separate mark with both coefficients of
+the same sign is in the \(+1\) arc; one with coefficients of
+opposite signs is in the \(-1\) arc. The forbidden arc is the
+one missing the opposite block.
+
+\begin{theorem}\label{thm:atlas}
+After ruling out alternating local blocks, there is an affine
+chart separating all prescribed blocks if and only if there
+is \(h\in\mathbb R^3\) such that \(h\cdot u_v\ne0\) for every
+mark and
+\[
+ \operatorname{sgn}(h\cdot u_v)\operatorname{sgn}(h\cdot u_w)
+       =\sigma_{vw}
+\]
+for each forbidden arc. With rational coordinates these
+conditions can be tested in polynomial time, and an
+accepting covector can be chosen rationally.
+\end{theorem}
+
+\begin{proof}
+In the chart whose line at infinity is \(h\cdot x=0\), the
+forbidden arc with ends \(v,w\) misses infinity exactly when
+the values of \(h\) at \(u_v\) and \(\sigma_{vw}u_w\) have
+equal nonzero signs. This follows from linearity on their
+convex segment. The chart criterion follows from the cutting
+rule above. An accepting covector can be perturbed within its
+open sign region to avoid any additional finite list of
+unmarked support intersections. It can also avoid making
+an empty support the line at infinity.
+
+The signs are constant in cells of the dual projective
+arrangement of the lines \(h\cdot u_v=0\). Opposite
+sign vectors give the same projective cell. Sample one
+covector in each open cell and test the arc equations.
+Here is an exact enumeration. If the marked lifts span
+\(\mathbb R^3\), every open cell has a vertex in its
+closure. In the homogeneous cone of its closed signed
+inequalities, the sum of the signed normals has positive
+dot product with every nonzero vector of the cone. Its
+unit-level slice is a bounded polygon, whose vertices
+give the required projective vertices. With rank two all
+constraint lines share one projective vertex and every
+cell meets it in its closure. Rank at most one needs a
+single sign test.
+
+At a dual vertex, intersect the incident planes with
+the tangent plane orthogonal to its representative.
+These lines determine the adjacent angular sectors.
+Perturb a direction of each tangent line to either side
+by an exact rational step small enough to preserve all
+other nonzero tangent signs. Then add a small multiple
+of that perturbed direction to the vertex representative,
+again preserving every previously nonzero sign.
+This samples every incident sector. The step can be
+half the smallest nonzero ratio of the old dot product
+to its directional change, capped at one. All choices
+and comparisons are rational, and there are only
+polynomially many pairs of normals and tangent samples.
+\end{proof}
+
+\section{Sign components and small infeasibility witnesses}
+
+In the marked arc graph a point has degree at most two,
+since it is a mark of at most two supports and lies in
+at most one block on each. A negative product of the
+\(\sigma\) labels around a cycle rules out every chart.
+If all such products are positive, choose a relative
+orientation \(r_v\in\{-1,1\}\) on each component.
+Every sign assignment satisfying the arc equations is
+then \(\eta_C r_v\) on component \(C\), for one sign
+\(\eta_C\) per component. This solves the arc equations.
+The resulting vector of signs must still be a covector
+sign vector.
+
+\begin{proposition}\label{prop:chart-clauses}
+The remaining chart test is equivalent to Boolean clauses
+on at most four component signs. For each set of at
+most four marks, and each assignment on its components,
+forbid the assignment if the convex hull of the associated
+signed lifts contains zero.
+\end{proposition}
+
+\begin{proof}
+With \(v\in C\) write \(s_v=\eta_C r_v u_v\). There is \(h\)
+positive on all \(s_v\) exactly when zero is outside their
+convex hull. The forward implication is linearity.
+Conversely take the point \(q\) of the compact hull
+closest to zero. If \(q\ne0\), minimizing along the
+segment from \(q\) to any hull point \(s\) gives
+\(q\cdot s\ge\|q\|^2>0\). If zero is inside the hull,
+choose a dependence with convex coefficients of minimal
+support. These vectors are affinely independent, since
+an affine relation would let one coefficient become
+zero while keeping the others nonnegative. There are
+at most four such vectors in \(\mathbb R^3\). Their
+component assignment is forbidden by one of the clauses.
+\end{proof}
+
+The clause description uses the oriented linear
+dependencies of the marked points in the fixed geometry.
+The original recognition problem also asks whether the
+supports and their marked intersections can be placed
+projectively to admit such signs.
+
+\section{A blocking path}
+
+In homogeneous coordinates, take the five marks
+\[
+ U_0=(1,0,0),\quad U_1=(1,1,1),\quad U_2=(0,1,0),
+ \quad U_3=(-1,0,1),\quad U_4=(-1,-1,0).
+\]
+For \(i=0,1,2,3\) the \(i\)-th central support goes through
+\(U_i,U_{i+1}\). Use these marks as its first block and
+\(U_i-tU_{i+1}\) for its second block, with \(t=2,3\)
+when \(i<3\) and \(t=4,5\) when \(i=3\).
+Add a generic auxiliary receiving support at each mark that
+otherwise occurs on only one line. Such a support can
+avoid every other mark and every old crossing. The
+center-line equations, in the reference chart \(z=1\),
+are \(y=1,x=1,x=-1,y=x+1\).
+
+\begin{proposition}\label{prop:chart-path}
+This marked projective arrangement has no common affine
+chart despite its forbidden arcs forming a disjoint union
+of paths. The same abstract carrier has a rational
+rank-four, point-degree-two segment realization.
+\end{proposition}
+
+\begin{proof}
+For each central support, both second-block marks have
+opposite signs of their coefficients in the
+\(U_i,U_{i+1}\) basis. Its forbidden first arc therefore
+uses those two lifts with equal orientation. The four
+first arcs form the path from \(U_0\) to \(U_4\).
+The only intersections between the forbidden arcs
+of different supports are the three consecutive joins.
+For example the horizontal line meets the negative
+vertical at \((-1,1)\), which is outside both of its
+own arcs, and the positive vertical meets the diagonal
+at \((1,2)\), which is outside both diagonal arcs.
+The other nonconsecutive finite intersection is
+\((0,1)\), outside both horizontal arcs. Each
+second arc is disjoint from this path and the other
+second arcs.
+
+Any valid covector must take the same strict sign on
+all five path lifts, by Theorem~\ref{thm:atlas}.
+But \(U_0+U_2+U_4=0\). This is a three-mark
+infeasibility certificate within a single coherently
+oriented component.
+
+For an affine drawing of the same carrier use path marks
+\[
+ (0,0),\quad (1,0),\quad (1,2),\quad (3,3),\quad (4,2).
+\]
+Place the two second-block marks of each support past
+the path edge, at the same respective interpolation
+parameters \(2,3\) or \(4,5\). Add rational generic
+receivers through the marks that need them.
+Choose two private overlap marks in each open block gap.
+Add one
+private point to each one-mark receiving line so all
+segments have positive length. The replay checks all
+558 point--segment pairs for the resulting 31 points
+and 18 segments. All segment sizes are at most four
+and no point is in more than two segments.
+\end{proof}
+
+The exact replay samples 65 dual cells for each fixed
+input. The projective blocking path accepts none, and the
+affine control accepts seven. The replay separately checks
+the cell count from the multiplicities of the dual
+vertices and the three-mark zero-sum certificate.
+Lean checks the equality-of-signs condition for a linear
+functional on the chosen arc and the zero-sum obstruction.
+The chart algorithm and the finite clause reduction are
+written proofs. The fixed-layout obstruction neither
+rules out a different layout of its carrier nor classifies
+the unrestricted recognition problem.
+
+\section{Parity refutations without a fixed drawing}
+
+The chart test assumes fixed positions. A different test
+can rule out the abstract carrier itself without choosing
+those positions. Let \(L_i\) be a homogeneous normal to
+support \(i\). Use an extra label \(\infty\) for the
+covector of the chosen line at infinity. In a generic
+affine solution every triple of these normals has a
+nonzero determinant. The signing of a determinant with
+its three labels in increasing order is a Boolean
+variable. Other orders change its sign by the parity
+of the permutation.
+
+At a support \(i\), a contact with \(a\) has directed
+lift \(v_{ia}=L_i\times L_a\).
+Fix an oriented basis of the vector plane of \(i\)
+with positive normal \(L_i\). The vector identity
+\[
+ v_{ia}\times v_{ib}
+   = \det(L_i,L_a,L_b)\,L_i
+\]
+gives the sign of its two-dimensional determinant.
+Normalize the two lifts by their values at \(L_\infty\).
+In the plane \(L_\infty\cdot x=1\), these normalized
+points lie on one affine line, where a suitable
+orientation of its coordinate makes their determinant
+sign the sign of \(x_b-x_a\). Consequently that
+comparison is the product of the sign of
+\(\det(L_i,L_a,L_b)\) and the signs of
+\(\det(L_\infty,L_i,L_a)\) and
+\(\det(L_\infty,L_i,L_b)\).
+
+\begin{theorem}\label{thm:carrier-parity}
+The determinant signs of a realizable carrier satisfy
+an affine system over \(\mathbb F_2\). It has one
+comparison equation for each pair of contacts from
+opposite blocks of one support. Inconsistency gives a
+polynomial-time certificate of nonrealizability in
+the original non-strict segment problem.
+\end{theorem}
+
+\begin{proof}
+Give each split support a bit \(t_i\) for the common
+sign of comparisons directed from its first block to
+its second block. This uniform sign is precisely block
+separation. Write each sign as a bit, with \(1\)
+standing for a minus sign. The comparison identity
+is then a sum of three sign bits equal to \(t_i\).
+When using the canonical signs of unordered triples
+and unordered incident edges, the equation takes the form
+\[
+ c_{\{i,a,b\}}+s_{\{i,a\}}+s_{\{i,b\}}+t_i=[a>b].
+\]
+The infinity label is last in the chosen order.
+The directed-to-canonical changes add
+\([i>a]+[i>b]+[a>b]\) for the first determinant and
+\([i>a]+[i>b]\) for the two infinity determinants.
+Only \([a>b]\) remains. Any inconsistent system has
+a set of comparison equations whose left sides sum
+to zero and whose right sides sum to one. Elimination
+over \(\mathbb F_2\) finds it in polynomial time.
+\end{proof}
+
+For example, in the near/far prescription on the
+square of an \(n\)-cycle, use two comparisons at
+each support \(i\). Compare \(i-1\) with \(i-2\)
+and \(i+1\) with \(i+2\), with indices modulo \(n\).
+Every left-side term occurs twice. The right side
+sums to \(n\) modulo two, giving a \(2n\)-comparison
+certificate at every odd length. On all 243 full
+split prescriptions of \(K_5\), the parity test
+rejects exactly the 96 infeasible ones. A separate
+wiring-order enumeration and rational realizations
+verify the other 147.
+
+\section{A Boolean test with the three-term relations}
+
+For vectors in rank three, put
+\([i a b]=\det(L_i,L_a,L_b)\). The identity
+\[
+ [i a b][i c d]-[i a c][i b d]+[i a d][i b c]=0
+\]
+holds for any distinct labels \(i,a,b,c,d\). In
+generic position its three signed terms cannot all
+have the same sign. This gives additional Boolean
+conditions on exactly the same determinant variables,
+including the infinity label. Each condition is a
+disjunction of two affine parity forms. If the three
+term sign bits are \(P,Q,R\), at least one of
+\(P+Q\) and \(P+R\) must be one. One may therefore
+refute a carrier by branching over a single parity
+form and propagating the required values by linear
+elimination. Each branch proof is checked with the
+original comparisons and these disjunctions.
+
+\begin{theorem}\label{thm:bounded-sign-exact}
+The comparison equations together with all three-term
+sign conditions are necessary for every carrier.
+For carriers on at most seven supports, satisfiability
+is also sufficient for a straight-segment representation.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:carrier-parity}
+and the determinant identity. For sufficiency, the
+Boolean variables extend alternately to all ordered
+triples of the supports and the extra infinity
+label, and are zero only on repeated labels. The
+three-term conditions give a uniform rank-three
+chirotope~\cite{bokowski}. Its projective pseudoline
+arrangement exists by the topological representation
+theorem~\cite{oriented}. With at most seven supports,
+the augmented arrangement has at most eight
+pseudolines and is stretchable by Goodman and
+Pollack~\cite{goodman}. An isomorphism of labeled
+projective arrangements gives the same oriented
+matroid up to line reorientations and overall
+orientation. Choose signs of the resulting straight
+line normals to recover the given chirotope. Use the
+line with the infinity label for the affine chart.
+The comparison identity then gives every prescribed
+block separation in this chart. The generic carrier
+decodes to the required distinct points and segments.
+With fewer than two supports the representation is
+immediate.
+\end{proof}
+
+The six-support octahedral carrier \(K_{2,2,2}\) exhibits
+the difference between the two Boolean tests. Of its
+729 full split prescriptions, 595 have rational
+drawings, 116 have parity contradictions, and 18
+pass parity but fail after imposing the three-term
+relations. Each of the 18 refutations uses a binary
+tree with at most seven decision nodes, counting the
+contradiction leaves and verifying forced equations
+inside each node. As an independent check, the
+replay enumerates all 292,864 adjacent-swap sweeps
+of six labels at fixed initial order, and obtains the
+same 595 admissible prescriptions. To cover labels of
+a fixed octahedral carrier, it places the omitted
+perfect matching in all 15 positions and closes
+under automorphisms of that matching. The rational
+positive set is checked separately from 31 integer
+line arrangements and their relabelings.
+
+Lean verifies the vector determinant identity and the
+three-term polynomial identity. Python checks the
+parity certificates and the octahedral branch proofs
+by exact Boolean elimination. The combinatorial
+comparison reduction and the use of stretchability in
+Theorem~\ref{thm:bounded-sign-exact} are written proofs.
+\section{Eight supports and the Ringel exception}
+
+For eight supports the augmented arrangement includes nine
+pseudolines. Richter's classification, also recorded by Felsner
+and Goodman, leaves exactly one nonstretchable simple type
+up to isomorphism, the Ringel arrangement~\cite{richter,fg}.
+We use Carroll's labeled sign table for this arrangement, with
+\(0\) initially distinguished and \(\chi(0,i,j)=+\) for \(i<j\)
+\cite{carroll}. Every choice of a line at infinity is tested.
+
+\begin{theorem}\label{thm:eight}
+For a carrier on at most eight supports, the comparison equations
+and uniform three-term sign conditions are satisfiable if and
+only if the given block prescription admits straight supports.
+This is a finite-certificate result at eight supports.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:bounded-sign-exact} handles smaller sizes and
+gives necessity. A compatible augmented sign table on nine labels
+gives a simple projective pseudoline arrangement. If it is
+stretchable the same infinity label and comparisons give an
+affine layout. Otherwise it is equivalent to the Ringel table
+after relabeling and reorientation, including an overall sign.
+Reorienting individual lines or the whole table at most
+reverses the contact order of a support. Block separation is
+invariant under these reversals. It suffices to cover every
+compatible carrier in each of the nine labeled affine orders.
+
+The finite cover uses two kinds of witness. First, enumerate
+sign tables by changing one unordered triple at a time and
+keeping all three-term sign conditions. Over distances zero
+through three in this graph, the counts of new tables are
+\(1,10,66,315\). A table's number of valid single-triple
+changes is invariant under reorientation and relabeling.
+Of the 392 tables, 366 have a count different from Ringel's
+ten. Each of these is stretchable by the nine-pseudoline
+classification.
+
+Second, cover the remaining prescriptions by rational lines.
+At each support select a subset of at most four of its seven
+possible neighbors. With three or four neighbors we can
+strengthen a free row to any allowed split in the Ringel order.
+With two or fewer neighbors separation is automatic.
+There are 134 representative row choices per support.
+The counts by degree zero through four are \(1,7,21,70,35\). A profile must
+agree at both ends of every marked edge. A profile rejects
+an alternative order exactly when some selected row fails
+its block separation. The replay filters rows for reciprocal
+marks. It branches over the row that rejects an alternative
+when a rejection is still required, and then over any remaining
+undecided marks. These cases are exhaustive. It leaves 12
+profiles at six designated charts and 13 at the other three.
+All 111 have rational witness arrays, checked for genericity,
+block order, rank and degree, and all 55,200 literal incidence
+and nonincidence pairs. Forgetting the extra splits recovers
+the original input.
+
+For an independent coverage calculation, share one Boolean
+variable per marked pair and use one flag per row choice.
+Require at least one flag per row and force its pair variables.
+Flags with different marked sets conflict through those
+variables. For each set, pairwise exclusions ensure it
+chooses at most one split. Add a clause for each stretchable
+or rational witness saying that at least one selected row
+rejects that witness. The resulting nine formulas are
+unsatisfiable by archived LRAT proofs, replayed by a Lean 4
+checker. The geometric reductions and invocation of the
+nine-pseudoline classification are written arguments.
+\end{proof}
+
+A single-triple flip is one change to the alternating table
+that keeps all three-term conditions.
+
+\begin{proposition}\label{prop:trapped}
+There is a rationally realizable eight-support prescription
+whose graph of compatible sign tables under single-triple
+flips has a component of exactly two nonstretchable tables.
+Here the line at infinity stays labeled.
+\end{proposition}
+
+\begin{proof}
+Use line \(0\) at infinity. The successive rows for
+\(1,\ldots,8\), with the bar separating the blocks, are
+\[
+ (38\mid57),\ (35\mid67),\ (12\mid46),\ (37\mid56),\quad
+ (14\mid28),\ (23\mid48),\ (18\mid24),\ (16\mid57).
+\]
+All contacts are reciprocal, and each block has two marks.
+The two tables are the Ringel table and its flip at \(357\).
+The replay checks all admissible individual triple flips in
+both tables and finds that each has only this neighbor
+preserving the eight separated rows. The tables are equivalent
+up to a permutation and reorientation. In label order
+\(0,\ldots,8\) map the first table's labels to
+\((2,8,1,7,0,3,4,5,6)\) in the second and reorient labels
+\(1,3,4\) of the first. Equality is checked on all 84 unordered
+triples after applying the alternating sign rule. One of the
+rational witness arrays in Theorem~\ref{thm:eight} has the same
+profile. Single-triple changes preserving the target prescription
+therefore cannot reach a straight realization from these two
+tables.
+\end{proof}
+
+Theorem~\ref{thm:eight} is a bound on the carriers covered
+by this test. For more than eight supports, a compatible
+uniform sign table still only certifies a pseudoline
+realization. No general complexity classification follows.
+
+\paragraph{AI assistance.} GPT-6.2 Sol assisted with proof
+development, exact replays, Lean and exposition.
+
+\section{Rotating the projection of the marked points}
+
+Fix a simple marked carrier and label the two
+blocks at each split support by \(0,1\). A state
+chooses the block of lower projected value at
+each support. It gives directed comparisons on
+the marked contacts, with arcs from every contact
+of the lower block to every contact of the upper
+block at that support. A free row supplies no
+comparisons. To test a change at support \(v\),
+omit all its comparisons, identify its marked
+contacts in one vertex, and test the resulting
+comparison graph for acyclicity. A loop counts
+as a cycle.
+
+\begin{theorem}[Projection through a half-turn]\label{thm:projection-flips}
+Every straight layout has a state and an order
+of the supports in which each support can be
+changed exactly once, using the acyclicity
+test at every change. The existence of this
+sequence has a polynomial-size certificate.
+
+Conversely a sequence that passes the test
+has continuous piecewise-linear scalar
+values for the contacts, meeting all the
+strict comparisons between events and tying
+the incident contacts at each event. The
+terminal vector can be the negative of the
+initial vector.
+\end{theorem}
+
+\begin{proof}
+By the marked-line reduction, use a generic
+layout with no parallel supports. Rotate the
+projection direction through half a turn
+starting off every support normal. A support
+changes its projected order exactly when the
+projection is perpendicular to it. At that
+event all its contacts have the same value.
+All other supports are transverse to the
+current projection, so their strict
+comparisons hold. The projection values
+therefore give a feasible strict order on
+the quotient graph. This uses a subset
+of the information in an allowable
+sequence of rotating point projections
+\cite{projection-goodman}.
+
+For the converse, pick any lower-to-upper
+rank assignment at each event from a
+topological order of its quotient. At
+that event all the involved marks share
+one value. Both neighboring strict
+orientations are feasible by separating
+the two clusters in a small perturbation
+of the assigned values. Take an initial
+assignment in the starting state and its
+negative for the final state. Interpolate
+linearly between consecutive assignments.
+Every comparison on each open interval
+is weak at both ends and strict at at
+least one end, since consecutive events
+involve different supports. It is therefore
+strict in the open interval. This yields
+the stated scalar trajectories.
+
+The certificate comprises the initial
+bits, the permutation of support changes,
+and a rank vector for each event. All
+comparisons and equalities can be checked
+in polynomial time. For exact enumeration
+one may fix the first support and its
+initial bit. A sequence can be restarted
+at that support by continuing the signs
+through their complements, and global
+reversal of all comparisons preserves
+acyclicity.
+\end{proof}
+
+The scalar trajectories in the converse
+allow independent piecewise-linear
+motions. A straight layout needs each
+scalar value as a function of angle to
+be \(a\cos\theta+b\sin\theta\), with a
+common angle for all contacts.
+
+\paragraph{A single static projection is always possible.}
+For one scalar assignment, make a graph on the
+marked contacts by joining the two labels of
+each paired block. Its degree is at most two.
+Order its path components consecutively. In
+a cycle component, cut at a pair whose opposite
+block belongs outside the component, allowing
+that other block to be empty. Its closing pair
+can then enclose the entire component without
+enclosing a mark of its opposite block. Every
+other pair in the component is consecutive.
+Concatenating these orders meets all block
+constraints there. A cycle with no such cut
+has both occurrences of every support it visits
+in that cycle. It is an isolated original carrier
+with one block cycle. Apply the one-cycle
+construction of \cite[Theorem 8]{one-block},
+then project its drawing in any generic direction.
+Its rows are disjoint from those of the other
+components. This gives one static order for
+every profile, while
+Theorem~\ref{thm:projection-flips} requires
+all successive orders through the turn.
+
+The rational catalogue on five fully
+marked supports has 147 positive
+prescriptions and 96 negative ones.
+The projection test agrees on all 243.
+On the six-support octahedral carrier
+it agrees on all 729 prescriptions.
+It rejects the 116 parity contradictions
+and all 18 additional
+Theorem~\ref{thm:bounded-sign-exact}
+refutations that pass determinant parity.
+Each of these 230 negative profiles
+across the two carriers still permits
+a single static projection order. This
+finite comparison establishes coverage
+at the two carriers; the necessity of
+Theorem~\ref{thm:projection-flips} has
+no size restriction.
+
+\paragraph{A single separator can be too restrictive.}
+A consistent two-coloring puts the two
+block labels on opposite sides of a
+separator, and requires the same color
+at both ends of each contact. One
+possible extension places every contact
+with different colors at its two ends
+exactly on the separator. If the
+separator is transverse to the supports,
+those contacts must form a matching.
+
+The following five-support prescription
+has no such matching for any choice
+of block labels. On line \(v\) use
+\(\{v+1,v+2\}\) and \(\{v+3,v+4\}\)
+modulo five. The raw colors at the
+ends of each contact are opposite.
+If two supports make the same choice
+of whether to flip their raw colors,
+their contact still has opposite
+colors. At least three of the five
+supports make the same choice, so the
+disagreements contain a triangle.
+Yet slopes \((0,3,1,4,2)\) and
+intercepts \((0,-8,-8,0,-5)\) give
+a rational generic realization. The
+replay checks all 200 literal pairs
+in its segment encoding.
+
+\section{Comparisons propagated through unmarked crossings}
+
+Write the supports as \(y=m_i x+b_i\),
+with distinct slopes and with \(x_{ij}\)
+the abscissa of any crossing \(ij\),
+whether or not it is marked. If
+\(m_i<m_j<m_k\), then
+\[
+ (m_k-m_i)x_{ik} =
+ (m_j-m_i)x_{ij}+(m_k-m_j)x_{jk}.
+\]
+In a generic layout \(x_{ik}\) lies
+strictly between the other two.
+Consequently one comparison of two
+crossings of any triple, together
+with the order of slopes, determines
+all the comparisons of that triple.
+Propagating these orders and testing
+for directed cycles gives a further
+necessary test for a proposed slope
+order and phase.
+
+It can reject an accepted witness for
+Theorem~\ref{thm:projection-flips}.
+Take the octahedral carrier, omitting
+\(01,23,45\), with blocks
+\[
+\begin{array}{c|cc}
+0 & 23 & 45\\
+1 & 24 & 35\\
+2 & 01 & 45\\
+3 & 05 & 14\\
+4 & 02 & 13\\
+5 & 02 & 13
+\end{array}
+\]
+where each pair in a block lists
+neighboring support labels. The
+first block can start lower at every
+support in the projection relaxation,
+with events in order \(0,2,1,3,4,5\).
+If this were a straight projection,
+the slopes would increase in this
+order, since a projection at angle
+\(\theta\) is perpendicular to slope
+\(-\cot\theta\). The comparisons
+\(x_{14}<x_{15}\), \(x_{35}<x_{31}\),
+and \(x_{35}<x_{34}\) would propagate
+to
+\[
+                 x_{35}<x_{15}<x_{45}<x_{35}.
+\]
+Here \(45\) is an unmarked crossing.
+Thus the phase and direction witness
+do not give a straight drawing for
+any slopes in the proposed order.
+The underlying carrier does have a
+straight drawing with different
+parameters. The exact example uses
+slopes \((-10,1,-6,8,12,-5)\) and
+intercepts \((-13,-17,-26,-16,-1,29)\).
+
+\begin{proposition}[Completing a crossing order]
+For fixed slope labels in increasing order,
+a total order of all support pairs is the
+crossing sequence of an affine pseudoline
+wiring if and only if, for every \(i<j<k\)
+in the slope labels, its restriction to the
+three pairs is \(ij,ik,jk\) or its reverse.
+The selected block constraints then depend
+only on this pair order.
+\end{proposition}
+
+\begin{proof}
+At the far left the supports occur in
+slope order from top to bottom.
+In a wiring each crossing swaps two
+adjacent supports. Three supports by
+themselves have exactly the two indicated
+complete swap sequences. Conversely process
+the proposed order as swaps. If two labels
+to swap are separated by a third, the
+restriction to those three labels would
+make a nonadjacent swap. Both permitted
+sequences on a triple avoid this. Thus
+every prescribed swap is possible and
+the resulting wiring crosses every pair
+exactly once. Marked contacts along any
+wire appear in the restriction of the
+global pair order to that wire.
+\end{proof}
+
+This gives an exact search for the
+pseudoline version with a chosen starting
+order. A state is the current permutation.
+Pairs already crossed are exactly its
+inversions relative to the start. For
+an adjacent unprocessed pair, a marked
+crossing in block \(A\) may be scheduled
+only if the other block at the same
+support has either not started or has
+finished. Check both endpoints of the
+pair. This is equivalent to demanding
+that one block finish before the other
+starts. When the starting phase is
+prescribed, a contact in the higher
+block must wait until the lower
+block is complete. Therefore the
+permutation alone determines the legal
+moves. The search uses at most \(n!\)
+states for a fixed start and never
+revisits a crossing.
+
+A total crossing order uses only
+polynomially many labels. Realizing
+such an order by straight lines is a
+further requirement. For fixed numeric
+slopes each desired comparison is
+linear in the intercepts, by
+\(x_{ij}=(b_j-b_i)/(m_i-m_j)\).
+In the general problem the slopes may
+vary. The replay certifies the finite
+comparison and the propagated cycle.
+Lean checks the perpendicular
+projection equality, the interpolation
+inequality, the weighted crossing
+identity, and the scalar contradiction.
+
+\section{Two parallel slices and sparse observations}
+
+Consider two distinct parallel vertical lines
+used to read the height orders of a family of
+supports. The slice abscissas can be normalized
+to zero and one. Write \(u_i,v_i\) for the two
+heights of support \(i\). Its slope order is the
+order of \(w_i=v_i-u_i\). Let \(U,V,W\) be three
+sets of strict comparison requirements on
+\(u,v,w\), respectively. Assume that the
+directed comparison graph of each set is acyclic.
+Define \(K\) as the labels occurring in all
+three comparison graphs.
+
+\begin{theorem}[Restriction to the shared labels]\label{thm:slice-core}
+The three comparison systems have a straight
+realization if and only if they have one on
+\(K\), taking the reachability orders before
+restricting them to \(K\).
+\end{theorem}
+
+\begin{proof}
+Restriction of a realization is immediate.
+For the converse suppose the full strict
+linear system in \(u,v\) is infeasible.
+By Gordan's theorem of the alternative,
+there is a nonzero nonnegative combination
+of its rows with zero sum. Interpret the
+multipliers for each comparison graph as a
+nonnegative flow. Its net incoming weight
+minus its outgoing weight is a vector
+\(d_U,d_V,d_W\), respectively. Cancellation
+in the coefficients of \(u\) and \(v\)
+says
+\[
+                         d_U=d_W=-d_V .
+\]
+This vector is nonzero. A nonnegative flow
+on an acyclic graph with zero divergence
+has no edges of positive weight, by
+considering a source of the positive
+support. Thus all three flows would vanish
+if the common vector were zero. Its
+support is contained in \(K\).
+Decompose each flow into paths from
+negative to positive divergence. Such a
+decomposition follows by repeatedly following
+positive edges from a source to a sink and
+subtracting the smallest weight on that
+path. Intermediate balances are unaffected,
+and every endpoint starts with nonzero
+divergence of the corresponding sign.
+Replace each path by the single implied
+comparison between its endpoints. The
+new rows lie in the restricted reachability
+orders, and their nonnegative combination
+has the same zero sum. This refutes the
+restricted system and proves the claim.
+\end{proof}
+
+\begin{corollary}[Six shared labels are necessary for this obstruction]
+\label{cor:slice-capacity}
+Suppose the observations come from two slices
+of an affine pseudoline wiring, with its slope
+order at infinity. If at most five labels
+occur in all three comparison sets, the
+observations have a straight realization.
+In particular, two rank-four probe supports
+used as the parallel slices cannot by
+themselves impose a two-slice obstruction.
+\end{corollary}
+
+\begin{proof}
+Restrict the wiring to the shared labels.
+The full slice orders give nested inversion
+sets relative to the initial order. Conversely
+any two orders with nested inversion sets
+can occur at two slices of a wiring.
+Between consecutive prescribed orders swap
+adjacent inverted pairs toward the target;
+the nesting ensures that no pair is swapped
+twice. The exact replay enumerates all such
+pairs of orders on one through five labels.
+The counts are \(1,3,17,151,1899\).
+For each pair it checks strict linear
+feasibility of the three full orders.
+Adjacent comparisons suffice for each
+order. The verifier eliminates one variable
+at a time by combining each strict lower
+bound with each strict upper bound, keeping
+all inequalities independent of that
+variable. It uses integer arithmetic with
+no rounding. Hence the restricted observations
+have a straight realization, and
+Theorem~\ref{thm:slice-core} lifts them.
+Each probe with at most four marks sees at
+most four support labels, so the direct
+two-probe condition is a special case.
+\end{proof}
+
+\paragraph{A six-label certificate.}
+Asinowski exhibited a nonstretchable
+subsequence with six labels \cite{asinowski}.
+The use of prescribed vertical slices to
+recover this obstruction is also discussed
+by Felsner, Pilz and Schnider
+\cite[Section 5]{approaching}.
+For the present support budget it is
+convenient to use a unit matching
+certificate. With increasing slopes by label,
+the increasing height orders
+\[
+        (2,5,4,1,0,3),\qquad (1,2,5,0,3,4)
+\]
+have nested inversion sets relative to
+the initial decreasing height order
+\(5,4,3,2,1,0\).
+The first order puts the sum of heights
+at \(Y=\{1,3,5\}\) above the sum at
+\(X=\{0,2,4\}\), using the pairs
+\(0<3,\ 2<5,\ 4<1\) at the first
+slice. The differences of slopes on
+the pairs \(01,23,45\) are all positive.
+The sum of heights at \(Y\) must
+therefore still be greater at the second
+slice. The pairs \(5<0,\ 1<2,\ 3<4\)
+in the second order contradict that.
+Each step uses three comparisons with
+unit multipliers.
+
+We tested whether this certificate form
+can be distributed among fewer parallel
+probe lines, each enforcing one comparison
+or two by one separated split. The finite
+family has two triples of labels, three
+pairwise edge-disjoint perfect matchings
+between the triples, and the slope order
+fixed by the labels. One matching gives
+the slope inequalities and the other
+two give the height inequalities at two
+ordered reference abscissas. A positive
+slope difference lets an earlier
+observation of a positive height difference
+supply the same sign at a later reference.
+Negative differences and later observations
+are handled by the corresponding reversed
+inequality. A group of two comparisons
+on one probe uses all their lower labels
+in one block and all higher labels in the
+other.
+
+The test enumerates the matchings, the
+ordered probe groups and the allowed
+positions of the two reference abscissas.
+For each it propagates the set of
+reachable height orders by inversion
+inclusion across probes. No arrangement
+of three, four or five probes is possible
+in this family, among \(44,1198,2416\)
+candidates surviving the block and timing
+checks. Six probes with one comparison
+each suffice, using the two displayed
+height orders on successive sets of
+three probes. These are exact results
+for prescribed parallel probes and slope
+orders. Their conditions have not been
+forced by a rank-four hypergraph
+incidence construction.
+
+Lean checks the scalar elimination
+step and the unit matching contradiction.
+The flow argument, reduction of the
+observation support, and completeness
+of the finite search are given in the
+text. Run \\texttt{two-slices-replay.py}
+to repeat the exact enumeration.
+
+\section{A direction inequality from a triangular prism}
+
+Use the following two blocks at each split
+support, with the first block prescribed to
+have lower abscissas. Support \(2\) is free.
+\[
+\begin{array}{c|cc}
+0&32&1\\
+1&5&30\\
+2&\multicolumn{2}{c}{045\text{ (free)}}\\
+3&14&0\\
+4&2&53\\
+5&4&21
+\end{array}
+\]
+The table entries are lists of neighbours,
+and the resulting contact graph is a
+triangular prism. The statement below
+includes a chosen slope order and choice
+of lower blocks.
+Dependence of intersection orders on
+directions is a classical feature of
+discriminantal arrangements.
+See Settepanella and Yamagata~\cite[Section~4]{settepanella-yamagata}
+for a six-line example built from
+four concurrence conditions.
+
+\begin{theorem}[A strict product of slope differences]
+\label{thm:prism-direction}
+With \(m_3<m_1<m_4<m_2<m_0<m_5\), the
+displayed comparisons admit a generic
+straight drawing with those prescribed slopes
+if and only if
+\[
+ (m_2-m_1)(m_0-m_3)(m_5-m_4)
+ <
+ (m_4-m_3)(m_0-m_1)(m_5-m_2).
+\]
+Both products use all six slope labels once.
+Their difference has invariant sign under
+order-preserving projective changes of the
+slope coordinate on a chart containing all
+six values.
+\end{theorem}
+
+\begin{proof}
+Shear to \(m_1=0\) and write the five
+positive gaps in the indicated order
+as \(a,b,c,d,e\), so
+\[
+ m_3=-a,\quad m_4=b,\quad m_2=b+c,\quad
+ m_0=b+c+d,\quad m_5=b+c+d+e .
+\]
+Set \(S=b+c,\ L=b+c+d,\ K=d+e\),
+and define
+\[
+ E=ad-cL,\qquad B=cS(a+L)-EK .
+\]
+Here \(B\) is the left product minus
+the right product in the theorem.
+
+Translate the intersection \(13\)
+to \((0,0)\), and denote \(24=(X,Y)\).
+For intercepts \(q_i\) this makes
+\(q_1=q_3=0\),
+\(q_2=Y-m_2X\), and \(q_4=Y-m_4X\).
+The path of strict comparisons
+\(x_{24}<x_{45}<x_{15}<x_{13}\)
+gives \(X<0\).
+Also \(x_{13}<x_{30}\) gives \(q_0<0\).
+Set \(Z=Y-m_5X\). The four
+comparisons \(x_{02}<x_{01}\),
+\(x_{34}<x_{30}\), \(x_{15}<x_{13}\)
+and \(x_{45}<x_{25}\) are respectively
+\[
+ -S q_0+Lq_2<0,\qquad
+ -(a+b)q_0+(a+L)q_4>0,\qquad
+ q_5>0,\qquad q_5<Z .
+\]
+These follow by inserting the slope
+order into the intersection formula.
+The first implies \(q_2<0\), and
+the last two give \(Z>0\).
+Eliminating \(q_0\) in the first
+two inequalities yields
+\[
+ 0<A=S(a+L)q_4-(a+b)Lq_2
+     =-E q_2+cS(a+L)X
+     =-E Z+B X .
+\]
+By \(q_2<0\) and \(X<0\), the first
+expression on the right forces \(E>0\).
+The second, with \(Z>0\), forces \(B<0\).
+
+For sufficiency \(B<0\) gives \(E>0\).
+Set \(X=-1\), choose
+\(0<Z<\min\{-B/E,K\}\), and put
+\(Y=Z-m_5\).
+Then \(q_2,q_4<0\) and
+\[
+                \frac{Lq_2}{S}
+                  <\frac{(a+L)q_4}{a+b}<0 .
+\]
+Choose \(q_0\) between these bounds
+and \(q_5=Z/2\).
+The four displayed comparisons follow.
+The additional comparisons at \(0,1,3\)
+follow from
+\(x_{03}<x_{01}\), \(x_{15}<0=x_{13}<x_{30}\),
+and \(x_{13}<x_{10}\), using \(q_0<0\).
+At \(4\) note \(x_{24}=-1<x_{43}\)
+since \(q_4<0\). At \(5\),
+\(x_{45}=-1+(Z-q_5)/(m_5-m_4)<x_{15}\),
+as \(Z<K<m_5-m_4\).
+The remaining comparison \(x_{24}<x_{45}\)
+uses \(Z-q_5>0\). These are all the
+prescribed comparisons. A small perturbation
+of the intercepts removes extra concurrences
+without changing slopes or strict signs.
+
+Under a fractional linear change of
+slope coordinate, each slope difference
+is multiplied by the determinant of
+the change divided by the product of
+the two endpoint denominators. The
+two products in the theorem are
+therefore multiplied by the same
+positive factor on an order-preserving
+chart. This proves the final claim.
+\end{proof}
+
+\begin{proposition}[Extension at the three shared supports]
+\label{prop:prism-gap}
+Give supports \(4,2,5\) with
+\(m_4<m_2<m_5\) and
+\(x_{24}<x_{45}<x_{25}\), without
+changing their lines. They can be
+extended in the indicated chamber and
+phase if and only if
+\[
+                         m_5-m_2>m_2-m_4.
+\]
+A rational input admits a rational
+extension in the affirmative case.
+\end{proposition}
+
+\begin{proof}
+With the gap notation above,
+\[
+                 B=a(cS-dK)+cL(S+K).
+\]
+If \(K\le c\), then \(S>c\) and \(d<K\)
+give \(cS>dK\), so \(B>0\).
+Conversely, for \(K>c\), choose \(b>0\)
+small enough and \(d<K\) close enough
+to \(K\) that \(c(b+c)<dK\). Choose
+\(a\) sufficiently large. The slopes
+\(m_1=m_4-b,\ m_3=m_1-a,\ m_0=m_2+d\)
+extend the input slopes and give \(B<0\).
+Use Theorem~\ref{thm:prism-direction}.
+Its three corresponding lines have
+the fixed slopes and the required
+crossing order. Two generic triangles
+on the same three slopes and with this
+crossing order differ by a translation
+and a positive uniform scaling of the
+plane. Indeed map their \(24\) crossings
+to one another and scale the signed
+distance of line \(5\) from that
+crossing. The required scaling is
+positive by the crossing order.
+This transports the extension to the
+given lines without changing its slope
+order or phase.
+\end{proof}
+
+\paragraph{Two prisms with a common triangle.}
+Glue two copies on supports \(2,4,5\),
+interchanging \(4\) and \(5\) in the
+second copy and reversing its projection
+phase. The common support \(2\) is free
+and has four contacts after the gluing.
+On common support \(4\) the new blocks
+are \(\{2,7\}\mid\{5,3\}\), and on
+common support \(5\) they are
+\(\{4,8\}\mid\{2,1\}\), where the
+second private triangle uses \(6,7,8\).
+Every split still uses at most four
+marked contacts. Decoding these rows
+has rank at most four and point degree
+at most two.
+
+With the prescribed phase, the
+pseudoline wiring test allows the
+increasing slope order
+\[
+                   3,\ 1,\ 4,\ 6,\ 2,\ 0,\ 5,\ 7,\ 8 .
+\]
+A straight drawing in that chamber
+would require \(m_5-m_2>m_2-m_4\)
+from the first copy and
+\(m_2-m_4>m_5-m_2\) from the reflected
+second copy. The metric contradiction
+therefore survives the complete wiring
+test for this chamber.
+
+The replay also verifies a rational
+straight drawing of the same original
+carrier with different directions.
+Adding a perfect matching between the
+two private triangles uses their six
+remaining slots. In every case the
+matching contact at each endpoint
+must use its singleton block to
+retain the old prescription. All
+six extensions have rational straight
+layouts in other chambers and none
+has a wiring in the indicated
+forbidden chamber. This exact test
+rules out those direct matchings as
+a way of making the slope and phase
+choices intrinsic. Even the prescribed
+phase alone does not force the port
+gap. The single prism in the replay
+has a drawing with the same phase
+but with \(m_5-m_2<m_2-m_4\) in a
+different slope order.
+
+\section{Crossed replacement at the frozen eight-support profile}
+
+\begin{proposition}[Two-contact replacement]
+\label{prop:ringel-crossed}
+Take the marked profile of Proposition~\ref{prop:trapped}.
+Delete two disjoint marked contacts \(ab,cd\).
+Replace their slots at the four receiving
+supports by contacts with one new support.
+On that support prescribe either \(ac\mid bd\)
+or \(ad\mid bc\). Every one of the 144 resulting
+profiles has a rational straight representation.
+\end{proposition}
+
+The replay lists all 72 disjoint contact pairs
+and checks both crossed partitions, with the
+two old slots replaced as stated. It groups
+53 layouts that extend the stored rational
+eight-support drawing inside the selected
+Ringel-compatible family and checks rational
+layouts for every remaining profile. All 144
+layouts decode to literal hypergraphs with
+36 points and 18 segments. This gives 93,312
+explicit incidence and nonincidence checks.
+
+The two projective tables of
+Proposition~\ref{prop:trapped}, in the chart
+with label zero at infinity, each have exactly
+the same 88 compatible replacements when all
+eight old pseudoline orders are fixed.
+To check this, place the ninth wire in each
+possible initial gap. A state records the active
+wire permutation. Each pair has swapped if
+and only if its relative position is reversed
+from the start. At an old--old swap, each
+wire must meet the first remaining old partner
+in its recorded order. At a swap with the new
+wire, all comparisons with marks in the opposite
+block can already be tested from the state.
+On the new wire a block may be chosen first;
+once started, its marks must all occur before
+a mark in the other block. This visits
+all compatible adjacent-swap schedules.
+
+For fixed rational old lines \(y=m_i x+b_i\),
+a new line \(y=t x+B\) meets a receiver at
+\[
+       x_i=(b_i-B)/(t-m_i).
+\]
+In each of the nine open intervals between old
+slopes, the denominator signs are fixed.
+At a receiver the three remaining marks
+determine which block is lower. Requiring
+\(x_i\) to be on the appropriate side of every
+opposite mark becomes a strict affine
+inequality in \((t,B)\). For the new row, the
+numerator of \(x_i-x_j\) is
+\[
+ (b_i-b_j)t+(m_j-m_i)B+b_jm_i-b_im_j .
+\]
+Trying both orders of the two blocks gives two
+systems of strict affine inequalities per slope
+interval. Homogenize with a positive third
+coordinate and apply exact linear elimination.
+A feasible open cell gives a rational line
+after avoiding the finitely many old
+crossings. This test exhausts generic fixed-layout
+extensions. It accepts 87 of the 144 replacements.
+Among the 88 compatible with the two retained
+pseudoline tables, 35 fail in that particular
+rational layout and succeed with the old
+supports free. No conclusion about infeasibility
+of an unrestricted profile follows from that
+fixed-layout failure.
+The scalar numerator identity is checked in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{one-block}
+C. C. Hsu.
+\newblock One Block Cycle in Rank-Four Segment Orders.
+\newblock Local research manuscript, December 2026,
+Theorem 8. Source in \texttt{../single-block-cycle/paper.tex}.
+
+\bibitem{asinowski}
+A. Asinowski.
+\newblock Suballowable sequences and geometric permutations.
+\newblock Discrete Mathematics 308(20):4745--4762, 2008.
+\newblock \href{https://doi.org/10.1016/j.disc.2007.08.086}{doi:10.1016/j.disc.2007.08.086}.
+
+\bibitem{approaching}
+S. Felsner, A. Pilz, and P. Schnider.
+\newblock Arrangements of Approaching Pseudo-Lines.
+\newblock Discrete \& Computational Geometry.
+\newblock \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8818014/}{Article}.
+
+\bibitem{settepanella-yamagata}
+S. Settepanella and S. Yamagata.
+\newblock On the non-very generic intersections in discriminantal arrangements.
+\newblock Comptes Rendus Math\'ematique 360(G9):1027--1038, 2022.
+\newblock \href{https://www.numdam.org/articles/10.5802/crmath.360/}{doi:10.5802/crmath.360}.
+
+\bibitem{projection-goodman}
+J. E. Goodman and R. Pollack.
+\newblock On the combinatorial classification of nondegenerate
+configurations in the plane.
+\newblock Journal of Combinatorial Theory, Series A
+29(2):220--235, 1980.
+\newblock \href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/PollackRichard/Pollack5.pdf}{Article}.
+
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. Nöllenburg.
+Representing Hypergraphs by Point-Line Incidences.
+\emph{Discrete Mathematics \& Theoretical Computer Science} 28(3), 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+\bibitem{orders}
+C. C. Hsu. A Line-Order Reduction for Rank-Four Segment Representability.
+Research manuscript, 2026.
+\bibitem{adjacent}
+C. C. Hsu. Reinserting Adjacent Cubic Supports with Four Distinct Neighbours.
+Research manuscript, 2026.
+\bibitem{bokowski}
+J. Bokowski, A. Guedes de Oliveira and J. Richter-Gebert.
+Algebraic varieties characterizing matroids and oriented matroids.
+\emph{Advances in Mathematics} 87(2), 160--185, 1991.
+\href{https://doi.org/10.1016/0001-8708(91)90070-N}{DOI 10.1016/0001-8708(91)90070-N}.
+\bibitem{oriented}
+A. Björner, M. Las Vergnas, B. Sturmfels, N. White and G. M. Ziegler.
+\emph{Oriented Matroids}, second edition, Chapter 6.
+Cambridge University Press, 1999.
+\href{https://doi.org/10.1017/CBO9780511586507.009}{Arrangements of Pseudolines}.
+\bibitem{goodman}
+J. E. Goodman and R. Pollack.
+Proof of Grünbaum's conjecture on the stretchability of certain arrangements of pseudolines.
+\emph{Journal of Combinatorial Theory, Series A} 29(3), 385--390, 1980.
+\href{https://doi.org/10.1016/0097-3165(80)90038-2}{DOI 10.1016/0097-3165(80)90038-2}.
+\bibitem{richter}
+J. Richter.
+Kombinatorische Realisierbarkeitskriterien f\"ur orientierte Matroide.
+\emph{Mitteilungen aus dem Mathematischen Seminar Giessen} 194, 1--112, 1989.
+\bibitem{fg}
+S. Felsner and J. E. Goodman.
+Pseudoline arrangements. In the \emph{Handbook of Discrete and
+Computational Geometry}, third edition, Chapter 5.
+\href{https://www.csun.edu/~ctoth/Handbook/chap5.pdf}{Theorem 5.3.3}.
+\bibitem{carroll}
+J. J. Carroll.
+\href{https://oriented.sourceforge.net/examples/ringel-0.html}
+{Ringel with line 0 projected to infinity}.
+Oriented matroid example and signed basis data.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,735 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Recognition of Essentially Six-Edge-Connected Rank-Four Segment Orders},pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Recognition of Essentially Six-Edge-Connected Rank-Four Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a polynomial-time classification of rank-four
+segment-order profiles on simple four-regular carriers
+whose cuts separating two nonsingleton shores all have
+size at least six. The new cases have two block cycles.
+One cycle visits each of its supports once, or revisits
+just one support. The other has an exceptional
+parallel-link quotient. A weighted path test and
+explicit geometric construction reduce these cases
+to cycle-square or finite obstructions. A free
+support always allows a realization under the cut
+bound. The unrestricted maximum-degree-four
+recognition problem remains open.
+\end{abstract}
+
+\section{Classification and definitions}
+
+A contact carrier is a simple graph with a line at
+each vertex and a designated intersection at each
+edge. A vertex is free or prescribes two separated
+blocks of contacts, each having two edges in the
+four-regular case. At a prescribed support the
+two blocks are separated in either orientation.
+A layout may be taken generic. The carrier
+reduction~\cite[Theorem 1]{orders} gives the
+equivalent rank-four, point-degree-two non-strict
+segment problem, with overlaps and ordinary
+crossings allowed. We use the same generic
+model when proving nonexistence.
+
+With all splits prescribed, make a block occurrence
+per block, joining the occurrences sharing a mark.
+The resulting degree-two graph is a union of
+cycles. Each cycle projects to a closed trail.
+For two colors, a support is shared if it is
+visited in both and private if its two visits
+are on the same trail. A circuit obtained by
+erasing all shared labels along one trail
+gives a quotient of links between its private
+occurrences. Keep the original expanded path
+for each link. A direct link has no shared
+supports on that path.
+
+\begin{theorem}\label{thm:highcut}
+There is a polynomial-time recognition algorithm
+for profiles on connected simple four-regular
+carriers with every essential cut of size at least six,
+where an essential cut has at least two vertices
+on each shore. Every affirmative profile has
+a rational layout. A profile with a free
+support is always affirmative.
+\end{theorem}
+
+Here is the decision on fully prescribed profiles.
+\begin{itemize}
+\item At most six supports are decided by the
+      exact \(K_5\) and octahedral
+      catalogues~\cite{orders,chart}.
+\item One block cycle is always realizable
+      by~\cite[Theorem 8]{cycles}.
+      At least three are always realizable
+      by~\cite[Theorem 5]{closed}.
+\item For two cycles, if both visit each support
+      once, use the classification of two
+      spanning cycles~\cite[Theorem 12]{cluster}.
+      If one is simple and one has just
+      one private support, use the two-path
+      classification~\cite[Corollary 13]{subdivision}.
+\item If both have just one private support,
+      apply~\cite[Theorem 1]{pair}.
+      If both have at least two, or one has
+      at least two and its private word passes
+      the band test, apply~\cite[Theorem 8]{closed}.
+\item In the remaining cases the cycle with
+      at least two private supports has a
+      loopless exceptional quotient. The first
+      part of Theorem~\ref{thm:exception}
+      reduces a simple opposite cycle to
+      a possible cycle-square instance or
+      gives an affirmative answer. The second
+      part decides the case of one opposite
+      private support.
+\end{itemize}
+
+We only need the two parallel-bundle exceptions
+of~\cite[Lemma 3]{short}. The first is a doubled
+cycle on \(k\ge3\) retained private supports.
+At each support each block uses one link in
+each adjacent bundle, and transporting block
+names around the cycle changes the names.
+The second is four parallel links on two
+private supports, whose unordered two-pair
+partitions differ. In the first case a pair
+of links is a parallel bundle. In the
+four-parallel case, pair links opposite at
+both ends, giving two pairs. Each pair
+contains at least one shared support since
+two direct links cannot have the same ends.
+After designating one pair as mixed, choose
+the block names so every other link is
+low at both ends or high at both ends.
+Each of the two mixed links goes from
+low at one private end to high at the
+other. Orient from low to high.
+
+\begin{theorem}\label{thm:exception}
+Take a connected simple four-regular carrier
+with all splits prescribed and exactly two
+block cycles. Suppose one of them has a
+loopless exceptional quotient and the
+other has at most one private support.
+\begin{enumerate}
+\item If that other cycle has no private
+supports, every profile on at least
+seven supports is realizable except
+possibly on a cycle-square carrier.
+On a cycle square, the full split
+classification of~\cite[Theorem 33]{cycles}
+decides the profile.
+\item If that other cycle has one private
+support, the profile is realizable except
+when the exceptional quotient is four
+parallel links and the two opposite
+pairs are each a two-shared-support path
+of the other color. That seven-support
+profile is infeasible.
+\end{enumerate}
+These two statements do not require an
+essential cut bound.
+\end{theorem}
+
+\section{Solving a single pair of links}
+
+Call the exceptional color blue and the
+other red. Group the shared supports by
+their blue link, except that the two
+chosen mixed links form one group.
+The red induced graph in each group
+is a linear forest. With red a simple
+cycle a group is a proper subset,
+because each other blue pair has an
+active link. With one private red support,
+the whole red graph on the shared set
+is a union of two paths.
+
+Use the two-frame coordinates of~\cite{closed},
+with ordinates \(p\) at \(x=-1\) and \(q\) at
+\(x=1\). Red edges require
+\(\lvert\Delta p\rvert<\lvert\Delta q\rvert\)
+and blue edges the reverse. If red has a
+private support, orient its two paths
+from the same low block toward the high
+block. Their low ends should have
+negative \(p\), and their high ends
+positive \(p\). In any proper group
+at most one red run contains both ends
+of a whole red path. Order the runs
+containing only low endpoints first,
+then the run with both endpoints if
+present, then the runs with only high
+endpoints. Orient that whole path low
+to high. The other runs can be oriented
+either way, and runs with no path endpoints
+can be put anywhere. Place gaps so all
+required signs hold after a translation.
+This construction respects any given
+intrarun gaps.
+
+On an ordinary active blue link we
+can assign consecutive ranks along
+the link for \(q\), and consecutive
+\(p\)-ranks in the chosen order just
+described. This has all weak distance
+inequalities, since the own-color
+difference on an edge is one and
+the other is at least one. Tie
+comparisons only join consecutive
+ranks, hence form acyclic directed
+subgraphs of paths. Make an arbitrarily
+small strict perturbation as in the
+two-frame lemma. Translate \(p\) to
+satisfy the private red threshold if
+needed. If the link is direct, only
+its private--private \(q\)-token is
+needed. After all local computations,
+each ordinary group can be translated
+arbitrarily far along \(q\) into its
+low or high band. All intergroup
+edges are red and can be made to
+satisfy their strict inequality.
+
+\paragraph{Long mixed links.}
+Suppose the larger mixed link has
+at least two shared supports. In
+their low-to-high orders, assign
+the two lists \(A_i,B_j\) ordinates
+\(q_{A_i}=i\), \(q_{B_j}=j+c\).
+If both have size at least two,
+try the half-integer shifts which
+give strictly overlapping intervals.
+If the second contains one shared
+support try the midpoint of each
+gap of the first. If it is direct,
+put its one token in an open gap,
+and no overlap test is needed.
+These are the overlap options in
+the proof of~\cite[Theorem 5]{closed}.
+The weighted red-run lemma
+\cite[Lemma 6]{closed}, with the colors
+exchanged, constructs \(p\) exactly
+when every blue edge inside one red
+run has a nonmonotone \(q\)-subpath.
+We can use the red run ordering
+above for the private threshold,
+since the intra-run distances do
+not depend on their orientation or
+relative placement. This gives a
+drawing whenever one shift passes.
+The blue private graph is a subgraph
+of a cycle or a single edge, hence
+Laman-sparse for the frame compression.
+
+If all shifts fail, the two lists
+form one red run, alternating
+between the lists. Indeed, each
+red middle vertex of a two-edge
+obstruction can forbid at most one
+shift, and the count of shifts equals
+the number of possible interior
+positions on a path spanning the
+two lists. The proof in~\cite{closed}
+gives the same count for lists of
+sizes two and one, when failure
+means the three-point alternating
+path. In an alternating failing
+run the two low-to-high index
+sequences have opposite directions
+along red. If they went in the
+same direction, two adjacent
+interior vertices of an alternating
+four-term sequence would forbid
+the same shift. If both lists have
+size at least two, this is
+inconsistent with the shift count.
+For a single tap in one list, the
+other list determines the direction.
+
+Thus a failed pair forms a strip.
+Its taps are consecutive along red,
+the two blue links alternately use
+every other tap, and the first two
+taps meet one private end, the last
+two meet the other. The induced
+marked edges on this run and its
+private ends are those of a squared
+path. A long strip has at least
+three taps and has a definite
+orientation in red relative to
+the two private ends.
+
+\paragraph{Short mixed links.}
+A pair with one direct link and
+one tap is a single-tap strip,
+with no orientation needed.
+For a pair with one tap on each link, if they
+are adjacent in red they form a
+two-tap strip, again with no
+orientation needed. If the taps are
+not red-adjacent, give them both
+\(q=0\) and distinct \(p\)-values.
+Their red threshold signs, if
+prescribed, can be chosen separately.
+Use the ordinary bands for all the
+other links. Red edges from one group
+to another satisfy their inequalities
+by the \(q\)-separation, and neither
+color has an edge between the tied
+taps. Each blue private end needs
+one of the taps below the other,
+with reverse orders at the two
+ends.
+
+For the two ends \(U,V\), use near-vertical
+lines \(x=1\pm\epsilon(y-y_0)\) with \(y_0\ne0\).
+Their intersections with the two shared lines
+at \(q=0\) have reversed \(y\)-orders since
+the \(p\)'s differ. Assign the signs to
+match the required blocks.
+Any other blue private line can be
+taken of the form \(x=1+\epsilon(ay+b)\).
+Assign its old private--private contacts
+distinct fixed ordinates in their
+prescribed bands.
+Their graph consists of paths:
+for the doubled cycle the chosen
+two-tap bundle has no direct link
+and the remaining direct graph
+is a subgraph of the other path
+between \(U,V\). In the four-parallel
+case there is at most one direct
+link. If that direct link is
+\(UV\), choose \(y_0\) in its
+required band. Otherwise choose
+\(y_0\) distinct from all private
+contact ordinates. In the coordinates
+\(( (x-1)/\epsilon,y)\), place
+the ordinates of the directed
+private path contacts at arbitrary
+horizontal coordinates, except for
+the known intersections on the
+two fixed end lines. Connect each
+pair of contact points along a
+support. Distinct ordinates permit
+these line equations. The free
+horizontal coordinates can be
+chosen to keep connected lines
+distinct. If the whole path from
+\(U\) to \(V\) has length two,
+the middle line cannot equal an
+end line, because that would put
+one of the prescribed contacts
+at \(y_0\). All private comparisons
+survive for small positive
+\(\epsilon\), and the generic
+perturbation gives a rational
+drawing. With one private red
+support, use its vertical line
+at \(x=-1\).
+
+For the order calculation, the tap with
+coordinates \((p,0)\) intersects the end line
+\(x=1+s\epsilon(y-y_0)\), \(s\in\{-1,1\}\), at
+\[
+ y=\frac{s\epsilon p y_0}{2+s\epsilon p}.
+\]
+For two different taps the difference of their
+ordinates has the sign of \(s y_0(p_2-p_1)\)
+for sufficiently small positive \(\epsilon\).
+One can therefore choose the sign at \(U\);
+the reversed sign at \(V\) sorts the other
+mixed block. The ordinary tap values and the
+direct-contact ordinates in the strict bands
+stay on their original sides of these two taps.
+
+\section{When all pairs are strips}
+
+It suffices to treat the case in which no choice
+of mixed pair yields a drawing by the preceding
+section. Each blue pair is then a strip.
+For \(k\ge3\) the strips are the bundles around
+the doubled cycle. When \(k=2\) they are the
+two opposite pairs of the four parallel links.
+Every strip has at least one tap. In a long
+strip the paths are obtained by alternately
+taking taps along the two parity classes.
+A short strip has the same marked pairs in
+either choice of orientation. Two consecutive
+taps are connected in red, and, when traversed
+from the first private end to the second, each
+of the two blue paths moves forward through its
+own taps. In a long strip the last two taps are
+the only blue neighbors of the second private
+end in that strip.
+
+We use reversible shortening in the following
+form. A support with four different neighbors
+can be removed if each block's two neighbors
+are not already joined by a marked edge. Make
+those two edges the new marks. A generic drawing
+of the shortened profile puts these marks at
+different points. Add the original support
+close to the line through the two marks and
+restore the four old contacts in their
+respective neighborhoods. Taking a rational
+generic line sufficiently close preserves all
+strict orders and gives the required split.
+Thus an affirmative shortened drawing gives
+an affirmative original drawing. We apply
+shortening only to prove affirmative cases.
+
+\paragraph{Red is a simple cycle.}
+First let the blue quotient have \(k\ge3\)
+retained supports. If the cyclic order of
+the strips in red disagrees, up to reversal,
+with the bundle order of the blue doubled
+cycle, some two adjacent blue strips are
+not adjacent in red. This can only happen
+for \(k\ge4\). Remove their common private
+end \(U\), joining one path from each strip
+at each of its two blocks. No new pair of
+taps in different strips was joined in
+either color. A shortcut from the far
+private end \(T\) of one strip to a tap
+of the other was unmarked because \(T\)
+is not an end of the other strip. When
+two direct links join, their far ends
+are distinct and nonadjacent in the blue
+private ring, and were unmarked.
+The resulting shorter doubled cycle is
+still inconsistent: the transport across
+its new bundle is the old transport
+across the two bundles. Use the combined
+pair as mixed. The two tap groups have
+no red edge between them. With at least
+three taps the all-failure alternative
+would require a single red run, or the
+direct-link case succeeds. With two taps
+use the short tied-tap construction if
+both paths are active, or the long path
+with a direct token if one is direct.
+This constructs the shorter drawing and
+then the original drawing.
+
+Suppose instead that the cyclic orders agree.
+Choose a common direction. A strip is aligned
+if its first taps in red meet its preceding
+private end. A short strip can be made
+aligned. If all are aligned, the carrier is
+the square of the cyclic order obtained by
+putting each private support between its
+two strips. Within each strip the two
+colors supply the distance-one and
+distance-two edges between taps. Across
+a private support the adjacent red taps
+have distance two, and the incident blue
+edges supply exactly the required
+contacts with that support. Direct links
+between successive private supports in
+the single-tap case also have distance two.
+This identifies the cyclic order for the
+cycle-square test.
+
+If a long strip is reversed, let \(P,S\)
+be the preceding strip and the reversed
+strip with private ends \(T,U\) and
+\(U,V\), respectively. Remove \(U\) as
+above. The only red edge between \(P,S\)
+joins the last tap of \(P\) to the first
+tap of \(S\). That first tap of the
+reversed strip is not adjacent to \(U\)
+in either of the two blue paths through \(S\).
+Hence this red edge cannot be one of the
+shortcuts. The only possible shortcut with
+a private end uses a direct path from \(T\)
+and a tap of \(S\); it is unmarked because
+\(T\) is not an end of \(S\).
+At least one of the new links contains a tap
+from each member of \(P,S\), and neither
+new link is direct, since \(S\) is long.
+The new pair is a blue bundle if \(k>3\).
+For \(k=3\) the surviving four links have
+different endpoint splits. Each of the
+two new links is opposite its mate at both
+ends, so they can be used as the designated
+mixed pair in either case.
+Any all-failure strip would have both
+links traversable in the same red direction
+when read from \(T\) to \(V\). A link using
+both old strips advances in the direction
+from \(P\) to \(S\). A link taking at least
+two taps of the reversed strip advances
+the other way when traversed from \(T\) to
+\(V\). Such a link exists because \(S\)
+has at least three taps taken alternately
+by its two paths. These comparisons disprove
+the single alternating run failure. The
+weighted construction and reinsertion give
+an affirmative drawing.
+
+For \(k=2\), use the two strips between the
+same private poles. If they can be put
+end-to-end around the red cycle with matched
+poles, the carrier is again the corresponding
+cycle square. Otherwise both strips are long
+and start at the same pole in red order.
+Shorten a strip longer than three taps by
+deleting its first tap. Its new red edge
+goes from the other strip to the second
+tap, which had no red or blue contact with
+that end of the other strip. Its new blue
+edge joins the first private pole to the third
+tap, which it did not contact. This preserves
+the strip, its orientation and the partitions
+on the two poles. Reduce to three taps in
+each. Write the red order \(X,Y,Z,P,Q,R\).
+The blocks on the poles can be taken as
+\(XP\mid YQ\) and \(ZQ\mid YR\).
+Indeed the two pole partitions use the two
+different matchings between the strips,
+and simultaneous reversal of the red order
+and interchange of the poles swaps the two
+possibilities. This eight-support profile
+has the rational drawing in
+Table~\ref{tab:bases}. Reinsertion completes
+the proof for a simple red cycle.
+
+\paragraph{Red has one private support.}
+Each strip is contained in one of the two
+red paths between visits to \(W\), and
+each red path contains at least two taps.
+For \(k\ge3\), choose adjacent blue strips
+from different red paths. Shorten their
+common private end as before. No red edge
+joins the two tap groups, and the sole new
+possibility of an already marked pair is
+the direct--direct shortcut with \(k=3\).
+This would require a direct link in all
+three strips. A failing pair with a direct
+link has just one tap, so there would be
+three taps in all, contradicting the two
+red path lengths. The new pair can therefore
+be mixed. It cannot be an all-failure
+alternating run, since the old strips lie
+in different red paths. Use the same long
+or short construction as for a misordered
+ring and reinsert the removed support.
+
+If \(k=2\), each strip is exactly one
+red path. A long one can be shortened at
+an end by the previous strip rule. The
+new red shortcut goes from \(W\) to the
+second tap, which was interior to a path
+of at least three taps. The new blue
+shortcut is again unmarked. If either
+strip was long, reduce to lengths
+\((3,2)\), keeping the long orientation
+of the first. There are two relative
+matchings: fix the direction along the
+three taps and put the two-tap path's
+endpoints in the same or different
+blocks at \(W\) and at the first pole
+relative to the first tap's block.
+Table~\ref{tab:bases} gives both layouts.
+If the two lengths are \((2,2)\), all
+three private supports contact the same
+four taps. Each split is one of the
+two cross-pairings between the two red
+paths. The blue poles use different
+ones, so \(W\) agrees with precisely one.
+This is the seven-support obstruction of
+the other companion~\cite[Section 6]{closed}.
+In its labels the red paths are \(0,1\)
+and \(2,3\) and the split on \(W=6\) is
+\(02\mid13\). The poles 4 and 5 use
+\(02\mid13\) and \(03\mid12\).
+Its determinant sign refutation applies
+to the original segment model by the
+generic carrier reduction. This proves
+Theorem~\ref{thm:exception}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{c|rrrrrrrr}
+support &0&1&2&3&4&5&6&7\\ \hline
+twisted \(3,3\), \(m\)&-65&-121&129&105&138&-69&69&-142\\
+twisted \(3,3\), \(b\)&124&-11&26&-93&-25&66&9&104\\
+one private \(3,2\) I, \(m\)&131&51&58&-79&40&45&-124&-24\\
+one private \(3,2\) I, \(b\)&63&119&-125&90&-128&-21&7&18\\
+one private \(3,2\) II, \(m\)&8&-36&81&35&37&26&146&-5\\
+one private \(3,2\) II, \(b\)&-140&47&-3&64&18&22&105&149
+\end{tabular}
+\caption{Rational bases \(y=mx+b\).
+The twisted case has cyclic words \(012345\)
+and \(6027461753\).
+The one-private cases share the blue word
+\(502645163\), with red words \(7012743\)
+and \(7012734\), respectively. Each word
+closes back to its first character.}
+\label{tab:bases}
+\end{table}
+
+\section{Recognition and the cut boundary}
+
+The cases of Section 1 exhaust the fully
+prescribed profiles, which proves the
+classification in Theorem~\ref{thm:highcut}.
+The occurrence cycles, private counts,
+cancellations and parallel bundle tests
+can be computed by graph walks. For each
+possibly mixed pair, test the listed shifts
+using its induced red runs. There are
+linearly many shifts per pair and only
+polynomially many pair and path tests.
+Once all pairs are strips, a cyclic
+comparison or the indicated shortening
+and base table decides the answer. A
+shortening removes one support, and the
+cycle-square test is applied with the
+cyclic order already identified. The
+small order catalogues are fixed. The
+cut hypothesis can also be checked in
+polynomial time. For each set of at most
+five edges, delete those edges and use
+subset-sum dynamic programming on component
+sizes to test for a union of size between
+two and \(n-2\).
+This is a bound for recognition; the
+successive generic choices do not give a
+polynomial bit-length bound for the
+constructed coordinates here.
+
+To handle a free support, prescribe a
+two-and-two split at each free support
+temporarily. If there are two resulting
+block cycles, pick one previously free
+support and remove its two block pairings.
+When its two visits were on separate
+cycles, both other pairings join these
+cycles into one. When both visits were
+on the same cycle, one alternative
+pairing closes the two resulting paths
+separately, yielding three cycles in
+total. Thus one of the realizable
+one-cycle or at-least-three-cycle cases
+applies. Discard the auxiliary split
+conditions in the resulting drawing.
+
+\begin{corollary}
+Let a connected simple carrier have
+exactly two degree-three supports and
+all its other supports of degree four.
+Suppose every essential cut has size
+at least five. If at least one support
+is free, it has a generic rational
+layout for every prescription at the
+other supports.
+\end{corollary}
+
+\begin{proof}
+The degree-three supports are nonadjacent,
+since otherwise their two-vertex shore
+has cut size four. Complete by adding
+their edge, using the singleton block
+at any prescribed degree-three support.
+A free support stays free. An old
+essential five-cut separates the two
+odd-degree supports by the parity of a
+degree sum. Consequently every essential
+cut of the completed carrier has size
+at least six. Apply Theorem~\ref{thm:highcut}
+and delete the auxiliary contact.
+\end{proof}
+
+The completed quartic carrier also
+gives a sufficient test in the fully
+prescribed nearquartic case. A negative
+completion need not be a negative
+restriction. Cuts of size four or less
+in a dense carrier, and the effect of
+removing the added contact from a
+negative completion, remain separate
+questions for the unrestricted problem
+of Dobler et al.~\cite{dobler}.
+
+\section{Reproducibility}
+
+The replay checks the three drawings of
+Table~\ref{tab:bases}, the mixed weighted
+shift with several red runs, and the
+tied-tap construction when the private
+direct edges span both fixed poles.
+It checks all \(2{,}696\) literal
+point--segment incidences and
+nonincidences for these five layouts.
+It also replays the exact seven-support
+sign refutation and checks the two
+types of change of pairing at a free
+support. From the repository root run
+\begin{verbatim}
+base=research/rank-four-segment-orders/laman-directions
+dir=$base/low-private-trail
+out=$(mktemp)
+python3 -B "$dir/replay.py" > "$out"
+cmp "$dir/results.json" "$out"
+lake env lean -DwarningAsError=true "$dir/LowPrivateTrail.lean"
+\end{verbatim}
+Lean verifies the rational bridge formula
+and the strict sign comparison for its
+two taps. The graph reductions, the strip
+classification and the polynomial
+recognition algorithm are written proofs.
+
+\paragraph{AI use.}
+GPT-6.2 Sol and GPT-6.2 Astra worked on the
+two-trail geometric case distinction and
+shortening proof. GPT-6.2 Sol implemented the
+rational replay and prepared the manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+Representing hypergraphs by point-line incidences.
+\emph{Discrete Mathematics \& Theoretical Computer Science}, 2026.
+\href{https://arxiv.org/html/2411.13985v4#S7}{Section 7 of arXiv v4}.
+\bibitem{orders}
+C. C. Hsu. A line-order reduction for rank-four segment representability.
+Companion manuscript, 2026. \texttt{../../paper.pdf}.
+\bibitem{chart}
+C. C. Hsu. Common affine charts for split segment orders.
+Companion manuscript, 2026. \texttt{../../projective-chart/paper.pdf}.
+\bibitem{cycles}
+C. C. Hsu. One block cycle in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../../single-block-cycle/paper.pdf}.
+\bibitem{closed}
+C. C. Hsu. Separating closed block trails in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../two-closed-separation/paper.pdf}.
+\bibitem{cluster}
+C. C. Hsu. Clustered realizations of block cycles in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../../clustered-blocks/paper.pdf}.
+\bibitem{subdivision}
+C. C. Hsu. Shared subdivisions of rank-four segment carriers.
+Companion manuscript, 2026. \texttt{../../shared-subdivision/paper.pdf}.
+\bibitem{pair}
+C. C. Hsu. Two repeated supports in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../single-private-pair/paper.pdf}.
+\bibitem{short}
+C. C. Hsu. Short block cycles in quartic segment orders.
+Companion manuscript, 2026. \texttt{../high-connectivity-stress/paper.pdf}.
+\end{thebibliography}
+\end{document}

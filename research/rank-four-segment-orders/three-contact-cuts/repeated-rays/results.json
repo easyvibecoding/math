@@ -1,0 +1,153 @@
+{
+  "finite": {
+    "double_pair_types": 36,
+    "fixed_types_checked": {
+      "opposite_boundary": 24,
+      "opposite_enclosing": 24,
+      "same_enclosing": 24,
+      "same_extreme": 48,
+      "same_middle": 24
+    },
+    "joint_plus_single_size": {
+      "7": 96
+    },
+    "same_blocks_pairs": {
+      "(0, 2)": 2304,
+      "(2, 3)": 2304
+    },
+    "single_reversal_size": {
+      "5": 144,
+      "6": 48
+    }
+  },
+  "method_failure": {
+    "free_lines": [
+      [
+        "2",
+        "-1",
+        "6"
+      ],
+      [
+        "0",
+        "-1",
+        "-10"
+      ],
+      [
+        "-3",
+        "-1",
+        "-10"
+      ],
+      [
+        "10",
+        "-1",
+        "3"
+      ],
+      [
+        "5",
+        "-1",
+        "-3"
+      ],
+      [
+        "6",
+        "-1",
+        "8"
+      ]
+    ],
+    "left_types": [
+      [
+        "C",
+        0,
+        1
+      ],
+      [
+        "I",
+        0
+      ],
+      [
+        "I",
+        1
+      ]
+    ],
+    "literal": {
+      "literal_pairs": 264,
+      "points": 22,
+      "segments": 12,
+      "supports": 6
+    },
+    "right_types": [
+      [
+        "C",
+        0,
+        2
+      ],
+      [
+        "I",
+        2
+      ]
+    ],
+    "sufficient_far_parameter": 32
+  },
+  "weak_chart": {
+    "literal": {
+      "literal_pairs": 264,
+      "points": 22,
+      "segments": 12,
+      "supports": 6
+    },
+    "mode": [
+      "I",
+      1
+    ],
+    "old_marks": [
+      [
+        "4",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "-3"
+      ]
+    ],
+    "origin_denominator": "701791/6549518",
+    "source": [
+      [
+        "80",
+        "0"
+      ],
+      [
+        "10",
+        "6"
+      ],
+      [
+        "-120",
+        "0"
+      ],
+      [
+        "1",
+        "120"
+      ]
+    ],
+    "target": [
+      [
+        "160",
+        "0"
+      ],
+      [
+        "80",
+        "0"
+      ],
+      [
+        "41",
+        "40"
+      ],
+      [
+        "42",
+        "-40"
+      ]
+    ]
+  }
+}

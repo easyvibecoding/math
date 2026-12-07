@@ -1,0 +1,548 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Short Block Cycles in Quartic Segment Orders},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Short Block Cycles\\in Quartic Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a simple four-regular carrier with every edge cut
+between vertex sets of size at least two of size at least six.
+A prescribed induced block cycle shorter than half the carrier
+suffices for exact rank-four segment realizability. On
+triangle-free carriers the length threshold improves to
+two thirds and permits a matching of chords. The proof lifts three independent relations
+among direction rows from the cycle and its suppressed
+complement. An infinite family at the triangle-free threshold
+has rational drawings at every size by paired insertion.
+For these same profiles, tying the cycle's abscissas
+rules out every choice of the remaining abscissas
+compatible with the blocks.
+\end{abstract}
+
+\section{Results}
+
+We use the rank-four contact model of the carrier
+reduction~\cite{orders} for Dobler et al.'s non-strict segment
+problem \cite[Section 7]{dobler}. A support is a vertex of a
+simple graph, an edge marks an intersection, and each
+split separates two unordered blocks of size at most two.
+Free supports may be given any split for a sufficient
+construction. The result lifts generic lines to
+distinct points and segments with exactly the prescribed
+incidences, using two private pins in each split gap.
+Ordinary crossings and overlaps are allowed.
+
+Let \(G\) be simple and four-regular on \(n\) vertices.
+Assume throughout the positive result that
+\begin{equation}\label{eq:cut}
+ |\partial S|\ge6\qquad(2\le|S|\le n-2).
+\end{equation}
+Let \(C\) be a simple cycle with \(k\) vertices.
+At each vertex of \(C\), its two cycle contacts are one
+specified block. Call \(C\) a block cycle.
+Delete its edges. In components that meet a support
+outside \(C\), suppress the degree-two supports of \(C\).
+Parallel edges are retained. Leave any components
+formed entirely of degree-two supports as cycles.
+Let \(J\) be the union of the resulting parts.
+Assume that suppression creates no loops.
+For induced \(C\), this always holds, since no
+suppressed path uses two supports of \(C\) and a
+single intermediate support has two distinct neighbors.
+
+\begin{theorem}\label{thm:short}
+The contact profile described above has a rational
+realization if \(k<n/2\).
+For a triangle-free \(G\), it has one if \(k<2n/3\).
+Regardless of these bounds, it has one if \(J\)
+has at least two connected components.
+\end{theorem}
+
+The bound \(k<2n/3\) includes any prescribed induced
+square of a square torus of side at least four, with
+arbitrary permissible splits at all remaining supports.
+More generally, if \(G\) is triangle-free and the chords
+of \(C\) form a matching, every suppressed path uses at
+most two supports of \(C\). A loop would then require
+two parallel original contacts or a triangle. Thus the
+loopless hypothesis holds, including for the six-vertex
+rectangular block cycle with one chord in a square torus.
+
+\section{Counting independent direction relations}
+
+In a nonvertical chart a candidate contact abscissa \(t_e\)
+on \(e=uv\) imposes the row
+\[
+              (s_u-s_v)t_e+b_u-b_v=0.
+\]
+For a vertex set \(S\), let its induced matrix consist
+of these rows for edges within \(S\).
+Remove the two columns for one pinned support.
+The closure criterion \cite[Theorem 1]{abscissas}
+gives a rational generic drawing with any strict block
+separations at \(t\) if every induced set \(S\), \(|S|\ge2\),
+has rank at most \(2|S|-3\).
+
+\begin{lemma}\label{lem:rank}
+Under \eqref{eq:cut}, suppose \(t\) separates all specified
+blocks strictly and each vertex has at least two different
+incident abscissas. The induced rank conditions follow
+from three independent relations among the full graph's
+direction rows.
+\end{lemma}
+\begin{proof}
+There are \(2n\) rows, so three relations give full
+rank at most \(2n-3\). For each deleted support \(v\),
+pin a different support anywhere in \(G-v\).
+The two columns of \(v\) are independent on two
+incident rows whose parameters are different.
+They are zero on all rows of \(G-v\), so the full
+rank is at least the rank for \(G-v\) plus two.
+Thus the latter is at most \(2n-5\) as required.
+For all smaller sets the number of rows is already at
+most \(2|S|-3\), since \(2|E(S)|=4|S|-|\partial S|\).
+\end{proof}
+
+\section{Static labels after suppression}
+
+For a loopless multigraph of maximum degree four endowed
+with two blocks of size at most two at split supports,
+temporarily name the two blocks \(T,U\).
+For an edge with two split ends and opposite names, direct a
+mixed arc from its \(U\) end to its \(T\) end.
+Say a naming has a directed digon if two mixed arcs go
+between the same original supports in opposite directions.
+
+\begin{lemma}\label{lem:parallel}
+If the block names can be chosen to avoid all directed
+digons, there are rational scalar labels strictly
+separating the blocks.
+In a loopless four-regular connected multigraph with
+all supports split, such naming is possible unless it
+is a doubled cycle with an inconsistent set of relative
+flips, or two vertices with four parallel edges and
+different unordered splits. In either exception,
+subdividing one parallel edge with a free degree-two
+support suffices.
+\end{lemma}
+\begin{proof}
+For the first part, give each \(UU\) component a common
+threshold sign. It has at most two mixed arcs with tails
+in the component, by the unused \(U\)-slot count.
+These components are paths, singletons or cycles,
+allowing cycles of two parallel \(UU\) edges.
+Mixed arcs require increasing threshold magnitudes when
+their signs agree. To choose signs, repeat the
+directed Brooks argument of~\cite[Lemma 3]{abscissas}.
+An inclusion-minimal failing set of sign components
+must have two distinct external predecessors and
+successors per component, or one can color a component
+opposite its sole predecessor or successor.
+There is no actual internal directed cycle with at
+most two outgoing arcs and no digon.
+The minimal quotient must therefore be simple with
+indegree and outdegree two. Directed Brooks gives two
+acyclic classes unless the quotient is a bidirected
+odd cycle \cite[Theorem 1.2]{brooks}.
+In that exception leave just one adjacent
+same-sign pair of components. Their two original
+mixed arcs cannot form a digon, so still no
+actual same-sign directed cycle exists.
+Choose nonzero thresholds of increasing magnitude on
+same-sign mixed arcs, with \(T\) toward zero.
+Each edge then has an open interval of allowed values,
+as in the cited proof, so rational labels exist.
+
+For the second part, a parallel pair imposes a relative
+flip only if both ends use opposite block names on its
+two edges. In that case one relative flip makes both
+names match and avoids a digon. For three
+parallel edges, each end uses one name twice and its
+other name once. If the two minority incidences
+are at the same edge, match their names.
+If they are different, match their minority names
+to the other end's majority names, leaving just
+one mixed arc. Thus each relevant bundle imposes
+one binary relation on flips.
+An inconsistent cycle of such relations would use
+at least two ports for each neighbor at every
+vertex on the cycle. The degree bound forces exactly
+two parallel contacts to each neighbor and no further
+edges. By connectedness, this is the entire doubled
+cycle. Subdividing an edge removes one relation of
+that cycle and introduces only edges touching a
+free support, which do not create mixed arcs.
+Four parallel contacts form an isolated two-vertex
+component. Its two splits can be matched if they
+agree as unordered partitions. Otherwise subdivision
+reduces the parallel bundle to three and the preceding
+argument applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:short}]
+At each retained free support first choose any split
+into two pairs. Take the resulting split of the original
+edges at each retained support as the split of its
+corresponding edges in \(J\). Consider any connected component of \(J\)
+containing retained degree-four supports. If it has \(r\)
+supports, it has \(2r\) edges. By
+Lemma~\ref{lem:parallel}, it admits static labels without
+subdivision or by keeping one degree-two support on a
+parallel path. Such a path exists in every bundle with
+parallel edges, by simplicity of \(G\).
+The kept degree-two support is free in the complement,
+since its two contacts there are in the same block
+of the full profile.
+
+Give each edge of the resulting component its
+static label as an abscissa. The resulting system
+has a pair of constant vectors in its coefficient
+kernel, so has at least two independent row
+relations without any kept support, and at least
+one with a kept support. Indeed, keeping one support
+adds one edge and two columns.
+Copy a shortcut label to both contacts along its
+suppressed path. An edge row relation lifts by
+copying the coefficient of that row along the path,
+orienting the rows consistently. The columns
+at internal supports cancel. This lift is injective
+on row relations, since the substituted paths
+are edge-disjoint.
+
+Choose the complement labels in \((1,2)\) by
+affine rescaling in each of these components.
+For each all-degree-two cycle in \(J\), choose a
+constant label in \((1,2)\) and obtain one relation
+from that cycle. Give all edges of \(C\)
+abscissa zero. They supply one more row
+relation by summing their intercept differences
+around \(C\). Its edge support is disjoint from
+those of the complement relations. The strict
+block constraints now hold everywhere with at least
+two distinct values at each support. At cycle supports
+there are zero and positive values. If \(J\)
+has at least two connected components, their
+relations and the cycle's supply three.
+
+If \(J\) is connected, failure to get two
+relations by this construction requires the
+doubled cycle or parallel-edge exception of
+Lemma~\ref{lem:parallel}. The short length bounds
+leave at least one retained support, so the single
+component is a degree-four part. In a doubled
+cycle every parallel pair uses at least one suppressed
+support, so \(k\ge n-k\). In a triangle-free \(G\),
+a parallel pair using only one suppressed support
+would consist of an unsubdivided edge and a path of
+length two forming a triangle. Thus each parallel
+pair uses at least two suppressed supports in total,
+giving \(k\ge2(n-k)\). The two-vertex exception does not occur under
+the claimed strict length bounds: \(k\ge3\)
+in general and \(k\ge4\) when triangle-free.
+Hence the appropriate length bound ensures three
+relations. Apply Lemma~\ref{lem:rank} and the closure
+criterion, with a positive tolerance preserving all
+strict comparisons.
+\end{proof}
+
+
+\section{Exact limit of tying a single cycle}
+
+\begin{theorem}\label{thm:exact-tie}
+Assume \eqref{eq:cut}, fix a full split profile, and
+let \(C\) be a simple block cycle as above. Suppose
+\(J\) is connected, loopless and has a support outside
+\(C\). There is a compatible abscissa-closure candidate
+with every contact of \(C\) tied if and only if \(J\)
+is neither of the two exceptional split multigraphs
+of Lemma~\ref{lem:parallel}. These exceptions are
+a doubled cycle with inconsistent relative flips,
+and four parallel contacts on two supports with
+different unordered splits at the two ends.
+\end{theorem}
+
+\begin{proof}
+Outside the exceptions, the proof of
+Theorem~\ref{thm:short} uses no kept support. It supplies
+two relations from \(J\) and one from \(C\) with the
+desired tied labels. Apply Lemma~\ref{lem:rank}.
+
+For the converse put the common value at zero.
+Subtract the common intercept of the cycle supports
+from all intercepts and write \(B_i\) for the remaining
+intercept at a retained support \(i\).
+On a suppressed path joining \(i,j\), all
+intermediate supports were on \(C\), hence their
+intercepts are zero. Each path contact there belongs
+to the other block and is nonzero. Two contacts at
+one intermediate support have the same sign.
+Thus all abscissas along an indirect path have one
+common nonzero sign, and all its intermediate slopes
+agree. With end labels \(x_i,x_j\) this gives
+\[
+ s_i-s_j=\frac{B_j}{x_j}-\frac{B_i}{x_i}.
+\]
+If two links \(P,Q\) of a parallel bundle are both
+indirect, subtract these identities. The resulting
+equation is
+\[
+ B_i\frac{x_{i,Q}-x_{i,P}}{x_{i,P}x_{i,Q}}
+ =
+ B_j\frac{x_{j,Q}-x_{j,P}}{x_{j,P}x_{j,Q}}.
+\]
+The respective denominator signs are the same.
+If one link \(P\) is a direct contact of value \(t\),
+substituting the indirect equation into the direct
+row gives
+\[
+ B_i\frac{x_{i,Q}-t}{x_{i,Q}}
+ =
+ B_j\frac{x_{j,Q}-t}{x_{j,Q}}.
+\]
+Here the denominators also have the same sign, and
+the argument allows \(t=0\). Simplicity excludes
+two direct links in a bundle.
+
+Consequently if both \(B\)'s are nonzero, all
+pairwise weak order comparisons of the parallel
+contacts agree after possibly reversing one end
+according to the relative signs of the two
+intercepts. In a doubled cycle with inconsistent
+flips, the two marks of every bundle are in different
+blocks at each end. If one \(B_i\) is zero, strictness
+forces all \(B\)'s to be zero by propagation. If none
+are zero, their signs would give consistent relative
+flips of the blocks, a contradiction. For four
+parallel contacts, a zero intercept forces the other
+to vanish by using a strictly separated pair at that
+other end. With both intercepts nonzero the common
+weak order determines the unique two-versus-two
+partition, up to reversal. Distinct prescribed
+unordered splits are impossible.
+
+In either exception all intercepts vanish. Every
+parallel bundle contains an indirect link, since the
+carrier is simple. Those links connect all retained
+supports and their nonzero contacts force all
+retained slopes equal. Every cycle support belongs
+to one of the suppressed paths, so its slope has
+that same value. Even over the reals there is
+only a constant coefficient solution. The pinned
+matrix has full column rank and the abscissa
+closure criterion rejects.
+\end{proof}
+
+The smallest four-parallel exception also fails for
+untied candidates. It has two retained supports \(A,B\),
+one direct link between them, and three length-two
+paths via the three supports of a triangular block cycle.
+This is a split \(K_5\). The \(A\) and \(B\) marks on
+each triangle side must lie on the same open ray
+outside its two corners. In the arrangement of the
+three side lines, each such ray separates the same
+two chambers for \(A\) and \(B\).
+Along \(A\) these three chamber adjacencies form a
+path through four distinct chambers, since each
+side-line sign changes only once. Both transversals
+cross exactly the same three rays and therefore
+traverse the same chamber path up to reversal.
+Their own contact lies in one common open chamber
+and occupies the same slot in the two oriented
+crossing orders. The unique two-versus-two split
+on each transversal must consequently pair that
+contact with the same triangle side. Different
+unordered splits are impossible in the original
+segment model by the generic-layout reduction.
+\section{The tied cycle at the length threshold}
+
+\begin{theorem}\label{thm:barrier}
+For every odd \(r\ge5\) there is a triangle-free
+carrier satisfying \eqref{eq:cut}, on \(3r\) supports
+with an induced block cycle \(C\) on \(2r\) supports,
+for which no compatible candidate in the abscissa
+closure has all the contacts of \(C\) at one abscissa.
+Every profile in this family has a generic rational
+drawing with freely placed abscissas.
+\end{theorem}
+
+\begin{proof}
+Use \(r\) retained supports \(R_i\) and \(2r\)
+cycle supports \(U_i^0,U_i^1\), indexed modulo \(r\).
+Join each \(U_i^a\) to \(R_i,R_{i+1}\).
+On the \(U\)'s take the cycle that lists indices
+\(0,2,\ldots,2(r-1)\) modulo \(r\), first for
+\(a=0\), then for \(a=1\).
+This cycle is induced, and adjacent indices differ
+by two modulo \(r\). Their \(R\)-neighbor pairs
+are disjoint, so there is no triangle.
+At each \(U\) split the two cycle contacts from
+its two \(R\) contacts. At \(R_i\) pair one
+contact with index \(i-1\) and one with index \(i\).
+Use the straight pairing of superscripts except at
+the retained support \(R_0\), where swap the superscripts.
+
+For the cut bound, if the \(R\)'s occur on both
+sides, along their cyclic index set at least two
+consecutive pairs are separated. Each such pair
+has two length-two paths through its \(U\)'s, so
+contributes at least two cut edges. If the cycle
+\(C\) is also split, its cut size adds at least
+two. If all \(U\)'s are on one side, every
+\(R\) on the other contributes four edges.
+If all \(R\)'s are on one side and the other side
+contains at least two \(U\)'s, they each contribute
+two edges to the \(R\)'s, and a proper split of
+the \(U\) cycle adds at least two. If all \(U\)'s
+lie on the other side, their contacts to the \(R\)'s
+already exceed the bound. These cases prove
+\eqref{eq:cut}.
+
+The suppressed complement is a doubled cycle.
+Each parallel pair lies in different blocks
+at both ends. The straight and swapped
+superscripts give exactly one reversed
+relative flip around the cycle. Theorem~\ref{thm:exact-tie}
+therefore excludes tied candidates.
+
+It remains to construct the drawings without the tie.
+The following rows give integer pairs \((s,b)\) for
+the case \(r=5\). Columns are indexed \(i=0,\ldots,4\).
+The intersections of \(y=sx+b\) are rational.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|rrrrr}
+ &0&1&2&3&4\\ \hline
+R_i&(-897,5065)&(4082,5159)&(6372,-5080)&(9670,-2100)&(177,-4315)\\
+U_i^0&(7789,-11896)&(-7761,5940)&(-10539,7042)&(-4704,1765)&(-3390,-2065)\\
+U_i^1&(-2424,-2477)&(-5643,-7160)&(9070,-4124)&(-6422,-4020)&(-8178,-7367)
+\end{array}
+\]
+Direct rational crossing comparisons check every split
+and every literal point--segment incidence for this base.
+
+Suppose a generic drawing is given at an odd \(r\).
+In the \(r+2\) profile, insert \(R_r,R_{r+1}\) in the
+retained cyclic order between \(R_{r-1}\) and \(R_0\).
+Use \(R_{r-1}\) as the initial line for both new supports.
+The final perturbation will distinguish the three lines.
+The old \(U_{r-1}^a\) will attach to \(R_{r-1},R_r\);
+the new \(U_r^a\) attaches to \(R_r,R_{r+1}\);
+and the new \(U_{r+1}^a\) attaches to \(R_{r+1},R_0\).
+The limiting lines of \(U_r^a,U_{r+1}^a\) are
+respectively the old \(U_{r-2}^a,U_{r-1}^a\).
+
+The cyclic \(U\) order for each superscript lists all
+even indices, then all odd indices. It therefore inserts
+the two new \(U\) supports just after their respective
+parents in that order. If a parent is the line \(L\)
+and its old successor is \(M\), choose the copy
+\((1-\epsilon)L+\epsilon M\), using line equations
+with the coefficient of \(y\) fixed at \(-1\).
+For \(0<\epsilon<1\), the new two cycle contacts
+are transverse at the old \(L\cap M\).
+The marks can coincide here because they belong
+to the same block on the copy. Every transverse
+marked intersection with a retained support tends
+to its designated old mark as \(\epsilon\to0\).
+
+On old \(U_{r-2}^a\), the retained marks stay
+as before. On old \(U_{r-1}^a\), both retained
+marks tend to the mark at \(R_{r-1}\) in
+its required block. On \(U_r^a\), both
+retained marks tend to the old mark on \(U_{r-2}^a\)
+at \(R_{r-1}\). On \(U_{r+1}^a\), they
+tend to the two old retained marks on
+\(U_{r-1}^a\). The altered cycle marks tend
+to the corresponding old cycle marks in each case.
+All these limits give strict separation.
+At the two new \(R\) supports the four marks
+tend to the four at \(R_{r-1}\), in its straight
+pairing, interchanging the names of its two consecutive
+bundles at \(R_r\). The changed contacts at
+\(R_0\) inherit its existing swapped pairing.
+The remaining comparisons are preserved.
+
+For small positive rational \(\epsilon\), all
+marked pairs are transverse and all cross-block
+inequalities hold. A further generic rational
+perturbation of the new lines makes every line
+nonparallel to every other and removes all triple
+concurrences. It can leave every old line fixed:
+the old lines are already generic and the new
+coefficients vary independently in open neighborhoods.
+This is an extension from \(r\) to \(r+2\).
+The base and the induction cover every specified
+odd \(r\).
+\end{proof}
+
+\section{Scope and checks}
+
+The positive result applies within dense quartic cores,
+including when the rigidity-cluster reduction
+\cite{clusters} keeps the whole carrier.
+Theorem~\ref{thm:barrier} shows an exact limit of the
+common-abscissa strategy on a realizable family.
+The general recognition question remains open.
+
+The exact replay tests square tori with induced and
+chorded cycles, a compressed
+complement with two repaired components, and
+tied-cycle failures through 33 supports at the
+length threshold. It also checks the loopless
+criterion on mixed direct and indirect links
+including a direct contact tied at zero, an
+untied rational ten-support control, and the
+three-side \(K_5\) boundary. It builds the untied family
+through 39 supports, retaining every old support
+line at each insertion. Together the positive
+layouts check 63,096 literal point--segment pairs.
+Lean checks the scalar transport and line interpolation
+identities, order transport through a direct contact, and the numerical rank and edge-cut implications.
+The constructive geometry and the all-input
+tied-cycle obstruction are written proofs.
+
+\begin{verbatim}
+base=research/rank-four-segment-orders/laman-directions
+dir=$base/high-connectivity-stress
+out=$(mktemp -d)
+python3 -B "$dir/replay.py" > "$out/results.json"
+cmp "$dir/results.json" "$out/results.json"
+lake env lean -DwarningAsError=true "$dir/HighConnectivityStress.lean"
+\end{verbatim}
+
+\paragraph{AI use.}
+GPT-6.2 Astra proposed pooling independent direction
+relations from different block cycles.
+GPT-6.2 Sol derived the short induced-cycle criterion,
+the tied-cycle obstruction and the paired insertion,
+and assisted with exact replay and writing.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. G. Kobourov, D. Mondal and M. N\"ollenburg,
+\emph{Representing Hypergraphs by Point-Line Incidences},
+\href{https://dmtcs.episciences.org/en/articles/15876}{DMTCS, 2026}.
+\bibitem{orders}
+C. C. Hsu, \emph{A Line-Order Reduction for Rank-Four Segment
+Representability}, \href{https://doi.org/10.5281/zenodo.24766918}{v2}.
+\bibitem{abscissas}
+C. C. Hsu, \emph{Contact Abscissas and Rigidity in Rank-Four
+Segment Orders}, companion \texttt{../paper.pdf}.
+\bibitem{brooks}
+P. Aboulker and G. Aubian, \emph{Four proofs of the directed
+Brooks' Theorem}, \href{https://arxiv.org/abs/2109.01600v2}{arXiv v2}.
+\bibitem{clusters}
+C. C. Hsu, \emph{Decomposing Rank-Four Segment Orders into
+Rigidity Clusters}, companion \texttt{../rigidity-clusters/paper.pdf}.
+\end{thebibliography}
+\end{document}

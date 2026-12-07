@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,
+  pdftitle={Forcing Orders at a Saturated Rank-Four Seam},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Forcing Orders at a Saturated Rank-Four Seam}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study an interface where two configurations of line segments
+share a supporting line with four marked contacts. A five-support
+example forces the full order on its distinguished support. It needs
+more than four contacts on each of the four neighbouring supports
+if placed directly over the interface. We show that any realizable,
+standalone add-on extending the old marks and splits and forcing
+both within-block comparisons requires at least ten supports.
+The last nine-support case reduces to ten matchings, each with a
+rational counterexample. We also give an exact augmentation of
+the full sixteen-support configuration. It preserves the reserved
+contacts and admits the prescribed orders on both shared supports,
+but reverses the normalized ratio comparison used with a fixed
+background.
+\end{abstract}
+
+\section{The old seam and the question}
+
+Dobler et al.\ ask for the recognition complexity of non-strict
+segment representations of hypergraphs of rank four and vertex
+degree two~\cite[Section 7]{dobler}. A representation assigns distinct
+plane points to vertices and distinct straight segments to hyperedges.
+A point is on a segment if and only if the corresponding vertex is
+incident to that hyperedge. Crossings and overlaps are allowed.
+
+We work with the marked intersection formulation~\cite[Theorem 1]{lineorders}.
+A simple graph records the supports and one specified contact for each
+marked edge. On a split support, the specified contacts form two
+consecutive blocks of at most two marks each. The order along the line
+is read up to reversal. For a generic layout, assign two fresh points in
+the gap between the blocks, avoiding other support intersections.
+Use the two segment hulls of each block and both fresh points. A
+specified contact belongs to one segment of each of its two supports.
+Each fresh point belongs to both segments of its own support. This
+encodes the split and gives exact incidences, rank at most four and
+point degree two. If one block disappears on restriction, the remaining
+support is free. The reduction in~\cite[Theorem 1]{lineorders} also
+perturbs coincident supports to generic distinct lines while preserving
+strict orders of the specified points. Thus such orders can be
+analyzed in generic layouts of these encodings.
+
+Table~\ref{tab:old} lists the sixteen-support fixture from the
+fixed-background construction of~\cite[Proposition 2]{joint}.
+Row \(Y\) has blocks \(\{E,R\}\) and \(\{P,F\}\). Read the line
+from the first block toward the second. The intended order is
+\[
+                   EY<RY<PY<FY.
+\]
+The reserved \(R\)-contacts are \(RY,RW,RS\). A compatible
+augmentation keeps all old contacts and all old partitions on
+restriction. A support with four old marks has no spare contact.
+A three-mark support may accept one new contact in its old singleton
+block. The old formulation also has a second shared support, \(Z\).
+The two physical orders must interact after affine normalization
+of each triangle.
+
+Proposition~\ref{prop:five} gives a five-support comparison in
+isolation. Theorem~\ref{thm:bound} gives a contact-budget lower bound
+for standalone compatible add-ons. Theorem~\ref{thm:counterexample}
+gives two full segment witnesses and isolates the ratio comparison
+that can fail when the old supports move.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c@{\qquad}l c@{\qquad}l c@{\qquad}l c@{\qquad}l}
+\toprule
+Support & Blocks & Support & Blocks & Support & Blocks & Support & Blocks\\
+\midrule
+\(X\) & \(AP\mid BQ\) & \(Y\) & \(ER\mid FP\) & \(Z\) & \(GS\mid HQ\) & \(W\) & \(CR\mid DS\)\\
+\(P\) & \(X\mid QY\) & \(Q\) & \(X\mid PZ\) & \(R\) & \(Y\mid SW\) & \(S\) & \(Z\mid RW\)\\
+\(A\) & \(X\mid BH\) & \(B\) & \(C\mid AX\) & \(C\) & \(B\mid DW\) & \(D\) & \(E\mid CW\)\\
+\(E\) & \(D\mid FY\) & \(F\) & \(E\mid GY\) & \(G\) & \(Z\mid FH\) & \(H\) & \(Z\mid AG\)\\
+\bottomrule
+\end{tabular}
+\caption{The old supports, marked neighbours and splits. The block
+orders are read up to reversal. The row entries specify all 26 old
+contacts.}
+\label{tab:old}
+\end{table}
+
+\section{A five-support comparison and the contact cap}
+
+\begin{proposition}\label{prop:five}
+Take the marked graph \(K_5-01\) on supports \(0,\ldots,4\), with
+splits
+\[
+0:2\mid34,\quad 1:3\mid24,\quad 2:03\mid14,\quad
+3:04\mid12,\quad 4:02\mid13.
+\]
+Every realization gives the order \(3,1,0,2\) on support \(4\),
+up to reversal. After an affine normalization, the four
+coordinates may be \(0,B,A,1\) for any \(0<B<A<1\).
+The split encoding has 19 points and 10 segments.
+Placing supports \(3,1,0,2,4\) over \(E,R,P,F,Y\),
+respectively, uses five contacts on each of \(E,R,P,F\).
+\end{proposition}
+
+\begin{proof}
+Normalize the triangle on \(2,3,4\) by taking
+\(2:x+y=1\), \(3:x=0\), \(4:y=0\).
+Write \(a_i,b_i\) for the horizontal and vertical intercepts of
+line \(i=0,1\), and \(c_i\) for its \(x\)-coordinate on line \(2\).
+Its incidence equation gives \(c_i(b_i-a_i)=a_i(b_i-1)\).
+The separations on lines \(4,3,2\) give, respectively,
+\[
+\begin{aligned}
+\max(0,a_1)&<\min(a_0,1),\\
+\max(0,b_0)&<\min(b_1,1),\\
+\max(0,c_0)&<\min(c_1,1).
+\end{aligned}
+\]
+The mark on support \(3\) must be extreme in the order on
+support \(1\). It has horizontal coordinate zero and \(c_1>0\),
+so \(a_1>0\). Suppose \(a_0\geq 1\). Then \(b_0<1\)
+implies both \(b_0-a_0<0\) and \(a_0(b_0-1)<0\), hence \(c_0>0\).
+The split on support \(0\) places \(c_0\) outside the interval
+from \(0\) to \(a_0\). Thus \(c_0>a_0\geq 1\), contrary to
+the separation on support \(2\).
+The desired order follows from \(0<a_1<a_0<1\).
+
+For any \(0<B<A<1\), set \(a_0=A\), \(a_1=B\),
+\(b_0=(A+1)/2\) and \(b_1=2\).
+Then \(c_0=-A\), \(c_1=B/(2-B)\), and \(0<c_1<B\).
+These values verify all five splits. The three triangle supports are
+nonparallel. Within each of the pairs of intercepts and diagonal
+coordinates the markings differ, so no triangle support contains the
+intersection of \(0\) and \(1\). Their slope magnitudes satisfy
+\(2/B>b_0/A>1\), which also rules out parallelism.
+The lift places two fresh points on each of the five supports in
+addition to the nine contact points. The replay uses \(A=2/3,B=1/3\)
+and checks all segment incidences. The split graph is planar. Splitting
+each support into adjacent block vertices gives ten vertices and
+fourteen edges. The replay supplies and checks the oriented boundaries
+of six faces, with a single cyclic link at every vertex.
+
+The placement over the old seam reuses \(EY,RY,PY,FY,EF\).
+It needs the new contacts \(EP,ER,FP,FR\), two at each of the
+four neighbouring supports. Each has three old marks, and
+neither \(RW\) nor \(RS\) appears among the reused contacts.
+\end{proof}
+
+\begin{lemma}[Any placement using \(YR\) or \(YP\)]\label{lem:neighbor}
+In a compatible augmentation, each of these marked edges has at
+most one common marked neighbour. Consequently no marked
+copy of \(K_4\) or \(K_5\) with one edge removed can use that
+edge.
+\end{lemma}
+
+\begin{proof}
+All four neighbours of \(Y\) are fixed. No member of
+\(\{Y,W,S\}\) is in that list, and these are the three reserved
+neighbours of \(R\). The one available new contact at \(R\)
+therefore gives at most one common neighbour. The same argument uses
+\(\{Y,X,Q\}\) for \(P\). Every edge of either comparison graph has
+at least two common neighbours. This argument allows reusing an
+old contact whenever its two support labels agree.
+\end{proof}
+
+\section{Standalone compatible add-ons}
+
+\begin{theorem}\label{thm:bound}
+Let \(H\) be a realizable marked subgraph of a compatible
+augmentation of Table~\ref{tab:old}. The supports
+\(Y,E,F,P,R\) and all four edges incident to \(Y\) belong to \(H\).
+Use the partitions restricted from the augmentation.
+Suppose every realization of \(H\) gives \(EY<RY<PY<FY\)
+in the chosen orientation of \(Y\).
+Then \(H\) has at least ten supporting lines.
+\end{theorem}
+
+\begin{proof}
+First peel away supports of degree at most two outside
+\(\{Y,E,F,P,R\}\). Each deleted support can be reinserted in a
+generic layout. At each surviving neighbour, choose its contact
+within an open interval compatible with that neighbour's
+retained partition. Choose an exterior interval if the mark's
+block is empty after deletion. The two chosen points determine
+the new support in the case of two neighbours. Avoid the finite
+set of positions causing coincidences, parallelism or concurrence.
+The orientation on a line with two marks is free. A line with at
+most one surviving neighbour has additional freedom in its
+direction. Peeling therefore preserves the set of possible
+orders on \(Y\), because all four of its neighbours remain.
+
+In the peeled graph each of \(E,F,P,R\) must also have degree at
+least three. If such a support had at most two neighbours, temporarily
+delete it. At \(Y\), its block still has its other mark and the
+opposite block is separated by a strict gap. Choose the returning
+contact on either side of its block partner while keeping the two
+blocks separated. Any second neighbour supplies an open interval
+independent of this choice. The same reinsertion argument realizes
+both within-block orders. The vertices deleted in the first peeling
+step can then all be reinserted. This contradicts the forcing
+hypothesis.
+
+Now assume there are at most four supports besides \(Y,E,F,P,R\).
+With one spare mark each, \(R\) needs \(W\) or \(S\), and \(P\)
+needs \(X\) or \(Q\). If \(W\) remains, it needs two of \(C,D,S\)
+in addition to \(R\), because it has no spare. The four extra slots
+would then be occupied by \(W\), those two, and \(X\) or \(Q\).
+In this set \(X\) has only its contact to \(P\) and no spare.
+Alternatively \(Q\) has only its contact to \(P\) and at most
+one spare. Both violate the degree requirement.
+If \(X\) remains, it similarly needs two of \(A,B,Q\) in
+addition to \(P\), as well as \(W\) or \(S\) for \(R\).
+Then \(W\) can only use its contact to \(R\), while \(S\) has
+that contact and at most one spare. Hence both \(X,W\) are absent.
+
+The extra supports must include \(Q,S\). Each requires another
+old neighbour besides \(P,R\), respectively. With \(X,W\) absent,
+both require \(Z\). Now \(Z\) needs one of \(G,H\) to reach
+degree three. If the last support were \(H\), its only old
+neighbour present would be \(Z\), and it has at most one spare.
+Thus the unique remaining support set has nine elements,
+\[
+                       \{Y,E,F,P,R,Q,S,Z,G\}.
+\]
+Here \(E,G,P,Q,R,S\) each have at most two old neighbours
+present and must use their spare. The supports \(Y,Z\) have
+no spare. Among the other seven supports the new contacts form
+a matching, because each has at most one spare. Covering
+the six required endpoints leaves \(F\) unused, and forbids
+the existing edges \(PQ,RS\). There are
+\(15-3-3+1=10\) perfect matchings of these six supports
+avoiding both old edges.
+
+For each matching, take all old contacts induced on these nine
+supports and the three new contacts. Add each new mark to the
+appropriate old singleton block and restrict to this support set.
+Table~\ref{tab:match} and Table~\ref{tab:small-lines} give
+rational layouts of the ten resulting instances in which
+\(EY<RY<FY<PY\). Removing any old contacts omitted in \(H\)
+preserves the retained splits and all orders at \(Y\).
+Reinsert the peeled supports as above. Thus the second
+within-block order can fail even with the first in the desired
+order. This excludes every compatible standalone add-on on
+at most nine supports.
+\end{proof}
+
+\section{Both full orders survive, but the ratio can reverse}
+
+Use global coordinates \(Y:x=0,\ Z:y=0\). On the left,
+the center line is \(X\) and the private pair is \(P,Q\).
+On the right the corresponding supports are \(W\) and \(R,S\).
+Let \(\alpha\) be the center line's intercept on \(Y\) and
+\(\beta\) its intercept on \(Z\). In the normalized triangle
+of~\cite[Section 3]{joint}, the height of the first private
+contact on \(Y\) is \(\alpha(1-b)\), the horizontal position
+of the second on \(Z\) is \(\beta c\), and \(a,d\) are the
+horizontal positions of the private contacts on the center
+line divided by \(\beta\).
+The earlier obstruction uses the quantity
+\[
+                   \Xi=b\frac{d-c}{1-c}.
+\]
+The local split inequalities from~\cite[Equations (3)--(4)]{joint}
+give \(\Xi_L>a_L>a_R>\Xi_R\) under its anchor windows.
+The fixed-background proof obtains the opposite order of
+the two ratios from \(b_L<b_R,\ c_R<c_L,\ d_L<d_R\).
+
+\begin{theorem}\label{thm:counterexample}
+There is a compatible sixteen-support augmentation with the
+single new contact \(PR\), preserving \(RY,RW,RS\) and all the
+other old contacts. One realization gives
+\[
+          EY<RY<PY<FY,\qquad GZ<SZ<QZ<HZ.
+\]
+It satisfies the old normalized anchor windows and
+\(b_L<b_R,\ d_L<d_R\), but gives \(c_R>c_L\) and
+\(\Xi_L=2/5>9/100=\Xi_R\).
+A second realization of the same augmentation gives
+\(EY<RY<FY<PY\). Each is a literal representation of one
+59-point, 32-segment hypergraph of rank four and point degree two.
+\end{theorem}
+
+\begin{proof}
+Add \(PR\) to block \(\{X\}\) on \(P\) and block \(\{Y\}\)
+on \(R\). Their contact counts become four. Table~\ref{tab:lines}
+specifies all sixteen lines for the first witness. In those
+coordinates \(PR=(3/680,141/680)\).
+The relevant physical coordinates in the indicated orders are
+\[
+\begin{array}{c|rrrr}
+Y& EY=1/20 & RY=3/25 & PY=1/5 & FY=9/10\\
+Z& GZ=1/20 & SZ=28/135 & QZ=1/4 & HZ=4/5.
+\end{array}
+\]
+Normalizing separately gives
+\[
+\begin{array}{c|cc|ccccc}
+ &\alpha&\beta&a&d&b&c&\Xi\\ \hline
+ L&1&1&3/10&5/8&4/5&1/4&2/5\\
+ R&6/5&4/15&1/6&4/5&9/10&7/9&9/100.
+\end{array}
+\]
+The left markers \(AX,BX\) are at \(1/4,2/3\) in local
+coordinates and the right markers \(CW,DW\) are at \(1/5,3/4\).
+Thus \(1/4<a_L<d_L<2/3\) and \(a_R<1/5<3/4<d_R\).
+Changing just \(F\) to \(250x-50y+9=0\) gives new height
+\(FY=9/50\), strictly between \(RY\) and \(PY\), while
+the prescribed splits remain feasible.
+For both witnesses the exact replay lifts the line layouts with
+two fresh marks per support and checks every point against
+every segment. There are \(27\) specified contacts and \(32\)
+fresh marks.
+\end{proof}
+
+Write \(s=x(SZ)\), \(q=x(QZ)\) and suppose \(0<s<q\)
+and both intercepts on \(Z\) are positive. The exact comparison is
+\[
+                 c_R<c_L\quad\Longleftrightarrow\quad
+                 \frac{s}{q}<\frac{\beta_R}{\beta_L}.
+\]
+In the witness the right side compares \(112/135\) with \(4/15\).
+With the old fixed scales, \(\beta_R\geq\beta_L\) sufficed.
+The added mark \(PR\) uses the spare capacity and preserves the
+two blocks, yet the actual normalized comparison in the moving
+layout is reversed even when both indicated physical orders hold.
+
+\section{Certificates and scope}
+
+The accompanying \texttt{replay.py} uses exact fractions, reads
+the prior fixture and checks the eleven small layouts and the two
+full layouts. It enumerates the degree-feasible support subsets of
+size at most nine after the peeling step, allowing up to four
+fresh support names, and checks that all ten matchings are covered.
+For a line with coefficients \((a,b,c)\) and another with
+\((d,e,f)\), the marked point is
+\((bf-ce,cd-af)/(ae-bd)\). The checker requires all
+pair determinants to be nonzero and all intersections on a given
+support to be distinct.
+It verifies each declared split by sorting exact intersections and
+checks the segment hulls for unintended point incidences. Use
+\texttt{python3 -B replay.py} from this directory.
+
+\texttt{SeamReuse.lean} checks the real inequality for the
+five-support order, the abstract common-neighbour cap, the
+finite degree-cap test, and the algebra of the ratio reversal.
+The geometric peeling, the translation to literal segments and
+the ten rational line certificates are checked by the written
+arguments and the separate exact replay. The lower bound concerns
+a standalone subinstance with inherited constraints. It leaves
+open the possible effect of constraints elsewhere in the full
+augmentation, completions using ten or more supports, and
+reductions that change the old contact graph. In particular,
+the recognition complexity in~\cite[Section 7]{dobler} remains open.
+
+\appendix
+\section{Exact coefficient data}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l r l r l r}
+\toprule
+New contacts & Layout & New contacts & Layout & New contacts & Layout\\
+\midrule
+\(EG,PR,QS\) & 1 & \(EG,PS,QR\)&2 & \(EP,GR,QS\)&2\\
+\(EP,GS,QR\) & 2 & \(EQ,GR,PS\)&3 & \(EQ,GS,PR\)&4\\
+\(ER,GP,QS\) & 5 & \(ER,GQ,PS\)&3 & \(ES,GP,QR\)&5\\
+\(ES,GQ,PR\) & 6 & & & &\\
+\bottomrule
+\end{tabular}
+\caption{Complete boundary case at nine supports in
+Theorem~\ref{thm:bound}. Each layout gives \(EY<RY<FY<PY\),
+with the sign of the reading direction chosen as necessary.}
+\label{tab:match}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c r r r r r r r r r}
+\toprule
+Layout & \(Y\) & \(E\) & \(F\) & \(P\) & \(R\) & \(Q\) & \(S\) & \(Z\) & \(G\)\\
+\midrule
+1 & \(13,-27\)&\(6,27\)&\(-16,-19\)&\(14,28\)&\(-20,4\)&\(-3,-19\)&\(-12,22\)&\(17,19\)&\(3,-6\)\\
+2 & \(-4,-25\)&\(18,37\)&\(13,-38\)&\(-7,8\)&\(9,6\)&\(14,11\)&\(2,32\)&\(-13,36\)&\(-17,-19\)\\
+3 & \(-8,-3\)&\(16,14\)&\(-19,3\)&\(6,-22\)&\(5,-8\)&\(-16,-15\)&\(9,-14\)&\(15,5\)&\(3,-24\)\\
+4 & \(7,-11\)&\(0,34\)&\(18,-23\)&\(-18,-24\)&\(-19,30\)&\(9,21\)&\(-20,-31\)&\(-3,-5\)&\(-6,-9\)\\
+5 & \(-17,-5\)&\(17,-33\)&\(-1,20\)&\(-11,8\)&\(5,17\)&\(8,3\)&\(7,0\)&\(-5,-6\)&\(12,-14\)\\
+6 & \(13,-13\)&\(8,24\)&\(-2,11\)&\(18,33\)&\(6,31\)&\(-18,22\)&\(-20,-40\)&\(9,38\)&\(4,-25\)\\
+\bottomrule
+\end{tabular}
+\caption{Pairs \((m,c)\) for the lines \(y=mx+c\) realizing
+the matchings in Table~\ref{tab:match}.}
+\label{tab:small-lines}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c rrr @{\qquad} c rrr}
+\toprule
+Support & \(a\)&\(b\)&\(c\)& Support & \(a\)&\(b\)&\(c\)\\
+\midrule
+\(X\)&1&1&-1 & \(W\)&45&10&-12\\
+\(Y\)&1&0&0 & \(Z\)&0&1&0\\
+\(P\)&25&-15&3 & \(Q\)&4&-4&-1\\
+\(R\)&495&-25&3 & \(S\)&405&-10&-84\\
+\(A\)&27&-1&-6 & \(B\)&36&3&-25\\
+\(C\)&330&15&-32 & \(D\)&100&-10&-17\\
+\(E\)&120&-20&1 & \(F\)&170&-10&9\\
+\(G\)&20&-1&-1 & \(H\)&155&5&-124\\
+\bottomrule
+\end{tabular}
+\caption{The lines \(ax+by+c=0\) for the first
+sixteen-support witness of Theorem~\ref{thm:counterexample}.
+Replace the \(F\) row by \((250,-50,9)\) for the second.}
+\label{tab:lines}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg,
+\emph{Representing Hypergraphs by Point-Line Incidences},
+Discrete Mathematics \& Theoretical Computer Science.
+\href{https://doi.org/10.46298/dmtcs.15876}{DOI 10.46298/dmtcs.15876}.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+\bibitem{lineorders}
+C. C. Hsu,
+\emph{A Line-Order Reduction for Rank-Four Segment Representability},
+research manuscript, 2026.
+\bibitem{joint}
+C. C. Hsu,
+\emph{Joint Contact Orders for Rank-Four Segment Realizations},
+research manuscript, 2026.
+\end{thebibliography}
+
+\end{document}

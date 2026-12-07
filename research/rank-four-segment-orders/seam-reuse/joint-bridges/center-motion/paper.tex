@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={Disconnected Realizations and a Continuous Center Motion at Rank Four},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Disconnected Realizations and a Continuous Center Motion at Rank Four}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A rank-four segment hypergraph can admit valid embeddings
+on either side of a coordinate inequality while the two
+embeddings lie in different connected components. For
+the four-cycle attachments at a two-bridge instance, we
+prove that the side of \(QX\) relative to \(GH\) and the
+support \(Z\) is invariant along every continuous
+realization. Earlier rational witnesses show both sides
+occur for every one of the 256 attachment prescriptions.
+For one fully split instance we construct a different
+motion, moving five supports and crossing the equality
+\(y(PX)=y(QX)\) with all marked orders preserved. We
+certify every real parameter in the motion by exact
+polynomial inequalities. Thus the ordered-center
+hypothesis can fail within the same component, while
+the previously observed change of side across \(Z\)
+requires another component.
+\end{abstract}
+
+\section{The incidence model and earlier witnesses}
+
+In the non-strict segment model of Dobler
+et al.~\cite[Sections 2, 4.2, and 7]{dobler}, vertices
+are distinct points, hyperedges are distinct closed
+segments, and point-on-segment incidence is exact.
+Segments may cross and overlap. We consider rank at
+most four and point degree at most two.
+
+We use the marked supports of the earlier four-cycle
+attachment~\cite{cycle}. A contact labelled \(UV\)
+belongs to one segment on \(U\) and one on \(V\).
+A split support has two segments, each with an
+exclusive block of contacts and the same two overlap
+points. Their union is an interval on the supporting
+line. At the four new supports \(I,J,K,L\), each
+prescription chooses one of three singleton splits or
+a single segment for the whole row. We keep \(PR,QS\)
+and attach \(E,G,F,H\) to \(I,J,K,L\), respectively.
+
+The archived positive and negative-center-height
+witnesses for the all-singleton-port split have the
+same 76 point labels and the same incidences in all
+40 segments. They keep both axes \(Y:x=0\) and
+\(Z:y=0\), both segment hulls on \(Z\), and the
+coordinates of
+\[
+ EY,\ FY,\ GZ,\ HZ,\ PY,\ QZ,\ SZ
+\]
+and the two overlap points on \(Z\). The other support
+equations differ. The same marked orders
+\(EY<RY<PY<FY\) and \(GZ<SZ<QZ<HZ\) hold in both.
+Their \(y(QX)\) values are \(3/8\) and \(-3/20\).
+The full labelled prescription for our motion is in
+Appendix~\ref{sec:data}.
+
+Theorem~\ref{thm:separation} explains why these two
+types of witness cannot be joined even with all
+supports free. Theorem~\ref{thm:motion} constructs
+a continuous motion to a different failure of the
+ordered-center condition.
+
+\section{A side relation forced along continuous paths}
+
+\begin{lemma}\label{lem:three}
+Suppose three support intervals have three different
+pair contacts, each belonging to its own two intervals
+and excluded from the third. The three contact points
+are noncollinear.
+\end{lemma}
+\begin{proof}
+If the three points were collinear, the interval
+incident to the two outer points would contain their
+segment. It would also contain the middle point,
+which is excluded from that interval.
+\end{proof}
+
+\begin{theorem}\label{thm:separation}
+In every literal realization of any of the four-cycle
+prescriptions, both \(QX\) and \(GH\) lie off the
+support \(Z\). The sign of
+\[
+ \sigma=\det(HZ-GZ,QX-GZ)\det(HZ-GZ,GH-GZ)
+\]
+is invariant under nonsingular affine coordinate
+changes and is constant on connected sets of labelled
+realizations. For each of the 256 prescriptions,
+the archived witnesses have opposite signs of
+\(\sigma\). In particular the realization space is
+disconnected, including after quotienting by
+nonsingular affine changes.
+\end{theorem}
+\begin{proof}
+The intervals on \(Q,S,Z\) have exclusive pair contacts
+\(QS,SZ,QZ\). Lemma~\ref{lem:three} applies. If \(QX\)
+lay on \(Z\), then it and \(QZ\) would be two distinct
+points on both \(Q\) and \(Z\). The two supports would
+coincide. This would put \(QS,SZ,QZ\) on one line,
+contradicting the lemma. The intervals on \(G,H,Z\)
+likewise have exclusive pair contacts \(GH,GZ,HZ\).
+Thus \(GH\) cannot lie on \(Z\).
+
+Both determinants are therefore nonzero. The product
+is continuous in the labelled points, so its sign
+cannot change on a connected set. An affine coordinate
+change multiplies each determinant by the determinant
+of its linear part. Their product changes by a positive
+factor. The sign map descends continuously to the
+affine quotient.
+
+In the two archived layouts \(GZ=(1/20,0)\) and
+\(HZ=(4/5,0)\). The determinants for \(QX\) are
+\(9/32\) and \(-9/80\), and those for \(GH\) are
+\(50715/2624\) and \(35145/1448\). The earlier
+coverage theorem~\cite[Theorem 1]{cycle} supplies both
+layouts for each of the 256 prescriptions, with the
+old points unchanged within each layout. Hence
+\(\sigma\) takes both signs for each hypergraph.
+\end{proof}
+
+The proof uses the old contact triangles, so it is
+unaffected by movement of the outer supports, the
+axes becoming parallel, or reflection of the whole
+picture. It gives a continuous-motion restriction,
+while both signs occur among realizations of the
+same incidence data.
+
+\section{Why moving only the center line can fail}
+
+\begin{proposition}\label{prop:fixed}
+With \(A,B,P,Q\) held at their archived positive
+support equations, no horizontal \(X\) has the
+starting relative order of \(AX,PX,QX,BX\), allowing
+whole-line reversal.
+\end{proposition}
+\begin{proof}
+The four contacts are distinct along any valid path,
+so their relative order on \(X\), up to reversal,
+is preserved. At height \(h\) their \(x\)-coordinates
+are
+\[
+ \frac{2h+39}{162},\quad \frac{h-1/5}{2},\quad
+ h+\frac14,\quad \frac{163-3h}{243}.
+\]
+In increasing order, the first and last comparisons
+require \(h>276/395\) and \(h<409/984\).
+In decreasing order, the last and middle comparisons
+require \(h>409/984\) and \(h<-7/10\).
+Both systems are inconsistent.
+\end{proof}
+The other fixed-contact control pivots \(R\) about the
+initial \(RW=(-1/100,7/100)\), moving its \(y\)-intercept
+to \(-1/40\) with \(P\) unchanged. The new slope is
+\(-19/2\), and \(x(PR)=-9/460\). This violates the
+\(P\) block requirement \(x(PR)>x(PY)=0\) in that
+test~\cite{cycle}. The family below frees \(RW\) and
+moves \(P,Q\) along with \(X\).
+
+\clearpage
+\section{A joint motion across the ordered-center boundary}
+
+Use the axes \(Y:x=0\), \(Z:y=0\) and their increasing
+directions from the earlier to later block. Write
+\(p=y(PY)\), \(r=y(RY)\), \(q=x(QZ)\), \(s=x(SZ)\).
+The upper-sign condition of~\cite[Theorem 2]{cycle}
+requires \(p,q>0\) and
+\begin{equation}\label{eq:guard}
+ 0<x(PX)<x(QX),\qquad 0<y(QX)<y(PX).
+\end{equation}
+It uses the strict block separations and the affine
+contact equations, and permits either lower mark to
+be nonpositive.
+
+\begin{theorem}\label{thm:motion}
+For the fully split instance in
+Appendix~\ref{sec:data}, there is a continuous motion
+starting at the archived positive realization. It
+preserves all point--segment incidences and the full
+order of the points on every designated support.
+It keeps \(p,q>0\), \(0<x(PX)<x(QX)\) and
+\(y(QX)>0\). The height difference \(y(PX)-y(QX)\)
+is positive for \(0\le t<20/21\), zero at \(20/21\),
+and negative for \(20/21<t\le1\).
+\end{theorem}
+
+\begin{proof}
+Fix the supporting lines \(A,\ldots,L,W,Y,Z\) as in
+Table~\ref{tab:fixed}. This choice is part of the
+construction. Some contacts and overlap points on
+these lines move. For \(0\le t\le1\) use the five
+simultaneously varying equations
+\begin{align*}
+ P(t)&: y=2x+1/5-t/50,\\
+ Q(t)&: y=(1+4t/5)x-1/4-23t/160,\\
+ R(t)&: y=3x+1/10-t/50,\\
+ S(t)&: y=x/2-1/10+t/200,\\
+ X(t)&: y=(-1+21t/20)x+1-3t/10.
+\end{align*}
+All contacts are their specified line intersections.
+An overlap point stays at its archived affine fraction
+between the same two gap endpoints, as specified in
+Appendix~\ref{sec:data}. Its position varies
+continuously with those endpoints. Each original
+segment is the closed hull of its listed vertices.
+
+In these equations \(x(PX)=4/15\) and \(x(QX)=5/8\).
+Their heights therefore satisfy
+\[
+ y(PX)-y(QX)=\frac{43}{120}\left(1-\frac{21t}{20}\right).
+\]
+The boundary configuration has \(X:y=5/7\),
+parallel to \(Z\). They have no designated contact
+with each other. The remaining statements are
+certified for the whole closed interval by the
+polynomial verification below.
+\end{proof}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{ccccc}
+\toprule
+\(t\) & \(y(PX)\) & \(y(QX)\) & \(x(RW)\) & \(y(SW)\)\\
+\midrule
+\(0\) & \(11/15\) & \(3/8\) & \(-1/100\) & \(-1/20\)\\
+\(20/21\) & \(5/7\) & \(5/7\) & \(-101/18900\) & \(-229/4900\)\\
+\(1\) & \(107/150\) & \(117/160\) & \(-23/4500\) & \(-163/3500\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact initial, boundary, and endpoint data.
+The anchor \(RW\) moves. The two right coordinates
+stay negative throughout the motion.}
+\label{tab:path}
+\end{table}
+
+Throughout the path, the right-side conclusion
+\(x(PQ)<x(RS)<0\), \(x(RW)<0\), \(y(SW)<0\)
+continues to hold by the polynomial checks, including
+after \(y(PX)-y(QX)\) has changed sign.
+The ordinate \(y(QX)\) stays positive. The entire
+motion lies in the component of the archived
+positive realization.
+
+\section{Exact verification on a real interval}
+
+Represent each point by polynomial homogeneous
+coordinates \((u,v,d)\) with \(d>0\). At a designated
+intersection use the cross product of the two
+line equations, with its denominator's sign chosen
+at \(t=0\). An affine combination of two points
+with positive denominators has denominator equal
+to their product. Axis projections are injective on
+the lines, using \(y\) on \(Y\) and \(x\) elsewhere.
+The program verifies the projection coefficients and
+all marked denominators. It checks consecutive
+comparisons in each archived order and separates
+every pair of vertices by a strict coordinate
+inequality in at least one coordinate.
+
+The line equation vanishes identically for each of
+the 152 required incidences. Fixed orders place those
+points within their assigned hulls. For each of the
+2,888 other point--segment pairs, the checker
+requires either a strict line residual of either sign
+or a strict projected coordinate outside the segment
+interval. This disjunction allows a point on the
+full supporting line to stay outside the two segments.
+For example \(FY=(0,9/10)\) lies on \(X\) at \(t=1/3\),
+strictly before \(AX\) and outside both \(X\) segments.
+The source hypergraph places no restriction on this
+unmarked collinearity. Distinct segment memberships
+and exact incidence ensure distinct segments.
+
+Each required strict comparison, after multiplication
+by positive denominators, is on polynomials of degree
+at most five. For a polynomial
+\(\sum_{k=0}^{d}a_k t^k\) the checker starts with
+Bernstein coefficients
+\[
+ b_i=\sum_{k=0}^i \frac{\binom{i}{k}}{\binom{d}{k}}a_k .
+\]
+If every coefficient of an admissible alternative
+is positive, the inequality holds throughout that
+closed interval. Otherwise the checker halves the
+interval and computes both coefficient vectors by
+repeated adjacent averaging. Every interval tree
+covers the initial interval, including endpoints.
+For this family the largest subdivision depth is
+three, with 5,897 certified obligations (including
+the guard checks) and 5,906 accepted leaves.
+Each computation uses exact rational arithmetic.
+This certificate covers every real \(t\in[0,1]\).
+
+\paragraph{Reproducibility.}
+Run \texttt{python3 -B replay.py} from this directory.
+It reads two previously archived examples, and
+recomputes the path and all polynomial checks.
+Its output includes complete literal maps at \(20/21\)
+and \(1\). \texttt{CenterMotion.lean} checks the triangle
+and off-line lemmas, the sign-crossing argument,
+the two archived area products, the fixed-neighbor
+obstruction, and the height identity and signs.
+The interval and literal incidence certificates
+are independently executable exact arithmetic.
+
+The carrier is the non-split-planar instance
+of~\cite{cycle}. These results describe this carrier's
+realization space. The recognition complexity for
+general rank four and point degree two remains
+open~\cite[Section 7]{dobler}.
+
+\paragraph{AI use.}
+OpenAI Codex assisted mathematical derivation,
+certification, formalization and drafting.
+
+\clearpage
+\appendix
+\section{The labelled instance and its starting data}\label{sec:data}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{cc|cc}
+\toprule
+Support & Blocks & Support & Blocks\\
+\midrule
+\(A\)&\(X\mid BH\) & \(K\)&\(F\mid JL\)\\
+\(B\)&\(C\mid AX\) & \(L\)&\(H\mid IK\)\\
+\(C\)&\(B\mid DW\) & \(P\)&\(XR\mid QY\)\\
+\(D\)&\(E\mid CW\) & \(Q\)&\(XS\mid PZ\)\\
+\(E\)&\(DI\mid FY\) & \(R\)&\(YP\mid SW\)\\
+\(F\)&\(EK\mid GY\) & \(S\)&\(ZQ\mid RW\)\\
+\(G\)&\(JZ\mid FH\) & \(W\)&\(CR\mid DS\)\\
+\(H\)&\(LZ\mid AG\) & \(X\)&\(AP\mid BQ\)\\
+\(I\)&\(E\mid JL\) & \(Y\)&\(ER\mid FP\)\\
+\(J\)&\(G\mid IK\) & \(Z\)&\(GS\mid HQ\)\\
+\bottomrule
+\end{tabular}
+\caption{Each block gives the contacts on one segment,
+together with the two private overlap points for that
+support. An entry names the neighboring supports.}
+\label{tab:blocks}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{crrrcc}
+\toprule
+Support & \(a\) & \(b\) & \(c\) & earlier gap end & later gap end\\
+\midrule
+\(A\)&162&-2&-39&\(AX\)&\(AB\)\\
+\(B\)&-243&-3&163&\(BC\)&\(AB\)\\
+\(C\)&31152&-264&-325&\(CD\)&\(BC\)\\
+\(D\)&-22000&-220&897&\(DW\)&\(DE\)\\
+\(E\)&-1200&-20&1&\(EY\)&\(EI\)\\
+\(F\)&-140&-10&9&\(EF\)&\(FY\)\\
+\(G\)&980&-20&-49&\(GZ\)&\(FG\)\\
+\(H\)&-115&-1&92&\(GH\)&\(HZ\)\\
+\(I\)&79200&-44000&-216263&\(IJ\)&\(EI\)\\
+\(J\)&-2835&-63&-1186&\(IJ\)&\(GJ\)\\
+\(K\)&96600&-57500&73261&\(JK\)&\(FK\)\\
+\(L\)&-63960&-41000&-1869513&\(IL\)&\(HL\)\\
+\(W\)&240&220&-13&\(CW\)&\(DW\)\\
+\(Y\)&1&0&0&\(RY\)&\(PY\)\\
+\(Z\)&0&1&0&\(SZ\)&\(QZ\)\\
+\bottomrule
+\end{tabular}
+\caption{Fixed support coefficients \(ax+by+c=0\)
+and gap endpoints. The moving supports use
+\((PY,PR),(QZ,QS),(RW,RY),(SW,SZ),(PX,QX)\)
+in the order \(P,Q,R,S,X\).}
+\label{tab:fixed}
+\end{table}
+
+For a gap from \(A'\) to \(B'\) listed in
+Table~\ref{tab:fixed}, its two overlap points are
+\((1-w)A'+wB'\) for \(w=1/2,1/4\).
+On \(E\) the archived weights are \(443/707,443/1414\).
+The same formula applies to each of the five moving
+supports. These data reproduce the exact starting
+point positions, including the overlap points.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \&
+Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{cycle}
+C. C. Hsu. \emph{Four-Cycle Attachments and Upper-Sign
+Guards at Rank Four}. Local research draft at revision
+\texttt{02d6989}, 2026.
+\end{thebibliography}
+\end{document}

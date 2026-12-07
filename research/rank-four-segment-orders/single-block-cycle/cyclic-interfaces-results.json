@@ -1,0 +1,87 @@
+{
+  "five_pieces": {
+    "active_shared": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "components": 5,
+    "dyadic_scale_exponent": 10,
+    "grid_returns": 3,
+    "literal_pairs": 2613,
+    "marked_bundles": 1,
+    "points": 67,
+    "removed_marks_in_quotients": 18,
+    "segments": 39,
+    "smoothed_returns": 0,
+    "supports": 25
+  },
+  "fixed_limit_failure": {
+    "retained_order": [
+      "-1/100",
+      "1/100",
+      "1",
+      "2"
+    ]
+  },
+  "nine_pieces": {
+    "active_shared": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "components": 9,
+    "dyadic_scale_exponent": 12,
+    "grid_returns": 6,
+    "literal_pairs": 9675,
+    "marked_bundles": 3,
+    "points": 129,
+    "removed_marks_in_quotients": 36,
+    "segments": 75,
+    "smoothed_returns": 3,
+    "supports": 48
+  },
+  "twenty_one_pieces": {
+    "active_shared": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "components": 21,
+    "dyadic_scale_exponent": 13,
+    "grid_returns": 9,
+    "literal_pairs": 52569,
+    "marked_bundles": 3,
+    "points": 297,
+    "removed_marks_in_quotients": 66,
+    "segments": 177,
+    "smoothed_returns": 6,
+    "supports": 117
+  }
+}

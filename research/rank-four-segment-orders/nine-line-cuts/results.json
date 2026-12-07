@@ -1,0 +1,13 @@
+{
+  "certificate_sha256": "8dade5e76df8be132886cfddc4b3fb1ee2a427787d70ae926714d8cf2ecd052e",
+  "supports": 9,
+  "marked_intersections": 16,
+  "connectivity_deletions_checked": 46,
+  "automorphisms": 2,
+  "labelled_prescriptions": 19683,
+  "orbits": 9963,
+  "exact_geometry_certificates": 1938,
+  "literal_hypergraph_checks": 9963,
+  "points_per_literal_hypergraph": 34,
+  "segments_per_literal_hypergraph": 18
+}

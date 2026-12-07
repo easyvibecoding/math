@@ -1,0 +1,30 @@
+[
+  {
+    "supports": 8,
+    "marks": 14,
+    "points": 30,
+    "segments": 16,
+    "corner_gap": "1"
+  },
+  {
+    "supports": 10,
+    "marks": 17,
+    "points": 37,
+    "segments": 20,
+    "corner_gap": "1"
+  },
+  {
+    "supports": 14,
+    "marks": 23,
+    "points": 51,
+    "segments": 28,
+    "corner_gap": "1"
+  },
+  {
+    "supports": 20,
+    "marks": 32,
+    "points": 72,
+    "segments": 40,
+    "corner_gap": "1"
+  }
+]

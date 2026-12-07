@@ -1,0 +1,154 @@
+{
+  "charts": {
+    "0": {
+      "literal_checks": 5968,
+      "rational_cases": 12
+    },
+    "1": {
+      "literal_checks": 5968,
+      "rational_cases": 12
+    },
+    "2": {
+      "literal_checks": 5968,
+      "rational_cases": 12
+    },
+    "3": {
+      "literal_checks": 6464,
+      "rational_cases": 13
+    },
+    "4": {
+      "literal_checks": 5968,
+      "rational_cases": 12
+    },
+    "5": {
+      "literal_checks": 6464,
+      "rational_cases": 13
+    },
+    "6": {
+      "literal_checks": 5968,
+      "rational_cases": 12
+    },
+    "7": {
+      "literal_checks": 6464,
+      "rational_cases": 13
+    },
+    "8": {
+      "literal_checks": 5968,
+      "rational_cases": 12
+    }
+  },
+  "chirotope_layers": [
+    1,
+    10,
+    66,
+    315
+  ],
+  "stretchable_repairs": 366,
+  "two_table_component": {
+    "chart": 0,
+    "component_size": 2,
+    "permutation": [
+      2,
+      8,
+      1,
+      7,
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "profile": [
+      [
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ]
+    ],
+    "reoriented": [
+      1,
+      3,
+      4
+    ],
+    "sole_allowed_flip": [
+      3,
+      5,
+      7
+    ]
+  }
+}

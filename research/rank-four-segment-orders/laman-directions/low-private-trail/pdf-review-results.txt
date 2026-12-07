@@ -1,0 +1,8 @@
+twisted: 32 points, 16 segments, 512 exact point/segment checks, all intersections generic
+private-I: 32 points, 16 segments, 512 exact point/segment checks, all intersections generic
+private-II: 32 points, 16 segments, 512 exact point/segment checks, all intersections generic
+one-private enumeration pole match (0, 0): [['I'], ['II']]
+one-private enumeration pole match (1, 1): [['II'], ['I']]
+obstruction: 28 block comparisons; 280 necessary three-term disjunctions; [('forced', (6, 0, 2, 4, 5)), ('forced', (6, 0, 3, 4, 5)), ('forced', (6, 0, 1, 2, 4)), ('contradiction', (6, 0, 1, 2, 5))]
+tied-direct-path: 28 points, 14 segments, 392 exact point/segment checks, all intersections generic
+weighted-mixed: 36 points, 18 segments, 648 exact point/segment checks, all intersections generic

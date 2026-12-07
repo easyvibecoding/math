@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={Four-Cycle Attachments and Upper-Sign Guards at Rank Four},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Four-Cycle Attachments and Upper-Sign Guards at Rank Four}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We attach a marked four-cycle to a rank-four non-strict segment
+instance with two cross contacts. Each new support has three
+contacts. All 256 labelled split prescriptions admit exact
+rational representations in each of five regimes for the axis
+signs and centre order, for 1,280 verified representations.
+In particular the four-cycle preserves the earlier joint crossing
+inequality under its positive-left hypotheses and fails to force
+those hypotheses from incidence. We also prove that positivity of
+the two lower axis marks can be dropped when the upper marks are
+positive and the centre contacts remain ordered. An exact
+counterexample shows that this relaxation cannot be combined
+with the earlier relaxation of the centre order.
+\end{abstract}
+
+\section{The incidence problem and the four-cycle}
+
+Dobler et al.~\cite[Sections 4.2 and 7]{dobler} use distinct
+points for vertices and distinct closed segments for hyperedges.
+A vertex is on a segment exactly when it belongs to that
+hyperedge. Segments may overlap and cross. We study the open
+case with at most four vertices per hyperedge and at most two
+hyperedges through each vertex.
+
+The marked-support encoding~\cite{lineorders} designates one
+contact point for each specified pair of supports. We write
+\(UV\) for the contact of supports \(U,V\). A split support has
+two blocks of contacts and two additional points belonging to
+both of its segments. Each segment contains its own block.
+The two additional points force the segments onto one support.
+Since each segment has contacts exclusive to it, neither
+contains the other. On their common line, the exclusive blocks
+therefore lie on opposite sides of the overlap. An unsplit
+support uses a single segment for its designated contacts.
+
+We retain the two-bridge instance with \(PR\) and \(QS\)
+present~\cite{bridges,markers,triangle}. Its sixteen supports
+have 28 contacts and 32 overlap points. Attach
+\(E,G,F,H\) to \(I,J,K,L\), respectively, and add
+\(IJ,JK,KL,IL\). Each old port adds its contact to the old
+singleton. Table~\ref{tab:blocks} gives the full prescription.
+Only four old rows change, each from three contacts to four.
+Every new support has two cycle contacts and its port. Thus
+all four remain after iterative degree-two deletion with the
+old supports protected. Their split groups are the only choices.
+
+Theorem~\ref{thm:coverage} states the full coverage for this
+four-cycle and gives counterexamples to forcing the lower
+signs or centre order. Theorem~\ref{thm:upper} gives the
+stronger conditional crossing statement.
+Proposition~\ref{prop:rotation} tests the proposed strategy
+of moving only one support about a fixed crossing.
+
+\clearpage
+\section{Rational certificates for every cycle prescription}
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{cc|cc}
+\toprule
+Support & Contacts by block & Support & Contacts by block\\
+\midrule
+\(X\)&\(AP\mid BQ\)& \(A\)&\(X\mid BH\)\\
+\(Y\)&\(ER\mid FP\)& \(B\)&\(C\mid AX\)\\
+\(Z\)&\(GS\mid HQ\)& \(C\)&\(B\mid DW\)\\
+\(W\)&\(CR\mid DS\)& \(D\)&\(E\mid CW\)\\
+\(P\)&\(XR\mid QY\)& \(E\)&\(DI\mid FY\)\\
+\(Q\)&\(XS\mid PZ\)& \(F\)&\(EK\mid GY\)\\
+\(R\)&\(YP\mid SW\)& \(G\)&\(JZ\mid FH\)\\
+\(S\)&\(ZQ\mid RW\)& \(H\)&\(LZ\mid AG\)\\
+\midrule
+\(I\)& choose on \(\{E,J,L\}\)& \(J\)& choose on \(\{G,I,K\}\)\\
+\(K\)& choose on \(\{F,J,L\}\)& \(L\)& choose on \(\{H,I,K\}\)\\
+\bottomrule
+\end{tabular}
+\caption{Full labelled contact data. Each new support may
+choose any singleton against its complementary pair, or
+use a single block. For example, \(DI\mid FY\) on \(E\)
+means \(\{DE,EI\}\mid\{EF,EY\}\).}
+\label{tab:blocks}
+\end{table}
+
+For the layouts used below, put \(Y:x=0\), \(Z:y=0\) and
+orient each axis from the first old block to the second.
+Write
+\[
+ p=y(PY),\qquad r=y(RY),\qquad q=x(QZ),\qquad s=x(SZ).
+\]
+The block separations force \(r<p\) and \(s<q\) in this
+orientation. The individual signs compare these genuine
+contacts to the unmarked intersection \(O=Y\cap Z\).
+Set \(t=x(PQ)\), \(w=x(RS)\). Define the ordered centre by
+\begin{equation}\label{eq:center}
+  0<x(PX)<x(QX),\qquad 0<y(QX)<y(PX).
+\end{equation}
+The earlier weaker centre condition is
+\begin{equation}\label{eq:weak}
+  x(PX)>0,\qquad x(QX)>q,\qquad y(QX)>0 .
+\end{equation}
+
+\begin{theorem}\label{thm:coverage}
+Each of the \(4^4=256\) choices in Table~\ref{tab:blocks}
+has a rational segment representation in every row of
+Table~\ref{tab:signs}. All five rows have \(p,q>0\) and
+the full orders
+\[
+ EY<RY<PY<FY,\qquad GZ<SZ<QZ<HZ.
+\]
+For a choice with \(j\) unsplit new supports the hypergraph
+has \(76-2j\) points, \(40-j\) segments, rank four and point
+degree two. The witnesses in a given row keep the same
+coordinates for all 60 original points.
+\end{theorem}
+
+\begin{proof}
+At each new support the options are the three labelled
+singleton splits and the unsplit row. With \(j\) unsplit
+rows there are \(\binom 4j3^{4-j}\) prescriptions. For
+\(j=0,1,2,3,4\) these counts are \(81,108,54,12,1\).
+
+The rational certificate file specifies four new equations
+for each of the listed extensions of the old layouts.
+For every extension we order the three marked contacts on
+each new support. Its first and last contacts are the
+permitted singleton candidates. The union of the products
+of these choices is exactly all \(3^4=81\) fully split
+prescriptions in each row. This coverage uses labelled
+prescriptions throughout.
+
+For each covered prescription, place the two new overlap
+points on each new support in its open gap. Compute each
+closed segment as the hull of its block and overlap points.
+Old points keep their coordinates. The segment labels are
+matched by their original vertex sets, and the new
+incidences on \(E,G,F,H\) are specified in
+Table~\ref{tab:blocks}. For each proposed witness the
+replay computes the set of points on each segment. With
+endpoints \(A,B\), a point \(C\) is on the segment exactly
+when
+\[
+ \det(B-A,C-A)=0,\qquad
+ 0\le (B-A)\cdot(C-A)\le \lVert B-A\rVert^2 .
+\]
+All operations are rational. It checks equality with the
+prescribed vertex set and checks distinctness of points
+and segments. The fully split witnesses have 36 designated
+contacts and 40 overlap points.
+
+For an unsplit row remove its two overlap points and take
+the union of its two same-line segments. Since the two
+segments overlap, their union is a segment with precisely
+the three designated contacts among the remaining points.
+Each such operation decreases the point and segment
+counts by two and one, respectively. The replay verifies
+the literal incidence table for these cases as well.
+Every split block has at most two contacts, so its segment
+has at most four points. Every point belongs to exactly
+two segments. The fixed four-point segments in the old
+carrier give rank four.
+\end{proof}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{lccccrr}
+\toprule
+Layout & \(r\) & \(s\) & \(y(QX)\) & Eq.~\eqref{eq:center}
+ & \( (t,w) \) & \( (x(RW),y(SW)) \)\\
+\midrule
+Positive & \(1/10\) & \(1/5\) & \(3/8\) & yes
+ & \((-9/20,-2/25)\) & \((-1/100,-1/20)\)\\
+Lower mark on \(Y\) & \(-1/40\) & \(1/5\) & \(3/8\) & yes
+ & \((-9/20,-3/100)\) & \((-1/100,-1/20)\)\\
+Lower mark on \(Z\) & \(1/10\) & \(-1/40\) & \(3/8\) & yes
+ & \((-9/20,-7/200)\) & \((-1/10,-1/80)\)\\
+Centre height & \(3/25\) & \(1/5\) & \(-3/20\) & fails
+ & \((1/40,-1/125)\) & \((-1/50,1/20)\)\\
+Both relaxations & \(-18/5\) & \(3/5\) & \(1/5\) & fails
+ & \((3/10,11/20)\) & \((7/10,-1/20)\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact data common to each row's extensions.
+The rows use \(9,10,11,10,10\) sets of new line equations,
+respectively. The 256 segment prescriptions are derived
+and verified for each row.}
+\label{tab:signs}
+\end{table}
+
+These are alternative realizations of the same hypergraph
+for each given prescription. In particular the positive
+row has \(t<w<0\) and both right coordinates negative,
+while the centre-height row has \(y(SW)>0\). Thus the
+cycle cannot rule out the earlier side change. The two
+lower-mark rows show that the augmented incidences do not
+enforce the two lower positive signs even when
+\eqref{eq:center} holds. The last row has both upper marks
+positive, \(PX=(7/20,-17/20)\), \(QX=(6/5,1/5)\),
+and \(q=1\). It satisfies \eqref{eq:weak} and violates
+\(w<0\) and \(x(RW)<0\).
+
+The marked graph contains a \(K_{3,3}\) subdivision with
+branch parts \(\{A,Y,R\}\) and \(\{D,H,P\}\), using
+\[
+ ABCD,\ AH,\ AXP,\quad YED,\ YFGH,\ YP,\quad RWD,\ RSZH,\ RP .
+\]
+The split incidence graph contracts to the marked-support
+graph by identifying each support's two block vertices.
+Hence all the examples lie outside the split-planar
+class~\cite{triangle}. They leave the general recognition
+complexity in Dobler et al.~\cite[Section 7]{dobler} open.
+
+\clearpage
+\section{A conditional crossing inequality with two upper signs}
+
+Assume an affine chart as above with \(P,Q,R,S\) graphs
+of affine functions of \(x\). Use the same letters for
+their height functions and write
+\[
+ P(x)=p+hx,\quad Q(x)=m(x-q),\quad R(x)=r+kx,\quad
+ S(x)=n(x-s).
+\]
+In addition to \(t,w\), let \(u=x(PR)\) and \(v=x(QS)\).
+The contact equalities and the separated blocks on
+\(P,Q,R,S\) are those of Table~\ref{tab:blocks}.
+
+\begin{theorem}\label{thm:upper}
+Assume \(r<p\), \(s<q\), \(p>0\), \(q>0\) and
+\eqref{eq:center}. Then
+\[
+ t<w<0,\qquad x(RW)<0,\qquad y(SW)<0,\qquad r+ns>0.
+\]
+In particular at least one of \(r,s\) is positive.
+\end{theorem}
+
+\begin{proof}
+The blocks on \(P\) separate \(\{0,t\}\) and
+\(\{x(PX),u\}\). Since \(x(PX)>0\), the first block
+precedes the second. Since \(t<x(PX)<x(QX)\), the blocks
+\(\{q,t\}\) and \(\{x(QX),v\}\) on \(Q\) have the same
+orientation. Thus \(u>0\), \(x(QX),v>q\) and \(t<u,v\).
+The positive height at \(QX\) gives \(m>0\). Since
+\(P(x(PX))>Q(x(QX))>Q(x(PX))\) and \(P(t)=Q(t)\)
+with \(t<x(PX)\), we have \(h>m\). At \(u>0\),
+\(P(u)=R(u)\) and \(p>r\) imply \(k>h\).
+At \(v>q>s\) we have \(S(v)=Q(v)>0\) and
+\(n(v-s)=m(v-q)\), so \(0<n<m\).
+
+The positive difference \(P(0)-Q(0)=p+mq\) gives \(t<0\).
+At \(t\), the slope order and the positions \(u,v>t\)
+give
+\[
+ R(t)<P(t)=Q(t)<S(t).
+\]
+The slope of \(R-S\) is \(k-n>0\), so \(t<w\).
+At \(z=\max(u,v)\), we have
+\(R(z)\ge P(z)>Q(z)\ge S(z)\). This gives \(w<z\).
+
+Suppose \(w\ge0\). Separation of the \(R\) blocks
+\(\{0,u\}\) and \(\{x(RW),w\}\) forces \(u<w\).
+Since \(w<z\), this means \(w<v\).
+The \(S\) blocks \(\{s,v\}\) and \(\{w,x(SW)\}\)
+then force \(w<s\). But at \(u\), \(R(u)=P(u)>0\)
+and \(S(u)=n(u-s)<0\). This contradicts \(u<w\)
+and the positive slope of \(R-S\). Hence \(w<0\).
+
+The \(R\) blocks now give \(x(RW)<0\).
+Also \(w<0<q<v\), so the \(S\) blocks give
+\(x(SW)<s\) and hence \(y(SW)<0\).
+Finally \(r+ns=(k-n)(-w)>0\). Since \(n>0\),
+at least one of \(r,s\) is positive.
+\end{proof}
+
+The earlier centre relaxation~\cite{markers} uses
+\eqref{eq:weak} and \(r,s>0\). The last row of
+Table~\ref{tab:signs} refutes the combination of its
+centre hypothesis with the upper-sign hypothesis of
+Theorem~\ref{thm:upper}. This refutation holds for each
+of the 256 prescribed four-cycle instances.
+
+\clearpage
+\section{Fixed-contact rotations and reproducibility}
+
+\begin{proposition}\label{prop:rotation}
+In the positive layout a rotation about \(RW\) that
+moves \(RY\) to height \(-1/40\) while fixing \(P\)
+violates the \(P\) block separation. The rotation about
+\(SW\) that moves \(SZ\) to \(x=-1/40\) while fixing
+\(Q\) violates the \(Q\) block separation.
+\end{proposition}
+\begin{proof}
+For a fixed \(RW=(a,b)\) with \(a<0\), the slope of
+\(R\) with intercept \(r'\) is \((b-r')/a\). This slope
+decreases when \(r'\) decreases. Here \(RW=(-1/100,7/100)\),
+\(P(x)=1/5+2x\). At \(r'=-1/40\), the new slope is
+\(-19/2\), with the new \(x(PR)=-9/460\). The \(P\)
+blocks require \(x(PR)>0\) because \(x(PY)=0\) and
+\(x(PX)=4/15>0\). For \(S\) use \(x\) as a function
+of \(y\), with fixed \(SW=(1/10,-1/20)\). The new slope
+is \(-5/2\), giving \(y(QS)=-11/140\). The \(Q\) blocks
+require \(y(QS)>0\) because \(y(QZ)=0\) and
+\(y(QX)=3/8>0\).
+\end{proof}
+
+There is also a conditional obstruction to sliding the
+anchor on a fixed \(W\). If \(x(RW)<0\), \(R\) has
+positive slope and \(W\) has nonpositive slope and
+nonnegative \(y\)-intercept, then \(R(0)>R(x(RW))
+=W(x(RW))\ge W(0)\ge0\). This gives \(r>0\) whenever
+these conditions hold.
+
+The exact replay is \texttt{python3 -B replay.py} from this
+directory. It reads the saved line coefficients
+in \texttt{cycle-certificates.json} and outputs full vertex
+and segment maps for six sample cases in
+\texttt{results.json}. The two examples of
+Appendix~\ref{sec:examples} give a direct way to reconstruct
+literal incidence data. \texttt{FourCycle.lean} checks the
+enumeration counts, the fixed-anchor monotonicity and the
+exact pivot calculations. \texttt{JointBridges.lean} in
+the parent directory checks Theorem~\ref{thm:upper} and
+the affine counterexample to combining the two relaxations
+with the specified contact equalities and block inequalities. The 1,280 point-on-segment checks use
+rational arithmetic in the replay.
+
+\paragraph{AI use.}
+OpenAI Codex assisted mathematical derivation, certificate
+search, verification, formalization and drafting.
+A single GPT-6.2 Astra consultation proposed the
+upper-sign relaxation and a fixed-anchor rotation.
+The relaxation is independently proved above.
+Proposition~\ref{prop:rotation} gives exact failures of
+the proposed rotation.
+
+\clearpage
+\appendix
+\section{Two exact line arrangements}\label{sec:examples}
+
+Table~\ref{tab:coordinates} gives an example for each of
+the positive and both-relaxations rows. At each new
+support take its port as the singleton. The original
+hypergraph is recovered by taking each contact of
+Table~\ref{tab:blocks} and the two overlap points in each
+gap. For a standalone reconstruction, order a nonvertical
+support by \(x\), and a vertical one by \(y\). If \(a\) is
+the end of the earlier block and \(b\) the beginning of
+the later block, take the first two values of
+\(a+(b-a)/2^i\), \(i\ge1\), that avoid every other
+support intersection on this support. Take the two
+segment hulls as in the proof of Theorem~\ref{thm:coverage}.
+The replay also checks the versions that retain the
+original overlap-point coordinates.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{c|rrr|rrr}
+\toprule
+ & \multicolumn{3}{c|}{Positive} & \multicolumn{3}{c}{Both relaxations}\\
+Support & \(a\)&\(b\)&\(c\)&\(a\)&\(b\)&\(c\)\\
+\midrule
+\(A\)&162&-2&-39&11390&-170&-3013\\
+\(B\)&-243&-3&163&-425&-17&558\\
+\(C\)&31152&-264&-325&-2800&-100&2319\\
+\(D\)&-22000&-220&897&3900&-50&-1697\\
+\(E\)&-1200&-20&1&-64&-1&-4\\
+\(F\)&-140&-10&9&-88&-1&1\\
+\(G\)&980&-20&-49&-190&-5&19\\
+\(H\)&-115&-1&92&-170&-10&221\\
+\(I\)&79200&-44000&-216263&-255600&-532500&-12770791\\
+\(J\)&-2835&-63&-1186&18000&-2000&4357\\
+\(K\)&96600&-57500&73261&144&-1200&-1172999\\
+\(L\)&-63960&-41000&-1869513&136000&-34000&117693\\
+\(P\)&10&-5&1&15&5&-1\\
+\(Q\)&4&-4&-1&1&-1&-1\\
+\(R\)&30&-10&1&65&-10&-36\\
+\(S\)&5&-10&-1&5&-10&-3\\
+\(W\)&240&220&-13&100&-20&-51\\
+\(X\)&1&1&-1&105&-85&-109\\
+\(Y\)&1&0&0&1&0&0\\
+\(Z\)&0&1&0&0&1&0\\
+\bottomrule
+\end{tabular}
+\caption{Exact support coefficients \(ax+by+c=0\).}
+\label{tab:coordinates}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \&
+Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{lineorders}
+C. C. Hsu. \emph{A Line-Order Reduction for Rank-Four Segment
+Representability}. Research manuscript, 2026.
+
+\bibitem{bridges}
+C. C. Hsu. \emph{Joint Bridge Constraints for Rank-Four Segment
+Realizations}. Local research draft at Git revision
+\texttt{afdf94d}, 2026.
+
+\bibitem{markers}
+C. C. Hsu. \emph{Marker Additions Preserve the Right-Side Escape
+at Rank Four}. Local research draft at Git revision
+\texttt{c6fff45}, 2026.
+
+\bibitem{triangle}
+C. C. Hsu. \emph{Triangle Attachments and Chart Changes at a
+Rank-Four Seam}. Local research draft at Git revision
+\texttt{aea2ddb}, 2026.
+\end{thebibliography}
+\end{document}

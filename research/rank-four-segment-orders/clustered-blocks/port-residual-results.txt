@@ -1,0 +1,3 @@
+augmented 11 path pairs 157931 residuals 85
+augmented 12 path pairs 1814453 residuals 132
+augmented 13 path pairs 22566237 residuals 148

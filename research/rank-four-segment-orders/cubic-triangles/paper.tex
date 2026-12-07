@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Deleting Triangles with Two Cubic Supports in Rank-Four Segment Orders},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Deleting Triangles with Two Cubic Supports in Rank-Four Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the marked carrier for non-strict segment realizability at hypergraph rank four and point degree two, a triangle with two vertices of degree at most three can always be deleted. Every generic layout of the resulting carrier extends while keeping its retained support lines and marked contacts fixed. The rule is valid for all original block prescriptions, including those where the third support has two retained neighbours or where the two cubic supports have the same remote neighbour. Its proof uses the signed position of the remote chord and choices along the unbounded halves of the retained support lines. Six rational lifts and Lean checks of the scalar criterion accompany the geometric proof.
+\end{abstract}
+
+\section{Statement}
+
+We consider the recognition question of Dobler et al.~\cite[Section 7]{dobler}. Vertices are represented by distinct points. Hyperedges are represented by distinct closed segments and contain exactly their prescribed points. The segments may overlap and cross. The rank is at most four and each point belongs to at most two hyperedges.
+
+By the line-order reduction~\cite[Theorem 1]{orders}, recognition reduces to a simple marked carrier of maximum degree four. Its vertices represent support lines, and an edge marks the intersection of its endpoints. Each support is free or requires that its two contact blocks be strictly separated along the line, in either order. Each of these blocks has at most two marks. The carrier may use generic support layouts, with distinct lines, no parallels and no three concurrent. A restriction drops deleted marked contacts and drops the separation requirement at a vertex if one block becomes empty. To lift a generic layout, choose two private points in the open gap of each split and take the corresponding point hulls. The private points can be chosen off every other support.
+
+\begin{theorem}\label{thm:delete}
+Let \(P,Q,X\) form a triangle in a marked carrier of maximum degree four, with \(\deg(P),\deg(Q)\leq 3\). Then the carrier is realizable if and only if its restriction to the vertices other than \(P,Q,X\) is realizable. Every generic reduced layout extends while preserving all retained support lines and marked contacts. If that layout is rational, it has a rational extension and a rational literal lift.
+\end{theorem}
+
+The extension fixes surviving marked contacts. The private overlap points in the segment lift may be chosen afresh. There is no planarity or connectivity hypothesis.
+
+\section{The local chord criterion}
+
+At a degree-three split, the singleton must be an extreme point of the three marked contacts. Suppose \(P,Q\) are cubic and have remote contacts \(R=PY\) and \(S=QZ\). Orient \(X\) from two distinct retained marks \(U\) to \(V\). In affine coordinates on \(X\) these two marks are \(0,1\), and the proposed contacts \(PX,QX\) are \(a,d\). If \(PX\) shares the block of \(U\) and \(QX\) that of \(V\), the requirements are \(a<d,\ a<1,\ d>0\). Denote this case by \(\eta=+1\). For the reverse assignment use \(\eta=-1\), so \(d<a,\ d<1,\ a>0\). Write
+\[
+ H(T)=\det(V-U,T-U),\qquad g(T)=\det(S-R,T-R).
+\]
+The identity \(g(V)-g(U)=H(R)-H(S)\) follows by expansion.
+
+\begin{lemma}\label{lem:chord}
+Suppose that \(PQ\) is the singleton on both \(P,Q\), and that \(H(R)H(S)\ne0\).
+If \(R,S\) are on opposite sides of \(X\), either assignment \(\eta\) is possible. If both are on the same side with sign \(s\), the assignment is possible exactly when
+\[
+                    \eta s g(U)<0\quad\text{or}\quad \eta s g(V)<0 .
+\]
+This is a test for the two new lines and the indicated blocks. In generic extensions, open choices of \(U,V,R,S\) can also avoid accidental parallelisms and concurrences with the rest of the layout.
+\end{lemma}
+
+\begin{proof}
+Choose affine coordinates with first axis along \(X\) and height proportional to \(H\). Write \(b,e\) for the remote heights and \(y\) for the height of \(PQ\). The parameters of \(PQ\), measured from \(PX\) toward \(R\) and from \(QX\) toward \(S\), are \(p=y/b,\ q=y/e\). The singleton constraints are \(p,q\in(-\infty,0)\cup(1,\infty)\). If \(b\ne e\), the remote chord meets \(X\) at \(r=-g(U)/(g(V)-g(U))\). Intersection of the two new lines at the prescribed height is equivalent to
+\[
+       (1-p)(a-r)=(1-q)(d-r).
+\]
+This follows by equating the first coordinates of \((1-p)(a,0)+pR\) and \((1-q)(d,0)+qS\). When \(b,e\) have opposite signs choose \(y\) beyond one of them on its side. One coefficient is negative and the other positive. The two anchors can run arbitrarily far in either pair of opposite directions from \(r\), which suffices for either order.
+
+For the same side scale the height by \(s\) so \(b,e>0\). First take \(\eta=+1\) and \(b\ne e\). Both parameters are negative or both exceed one. Accordingly \(m=(1-q)/(1-p)>0\), and the sign of \(m-1\) is that of \(b-e\) in either regime. Any required value of \(y\) for sufficiency can be chosen negative. From \(a-d=(m-1)(d-r)\), if \(b>e\), both anchors lie below \(r\) and \(d>0\) requires \(r>0\). Conversely take \(d\in(0,\min(1,r))\) and solve for \(a\). If \(b<e\), both anchors lie above \(r\) and \(a<1\) requires \(r<1\). Conversely take \(a\in(\max(0,r),1)\) and solve for \(d\). Since \(b-e\) has the sign of \(s(g(V)-g(U))\), these alternatives are exactly that the smaller of \(s g(U),s g(V)\) is negative.
+
+If \(b=e\), use a determinant-one transverse axis before scaling its height by \(s\). Let \(R_1,S_1\) be the first coordinates of \(R,S\). Here \(p=q=t\) and \(a-d=(S_1-R_1)t/(1-t)\), which has the sign of \(-(S_1-R_1)\) in either allowed regime. That is the sign of \(s g(U)=s g(V)\). For sufficiency when the sign is negative, translate the two anchors together until their midpoint is \(1/2\). Small further translations preserve the strict requirements. The case \(\eta=-1\) follows by exchanging \(P,Q\) and \(R,S\), which changes the sign of \(g\).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:delete}}
+
+On each retained support choose a divider between its surviving blocks. If one block has no surviving marks, choose the divider on the corresponding side of the surviving marks. Each incoming mark can use the corresponding open half-line and can be arbitrarily far along its tail. At a free support choose any convenient ray. When two returning marks share a block these choices leave their internal order free. The choices restrict the construction only.
+
+If \(P\) or \(Q\) has degree two, ordinary degree-two insertion suffices after peeling that vertex, the other one, and then \(X\). In degree at most two, choose the required contact locations independently in the old permitted rays and draw a line through them, or choose a generic line through the single chosen contact when there is only one. Any split at the new line is then satisfied. Hence assume \(P,Q\) are cubic.
+
+\subsection{Distinct remote supports}
+
+Let \(Y\ne Z\). If \(X\) has at most one retained neighbour, at least one of \(Y,Z\), say \(Y\), is unmarked on \(X\). Put the auxiliary crossing \(XY\) inside the ray for \(PY\), and put the one true retained contact of \(X\), if any, in its own ray. This is possible because that true contact is on a different support than \(Y\). The one-sided pair insertion~\cite[Theorem 1]{one} then applies. The auxiliary crossing imposes no incidence in the lift.
+
+Now suppose \(X\) has two retained neighbours. If one of them, say \(Z\), has \(XZ,QZ\) in the same block or is free, choose \(XZ\) in the interior of the allowed window for \(QZ\) and choose the other marked contact of \(X\). Apply one-sided insertion at \(Z\). In what follows, every shared remote support can be treated as having the two returning marks in opposite blocks.
+
+For any generic choice of \(X\) with its two retained contacts in their allowed rays, the earlier chord corollary~\cite[Corollary 2]{remote} handles a free \(P\) or \(Q\), a remote singleton, different singleton types, and two mutual singletons when the common-line marks are free or share a block. Its remote parameters are independent because \(Y\ne Z\). Its argument still applies if the window at a remote support must account for an already placed \(X\) mark.
+
+Two common singletons can always be restored by first fixing \(R,S\) in their rays and then placing both retained contacts of \(X\) far out along their own rays. If the latter rays are \(a_0+t u,\ b_0+t v\) with independent directions, the signed orientation of any fixed point from the moving line has leading term \(t^2\det(u,v)\). Thus \(R,S\) are on the same strict side. This is precisely the remaining condition for common singletons in the earlier corollary. It also works when a remote mark and a new \(X\) mark use different rays of the same retained support.
+
+It remains to treat two mutual singletons when \(PX,QX\) are in opposite blocks. Each block has one retained mark, so Lemma~\ref{lem:chord} applies with the assignment of these two marks. There are three possible overlaps between the retained neighbours of \(X\) and \(\{Y,Z\}\).
+
+\paragraph{No shared remote support.}
+Choose affine coordinates so the two allowed ray directions for \(U,V\) are east and north. Take \(U=a_0+(t,0)\) and \(V=b_0+(0,\lambda t)\), with \(\lambda>0\). If some remote ray direction has a positive coordinate, choose \(\lambda\) so its dot product with \((\lambda,1)\) is positive. Take \(t\) large. The normal to \(X\) approaches \((\lambda,1)\) up to scale, and both finite remote ray bases lie on its bounded side. One remote mark can move to the opposite side along the chosen ray while the other stays fixed. If neither remote direction has a positive coordinate, both are strictly southwest by genericity. Fix \(R\) and choose \(S\) far enough that both coordinates of \(S-R\) are negative. Use \(\lambda=1\) and then let \(t\) be large. Now both \(H(R),H(S)\) are positive. The leading linear terms \(-t(S-R)_2\) and \(t(S-R)_1\) give \(g(U)>0>g(V)\). Either assignment passes the chord test.
+
+\paragraph{One shared remote support.}
+By exchanging \(P,Q\) and \(Y,Z\) if needed, let the shared one be \(Z\), and call the fourth retained support \(W\). Normalize the retained lines to \(Y:y=0,\ Z:x=0,\ W:x+y=1\). Write \(U=(0,z),\ V=(v,1-v),\ R=(p,0),\ S=(0,q)\). The legitimate opposite rays at \(Z\) fix \(\sigma=\operatorname{sign}(q-z)\) and let \(z\) tend along the tail with sign \(-\sigma\), while \(q\) stays fixed. Write \(\tau=\operatorname{sign}(v)\), using the far part of the required ray. With \(h=-g\), direct expansion gives
+\[
+\begin{aligned}
+ H(S)&=v(q-z),& H(R)&=(p-v)z+pv-p,\\
+ h(U)&=p(z-q),& h(V)&=q(v-p)+p(1-v).
+\end{aligned}
+\]
+In a same-side case \(s=\tau\sigma\), and \(\eta s h(U)>0\) whenever \(\eta pv<0\). The remaining choices are as follows.
+\begin{itemize}
+\item If \(\eta=+1\) and \(p,v\) use the same sign, for \(s<0\) choose \(p=v\) of large magnitude. Then \(H(R)>0\). For \(s>0\) choose \(p-v\) with sign \(\sigma\) within the common tail and let \(z\) go far with sign \(-\sigma\). Then \(H(R)<0\). Both choices put the remote marks on opposite sides.
+\item If \(\eta=-1\) and \(p,v\) use opposite signs, keep \(q,z\) fixed and put \(v=\tau L,\ p=-\tau L\) for large \(L\). Then \(H(R)=-L^2+O(L)<0\) and \(h(V)=L^2+O(L)>0\). If \(s>0\) the sides are opposite. If \(s<0\) the same-side test passes at \(V\).
+\end{itemize}
+
+\paragraph{Two shared remote supports.}
+Take \(U=(u,0),\ V=(0,v),\ R=(p,0),\ S=(0,q)\) on the retained axes. Reflect axes independently so the chosen divider coordinates \(d_Y,d_Z\) give \(u<d_Y<p,\ v<d_Z<q\). Both dividers can be chosen nonzero. Now
+\[
+ H(R)=v(u-p),\quad H(S)=u(v-q),\quad
+ g(U)=q(p-u),\quad g(V)=p(q-v).
+\]
+If either divider is positive, choose its \(X\) mark positive and the other \(X\) mark negative. The remote sides are opposite. Otherwise both dividers are negative. Choose \(u,v<0\), giving \(s=+1\). For \(\eta=+1\), take \(p\) strictly between \(d_Y\) and zero, giving \(g(V)<0\). For \(\eta=-1\), take \(p>0\), giving \(g(V)>0\). All choices respect both original splits and use only permitted positions on the actual supports.
+
+\subsection{A common remote support}
+
+Now \(Y=Z\). First reinsert \(X\) using degree at most two after deleting \(P,Q\). Keep \(X,Y\) fixed. The two remote contacts are on the same line \(Y\). Use affine axes \(X,Y\), with their intersection at coordinate \(r=0\) on \(X\). The remote heights \(b,e\) must respect their windows and any order at \(Y\). The common-chord formula holds with \(r=0\). If \(b\ne e\), different coefficient signs allow either order in opposite blocks on \(X\). Equal signs allow either common half-line on \(X\) when the two anchors are in one block. With equal signs and opposite blocks, at least one side of zero can be used for both anchors, because the lower and upper anchor windows have an open gap in common.
+
+On \(Y\), choosing distinct heights of the same sign is always possible. For opposite blocks choose two in the same-sign part of the open gap, in their required order. For a shared block choose both in its tail, in either order. The choices below respect the actual remote constraints.
+\begin{itemize}
+\item For a free or shared block on \(X\), use same-sign heights. A height \(y\) of the opposite sign, a height between zero and both remote heights, or a height beyond both on their side puts both parameters in the same one of the three cells. Each singleton forbids just one cell. Use an allowed cell to obtain equal coefficient signs.
+\item For opposite blocks on \(X\) and two common singletons, take \(y\) between the distinct same-sign heights. For two remote singletons, take a small \(y\) of either sign with same-sign remote heights. Either sign gives allowed parameters and equal coefficient signs. Reversing \(y\) reverses the sign of the coefficient ratio minus one, so one choice puts both anchors on an available side of zero.
+\item For a remote singleton paired with a different type, set \(y\) beyond the nonremote singleton's height on its side. Send the remote singleton's height sufficiently far into its own allowed tail. If the remote blocks are opposite, its own tail is compatible with their order. This puts the nonremote parameter above one and the remote parameter below one.
+\item For common and mutual singletons, with opposite remote blocks choose the two remote heights with opposite signs using the tails. Set \(y\) beyond the common singleton's height. With a shared remote block use same-sign heights and make the mutual singleton's height the smaller in magnitude. Set \(y\) between the two heights. Either construction gives opposite coefficient signs.
+\item For two mutual singletons and opposite remote blocks, choose opposite-sign heights and put \(y\) beyond one of them on its side. With shared remote blocks, use distinct same-sign heights and take \(y\) on the other side of zero. Swapping \(b,e\) is allowed and reverses the sign of the coefficient ratio minus one, so one order puts both anchors on an available side of zero.
+\end{itemize}
+A free \(P\) or \(Q\) can provisionally be treated as a remote singleton. These cases exhaust the original prescriptions even if \(XY\) is a marked edge.
+
+\paragraph{Genericity and the literal model.}
+All achieved block inequalities are strict. Two incident marks on distinct fixed supports determine the two parameters of a restored line. A line with fewer incident marks has a free direction. Equivalently, the full assignments of the restored lines satisfying the block inequalities form a nonempty open set in the product of their line charts. The parameters realizing accidental parallelisms or concurrences are zeros of nontrivial polynomials in those charts. Perturb within the open set to remove them, keeping the retained layout fixed. This step also removes unneeded coordinate equalities used when choosing witnesses. The same open set has rational line parameters when the retained layout is rational. The line-order reduction then gives exact literal incidences, with fresh gap marks chosen rationally if needed. The other implication is restriction of a generic carrier layout. This proves Theorem~\ref{thm:delete}.
+
+\section{Certificates and scope}
+
+The replay lifts six rational examples, covering both assignments on \(X\) for the cases of one, zero and two shared remote supports. With one shared remote the retained support \(W\) has degree four. The sufficient three-ray shortcut in~\cite{remote} cannot reach all three required rays for this fixed layout. A transverse line through \((x,0), (0,y)\) with \(x>2,y>1\) has equation \(X_1/x+X_2/y=1\), so it cannot meet the ray \(X_1<-1,\ X_2=X_1-1\). Yet both assignments have exact 45-point, 24-segment lifts with this retained choice of supports. In the replay \(H(R)=44,\ H(S)=20,\ g(U)=-20,\ g(V)=4\). The other examples use respectively 44 points and 24 segments, and 41 points and 23 segments. For every lift the program checks exact required and forbidden point memberships and rechecks shortened layouts. It also independently reads the serialized geometry using the determinant and dot-product test.
+
+Lean 4 checks the scalar equivalence for the anchor order in Lemma~\ref{lem:chord}, the unequal-height ratio direction, the coordinate identities, and the signed values of the named example. The geometric case split, equal-height argument, and transformation back to segment recognition are the written proofs above.
+
+\begin{corollary}\label{cor:minimal}
+A marked carrier that is unrealizable and has no smaller unrealizable restriction has no triangle with two cubic vertices. Feasibility is unchanged by any sequence of the triangle deletions and degree-at-most-two deletions.
+\end{corollary}
+
+In particular, recognition is constructive on carriers that can be completely removed by these deletions. A terminal carrier may still be triangle-free and may have degree-four vertices. The rule leaves open the recognition complexity on general marked carriers, and hence the general recognition question of~\cite{dobler}.
+
+\paragraph{AI assistance.}
+GPT-6.2 Sol assisted with the derivation, programming, Lean proofs and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \& Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+\bibitem{orders}
+C. C. Hsu. \emph{A Line-Order Reduction for Rank-Four Segment Representability}.
+Research manuscript, 2026.
+\bibitem{one}
+C. C. Hsu. \emph{One-Sided Reinsertion for Rank-Four Segment Orders}.
+Local research draft, 2026.
+\bibitem{remote}
+C. C. Hsu. \emph{Remote Chords and Four-Support Deletion at Rank Four}.
+Local research draft at revision \texttt{e84bb46}, 2026.
+\end{thebibliography}
+\end{document}

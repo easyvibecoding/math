@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={Remote Chords and Four-Support Deletion at Rank Four},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Remote Chords and Four-Support Deletion at Rank Four}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an adjacent pair of three-contact supports, we characterize insertion into a fixed generic background with the original blocks at their common support. The test uses the intersection of the remote chord with the common support and gives a constructive decision by at most 24 strict affine systems for each orientation of the relevant blocks. It can succeed when both remote windows miss their old corners. It also explains a frozen twelve-support obstruction that disappears when one retained support moves. A four-support deletion rule chooses a new common support before reintroducing the pair. It gives rational realizations for new unbounded mixed-degree prism families in the non-strict segment model at rank four and point degree two.
+\end{abstract}
+
+\section{The insertion problem}
+
+A literal drawing assigns distinct points and distinct closed segments to the vertices and hyperedges. A point is contained in a segment exactly when their incidence is prescribed. Crossings and overlaps are permitted. Dobler et al.~\cite[Section 7]{dobler} ask for the recognition complexity at rank at most four and point degree at most two. We use the equivalent marked-carrier problem~\cite[Theorem 1]{orders}. A marked edge prescribes the intersection of its supports. At a split support the two contact blocks are strictly separated, up to reversal. Each block has at most two marks. A free support has no separation requirement. Literal lifts place two private points in each split's open gap. A reduced carrier retains only the surviving marked contacts, and a block with no surviving contacts imposes no order by itself.
+
+Let \(P,Q\) be adjacent degree-three supports sharing a neighbour \(X\). Write \(Y\) for the other neighbour of \(P\) and \(Z\) for that of \(Q\), with all five supports different. Normalize the retained triangle to
+\[
+ X:y=0,\qquad Y:x=0,\qquad Z:x+y=1.
+\]
+The contacts on \(X\) are \((a,0),(d,0)\), and the remote contacts are \((0,b),(1-e,e)\). The contacts that must stay extreme on \(P,Q\) are specified by their singleton blocks. Either support may be free. The proof below also permits arbitrary nonempty open remote intervals at \(Y,Z\). The ordinary intervals from a block orientation are open half-lines or the whole support.
+
+Theorem~\ref{thm:criterion} handles both distant corners for a fixed background and Corollary~\ref{cor:structural} gives deletion rules from the original blocks. Theorem~\ref{thm:four} changes which lines are kept when the fixed pair cannot be restored.
+
+\section{The remote chord criterion}
+
+If the mutual contact \(PQ\) has height \(y\), its parameters on \(P,Q\) from the common contact toward the remote contact are \(p=y/b\) and \(q=y/e\). In a generic insertion \(y\notin\{0,b,e\}\). The common singleton is allowed for parameter \(t>0\), the remote singleton for \(t<1\), and the mutual singleton for \(t<0\) or \(t>1\).
+
+For \(b\ne e\), the chord joining the two remote contacts meets \(X\) at abscissa
+\[
+ r=\frac{b(1-e)}{b-e}.
+\]
+The horizontal coordinate of the mutual contact obeys
+\[
+ x=(1-p)a=(1-q)d+(1-e)q.
+\]
+From this equality and \(bp=eq\), we obtain \((1-p)(a-r)=(1-q)(d-r)\). Thus there is a free real number \(w\) with
+\begin{equation}\label{eq:anchors}
+ a=r+\alpha w,\qquad d=r+\delta w,\qquad
+ \alpha=\frac1{1-p},\quad\delta=\frac1{1-q}.
+\end{equation}
+For \(y\ne0\) and \(b\ne e\), the two coefficients differ. Distinct \(a,d\) amount to \(w\ne0\).
+
+If the incoming contacts on \(X\) are in the same block, their common allowed window \(H\) is a half-line or the whole support, and either order is allowed. If they are in different blocks, the lower incoming mark must be below \(u\), the upper incoming mark above \(\ell\), and \(\ell<u\) when both endpoints are finite. These are exactly the constraints induced by the surviving block extremes. Missing bounds may be left infinite. Each orientation of this split specifies the sign of \(a-d\).
+
+\begin{theorem}\label{thm:criterion}
+In a fixed generic retained layout, an insertion for the stated block orientation exists if and only if some allowed \(b,e,y\), with \(b,e\) distinct and nonzero and \(y\notin\{0,b,e\}\), passes the singleton tests and the following chord test.
+\begin{center}
+\begin{tabular}{p{.25\linewidth}p{.25\linewidth}p{.35\linewidth}}
+\toprule
+Windows on \(X\) & Signs of \(\alpha,\delta\) & Condition \\
+\midrule
+One common \(H\) & Same & No chord bound \\
+One common \(H\) & Opposite & \(r\in H\) \\
+Different blocks & Opposite & No chord bound \\
+Different blocks & Same & \(r>\ell\) if the required order puts \(a,d\) below \(r\), otherwise \(r<u\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row the side of \(r\) is the sign of \((a-d)(\alpha/\delta-1)\). For rational windows the test uses at most 24 strict affine systems in two rational variables and reconstructs an exact rational insertion whenever one succeeds.
+\end{theorem}
+\begin{proof}
+With one common half-line and equal coefficient signs in~\eqref{eq:anchors}, take \(w\) far toward its allowed tail. With opposite signs, \(r\) must lie strictly between \(a,d\), so it must belong to their common interval. Conversely a small nonzero \(w\) works when \(r\in H\). For different blocks and opposite signs take \(w\) far in the direction specified by the ordering. For different blocks and equal signs, \((a-d)=(\alpha/\delta-1)(d-r)\). If both anchors lie below \(r\), the upper anchor must exceed \(\ell\), forcing \(r>\ell\). Conversely take the upper anchor in \((\ell,\min(u,r))\) and solve for \(w\). The lower anchor is automatically below \(u\). If both anchors lie above \(r\), choose the lower anchor in \((\max(\ell,r),u)\). The same proof applies to an infinite bound.
+
+There are six strict orders of \(0,b,e\) and four cells for \(y\) in each order. In a cell the required singleton tests, coefficient signs and the sign of \((p-q)/(1-p)\) are constant. Put \(\beta=1/b\), \(\gamma=1/e\). Each remote bound is affine after multiplication by the fixed reciprocal sign. The height order gives signs for \(\beta,\gamma,\gamma-\beta\), and
+\[
+                    r=\frac{\gamma-1}{\gamma-\beta}.
+\]
+Every required bound on \(r\) is affine after multiplying by the known sign of the denominator. This gives the 24 systems. Given a feasible point, choose \(y\) in its cell and \(w\) in the interval from~\eqref{eq:anchors}. The remaining conditions on \(a,d\) are strict and open in the contact positions. Unintended parallelisms, coincidences and concurrences each exclude a proper algebraic set, since the two lines can move by independently varying their two marked intercepts. This also justifies avoiding \(b=e\), which cannot remove an open feasible set of layouts. Choose rational positions in the resulting open set. Recover the literal segments using the original blocks and their private overlap marks.
+\end{proof}
+
+\begin{corollary}\label{cor:structural}
+Using only the original marked blocks, the pair can always be deleted and restored if either support is free, either has its remote contact as singleton, or the two singleton types are different. If the two contacts on \(X\) are in the same block or \(X\) is free, the pair can always be deleted and restored except when both singletons are common contacts. For two common singletons in any \(X\) split, extension of a fixed background is equivalent to the remote windows admitting a pair on the same side of \(X\).
+\end{corollary}
+\begin{proof}
+A free support can be given a remote singleton. With two remote singletons take \(y\) small so that both parameters are below one. If the \(X\) blocks are different and coefficient signs equal, take \(b,e\) distinct and use a small height of the sign that puts the anchors on an available side of \(r\). At least one of \(r>\ell\) and \(r<u\) holds. Reversing the sign of \(y\) reverses \(p-q\) and the side test. This covers both orders on \(X\).
+
+For different singleton types with different blocks on \(X\), use opposite coefficient signs. If a remote singleton is paired with another type, make the other parameter greater than one. If the windows have tails of the same sign, choose the remote singleton's height of larger magnitude to keep its parameter below one. For opposite tails that parameter is negative. For a common and a mutual singleton with tails of the same sign, give the mutual singleton the height of smaller magnitude, so it can have parameter greater than one and the common parameter lies between zero and one. For opposite tails, make the common parameter greater than one and the mutual parameter negative. These choices use only unbounded tails in admissible half-lines.
+
+For shared blocks, equal coefficient signs suffice. For different singleton types on the same-side tails, use a small positive relative height for common and remote, a small negative relative height for remote and mutual, and a height beyond both contacts for common and mutual. For opposite tails and different types take a small height. A common singleton dictates its sign, a mutual singleton requires the opposite sign from its own remote, and a remote singleton allows either. For two mutual singletons with same-side tails, take a height of the opposite sign. With opposite tails, choose \((b,e)=(L,-L)\) or \((-L,L)\) for large \(L\) as allowed. Then \(r=(1+L)/2\) or \((1-L)/2\). The shared incoming block can use the corresponding tail of \(X\), because no retained mark lies in that block. Use \(y\) at a height beyond the remote contact on either side, giving one parameter above one and the other negative. The chord test succeeds.
+
+Two common singletons require both parameters positive, so their remote heights must have the same sign. For shared \(X\) blocks use a small height on that side. For opposite \(X\) blocks choose \(y\) between the two distinct heights on that side. One parameter then exceeds one and the other lies between zero and one. The opposite coefficient signs complete the insertion.
+\end{proof}
+
+\section{An exact obstruction with both corners distant}
+
+Suppose the two singletons are mutual and \(b,e>1\). With \(a<d\), the chord identity gives
+\[
+  (e-b)(a-r)>0,\qquad (e-b)(d-r)>0
+\]
+whenever \(b\ne e\). Indeed \(p(1-p),q(1-q)<0\), and substituting into the two anchor difference equations yields
+\[
+ (a-d)p(1-p)e=p^2(e-b)(d-r),\qquad
+ (a-d)q(1-q)b=q^2(e-b)(a-r).
+\]
+If \(b>e\), then \(r<0\) and \(d<r\). If \(b<e\), then \(r>1\) and \(a>r\). Thus \(d>0\) and \(a<1\) are incompatible with either. If \(b=e>1\), then \(p=q\) and \((a-d)p(1-p)=(1-e)p^2\), also impossible. The proof only uses necessary affine relations and the literal split orders, so it excludes even nongeneric insertions into such a fixed background.
+
+Use the twelve-support mixed-degree three-connected carrier of~\cite{one}, with a different rational retained layout and the local blocks
+\[
+ X: PW\mid QZ,\qquad Y: AC\mid DP,\qquad Z: BX\mid FQ.
+\]
+On the frozen background the windows are \(b>2,e>2\), \(a<1,d>1/2,a<d\). Both corners have positive distance from their windows. The obstruction applies when \(PQ\) is the singleton on both new supports. Changing the two singleton choices gives a literal drawing with the entire background still fixed. Keeping the original singleton choices and translating just the retained support \(W\) instead changes \(x(XW)\) from \(1/2\) to \(-2\). The chord test then succeeds with \(r=-13/8\). The two full exact lifts have 44 vertices and 24 segments.
+
+This example isolates a precise one-support repair condition. With the two remote windows fixed at \(b,e>2\) and all other data unchanged, consider moving \(W\) so its contact on \(X\) stays below \(XZ=1\). In the original mutual-singleton case, the pair extends exactly for \(x(XW)<-1\). If \(b<e\), its chord has \(r>2\), contradicting \(a<1\). If \(b>e\), the chord satisfies \(r<1-e<-1\) and its supremum is \(-1\), approached with \(e\) near \(2\) and \(b\) large. The chord criterion requires \(r>x(XW)\). This reduces the repair question in this background to the available contacts of \(W\).
+
+\section{A four-support deletion}
+
+\begin{theorem}\label{thm:four}
+Suppose the following supports have the indicated complete neighbour lists in a marked carrier.
+\[
+\begin{array}{c|l}
+ P&X,Y,Q\\ Q&X,Z,P\\ X&P,Q,Z,W\\ W&X,C,F
+\end{array}
+\]
+Here \(P,Q,X,Y,Z,W\) are distinct, and \(C,F\) are distinct retained supports. They may include \(Y\) or \(Z\). Deleting \(P,Q,X,W\) preserves realizability for every legal block prescription. Rational reduced layouts can be extended over the rationals.
+\end{theorem}
+\begin{proof}
+For each retained support, choose an orientation and a divider compatible with the surviving contacts. Reserve a nonempty open half-line for each incoming block, and arbitrary rays when a support is free. At \(Y\) also reserve an unmarked point in the half-line for \(PY\). Choosing this point as \(XY\) will put the old corner strictly inside the window. Use the reserved half-line for the true \(XZ\) mark on \(Z\). These reservations also allow contacts \(WC\) or \(WF\) on \(Y,Z\) if the labels overlap.
+
+The new \(X\) will pass through points \(a+t u\) and \(b+t v\) far along those two reserved rays on \(Y,Z\). The ray directions \(u,v\) are independent, since the reduced layout is generic. For a fixed point \(p\), the oriented area from this moving line is
+\[
+ \det\bigl((b-a)+t(v-u),\;p-a-tu\bigr)
+   =t^2\det(u,v)+O(t).
+\]
+Thus any two prescribed finite points lie on the same strict side for all sufficiently large \(t\). The side condition is open in the two contact coordinates. Vary them slightly to make \(X\) generic with the retained layout, always inside the reserved rays.
+
+If \(WX\) is singleton on \(W\), choose the two \(WC,WF\) points first in their reserved windows and let \(X\) pass far from both in the indicated manner. Their joining line \(W\) can be generic with the retained layout, and the choice of \(X\) can also avoid the finite obstructions involving \(W\). Both marks are on the same side of \(X\), so \(WX\) lies outside the interval between them. Hence \(WX\) is extreme, as required.
+
+For the other singleton choices we may place \(X\) first through the two reserved rays and then use an affine chart on \(X,C,F\) of the earlier form. If \(u',v'\) are the remote heights at \(WC,WF\), the parameter of \(WX\), measured from \(WC\) toward \(WF\), is \(s=u'/(u'-v')\). A singleton \(WC\) requires \(s>0\). For any nonzero \(v'\), choose \(u'\) of opposite sign if available. Otherwise its half-line is unbounded along the sign of \(v'\), so choose \(|u'|>|v'|\). Both choices give \(s>0\). A singleton \(WF\) follows by exchanging \(C,F\), and a free \(W\) needs no order. Strict inequalities permit generic choices. The two surviving contacts on \(X\) always admit some orientation of their original blocks.
+
+The reservations ensure that \(XY\) is still interior to the \(PY\) window after these attachments, and that the \(QZ\) window remains nonempty. Apply the one-sided insertion theorem~\cite[Theorem 1]{one}, with the \(Y\) corner approached by \(P\). It restores \(P,Q\) for every allowed singleton choice. The constructions use open choices and hence permit rational data throughout. Add the private overlap vertices and take the literal hulls. Restriction proves the other direction.
+\end{proof}
+
+If \(W\) is retained and its returning \(XW\) may use either sufficiently far tail, the same argument deletes only \(P,Q,X\). Choose \(X\) far along the \(Y,Z\) reservations. The intersection with \(W\) lies outside every fixed bounded interval, since the leading signed area above keeps both endpoints of every such interval on one side. This includes a free \(W\) or one whose \(XW\) is its singleton. Generic choices make the lines transverse.
+
+The mixed-degree prism family in~\cite{one} uses \(X,P,Q\) in place of a top prism vertex, \(Y,Z\) as its two top neighbours, and \(W\) as the rung neighbour. The other two neighbours of \(W\) are \(C,F\). The restriction after the four deletions is 2-degenerate. Peel the remaining top chain toward \(Y\) and then the bottom path. Theorem~\ref{thm:four} therefore realizes \emph{every} legal block prescription on that family, including cases where neither remote corner in the initial layout can be used. The carriers are three-connected with no nontrivial cut of at most three contacts, as shown in~\cite{one}.
+
+The twelve-support replay for this theorem takes \(XY=(0,35)\) and \(XZ=(33,-32)\), with \(WC=(1,7)\) and \(WF=(1/2,23)\). The latter points are on the same side of \(X\). The contact \(CF\) is unmarked and its geometric intersection is outside both selected windows for \(WC,WF\). The literal lift has 44 vertices and 24 segments, with common singletons on both \(P,Q\) and singleton \(WX\) on \(W\).
+
+\paragraph{A retained fourth neighbour with one prescribed tail.} A sufficient condition for deleting only \(P,Q,X\) is a transverse line through the three reserved rays on \(Y,Z,W\). In a fixed background this condition has an exact test. For a ray \(a_i+t d_i\), \(t>0\), write the proposed line as \(n\cdot x=s\) and choose the sign \(\epsilon_i\) of \(n\cdot d_i\). Then require
+\[
+ \epsilon_i n\cdot d_i>0,\qquad \epsilon_i(s-n\cdot a_i)>0.
+\]
+There are at most eight strict linear systems. The offset disappears after comparing each lower bound with each upper bound. A feasible line may be perturbed within the same open ray conditions. This sufficient route can fail for generic retained supports. Take the positive horizontal ray starting at \((1,0)\), the positive vertical ray starting at \((0,1)\), and the ray from \((-1,-2)\) in direction \((-1,-1)\). Every line through the first two rays has equation \(x/s_1+y/s_2=1\) with \(s_1,s_2>1\). Both coordinates are negative along the third ray. Reversing only the last ray gives a rational transverse line. This concerns the method of putting \(XY\) inside its window, with those three rays fixed.
+
+\paragraph{Evidence and scope.} Lean 4 checks the chord identity, sidedness for opposite slopes, the overlap choice on \(X\), the frozen obstruction including equal remote heights, and the leading-term argument for the far line. The block reduction and geometric extension arguments are in the text. The exact replay compares the 24-system decision with the earlier interval solver~\cite{nine} on 1,920 deterministic rational cases and 36 deliberately selected threshold cases. The general recognition problem remains open. For a retained degree-four neighbour with a prescribed tail, the ray test can fail. The next boundary is whether the original blocks nevertheless allow the background to move, or a two-distant-corner construction to work without requiring that ray transversal.
+
+\paragraph{AI assistance.} GPT-6.2 Sol assisted with derivations, formal checks, exact replay and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \& Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+\bibitem{orders} C. C. Hsu. \emph{A Line-Order Reduction for Rank-Four Segment Representability}. Research manuscript, 2026.
+\bibitem{nine} C. C. Hsu. \emph{Exact Triangle Insertion for Rank-Four Segment Orders}. Local draft, 2026.
+\bibitem{one} C. C. Hsu. \emph{One-Sided Reinsertion at Rank Four}. Local draft at revision \texttt{b80086e}, 2026.
+\end{thebibliography}
+\end{document}

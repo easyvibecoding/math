@@ -1,0 +1,136 @@
+{
+  "fixed_geometry_control": {
+    "rational_same_word": {
+      "literal_pairs": 392,
+      "points": 28,
+      "segments": 14,
+      "supports": 7
+    },
+    "regular_polygon": {
+      "parameter_5_minus_3": [
+        "132/125",
+        "1057/1000"
+      ],
+      "parameter_6_minus_3": [
+        "-4/125",
+        "-31/1000"
+      ],
+      "support": 1
+    },
+    "word": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  "fully_blocked_squares": {
+    "7": {
+      "literal_pairs": 392,
+      "points": 28,
+      "segments": 14,
+      "supports": 7
+    },
+    "12": {
+      "literal_pairs": 1152,
+      "points": 48,
+      "segments": 24,
+      "supports": 12
+    },
+    "23": {
+      "literal_pairs": 4232,
+      "points": 92,
+      "segments": 46,
+      "supports": 23
+    }
+  },
+  "modular_family": {
+    "2": {
+      "literal_pairs": 800,
+      "minimum_cross_distance": 4,
+      "points": 40,
+      "segments": 20,
+      "supports": 10
+    },
+    "3": {
+      "literal_pairs": 3528,
+      "minimum_cross_distance": 6,
+      "points": 84,
+      "segments": 42,
+      "supports": 21
+    },
+    "4": {
+      "literal_pairs": 10368,
+      "minimum_cross_distance": 8,
+      "points": 144,
+      "segments": 72,
+      "supports": 36
+    }
+  },
+  "parity": {
+    "5": {
+      "outside_criterion": 111,
+      "single_cycle": 132
+    },
+    "6": {
+      "outside_criterion": 357,
+      "single_cycle": 372
+    },
+    "unused_cycle_control": {
+      "full_edges": 8,
+      "triangle_edges": 3
+    }
+  }
+}

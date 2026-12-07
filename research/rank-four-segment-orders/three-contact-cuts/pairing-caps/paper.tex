@@ -1,0 +1,1225 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomial-Time Recognition of Rank-Four Segment Representations},
+pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Polynomial-Time Recognition of Rank-Four Segment Representations}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give polynomial-time recognition of non-strict
+straight-segment representations of hypergraphs with
+rank at most four and vertex degree at most two,
+answering the remaining case posed by Dobler,
+Kobourov, Mondal and N\"ollenburg. The algorithm
+reduces to a simple contact carrier and separates
+at cuts of at most two contacts. Three- and
+four-contact cuts in the remaining dense carriers
+give affirmative instances. The four-contact step
+uses completion by pairs or a triangle, as well as
+exact port-type certificates for four and five supports.
+Carriers with larger cuts use the quartic
+classification and a one-contact deletion theorem.
+Affirmative instances have rational coordinates.
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+There is a deterministic polynomial-time algorithm
+to recognize hypergraphs of rank at most four and
+maximum vertex degree at most two whose distinct
+vertices and distinct hyperedges can be represented
+by distinct planar points and distinct closed straight
+segments, with a point on a segment exactly for
+the prescribed incidences. The segments may cross
+and overlap. Every affirmative instance has a
+rational representation.
+\end{theorem}
+
+The line-order reduction, the geometric gluing
+arguments and the finite certificates are used in
+the proof of Theorem~\ref{thm:main} in
+Section~\ref{sec:recognition}.
+
+\section{One-contact deletion at essential cut size six}
+
+A carrier is a simple graph. Its vertices are
+supporting lines, each edge marks the intersection
+of its two endpoint lines, and each support is free
+or prescribes a split into two blocks of at most
+two marks. The blocks are strictly separated on the
+line, in either orientation. A generic drawing
+has all lines distinct and nonparallel and no
+triple concurrence. The reduction of~\cite{orders}
+handles distinct points and closed segments, with
+overlap and ordinary crossing permitted and with
+exactly the designated point--segment incidences
+as in Dobler et al.~\cite{dobler}. An essential cut
+has at least two supports on each shore. Contact
+deletion removes the mark and restricts the splits,
+keeping the two supports.
+
+\begin{theorem}\label{thm:deletion}
+Let \(G\) be a connected simple four-regular carrier
+on at least seven supports with all essential cuts
+of size at least six. For any split profile on
+\(G\) and any one marked edge \(e\), the profile
+on \(G-e\) has a generic rational realization.
+\end{theorem}
+
+\begin{proof}
+A positive closed profile restricts to a positive
+deletion. This includes every profile with a free
+support by~\cite[Theorem 1]{six}. For a negative full
+profile use the exhaustive cases of that theorem.
+There are just the following possibilities:
+an obstructed full split of a cycle square; an odd
+near/far square on at least seven old supports with
+two consecutive-centered far contacts subdivided
+by one common support; an even rewiring with one
+private support; and the seven-support profile with
+paths \(01,23\) in one trail and the four-parallel
+exception in the other. The first family includes the
+two simple spanning cycles case of~\cite{cluster}.
+For the one-simple/one-private case the list is
+\cite[Corollary 13]{subdivision}. The last family is
+\cite[Theorem 2]{six}. The two-one-private exceptions
+use six supports, so they do not enter.
+
+Both repeated-support families are themselves
+full splits of cycle squares. In old near
+order take the affected contacts to be
+\(\{-1,1\}\) and \(\{0,2\}\). They are removed
+and \(W\) is joined to \(-1,0,1,2\).
+Insert \(W\) between \(0,1\) in the near
+cycle. The edge \(01\) becomes distance two.
+The two removed edges become distance three,
+all other distances one or two persist, and
+the four new edges are the distance-one and
+distance-two contacts of \(W\). This is
+exactly the enlarged cycle square. The old
+supports \(0,1\) have the mixed split \(X\)
+in the enlarged near order; every other old
+support has the near/far split \(N\).
+The new support \(W\) has \(X\) in the odd
+subdivision and \(N\) in the even rewiring.
+In each case there are an odd number of \(N\)'s
+and no \(S\); the notation and classification
+are those of~\cite[Theorem 33]{cycle}.
+
+Thus every negative case above is a cycle square
+or the stated seven-support profile. For the
+cycle squares apply~\cite[Corollary 34]{cycle}.
+Section~\ref{sec:replay} gives the exact
+seven-support check.
+\end{proof}
+
+\begin{corollary}\label{cor:nearquartic}
+Consider a connected simple carrier with exactly two
+cubic supports and all others quartic, with every
+essential cut of size at least five. Every profile
+is realizable on at least seven supports. At five
+supports the graph is \(K_5\) minus one edge and
+exactly 18 of its 243 full profiles are negative.
+At six supports the graph is the octahedral graph
+minus one edge and exactly two of its 729 full
+profiles are negative. A free support permits a
+rational realization in either small case.
+\end{corollary}
+
+\begin{proof}
+The two cubic supports cannot be adjacent since
+their two-support shore would have cut size four.
+Add their edge in the singleton slots, leaving a
+free support free. Every old five-cut separates
+the two odd-degree vertices, so its size increases
+to six. Other essential cuts already have size
+at least six. Apply Theorem~\ref{thm:deletion}
+when there are at least seven supports.
+
+There are no smaller carriers than five supports
+with these degrees in a simple graph. A simple
+quartic completion on five supports is \(K_5\),
+and on six supports its complement is a perfect
+matching. The small checks use these two
+graphs and the existing exact order catalogues
+of~\cite{small}. For each full profile the replay
+verifies rational line coordinates or checks a
+parity refutation of its block comparisons using
+the necessary sign equations in~\cite{chart}.
+The free-support case applies the positive free
+quartic completion of~\cite[Theorem 1]{six} and
+then deletes its added contact.
+\end{proof}
+
+\section{The four-port pairing criterion}
+
+A Laman circuit \(S\) has \(2|S|-2\) edges and every
+proper subset \(X\) of at least two vertices has at
+most \(2|X|-3\) induced edges. Here four supports
+have degree three in \(S\), called ports, and all
+other supports have degree four. A pairing
+completion adds two fresh disjoint edges matching
+the four ports, with each new edge entering
+the slot of its port. We use the cut threshold
+of six. The pairing is a version of the known
+degree-four splitting-off theorem of Fleischner,
+Genest and Jackson~\cite{fgj}, also stated as the
+partner criterion in~\cite[Lemma 6 in TR-2022-13]{jordan}.
+To obtain that formulation, add a marker \(v\)
+joined to the four ports. This graph is
+essentially six-edge-connected, since the shore
+not containing \(v\) of each essential cut is
+a proper subset of \(S\), and its Laman bound
+gives at least six outgoing edges in the new
+quartic graph. A partner of \(v\) shares its
+other three neighbors. In \(S\) such a partner
+is the center of the port claw, or any other
+vertex of the four-support \(K_4\). We give the
+cut proof in the present notation and use a
+geometric condition on the newly drawn contacts.
+
+\begin{theorem}\label{thm:pairing}
+For \(|S|\ge5\), a pairing completion with every
+essential cut of size at least six exists if and
+only if the four ports do not induce a claw. If
+\(|S|=4\), the circuit is \(K_4\) and no pairing
+completion uses fresh edges.
+\end{theorem}
+
+\begin{proof}
+For either shore \(X\) of an essential cut, let
+\(p_X\) be its number of ports. Counting degrees
+and induced edges yields
+\[
+ |\delta_S(X)|=4|X|-p_X-2|E(X)|\ge 6-p_X .
+\]
+The same estimate on the complementary shore
+gives bounds using \(4-p_X\). Thus a four-cut
+splits the ports two and two. Both shores are
+Laman-tight, meaning they have exactly
+\(2|X|-3\) induced edges. A five-cut splits the
+ports one and three by parity. Any matching
+raises a five-cut to six. It raises a four-cut
+by two exactly when the pairing differs from
+the port partition of the cut.
+Call each such two-and-two partition forbidden.
+If a candidate matching contains an existing
+port edge \(AB\), its partition \(AB\mid CD\)
+is forbidden by the shore \(\{A,B\}\), which has
+cut size four. There are no other causes
+of failure of the completion.
+
+Suppose two different partitions are forbidden,
+witnessed by shores \(X,Y\) of size-four cuts,
+with labels \(AB\mid CD\) and \(AC\mid BD\).
+The four intersection regions of \(X,Y\) and
+their complements have one port each. For each
+diagonal pair of regions, their cut sizes add to
+at most eight, by submodularity or posimodularity
+of the cut function. A nonsingleton region has
+cut at least five by the displayed bound; its
+complement contains the other three ports.
+A singleton has cut three. Thus each diagonal
+pair contains a singleton. The two selected
+singletons are adjacent regions. Together they
+form an entire shore of one of the two cuts.
+They must have a port edge because their
+combined cut size is four.
+
+If all three partitions are forbidden, at least
+two of them therefore include an existing edge.
+Edges belonging to different partitions share a
+port, say \(AB,AC\). Consider the Laman-tight
+shore of the third cut containing \(A,D\).
+If its size were at least three, it would have
+minimum internal degree at least two: deleting
+an internal vertex of degree at most one from a
+tight set of size at least three violates the
+Laman bound on the resulting set. But \(A\)
+already has two neighbors outside, so its internal
+degree is at most one. This shore is \(\{A,D\}\),
+so \(AD\) exists. A leaf edge, say \(BC\),
+would make the triangle on \(A,B,C\) have
+cut size three, although its complementary
+shore is of size at least two with one port
+and must have cut size at least five. Thus the
+ports induce a claw. Conversely a claw makes a
+fresh matching impossible. The four-support
+case follows from the degrees.
+\end{proof}
+
+\section{Gluing with two virtual corners}
+
+Consider a four-contact cut with one shore \(S\)
+having four distinct receiver supports \(a_i\).
+On the opposite shore \(T\), allow each receiver
+to occur at most twice. Each crossing edge
+indicates a waiting position on both receivers.
+A virtual corner \(ij\) is a generic drawing of
+the restricted \(S\) in which the intersection of
+\(a_i,a_j\) is permissible in both waiting positions.
+It may be an existing mark, provided restoring
+the contacts in its neighborhoods preserves all
+strict block comparisons. The choice of drawing
+can depend on the corner. All untouched internal
+marks of a shore are retained. The returning
+several marks may be placed beyond its old
+marks in compatible tails.
+
+\begin{lemma}\label{lem:corners}
+If the matching shore admits two different virtual
+corners and the other shore admits a generic
+drawing, the complete profile has a generic
+rational realization.
+\end{lemma}
+
+\begin{proof}
+First extend the single-corner proof of~\cite{corner}
+to the case where the complement of the chosen
+corner uses two different receivers on the other
+shore. Supports with no mark and no port can
+be put back generically after the gluing. Choose the two source corner points
+finite in their waiting positions. Choose the
+two complementary source points sufficiently far
+on their different lines in admissible tails.
+They and the bounded points can be chosen
+simultaneously when receivers repeat: if a
+receiver has two slots in different blocks
+give the two points opposite tails; if they are
+in the same block give them the same tail and
+put the far one beyond the finite one. The source
+lines of the complementary pair are nonparallel,
+so their connecting line has all bounded points
+on the same side for sufficiently large tail
+parameters. This is exactly the positive
+first barycentric weight used in the projective
+construction of~\cite{corner}. A receiver
+common to a bounded and a far point causes no
+change to that calculation. When there is a
+mixed coincidence of lines at the limit, pivot
+the matching shore about its own individual
+contact points. Each of its supports has only
+one such point. Perturb generically as in the
+original proof. This already covers the
+multiplicities \(1,1,1,1\) and \(2,1,1\),
+since for the latter there is at most one
+corner whose complement uses the repeated line.
+
+In multiplicity \(2,2\), the same argument
+applies if a corner uses one index of each repeated
+pair. Otherwise the two corners are the two
+repeated pairs. Each pair can be placed in the
+same tail when both its contacts belong to
+one block. If the contacts occupy different
+blocks, use opposite tails. At a free receiver
+one may use the same tail. These choices
+are valid whether the receiver has one or
+two surviving old contacts, or is free with
+no old mark.
+
+\emph{Both pairs use the same tail on their
+respective lines.} Use one corner at \(P\).
+Choose points \(C,D\) in the target waiting
+positions of the other pair, with \(P,C,D\)
+noncollinear. On the line \(CD\), choose a
+point \(O'\) beyond both \(C,D\). Through \(O'\)
+take a line close to \(O'P\) whose two
+intersections near \(P\) on the corner receivers
+are distinct and on the same side of \(O'\).
+These target lines meet at \(O'\).
+Map the two distinct repeated lines to these
+target lines by an affine map taking their
+intersection \(O\) to \(O'\).
+The two axial scales and signs are independent.
+Take the scales small enough that all old
+points are close to \(O'\); choose signs placing
+the source slots in the two target tails.
+The four cross contacts then belong to their
+prescribed blocks, and the old source orders
+are unchanged.
+
+\emph{One pair uses opposite tails.} Choose
+the corner for the other, same-tail pair.
+In the source, let \(O\) be the intersection
+of the two repeated lines. Along the
+opposite-tail line, choose two vectors
+from \(O\) with negative and positive
+parameters. On the other line choose
+two vectors on the same tail, one strictly
+closer to \(O\) than the other. The
+nearer label is strictly interior to
+the triangle formed by the farther point
+and the opposite pair. This follows since
+the nearer point is a strict convex
+combination of the farther point and \(O\),
+and \(O\) is interior to the opposite-pair
+segment. Both labels can be the nearer one.
+
+In the target, choose the other two contacts
+\(C,D\) so \(P,C,D\) are noncollinear at the
+corner \(P\). Move the two contacts independently
+along their transverse corner lines close to \(P\).
+Their difference can point in any prescribed
+direction because the line directions are
+independent. Choose the difference of the nearer
+and farther label along an interior direction
+of the cone from \(P\) to \(C,D\), and
+take the moves sufficiently small. Then
+the target nearer label is strictly interior
+to the triangle of the other three. The
+four-frame map from the source to the target
+is a projectivity with positive denominator
+on the source contact hull~\cite{cuts}.
+In particular its denominator at \(O\) is
+positive, since \(O\) lies on the segment
+between the opposite pair. Scale the
+four chosen source points uniformly
+away from \(O\). The projectivity for
+these scaled points is the original
+projectivity composed with the inverse
+scaling, so its denominator is also
+positive on all fixed source marks
+for sufficiently large scale. The transported
+old layout and all waiting positions retain
+the required orders.
+
+\emph{Both pairs use opposite tails.}
+Use a corner on the repeated shore, at
+the intersection of its two receiver lines.
+On each such receiver select one slot
+which admits a point there and choose
+the other contact far in the opposite slot.
+For internal marks in both blocks, the
+union of the two permitted open half-lines
+covers every point because the two old
+blocks are separated. With just one
+nonempty block, use its slot if the
+intersection equals the only surviving
+mark and otherwise choose the block that
+fits. If the intersection is already
+a mark, use the same block and take
+the nearby replacement strictly separated
+from the other block. The two points
+for the other slots and the corner are
+noncollinear. Apply the projective
+corner construction with the original
+matching shore as the moving source.
+The target now uses the same two
+receivers for the close and far contacts,
+so at the end pivot the moving source
+lines, which each have only one cross
+contact. The other constructions pivoted
+the original matching shore. In every
+case the internal orders are strict,
+and generic rational perturbations
+give the original incidence system.
+\end{proof}
+
+\begin{corollary}\label{cor:fourcut}
+Let \(S\) be a Laman circuit shore of a four-contact
+cut with four distinct cubic ports, quartic
+elsewhere, and \(|S|\ge7\). Suppose its ports do
+not induce a claw and the opposite shore has at
+most two cut contacts on each support. Then the
+complete profile is realizable exactly when the
+opposite restricted shore is realizable.
+\end{corollary}
+
+\begin{proof}
+Fill the two independent pairing edges of
+Theorem~\ref{thm:pairing} in the slot of their
+ports. For any one edge of the pairing,
+delete the other one. Theorem~\ref{thm:deletion}
+gives a generic rational layout of this
+single-edge completion. Thus the two
+different pairs are drawable corners even
+if the two-edge completion itself is negative.
+Lemma~\ref{lem:corners} gives the forward
+construction from the opposite shore,
+and necessity follows by restriction.
+\end{proof}
+
+This criterion applies to a smallest shore of
+an essential four-cut in a simple connected
+quartic carrier with no essential cut below four.
+Indeed the chosen shore has at least four supports.
+If one support accounts for two or more crossing
+contacts, removing it from that shore gives a
+cut of size at most four with smaller nonsingleton
+shore, a contradiction. Thus the ports are
+distinct and the edge count and minimality of
+the cut make the shore a Laman circuit.
+On the other shore no receiver has three cut
+contacts, since moving such a receiver across
+would create a cut of size at most two and the
+other shore also originally had at least four
+supports. For a nearquartic carrier with no smaller
+essential cut, the same argument holds for a
+smallest all-quartic four-cut shore. An essential
+four-cut leaves the two cubic supports together
+by parity, so such an all-quartic shore exists.
+The opposite shore then can have size two,
+in which case its two cubic supports are adjacent
+and have two crossing edges each. If its size
+is at least three, moving a vertex with three
+cross contacts would again contradict the
+minimum cut bound.
+
+\section{Restoring the center of a claw}
+
+\begin{lemma}\label{lem:switch}
+Let a simple quartic carrier on at least six
+supports have every essential cut of size at
+least six. Suppose it has a triangle with its
+two triangle contacts in different blocks at
+each support. Fix all splits except at one
+support of the triangle. At least one of its two
+possible splits that separate the triangle
+contacts gives a realizable profile.
+\end{lemma}
+
+\begin{proof}
+The six-support carrier is the octahedron.
+The finite check uses its rational catalogue:
+in every negative full profile with such a
+triangle, replacing the split at any one of
+its three supports by the other separating
+split is positive. This checks 1,176 switches.
+
+For at least seven supports use the negative
+families in the proof of Theorem~\ref{thm:deletion}.
+In a cycle square, a different split replaces
+an \(N\) by an \(X\), an \(X\) by an \(N\), or
+introduces an \(S\). Each change eliminates
+the obstruction in~\cite[Theorem 33]{cycle}.
+In any negative two-trail profile, changing
+a split at a support shared by its two
+trails merges them into one, which is
+positive. So it remains to check its private
+supports.
+
+In the seven-support negative, the two blue
+private supports have splits \(02\mid13\) and
+\(03\mid12\) and the two red paths use \(01\)
+and \(23\). At either blue private support,
+one switch makes the two blue partitions
+equal and splits its trail. The other takes
+\(01\mid23\) and makes neither opposite
+blue pair a red path, so it is positive by
+\cite[Theorem 2]{six}. The red private support
+cannot be the tested vertex: its triangle
+would use two taps in the same red path
+since \(01,23\) are the only edges between
+taps. At those two taps the triangle contacts
+are in the same block. This completes the
+check of all negative cases.
+\end{proof}
+
+\begin{theorem}\label{thm:claw}
+In the four-port Laman circuit of
+Theorem~\ref{thm:pairing}, suppose the ports
+induce a claw. Every profile admits two
+different virtual corners.
+\end{theorem}
+
+\begin{proof}
+At six supports this is included in the
+six-support circuit checks in
+Section~\ref{sec:replay}. A claw needs at least
+six supports: its three leaves each have
+two neighbors outside the claw. From
+now on let \(S\) have at least seven supports.
+Write \(A\) for its center and \(B,C,D\)
+for its leaves. In the block prescription
+on \(A\), its external contact will share
+a block with \(AB\), after naming that leaf
+\(B\). At any free support temporarily
+choose a full split to fix the roles.
+
+Form \(J\) by removing \(A\) and adding
+the triangle \(BCD\). This is the triangle
+completion of~\cite[Lemma 3.2 in the preprint]{fgj}.
+For completeness, add the marker vertex
+\(v\) to \(S\) as above. Now \(v,A\) have
+the same three neighbors other than each
+other. No leaves are adjacent in \(S\).
+For any essential cut of \(J\), put both
+removed supports \(v,A\) in the shore
+containing a majority of \(B,C,D\).
+When the other shore contains a single leaf,
+the two added triangle edges across the cut
+replace the two edges to \(v,A\); if it
+contains no leaf, neither set contributes.
+The essentially six-edge-connected
+quartic graph \(S+v\) thus gives the
+same lower bound for \(J\).
+
+For a desired corner \(UV\) between a
+pair of leaves, let \(R\) be the third
+leaf. In \(J\), use the mark \(UV\) in
+both external slots. At \(U,V\), assign
+their respective contacts with \(R\)
+to their \(A\)-slots. On \(R\) use a
+free support if \(R=B\) or if \(R\)'s
+old \(A\) and external slots were in
+the same block. Either case gives a
+positive completion by the free-support
+case of~\cite{six}. Otherwise, \(R\ne B\)
+and \(R\) is mixed, with its \(A\) and
+external slots different. Assign
+its contact with the other leaf besides
+\(B\) to the \(A\)-slot, and \(RB\)
+to the external slot.
+
+Given a drawing of this completion,
+reinsert \(A\) very near the line
+of \(R\), pivoted through a point
+\(Z\) on \(R\). The contacts on the
+other two leaves approach their former
+triangle contacts with \(R\), which are
+no longer marked. The contact \(AR\)
+at \(Z\) can lie arbitrarily far in
+its allowed end at \(R\). This maintains
+its split, using the two fixed old contacts
+with the interior of the shore. If
+\(R=B\), take \(Z\) extreme relative
+to the two other limits on \(R\).
+If \(R\ne B\) is free in the completion
+because its slots were in the same block,
+take \(Z\) far on the side of \(RB\)
+containing the other old triangle contact.
+This is always allowed for its restored
+\(A\)-slot, since both external and \(A\)
+can be placed on either end of the old
+other block. If \(R\ne B\) is mixed,
+the prescribed \(A\)-end is on this
+same side of \(RB\), by its split in
+\(J\). In all cases \(AB\) is extreme
+on the new line, leaving its correct
+external slot open. All used restrictions
+are strict, so rational generic perturbation
+works. The contact \(UV\) serves as the
+virtual corner. No new true marks besides
+the original three at \(A\) remain.
+
+Taking \(R=B\) always supplies corner \(CD\).
+If \(B\) shares its external slot with
+\(AB\), then \(AB\) itself is a second
+corner. If \(C\) or \(D\) has its two slots
+in the same block, take it as \(R\) to
+obtain another corner. It remains that
+all three leaves are mixed. The two
+completions for corner \(BC\) with \(R=D\)
+and corner \(BD\) with \(R=C\) agree
+at \(C,D\) and differ only at \(B\).
+At each leaf the triangle contacts are
+in different blocks. Lemma~\ref{lem:switch}
+gives a positive drawing of at least
+one completion. This supplies the second
+corner.
+\end{proof}
+
+\begin{corollary}\label{cor:alllarge}
+For any four-port Laman circuit shore with
+at least six supports, the full profile
+across the cut is realizable if and only
+if the opposite restricted shore is
+realizable, provided no opposite support
+receives more than two cut contacts.
+\end{corollary}
+
+\begin{proof}
+Use Theorem~\ref{thm:claw} for a claw,
+Corollary~\ref{cor:fourcut} otherwise
+from seven supports, and the exact
+six-support corner certificates for
+all remaining six-support shores. The
+construction uses Lemma~\ref{lem:corners}.
+\end{proof}
+
+\section{The two small shores with repeated receivers}
+
+\begin{theorem}\label{thm:small}
+A four-port \(K_4\) shore or five-support wheel
+factors a four-contact cut whenever the opposite
+shore has at most two cut contacts per receiver.
+In other words, every generic drawing of its
+opposite restriction can be used up to an
+affine or positive-chart projective change and
+arbitrarily small generic perturbation.
+\end{theorem}
+
+We use the full four- and five-line
+catalogues~\cite{orders} and a separate
+table of actual points in open waiting
+positions. For a port on a cubic support
+with a prescribed split, the singleton
+old mark identifies the block for the
+fourth mark. A free support can use
+either choice. Each set of four generic
+port points has one of seven affine types:
+its unique interior label \(I_i\), or a
+convex order up to reflection.
+At a four-port drawing the points can
+be chosen independently in their open
+waiting positions. Thus, after any
+strict type is witnessed, further
+arbitrarily small perturbation can
+avoid parallel lines joining any
+prescribed two disjoint pairs. For example,
+fix three points off the other port
+supports, and vary the fourth along
+its support, avoiding at most one
+value of that parameter.
+
+The exact table has 528 witnesses on
+81 \(K_4\) profiles and 1,698 witnesses
+on 243 wheel profiles, one per
+witnessed type. Each witness checks
+the four placed points and every local
+block, as well as genericity and its
+strict affine type. These positive
+certificates establish the following:
+\begin{enumerate}
+\item Each profile has at least two convex types.
+\item Each has all three convex types or all
+four interior labels. Every wheel and every
+\(K_4\) with no virtual corner has all four
+interior labels.
+\item If a pair of labels has neither of its
+interior types in the certificate, the
+other pair is a mutual pair in a \(K_4\).
+Its existing intersection is a virtual corner.
+\end{enumerate}
+Here a mutual pair means that each port
+chooses the other as its singleton old
+mark. It can therefore receive its respective
+new marks arbitrarily close to their old
+intersection.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+\emph{All receivers distinct.}
+The wheel has at least five
+of the seven distinct affine types of
+distant port points for every profile.
+The four-ray criterion of~\cite[Theorem 6 and Corollaries 8--9]{cuts} then
+applies against any matching shore, which
+has at least three types.
+
+For \(K_4\) encode each port by the other
+line whose mark shares its waiting block.
+If there is a mutual pair, its existing
+mark is a virtual corner. Otherwise this
+map is a directed four-cycle, or a
+three-cycle with one incoming tail.
+The exact four-line catalogue checks
+the two representatives
+\[
+ (1,2,3,0)\quad\hbox{and}\quad(1,2,0,0)
+\]
+on port labels \(0,1,2,3\). The witnessed
+ray types below come from enclosing frames.
+The first has six types in their union.
+The second has the interior types
+\(I_2,I_3\) and the convex orders
+\(0123,0132\), up to common reversal.
+An open half-plane frame on the opposite
+matching shore has four types, so intersects
+either union. An enclosing frame there
+cannot give the disjoint triple
+\(I_0,I_1,0213\) in the second case:
+its two interior labels must be adjacent
+in its convex order. The two triangulations
+by diagonals give one omitted label from
+each opposite pair. In the order \(0213\)
+the labels \(0,1\) are opposite. Thus
+the two unions also match any enclosing
+opposite frame.
+
+\emph{One repeated receiver.}
+First suppose its two contacts are in
+different blocks. Choose them in
+opposite tails measured from a point
+\(O\) on that line. The other two rays are
+nonparallel and are transverse to the
+repeated line. Such a ray frame supplies
+at least one convex type and at least
+one strict interior type. If the other
+two rays point into the same side
+of the line, pick points on them at
+equal positive transverse height to
+obtain a convex type, using the two
+opposite anchors on the repeated
+line as the base. One can also pick
+one shorter and the other taller
+and choose the base wide enough for
+the lower point to be strictly inside
+the triangle formed by the higher point
+and the base. If the directions are
+on opposite sides, their two points
+form a segment meeting the repeated
+line at a point other than \(O\). A
+base that contains this intersection
+strictly between its endpoints yields
+a convex quadrilateral with crossed
+diagonals. Shorten the base on the
+side of that intersection to put that
+endpoint strictly inside the triangle of
+the other three. The location of \(O\)
+in the base segment is preserved.
+The two nonparallel receiver lines
+can be offset from \(O\) by bounded
+amounts. Uniform scaling of the
+strict ray witness, followed by
+these offsets, preserves its type.
+
+By property 2 one of these types
+has an actual target port witness.
+Map the opposite shore by the
+four-frame projectivity. In the
+limiting normalized ray frame, \(O\)
+is on the base segment and the map's
+denominator at \(O\) is positive.
+As the source points tend to their
+ray positions after normalization,
+the denominator is continuous up to the
+positive choice of scale in the four-frame
+formula. The fixed marks of the
+moving shore approach \(O\) in the
+same normalization. Hence the chart
+is positive at all of them for a
+sufficiently large finite scale.
+
+Now suppose the repeated receiver puts
+both contacts in the same block, or is
+free. It can choose either common tail.
+At least one of the two arrows on its line
+forms an open half-plane frame with the
+other two rays. If a target layout also
+supplies an open frame, use affine
+far-tail gluing~\cite{cuts}, with the
+two marks in that same tail. In the
+\(K_4\) catalogue every profile with a
+mutual pair supplies an open frame.
+Thus any remaining \(K_4\) and every
+remaining wheel supplies all four
+actual interior types. If the other
+choice of repeated arrow encloses
+zero with the other two, choose the
+nearer repeated anchor to be interior
+to the triangle of the other three.
+Its ray frame can be scaled and safely
+mapped to the actual target witness.
+
+In the only remaining case both choices
+of source arrow are open. The repeated
+arrow cannot be between the two distinct
+arrows within their half-plane: if it
+were in the interior of their positive
+cone, its reverse would enclose zero
+with them. Hence it is an extreme
+slope. Project in a half-plane chart
+by \((x,y)\mapsto(y/x,1/x)\). Two
+source points have the same extreme
+abscissa, the other extreme occurs
+once, and the remaining single point
+has middle abscissa. Arbitrary positive
+ordinates give the middle label's
+interior type and two convex types,
+by putting it inside, above or below
+the triangle of the extreme points.
+These three types intersect any
+five-type wheel spectrum or six-type
+\(K_4\) spectrum. For the four-type
+\(K_4\) spectrum above, the missing
+three types include only one convex
+type and cannot cover these three.
+The chosen target frame encloses the
+origin, so it can be moved in a
+positive chart to the opposite
+shore's far port points.
+
+\emph{Two repeated receivers.}
+If both pairs use opposite tails,
+use the corner on the repeated shore
+from the corresponding part of
+Lemma~\ref{lem:corners}.
+If both pairs can use same tails,
+choose an actual convex target type
+in which the two input pairs are
+boundary edges of the quadrilateral.
+Only one of the three convex types
+uses them as diagonals, so property 1
+suffices. The lines of the two pairs
+meet outside both segments. Use an
+affine map through that intersection
+with two independent sign and scale
+choices. It moves each pair arbitrarily
+far into the corresponding tail on
+the fixed opposite shore.
+
+If one pair uses opposite tails and
+the other a same tail, take an actual
+target type with an interior label
+of the same-tail pair, whenever
+available. The pair lines meet in
+the opposite pair's segment and
+outside the same-tail pair's segment.
+Indeed the ray from the same-tail
+pair's hull vertex through its
+interior member exits the triangle
+through the opposite pair's
+segment, after the interior point.
+The same affine construction works,
+now placing the two pairs in their
+specified opposite and same tails.
+
+For the remaining situation, property 3
+gives a corner \(P\) on the two target
+lines of the opposite-tail pair.
+Their two contact slots on the
+repeated source line can in fact be
+filled by nearby points in a
+common open interval, in the order of
+their prescribed blocks. Choose a
+point in a strict gap between the
+old blocks there, distinct from the
+intersection of the two repeated
+lines. A missing old block just
+leaves a half-line or the whole line
+available for this choice. In the
+target take points \(C,D\) for the
+same-tail pair so \(P,C,D\) are
+noncollinear. Take an origin \(O'\)
+on \(CD\) outside \(CD\)'s point
+segment. Vary the line from \(O'\)
+near \(O'P\). Its two intersections
+close to \(P\) on the corner lines
+occur in either relative order,
+as seen by pivoting through the
+original coincidence at \(P\).
+More explicitly, choose \(O'\) away
+from the corner lines. In a
+chart through \(P\) with the
+\(O'P\) line horizontal, the crossing
+parameters on a nearby line
+differ to first order by a nonzero
+multiple of its displacement at \(P\),
+since the two corner lines have
+different directions transverse
+to \(O'P\). This lets either contact
+be nearer \(O'\).
+Map the two pair lines to the two
+repeated lines, sending \(O'\) to
+their intersection. Use the first
+axial scale to make the close contacts
+approach the chosen point in the gap,
+with the order of their two blocks.
+Independently place the same-tail
+pair far away on its line by
+the other axial scale. This
+matches all four contacts.
+
+The layouts and waiting slots in
+all cases have strict separations.
+If a moved receiver coincides with
+its matched line, pivot the matching
+shore about the already assigned
+point on each of its supports, as in
+Lemma~\ref{lem:corners}. Additional
+generic perturbations preserve every
+required contact rule. Rational choices
+are available throughout.
+\end{proof}
+
+\section{Recognition for the original problem}\label{sec:recognition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply the polynomial line-order reduction
+of~\cite{orders}. It returns a simple contact
+carrier of maximum degree four or a
+local rejection. Its equivalence includes
+initial overlapping segments or coincident supports:
+the forest of interval overlaps on a
+common line is separated by a small
+perturbation along its trees, and an
+open-order generic layout is lifted
+with private overlap marks. This
+retains exactly the original marked
+incidences. An empty edge, if allowed,
+can be represented by its own segment
+away from all marks.
+
+For carriers, first divide into
+connected components. A support of
+degree at most two can be peeled and
+later restored. In a drawing of the
+restriction, choose the one or two
+return contacts in the old supports'
+open slots. In degree two they are
+on different supports because the
+carrier is simple. The joining line
+can be generic and neither the
+free case nor a split of size \(1,1\)
+adds an order comparison between
+different choices of direction.
+This proves equivalence when peeling,
+including isolated supports.
+
+Now take a connected carrier with
+minimum degree at least three.
+If an essential cut has size one or
+two, separate it and recur on each
+induced shore. The cut theorem
+of~\cite[Theorem 1]{cuts} supplies
+both directions and the assembly.
+Thereafter suppose all essential
+cuts have size at least three.
+For any subset \(X\) with both
+shores nonsingleton,
+\[
+ 4|X|-2|E(X)|=|\delta(X)|+
+       \sum_{x\in X}(4-\deg(x))\ge3 .
+\]
+The left side is even, hence at
+least four. Thus every restriction
+to a nonsingleton shore is
+\((2,2)\)-sparse. If the whole
+carrier has at most \(2|V|-2\)
+edges, it too is \((2,2)\)-sparse:
+for a subset omitting one vertex
+delete its at least three edges,
+and the singleton condition is
+automatic. The sparsity
+realization theorem of~\cite{sparse}
+accepts all these profiles.
+Otherwise the total degree deficit
+from four is zero or two. The
+carrier is entirely quartic or
+has precisely two cubic supports.
+
+If the minimum essential cut
+has size three, it cannot have
+all three contacts on one
+receiver at either end. Removing
+that receiver from its shore
+would give a cut of size at
+most one. When the remaining
+shore is a singleton, its
+degree would be at most one
+instead. Therefore the three-cut
+factorization of~\cite{cuts}
+applies. Both shores are
+\((2,2)\)-sparse and realizable.
+
+If the minimum essential cut has
+size four, its two shores in the
+nearquartic case cannot each
+contain one cubic support:
+the parity of the cut would be odd.
+Choose a smallest all-quartic
+shore among the essential four-cuts.
+Its induced graph is a Laman
+circuit with four different cubic
+ports as in Section 3. The other
+shore receives at most two
+contacts on each of its
+supports, including when that
+shore consists of the two adjacent
+cubic supports. It is
+\((2,2)\)-sparse. For a six-support
+or larger circuit, use
+Corollary~\ref{cor:alllarge}.
+A circuit on four supports is
+\(K_4\), and on five with these
+degrees is the wheel.
+Theorem~\ref{thm:small} supplies
+these last cases. The entire
+carrier is therefore realizable.
+
+With no essential cut of size at most
+four, a quartic carrier has
+minimum essential cut at least
+six by parity. Apply the
+classification of~\cite[Theorem 1]{six}.
+For two cubic supports use
+Corollary~\ref{cor:nearquartic},
+including its two small cases.
+
+The smaller connected components
+and cut shores at each recursion
+are disjoint and strictly smaller.
+A peeling step removes a support.
+With the tiny base cases handled
+directly these rules give at
+most \(2n\) recursion nodes on
+a carrier of \(n\) supports.
+For a connected carrier find
+the relevant minimum essential
+cuts by deleting every candidate
+set of at most four edges.
+The resulting graph has at most
+five components, so test unions
+of components directly.
+This detects the minimum cut
+size when it is at most four
+and finds the smallest indicated
+all-quartic shore. The
+\(O(n^4)\) edge sets per
+node cost \(O(n)\) each
+with the degree bound. The
+remaining leaf decisions use
+fixed finite tables or the
+polynomial quartic classification.
+The resulting decision bound is
+polynomial in the original
+hypergraph input size.
+Each positive step has rational
+choices. The construction gives
+rational existence; this theorem
+makes a polynomial claim for the
+decision, without an output-coordinate
+bit-length bound.
+\end{proof}
+
+\section{Checks}\label{sec:replay}
+
+The deletion replay checks all 18
+even-rewiring red bases, three
+larger lifted examples and all
+14 single-contact deletions of
+the seven-support obstruction.
+They verify 25,902 exact
+point--segment incidences and
+nonincidences. The two repeated
+receiver controls exercise the
+affine and the positive-chart
+branches with exact literal
+incidences.
+
+For six-support Laman circuit
+shores with four cubic ports,
+the complement consists of one
+path between the two nonports
+and cycles on unused ports.
+There are three possibilities
+up to labels:
+\(P_6\), \(P_3+C_3\), and
+\(P_2+C_4\). For each, the
+checker verifies two corners
+for every one of its 729
+profiles with full slot
+assignments, using exact
+rational lines. The small
+replay separately checks the
+nearquartic tables, the
+triangle switches, and the
+four- and five-support spectra.
+The last port check verifies
+the independent placements in
+the fixed rational certificate
+without a search. The decision
+program accepts the original
+hypergraph input. Its replay
+compares all 1,944 full small
+profiles to the fixed reference
+tables before and after relabeling,
+and exercises 19 input and
+structural cases through the CLI.
+
+From the repository root run
+\begin{verbatim}
+d=research/rank-four-segment-orders/three-contact-cuts/pairing-caps
+out=$(mktemp -d)
+python3 -B "$d/replay.py" > "$out/results.json"
+cmp "$d/results.json" "$out/results.json"
+python3 -B "$d/small_boundary.py" > "$out/small.json"
+cmp "$d/small-results.json" "$out/small.json"
+python3 -B "$d/repeated_controls.py" > "$out/repeated.json"
+cmp "$d/repeated-results.json" "$out/repeated.json"
+python3 -B "$d/small_port_types.py" > "$out/ports.json"
+cmp "$d/port-results.json" "$out/ports.json"
+python3 -B "$d/recognition_replay.py" > "$out/decision.json"
+cmp "$d/recognition-results.json" "$out/decision.json"
+p="$d/port-certificates.json"
+r="$d/pdf-review"
+python3 -B "$r/check_ports.py" "$p" \
+  --negative-controls > "$out/checked-ports.json"
+cmp "$d/pdf-review/port-results.json" "$out/checked-ports.json"
+python3 -B "$r/check_ray_coverage.py" "$p" > "$out/checked-rays.json"
+cmp "$d/pdf-review/ray-results.json" "$out/checked-rays.json"
+lake env lean -DwarningAsError=true "$d/PairingCaps.lean"
+\end{verbatim}
+Lean checks the degree-sum parity consequences
+and strict positivity on the segment between
+the opposite rays. The deletion, structure
+and full gluing results are written proofs.
+
+\paragraph{AI use.}
+GPT-6.2 Astra helped establish the cut
+uncrossing and cycle-square reduction,
+independently checked the manuscript
+and audited the recognizer.
+GPT-6.2 Sol worked on the deletion,
+gluing and recognition arguments and
+prepared the exact replay and manuscript.
+
+\begin{thebibliography}{13}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+Representing hypergraphs by point-line incidences.
+\emph{Discrete Mathematics \& Theoretical Computer Science}, 2026.
+\href{https://arxiv.org/html/2411.13985v4#S7}{Section 7 of arXiv v4}.
+\bibitem{orders}
+C. C. Hsu. A line-order reduction for rank-four segment representability.
+Companion manuscript, 2026. \texttt{../../paper.pdf}.
+\bibitem{six}
+C. C. Hsu. Recognition of essentially six-edge-connected
+rank-four segment orders. Companion manuscript, 2026.
+\texttt{../../laman-directions/low-private-trail/paper.pdf}.
+\bibitem{cycle}
+C. C. Hsu. One block cycle in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../../single-block-cycle/paper.pdf}.
+\bibitem{cluster}
+C. C. Hsu. Clustered realizations of block cycles in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../../clustered-blocks/paper.pdf}.
+\bibitem{subdivision}
+C. C. Hsu. Shared subdivisions of rank-four segment carriers.
+Companion manuscript, 2026. \texttt{../../shared-subdivision/paper.pdf}.
+\bibitem{small}
+C. C. Hsu. A sharp five-line obstruction to block-separated segment representations.
+Companion manuscript, 2026.
+\texttt{../../../value-ranked-extensions-2026-12-03/segments/paper.pdf}.
+\bibitem{chart}
+C. C. Hsu. Common affine charts for split segment orders.
+Companion manuscript, 2026. \texttt{../../projective-chart/paper.pdf}.
+\bibitem{jordan}
+T. Jord\'an, R. Huang, H. Simmons, K. Weatherspoon, and Z. Zheng.
+Four-regular graphs with extremal rigidity properties.
+\emph{Discrete Mathematics} 347 (2024), 113833.
+\href{https://doi.org/10.1016/j.disc.2023.113833}{doi:10.1016/j.disc.2023.113833}.
+\bibitem{fgj}
+H. Fleischner, F. Genest, and B. Jackson.
+Compatible circuit decompositions of 4-regular graphs.
+\emph{Journal of Graph Theory} 56 (2007), 227--240.
+\href{https://doi.org/10.1002/jgt.20262}{doi:10.1002/jgt.20262}.
+\bibitem{corner}
+C. C. Hsu. A one-sided virtual corner for four-contact cuts.
+Companion manuscript, 2026. \texttt{../one-sided-corner/paper.pdf}.
+\bibitem{cuts}
+C. C. Hsu. Three-contact cuts in rank-four segment representation.
+Companion manuscript, 2026. \texttt{../paper.pdf}.
+\bibitem{sparse}
+C. C. Hsu. Segment realizations of subquartic rigidity circuits.
+Companion manuscript, 2026.
+\texttt{../../laman-directions/circuit-construction/paper.pdf}.
+\end{thebibliography}
+\end{document}

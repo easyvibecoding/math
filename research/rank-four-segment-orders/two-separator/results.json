@@ -1,0 +1,256 @@
+{
+  "labelled_orders": {
+    "2": 1,
+    "3": 6,
+    "4": 96,
+    "5": 3720
+  },
+  "alignment_example": [
+    4,
+    [
+      -1,
+      -1
+    ]
+  ],
+  "balanced_poles": {
+    "4": {
+      "pole_labels_and_internal_splits": 144,
+      "states_each": 4
+    },
+    "5": {
+      "pole_labels_and_internal_splits": 432,
+      "states_each": 4
+    }
+  },
+  "edge_only_incompatible_state": {
+    "unmarked_piece_table": [
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "edge_only_piece_table": [
+      [
+        -1,
+        -1
+      ]
+    ],
+    "union_feasible": false,
+    "proper_two_cut": false
+  },
+  "bounded_core_chain": {
+    "lines": 20,
+    "contacts": 36,
+    "block_cycle_rank": 17,
+    "bags": 11,
+    "largest_bag": 4,
+    "small_direct_crosschecks": 5,
+    "invalid_decompositions_rejected": 3
+  },
+  "three_cut_control": {
+    "both_pieces_feasible": true,
+    "shared_pair_states": [
+      [
+        [
+          2,
+          3
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          2,
+          4
+        ],
+        [
+          [
+            1,
+            -1
+          ]
+        ]
+      ],
+      [
+        [
+          3,
+          4
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    ],
+    "union_feasible": false
+  },
+  "three_contact_probe": {
+    "fixed_triangle_cases": [
+      {
+        "u": "1/4",
+        "feasible": false,
+        "inserted_line": null
+      },
+      {
+        "u": "1/3",
+        "feasible": false,
+        "inserted_line": null
+      },
+      {
+        "u": "2/5",
+        "feasible": true,
+        "inserted_line": [
+          "-307/224",
+          "-1023/1024",
+          "122887/229376"
+        ]
+      }
+    ],
+    "exact_lp_crosschecks": 196,
+    "accepted_in_grid": 125
+  },
+  "cycle_squares": {
+    "even_rational_layouts": [
+      6,
+      8,
+      10,
+      12,
+      20
+    ],
+    "rational_deletion_layouts": {
+      "one_split:0": [
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "one_contact:0,1": [
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "one_contact:0,2": [
+        5,
+        7,
+        9,
+        11,
+        13
+      ]
+    },
+    "incidence_after_one_vertex_deletion": {
+      "private": [
+        [
+          19,
+          10
+        ],
+        [
+          27,
+          14
+        ],
+        [
+          35,
+          18
+        ],
+        [
+          43,
+          22
+        ],
+        [
+          51,
+          26
+        ]
+      ],
+      "one_contact:0,1": [
+        [
+          19,
+          10
+        ],
+        [
+          27,
+          14
+        ],
+        [
+          35,
+          18
+        ],
+        [
+          43,
+          22
+        ],
+        [
+          51,
+          26
+        ]
+      ],
+      "one_contact:0,2": [
+        [
+          19,
+          10
+        ],
+        [
+          27,
+          14
+        ],
+        [
+          35,
+          18
+        ],
+        [
+          43,
+          22
+        ],
+        [
+          51,
+          26
+        ]
+      ]
+    },
+    "complete_odd_cycle_nonexistence": "analytic and Lean parity, not a search"
+  },
+  "cycle_clause_at_five_lines": {
+    "1": [
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "2": [
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  }
+}

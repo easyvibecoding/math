@@ -1,0 +1,930 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,
+  pdftitle={Transversal Order Constraints in Rank-Four Segment Representations},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{Transversal Order Constraints in Rank-Four Segment Representations}
+\author{Chia Chuan Hsu}
+\date{Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two exterior transversals of a contact triangle can be made to carry
+the same labelled middle contact using only incidences in a rank-four,
+point-degree-two hypergraph. The second transversal can be inserted
+into every legal drawing of the first while fixing all old points and
+segment endpoints. We give an exact test for two prescribed parallel
+transversals, and show that direct serial identification of the three
+contacts collapses the two outer transversals. A five-support
+comparison excludes one of nine order pairs with a vacant mark
+slot on each measured support. Directly identifying two copies
+exhausts both outer slots, and replacing the common reference by
+two supports with one contact restores all nine pairs. A separate
+six-support comparison retains exactly 31 of 36 profiles.
+Five choices of block partitions give a two-bit relation that excludes
+exactly one pair. Deleting one old contact at each transversal and
+freeing the two rows restores every joint choice of middle labels.
+When the common reference is replaced by two support lines
+carrying two disjoint pairs of marks, a strict straddling
+criterion classifies all 81 four-row profiles. Exactly 53 occur.
+A general parallel-shear construction then shows why matching
+outward rays cannot couple these binary states, even around
+arbitrary cycles of copies.
+\end{abstract}
+
+\section{Literal model}
+
+A legal drawing assigns mutually distinct points to vertices and
+mutually distinct closed straight segments to hyperedges. A point
+lies on a segment precisely for a specified incidence. Segments may
+cross and overlap. Dobler et al.~\cite[Section~7]{dobler} ask for the
+general recognition complexity when each hyperedge has at most four
+vertices and each vertex belongs to at most two hyperedges. We prove
+an insertion and a limitation on using it as a wire in
+Theorem~\ref{thm:copy} and Proposition~\ref{prop:serial}. A separate
+finite comparison in Theorem~\ref{thm:table} gives a relation beyond
+agreement or disagreement of two bits. Theorem~\ref{thm:two-open}
+gives a comparison with two vacant slots and
+Propositions~\ref{prop:direct-five} and~\ref{prop:hinge}
+test two ways of retaining the restriction under composition.
+
+A row \(U\mid V\) denotes two segments with vertex sets
+\(U\cup\{p,q\}\) and \(V\cup\{p,q\}\). The two marks \(p,q\) belong
+only to this row initially and differ from all other marks. We call
+them private marks of the row. The segments lie on a common line
+and their union is an interval. If each block is nonempty, all the
+marks of one block strictly precede all the marks of the other in
+one of the two line directions. Indeed, each block lies in the
+exclusive part of its own closed interval. The row has rank at most
+four when the blocks have size at most two. A free row is one
+segment with its listed marks.
+
+\section{Copying a middle contact}
+
+Index the vertices \(v_i\) of a marked triangle cyclically, with
+\(i\in\mathbb{Z}/3\mathbb{Z}\). Let \(L_i\) denote the row with
+blocks \(\{v_i,v_{i+1}\}\mid\{x_i\}\). The free row \(X\) has
+marks \(x_0,x_1,x_2\). The enlarged instance adds \(y_i\) to the
+second block of \(L_i\) and puts \(y_0,y_1,y_2\) on a new free row
+\(Y\). The input has twelve vertices and seven segments. The
+enlargement has fifteen vertices and eight segments, rank four, and
+every vertex belongs to exactly two segments. The blocks and their
+private pairs specify all incidences.
+
+\begin{theorem}\label{thm:copy}
+In any valid drawing of the input, orient each side from \(v_i\) to
+\(v_{i+1}\). Of the eight possible choices of exterior rays for the
+\(x_i\), exactly the two cyclic choices are impossible. For every
+noncollinear fixed triangle, each of the other six choices occurs.
+In every valid drawing of the enlargement the middle marks of the
+two transversal triples have the same index. Every valid drawing
+of the input extends to the enlargement while fixing all old mark
+coordinates and all old segment endpoints. For rational old data an
+extension can be chosen rationally.
+\end{theorem}
+
+\begin{proof}
+If the three \(v_i\) are collinear, the segment with the two outer
+marks contains the forbidden middle mark. Hence the \(L_i\) have
+distinct supports forming a noncollinear triangle. The support of
+\(X\) cannot equal one of them because its marked intersection with
+a neighbouring side is distinct from the corner. Each \(x_i\) is on
+an exterior ray of the corresponding red interval. The same applies
+to \(Y\) in an enlarged drawing. Its support is different from \(X\)
+since their marked intersections on each side differ.
+
+Let \(h=0\) be an affine equation of \(X\). Its values on the
+triangle vertices have one strict sign, because each side has an
+exterior intersection with \(X\). Rescale to make all three values
+positive and write \(h_i=h(v_i)>0\). They are pairwise different
+since each side has a finite intersection with \(X\). The point
+\(x_i=(1-t_i)v_i+t_i v_{i+1}\) satisfies
+\[
+ t_i=\frac{h_i}{h_i-h_{i+1}}.
+\]
+It is past \(v_i\) if \(h_i<h_{i+1}\) and past \(v_{i+1}\) if
+\(h_i>h_{i+1}\). These comparisons form a strict total order on the
+three vertex values. Exactly the two cyclic patterns are
+impossible. Every other pattern is obtained by assigning the values
+\(1,2,3\) in the specified order and interpolating \(h\) on the
+three noncollinear vertices. The private marks can be placed in the
+open gaps to make the literal input drawing. On a side those gap
+points meet \(X\) only at the already excluded endpoint \(x_i\), and
+meet other sides only at triangle vertices, outside the gap.
+
+For indices \(a,b,c\) ordered by \(h_a<h_b<h_c\), let \(P_{ij}\)
+be the crossing of \(X\) with the side through \(v_i,v_j\).
+Then
+\[
+ P_{ac}=\lambda P_{ab}+(1-\lambda)P_{bc},\qquad
+ \lambda=\frac{h_c(h_b-h_a)}{h_b(h_c-h_a)},\qquad 0<\lambda<1 .
+\]
+This follows by substituting
+\(P_{ij}=(h_jv_i-h_iv_j)/(h_j-h_i)\). The middle mark is the
+crossing with the side joining the minimum and maximum vertices.
+The two blue marks on each side use the same exterior ray,
+so the affine functional for \(Y\), normalized positive on the
+triangle, gives the same comparisons as \(h\). The middle indices
+therefore agree.
+
+For the extension take \(Y\) on \(h=\varepsilon\) with
+\(0<\varepsilon<\min_i h_i\), sufficiently small. The new crossing
+\(y_i\) approaches \(x_i\) from the direction of the triangle, so it
+lies in the old blue segment. In fact the segment between \(x_i\)
+and either private mark is already in that segment, and the two
+private marks lie between the old exterior mark and the red block.
+Every other old segment except \(X\) avoids \(x_i\) and has positive
+distance from it. The old \(X\) is parallel to \(Y\) and misses the
+new points. Take the new segment to be the hull of its three
+intersections. Avoiding the finitely many levels of all old marks
+ensures no undesired old point is on that segment. The new marks
+are distinct and none equals an old mark. All old segments remain
+fixed. The same proof works in the presence of a finite surrounding
+drawing as long as the indicated blue segments have the available
+mark slots and the prescribed old degrees are respected. The small
+positive level can be chosen rationally for rational data.
+\end{proof}
+
+\begin{proposition}\label{prop:parallel}
+Suppose the two transversals and their two marked triples are fixed
+on distinct parallel lines. Use affine coordinates in which the
+transversals have heights \(0\) and \(1\), with a common abscissa
+orientation. Order the labels on the first line and write the two
+successive gaps as \(g_0,g_1>0\). A drawing of the enlarged instance
+exists exactly when the order on the second line agrees, its
+corresponding gaps \(G_0,G_1\) satisfy
+\[
+  (G_0-g_0)(G_1-g_1)>0,
+  \qquad
+  \frac{G_0}{g_0}\ne\frac{G_1}{g_1}.
+\]
+These conditions concern fixed coordinates of the transversal marks.
+If the transversal segment endpoints are fixed also, the result
+applies whenever the segments contain their specified triples.
+\end{proposition}
+
+\begin{proof}
+Each side line is forced by its two corresponding marks. Any
+reversal of order of a pair makes those two side lines intersect
+between heights \(0\) and \(1\). Their corner cannot lie between
+the blue marks on either side. For agreeing orders the two adjacent
+pair intersection heights are \(-g_i/(G_i-g_i)\). A zero
+denominator would make an adjacent pair parallel. A positive
+difference puts the corner below height \(0\), while a negative
+difference puts it above height \(1\). Both corners on the middle
+side must lie on the same exterior side of its blue marks.
+Their heights coincide exactly when the two gap ratios agree,
+which would make all three lines concurrent. These conditions are
+necessary.
+
+Conversely, strict differences of the same sign put the third
+pairwise intersection on the same exterior side, because its
+difference is the sum of the adjacent differences. Unequal gap
+ratios make the three corners distinct. Thus the two blocks on
+each side are separated. Choose the private marks in their gaps to
+avoid the transversals and all other side lines, and take the two
+segment hulls. Mark incidences at the two fixed transversals are
+exact because the corners and all private marks avoid the two
+horizontal lines.
+\end{proof}
+
+For example, abscissas \((0,1,3)\) and \((0,2,7)\) are
+compatible. Keeping the first triple and taking \((0,2,5/2)\) on
+the second preserves the order but forces corner heights
+\(-1,6,4/3\) in pairs \(01,02,12\), respectively. The first side
+has a corner on each exterior side. The proportional control
+\((0,2,6)\) gives three concurrent sides.
+
+\begin{proposition}\label{prop:serial}
+Take two unchanged enlarged triangle instances and retain all their
+vertices, hyperedges and incidences, allowing identifications
+between copies that are injective within each copy. Suppose
+one transversal row from each is identified as a single hyperedge,
+and the resulting hypergraph has rank at most four and point
+degree at most two.
+In any legal drawing, the two other transversal rows must also be
+identified. Thus this direct composition cannot leave two separate
+outer transversal rows.
+\end{proposition}
+
+\begin{proof}
+The two identified triples have at least two common vertices by
+the rank bound. At one such vertex, the two blue segments carrying
+it must be the same hyperedge \(L\), since the identified
+transversal and \(L\) are distinct and exhaust the degree bound.
+Both copies specify four marks of \(L\), so their mark sets
+coincide. Let \(a\) be the mark on \(L\) belonging to the first
+outer transversal \(T\). It differs from the chosen common vertex.
+If \(a\) is a private mark of the second side, it also belongs to
+that side's red segment \(R\). The degree bound forces \(T=R\)
+because \(a\) already belongs to \(L\). But \(R\) has the same
+support as \(L\) while \(T\) meets \(L\) transversely, a
+contradiction. Thus \(a\) is the second outer mark of \(L\). It
+belongs to both outer transversals, which must be identified by the
+degree bound at \(a\).
+\end{proof}
+
+If one leaves two distinct proposed middle rows and identifies two
+of their marks, those rows are collinear. At a shared mark the
+degree bound then forces its blue segment in the first copy to be
+one of the two middle rows. This contradicts transversality. These
+claims apply to retaining the specified copies. Replacing some old
+rows or contacts is a different construction. The global rank bound
+is used at the blue segments. In the unit triangle with
+\(h(x,y)=1+x+2y\), take a shared middle line \(h=0\) and distinct
+outer lines \(h=1/4\), \(h=1/2\). Put the two private marks on
+each side at levels \(2/3,3/4\). The two copies can then share
+the whole triangle, but each blue segment has five marks. The
+point degrees are still two.
+
+\section{A five-support comparison with a vacant slot}
+
+Consider five rows. The eight contacts are \(XY\), \(XC\),
+\(XD\), \(YC\), \(YD\), \(YB\), \(CB\) and \(DB\).
+At \(C,D\) put the two contacts with \(X,Y\) in one block and the
+contact with \(B\) in the other. The rows \(X,B\) are free with
+three marks each. At \(Y\), pair \(XY\) with the contact with
+one chosen support \(t\in\{B,C,D\}\). The other two marks form the
+other block. This specifies a literal instance with fourteen points
+and eight segments. Only \(Y\) has four contacts. Each of \(C,D\)
+has a slot in its singleton block.
+
+Measure \(m\in\{Y,C,D\}\) as the middle neighbour on \(X\), and
+\(n\in\{B,C,D\}\) as the middle neighbour of the three marks
+\(YB,YC,YD\) on \(Y\). Necessarily \(t\ne n\). Let
+\(j\in\{Y,C,D\}\) be the middle neighbour on \(B\).
+
+\begin{theorem}\label{thm:five}
+Of the 18 potential profiles \((t,m,n)\), exactly two are
+impossible. They are \((C,D,B)\) and \((D,C,B)\). Every remaining
+profile occurs with all three choices of \(j\), as certified by
+48 rational drawings. In particular the relation on the two
+free rows \(X,B\) has all nine middle-label pairs for every
+choice of \(t\).
+\end{theorem}
+
+\begin{proof}
+The contact triangles \(X,Y,C\), \(X,Y,D\), \(B,Y,C\) and
+\(B,Y,D\) are noncollinear by the same union-interval argument as
+for Theorem~\ref{thm:copy}. Use \(XY\) as origin and \(X,Y\) as
+the vertical and horizontal axes. Let the three abscissas on
+\(Y\) be \(b,c,d\) for \(B,C,D\), respectively. Let the two
+ordinates on \(X\) be \(u,v\) for \(C,D\). All five are nonzero,
+the \(b,c,d\) are distinct, and \(u\ne v\).
+
+Fix the axes and the five marks with the prescribed split on \(Y\).
+The remaining support \(B\) must have equation \(x=b+\beta y\). Its intersections with
+\(C,D\) must lie outside their intervals between \(X\) and \(Y\).
+This holds for a suitable slope exactly when the strict half-lines
+\begin{equation}\label{eq:slopes}
+ (c-b)(-b-\beta u)>0,\qquad (d-b)(-b-\beta v)>0 .
+\end{equation}
+have a common point. In fact the factors evaluate the affine
+equation of \(B\) at the two ends of each interval, so strict
+positivity makes \(B\) disjoint from that interval. A slope in
+the open intersection can avoid the finitely many directions
+for parallelism or for two necessary contacts to coincide. For
+example one excludes \(B\) passing through \(C\cap D\) when
+that point exists. The private marks can then be placed in the
+three open gaps avoiding every other support. This fixed-mark
+test prescribes the five old marks and \(YB\) but leaves the
+private marks and segment endpoints free.
+
+For \(t=C,n=B\), orient \(Y\) so that \(0,c\) precede both
+\(b,d\). Thus \(b>0\) and \(c<b<d\). If \(m=D\), reverse the
+vertical axis if needed to have \(0<v<u\). Equation~\eqref{eq:slopes}
+requires \(\beta>-b/u\) and \(\beta<-b/v\), an impossible
+interval. Exchanging \(C,D\) excludes \((D,C,B)\).
+
+For completeness, put \(0,t\) before the other two labels on
+\(Y\), where \(t\) denotes the paired mark. When \(t=B\), choose
+\(b<0<c,d\) and choose the relative order of \(c,d\)
+according to \(n\). When \(u,v\) have the same sign, the two
+bounds point the same way. If they have opposite signs, the
+lower bound is negative and the upper bound positive.
+When \(t=C,n=D\), we have \(b>0\) and \(c<d<b\).
+Again both bounds point the same way if \(u,v\) have the
+same sign. For opposite signs the lower bound is negative
+and the upper bound positive. When \(t=C,n=B\), opposite
+signs of \(u,v\) give two bounds pointing the same way.
+The remaining positive-ordinate branch has a common
+interval exactly if \(u<v\), which gives \(m=C\).
+The case \(t=D\) follows by exchanging \(C,D\).
+This explains all possible \((t,m,n)\) algebraically.
+
+For the stronger assertion about \(j\), the exact replay
+constructs and checks the 48 witnesses. It chooses rational
+axis marks, and chooses \(\beta\) strictly between the
+breakpoints for the half-lines, parallelism and coincidence
+of the two red marks on \(B\). It then verifies the complete
+literal drawing and reads all three middle labels. The
+analytic exclusion above is independent of this finite
+witness search.
+\end{proof}
+
+\subsection{Comparing two supports that both have a vacant slot}
+
+Change the partition at \(D\) to \(\{DB,DY\}\mid\{DX\}\)
+and keep \(t=C\) at \(Y\). Keep the other prescriptions.
+The free rows \(X,B\) still have three marks each.
+
+\begin{theorem}\label{thm:two-open}
+Of the nine pairs \((m,j)\) of middle neighbours on \(X,B\),
+only \((D,C)\) is impossible in this modified five-support instance.
+If both free rows are split with the contact with \(Y\) in a
+singleton block, the exact relation is
+\[
+             (C,C),\quad (C,D),\quad (D,D).
+\]
+In the two split rows the singleton blocks still have one
+available mark slot each.
+\end{theorem}
+
+\begin{proof}
+Use the same axis coordinates. Orient \(Y\) so its block
+\(\{XY,YC\}\) precedes \(\{YB,YD\}\), yielding
+\(0<b,d\) and \(c<b,d\). Suppose \(m=D\), and reverse the
+vertical axis if necessary to give \(0<v<u\). Write \(y_C,y_D\)
+for the ordinates of \(BC,BD\) on \(B\). The split on \(C\)
+gives \(y_C<0\) or \(y_C>u\), and the modified split on \(D\)
+gives \(y_D<v\). If \(j=C\), then \(y_C\) lies strictly
+between \(0\) and \(y_D\). This forces \(y_D<y_C<0\), since
+\(v<u\).
+
+Their ordinates are
+\[
+ y_C=\frac{c-b}{\beta+c/u},
+ \qquad y_D=\frac{d-b}{\beta+d/v}.
+\]
+The negative value \(y_C\) and \(c<b\) imply
+\(0<\beta+c/u\). Since \(d>0\), \(c<d\) and \(0<v<u\),
+we have \(c/u<d/v\). Both denominators are positive and the
+second is larger. Moreover \(d-b>c-b\). Multiplying
+\(y_C<0\) by the larger denominator therefore gives
+\(y_D>y_C\), a contradiction.
+
+For each of the eight remaining pairs the replay checks an
+explicit rational drawing. Splitting a free three-mark
+transversal with its contact with \(Y\) in the singleton
+block is possible exactly when that contact is an endpoint
+of its ordered triple. The existing drawing can then place
+two new private marks in the gap on that line, avoiding
+all other supports. This removes the pairs containing
+the label \(Y\) and leaves the three displayed pairs. The
+replay checks their literal constructions with the two new
+splits as well.
+\end{proof}
+
+The affirmative pairs allow the axis marks to vary. For example,
+fix \((b,c,d,u,v)=(4,3,10,1,2)\), so \(t=C\) and \(m=C\).
+The condition at \(C\) gives \(\beta>-4\). The condition at
+\(D\) gives \(6/(\beta+5)<2\), hence \(\beta<-5\) or
+\(\beta>-2\). Together these give \(\beta>-2\) and
+\(y_C<0<y_D\), so the only available middle label on \(B\)
+is \(Y\). The slope \(\beta=1\) realizes this fixed input.
+
+\begin{proposition}\label{prop:direct-five}
+At the carrier level, take two copies of the graph of
+Theorem~\ref{thm:two-open}. Identify \(B\) of the first with
+\(X\) of the second, allowing further identifications across
+copies and merging duplicate contacts. Keep the support labels
+injective within each copy. If the resulting graph has degree at
+most four and the two outer supports are distinct, both outer
+supports have degree four.
+\end{proposition}
+
+\begin{proof}
+The carrier is \(K_5\) minus the two disjoint edges \(BX,CD\).
+The unique vertex of degree four is \(Y\). Let \(r\) be the
+number of support pairs identified. The identified \(B_1=X_2\)
+needs at least two common neighbours, so \(r\ge3\).
+An identified degree-four support permits no new neighbour.
+For \(r=3\) this excludes matching a \(Y\), since the support
+in the other copy would have at least three neighbours and at
+most two could be shared. Then the shared neighbours of
+\(B_1=X_2\) must be \(C,D\) on each side. Either merged
+neighbour would have \(B_1=X_2\) as its only common neighbour,
+because the outer supports and the two \(Y\)'s are unshared.
+This gives degree five.
+
+If \(r=4\), the two \(Y\)'s cannot be matched to each other,
+because they would need four common neighbours. If exactly one
+\(Y\) is shared, its mate is a degree-three support in the other
+copy. All that support's neighbours must be shared. However the
+unshared \(Y\) is a neighbour, a contradiction. If both \(Y\)'s
+are unshared, the outer supports are shared. If both are shared
+to degree-three supports, the sole unshared support in each
+copy must be the unique nonneighbour of the mate of the other
+\(Y\). The outer support in either copy cannot be that unshared
+support, because its nonneighbour is the already identified
+\(B_1=X_2\). Thus the outer supports are shared in either case.
+If they are different, the merged \(B_1=X_2\) then misses
+two different shared neighbours, leaving only one common
+neighbour and giving degree five. Hence distinct outer supports
+require \(r=5\). Each acquires the contact with \(B_1=X_2\)
+that was absent in its own copy, and has degree four.
+\end{proof}
+
+This obstruction uses only the carrier degree, so it applies
+before testing the inherited block orders. A replay of the
+209 partial identifications gives 30 degree-bounded cases.
+Eighteen retain distinct outer supports and all eighteen
+saturate them.
+
+\begin{proposition}\label{prop:hinge}
+In the modified comparison of Theorem~\ref{thm:two-open},
+replace the two private overlap marks of \(Y\) by one common
+mark on its two segments. Keep all other incidences. The two
+resulting rows \(L,R\) are free, with three marks each.
+Every pair of middle positions on \(X,B\) is now possible,
+using \(L\) in place of \(Y\) on \(X\) and \(R\) in place of
+\(Y\) on \(B\).
+\end{proposition}
+
+\begin{proof}
+The carrier now consists of the two disjoint marked triangles
+\(X,C,L\) and \(B,D,R\), with matching contacts \(XD,BC,LR\).
+Start with any two generic triangle drawings. On \(X,B\)
+one can choose a nonempty open window for the new contact
+that gives any desired middle among the two old and one new
+contacts. At \(C\) the new contact must lie on an exterior
+ray of the old pair. At \(D\) the contact must likewise lie
+on an exterior ray of the old pair. The windows on \(L,R\)
+are unrestricted. The three-contact affine gluing
+theorem~\cite[Theorem~19]{threeports} joins the two drawings
+at these windows. It applies because the three receivers on
+each side are distinct supports and receive one contact each.
+Private marks of \(C,D\) can then be chosen in their gaps.
+The gluing moves one triangle affinely and chooses the
+segment endpoints after alignment. The replay gives a rational
+drawing of the formerly forbidden pair \((D,C)\) on this carrier.
+\end{proof}
+
+\section{A six-support order comparison}
+
+Use the labelled carrier \(K_6\) with the matching
+\(AY\), \(BX\) and \(CD\) deleted. Its supports are
+\(A\), \(B\), \(C\), \(D\), \(X\) and \(Y\).
+Each remaining pair is a single mark. For instance, a \(B\) in
+the row \(A\) denotes the mark \(AB\). Use these prescribed blocks
+on four supports:
+\[
+\begin{array}{c|c|c}
+ &\text{first block}&\text{second block}\\ \hline
+ A&B,D&C,X\\
+ B&A,C&D,Y\\
+ C&A,B&X,Y\\
+ D&A,B&X,Y
+\end{array}
+\]
+At \(X\), choose one of \(A,C,D\) as the mark paired with \(XY\).
+At \(Y\), choose one of \(B,C,D\) as the mark paired with \(XY\).
+The other two marks form the other block on each row.
+Only the restrictions on supports and labels shown here are
+imposed. Every closed instance has 24 vertices, twelve segments,
+rank four, and point degree two.
+
+Write \(s\) for the partner label at \(X\), \(t\) for the one at
+\(Y\), and \(m,n\) for the middle labels of the old triples
+\((XA,XC,XD)\) and \((YB,YC,YD)\), respectively. The other member of
+the block containing \(XY\) is an endpoint of its old triple.
+Thus \(s\ne m\), \(t\ne n\) and there are four potential
+pairs \((m,n)\) per choice of \((s,t)\).
+
+\begin{theorem}\label{thm:table}
+Of the 36 potential profiles \((s,m,t,n)\), exactly 31 are
+realizable. The five excluded profiles, written as
+\((s,t)\mapsto(m,n)\), are
+\[
+ (A,C)\mapsto(D,B),\quad
+ (A,D)\mapsto(C,B),\quad
+ (C,B)\mapsto(A,D),\quad
+ (C,D)\mapsto(A,B),\quad
+ (D,B)\mapsto(A,C).
+\]
+Deleting \(XY\) and treating \(X,Y\) as free rows yields all nine
+joint choices of \(m,n\). In the five indicated closed settings,
+exactly one of the four pairs is excluded.
+\end{theorem}
+
+\begin{proof}
+For necessity, the support lines in each marked triangle are
+distinct. If two coincide then the third contains two distinct
+points on that line and coincides as well. The middle of the three
+triangle contacts would then be on the union interval of the
+opposite row, a forbidden incidence. Every marked pair lies in
+a triangle. Nonadjacent supports have a common neighbour with
+two distinct contacts, so they are also distinct. Every marked
+intersection is consequently a transverse intersection and all
+marked intersections are distinct. The prescribed split and the
+two middle orders are strict. A small generic perturbation of the
+support parameters retains them and makes all six lines nonparallel,
+with no triple intersections. For the order exclusion it suffices
+to keep these strict orders. The literal private marks are needed
+again on the affirmative side.
+
+Choose an abscissa axis so that the lines are nonvertical and the
+fifteen pairwise crossings occur at distinct abscissas. A sweep
+starts in one of the \(6!\) vertical line orders and swaps adjacent
+lines at each crossing. Every unordered pair swaps once. The
+program \texttt{sweep.cpp} enumerates these sweeps, rejecting a
+prefix at \(A,B,C,D\) as soon as its first two marked contacts
+cannot be one block. For each completed sweep it reads off the
+blocks and the two middle positions on \(X,Y\). This gives 31
+profiles and excludes the five displayed in the theorem. Allowing
+every such sweep is an upper bound on what a straight arrangement
+can produce. The program does not assume that an allowable sweep
+is straight-line realizable.
+
+For sufficiency, \texttt{witnesses.json} contains one rational
+line arrangement per surviving profile, in the coordinate form
+computed by \texttt{replay.py}. The replay constructs the literal
+overlap marks and checks every specified and forbidden
+point--segment incidence with rational arithmetic. Its set of
+profiles must match the enumerated set. For the open variant
+delete \(XY\) and the four private marks of \(X,Y\), and use the
+hulls of the three remaining marks on those two supports. Each new
+hull is contained in the corresponding old union interval, so
+this cannot introduce an unintended incidence. Projecting the
+verified table gives all nine possible pairs for the free rows.
+\end{proof}
+
+\begin{proposition}\label{prop:freed}
+Keep \(XY\) in the carrier of Theorem~\ref{thm:table}. Delete
+one contact from \((XA,XC,XD)\) and one from \((YB,YC,YD)\),
+restrict the four other rows, and make \(X,Y\) free. For every
+one of the nine deletion choices, all nine pairs of middle labels
+of the two remaining triples occur.
+\end{proposition}
+
+\begin{proof}
+Start with the rational drawings from Theorem~\ref{thm:table}.
+The relabelling \((A\,B)(C\,D)(X\,Y)\) preserves the carrier and
+the four fixed splits. On each drawing and its relabelling,
+remove the indicated two contacts and the private pairs of
+\(X,Y\). Shrink the other rows to the hulls of their remaining
+marks. A block that loses both of its exterior marks still
+retains its two private marks. Take each free transversal as
+the hull of its surviving triple. The new hulls lie within
+the appropriate old segments or union intervals. The exact
+replay obtains a drawing for all 81 outcomes and checks each
+literal incidence. There are only three candidate middle labels
+per row, so the table covers every possible pair.
+\end{proof}
+
+\section{Two shared supports and four free rows}
+
+Let \(C,D\) be two supports and let \(X,L,B,R\) each have one
+marked contact with each of \(C,D\). Mark the two contacts
+\(XL,BR\), and no others. On each of \(C,D\), put the contacts
+with \(X,L\) in one block and the contacts with \(B,R\) in the
+other. Keep \(X,L,B,R\) free. This is a rank-four,
+point-degree-two instance on 14 points and eight segments.
+For each free row the middle label is \(C\), \(D\) or \(Q\),
+where \(Q\) denotes its contact with its partner. The two
+instances of the label \(Q\) refer to different points.
+
+For a pair of middle labels \((a,b)\), say that it
+\emph{differs at} a label \(S\in\{C,D\}\) when exactly one of
+\(a,b\) equals \(S\).
+
+\begin{theorem}\label{thm:paired-axes}
+A prescribed middle profile
+\((m_X,m_L,m_B,m_R)\in\{C,D,Q\}^4\) is realizable if and only if
+for each \(S\in\{C,D\}\), at most one of the pairs
+\((m_X,m_L)\) and \((m_B,m_R)\) differs at \(S\).
+Exactly 53 of the 81 profiles are realizable.
+\end{theorem}
+
+\begin{proof}
+For \(W\in\{X,L,B,R\}\), let \(c_W,d_W\) be its points on
+\(C,D\), and let \(Q_W\) be its marked intersection with
+its partner. The parameter \(t_W\) defined by
+\(Q_W=(1-t_W)c_W+t_Wd_W\) is nonzero and different from one
+because the three labels are distinct. The middle is \(C\)
+exactly if \(t_W<0\), and \(D\) exactly if \(t_W>1\).
+The contact triangles involving a partner pair and either
+axis are noncollinear by the union-interval argument.
+In particular \(Q_W\) and \(d_W\) are off \(C\), and
+\(Q_W\) and \(c_W\) are off \(D\).
+For an affine function \(h\) vanishing on \(C\),
+\[
+                    h(Q_W)=t_W h(d_W).
+\]
+Two partners have the same point \(Q_W\), so their two marks
+on \(D\) have opposite signs under \(h\) if and only if the
+pair differs at \(C\). The disjoint blocks on \(D\) cannot
+both straddle the same zero of \(h\). If \(C,D\) are parallel,
+\(h\) is constant and nonzero on \(D\), which gives the same
+necessary restriction. Exchanging the axes proves the
+restriction for \(D\) as a middle label.
+
+For sufficiency choose \(C\) and \(D\) as the horizontal
+and vertical coordinate axes. For one partner pair prescribe
+the parameters \(t,s\) of its common contact on the two
+lines, with \(t,s\ne0,1\) and \(t\ne s\). Choose them in
+\((-\infty,0)\), \((1,\infty)\) or \((0,1)\) according to
+whether the desired middle is \(C,D\) or \(Q\). Give the
+first line intercepts \((1,1)\) and the second line intercepts
+\[
+                          \left(\frac{1-t}{1-s},\frac{t}{s}\right).
+\]
+Both lines contain \((1-t,t)\), at the two stipulated
+parameters. The signs of the second intercepts relative
+to the first are therefore exactly the required signs
+on the two axes. The construction works even when the
+two middle labels agree, by choosing distinct parameters
+in the same interval.
+
+Construct each pair in this way. On either axis, if neither
+pair straddles zero, reflect the first pair's coordinates on
+that axis so the first block is negative and the second
+positive. If just the first pair straddles, place the second
+block on the positive side and scale its two intercepts
+farther positive than the first block. If just the second
+pair straddles, put the first block sufficiently far on the
+negative side. These operations are independent linear
+changes of coordinates on each pair, scaling each axis
+by a nonzero factor. They preserve the local middle labels
+while separating the blocks in the required directions.
+All inequalities are strict. A small rational perturbation
+of the four pairs of intercepts can avoid all parallelism
+and triple concurrence among the six supports without
+changing the prescribed orders. Each of those degeneracies
+is a proper polynomial condition on the independently
+varying peripheral lines. Place the two private pairs in
+their gaps on \(C,D\) and take the segment hulls. This gives
+an exact incidence drawing.
+
+Each partner pair has three profiles differing at neither
+label, two differing only at \(C\), two only at \(D\),
+and two at both. Disjoint sets of differences contribute
+\(3\cdot9+2\cdot5+2\cdot5+2\cdot3=53\).
+\end{proof}
+
+\begin{corollary}\label{cor:paired-special}
+Prescribe on both \(L,R\) a singleton block containing their
+contact with \(C\). The middle-label relation on \(X,B\)
+excludes exactly \((C,C)\) and leaves one mark slot on each
+of \(X,B\).
+\end{corollary}
+
+\begin{proof}
+The singleton requirement says precisely that neither
+\(m_L\) nor \(m_R\) is \(C\). For \((C,C)\) both
+partner pairs then differ at \(C\). For every other
+pair choose the partner's middle label equal to the given
+one when it differs from \(C\), and choose \(Q\) when the
+given one is \(C\). These choices satisfy the theorem.
+The private marks of the added two splits can be placed
+in the open gaps. These splits leave the free rows on
+\(X,B\) unchanged.
+\end{proof}
+
+The carrier in this corollary has no universal support.
+To test direct identification of two copies with \(B_1=X_2\),
+the replay checks all 1546 partial matchings of the remaining
+support sets, merging duplicate marked contacts and retaining
+the degree-four bound. Of the 36 degree-bounded cases,
+24 leave distinct outer supports. Exactly two of those
+leave both outer supports of degree three, and each of the
+two identifies all six supports. This is a degree test on these
+copies before any block constraints are imposed.
+
+\section{Joining networks of outward rays}
+
+Call an open ray of a receiver line admissible if adding one
+contact anywhere on it keeps that receiver's marked block orders
+legal. The receiver must have a vacant slot for that contact.
+We use independent drawings of carriers, so the relative
+positions of different drawings can be chosen freely.
+
+\begin{theorem}\label{thm:rays}
+Suppose each of finitely many independently drawn generic
+carriers has a set of distinct receivers with one admissible
+open ray each. In each drawing suppose there is a linear
+functional strictly increasing along all its selected rays.
+Then any matching of receiver contacts between distinct
+carriers can be added by independent affine transformations
+of the drawings. The construction keeps all their internal
+orders and uses the specified rays.
+\end{theorem}
+
+\begin{proof}
+Choose a vertical coordinate proportional to the given
+functional in each drawing, and put all its marked points
+and ray origins below, or at, \(y=1\). Each selected
+support now has abscissa \(a+s(y-1)\) at height \(y\),
+with no upper bound on \(y\) in its admissible ray.
+Number the drawings \(i=0,1,\ldots,k-1\). In drawing \(i\)
+apply the affine map
+\[
+             (x,y)\longmapsto (x+iT-iM(y-1),\,y)
+\]
+with \(T,M>0\) large enough that at height 1 every receiver
+in an earlier drawing lies strictly to the left of every
+receiver in a later drawing, and the slopes \(dx/dy\)
+in earlier drawings are strictly larger than those in
+later drawings. For example one can take \(T\) and \(M\)
+larger than twice the maximum absolute \(a\) and \(s\),
+respectively.
+
+Two selected supports from different drawings therefore
+intersect at a unique height \(y>1\), within both selected
+rays. All required window and order conditions are strict,
+so a sufficiently small independent perturbation of the
+affine maps avoids mixed parallelism, concurrence and mark
+coincidence. The bad loci are proper. Rotation of one piece
+changes the relative direction for a parallel pair, and
+translation of the piece containing just one of three lines
+can remove their concurrence. The case of three different
+pieces is covered by translating any one of them. The
+remaining degeneracies internal to a piece are absent by
+hypothesis. If the old data are rational, the transformations
+and their perturbations can be rational. The result applies
+to the stated carrier drawings and their prescribed orders.
+Segment endpoints can be chosen after adding the contacts.
+\end{proof}
+
+The four free rows of Theorem~\ref{thm:paired-axes} qualify
+for this theorem for every binary middle profile, in which
+each middle label is \(C\) or \(D\). In each matched
+peripheral row group the new contact with the old
+within-pair point \(Q\) and put the two axis contacts in
+the other block. Thus the selected ray starts at \(Q\)
+and extends away from the two axis contacts.
+
+To see that all these rays can point upward together,
+choose the vertical intercepts of the four peripheral
+lines in \((-\infty,0)\) for label \(C\) and in \((0,1)\)
+for label \(D\). Choose distinct values making the two
+vertical blocks disjoint. If both pairs use a single
+label, two disjoint intervals of the appropriate signs
+are available. If one pair has both labels, place the
+other pair's two values beyond that pair on the side
+corresponding to the other pair's label. This is possible
+also for the positive values because they are strictly
+below 1. Theorem~\ref{thm:paired-axes} forbids two mixed
+pairs in a binary profile.
+
+In each pair choose its common point \(Q=(q,1)\).
+If the vertical intercept on a peripheral line is \(d\),
+put its horizontal intercept at \(q/(1-1/d)\). The
+parameter of \(Q\) is \(1/d\), giving its prescribed
+middle label. Choose the two nonzero \(q\)'s by scaling
+and reflecting along the horizontal axis, as in the
+proof of Theorem~\ref{thm:paired-axes}, to disjoin
+the horizontal blocks. The \(q\)'s can be chosen
+different because the separating inequalities are
+strict. All rays point upward since both chord
+endpoints on each line have height less than 1.
+The affine construction can first be applied to
+these charts and then all supports perturbed
+independently by small amounts, as in the sufficiency
+proof of Theorem~\ref{thm:paired-axes}. All required
+positions, including the new intersections on the
+upward rays, are strict.
+
+Consequently any finite network of these modules formed by
+matching unused peripheral contacts in this way preserves
+every separately feasible choice of its binary profiles.
+The module graph may contain odd cycles. The literal bound
+is respected because a matched peripheral row has two
+axis contacts and two contacts in its other block. The
+replay constructs all 144 ordered binary-profile pairs
+for one crossed four-contact matching, checks every
+matching for a separate profile pair, and checks three-
+and five-module cycles. The theorem applies to arbitrary
+numbers of copies, independently of those tests.
+
+\subsection{Four rays with cyclic directions}
+
+Take four supports \(L_0,L_1,L_2,L_3\) with all six pairwise
+contacts marked. Write \(P_i\) for the contact \(L_iL_{i+1}\)
+(indices modulo four). At \(L_i\) put \(P_{i-1}\) in one
+block and put \(P_i\) and the opposite-support contact
+in the other. An external link at \(L_i\) can be put in the
+block with \(P_{i-1}\). Its admissible ray then points
+in the direction of \(P_{i-1}-P_i\).
+
+\begin{proposition}\label{prop:cyclic-rays}
+The four ray directions in this piece cannot share a linear
+functional strictly increasing along them. The marked
+quadrilateral \(P_0P_1P_2P_3\) always has a crossing between
+one pair of opposite sides. For two such pieces, every
+matching of all four external contacts is realizable with
+either choice of crossed pair in each piece.
+\end{proposition}
+
+\begin{proof}
+The four direction vectors \(P_{i-1}-P_i\) are nonzero
+and sum to zero. The marked triangles ensure that adjacent
+supports are distinct and no three of the four \(P_i\)
+are collinear. On a side directed from \(P_{i-1}\) to
+\(P_i\), the opposite-support contact must have positive
+parameter because \(P_{i-1}\) is in the other block.
+
+Suppose the quadrilateral is simple and convex. Each
+opposite intersection is exterior to both sides, so
+the parameter condition puts it beyond the directed
+end of both. Translate such an intersection to the
+origin. The two directed side vectors then each point
+toward the origin along the rays of their side segments.
+The sides cannot both have the polygon interior on the
+same oriented side. Indeed, for points \(u,v\) on the
+respective rays and positive scalars \(\lambda,\mu\),
+the signs of \(\det(-\lambda u,v-u)\) and
+\(\det(-\mu v,u-v)\) are opposite. This contradicts the
+consistent orientation of a convex polygon.
+For a simple concave quadrilateral, rotate indices so
+that \(P_2\) lies inside the triangle of the other vertices.
+Take \(P_0=(0,0)\), \(P_1=(1,0)\), \(P_3=(0,1)\) and
+\(P_2=(a,b)\), \(a,b>0\), \(a+b<1\). The line from
+\(P_2\) to \(P_3\) meets the line from \(P_0\) to \(P_1\)
+at parameter \(-b/(1-b)\) on the former side. This
+violates the positive-parameter condition. Thus one pair
+crosses. Its ends are in convex position and the crossing
+sides are the two hull diagonals, so the other pair does
+not cross.
+
+For the last assertion rotate the labels of both pieces
+so that \(L_0,L_2\) is the designated crossing pair in each.
+There are 24 matchings of the normalized labels. Independent
+rotations by two steps preserve the two designated crossing
+pairs and have eight orbits on these matchings. The replay
+gives a rational drawing for every orbit representative and
+checks the partition and internal opposite crossings on all
+eight supports, as well as all literal incidences.
+A new mark lies in the exterior block's allowable ray.
+That ray begins at the nearer mark of the opposite block,
+so the new mark need not lie beyond the old singleton.
+The replay also
+checks coverage of the 24 normalized matchings. Undoing the
+initial rotations covers both choices of crossed pair for
+every matching in the original labels.
+\end{proof}
+
+\section{Scope and verification}
+
+The open-triangle insertion preserves an arbitrary fixed input
+drawing. The fixed parallel test distinguishes the metric
+extension problem from the necessary equality of the middle labels.
+The modified five-support comparison has two rows with an
+available slot, and its forbidden pair comes from the common
+reference and the prescribed blocks. Identifying the port
+supports and allowing them to share additional supports gives
+Proposition~\ref{prop:direct-five}. Splitting the common
+reference without its required collinearity gives
+Proposition~\ref{prop:hinge}. The six-support closed comparison
+uses two saturated rows. The unrestricted recognition complexity
+in \cite{dobler} remains open. Proposition~\ref{prop:cyclic-rays}
+exhibits a separate four-receiver family outside the
+common-direction hypothesis. All its two-piece matchings
+remain feasible when the two local crossing pairs are specified.
+
+Schaefer's bounded-degree hardness results concern graphs whose
+adjacencies are segment intersections~\cite{fixedparameters}.
+In the point--segment incidence model here, unmarked crossings
+do not record any hyperedge relation.
+
+\texttt{TransversalOrders.lean} checks the scalar exterior
+comparison, the strict coefficient identity for the middle contact,
+the incompatible pair of half-line conditions, the scalar
+obstruction for the modified comparison, the straddling sign
+step, the ordered ray intersection, and the cardinality bound used in direct identification. The
+geometric interpretations, arbitrary-input insertion and
+completeness of the crossing-order sweep are written proofs. The
+supporting Python replay checks the six triangle orders, the
+parallel controls, the rank-five boundary case, the five-support
+profiles, all 31 surviving six-support profiles, and all
+53 profiles of Theorem~\ref{thm:paired-axes}. Only the finite
+comparison of Theorem~\ref{thm:table} uses the exhaustive sweep.
+
+\paragraph{AI assistance.} GPT-6.2 Sol assisted with proofs, code,
+Lean checks and editing.
+
+\begin{thebibliography}{9}
+\bibitem{threeports}
+C. C. Hsu. \emph{Shared Subdivisions of Cycle-Square Segment Orders}.
+Local companion draft at revision \texttt{85019f5}, 2026.
+
+\bibitem{fixedparameters}
+M. Schaefer. \emph{On the Complexity of Some Geometric Problems
+With Fixed Parameters}. Journal of Graph Algorithms and
+Applications 25(1):195--218, 2021.
+\href{https://doi.org/10.7155/jgaa.00557}{doi:10.7155/jgaa.00557}.
+
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+Discrete Mathematics \& Theoretical Computer Science 28(3), 2026.
+\href{https://doi.org/10.46298/dmtcs.15876}{doi:10.46298/dmtcs.15876}.
+\end{thebibliography}
+
+\end{document}

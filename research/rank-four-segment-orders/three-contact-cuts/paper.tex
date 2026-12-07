@@ -1,0 +1,817 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,
+  pdftitle={Three-Contact Cuts in Rank-Four Segment Representation},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Three-Contact Cuts in Rank-Four Segment Representation}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider rank-at-most-four non-strict segment representability at
+maximum vertex degree two. A cut of at most two contacts factors into
+its two sides. The same holds for a cut of three contacts whenever
+neither side uses one supporting line for all three. The proof chooses
+open contact windows and aligns three points by an affine map. In a
+three-connected carrier of maximum degree four, this eliminates every
+nontrivial three-edge cut. A fully marked separating triangle factors
+unless both sides are single lines, in which case the carrier is the
+triangular bipyramid. A five-line prescription on that carrier compares
+two interior separator ratios using four contacts per boundary line. For
+a three-line separator with two marked corners and two nonsingleton sides
+in a minimal obstruction, the remaining contact distributions are
+\((2,1,1)\) and \((1,1,2)\). Exact rational certificates handle all 2187
+block prescriptions on the smallest carrier with these two attachments.
+If four crossing contacts form a matching, a single
+reversible tail suffices for factorization. A fixed-layout
+criterion compares two sets of labelled four-point types.
+Every full split prescription on two complete four-line
+pieces joined by a matching is realizable, as are the
+corresponding cuts with up to five supports per side.
+The general recognition complexity remains open.
+\end{abstract}
+
+\section{Model}
+
+Dobler, Kobourov, Mondal and N\"ollenburg
+\cite[Section 7]{dobler} ask for the complexity of non-strict
+straight-segment representation at rank four and maximum vertex degree
+two. Each vertex is a distinct point. A point lies on a segment exactly
+when the corresponding vertex belongs to that hyperedge. Crossings and
+overlaps of segments are allowed. The earlier line-order reduction
+\cite[Theorem 1]{lineorder} uses one supporting line per vertex of a simple
+\emph{carrier} of maximum degree four. An edge marks the intersection
+of its two supporting lines. Each support is free or has two prescribed
+blocks of contacts, each containing at most two. The two blocks must
+be separated in either orientation of the line. A layout uses distinct,
+pairwise nonparallel supporting lines with no triple concurrence.
+
+We use the same model. Restricting to a set of supports means keeping
+their internal marked contacts and restricting each block to its
+surviving contacts. A restriction with an empty block imposes no order
+at that support. The other geometric crossings of supporting lines
+do not create marks. The previous work \cite{twoseparator} studied
+separators of size two and a three-line test with an exterior divider
+in a fixed triangle. Here a cut separates disjoint sets of supports and
+specifies the marks between them. We use it to analyze three-line
+separators.
+
+\section{Factoring a cut by its marked contacts}
+
+\begin{theorem}[Contact cut factorization]\label{thm:cut}
+Let \(A,B\) partition the supporting lines. Suppose there are at most
+two marked contacts between \(A\) and \(B\), or exactly three with at
+least two distinct endpoint supports in each part. The entire marked
+instance is realizable if and only if both restrictions are realizable.
+
+More generally, fix any two generic layouts of the restrictions.
+At each end of each of the crossing contacts, prescribe a nonempty
+open interval or half-line of allowed positions on its support. One
+can apply a single invertible affine map to the \(B\) layout so that
+all requested contacts occur in their prescribed windows in the
+respective frames, and the combined layout is generic. Rational
+inputs admit a rational map and a rational result.
+\end{theorem}
+
+The statement about windows treats the chart on each moving line as
+part of the data moved by the affine map. Distinct contacts using the
+same line have independent positions in their respective windows.
+
+\begin{proof}
+Consider three contacts \((X_i,Y_i)\) for \(i=1,2,3\), where \(X_i\)
+is in \(A\) and \(Y_i\) is in \(B\). The pairs are distinct. Choose
+\(q_i\) in the window on \(Y_i\) so that \(q_1,q_2,q_3\) are
+noncollinear and \(q_j\notin Y_i\) whenever \(Y_j\ne Y_i\).
+These choices exist. If two chosen supports are the same, pick two
+distinct points on that line and the third point off it. If all three
+are distinct, choose the first point off the third line, the second
+distinct from the first, and the third off their joining line. The
+additional exclusions avoid only finitely many positions, or follow
+from genericity in the product of the three windows. All these
+conditions are open and can be satisfied rationally for rational data.
+
+Now choose \(p_i\) in the window on \(X_i\). If the \(p_i\) are
+noncollinear, there is a unique affine map \(T\) sending \(q_i\) to
+\(p_i\). For a direction \(d_i\ne0\) along \(Y_i\), write
+\[
+ d_i=\sum_{j=1}^{3}\alpha_{ij}q_j,\qquad
+ \sum_{j=1}^{3}\alpha_{ij}=0.
+\]
+The coefficients exist uniquely because the \(q_j\) form an affine
+frame. The image direction under the linear part of \(T\) is
+\(\sum_j\alpha_{ij}p_j\). For each \(i\), there is some \(j\) with
+\(X_j\ne X_i\) and \(\alpha_{ij}\ne0\). If there is only one index
+on \(X_i\), the sum-zero condition rules out support of the coefficients
+only on that index. If there are two, say \(i,j\), then \(Y_i\ne Y_j\)
+since the contact pairs are distinct. The vector \(q_j-q_i\) cannot
+be parallel to \(Y_i\) because \(q_j\notin Y_i\). This rules out having
+all nonzero coefficients on those two indices.
+
+Varying the corresponding \(p_j\) along \(X_j\) now changes the
+determinant of a direction of \(X_i\) with
+\(\sum_j\alpha_{ij}p_j\) at nonzero rate. The direction test therefore
+excludes a proper hyperplane of the window parameters. Noncollinearity
+of the \(p_i\) also fails only on the zero set of a nonzero polynomial,
+by the same argument as for \(q\). Choose \(p\) in the product of the
+windows outside these finitely many zero sets. Then \(X_i\) and
+\(T(Y_i)\) meet transversely at \(p_i\) for every prescribed pair.
+
+At this stage some untested pair may be parallel or some triple may
+concur. Within a sufficiently small open neighborhood of \(T\) the
+prescribed contacts stay transverse and remain inside their open
+windows. Composing with a small rational map \(I+tJ\), where \(J\) is
+a quarter-turn, avoids all mixed parallelisms for all but finitely
+many \(t\). Indeed each direction pair excludes at most one \(t\).
+With directions fixed, a mixed triple concurrence excludes a line
+of translations. Translations on the parabola \((s,s^2)\) avoid
+all these lines for all but finitely many \(s\). Both perturbations
+can be made arbitrarily small. They preserve the strict orders and
+give generic rational results from rational data. For fewer than
+three contacts, add temporary point choices on distinct auxiliary
+supports to reach three pairs. This pads only the construction of
+the affine map. Those points and supports are discarded.
+
+For the original split constraints, orient each support and place a
+separator between its surviving two blocks. If only one block survives,
+put the separator on the appropriate side of all its marks. Each
+missing contact is then assigned the open half-line for its block.
+A free support can use any nonempty open window. The construction
+satisfies all the blocks at once. Conversely, any full layout
+restricts to a layout on each side.
+\end{proof}
+
+The bound on three contacts is essential for arbitrary fixed
+windows under affine matching. Consider four centers
+\((0,0),(2,0),(0,2),(1/2,1/2)\) in one frame and replace the last by
+\((2,2)\) in the other. On each frame use supports through the centers
+with respective directions \((1,1),(1,2),(1,4),(1,8)\) and parameter
+windows \((-1/160,1/160)\). Every choice satisfies the same
+inside-versus-outside pattern for the fourth point relative to the
+triangle of the first three. Each coordinate moves by less than
+\(1/20\). A signed area determinant moves by less than \(41/50\)
+since each of its four entries changes by less than \(1/10\) and has
+initial absolute value at most two. The relevant signed areas at the
+centers have absolute values at least one. No invertible affine map
+matches four positions with these windows. This example gives a limit
+for arbitrary fixed windows. The split problem itself can allow the
+pieces and their windows to vary.
+
+\begin{corollary}[Three-edge cuts and triangle chains]\label{cor:chain}
+Every three-edge cut in a simple three-connected carrier with at least
+two vertices in each part factors as in Theorem~\ref{thm:cut}. A chain
+of any number of marked triangles, with consecutive triangles joined
+by a perfect matching of contacts and with no other contacts, is
+realizable for every legal block prescription. This family has
+maximum degree four and is three-connected when it has at least two
+layers.
+\end{corollary}
+
+\begin{proof}
+Each part of a nontrivial three-edge cut has at least three vertices.
+A part of size two has at least four edges leaving it by minimum
+degree three and simplicity. If fewer than three endpoint supports
+in either part account for all crossing edges, deleting those
+supports separates its remaining vertices from the other part.
+Thus the cut is a matching and the theorem applies.
+
+In the chain, each end support has two contacts within its own
+triangle and one through a matching. An interior support has two
+within its triangle and one to each neighbor layer, so has four.
+One isolated layer is feasible with any restricted prescription
+because each support has two internal contacts. Apply the theorem
+at each seam; each additional layer is matched to three distinct
+supports by exactly three contacts. To see three-connectivity,
+delete at most two supports. Every layer has vertices remaining,
+and every seam still has at least one edge of its matching. The
+vertices remaining in each layer form a clique, so the chain stays
+connected.
+\end{proof}
+
+Start with the connected components. Within each connected piece,
+enumerate sets of at most three edges. Removing such a set yields at
+most four components, so their bipartitions can be checked in constant
+number for each chosen set. Each cut reduces the number of supports
+in the resulting pieces. Thus only polynomial work is needed
+to expose these factors, and all subsequent recognition work is
+local to the remaining pieces. A three-contact star is outside the
+theorem. In the infeasible triangular-bipyramid prescription of
+\cite{five}, cutting off a degree-three support gives such a star.
+The remaining \(K_4\) and the singleton are each realizable, and the
+full prescription is infeasible.
+
+\section{Capacity at a three-line separator}
+
+Let \(G\) be three-connected of maximum degree four and let
+\(S=(X,Y,Z)\) separate it. Every component \(C\) of \(G-S\) has
+a neighbor in each of \(X,Y,Z\), since otherwise a subset of \(S\)
+of size at most two separates it from the other components. Write
+\(a_{i,C}\) for the number of contacts from \(i\in S\) to \(C\).
+If \(d_S(i)\) is the marked degree inside \(S\), the precise row
+bounds are
+\[
+ a_{i,C}\ge 1,\qquad
+ \sum_C a_{i,C}\le 4-d_S(i).
+\]
+In particular neighbors in \(G-S\) cannot use an unmarked crossing
+of two separator supports as one of these contacts.
+
+\begin{theorem}[Fully marked triangles and the remaining path case]
+\label{thm:budget}
+In a three-connected carrier of maximum degree four, distinct
+separating marked triangles are vertex-disjoint. At any such triangle,
+there are precisely two components outside it and each component
+contributes one contact per boundary support. If at least one component
+is nonsingleton, the realizability question reduces to the restrictions
+to the nonsingleton components. If both components are singletons, the
+carrier is the triangular bipyramid.
+
+Suppose a three-line separator \(S\) instead has exactly the two
+marked contacts \(XY,YZ\) and both components are nonsingleton. If
+neither component attaches by only three contacts, their attachment
+counts in the order \(X,Y,Z\) must be \((2,1,1)\) and \((1,1,2)\),
+up to exchanging the components.
+\end{theorem}
+
+\begin{proof}
+For a fully marked triangle, the row bounds leave exactly two
+contacts at each support. Thus there are exactly two components
+and both use one contact at each support. A nonsingleton component
+is attached by a matching by Corollary~\ref{cor:chain}, so we may
+remove its attachment cut and consider the two restrictions. If both
+components are nonsingleton, remove both such cuts and the remaining
+triangle is feasible. If one is a singleton, the remaining \(K_4\)
+is feasible because every subcubic carrier is feasible
+\cite{lineorder}. If both are singletons, the edges are exactly
+those of the triangular bipyramid.
+
+For disjointness, suppose a distinct separating triangle \(T\)
+intersects \(S\). The vertices of \(T-S\) all lie in one component of
+\(G-S\), because they form a clique. If \(T\) shares only one
+vertex \(i\) with \(S\), it needs two contacts at \(i\) into that
+component, contrary to the one-per-component count. If they
+share two vertices, let \(z\) be the vertex of \(S-T\). For any
+shared vertex, the two remaining neighbors outside \(T\) are
+\(z\) and its neighbor in the other component of \(G-S\).
+The other component attaches to \(z\), so these two neighbors
+are in the same component of \(G-T\). This contradicts the
+attachment condition for \(T\).
+
+For the marked path, the row bounds are respectively \(3,2,3\).
+There are two components since the middle support can have only
+two contacts outside \(S\). If both components use at least four,
+there are exactly eight contacts in all, so every row bound is
+tight. The middle support contributes one each. Each endpoint
+is heavy for exactly one component, and each column must sum
+to four. The heavy endpoints must differ.
+\end{proof}
+
+Consequently in a three-connected carrier with a contact deletion
+minimal obstruction, a fully marked separating triangle can only
+occur in a triangular bipyramid. In the marked-path case with two
+nonsingleton components, the distribution in Theorem~\ref{thm:budget}
+is the only possibility in a minimal obstruction. More generally,
+if \(S\) has \(e\) marked contacts in it and there are \(\ell\)
+nonsingleton components and \(s\) singletons, a necessary condition
+in a minimal obstruction is
+\[
+ 4\ell+3s\le 12-2e.
+\]
+Every nonsingleton component using just three contacts could have
+been separated by Theorem~\ref{thm:cut}. This explains the lower
+bound of four for each such component.
+
+\begin{proposition}[Two private supports on each side]\label{prop:seven}
+Under the marked-path assumptions of Theorem~\ref{thm:budget},
+if each of the two components has two supporting lines, every legal
+block prescription is realizable over the rationals.
+\end{proposition}
+
+\begin{proof}
+Let \(PQ\) and \(RS\) be the edges within the two components.
+Each private support has degree at least three, so connects to two
+boundary supports. The boundary attachment lists, up to renaming,
+are \(XP,XQ,YP,ZQ\) and \(ZR,ZS,YR,XS\).
+The three boundary supports have degree four, with three possible
+two-pair splits each. The other four supports have degree three,
+with three choices of the singleton block each. A free support can
+first be given any one of its legal splits. Thus there are \(3^7=2187\)
+labelled prescriptions to verify.
+
+The positive certificates use two five-line arrangements at a time.
+Normalize their three geometric boundary crossings to
+\((0,0),(1,0),(0,1)\) by an affine map. The unmarked \(XZ\)
+crossing is used for coordinates, and contributes no prescribed
+mark. From the existing five-line rational samples \cite{lineorder},
+the script collects 2160 different choices of contact coordinates
+and private singleton possibilities for each side. It combines
+these finite tables by comparing four rational coordinates at each
+boundary line and checking the two private splits on each side.
+It reconstructs 417 different combined configurations covering all
+2187 prescriptions. Of these configurations, 66 are perturbed in
+rational arithmetic to avoid mixed degeneracy, keeping all marked
+orders; the other configurations are already generic. The replay
+checks all 2187 prescriptions again by computing the intersections
+of the actual seven supporting lines. Only positive witnesses are
+needed to exhaust the prescribed cases.
+\end{proof}
+
+In this branch of a minimal obstruction, at least one component
+therefore has at least three private supports. With two supports on
+one side and three on the other, the three-support side must induce
+a triangle. Its four attachments have multiplicities \(2,1,1\)
+at the private supports, by three-connectivity and simplicity.
+The two supports with one attachment each need both internal
+neighbors to reach degree three. The private support with two
+attachments can use any of the three pairs of distinct boundary
+supports. If those supports are \(X,Y\), then removing \(Z\) and the
+doubly attached private support separates the other two private
+supports, so this carrier is not three-connected. The other two
+possibilities survive, according to the exact cut check. They give a
+concrete next set of prescriptions to decide.
+
+\section{A comparison using all four contacts}
+
+The following example changes the end blocks of the previous
+triangle probe. It uses two interior dividers and a second probe
+to select which exterior ray is used. The three corners are real
+marks, shared by the two restrictions. Each probe contributes one
+different private contact at each boundary line. Thus each boundary
+line has exactly four marks. Let
+\[
+ X:y=0,\qquad Y:x=0,\qquad Z:x+y=1.
+\]
+The dividers on \(X,Y\) have coordinates \(u,v\in(0,1)\) in the
+increasing axis directions. Use the following prescribed blocks,
+where a letter in a row denotes the mark with that support.
+\[
+\begin{array}{c|c|c}
+ \text{support} &\text{one block} & \text{other block}\\\hline
+ X & Y,W & Z,T\\
+ Y & X,T & Z,W\\
+ Z & X,Y & W,T\\
+ T & Y   & X,Z\\
+ W & \multicolumn{2}{c}{\text{free}}
+\end{array}
+\]
+
+\begin{proposition}[Strict comparison]\label{prop:comparison}
+With the two dividers fixed as above, the five-line prescription is
+feasible if and only if \(u>v\). Equivalently
+\(u/(1-u)>v/(1-v)\).
+\end{proposition}
+
+\begin{proof}
+For a probe write its axis intercepts as \(A,B\) and its contact with
+\(Z\) in the \(x\) coordinate as
+\[
+ C=\frac{A(1-B)}{A-B},\qquad
+ C-1=\frac{B(1-A)}{A-B}.
+\]
+The block at \(Z\) requires the two probe contacts to lie together
+either to the left of 0 or to the right of 1. For \(T\), the \(X\)
+intercept satisfies \(A>u>0\). If \(C<0\), its \(Y\) contact at
+\(x=0\) is interior between \(C\) and \(A\) on \(T\), contrary
+to the singleton block at \(T\). Hence both probes use \(C>1\).
+For \(W\), \(A<u<1\) and \(B>v>0\). The identity for \(C-1\)
+implies \(A>B\), so \(v<B<A<u\).
+
+If \(v<u\), choose \(v<B<A<u\) for \(W\). For \(T\) take
+\(0<B<v\) and \(\max(u,B)<A<1\). Both give \(C>1\), and \(T\)
+has \(Y\) at the left end of its three marks. All conditions are
+strict. Genericity can be obtained by varying these intercepts
+within their open ranges to avoid coincidences, parallels, and
+triple concurrence. The conditions therefore admit rational
+witnesses for rational \(u,v\).
+\end{proof}
+
+For \(u=2/3,v=1/3\), axis intercepts of \(W\) are \(1/2,2/5\)
+and those of \(T\) are \(3/4,1/4\). Their \(Z\) contacts are at
+\(3,9/8\). The next table exhibits failures of attempted contact
+savings for this prescription. Every row is a feasible rational
+layout after the listed real contact has been omitted. All rows
+except the last use \(u=1/3,v=2/3\).
+\[
+\begin{array}{c|c|c}
+ \text{contact omitted} &(A_W,B_W)&(A_T,B_T)\\\hline
+ TX&(1/5,4/5)&(-1/2,-1)\\
+ TY&(1/5,4/5)&(2/5,3/5)\\
+ TZ&(1/5,4/5)&(1/2,1/4)\\
+ XZ&(-1/4,3/4)&(1/2,1/4)\\
+ YZ&(-1/4,3/4)&(2,1/5)\\
+ XY\text{ with }u=-1,\ v=2/3&(-2,2)&(-1/2,-1)
+\end{array}
+\]
+Deleting \(XY\) preserves the conditional proof if the divider
+ranges \(0<u,v<1\) are retained as external data. In the graph
+itself, that deletion removes their common marked lower endpoint,
+so the last row is admitted. Deleting \(XZ\) or \(YZ\) permits
+the two \(Z\) contacts to lie on the same side of one corner
+without both being exterior to the full interval. The three
+\(T\)-deletion rows permit the wrong exterior ray.
+
+For the original exterior-divider test, keeping both real corners
+of \(Z\) in one block leaves both probe contacts in the other.
+Putting the two probes on opposite sides of an exterior divider
+would force one probe into a block already occupied by both corners,
+which would have size three. This holds regardless of the positions
+of any other supports. In Proposition~\ref{prop:comparison}, the
+interior dividers avoid that block-size conflict. Each boundary
+support still uses the two corners and the two probes. Adding
+another side with a fresh contact at any of those supports would
+give degree at least five. The verified construction is a
+single comparison under a fixed boundary, while the repeatable
+triangle-chain construction of Corollary~\ref{cor:chain}
+factors across each seam. The outstanding compositional case has
+four or more contacts per nontrivial side, including larger opposite-heavy attachments at a marked path. Proposition~\ref{prop:seven} handles the case with two private supports on each side.
+
+\section{Joining pieces through far contacts}
+
+Write a far contact slot on a supporting line as an
+open tail \(p+\lambda d\), where \(p,d\) are fixed,
+\(d\ne0\), and \(\lambda\) is allowed to exceed any
+given bound. For example, a port contact can be
+required beyond all the existing marks at the end
+consistent with its block. This section starts with
+fixed generic drawings on the two sides of the cut.
+Matching the slots means moving one entire drawing
+by a common transformation.
+
+For four distinct receiver directions, use the following
+seven types of four labelled points, each up to common
+orientation reversal. Four types designate the unique
+point in the interior of the triangle of the other
+three. Three types designate a convex quadrilateral
+by its labelled cyclic order up to reversal.
+Call the types associated to a list of directions its
+available types if they occur with one point on each
+open ray from the origin. A list \emph{encloses the origin}
+if zero is in the interior of the convex hull of the
+four directions.
+
+\begin{theorem}[Far contact gluing]\label{thm:far-contact}
+If the tail directions on each side of a cut separately
+lie in an open half-plane through zero, one affine map
+can match any number of distinct contacts in arbitrarily
+far tails. This includes repeated receiver supports
+when the prescribed tails are independently admissible.
+
+Suppose the cut is a matching of four contacts on
+distinct supports of each side. There is a matching in
+arbitrarily far tails, by moving one side with a projective
+map whose affine denominator has one sign on all its
+marks and contact points, exactly when the sets of
+available types intersect. If one side encloses the
+origin, that side can be chosen as the one to move.
+The match can be made generic, with rational data
+when the inputs are rational.
+\end{theorem}
+
+\begin{proof}
+\emph{Affine gluing.}
+Choose a translation direction \(t\) so that
+\([t,a_i]>0\) for the left tail directions \(a_i\).
+Choose \(d\) in that same open half-plane further
+counterclockwise than every \(a_i\).
+There is an invertible linear map \(M\) which
+puts all right tail directions \(b_i\) inside
+an arbitrarily narrow cone around \(d\).
+Indeed, take a positive linear functional \(f\) on
+the \(b_i\), another independent functional \(g\),
+and use \(Mb=f(b)d+\eta g(b)e\) with \(d,e\)
+independent and \(\eta>0\) sufficiently small.
+Then \([t,Mb_i]>0\) and \([a_i,Mb_i]>0\) for
+every prescribed pair. Match the right piece by
+\(x\mapsto Mx+Rt\). The two tail parameters,
+divided by \(R\), approach respectively
+\[
+  \frac{[t,Mb_i]}{[a_i,Mb_i]},\qquad
+  \frac{[t,a_i]}{[a_i,Mb_i]}.
+\]
+Both are positive. Taking \(R\) large and
+perturbing the affine map in the open set of
+successful choices puts every contact in its
+requested tail and makes the arrangement generic.
+
+\emph{Four ray types.}
+If the directions enclose zero, then the hull of any
+four positive ray points also encloses zero: a separating
+half-plane through zero would contain the same four
+directions. In a convex choice the point order must be
+the angular order of the directions, and this choice
+is realized on the unit circle. The label \(i\) can
+lie inside the other three exactly when their directions
+alone enclose zero. Necessity follows by dropping
+the interior point. For sufficiency choose the other
+three points first and then take a sufficiently short
+positive distance on ray \(i\). There are exactly two
+such labels, since an interior point of the quadrilateral
+of unit directions lies in exactly one triangle of each
+of its two diagonal triangulations. Zero lies in the
+interior of a triangle rather than on a diagonal
+because the directions are pairwise nonparallel.
+
+If the rays do not enclose zero, they lie in an open
+half-plane. Use coordinates with \(x>0\) on the
+rays and let \(a,b,c,d\) be their slope order.
+The projectivity \((x,y)\mapsto(y/x,1/x)\) preserves
+affine type there. The transformed four points have
+four fixed, increasing abscissas and arbitrary positive
+ordinates. Only the two middle abscissas can be
+interior points. Each can be placed inside an
+appropriate triangle of the other three. The two
+convex orders are \(abcd\) and \(abdc\). The
+leftmost and rightmost points are extreme and the
+other two must occur on the monotone hull paths
+between them, either on the same path or on opposite
+ones. Both choices are realized by choosing the
+ordinates. These give four available types in the
+half-plane case.
+
+A distant point \(p_i+\lambda_i d_i\) has direction
+arbitrarily close to \(d_i\), uniformly for all
+sufficiently large \(\lambda_i\). Their angular
+order and opposite-ray signs therefore agree with
+those of the prescribed directions. Hence no
+additional nondegenerate types can occur in
+sufficiently far tails. Conversely scale any one
+strict ray witness by a common large constant and
+add the actual anchors \(p_i\). Its type persists.
+If the side encloses zero, its four contact points
+can be chosen so their hull contains all of its
+fixed internal marks strictly inside.
+
+\emph{Projective gluing.}
+For four points \(q_i\) in one affine frame and
+four points \(p_i\) in the other, each with
+no collinear triple, write \(b_i,a_i\) for the
+three barycentric coordinates of the fourth
+points in their respective first-three-point
+frames. The projectivity sending all four
+\(q_i\) to \(p_i\) has, in the homogeneous bases
+of the first three points, a diagonal matrix
+with entries \(a_i/b_i\). Its denominator is
+positive at the fourth point in this normalization.
+It is positive on the whole contact hull if and
+only if the three ratios are positive, that is,
+the two point types agree. This is the usual
+four-frame criterion \cite[Chapter 26]{projective-basics}.
+If the moving side encloses zero, choose its
+ports with the required type and its internal
+marks inside their hull. The chart is then safe
+for the entire marked layout. If neither side
+encloses zero, the affine construction gives
+a match directly.
+
+We can choose the four matches to be transverse.
+Fix source anchors on the moving receivers \(Y_i\)
+off the other receiving lines. Choose target anchors
+on their corresponding fixed receivers \(X_i\) with
+strict type and tail conditions. For any given \(i\),
+use \(i,j,k\) as the first three indices with
+remaining index \(l\). With the first three target
+points fixed, varying \(p_l\) on \(X_l\) varies the
+ratio \(a_j/a_k\), provided \(p_i\notin X_l\).
+Indeed the level sets of that ratio are lines
+through \(p_i\). Choose also \(p_j,p_k\notin X_i\).
+The values of the pulled-back equation of \(X_i\)
+at \(q_j,q_k\) then have a nonconstant ratio
+while the equation of \(Y_i\) has a fixed
+nonzero ratio there. Thus coincidence of the
+two receiving lines is a proper algebraic
+condition, avoidable simultaneously for all four
+ports in their open parameter sets. Near the
+chosen transform all strict orders and chart
+conditions persist. A further small generic
+projective perturbation avoids unwanted
+concurrence and parallelism. Positive denominators
+preserve old intervals and their literal incidences.
+All choices can be rational.
+
+For necessity, common-sign denominators preserve
+the affine type of the four points. If three of
+the contact points are collinear, the one between
+the other two remains between them on the
+other side. In an enclosing frame, deleting that
+middle label leaves a triangle enclosing zero,
+so the corresponding strict interior type is
+available. In the half-plane case the middle
+label has a middle abscissa in the transformed
+frame, which also supplies that strict interior
+type. All four points cannot be collinear if
+either side encloses zero. Thus a degenerate
+match does not evade disjointness of the sets.
+This proves the asserted boundary even if one
+allows degenerate choices of contact points
+on the four receiver lines.
+\end{proof}
+
+\begin{corollary}[An independently reversible port]\label{cor:reversible}
+A cut of four contacts forming a matching factors if at
+least one receiver on either side can use either tail
+with the other tail choices fixed. In the rank-four
+line-order model this applies when any one boundary
+support is free or its only contact in one block is the
+crossing contact. The result needs no prescribed
+directions in the original carrier.
+\end{corollary}
+
+\begin{proof}
+Choose generic layouts of the two restrictions and use
+the allowed tails at each port. Take in turn both directions
+of the reversible ray. For four nonparallel line directions,
+select their representatives in a half-circle and
+order them. The eight directions, including antipodes,
+have that order followed by the same order in the opposite
+half-circle. Thus the available types are computed by the
+four sign choices along this ordered list. The finite check
+in \texttt{TailFrames.lean} and the independent rational
+replay give at least five distinct types with one reversible
+ray, and all seven with two. The other side has at least
+three types, so one type is common. Theorem~\ref{thm:far-contact}
+applies. If a port is free, either end accepts it.
+If it is alone in its block, it can be put at either end
+of the other block. The converse follows by restriction.
+\end{proof}
+
+\begin{corollary}[Two complete four-support pieces]\label{cor:k4-prism}
+Two marked copies of \(K_4\) connected by a matching
+of four contacts admit every full split prescription
+in the original non-strict model.
+\end{corollary}
+
+\begin{proof}
+In the restriction to one piece, each port has one
+old singleton whose mark belongs with the returning
+contact. The singleton is to be an extreme mark
+on that support, with the port arriving beyond it.
+There are \(3^4=81\) choices on each piece. The
+96 rational labelled arrangements of four lines
+provide fixed rational tails for each choice, with
+at least four distinct available types per choice.
+The replay computes these types from the extreme
+marks and the signed directions in each witness.
+Any two sets of four out of seven intersect.
+For each pair of choices apply the affine or
+projective part of Theorem~\ref{thm:far-contact}.
+Each old support sees three old marks and one
+new mark, and each block contains two. The
+canonical segment lift keeps point degree two.
+\end{proof}
+
+\begin{corollary}[Small sides of a four-contact cut]\label{cor:five-cut}
+A carrier with a four-edge matching cut and at most
+five supports on each side admits every legal split
+prescription. Also, consider one side consisting of
+four boundary supports labelled \(0,1,2,3\) and an
+internal support \(4\). If its internal marked
+graph is a wheel with hub \(4\), or is \(K_5\)
+with \(04,12,13\) deleted, the cut factors for
+an arbitrary other side.
+\end{corollary}
+
+\begin{proof}
+For existence, one can complete each small side
+to an edge-maximal graph subject to internal degree
+at most three at the four boundary supports and
+at most four at the fifth support. Put a new mark
+in any available block slot, retaining the old
+split on restriction. A free support can be given
+a split and that split later discarded. At the four
+boundary supports it suffices to give a singleton
+interior mark for the tail block. The slot for the
+returning contact is then beyond that singleton.
+
+A side with four supports can be completed to
+\(K_4\), which supplies at least four types by
+the previous corollary's replay. For five
+supports consider the complement within \(K_5\).
+An absent edge must have an endpoint saturated
+at its internal degree bound. If the internal
+support misses \(k\) edges, their other endpoints
+are boundary vertices of complement degree one.
+The remaining \(4-k\) boundary vertices have
+positive complement degree and every edge
+among them has at least one degree-one
+endpoint. They therefore induce a disjoint
+union of nontrivial stars. The five possibilities,
+up to relabelling the boundary, follow by
+\(k=0,1,2,4\). Their positive rational spectra
+are counted in the table.
+\[
+\begin{array}{c|r|r}
+ \text{absent edges}&\text{split choices}&\text{minimum types witnessed}\\\hline
+ 02,13 &243&5\\
+ 04,12,13 &162&7\\
+ 04,14,23 &81&4\\
+ 04,14,24,34 &81&4\\
+ 01,02,03 &81&7
+\end{array}
+\]
+To verify a row, take the 3,720 labelled rational
+five-line orders from \cite{five} and ignore the
+contacts named in the first column. Choose a
+direction at each boundary support and record its
+extreme mark as the singleton. At the internal
+support record its split, or the void restriction
+when the degree is at most two. Each recorded
+direction list supplies the types given by
+Theorem~\ref{thm:far-contact}. Taking unions
+for each prescribed tuple gives at least the
+listed number. The replay checks all the tuples
+and bound values.
+
+With two small sides each supplies at least
+four types. The two specified five-support
+sides supply at least five, so either of them
+can be joined to an arbitrary internally feasible
+side, which supplies at least three. In both cases
+the sets intersect. Move an enclosing side for a
+projective match, or use affine gluing if both lists
+lie in half-planes. Finally, forget the added marks.
+This proves the exact original incidences and the
+cut factorization claims.
+\end{proof}
+
+As a negative fixed-frame control, use the four
+directions \((1,0),(0,1),(-1,-1),(1,-2)\) on
+one side and the same directions with the indices
+permuted as \((3,1,4,2)\) on the other. Their
+convex orders differ, and the possible interior
+labels are disjoint. For the exact anchors in the
+replay, parameters greater than three already keep
+these two type sets disjoint. On the other hand,
+swapping only directions two and three gives a
+different convex order with a common interior label,
+allowing a projective match. The ray replay also
+joins six and nine simultaneous contacts by
+affine maps, and checks 3,788 literal point--segment
+pairs in the three positive drawings. Its finite
+table covers all 6,561 full split prescriptions
+in Corollary~\ref{cor:k4-prism}. The Lean module
+checks the reversible-port counts and positivity of
+the barycentric denominator on a triangle. The
+directional and geometric gluing arguments are
+written proofs. The negative control uses an imposed tail
+window on each fixed support. Changing the
+internal layout can change the available types.
+
+\section{Verification and open case}
+
+The rational replay constructs the contacts for cuts of sizes one,
+two, and three, including the allowable repeated endpoints. It
+constructs triangle chains of two, three, five and eight layers and
+checks every literal point-on-segment incidence of their rank-four
+encodings. The 49 comparisons for the five-line example use the
+independent exact linear insertion test from \cite{twoseparator}.
+The replay also checks the displayed omission examples and the
+finite row-bound patterns around a three-line separator. The separate
+positive certificate program validates all split prescriptions in
+Proposition~\ref{prop:seven}.
+
+Lean 4 checks three-point affine alignment, the sensitivity of
+the nonparallelism determinant to the chosen contact coordinate,
+the integer bounds at the fully and partly marked triangle, and
+the strict scalar threshold on the right exterior ray. The graph
+factorization and the perturbation argument are written proofs.
+The project retains the general \(\exists\mathbb{R}\) upper bound,
+with arbitrary-size remaining cores. The results do not classify
+those cores.
+
+\paragraph{AI use.} GPT-6.2 assisted with the derivations,
+verification, implementation and editing of this local draft.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. N\"ollenburg.
+\newblock Representing Hypergraphs by Point-Line Incidences.
+\newblock \emph{Discrete Mathematics \& Theoretical Computer Science}
+28(3), 2026.
+\newblock \href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{lineorder}
+C. C. Hsu.
+\newblock A Line-Order Reduction for Rank-Four Segment Representability.
+\newblock \href{https://doi.org/10.5281/zenodo.24766918}{Zenodo, 2026, version 2}.
+
+\bibitem{five}
+C. C. Hsu.
+\newblock Five-Line Obstructions to Rank-Four Segment Representation.
+\newblock \href{https://doi.org/10.5281/zenodo.24854212}{Zenodo, 2026, version 2}.
+
+\bibitem{twoseparator}
+C. C. Hsu.
+\newblock Four Interface States for Rank-Four Segment Representation.
+\newblock Local draft, commit \texttt{e4d7dbc}, 6 December 2026.
+\bibitem{projective-basics}
+J. Gallier and J. Quaintance.
+\newblock Algebra, Topology, Differential Calculus, and Optimization Theory\newline for Computer Science and Machine Learning.
+\newblock \href{https://www.cis.upenn.edu/~jean/math-deep.pdf\#page=898}{Chapter 26, Basics of Projective Geometry}.
+\end{thebibliography}
+\end{document}

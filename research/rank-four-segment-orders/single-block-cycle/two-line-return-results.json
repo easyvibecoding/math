@@ -1,0 +1,570 @@
+{
+  "triangle": {
+    "0,0": {
+      "literal_pairs": 200,
+      "points": 20,
+      "segments": 10,
+      "supports": 5
+    },
+    "0,1": {
+      "parity_rows": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          4
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          1,
+          0
+        ]
+      ],
+      "separate_layouts": [
+        {
+          "literal_pairs": 9,
+          "points": 3,
+          "segments": 3,
+          "supports": 3
+        },
+        {
+          "literal_pairs": 77,
+          "points": 11,
+          "segments": 7,
+          "supports": 5
+        }
+      ]
+    },
+    "0,2": {
+      "parity_rows": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          4
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          4,
+          3,
+          1
+        ],
+        [
+          4,
+          2,
+          0
+        ]
+      ],
+      "separate_layouts": [
+        {
+          "literal_pairs": 9,
+          "points": 3,
+          "segments": 3,
+          "supports": 3
+        },
+        {
+          "literal_pairs": 77,
+          "points": 11,
+          "segments": 7,
+          "supports": 5
+        }
+      ]
+    },
+    "1,0": {
+      "parity_rows": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          4
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          0,
+          1
+        ]
+      ],
+      "separate_layouts": [
+        {
+          "literal_pairs": 9,
+          "points": 3,
+          "segments": 3,
+          "supports": 3
+        },
+        {
+          "literal_pairs": 77,
+          "points": 11,
+          "segments": 7,
+          "supports": 5
+        }
+      ]
+    },
+    "1,1": {
+      "literal_pairs": 200,
+      "points": 20,
+      "segments": 10,
+      "supports": 5
+    },
+    "1,2": {
+      "parity_rows": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ],
+      "separate_layouts": [
+        {
+          "literal_pairs": 9,
+          "points": 3,
+          "segments": 3,
+          "supports": 3
+        },
+        {
+          "literal_pairs": 77,
+          "points": 11,
+          "segments": 7,
+          "supports": 5
+        }
+      ]
+    },
+    "2,0": {
+      "parity_rows": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          4
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          4,
+          3,
+          1
+        ],
+        [
+          4,
+          0,
+          2
+        ]
+      ],
+      "separate_layouts": [
+        {
+          "literal_pairs": 9,
+          "points": 3,
+          "segments": 3,
+          "supports": 3
+        },
+        {
+          "literal_pairs": 77,
+          "points": 11,
+          "segments": 7,
+          "supports": 5
+        }
+      ]
+    },
+    "2,1": {
+      "parity_rows": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          4,
+          1,
+          2
+        ]
+      ],
+      "separate_layouts": [
+        {
+          "literal_pairs": 9,
+          "points": 3,
+          "segments": 3,
+          "supports": 3
+        },
+        {
+          "literal_pairs": 77,
+          "points": 11,
+          "segments": 7,
+          "supports": 5
+        }
+      ]
+    },
+    "2,2": {
+      "literal_pairs": 200,
+      "points": 20,
+      "segments": 10,
+      "supports": 5
+    }
+  },
+  "two_poles": {
+    "boundary_mark_retained": {
+      "method": "separated_slots",
+      "per_state": {
+        "literal_pairs": 315,
+        "points": 21,
+        "segments": 15,
+        "supports": 12
+      },
+      "states": [
+        [
+          -1,
+          -1
+        ]
+      ]
+    },
+    "boundary_mark_retained_short": {
+      "method": "middle_return",
+      "per_state": {
+        "literal_pairs": 165,
+        "points": 15,
+        "segments": 11,
+        "supports": 9
+      },
+      "states": [
+        [
+          -1,
+          -1
+        ]
+      ]
+    },
+    "middle_repeats": {
+      "method": "middle_return",
+      "per_state": {
+        "literal_pairs": 315,
+        "points": 21,
+        "segments": 15,
+        "supports": 12
+      },
+      "states": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "opposite_slots": {
+      "method": "separated_slots",
+      "per_state": {
+        "literal_pairs": 252,
+        "points": 18,
+        "segments": 14,
+        "supports": 12
+      },
+      "states": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "same_remote_receiver": {
+      "method": "middle_return",
+      "per_state": {
+        "literal_pairs": 192,
+        "points": 16,
+        "segments": 12,
+        "supports": 10
+      },
+      "states": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "separated_slots": {
+      "method": "separated_slots",
+      "per_state": {
+        "literal_pairs": 352,
+        "points": 22,
+        "segments": 16,
+        "supports": 13
+      },
+      "states": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

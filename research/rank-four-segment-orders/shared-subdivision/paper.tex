@@ -1,0 +1,2742 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Shared Subdivisions of Cycle-Square Segment Orders},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Shared Subdivisions of Cycle-Square Segment Orders}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A split support with two disjoint neighbor pairs can be smoothed by replacing its two blocks with new virtual contacts whenever neither pair is already marked. Every generic drawing of the smoothed carrier lifts while fixing the retained support lines and real contacts. The reverse implication can fail. We classify the exceptional case in which smoothing gives a cycle square with its near and far blocks. For an odd cycle of length at least seven, replacing two vertex-disjoint contacts of the same kind by one new support fails exactly when the contacts are both far and their centers are consecutive. A sign identity around the old cycle gives these obstructions for all odd lengths. Both kinds fail at length five. Together with the recognition theorem for distinct block components, this yields polynomial-time recognition for carriers with one repeated support and two unmarked smoothing pairs.
+With an already marked pair, two rational layouts of the same
+reduced carrier can have opposite reinsertion outcomes.
+For fixed retained geometry, a constant-size sign signature
+of the four neighboring supports determines whether reinsertion is possible.
+When both neighbor pairs are already marked, a family with two red paths
+and one blue spanning cycle has just the known five-support
+obstruction. A color switch transfers the bounded reduction for
+two spanning paths to this family. With just one neighbor pair
+already marked, an even-cycle construction gives all obstructions
+in the same two-path and one-cycle family. The proof reduces the
+first expansion of a negative terminal to a bounded certificate
+test. Together the results classify all pairings for one receiver
+on two red spanning paths and one blue spanning cycle.
+When the blue graph is instead a spanning path with its
+ends nonadjacent in red, there is just one small obstruction.
+An order-preserving deletion also settles the case of
+red-adjacent blue ends, completing the blue-path classification.
+For carriers with free supports, partial separation of all
+prescribed blocks is sufficient to reduce recognition to the
+wholly prescribed odd-square components.
+Finally, several block paths can be smoothed together.
+If the two paths through each deleted support have disjoint
+retained endpoint sets, every generic reduced drawing lifts
+with its retained lines and real contacts fixed, including
+when a proposed shortcut is already a marked contact.
+Two combinatorial obstructions characterize whether a lift
+can keep every returning contact arbitrarily close to its
+virtual position. Boundary-slot lifts for shared endpoints
+cover unbounded families of three or four paths.
+\end{abstract}
+
+\section{Model}
+
+We study a class of instances of the non-strict segment question of
+Dobler et al.~\cite[Section 7]{dobler}. The hypergraph has rank at most
+four and each point belongs to at most two hyperedges. Distinct marked
+points lie on the closed segments exactly at the prescribed incidences.
+Segments may overlap or cross.
+
+Use the equivalent carrier description of~\cite[Theorem 1]{orders}.
+In this paper each vertex of the simple carrier prescribes a support
+line. An edge marks the intersection of two supports. At each support
+there are two prescribed blocks, each of at most two contacts,
+or a single unrestricted block of at most four contacts. The
+convex hulls of the two blocks must be disjoint when both are nonempty.
+Either block may occur first. Empty blocks impose no restriction.
+A generic drawing has distinct nonparallel lines with no triple
+concurrence. The carrier reduction gives a generic realization
+whenever the corresponding hypergraph is realizable. Conversely,
+add two distinct private overlap marks in the gap at each support and
+take the hull of each block with these two marks. A support with one empty
+block may use these marks as that block's whole segment. Isolated
+supports can be omitted or represented by an isolated segment. The construction is valid for
+a generic drawing by avoiding the finite set of all other crossings
+when selecting the additional points.
+
+The \emph{block graph} splits each support into its two block
+occurrences. Each marked edge joins the two occurrences in which it is
+prescribed. Its components are paths, cycles or isolated occurrences.
+A support \emph{repeats} if its two occurrences lie in the same
+component. Lemma~\ref{lem:smoothing} gives the extension rule.
+Theorem~\ref{thm:squares} classifies the cycle-square family and
+Theorem~\ref{thm:decision} uses it for recognition.
+Proposition~\ref{prop:changed} shows how an already marked pair can
+make reinsertion depend on the retained geometry.
+Theorems~\ref{thm:double-blocked} and~\ref{thm:full-double}
+treat two already marked pairs in a two-path and one-cycle carrier.
+Proposition~\ref{prop:even-rewired} gives the even obstruction when
+one pair is already marked. Theorem~\ref{thm:full-single} proves that
+this is the whole obstruction family in the two-path setting.
+Corollary~\ref{cor:two-path-all} gives the resulting classification
+for all pairings, and Theorem~\ref{thm:open-blue} treats
+an opening of the blue spanning cycle.
+
+\section{Smoothing a split support}
+
+\begin{lemma}\label{lem:smoothing}
+Let \(W\) have one block with neighbors \(A,B\) and the other with
+neighbors \(C,D\), all distinct. Suppose neither \(AB\) nor \(CD\) is
+marked. Remove \(W\) and replace each block by the corresponding
+virtual edge \(AB\) or \(CD\). Place each virtual mark in the same slot
+of its neighboring block as the removed mark. Any generic drawing of
+the smoothed instance extends to the original carrier. The extension
+fixes the old lines and all old marks other than the two virtual marks.
+Rational data admit a rational extension.
+\end{lemma}
+
+\begin{proof}
+Let \(P=A\cap B\) and \(Q=C\cap D\). The four lines are distinct
+and no three meet, so \(P\ne Q\) and the line \(PQ\) is distinct
+from and transverse to each of those four lines. Forget the two
+virtual mark labels. Near \(PQ\), a new line can have intersections
+with \(A,B\) arbitrarily close to \(P\) and intersections with
+\(C,D\) arbitrarily close to \(Q\). The old block inequalities and
+the separation on the new line are strict in disjoint neighborhoods
+of \(P,Q\). Within that open set of lines one can avoid the finitely
+many directions parallel to a retained line and the finitely many
+conditions of passing through an old intersection. The four new
+marks are then distinct and all prescribed blocks are separated.
+These choices can be rational.
+\end{proof}
+
+\section{Two contacts subdivided by the same support}
+
+For \(m\geq 5\), start with the square of the cycle on
+\(\mathbb Z/m\mathbb Z\). Near contacts have cyclic step one and form
+one block at each line. Far contacts have step two and form the other
+block. The center of the far edge \(i(i+2)\) is \(i+1\).
+Choose two vertex-disjoint edges of the same kind. Replace each edge
+with a two-edge path through a single new support \(W\), using a
+separate block at \(W\) for each such path. At the four old
+endpoints each returned contact remains in the original block.
+
+\begin{theorem}\label{thm:squares}
+For even \(m\geq6\), every such shared subdivision is realizable.
+For odd \(m\geq5\), the shared subdivision is unrealizable exactly
+in the following cases:
+\begin{itemize}
+\item \(m=5\).
+\item Both subdivided contacts are far and their centers are consecutive
+  in the near cycle.
+\end{itemize}
+Every affirmative case admits a rational realization.
+\end{theorem}
+
+\begin{proof}[Proof of nonrealizability]
+For consecutive far centers, reindex cyclically so the removed far
+edges are \((-1)1\) and \(02\). In a hypothetical generic drawing, let
+\(L_i\) be the old supports, \(P_i=L_i\cap L_{i+1}\) their near marks,
+and \(e_i=P_i-P_{i-1}\).
+Write \(\delta_i=\operatorname{sgn}[e_i,e_{i+1}]\) for the sign of the
+two-dimensional determinant. Let \(s_i\in\{-1,1\}\) indicate whether
+the far block is beyond \(P_i\) or beyond \(P_{i-1}\), respectively.
+In particular the sign \(s_i\) is defined when a far contact goes to \(W\).
+
+A surviving far edge \(i(i+2)\) gives a mark
+\(P_i+a_i e_i=P_{i+1}+b_i e_{i+2}\), with
+\(\operatorname{sgn} a_i=s_i\) and \(\operatorname{sgn} b_i=s_{i+2}\).
+Taking determinants in \(e_{i+1}=a_i e_i-b_i e_{i+2}\) gives
+\(\delta_{i+1}=-s_i s_{i+2}\delta_i\), the sign identity used for an
+unsubdivided cycle square in~\cite[Theorem 5]{separator}. Thus
+\(t_i=\delta_i s_i s_{i+1}\) satisfies \(t_{i+1}=-t_i\) at a
+surviving far edge \(i(i+2)\). The indices \(1,2,\ldots,m-2\)
+give \(m-2\) successive sign reversals, so \(t_{-1}=-t_1\).
+
+Choose affine coordinates \(W:x=0\) and orient its ordinate so the
+contact heights satisfy \(h_{-1},h_1<h_0,h_2\). On each of the four
+old supports the interval between the two near marks avoids \(x=0\)
+because its contact with \(W\) lies in the far block. Consecutive
+near intervals share an endpoint. Hence \(P_{-2},\ldots,P_2\) have
+the same nonzero abscissa sign \(\sigma\). For \(i=-1,0,1,2\), let
+\(m_i\) be the slope of \(L_i\) and
+\(\Delta_i=x(P_i)-x(P_{i-1})\). Then
+\(s_i=-\sigma\operatorname{sgn}\Delta_i\).
+Since
+\[
+ x(P_{-1})=\frac{h_0-h_{-1}}{m_{-1}-m_0},
+ \qquad
+ x(P_1)=\frac{h_2-h_1}{m_1-m_2},
+\]
+the two numerators are positive and the abscissae have the same sign.
+In particular \((m_0-m_{-1})(m_2-m_1)>0\). Using
+\(e_i=\Delta_i(1,m_i)\) now gives
+\[
+ \delta_{-1}\delta_1
+   =\operatorname{sgn}(\Delta_{-1}\Delta_0\Delta_1\Delta_2)
+   =s_{-1}s_0s_1s_2 .
+\]
+It follows that \(t_{-1}=t_1\), a contradiction since both signs are
+nonzero. All steps use only the prescribed blocks.
+
+At length five the far edges form another pentagon. Replacing the
+near cycle by this pentagon exchanges the two kinds of contacts.
+We can therefore take the removed edges to be far. Two disjoint
+far edges then have consecutive centers, so the same proof applies.
+\end{proof}
+
+\begin{proof}[Proof of realizability]
+For even \(m\), the unsubdivided near/far square has a rational
+realization by~\cite[Theorem 5]{separator}. The near edges form one
+cycle and the far edges form two cycles, one for each parity.
+Lemma~\ref{lem:smoothing} lifts the drawing.
+
+For odd \(m\ge7\), color the subdivided kind red and the other kind
+blue. Use two total orders, a slope order and an intercept order.
+For each surviving red edge the orders must agree on its endpoints,
+and for each blue edge they must disagree. Additionally, in the
+slope order the four endpoints of the two removed edges must occur
+in two separate pairs.
+
+Here is the shortening used to get these orders for arbitrary
+odd sizes. In the near cycle take six consecutive supports
+\(a,b,c,d,e,f\) and remove \(c,d\). This replaces the near path
+\(bcde\) by \(be\), and the far paths \(ace,bdf\) by \(ae,bf\).
+For a size at least nine each new edge has old cyclic distance three
+or four. The marked graph is exactly the square of the shortened
+near cycle with the corresponding omissions. The two-order lifting
+in~\cite[Lemma 16, first row]{blocks} restores \(c,d\) without
+changing the orders of retained supports. It allows either labeling
+of the two colors by reversing the second order when exchanging colors.
+
+For near cuts, protect their two disjoint adjacent pairs of
+endpoints. For far cuts with nonconsecutive centers, the disjoint
+endpoints imply that the centers have cyclic distance at least
+three. Protect both length-three intervals consisting of the
+centers and endpoints. In each case the protected set consists of
+two intervals with at most two gaps between them. Whenever
+\(m\ge9\), more than two supports are unprotected. Some gap thus
+contains two consecutive unprotected supports, which can be removed.
+The protected intervals ensure that the cuts remain edges of the
+appropriate kind. In the far case their centers stay nonconsecutive.
+
+At length seven rotate the near cycle so the cut starts are \(0,j\)
+and each cut has forward step \(k\in\{1,2\}\). The complete
+remaining range for the current positive cases has the following
+explicit orders.
+\[
+\begin{array}{cc|cc}
+ k&j&\text{slope order}&\text{intercept order}\\\hline
+ 1&2&0561234&3154206\\
+ 1&3&0213564&5420361\\
+ 1&4&0215643&4235061\\
+ 1&5&0216435&4250361\\
+ 2&3&0215436&1324605\\
+ 2&4&0132546&2143605
+\end{array}
+\]
+For every row the two orders agree on the retained edges of
+step \(k\) and disagree on all edges of step \(3-k\).
+The slope order places the endpoints of the first cut before the
+endpoints of the second. The lifting operation preserves these
+properties, since it never reinserts a removed cut and never changes
+the order of retained endpoints.
+
+Write \(L_i:y=u_i x+v_i\) and give \(u_i,v_i\) their respective
+integer ranks. A red crossing has negative abscissa and a blue
+crossing has positive abscissa, by solving for the intersection.
+Introduce \(W:x=-M\) for a sufficiently large positive \(M\).
+Its intersections with the four cut endpoints occur in the reverse
+of their slope order, so the two prescribed blocks at \(W\) are
+separated. At every old endpoint the new crossing is on the red
+side, as required. These are strict inequalities. A small
+generic perturbation of the lines over \(\mathbb Q\) avoids unwanted
+concurrences while keeping the inequalities. The literal carrier
+construction then gives a rational drawing.
+\end{proof}
+
+\section{One repeated support}
+
+\begin{theorem}\label{thm:decision}
+Consider a simple carrier whose two blocks at each support contain
+at most two contacts each. Suppose \(W\) is the only repeated support,
+there are two contacts in each of its blocks, and neither pair of
+neighbors in a block is already marked. Smooth \(W\) as in
+Lemma~\ref{lem:smoothing}. The original carrier is realizable if
+and only if both of the following hold.
+\begin{itemize}
+\item No connected component of the smoothed carrier is an odd
+cycle square with near and far blocks that avoids both new edges.
+\item If a component is such an odd square containing the two
+new edges, these edges pass Theorem~\ref{thm:squares}.
+\end{itemize}
+The criterion gives polynomial-time recognition.
+\end{theorem}
+
+\begin{proof}
+In the block graph, smoothing suppresses the two degree-two
+occurrences of \(W\), leaving the component partition of all
+other occurrences unchanged. Both new edges lie in the same
+block component, since \(W\) repeated. All other supports now
+have their two blocks in different components.
+By the recognition theorem for that class~\cite[Theorem 22]{blocks},
+the smoothed carrier is realizable unless a carrier component
+is an isolated odd cycle square with its near and far blocks.
+If such a component avoids both virtual edges, it is also an
+unchanged, unrealizable component of the original carrier.
+If it contains either virtual edge, it contains the other because
+the edges are in the same block component. In particular the two
+edges have the same color within that square. Restoring \(W\)
+in that component gives exactly the family of
+Theorem~\ref{thm:squares}. A positive drawing of that component
+can be combined with drawings of all other components, using
+generic relative translations and perturbations. If the smoothed
+carrier has no odd square, Lemma~\ref{lem:smoothing} applies
+directly. Every negative case contains the specified impossible
+component.
+
+The two smoothing operations, identifying the block and carrier
+components and applying the distinct-component decision take
+polynomial time. In each offending square, the two block cycles
+can be read from the carrier. Test each as the near cycle by
+checking that the other uses the corresponding distance-two
+edges. For an odd length at least seven at most one direction
+of this test can succeed, since stepping twice in the far cycle
+gives cyclic step four and \(4\not\equiv\pm1\pmod m\). At length
+five the decision is independent of the choice.
+\end{proof}
+
+A separate application permits many repeated supports. If \(W\)
+satisfies the smoothing hypotheses and the reduced graph consists
+of two spanning paths entering two mixed-color blocks of one
+receiving support, the crossed-receiver theorem
+of~\cite[Theorem 23]{blocks} supplies a generic drawing.
+Lemma~\ref{lem:smoothing} then recovers \(W\).
+
+
+\section{When a neighbor pair is already marked}
+
+Fix a generic drawing after removing \(W\), and keep the labels
+of any original \(AB\) or \(CD\) marks. Let \(P=A\cap B\),
+\(Q=C\cap D\), and take \(h\) to be a nonzero affine function
+vanishing on \(PQ\). For each line in a pair, call a half-line from
+the corner allowed if all sufficiently short positive steps along
+it put the new mark in its prescribed block, distinct from the
+old marks. Give this ray the sign of \(h\) there.
+
+\begin{lemma}
+There are generic reinsertions arbitrarily close to \(PQ\) exactly
+when the sets of allowed signs at \(A,B\) intersect and those at
+\(C,D\) intersect.
+\end{lemma}
+
+\begin{proof}
+Represent any sufficiently close new line by an affine function
+\(g\) with coefficients close to \(h\). On a retained line
+\(R+t v\) through corner \(R=P\) or \(Q\), the intersection
+parameter is \(-g(R)/Dg(v)\). The nonzero derivatives \(Dg(v)\)
+and \(Dh(v)\) have the same sign. Thus both marks near a corner
+have the same sign of \(h\), namely \(-\operatorname{sgn}g(R)\).
+A generic new line avoids the corner itself.
+
+Conversely choose a sign independently in either intersection.
+Choose an affine \(f\) whose values at \(P,Q\) have the opposite
+signs. The line of \(h+\eta f\) for sufficiently small
+\(\eta>0\) inserts all marks in their allowed directions.
+The two blocks on it are separated in disjoint neighborhoods of
+\(P,Q\). All conditions on the inserted marks are open, so a
+further small perturbation can avoid every old line direction
+and intersection. Rational choices suffice for rational data.
+\end{proof}
+
+In the special case where \(W\) is the only repeated support, an
+already marked \(AB\) must be opposite \(W\) at both \(A\) and
+\(B\). If both ends have the same block for their contacts to
+each other and to \(W\), that occurrence of \(W\) lies in a
+closed triangle of the block graph. If exactly one end uses
+the same block, the triangle connects the two occurrences of
+the other end, making that support repeat.
+
+\begin{proposition}\label{prop:changed}
+There is a carrier with \(W\) as its only repeated support and
+one already marked neighbor pair for which one generic rational
+layout of the retained lines extends and another does not.
+\end{proposition}
+
+\begin{proof}
+Use the following block prescriptions. A dash denotes an empty
+block. The two columns on the right give the line equations in
+the two retained layouts.
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{\text{blocks}}&
+ \text{extends}&\text{does not extend}\\\hline
+ A&B&U,W&y=0&y=0\\
+ B&A&V,W&x=0&x=0\\
+ C&U,W&T&x+2y=3&y=x+\tfrac12\\
+ D&W&-&2x+3y=5&2x+3y=5\\
+ T&C&-&-2x+y+\tfrac{17}{2}=0&-2x+y-\tfrac32=0\\
+ U&A,C&-&-3x+5y+6=0&-3x+8y+6=0\\
+ V&B&-&-5x+7y-14=0&-5x+7y-14=0\\
+ W&A,B&C,D&x+y=1&\text{removed}
+\end{array}
+\]
+The block path \(V,B,W,A,U,C,W,D\) visits only \(W\) twice.
+The two other nontrivial block components consist of the isolated
+contact \(AB\) and the isolated contact \(CT\).
+In the extending layout the contacts of \(W\) in its first block
+are \((1,0),(0,1)\) and in its second block are
+\((-1,2),(-2,3)\). Intersecting the prescribed old lines checks
+all the other block separations.
+
+In the second layout the retained contacts \(AB,AU,BV\) are
+\((0,0),(2,0),(0,2)\). The prescribed blocks force the two
+intercepts of \(W\) to be \(a>0,b>0\).
+On \(C\) the retained contacts \(CU\) and \(CT\) have abscissae
+\(-2\) and \(-1\). The split at \(C\) forces \(CW\) to have
+\(x<-1\) and hence \(y=x+1/2<0\). The line with the two prescribed
+positive intercepts satisfies \(bx+ay=ab>0\), which excludes this
+point. This proves failure for the fixed drawing.
+The first layout realizes the very same carrier and gives a
+literal segment drawing by the carrier construction.
+\end{proof}
+
+For a fixed generic rational background one can also decide all
+reinsertions of a single support by a finite rational sweep.
+Use \(W:y=m x+b\), as any feasible generic drawing has an open
+neighborhood in line coordinates. The lines \(b=y_p-mx_p\)
+for every retained crossing \(p\), together with the forbidden
+retained slopes, divide the \((m,b)\)-plane into open cells.
+The contact orders are constant in each cell, since a swap
+at an old support or on \(W\) requires passing through an old
+crossing or making two lines parallel. Sort the critical slopes
+where two boundary graphs meet, also including the forbidden
+slopes. At one rational slope per open interval, sample one
+rational intercept per open gap. Each feasible open region has
+a representative in this sweep. Its negative output is a
+statement about the given fixed background.
+
+
+\begin{theorem}\label{thm:signature}
+Fix a generic retained carrier layout. Whether \(W\) can be
+reinserted is determined by the retained mark orders on its four
+neighbors and a boundary signature of at most 23 vectors in
+\(\mathbb R^3\). The signature consists of the signs of the
+coordinate minors of orders at most three of these vectors.
+\end{theorem}
+
+\begin{proof}
+Use as homogeneous anchors the six pairwise crossings of the
+four neighbors and also the retained marks on those neighbors.
+The latter count is at most twelve since each neighbor has
+room for the returned \(W\) contact.
+Include the four direction vectors of the neighboring lines with
+last coordinate zero. Include \(e_y=(0,1,0)\) to choose the open
+chart whose oriented normal \(w\) satisfies \(w_y>0\).
+Each ordinary point \(p\) is represented by \((x_p,y_p,1)\).
+
+For a generic new line, record the sign of \(w\cdot p\) at
+each of these anchors. This word determines every necessary
+contact order. On a retained line through a retained mark \(p\)
+in direction \(v\), the new intersection is at parameter
+\(-w\cdot p/(w\cdot (v,0))\). On \(W:y=mx+b\), if the
+two old lines have coefficients \((\alpha_i,\beta_i,\gamma_i)\)
+and \((\alpha_j,\beta_j,\gamma_j)\), their new contacts have
+\[
+ x_j-x_i=
+ \frac{(\alpha_i\beta_j-\beta_i\alpha_j)(y_p-mx_p-b)}
+ {(\alpha_i+\beta_i m)(\alpha_j+\beta_j m)},
+ \qquad p=L_i\cap L_j.
+\]
+The denominator factors have signs opposite to the evaluations
+at the direction vectors \((\beta_i,-\alpha_i,0)\) and
+\((\beta_j,-\alpha_j,0)\) in the normalized chart. The other
+constant sign in this formula is a direction minor. All unused
+old crossings and directions can be avoided by generic
+perturbation in the open region realizing a word.
+
+For a candidate sign word \(s_i\), replace each anchor \(p_i\)
+by \(s_i p_i\). The strict signs are feasible precisely when
+zero lies outside the convex hull of the signed anchors.
+For sufficiency take the nonzero point of that convex hull
+closest to zero, whose inner product with every anchor is
+positive. Necessity follows by taking the inner product with
+a hypothetical convex combination for zero.
+
+If zero belongs to the convex hull, take a representation with
+minimal support of size \(k\). Its \(k\) coefficients are all
+positive and the corresponding matrix of vectors has rank
+\(k-1\). Indeed, if the null space had dimension at least two,
+one could choose a nonzero null vector with coordinate sum zero.
+Moving the coefficients along it to their first zero would give
+a smaller representation. Thus \(k\leq4\). Conversely, for a
+subset of \(k\leq4\) vectors with rank \(k-1\), the unique
+null vector up to scale consists of signed cofactors from
+any full-row-rank choice of \(k-1\) rows. It witnesses zero
+in the convex hull precisely when all its entries have the
+same strict sign. Rank and the signs of these cofactors are
+determined by minors of orders at most three. Applying the
+test to subsets of the anchors decides feasibility for every
+word, including when anchors coincide or some minors vanish.
+\end{proof}
+
+
+\section{Two already marked pairs with a simple quotient}
+
+Consider the following restricted two-color family. Removing \(W\)
+gives two vertex-disjoint red paths spanning all other supports,
+and one blue spanning cycle edge-disjoint from both paths.
+The four contacts to \(W\) are precisely the red path ends.
+Each of the two blocks of \(W\) joins one end of either path.
+The pairs joined by \(W\) are also edges of the blue cycle.
+Thus trying to smooth \(W\) would duplicate these blue contacts.
+
+\begin{theorem}\label{thm:double-blocked}
+Identify the two ends joined by each block of \(W\) and remove the
+two blue edges internal to the resulting pairs. If the two
+inherited colored cycles are simple and edge-disjoint, the
+original carrier is realizable. This includes the case where
+the two quotient cycles are an odd near/far square.
+\end{theorem}
+
+\begin{proof}
+It suffices to give a compatible pair of slope and intercept
+orders on the unmerged old supports, with the two \(W\) blocks
+separated in slope order. The integer-rank layout used in
+Theorem~\ref{thm:squares} places all red contacts at negative
+abscissae and all blue contacts at positive abscissae. It then
+places \(W\) at sufficiently negative abscissa. This treats its
+new contacts as red at the four old endpoints and gives a
+rational generic realization.
+
+If the contracted cycles admit compatible orders, which they do
+unless they are an odd near/far square by~\cite[Theorem 12]{blocks},
+expand each identified vertex into two consecutive positions
+in each order. Use opposite internal directions in the two
+orders, to accommodate the existing blue edges within both
+pairs. The relative orders at all other edges are inherited.
+The two \(W\) blocks are separated.
+
+Suppose the contracted cycles form an odd near/far square of
+length \(m\). Label the quotient by \(\mathbb Z/m\mathbb Z\)
+along the near cycle. By rotation the two split labels can
+be called \(0,j\), where \(1\leq j<m\). Use \(k\in\{1,2\}\)
+for the red step and \(3-k\) for the blue step. At each split
+label orient the two ends by their incoming and outgoing red
+edges, respectively. Each end receives exactly one of the
+two external blue edges. There are two choices of which is
+incoming at each split label. Thus two switch bits account for
+all possibilities, including when an edge connects the two
+split labels.
+
+In the near cycle protect each split label and the two
+vertices on either side of it. Their union contains at most
+ten vertices and has at most two complementary intervals.
+Whenever \(m\geq13\) there are at least three unprotected
+vertices, so two consecutive vertices \(c,d\) are unprotected.
+Use the six-consecutive-label move \(a,b,c,d,e,f\) from the
+proof of Theorem~\ref{thm:squares}. The template does not
+include a split label, so it acts on unsplit supports in the
+current graph. The new edges in the quotient do not coincide
+with existing ones, by their old cyclic distance three or
+four. The shortened graph is again a split square, with the
+two protected neighborhoods and the switch choices unchanged.
+Lifting a compatible order pair by~\cite[Lemma 16]{blocks}
+therefore preserves the relative order of the four expanded
+ends. The colors can be exchanged in this move as before.
+
+The shortening stops at an odd \(m\) in \(\{5,7,9,11\}\).
+The saved order table gives a pair for each combination of \(m,k,j\) and the two switch bits, with
+both ends at \(0\) before both ends at \(j\) in slope order.
+There are \(2\cdot4\cdot(4+6+8+10)=224\) combinations.
+The finite checker verifies the two permutations, the signed
+comparisons of every edge and the required separation.
+Reversing the sequence of shortenings preserves this
+certificate property at every size.
+\end{proof}
+
+
+\begin{theorem}\label{thm:full-double}
+In the two-path and one-cycle family with both neighbor pairs
+already marked, the original carrier is realizable if and only
+if there are at least five retained supports. The exceptional
+case of four retained supports is unique up to relabeling.
+\end{theorem}
+
+\begin{proof}
+Name the red paths by their endpoints \(A,C\) and \(B,D\).
+The two marked blue edges are \(AB,CD\), and these are the
+pairs at \(W\). Temporarily change \(AB\) from blue to red.
+The two red pieces become one spanning path with ends \(C,D\).
+The blue cycle becomes a spanning path with ends \(A,B\).
+Choose the protected shortening of~\cite[Theorem 19]{blocks}
+for these two edge-disjoint spanning paths. Its auxiliary
+common closing vertex and all four ends are protected.
+At each step at least seven vertices remain including the
+closing vertex. After removing the closing vertex, the
+terminal graph has at most twelve old supports. Neither
+\(AB\) nor \(CD\) was removed or replaced.
+
+Now put \(AB\) back in blue in the terminal graph.
+The shortening still lifts compatible orders for this
+coloring. Each local lift tests the colors of the newly
+introduced shortcut edges, and all the edges it restores
+touch a removed support. Neither \(AB\) nor \(CD\) is
+one of these edges. The two intact edges cannot be newly
+introduced shortcuts because the shortcut operations always
+preserve a pair of simple edge-disjoint cycles. Thus the
+local lifting rules apply after the color switch is undone.
+The first-order separation of the two prescribed pairs is
+kept because their endpoints remain in both orders.
+
+For at most nine retained supports, the replay enumerates
+the candidates by labeling the two red paths consecutively
+and taking the first to have at most half the retained vertices.
+It enumerates the blue cycle up to reversal, requiring both
+paired edges and excluding all red edges. The counts for
+four through nine are \(1,1,4,14,103,599\).
+For every case above size four the checker gives compatible
+orders for the original coloring that separate the two pairs
+in the slope order. It also reconstructs a literal rational
+segment realization. At size four the unique case is the
+known five-support obstruction with block walks \(UABUCD\)
+and \(ACBD\) in~\cite{blocks}. An instance with at least five
+retained supports cannot shorten to this four-support case.
+
+For ten through twelve retained supports every terminal
+profile of the switched paths is in the prior exhaustive
+table \texttt{port-residual-witnesses.txt}
+of~\cite[Corollary 21]{blocks}. Keep exactly the profiles
+where the blue end-pair is a red edge and the red end-pair
+is a blue edge. This produces four profiles, all on twelve
+supports. Their codes and the valid orders with \(AB\)
+returned to blue are supplied in \texttt{DoubleBlocked.lean}
+and the replay. For all retained sizes at least five,
+we can now lift an order certificate of the original colors
+and apply the same geometric construction as in
+Theorem~\ref{thm:double-blocked}.
+\end{proof}
+
+\section{An unbounded obstruction with one already marked pair}
+
+\begin{proposition}\label{prop:even-rewired}
+For any even \(m\geq6\), take the near/far square on an \(m\)-cycle.
+Keep all near contacts. Remove the far edges \((-1)1\) and \(02\).
+Add one support \(W\) with blocks \(\{0,1\}\) and \(\{-1,2\}\)
+of old neighbors. At the four neighbors put each new contact
+in the far block. This carrier is unrealizable.
+Exactly one of the two neighbor pairs is already marked.
+\end{proposition}
+
+\begin{proof}
+The contact \(01\) is near, whereas \((-1)2\) has cyclic distance
+three. In a hypothetical generic drawing use
+\(P_i,e_i,\delta_i,s_i,t_i\) as in Theorem~\ref{thm:squares}.
+There are \(m-2\) consecutive surviving far relations between
+\(t_1\) and \(t_{-1}\). Their number is even, so \(t_{-1}=t_1\).
+
+Choose \(W:x=0\) and orient its ordinates so \(h_0,h_1<h_{-1},h_2\).
+All five consecutive near points \(P_{-2},\ldots,P_2\) have the
+same abscissa sign because the four old near intervals avoid
+their far contact on \(W\). The two differences \(h_0-h_{-1}\)
+and \(h_2-h_1\) now have opposite signs. The intersection
+identities of Theorem~\ref{thm:squares} therefore give
+\((m_0-m_{-1})(m_2-m_1)<0\). With the same oriented abscissa
+increments \(\Delta_i\) it follows that
+\(\delta_{-1}\delta_1=-s_{-1}s_0s_1s_2\).
+Hence \(t_{-1}=-t_1\), the required contradiction.
+\end{proof}
+
+
+The shortening used in Theorem~\ref{thm:full-double} gives a
+positive extension rule. With one already marked pair, its
+failure to produce a positive base cannot decide the input.
+
+\begin{proposition}\label{prop:negative-lift}
+There is a realizable carrier with one already marked pair
+whose only available protected shortening under the color switch
+gives an unrealizable carrier from Proposition~\ref{prop:even-rewired}.
+\end{proposition}
+
+\begin{proof}
+On the old supports \(0,\ldots,6\), use red paths \(0612\) and
+\(345\) and blue cycle \(0314625\).
+Give \(W\) the pairs \(\{2,3\}\) and \(\{0,5\}\).
+Compatible slope and intercept orders are \(1230564\) and
+\(5034162\), respectively. Their slope order separates the
+two pairs, so the rank construction yields a realization.
+
+Move \(05\) from blue to red and close the two paths with the
+auxiliary support \(z\). At the unprotected support \(1\) the
+red shortcut \(62\) is already blue. At \(4\) the blue shortcut
+\(16\) is already red. At \(6\) both shortcuts are available.
+These are the only unprotected supports, and at most one may
+be removed by a single change since the closed instance must
+retain at least seven supports. Deleting \(6\) and returning
+\(05\) to blue gives the blue cycle \(031425\) and the red
+paths \(012,345\). On the blue cycle the ordered four
+positions \((-1,0,1,2)\) are \((2,5,0,3)\).
+This is the even obstruction of
+Proposition~\ref{prop:even-rewired} with length six.
+\end{proof}
+
+
+\section{One marked pair in the two-path and one-cycle family}
+
+Call the pattern in Proposition~\ref{prop:even-rewired} an
+\emph{even rewiring}. In the two-path and one-cycle setting
+retain the assumption that both \(W\) pairs cross between
+the two red paths, but allow exactly one pair to be an
+existing blue edge.
+
+\begin{lemma}\label{lem:bounded-inverse}
+Consider any single inverse protected shortening
+from an even rewiring, with the color switch on its marked
+inner pair. To certify that every such expansion is an even
+rewiring or admits compatible orders separating the pairs at
+\(W\), it suffices to consider even cores on at most 24 retained
+supports. The expanded tests use at most 28 retained supports.
+\end{lemma}
+
+\begin{proof}
+Label the blue cycle of the even core by its near order.
+The two pairs at \(W\) occupy four consecutive vertices.
+The retained anchors of an inverse move are at most four.
+Each anchor is incident to a shortcut edge of the shorter
+template. Those shortcut edges have one connected component
+or two components each consisting of a pair. This follows
+from the single-support change and the rows of
+\cite[Lemma 16]{blocks}. The auxiliary closing support is not
+an anchor and the permanently retained color-switched edge is
+not a shortcut. All shortcut edges of the even core have
+cyclic distance at most two in its blue cycle.
+
+Protect the two-neighborhood in that cycle of each anchor and
+each of the four vertices incident to \(W\). The latter
+four contribute at most eight consecutive vertices. The
+neighborhoods at a connected set of at most four anchors
+occupy at most eleven vertices. Start with one neighborhood
+of size five and add a neighborhood along each connecting
+edge of distance at most two, adding at most two new
+vertices each time. Two components each consisting of a pair
+contribute at most fourteen vertices. Thus the protected set
+occupies at most 22 vertices and has at most three cyclic
+intervals.
+
+At an even core size at least 26 some complementary interval
+contains two consecutive unprotected vertices \(c,d\).
+Apply the regular near/far shortening on the window
+\(a,b,c,d,e,f\), with blue as near. The whole window avoids
+all anchors and all vertices incident to \(W\), by the
+two-neighborhood protection. This reduces the even core by
+two, and it commutes with the chosen inverse move. Indeed,
+only anchor edges change in the inverse template among
+retained supports, and the new supports of the inverse
+template meet only the anchors and each other.
+Repeating the regular shortening reduces to a core of
+size at most 24 without changing the inverse template.
+
+If the resulting smaller expansion admits the ordered
+certificate, all regular steps lift via the same near/far
+rule, preserving the order of the four ends at \(W\).
+If the smaller expansion is an even rewiring, its near
+order is its actual blue spanning cycle. Restoring \(c,d\)
+on the blue edge \(be\) restores both the blue interval and
+all distance-two contacts at the cut, replacing \(ae,bf\)
+by the corresponding far two-edge paths. The four ends at
+\(W\) and the two missing far contacts there stay the same.
+Consequently the expansion is again an even rewiring.
+The templates add at most four vertices, giving the second bound.
+\end{proof}
+
+\begin{theorem}\label{thm:full-single}
+In the two-path and one-cycle family with exactly one already
+marked pair crossing between the red paths, the original
+carrier is unrealizable exactly for the even rewirings.
+Every other input admits a compatible slope and intercept
+pair and a rational realization.
+\end{theorem}
+
+\begin{proof}
+Switch the existing pair from blue to red as in
+Theorem~\ref{thm:full-double}. The two spanning paths
+have the same four distinct protected ends, so the same
+shortening reaches a terminal graph on at most twelve
+retained supports. The switched edge stays intact. The
+other pair may become marked in blue by a shortcut.
+If it does, the terminal graph after switching back is in
+Theorem~\ref{thm:full-double} and is realizable by compatible
+orders. The four-support exception cannot be reached
+from a larger size by the allowed changes.
+
+For terminal graphs still having exactly one marked pair,
+the explicit small-profile enumeration through nine retained
+supports gives 3,452 positive order pairs and four instances
+of Proposition~\ref{prop:even-rewired}. These have six or
+eight retained supports. For sizes ten through twelve,
+filter the same prior exhaustive terminal catalogue for
+the blue end-pair present in red and the red end-pair absent
+from blue. The counts are eight, 32 and 24. All 64 have
+compatible order pairs after the colors are restored.
+The compact order certificates and the exact enumeration
+are in \texttt{one-blocked-replay.py} and its data file.
+
+Reverse the shortening one move at a time. At a positive
+stage the compatible orders lift in the original coloring
+by Theorem~\ref{thm:full-double}'s local argument. At an
+even rewiring, use Lemma~\ref{lem:bounded-inverse}.
+The exact verifier covers 9,825 bounded inverse templates
+up to reversal of the blue cycle fixing the two \(W\) pairs.
+It enumerates all choices of a single red and a single blue
+shortcut for the single-support change, and all injective
+assignments of retained anchors for the six other templates
+in both color orders. Shortcut edges are checked in the
+switched carrier. The two colored cycles and the block
+incidences are checked again after restoring the template
+and undoing the switch. In 9,705 cases the verifier checks
+two explicit compatible orders of the restored original
+colors with the required slope separation. The other 120
+cases are exactly even rewirings, checked against their
+blue cycle and all red edges. Therefore every inverse step
+preserves the classification into these two types.
+
+An even rewiring is impossible by Proposition~\ref{prop:even-rewired}.
+For every other input, the resulting order pair supplies a rational
+drawing by the same geometric construction as before.
+All verification of the finite order data uses exact discrete tests.
+\end{proof}
+
+\begin{corollary}\label{cor:two-path-all}
+Suppose removing a receiving support leaves two vertex-disjoint
+red paths spanning the other supports and a blue spanning cycle
+edge-disjoint from them. The four returns are the path ends.
+The following tests decide the carrier for each pairing.
+\begin{itemize}
+\item When each receiving block joins the ends of one red path,
+  the carrier is realizable.
+\item For a pairing across the two red paths with no already marked
+  pair, smooth the receiving support. The carrier is realizable
+  unless the result is an odd near/far square and the two cuts
+  are a negative case of Theorem~\ref{thm:squares}.
+\item With a pairing across the paths and one already marked pair,
+  precisely the even rewirings are impossible.
+\item With a pairing across the paths and both pairs already marked,
+  the only obstruction has four old supports.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+In the first case the two red blocks of the receiving support
+belong to different red block cycles. Every other support has
+one red and one blue block. Thus all supports lie in distinct
+block components at their two occurrences, and the connected
+carrier cannot be an isolated odd square. Its old supports
+are all in the blue block cycle, which does not contain the
+receiving support. Apply~\cite[Theorem 22]{blocks}.
+In the second case the simple smoothed graph consists of two
+edge-disjoint spanning cycles. A positive smoothed graph lifts
+by Lemma~\ref{lem:smoothing}. The other cases of Theorem~12
+of~\cite{blocks} are odd near/far squares, whose subdivisions
+are classified by Theorem~\ref{thm:squares}.
+The final two cases follow from
+Theorems~\ref{thm:full-single} and~\ref{thm:full-double}.
+\end{proof}
+
+
+\section{When the blue graph is a spanning path}
+
+\begin{theorem}\label{thm:open-blue}
+Replace the blue spanning cycle in
+Corollary~\ref{cor:two-path-all} by a spanning path whose two ends
+are nonadjacent in red. The carrier is realizable except for
+the following five-support instance, up to relabeling.
+The two red paths are \(01\) and \(23\), the blue path
+is \(0213\), and the two groups at \(W\) are \(\{1,2\}\)
+and \(\{0,3\}\).
+
+With no already marked pair, or with each \(W\) group
+joining the ends of one red path, realizability also holds
+when the blue ends are adjacent in red.
+\end{theorem}
+
+\begin{proof}
+If each group joins the ends of one path, all supports have
+distinct block components at their two occurrences. The
+proof of Corollary~\ref{cor:two-path-all} with the blue path
+in place of the blue cycle applies. For cross pairs with no
+mark, smooth \(W\). The simple smoothed graph is a red spanning
+cycle and a blue spanning path. By~\cite[Theorem 13]{blocks}
+these admit compatible orders, which supply a drawing for
+Lemma~\ref{lem:smoothing} to lift. These two arguments require
+no assumption on the blue endpoints.
+
+In the remaining case add the blue edge between the two ends
+of the blue path. The endpoints are nonadjacent in red,
+so this produces the closed case without a duplicate edge.
+A realizable closed case trivially gives a drawing after
+dropping that contact. It remains to open a closed obstruction.
+A closed obstruction with zero marked pairs was already
+handled by smoothing the open graph. In an even rewiring,
+if the deleted blue edge is the marked inner pair, the same
+smoothing argument applies since neither pair is marked after
+deletion.
+
+In an even rewiring with another blue edge deleted, protect
+the two-neighborhoods, in its near cycle, of the four
+neighbors of \(W\) and of the two endpoints of the deleted
+edge. These form at most two intervals covering at most
+\(8+6=14\) old supports. At every even size at least 18
+there are two consecutive unprotected supports. Use the
+regular near/far move from Theorem~\ref{thm:squares} with
+blue near. Its window avoids the four \(W\) neighbors and
+the two endpoints of the deleted blue edge. It shortens
+the underlying even square by two and leaves both the
+rewiring and the deletion intact. Stop at an even size
+at most 16. The order table checked by
+\texttt{blue-path-replay.py} covers all 60 base profiles,
+consisting of each blue edge other than the inner pair at
+each even size from six through sixteen. The local moves
+lift their compatible orders with both \(W\) groups
+separated, giving a drawing of the open carrier.
+
+Finally consider deleting a blue edge from the five-support
+closed exception. For the blue cycle \(0213\), deleting
+either \(02\) or \(13\) gives a drawing by the two small
+order certificates in the same replay. Deleting the two
+other blue edges gives the same carrier up to the
+permutation \((0\ 1)(2\ 3)\) exchanging the two groups.
+It remains to exclude the case where \(03\) is deleted.
+
+In a hypothetical generic drawing of this case set \(W:x=0\),
+write \(f_i(x)=h_i+m_i x\) for the four old lines, and choose
+the ordinate of \(W\) so \(h_1,h_2<h_0,h_3\).
+The blue contacts \(02,12,13\) all have the same nonzero
+abscissa sign. Indeed on each of \(1,2\) the blue interval
+does not contain its contact with \(W\), and the two
+intervals share the point \(12\). Reflect the abscissa if
+necessary to make the common sign positive. Then
+\(m_2>m_0\) and \(m_1>m_3\), from the contacts \(02,13\).
+If both red contacts \(01,23\) are at negative abscissa,
+then \(m_1<m_0\) and \(m_2<m_3\), contradicting these inequalities.
+
+If \(01\) occurs at a positive abscissa \(r\), it precedes all
+three blue contacts, since its red block at each of \(0,1\)
+also contains the contact with \(W\). Consequently
+\(f_0(r)=f_1(r)>f_2(r)\) before the blue crossings \(02\)
+and \(12\), so \(h_1>h_2\). If \(23\) also occurs at
+positive abscissa the symmetric argument gives \(h_2>h_1\).
+Thus exactly one red contact is positive. If it is \(01\),
+then \(m_2<m_3<m_1\) and \(h_1>h_2\), contradicting a
+positive abscissa for \(12\). The same argument with the
+labels exchanged excludes a positive \(23\).
+\end{proof}
+
+
+\section{A bounded reduction when the blue ends are red-adjacent}
+
+\begin{lemma}\label{lem:many-protected}
+For two simple edge-disjoint spanning cycles, protect any
+\(p\geq1\) vertices. If no local shortening from
+\cite[Lemmas 11 and 16]{blocks} avoids the protected vertices,
+with at least seven vertices required to remain, the common
+size of the cycles is at most \(13p\).
+\end{lemma}
+
+\begin{proof}
+Use the flag and block decomposition of
+\cite[Lemma 17]{blocks}. The small sizes at most 13 already
+satisfy the bound. The one-color all-flag case shortens
+whenever the size exceeds \(2p\). For the mixed case let \(d\)
+be the number of vertices with neither blocking flag. Each
+such defect is protected, because the single-support shortcut
+would otherwise be available. The argument charging exceptional
+flags uses at most three charges at each of four slots per
+defect, plus at most \(2(p-d)\) per color from the interiors
+of long runs. Thus the number of exceptional flags of both
+colors is at most \(12d+4(p-d)\).
+
+The good four-vertex blocks are disjoint. At most
+\((p-d)/2\) contain two or more protected vertices.
+Each other good block needs a collision between an exterior
+red neighbor and an exterior blue neighbor. Without one,
+the triple shortening can retain its sole protected member
+if it has one. The coinciding neighbor is a defect by the
+same exterior-neighbor argument. Assign that block to one
+such defect. Each assignment uses a distinct red edge and
+a distinct blue edge at the defect, because the blocks are
+disjoint. At most two blocks can therefore be assigned to
+one defect. Write \(g_1\) and \(g_2\) for the numbers of
+assigned blocks and blocks with at least two protected supports.
+
+Each assignment saves six counts when only flags outside
+the good blocks are counted. Along the primary color, the
+defect points first to an unflagged bracket and then a good
+center, so its slot receives no charge. Along the other
+color it points first to a center, followed by the two
+flagged brackets. If the center lacks this flag, the slot
+again receives no charge. If the center has this flag,
+the center and the two brackets are three exceptional flags
+inside this good block, so they do not contribute to the
+outside count. Slots from different assignments are distinct
+and their inside flags are in disjoint blocks.
+Therefore
+\[
+ n\le d+4p+8d-6g_1+4(g_1+g_2)
+   \le6p+7d\le13p .
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:nonclosable}
+In the two-red-path and blue-path setting, suppose \(W\)
+pairs across the red paths, the blue ends \(U,V\) are red-adjacent,
+and at least one \(W\) pair is already marked in blue. There is a polynomial-time reduction
+to a carrier of this kind on at most 138 old supports.
+Any compatible order pair of the reduced carrier separating
+the \(W\) blocks lifts to such a pair of the original carrier.
+\end{proposition}
+
+\begin{proof}
+Denote a marked pair by \(AB\) and the other by \(CD\). Switch \(AB\) to red, joining the two red paths
+into one. The blue path splits into two pieces, which are
+joined by adding \(UV\) in blue. The resulting blue path
+has ends \(A,B\), and the red path has ends \(C,D\).
+The shared edge \(UV\) is the only coincidence between the
+two colors. Close the paths at a common auxiliary support
+\(z\).
+
+Replace both occurrences of \(UV\) by two edge-disjoint
+paths that use the same four fresh supports. For example,
+on labels \(0=U,5=V\), use \(012345\) and \(024135\).
+The cycles are now simple, edge-disjoint and spanning.
+Protect the four new supports, \(U,V\), the common closing
+support and its four neighbors. There are at most eleven
+protected supports, so Lemma~\ref{lem:many-protected} reduces
+the augmented cycles to at most 143 supports.
+None of the five auxiliary supports can anchor a move.
+Each has only protected neighbors and every anchor must
+be adjacent to a removed support. Nor can a shortcut add
+\(UV\), because in either augmented cycle it would close the
+retained replacement path into a proper cycle avoiding \(z\).
+
+Remove the auxiliary supports, restore \(UV\) in red alone,
+and return \(AB\) to blue. All moves transfer to this coloring
+by their local proofs: none tests a shortcut on \(UV\) or
+\(AB\) or refers to an auxiliary support. The protected
+ends keep the prescribed groups. The same moves can be
+undone to lift any compatible order pair of the reduced
+instance, and the graph has at most \(143-5=138\) old supports.
+\end{proof}
+
+For this red-adjacent blue-end class, the exact replay also
+checks all 9,506 normalized profiles through nine old
+supports that have at least one marked pair. Every one
+admits compatible orders. Proposition~\ref{prop:nonclosable}
+gives a finite sufficient test for longer inputs. A negative
+outcome of a shortening requires further justification, as
+in Proposition~\ref{prop:negative-lift}.
+Theorem~\ref{thm:adjacent-blue} resolves this remaining case
+by a different shortening.
+
+\section{Separating occurrences at free supports}
+
+Start with the original carrier, allowing some supports to
+have no prescribed block partition. Split just the prescribed
+supports. A prescribed support is \emph{partially separated} if
+its two occurrences belong to different components in this
+partially split graph.
+
+\begin{theorem}\label{thm:free}
+If every prescribed support is partially separated, the
+carrier is realizable exactly when it has no wholly
+prescribed connected component that is an odd near/far
+square. The criterion is polynomial time.
+\end{theorem}
+
+\begin{proof}
+Complete the partition by taking any two blocks of size at
+most two at every free support, allowing empty blocks.
+No prescribed support repeats. Full splitting only removes
+connections from the partially split graph.
+
+If a free support repeats, choose a simple path between
+its two occurrences in the block graph. Each occurrence
+has degree at most two. Make a new block containing the
+two contacts at the ends of this path, and assign the other
+contacts of that support to the other block. This closes the
+intervening path into a cycle. What remains of its previous
+component joins through the other occurrence as a path
+or cycle, or is just that isolated occurrence.
+There is no merging of separate components.
+Exactly one original component has split into two.
+Each step therefore increases the component count,
+which is bounded by the number of occurrences.
+Prescribed separations remain fixed, and eventually every
+support has its two occurrences in different components.
+
+Apply~\cite[Theorem 22]{blocks} to the completed carrier.
+The only rejecting components are isolated odd near/far
+squares. If all their supports are prescribed, these are
+unchanged obstructions of the original carrier. Otherwise
+choose a free support of such a component. Deleting it
+leaves two edge-disjoint spanning paths with four distinct
+ends. Use a crossed pairing at the free support. The
+crossed-receiver theorem~\cite[Theorem 23]{blocks} supplies
+a realization with all the other blocks unchanged.
+Separate connected components can be realized independently,
+and then placed relative to each other in generic positions.
+At free supports the chosen block separation is allowed,
+so all of these layouts satisfy the original carrier.
+The completion steps, tests and detection of the wholly
+prescribed obstruction take polynomial time.
+\end{proof}
+
+The partial-separation premise is a sufficient graph test
+for a completion with no repeated support. The last part of
+the proof also applies to any such completion supplied by
+another method. This does not impose any prescribed order
+on the originally free supports.
+
+\begin{proposition}\label{prop:mandatory-repeat}
+There is a rationally realizable six-support carrier such
+that every completion of the free supports repeats some
+prescribed support. The two occurrences of each prescribed
+support are disconnected after the free supports are deleted.
+\end{proposition}
+
+\begin{proof}
+Let \(F,L\) be free and use the following prescribed blocks:
+\[
+\begin{array}{c|cc}
+ X&F,A&L\\
+ A&X,B&F\\
+ B&A,C&F\\
+ C&B&F
+\end{array}
+\]
+Here the entries are neighbors and each distinct pair is a
+single contact. In the partially split graph the four
+contacts of \(F\) lead to the chain \(X,A,B,C\) and to the
+separate occurrences of \(A,B,C\), respectively. Deleting
+the free supports leaves these as separate occurrences of
+each prescribed pair. Every completion at \(F\) pairs the
+chain with one of \(A,B,C\), repeating that prescribed
+support regardless of the completion at \(L\).
+
+For a realization take \(F:x=0\), \(A:y=0\),
+\(B:y=1-x\), \(C:y=2-5x/2\), \(X:y=3-2x\), and \(L:y=5+x\).
+At \(A\) the contacts with \(X,B\) have positive abscissa
+and the contact with \(F\) has abscissa zero. At \(B\) its
+contacts with \(A,C\) again have positive abscissa.
+At \(X\) its contact with \(L\) has negative abscissa while
+its contacts with \(F,A\) have nonnegative abscissa.
+The two singletons at \(C\) are separated. All lines and
+contacts are generic, so the carrier construction applies.
+The exact replay checks the resulting literal segments.
+\end{proof}
+
+
+\section{Joining two independent drawings}
+
+\begin{theorem}\label{thm:three-ports}
+Fix two generic carrier drawings. In each drawing choose at
+most three distinct receiver lines, with one nonempty open
+receiving interval on each. Assume each receiver has a spare
+contact in its prescribed block. Add a matching between the
+two sets of receivers. The drawings can be joined by an
+invertible affine transformation of the second drawing,
+keeping all internal contacts of both drawings and placing
+each new contact in its two receiving intervals.
+\end{theorem}
+
+\begin{proof}
+For three edges choose anchor triples \((p_1,p_2,p_3)\) and
+\((q_1,q_2,q_3)\) in the corresponding intervals. Require the
+anchors on each side to form a noncollinear triangle and
+avoid all old crossings. These are open generic conditions
+since the three receiver lines are distinct. Use the unique
+affine map taking \(q_i\) to \(p_i\).
+
+We can choose the anchors so that every pair of supports
+from different drawings is nonparallel and every mixed
+triple is nonconcurrent. Fix a generic \(q\)-triangle.
+Every old crossing in the second drawing has at least two
+nonzero affine barycentric coordinates with respect to this
+triangle, since it differs from all three vertices. Its
+image is the corresponding combination of the \(p_i\).
+Varying the two relevant \(p_i\) independently along their
+nonparallel receiver lines moves that image through an open
+set, so lying on a particular line of the first drawing
+is a proper algebraic condition. Likewise the coefficient
+vector of a nonzero direction has sum zero and at least two
+nonzero entries. Its image direction can avoid parallelism
+with every line of the first drawing.
+For an old crossing in the first drawing, exchange the
+roles by fixing a generic \(p\)-triangle and using the
+inverse map. This excludes the remaining mixed triples.
+
+After clearing the nonzero determinants of the anchor
+triangles these are all proper polynomial zero sets in the
+six interval parameters, and their union cannot fill the
+open parameter space. At a point outside this union the
+new contacts are precisely the chosen anchor points.
+The old block conditions are preserved by the affine map,
+and the anchors enter the required blocks.
+For fewer edges, add temporary receiver lines with open
+intervals to reach three pairs, then delete them.
+The choices can be rational when the original data are rational.
+\end{proof}
+
+In the five-support configuration of Theorem~\ref{thm:open-blue},
+make \(W\) free. Its four contacts permit the pairings \(01|23\)
+and \(02|13\), while \(03|12\) is impossible. The first is
+a same-path pairing. For the second, close and reopen the
+blue path using Theorem~\ref{thm:open-blue}.
+The free blue slots at \(0\) and \(3\) can be used to join
+two copies by a two-edge matching. Theorem~\ref{thm:three-ports}
+shows that all combinations of the two allowed local choices
+still occur. The replay verifies these eight controls and
+eight more with a third auxiliary port.
+
+At four receivers an affine matching of arbitrary fixed
+windows can fail. Choose windows within coordinate distance
+\(1/16\) of the ordered anchors
+\((0,0),(4,0),(4,4),(0,4)\) in one drawing and
+\((0,0),(4,0),(0,4),(1,1)\) in the other.
+Choose generic lines through the given centers.
+Every first tuple is strictly convex in the stated order,
+while the fourth point of every second tuple is inside its
+first three. For the determinants testing these relations
+the nominal absolute values are at least four. Perturbing
+each coordinate by at most \(1/16\) changes each determinant
+by less than three, since its two difference vectors each
+have coordinates bounded by four at the centers.
+An invertible affine map preserves convexity and interior
+membership, so it cannot match the four windows in this
+case. This example concerns fixed interval geometry.
+\section{Smoothing a set of supports at once}
+
+Let \(U\) be a set of supports whose two blocks both have
+size two. In the block graph restrict to the occurrences of
+\(U\). Suppose every resulting component is a path, allowing
+a single occurrence as a path. Each path has two boundary
+contacts to retained supports. Assume their retained endpoints
+are distinct supports, their unordered pair differs from the endpoint
+pair of every other path, and no such pair is already marked
+in the retained graph. Replace each of these paths by one
+virtual contact between its endpoints, in the original slots.
+This defines the simultaneously smoothed carrier. Each deleted
+support has two path occurrences. We require that they are on
+two different paths.
+
+Fix a generic drawing of the smoothed carrier and write
+\(P_p\) for the mark of path \(p\). The limiting line of a
+deleted support with paths \(p,q\) is \(P_pP_q\).
+A limit line can agree with at most one retained support,
+say \(A\). Call an anchor on this limit line pinned if a
+deleted support with this limit line has a boundary contact
+to \(A\) at that anchor. Require that no deleted support has
+two pinned anchors on its limit line. In particular this holds
+if its two paths have disjoint sets of retained endpoints.
+
+A group of deleted supports having the same pair of paths
+\(p,q\) has two induced edge colors, according to which path
+contains their contact. Split such a group into the common
+refinement of the connected components of the two color
+graphs on it. Repeat on each part, using its induced graphs.
+We require that this procedure reaches singletons. The
+condition is automatic if no marked pair of deleted supports
+has the same pair of paths.
+
+\begin{theorem}\label{thm:simultaneous-smoothing}
+Under these hypotheses, the fixed drawing of the smoothed
+carrier extends to the original carrier while fixing every
+retained supporting line and every retained real contact.
+The construction allows adjacent deleted supports and coincident
+limiting lines. For a rational retained drawing the extension
+can be chosen rationally.
+\end{theorem}
+
+\begin{proof}
+We construct the new lines and make each contact along path
+\(p\) approach \(P_p\). For each distinct limiting line
+choose affine coordinates with that line given by \(y=0\).
+Write an anchor on it as \((x_p,0)\). Two anchors on any
+one line have different abscissas because the virtual
+contacts are distinct. Independently on each limiting line
+choose real values \(h_p\) for its anchors. Set all pinned
+values to zero and choose all other values generically.
+For path pair \(p,q\) let \(f_{pq}(x)\) be the affine
+function taking the values \(h_p,h_q\) at \(x_p,x_q\).
+A deleted support with this pair begins with line
+\(y=\eta f_{pq}(x)\), where \(\eta>0\) tends to zero.
+
+Consider a marked pair of deleted supports on one limiting
+line with distinct path pairs \(p,q\) and \(p,r\).
+The first-order lines agree at \(x_p\). Their slopes can
+be required to differ, since
+\[
+ \frac{h_q-h_p}{x_q-x_p}-\frac{h_r-h_p}{x_r-x_p}
+\]
+is a nonzero linear form in the free values.
+There is at least one free value among \(h_p,h_q,h_r\)
+since neither deleted support uses two pinned anchors.
+All three coefficients are nonzero because the abscissas
+are distinct. A retained boundary neighbour on the same
+limiting line is the line \(y=0\) and the
+boundary anchor is pinned. The derivative of
+\(f_{pq}\) is again nonzero by choosing the other value
+nonzero. These restrictions exclude finitely many proper
+linear sets. Retained or deleted neighbours with different
+limit lines already meet transversely at their required
+anchors.
+
+Within a group with the same two paths, use the
+component refinement to assign smaller differences of slope
+and intercept. At each refinement depth \(j\), number the
+components of path color \(p\) on the current part by
+distinct integers from \(0\) to \(|U|-1\), and number the
+components of color \(q\) by distinct multiples of
+\(|U|+1\). Add these two labels times \(\eta^{j+1}\)
+to the values of the line at \(x_p,x_q\), respectively,
+with the first split using \(j=1\).
+For two distinct supports in that group, the first
+refinement step that separates them gives a nonzero
+difference of slopes. If their contact belongs to \(p\),
+they have the same \(p\)-component there, so the
+difference of their values at \(x_p\) is of higher order.
+If it belongs to \(q\), the same statement holds at \(x_q\).
+This is the component refinement used in the clustering
+construction of~\cite{blocks}, here applied at two fixed
+virtual contacts. The normalized abscissas of all these
+intersections therefore tend to the required anchors.
+
+All marked intersections are transverse for sufficiently
+small positive \(\eta\). Each edge of an original deleted
+path, including its two boundary edges, now has one real
+contact in its original slots. The two endpoint contacts
+of a path need not equal its virtual anchor. The neighborhood of each anchor can
+be chosen to keep the old block order at both retained
+endpoints. On a deleted support its two blocks approach
+different anchors, hence become separated. At any fixed
+sufficiently small \(\eta\), further generic small
+perturbations of the new lines split multiple contacts
+and avoid the finitely many other degenerate directions
+and incidences. They keep the retained geometry fixed
+and preserve the strict block orders. The proof works even
+if an unmarked pair of new supports temporarily coincide
+before this perturbation. Rational choices exist when the
+retained data are rational.
+\end{proof}
+
+The test is a positive lifting rule. A smoothed instance
+that cannot be drawn does not certify that the original
+instance cannot be drawn. The reversal failure already
+occurs for smoothing one support. The new rule can remove
+adjacent supports or supports with common retained neighbours,
+including multiple repeated supports in one block component.
+
+If the path-endpoint sets at each deleted support are
+disjoint, the pinned condition is automatic. The remaining
+hypotheses are combinatorial and can be checked using connected
+components. In that case, a successful recognition test on
+the smoothed carrier, for example Theorem~\ref{thm:free} or
+the distinct-component test of~\cite[Theorem~22]{blocks},
+gives a sufficient recognizer for the original input.
+This rule makes no decision from a negative answer.
+
+The refinement condition has a genuine localization
+boundary. On four deleted supports take the two paths
+\(0,1,2,3\) and \(2,0,3,1\), with disjoint retained
+endpoints. Their two colors are both connected on those
+supports. If the two anchor projections are normalized to
+0 and 1, the metric inequality of~\cite[Section~2]{blocks}
+gives projected radius at least \(1/4\). In fact the sum
+of the two path distances between any pair of deleted
+supports is at most four. Thus not all internal
+intersections can be brought arbitrarily close to their
+two anchors by a common horizontal limit. This is a
+bound on the local construction with fixed anchors.
+
+A doubly connected bundle can sometimes be handled before
+the simultaneous construction. Suppose its supports are on
+two deleted paths \(p,q\) and induce a spanning path in each
+of those colors. They are contiguous subpaths of \(p,q\).
+Assume each of the two shortcut pairs has distinct endpoints,
+the pairs differ, and both are absent from the current carrier. Replace the subpaths by the two
+shortcut contacts in their respective slots. This keeps
+the original boundary pairs of the deleted paths. A path
+that becomes empty contributes just its virtual contact
+between retained supports.
+
+When reversing this move, drop the two shortcut contacts.
+Their slots give four open windows at the retained
+receivers. One receiver can own a window from each
+shortened path. They are then disjoint neighborhoods of
+two different old virtual contacts. Each receiver handles
+at most two marks, so one can choose the four returning
+marks generically in their windows. The two spanning paths have the fixed-port
+return of~\cite[Theorem~22 and its proof]{blocks}, including
+a shared end of the two internal paths. The return leaves
+the rest of the drawing and its real marks fixed. Thus a
+sequence of such changes followed by the simultaneous
+test also gives a positive certificate. The complementary
+four-support control in the replay passes this return
+despite the \(1/4\) localization bound. A second control
+uses three receivers, one containing two windows in
+different blocks. Finding a shortcut already marked
+falls outside this splice rule.
+
+\subsection{Removing doubly connected groups without splicing}
+
+For disjoint endpoint sets at every deleted support, the
+refinement restriction can be dropped. The proof uses the
+same fixed-port insertion of two spanning paths, but it
+does not replace each removed group by new edges.
+
+\begin{theorem}\label{thm:unrestricted-refinement}
+Keep the path and virtual-edge hypotheses defining the
+simultaneously smoothed carrier. Suppose for each deleted
+support its two paths have disjoint sets of retained
+endpoints. Every generic drawing of the smoothed carrier
+then extends to the original carrier, with all retained
+supports and real contacts fixed, even if component
+refinement has nonsingleton terminal parts. This extension
+also preserves rationality.
+\end{theorem}
+
+\begin{proof}
+Work initially in the original carrier, restricting the
+block graph to the deleted supports. After removing any
+supports in this set, its remaining block occurrences
+form path fragments of the original paths, possibly
+with fewer than two retained boundary contacts. Each
+support still has two occurrences on different original
+paths. Retain even an empty block as an isolated occurrence.
+
+Group the still deleted supports by their two current
+fragments and run the component refinement within each
+group. At a nonsingleton terminal part the induced
+graphs of both colors are connected. Since the colors
+are subgraphs of paths, they are two spanning paths.
+Remove this part, taking the induced restriction,
+and start the refinement again on the remaining fragments.
+
+Such a deletion can be reversed in any generic layout
+of its restriction. The part occupies a contiguous
+subpath of each of its two fragments and has at most
+two boundary contacts per color. The two receivers of
+one color, when both present, are distinct. Along an
+original deleted path a deleted support appears only
+once, and the retained boundary supports are distinct.
+Thus any outside support receives at most two returning
+marks, one per color. Choose the returning points in
+open receiving windows, using the prescribed blocks.
+If a block has lost all its marks, choose an interval
+on the appropriate side of the other block, or choose
+two disjoint intervals when both blocks are empty.
+Unused ends can use auxiliary ports. Choose the four
+points with no three collinear and with no two disjoint
+port chords parallel, as in the open-window selection
+in~\cite[proof of Theorem~22]{blocks}. Use
+the four-port insertion of two spanning paths proved
+in~\cite[proof of Theorem~22]{blocks}, including its
+common-end step and auxiliary ports. This restores the
+part with the other lines and real marks fixed. It
+requires no shortcut edges between the receivers.
+
+When those deletions stop, choose anchors for the
+surviving fragments. A fragment with two retained
+boundary contacts is an uncut original path, so keep
+its virtual mark. For a fragment with one boundary
+contact, choose a point near the original virtual
+mark on that receiver, away from old intersections.
+With no boundary contacts, choose a free point off
+the retained lines. All anchors can be distinct.
+For every surviving deleted support its two anchors
+cannot lie on one retained line. For two full
+anchors this follows from disjoint endpoint sets and
+genericity. Any one-ended anchor lies on just its
+one receiver, which is not an endpoint of the other
+original path of that support. A free anchor is off all
+retained supports. Thus there are no pinned anchors.
+
+Apply the construction in the proof of
+Theorem~\ref{thm:simultaneous-smoothing} to these fragments.
+Its interpolation uses only their anchors and requires
+the corresponding limiting line to meet each actual
+receiver at its anchor. The missing boundary edges
+impose no additional requirements. Remaining actual
+boundary contacts return near their original virtual
+slots, while all true retained marks stay fixed.
+Reverse the deletions of the doubly connected parts
+by their fixed-port returns. This lifts the original
+fixed drawing as claimed.
+\end{proof}
+
+A replay control uses deleted paths
+\(A\,J\,W\,X\,Y\,Z\,K\,B\), \(C\,Y\,W\,Z\,X\,D\)
+and \(E\,J\,K\,F\). The first shortcut for the
+four-support bundle \(W,X,Y,Z\) would be \(JK\),
+which is already marked on the third path. The
+deletion instead leaves two one-ended fragments.
+The replay first chooses their anchors and restores
+\(J,K\), then uses a four-port return for \(W,X,Y,Z\).
+It keeps the existing \(JK\) mark and the original
+fixed retained geometry.
+
+\section{An exact test for lifting near all virtual contacts}
+
+Keep the block-path and virtual-edge hypotheses at the start of
+the simultaneous smoothing section. Fix a generic drawing of the
+smoothed carrier. A \emph{localized lift} is possible if, for every
+\(\varepsilon>0\), there is a generic drawing extending the retained
+lines and real marks in which every contact along each deleted path
+\(p\) has distance less than \(\varepsilon\) from \(P_p\). These
+contacts include the two boundary contacts of each path. The
+limits of the deleted lines in such a family must be their chords
+\(P_pP_q\); both anchors of each deleted support are approached.
+
+For each distinct limiting chord \(L\), work in affine coordinates
+where \(L\) is \(y=0\). Let \(V_L\) contain the deleted supports
+with this chord and the retained support \(A\) if \(L=A\).
+Include in \(E_L\) the marked contacts between two members of
+\(V_L\). Write \(x_e\) for the abscissa of the anchor of the
+path containing \(e=uv\). Use two variables \(m_v,b_v\) for each
+deleted support and set \(m_A=b_A=0\) when \(A\) is present.
+For each edge define linear forms
+\[
+ S_e=m_u-m_v,\qquad R_e=x_e S_e+b_u-b_v.
+\]
+Starting with \(F=E_L\), remove in one step every edge \(e\in F\)
+such that \(S_e\) is outside the span of \(\{R_f:f\in F\}\).
+Repeat until \(F\) is empty or a step removes no edges. A different
+orientation of an edge multiplies both of its forms by \(-1\).
+
+\begin{theorem}\label{thm:linear-localization}
+A localized lift exists if and only if this procedure removes
+every edge in every chord class. For rational retained data
+the procedure is an exact polynomial-time test, and the positive
+lifts can be chosen rationally. At a nonempty terminal set \(F\),
+write \(S_e=\sum_{f\in F} c_{ef} R_f\) for each \(e\in F\).
+Put \(C=\max_{e\in F}\sum_{f\in F}|c_{ef}|\). In any generic
+lift whose lines in this class are graphs over the chosen
+abscissa, the maximum absolute projected displacement of the contacts
+in \(F\) is at least \(1/C\).
+\end{theorem}
+
+\begin{proof}
+In a positive step choose a vector in the common kernel of
+\(\{R_f:f\in F\}\) on which every removed \(S_e\) is nonzero. Each
+such \(S_e\) has a nonzero restriction to the kernel, and finitely
+many proper hyperplanes do not cover it. Use the chosen vector as
+the coefficient of \(t^j\) in the new affine line deviations at
+step \(j\). For an edge removed at step \(j\), its slope difference
+has a nonzero coefficient at order \(j\) and vanishes at all
+earlier orders. At \(x_e\) the difference between the two affine
+functions vanishes through order \(j\). Its intersection abscissa
+therefore differs from \(x_e\) by \(O(t)\), and its ordinate tends
+to zero. Edges joining distinct limiting lines already meet
+transversely at their anchors. With small positive \(t\), the two
+blocks on each deleted support are separated, and the contacts
+on each retained support are in their original slots.
+A further generic perturbation of just the new lines maintains
+these strict conditions and all real retained marks. Rational
+choices can be made throughout for rational retained data.
+
+For the negative direction, suppose the actual contact of
+\(f\in F\) has projected abscissa \(\widehat x_f\). Evaluating
+the linear forms on the actual affine lines gives
+\(R_f=(x_f-\widehat x_f)S_f\). Choose an edge whose absolute
+slope difference is largest, say \(M>0\); a generic drawing
+has nonparallel lines, and \(C>0\) since a slope row is
+nonzero. If the maximum absolute projected displacement over
+\(F\) is \(\rho\), the row identity gives \(M\le C\rho M\).
+In any family with distances tending to zero, the new
+lines in this chart are eventually graphs because each joins
+two contacts approaching distinct anchors. Thus a terminal set
+prevents such a family. The row memberships and identities
+are computed by rational elimination, with at most one
+nonempty removal step per edge. The input rows are fixed
+rational data, so the elimination and its coefficient sizes
+are polynomial in their encoding length.
+\end{proof}
+
+The test can also be decided on the carrier without being given
+the reduced drawing. In the following two conditions, a path
+color means the marked edges belonging to that deleted path,
+including any stated retained endpoint.
+
+\begin{corollary}\label{cor:linear-localization-combinatorial}
+For any fixed generic drawing of the smoothed carrier, a
+localized lift fails exactly when at least one of the following
+two subgraphs exists.
+\begin{enumerate}
+\item There are two paths \(p,q\) and at least two deleted
+supports each on both paths. The induced graph on those
+supports is connected in each of the two colors separately.
+\item There are a retained support \(A\) and a nonempty set of
+deleted supports such that each of the two occurrences of
+each member can reach \(A\) along its own path using only
+members of the set and \(A\).
+\end{enumerate}
+Both conditions can be tested using only connected components
+and deletions in the marked paths.
+\end{corollary}
+
+\begin{proof}
+For a set of active constraints in a chord class, describe its
+kernel by the values of the affine functions at their anchors.
+Each connected component of one path color has one common
+value. The value is zero if that component contains the
+fixed support \(A\), and is an independent variable otherwise.
+A support receives two values at different abscissas, which
+determine its affine function. Thus there are no additional
+constraints on these variables.
+
+A subgraph of type 1 forces the functions of all its supports
+to agree at both common anchors, hence to coincide. A subgraph
+of type 2 forces both values of every member to be zero.
+In either case no edge of the subgraph can be removed while
+all its constraints are present. Every member of either
+subgraph lies in one chord class.
+
+Conversely, consider a nontrivial connected component of a
+terminal set. All its edge slope differences vanish on the
+kernel, so the full affine functions coincide across the
+component. If the component contains \(A\), the functions
+are zero. Independence of the free variables implies that
+both anchor values of each member are in components of their
+own colors containing \(A\); this gives type 2. Otherwise
+there are no fixed values in this component. For an edge
+of color \(p\) joining supports on path pairs \((p,q)\)
+and \((p,r)\) with \(q\ne r\), the independent value at
+\(x_q\) has nonzero coefficient in the slope difference.
+Thus no such edge is terminal. All vertices of the component
+have the same pair \(p,q\). For any edge of color \(p\),
+both its endpoints must also be in one \(q\)-component,
+since otherwise their independent values at \(x_q\) have
+nonzero coefficients in the slope difference. The symmetric
+condition holds for color \(q\). Connectivity of the union
+then gives connectivity of each color, producing type 1.
+
+For type 1 use the two-color refinement within each fixed
+path pair. For type 2 start with all deleted supports whose
+two paths end at \(A\). Repeatedly remove any support that
+loses either of the two required connections. Every witness
+survives all deletions, and any nonempty final set is itself
+a witness. There are at most linearly many deletion rounds
+for each retained support.
+\end{proof}
+
+The next example gives a sharp projected displacement outside
+the scope of arbitrarily small lifts. It also checks that the
+failure of localization can coexist with an ordinary lift
+that leaves the same retained lines and real marks fixed.
+
+\begin{proposition}\label{prop:triangle-localization-radius}
+Use the deleted paths \(A\,X\,Y\,B\), \(A\,Y\,Z\,C\),
+and \(A\,Z\,X\,D\). Set \(A:y=0\) and let the three virtual
+contacts on \(A\) have abscissas \(0,1,2\), respectively.
+The minimum possible maximum projected displacement is at
+least \(1/3\). For the retained geometry and blocks specified
+below the minimum is attained by a rational drawing.
+\end{proposition}
+
+\begin{proof}
+Suppose a generic lift has maximum projected displacement
+\(\rho<1/3\). Translate the abscissa by \(\rho\) and set
+\(w=2\rho\). Let \(a,b,c\) be the abscissas of \(AX,AY,AZ\)
+and \(u,v,t\) those of \(XY,YZ,ZX\), so
+\[
+ a,u\in[0,w],\qquad b,v\in[1,1+w],\qquad
+ c,t\in[2,2+w].
+\]
+All three new lines meet \(A\) and are nonvertical because
+each meets a contact in a distinct interval. Their nonzero
+slopes cancel when multiplying the three contact equations.
+This gives
+\[
+ \frac{u-a}{b-u}\,\frac{v-b}{c-v}\,\frac{t-c}{t-a}=1 .
+\]
+The denominators are positive. In the all-positive case,
+increase each of \(u,v,t\) to the upper endpoint of its
+interval. Each factor is an increasing function of that
+variable. Now decrease \(a,b,c\) to \(0,1,2\): for \(a\) the
+relevant ratio is \((w-a)/(2+w-a)\), and decreasing \(b\)
+or \(c\) both increases a numerator and decreases a
+denominator. The resulting upper bound is
+\(w^3/((1-w)^2(2+w))<1\), since the denominator minus the
+numerator is \(2-3w\). If two factors are negative, a
+negative first or second factor has absolute value at most
+\(w\): its maximum is attained at the lower endpoint of
+the interval. Either first or second factor has absolute
+value at most \(w/(1-w)\), and the absolute value of the
+third factor is at most \(w/(2-w)\).
+The product is then at most
+\(w^3/((1-w)(2-w))\le 2/3\). Zero factors are impossible
+in a product equal to one. This proves the bound.
+
+For attainment, use \(B:y=10x/3\), \(C:y=-20(x-1)/3\),
+and \(D:y=-25(x-2)/3\). Keep the real retained edges
+\(BC,CD\). At \(A\) use blocks \(XY|Z\); at \(C\) use
+\(BZ|D\), listing neighboring supports. Keep the two
+contacts at each of \(B,D\) in one block. The new lines are
+\[
+ X:y=x+1/3,\qquad Y:y=-2x+4/3,\qquad Z:y=4x-20/3.
+\]
+The contact abscissas for the three returning paths are
+\[
+ (-1/3,1/3,1/4),\qquad (2/3,4/3,5/4),\qquad (5/3,7/3,7/4).
+\]
+The two blocks on each split support are strictly separated.
+The lines are generic and
+the replay checks every point--segment incidence of the
+decoded hypergraph.
+\end{proof}
+
+\section{Nonlocal returns to a shared retained support}
+
+The two obstructions characterize having small displacement at
+\emph{every} contact. A return can still keep all its contacts
+with retained supports in their virtual slots. The next results
+allow the contacts between deleted supports to move farther.
+
+\begin{theorem}\label{thm:at-most-two-shared}
+In the simultaneous smoothing setting, suppose each retained
+support is an endpoint of at most two deleted paths. Every
+generic drawing of the smoothed carrier lifts to the original
+carrier, with all retained lines and their real contacts fixed.
+Each returning contact on a retained line can be placed arbitrarily
+near its own virtual mark. Rational input admits a rational lift.
+\end{theorem}
+
+\begin{proof}
+Repeat the deletion of doubly connected same-pair groups
+from Theorem~\ref{thm:unrestricted-refinement}. Its four-port
+return applies with shared retained endpoints as well. Each
+group occupies an interval in each of its two path fragments,
+with at most two distinct receivers per color and at most
+two marks per receiver. Distinct virtual marks on a retained
+line have disjoint open slot neighborhoods, including when
+both return to the same block. An outside deleted support
+still receives at most one contact from each color. At a
+common internal end, simplicity again guarantees different
+receivers for its two ports when both are real. The open-window
+argument allows the four-port return in reverse deletion order
+with every already placed contact fixed.
+
+As in Theorem~\ref{thm:unrestricted-refinement}, use the
+original virtual anchor for each two-ended fragment, an
+anchor near the old one on its only receiver for a one-ended
+fragment, and a free anchor for a fragment with no receiver.
+All anchors can be distinct. One-ended anchors can avoid
+the other retained lines, and free anchors can avoid all
+retained lines. The proofs of
+Theorem~\ref{thm:linear-localization} and
+Corollary~\ref{cor:linear-localization-combinatorial}
+use only that the fragment anchors are distinct and lie on
+the required retained lines. They apply to these fragments.
+
+The surviving fragments have no doubly connected same-pair
+group, by the stopping test. If another terminal component
+is anchored at a retained \(A\), its support occurrences all
+belong to fragments incident to \(A\). A path can contribute
+at most one such fragment at \(A\), so there are at most two.
+Every support has two occurrences on distinct fragments.
+Both colors would then connect all the supports to \(A\),
+and still connect them separately after deleting the
+single endpoint \(A\). A one-support group would require
+two distinct edges from \(A\) to that support, which
+simplicity excludes. This would be a doubly connected
+same-pair group, contrary to the stopping test.
+
+Thus the remaining fragments have localized lifts at their
+chosen anchors. Restore the removed groups by four-port
+returns. For a real boundary edge to a retained support,
+use the reserved open slot near the original virtual mark.
+No retained point or support moves. All choices can be
+made over the rationals.
+\end{proof}
+
+The same reversal works whenever the surviving fragment test
+has no anchored obstruction. Any anchored obstruction that
+remains after the doubly connected groups are deleted uses
+three or four paths at its retained support, because that
+support has at most four contacts. The replay verifies a
+two-path shared-endpoint return with a third path containing
+the already marked shortcut \(JK\). The two marks on the
+shared receiver enter one block, \(JK\) stays fixed, and all
+six boundary shifts are at most \(1/8192\) per coordinate.
+The replay checks 510 literal point--segment pairs.
+
+There is also an unbounded three-path family in which all
+deleted supports are anchored at the same retained line, but
+internal contacts can be moved into three separated intervals.
+
+\begin{theorem}\label{thm:cyclic-three-anchored}
+Suppose the selected deleted supports occupy exactly three
+paths \(p,q,r\), each starting at the same retained support
+\(A\), with three distinct other retained endpoints. Every
+deleted support lies on two different paths. The first
+supports on the three paths have three distinct pairs of
+path colors. Then every fixed generic smoothed drawing lifts with all
+retained lines and real marks fixed and all six boundary
+contacts arbitrarily close to their virtual marks. There is
+no bound on the lengths of the three paths. Rational
+retained data admit a rational lift.
+\end{theorem}
+
+\begin{proof}
+First remove the doubly connected same-pair groups as
+in Theorem~\ref{thm:at-most-two-shared}, retaining the
+original color labels and the virtual slots for all six
+outer ends. The four-port reversal there never uses the
+two-path bound on the retained supports. Its only receiver
+bound is at most two returning contacts per receiver
+for each deleted group. Here each group still uses just two
+paths and satisfies that bound. The same-pair refinement
+of the remaining supports now reaches singletons. Indeed a
+set connected in each of its two original colors would
+belong to the same two surviving fragments and would have
+been removed. Some boundary edges may be temporarily
+missing. The construction uses the original first-support
+types to name its auxiliary lines in either case.
+
+Since each first support uses the color of its starting
+path, the three distinct pairs can be named so that the
+first supports of \(p,q,r\) have types \((p,r),(p,q),(q,r)\),
+respectively. A cyclic relabeling and a choice of direction
+on \(A\) put the three virtual abscissas in order \(a<b<c\).
+Take \(A\) to be \(y=0\). Give the three types the auxiliary
+affine functions
+\[
+ f_{pr}(x)=x-a,\qquad
+ f_{pq}(x)=-(x-b),\qquad
+ f_{qr}(x)=2(x-c).
+\]
+Their pairwise crossing abscissas, for the three common
+colors \(p,q,r\), are \((a+b)/2,(b+2c)/3,2c-a\),
+respectively. For each color, the interval between its
+virtual abscissa and its new crossing abscissa is disjoint
+from the other two intervals. The order follows from
+\[
+ a < (a+b)/2 < b < (b+2c)/3 < c < 2c-a .
+\]
+
+Start every new line with \(y=t f(x)\) for its type,
+where \(t>0\) tends to zero. When both ends of an internal
+contact have the same type, use component-refinement
+digits at the two new crossing abscissas of that type,
+at orders higher than \(t\). As in the proof of
+Theorem~\ref{thm:simultaneous-smoothing}, the first
+nonzero slope difference makes each same-type contact
+approach the abscissa of its color. Different types meet
+at the corresponding crossing already at leading order.
+The first support on each path has a simple zero at its
+own virtual abscissa if still present, so its mark on \(A\)
+approaches that virtual point. All three other retained receivers meet \(A\)
+transversely at their virtual points. As the new lines
+approach \(A\), their real contacts with those receivers
+approach the same points. Consequently every colored
+block on a deleted support lies near its own interval.
+All blocks are separated for small \(t\). Generic small
+adjustments of the new lines preserve the separation and
+the boundary slots. Finally restore the deleted groups
+in reverse order. Their returns to the original retained
+supports use the reserved virtual slots. A return to a
+previously placed new support can use any open window
+preserving its blocks. This does not require its contacts
+to lie in the auxiliary intervals. Rational choices are
+available throughout for rational input.
+\end{proof}
+
+For example, for any \(n\ge1\) use supports \(X_i,Y_i,Z_i\)
+of types \((p,r),(p,q),(q,r)\). Interleave \(X_i,Y_i\)
+on \(p\), \(Y_i,Z_i\) on \(q\), and \(Z_i,X_i\) on \(r\),
+in each case starting with the first named type.
+There are no adjacent supports of the same type on
+these paths, so the refinement condition is automatic.
+Every occurrence is connected to \(A\) along its own
+color. Corollary~\ref{cor:linear-localization-combinatorial}
+therefore rules out arbitrary localization of all marks
+for the entire family, while the theorem always returns
+it using the virtual boundary slots.
+
+\begin{corollary}\label{cor:three-anchored-minimal}
+For three paths with a common retained endpoint and exactly
+three deleted supports, the boundary-slot lift of
+Theorem~\ref{thm:cyclic-three-anchored} always exists, including
+when two first supports have the same pair of path colors.
+\end{corollary}
+
+\begin{proof}
+If all three path-pair types occur, simplicity makes the three
+first supports distinct and the theorem applies. Otherwise
+two deleted supports, say \(X,Y\), have type \((p,q)\)
+and \(Z\) has type \((q,r)\), after relabeling. The three
+paths, including their retained ends, must be
+\(A\,X\,Y\,B\), \(A\,Y\,Z\,X\,C\), \(A\,Z\,D\).
+Indeed path \(r\) starts with \(Z\), then \(p,q\) must
+start with different members of \(X,Y\). Path \(q\)
+cannot reuse the \(XY\) contact from path \(p\).
+
+Choose the abscissa on \(A\) so its three virtual marks
+for these paths are \(0,1,c\), with \(c\ne0,1\).
+Take auxiliary lines with these respective zeros and with
+slopes \(m_X,m_Y,m_Z\). Let \(u,v,w\) be the abscissas of
+\(XY,XZ,YZ\), respectively. Scale the ordinates by a
+small positive parameter, keeping the retained lines fixed.
+The outer boundary contacts then approach their
+virtual marks. Separation at \(X,Y\) holds in the limit
+provided
+\[
+ \max(0,u)<\min(1,v,w).
+\]
+At \(Z\) it suffices that \(v,w\) lie strictly on one
+side of \(c\). The following abscissas meet these conditions.
+\[
+\begin{array}{c|ccc|ccc}
+ &m_X&m_Y&m_Z&u&v&w\\ \hline
+ c<0 &2&1&1/2 &-1&-c/3&2-c\\
+ 0<c<1 &1&-1&1+c/2 &1/2&2+c&
+ (1+(1+c/2)c)/(2+c/2)\\
+ c>1 &2&1&-1 &-1&c/3&(1+c)/2
+\end{array}
+\]
+In the middle row \(w>c\) because it is a strict
+weighted mean of \(1,c\). Also \(w>1/2\) because
+\((1+c/2)(1-2c)<1\). In the other rows the inequalities
+follow from the displayed abscissas. Thus the prescribed
+blocks survive a sufficiently small scale and generic
+adjustment. Before this adjustment the singleton path \(r\)
+has both boundary contacts at its virtual point. Each
+intersection is transverse. A sufficiently small pivot
+gives the two distinct contacts and preserves the open
+block gap. The argument gives rational coordinates for
+rational retained drawings.
+\end{proof}
+
+The replay checks the six orders of the virtual slots for
+the cyclic first-support construction and a separate four-support
+bundle that must be removed and restored. Three
+additional controls represent the three rows of the slope
+table. All boundary marks in these controls are within
+coordinate distance \(1/1024\) of their virtual slots.
+
+\begin{theorem}\label{thm:four-anchored}
+Suppose the selected supports occupy four paths with a common
+retained endpoint \(A\) and distinct other retained endpoints.
+Each selected support belongs to two different paths. If the
+first supports of the four paths have four distinct unordered
+pairs of path colors, every fixed generic smoothed drawing
+admits a lift with all eight boundary contacts arbitrarily
+close to their virtual marks, preserving all retained lines
+and real marks. Rational data admit rational lifts.
+\end{theorem}
+
+\begin{proof}
+Write \(a_i\) for the four distinct virtual abscissas on
+\(A:y=0\). The first support on path \(i\) belongs to
+\(i\) and another path \(j(i)\). The arrows \(i\to j(i)\)
+have no loops and no two-cycle. There is one directed
+cycle, with length either four or three. In the latter
+case the other vertex points into the cycle.
+
+Choose auxiliary points \(Q_i=(x_i,h_i)\) so the intervals
+with endpoints \(a_i,x_i\) are pairwise disjoint, the
+heights are nonzero, and the line \(Q_iQ_{j(i)}\)
+has its zero at \(a_i\). To do this, the directed
+cycle equations for the heights become
+\[
+ \frac{h_{j(i)}}{h_i}=\frac{x_{j(i)}-a_i}{x_i-a_i}.
+\]
+Consistency on the cycle is equivalent to
+\[
+ \prod_{i\ {\rm on\ cycle}} \frac{x_i-a_{\operatorname{pred}(i)}}{x_i-a_i}=1.
+\]
+At least one cycle edge joins two consecutive abscissas in the
+sorted list of all four, because the three pairs of
+nonconsecutive positions form a tree. Choose such a directed
+edge \(u\to v\). Choose \(x_u\) close to \(a_u\) on the
+side away from \(a_v\). Choose the other cycle abscissas
+except \(x_v\) sufficiently close to, and different from,
+their own \(a_i\), on either side. Choose the side of
+one of the remaining vertices so the product \(D\) of
+all factors except the one for \(v\) is negative. This is
+possible because the cycle has at least three vertices,
+and moving across one's own anchor changes the sign of
+that factor while its numerator retains its sign.
+
+Now set \(x_v=(D a_u-a_v)/(D-1)\). It is strictly between
+\(a_u\) and \(a_v\), and its prescribed factor is \(1/D\).
+Its interval crosses no other anchor and avoids the
+interval at \(u\) by the choice of its side. All remaining
+abscissas can be selected within less than a third of the
+minimum spacing between two anchors. Together with the
+choice of the gap at \(v\) this makes all intervals
+disjoint. Choose one nonzero cycle height and propagate
+around the cycle. If there is an off-cycle vertex \(i\),
+choose \(x_i\) sufficiently close to \(a_i\) and put
+\[
+ h_i=h_{j(i)}\,\frac{x_i-a_i}{x_{j(i)}-a_i}.
+\]
+This defines \(Q_i\) along the line through \(Q_{j(i)}\)
+and \((a_i,0)\), so its interval can also be made
+disjoint from the others.
+
+The auxiliary points can have no three collinear. For
+a cycle of four, any triple contains two cycle edges,
+and for a cycle of three its triple contains all three.
+The edge lines have distinct zeros on \(A\) and their
+heights do not vanish, so two such edges cannot share a
+line. In the case of an off-cycle vertex, its line to
+its target has a zero different from each of the three
+cycle-edge lines. The point on this line can be chosen to
+avoid the finitely many intersections with those lines.
+The formulas and choices can all be rational.
+
+For each path pair \((i,j)\), use the affine graph through
+\(Q_i,Q_j\) as its leading auxiliary line, and multiply
+all auxiliary ordinates by a small \(t>0\). Two types
+sharing color \(i\) meet transversely at \(Q_i\) before
+this scaling, and a first support on \(i\) has its simple
+zero at \(a_i\). Within each pair apply the same
+component refinement and four-port deletion and reversal
+as in Theorem~\ref{thm:cyclic-three-anchored}. This
+refines same-type contacts near the appropriate \(x_i\)
+and puts all first and last boundary contacts near
+\(a_i\). The disjoint intervals separate the surviving
+colored blocks, and the deleted groups return without
+moving any already placed mark. Thus the virtual slots
+of all original retained receivers are preserved.
+\end{proof}
+
+\begin{proposition}\label{prop:single-template-boundary}
+For three or four paths, if two first supports have the
+same unordered path pair, any system of auxiliary points
+\(Q_i=(x_i,h_i)\) with disjoint intervals \([a_i,x_i]\)
+and all the required first-line zeros has \(h_i=0\)
+for every \(i\).
+\end{proposition}
+
+\begin{proof}
+The two coinciding first types form a two-cycle
+\(i\leftrightarrow j\). The line through \(Q_i,Q_j\)
+must then contain both \((a_i,0)\) and \((a_j,0)\),
+so \(h_i=h_j=0\). If an arrow \(k\to\ell\) points to
+a zero-height vertex, \(Q_kQ_\ell\) contains
+\((a_k,0)\). The disjoint intervals give \(x_\ell\ne a_k\),
+so \(h_k=0\). With at most four vertices every directed
+cycle is a two-cycle when one is already present, because
+every vertex has a successor other than itself. Propagate
+backwards along the arrows.
+\end{proof}
+
+This excludes the single auxiliary point per color in
+Theorem~\ref{thm:four-anchored} as a nondegenerate leading
+placement for the repeated-first case. It leaves room for
+using different leading lines of the same type, as in
+the three-support return of Corollary~\ref{cor:three-anchored-minimal},
+or for temporarily removing first edges.
+
+For four paths, the replay checks 48 rational literal
+drawings, one for each order of the four virtual abscissas
+in each of the two cycle types. It also checks 2,160
+auxiliary-point constructions spanning all distinct-first
+arrow maps, all orders, and three sets of spacings.
+
+\begin{theorem}\label{thm:partial-first}
+In the shared-\(A\) setting with at most four paths, perform
+the two-color component refinement on each same-pair group.
+Delete all nonsingleton terminal groups. Keep the arrow
+\(i\to j\) only if the original first support on path \(i\)
+survives and belongs to the path pair \((i,j)\). If the
+resulting partial arrow graph has no two-cycle, every
+generic fixed smoothed drawing lifts with the retained
+lines and real marks fixed and the boundary contacts
+arbitrarily near their virtual marks. The condition is
+combinatorial, and rational data admit rational lifts.
+\end{theorem}
+
+\begin{proof}
+Each deleted terminal group has the two spanning paths
+required by the four-port return. They are disjoint and
+can be removed in sequence. A group does not lose
+connectivity on either path by removal of another group.
+On the remaining supports no subset on the same path
+pair is connected in both colors. Such a subset would have
+stayed together in the original component refinement and
+would have been removed.
+
+The auxiliary construction now needs a zero on \(A\) only
+for a surviving arrow. If a directed cycle survives, its
+length is three or four. Construct its points exactly as
+in Theorem~\ref{thm:four-anchored}, using a cycle edge
+joining consecutive anchors among all paths present.
+The nonconsecutive pairs form a forest for up to four
+anchors, so such an edge exists. All unprocessed anchor
+positions remain outside the selected gap. Every line
+through two points already placed on a cycle of length
+three has its zero at an already used anchor. A cycle of
+length four uses all anchors, so no other point is needed.
+
+If there is no cycle, each nonempty component of the
+partial arrow graph has a sink. Choose points for the
+sinks in arbitrary small horizontal neighborhoods of
+their respective anchors, at nonzero heights. Require
+no three chosen points collinear and no line through two
+of them to pass through an unprocessed anchor on \(A\).
+These generic conditions can be met by selecting the
+points successively in open strips.
+
+In either case finish in order from heads to tails.
+For a vertex \(i\) with already placed head \(j\), choose
+its point on the line through \(Q_j\) and \((a_i,0)\)
+with abscissa close to, and different from, \(a_i\).
+The line is distinct from every prior pair line, since
+none passes through the unprocessed point \((a_i,0)\).
+Avoid the finitely many intersections with prior pair lines.
+Also avoid all lines joining previous points to any other
+unprocessed anchor. Each has a different zero on \(A\)
+from the placement line, so these are finitely many excluded
+points. This preserves the generic conditions when \(i\)
+is added. Any sink outside a sole cycle component can
+be chosen by the earlier open-strip argument.
+All these intervals can be kept disjoint. The same arguments
+work over the rationals.
+
+Use the lines through pairs of auxiliary points as before.
+Each surviving first edge has its required simple zero.
+Missing first edges impose no zero constraint on the
+remaining drawing. The localized interior construction
+and the reverse four-port returns place the missing
+boundary marks in their original windows, keeping all
+other marks already in place.
+\end{proof}
+
+The criterion can apply even if the two paths originally
+start in the same type. In the replay, paths
+\(A\,W\,X\,Y\,Z\,J\,B\), \(A\,Y\,W\,Z\,X\,K\,C\), and
+\(A\,K\,J\,D\) have such a repeated type on the first two
+paths. Removing \(W,X,Y,Z\) deletes both first arrows.
+The final four-port return restores both boundary marks
+on \(A\) in one block and keeps the earlier true contacts
+fixed. This rational replay checks 464 literal point--segment
+pairs and gives maximum coordinate displacement \(13/131072\)
+at the six boundary contacts.
+
+\begin{theorem}\label{thm:four-supports-three-anchored}
+In the simultaneous smoothing setting, every three-path
+part with common retained endpoint \(A\) and exactly
+four deleted supports has a boundary-slot lift for every
+generic fixed smoothed drawing. This includes repeated
+first-support pairs. The lift keeps all retained support
+lines and real contacts fixed. Rational data admit a
+rational lift.
+\end{theorem}
+
+\begin{proof}
+Distinct first-support pairs were treated in
+Theorem~\ref{thm:cyclic-three-anchored}. Otherwise call
+the two paths with the repeated first type \(p,q\).
+Their first supports \(W,X\) both have type \((p,q)\).
+Let \(Y\) be the first support on the third path \(r\),
+and \(Z\) the other support. These labels are distinct
+because the carrier is simple. The type of \(Y\) is
+\((p,r)\) or \((q,r)\). The type of \(Z\) is any
+of the three path pairs. For each type assignment,
+place each support on its two paths and permute the
+tails after the first supports \(W,X,Y\). Discard any
+order in which an unordered pair is adjacent on two
+paths. Exactly 16 labeled profiles remain. This enumerates
+every case after naming the three first supports and
+the remaining support. With \(Y\) of type \((p,r)\), the
+three choices \((p,q),(p,r),(q,r)\) of type for \(Z\)
+give three, two and three profiles, respectively.
+Exchanging \(p,q\) and \(W,X\) gives the other eight.
+
+Choose the abscissa on \(A\) so that the virtual marks of
+\(p,q,r\) are \(0,1,c\), with \(c\ne0,1\).
+An auxiliary drawing uses four affine functions \(f_v\)
+in an \((x,y)\) plane. Require \(f_W(0)=f_X(1)=f_Y(c)=0\),
+with nonzero slopes for these three lines. For an internal
+marked contact, use the actual crossing abscissa of
+its two auxiliary lines. At a boundary contact of path
+\(i\), temporarily use only the virtual abscissa \(a_i\)
+on the appropriate auxiliary line. If the two resulting
+closed intervals on every support are strictly separated,
+the auxiliary drawing gives a lift. Indeed, scale the
+auxiliary ordinates by a small positive parameter and
+hold the retained lines fixed. The internal contact
+abscissas do not change, the first contacts on \(A\)
+are at the required roots, and the three other boundary
+contacts converge to their virtual points by transversality
+of the retained receivers to \(A\). Strict separation
+survives a small scale and a generic perturbation of the
+new lines. In particular two boundary marks on a
+singleton path become distinct after perturbing its support.
+
+For each of the 16 profiles the certificate table gives
+two affine formulas for the auxiliary data, one for \(c<0\)
+and one for \(c>1\). The four slopes are constant.
+The first three intercepts are determined by the prescribed
+zeros. Write \(s=-c\) for \(c<0\) and \(s=c-1\) for \(c>1\).
+The fourth intercept is of the form \(b_0+s b_1\).
+Every contact abscissa is affine in \(s\), because the
+difference of the slopes of a marked pair is a nonzero
+constant. The certificate specifies an order for the
+two blocks on each line. For every comparison across
+the blocks, the difference in that order has nonnegative
+constant and linear coefficients with positive sum.
+Consequently all comparisons are strict for every \(s>0\).
+
+For \(0<c<1\), use the two rational middle certificates
+at \(c=1/2\). In one all internal contact abscissas
+are at least \(0\); in the other all are at most \(1\).
+Put \(\mu=c/(1-c)>0\). Apply
+\[
+ (x,y)\ \longmapsto\
+ \left(\frac{\mu x}{1+(\mu-1)x},\frac{y}{1+(\mu-1)x}\right)
+\]
+to the auxiliary plane. It fixes the virtual abscissas
+\(0,1\) and sends \(1/2\) to \(c\). For \(\mu\ge1\)
+use the certificate with all abscissas at least \(0\).
+For \(\mu\le1\) use the one with all abscissas at most \(1\).
+The denominator is positive on the corresponding half-line.
+The transformed abscissa is strictly increasing there and
+the new supports are again affine graphs. Thus both the
+boundary slots and the strict block orders transfer.
+Rational \(c\) gives rational coefficients.
+
+The finite checks enumerate the 16 profiles, check the
+marked slope differences and prescribed roots, and verify
+all block comparisons and the two middle half-line bounds
+in all 64 certificate records. They use rational
+arithmetic. The interval arguments above cover every
+normalized slot value.
+\end{proof}
+
+\section{Bounded shortening with a common two-color separator}
+
+Consider a three-path part with common retained endpoint
+\(A\) in which paths \(p,r\) are disjoint on the deleted
+supports and path \(q\) visits all deleted supports.
+Color the contacts of \(p,r\) red and those of \(q\) blue.
+In this section a common separator means an affine line
+that puts all the red contacts on one side and all the
+blue contacts on the other, including the six boundary
+contacts. Each deleted support therefore crosses the
+separator at a point in its block gap.
+
+\begin{theorem}\label{thm:three-path-separated-reduction}
+For this two-red-path and one-blue-path family, a
+polynomial-time shortening gives a part of the same
+kind on at most 126 deleted supports and with the
+same six boundary slots. Every generic drawing of the
+shortened part with a common separator extends to a
+drawing of the original part with a common separator.
+The extension fixes the retained lines, the surviving
+deleted lines, the contacts shared with the original part
+and all six boundary contacts of the shortened drawing.
+It keeps the given separator when that line contains no
+crossing of surviving deleted supports.
+Rational input admits a rational extension.
+\end{theorem}
+
+\begin{proof}
+Let \(p^-,p^+,r^-,r^+\) be the endpoints of the two
+red paths, and \(q^-,q^+\) those of the blue path.
+Each path is nonempty and the two red supports sets
+are disjoint. Add four auxiliary supports \(u_1,u_2,u_3,u_4\).
+Complete the red paths to one spanning cycle using
+\(p^+u_1u_2r^-\) and \(r^+u_3u_4p^-\).
+Complete the blue path to a second spanning cycle
+through the same four new supports, alternating between
+\(\{u_1,u_2\}\) and \(\{u_3,u_4\}\).
+For each blue endpoint, its allowed adjacent auxiliary
+supports include a member of each group. It forbids at
+most one red auxiliary neighbor in a group, even when
+it is an isolated red path. Choose the first blue
+auxiliary from one group and the last from the other,
+each avoiding the red neighbor of the corresponding
+blue endpoint. The remaining two fill the alternating
+path. The two completed cycles are edge-disjoint.
+
+Protect the four auxiliary supports and all six original
+ends, at most ten supports in total. Apply
+Lemma~\ref{lem:many-protected} to shorten until at most
+130 supports remain. Each auxiliary support has only
+protected neighbors, so it cannot occur as an anchor of
+a shortening. Indeed every anchor has a neighbor that
+is removed. The auxiliary neighborhoods stay unchanged.
+Delete the four auxiliary supports. The resulting paths
+have at most 126 supports and retain their original
+color ends. The prescribed boundary slots attach at
+these unchanged end supports.
+
+Use a chart in which the common separator of a given
+shortened drawing is \(x=0\), with red to the left.
+Every support being shortened is a graph \(y=mx+b\).
+The orders of the values \(m\) and \(b\) agree on
+each red marked pair and disagree on each blue pair.
+If the separator contains a crossing of surviving lines,
+move the separator slightly within the strict gap.
+This gives distinct values in both orders while keeping
+the line drawing fixed. The local inverse moves
+from~\cite[Lemmas 11 and 16]{blocks} extend the compatible
+order pair, preserving both orders on the surviving
+supports. They do not use auxiliary anchors or auxiliary
+edges, so the same sequence extends the two orders of
+the open paths. Assign the new \(m\) and \(b\) coordinates
+in the open intervals specified by the extended orders,
+keeping all the old coordinates at their given values.
+Red and blue crossings then lie on their required sides.
+A generic perturbation of the new lines can avoid unwanted
+coincidences while still maintaining both orders. Each
+boundary support is protected, so all its contacts to the
+retained lines stay fixed. Real contacts between surviving
+supports also stay fixed. All coordinate choices can be
+rational when the original drawing is rational, including
+the adjustment of the separator.
+\end{proof}
+
+A failed separated shortening does not decide
+ordinary realizability. In particular, if the blue virtual
+mark on \(A\) lies strictly between the two red virtual
+marks, no such common separator can exist for drawings
+with all boundary contacts sufficiently close to their
+virtual slots. On \(A\), the restriction of an affine
+functional has the same strict sign between two points
+of the same sign. Yet Theorems~\ref{thm:cyclic-three-anchored}
+and~\ref{thm:four-supports-three-anchored} give ordinary
+boundary-slot lifts in their classes even in this order.
+
+\begin{proposition}\label{prop:forward-separated-obstruction}
+There are arbitrarily large rational drawings in the
+two-red-path and one-blue-path family with a common
+separator and legal combinatorial one-support shortcuts,
+but no such shortcut can keep the same lines and
+separator in the shortened drawing.
+\end{proposition}
+
+\begin{proof}
+Take two red paths \(P_0,\ldots,P_{n-1}\) and
+\(R_0,\ldots,R_{n-1}\) with \(n\ge5\). Work at the cut
+\(x=0\) and choose positive slopes and intercepts
+in four separated bands, except that the lowest
+intercept band may include negative numbers. In
+increasing slope order the bands are
+\[
+ P_{\rm even},\ P_{\rm odd},\ R_{\rm odd},\ R_{\rm even}.
+\]
+The increasing intercept order of the bands is
+\[
+ R_{\rm odd},\ R_{\rm even},\ P_{\rm even},\ P_{\rm odd}.
+\]
+Within every band, increase slopes and decrease
+intercepts with the index. Thus adjacent red supports
+have agreeing orders, every \(P,R\) pair has opposite
+orders, and every red distance-two pair has opposite
+orders. For the blue path alternate between the two
+red paths. On \(P\) visit the even indices in order
+then the odd indices, and on \(R\) visit the odds then
+the evens, starting the blue path at \(R_1\).
+Every blue edge runs between \(P,R\). In either list
+successive indices differ by at least two, including
+at the parity change because \(n\ge5\).
+
+Every support interior in both paths permits a
+combinatorial one-support shortcut. Its red neighbors
+are in the same red path, so their new pair is absent
+in blue. Its blue neighbors are in the other red path
+and are nonadjacent in red, so their new pair is absent
+in red. However the red shortcut always joins two
+supports of one band. Their crossing lies strictly to
+the right of the separator, so keeping the same lines
+and separator fails.
+
+The boundary can meet a common retained line. Choose
+that line horizontal at an ordinate between the two
+\(R\) intercept bands. Its contacts with \(P_0,R_0\)
+lie to the left of the cut and its contact with \(R_1\)
+to the right. These first supports are distinct.
+Choose three distinct virtual slots on it near the
+three first marks, on the same respective sides.
+Take the three other receivers almost vertical through
+those slots. Their contacts with the last supports
+stay on the required sides. Small generic rational
+choices of all the lines preserve every strict
+comparison and make all marked crossings distinct.
+\end{proof}
+
+The replay restores a 40-support part from a four-support
+shortening, with both the six boundary marks and two
+other real retained marks fixed, using 13,860 exact
+point--segment checks. It also tests the closure
+on all 54 possible equality patterns of the six ends.
+Two further exact drawings on
+ten and eighteen supports verify the fixed-geometry
+obstruction of Proposition~\ref{prop:forward-separated-obstruction}.
+Every eligible one-support shortcut fails in these two
+drawings, with four and twelve such shortcuts.
+
+\section{Order-preserving removal at adjacent blue endpoints}
+
+\begin{theorem}\label{thm:adjacent-blue}
+In the two-red-path and one-blue-path family, suppose
+the blue ends are adjacent in red and the two groups
+at \(W\) pair across the red paths. If at least one
+group is an existing blue edge, the two orders can
+be chosen compatible and separating the groups at
+\(W\). This gives a polynomial-time construction
+and a rational realization. Together with
+Theorem~\ref{thm:open-blue}, this classifies the
+blue-path family at every size.
+\end{theorem}
+
+\begin{proof}
+Use the convention that a red edge agrees in the
+two orders and a blue edge reverses. The order
+separating the two groups can be used as the intercept
+order on \(W:x=0\); the other order gives the slopes.
+The red crossings lie strictly to the left of \(W\)
+and the blue crossings strictly to its right.
+The first order only needs to separate the two
+groups, in either orientation.
+
+The four red ends remain protected. We use the
+26 normalized cases with at most six old supports
+as a finite base. There are zero, four and 22
+cases at sizes four, five and six. Each exact
+witness gives both orders and satisfies all
+signed comparisons and the port separation.
+If a reduction leaves nonadjacent blue ends
+and at least five supports, with a marked group
+surviving, the proof of Theorem~\ref{thm:open-blue}
+provides a compatible order pair. In detail,
+closing the blue path then gives an instance with
+one or two marked groups. A positive closed
+instance in Theorem~\ref{thm:full-single} or
+Theorem~\ref{thm:full-double} comes with compatible
+separating orders. The finite four-support
+exception is excluded. If the closed instance
+is an even rewiring, the deleted blue edge
+cannot have been its marked group, since one
+group is still marked. The order-preserving
+shortening and finite blue-path certificates
+in Theorem~\ref{thm:open-blue} then apply.
+
+Let \(U,V\) be the adjacent blue ends. If \(U\)
+is interior to its red path, denote its other
+red neighbor by \(P\). Deleting \(U\) adds
+the red shortcut \(PV\). Since \(V\) is a blue
+end, that shortcut is blocked exactly when
+\(P\) is the blue neighbor of \(V\).
+When the shortcut is available, it has an
+order-preserving inverse. Indeed, in a pair
+of orders realizing the shortcut, the two
+red neighbors agree. Their positions
+determine three intervals in each order:
+before both, between them, and after both.
+Choose both coordinates of the returning
+vertex in the interval indexed by the
+position of its blue neighbor in the first
+order. Its relation to that neighbor can
+be reversed by choosing the first
+coordinate on the needed side. If the
+neighbor lies in that interval in both
+orders, either choice of opposite
+directions is available. This makes both
+red comparisons agree and the blue one
+reverse. All comparison statements involve
+distinct vertices by edge disjointness.
+
+If \(U,V\) are both interior and both
+deletions are blocked, let their red
+subpath be \(P,U,V,Q\). The old blue
+neighbors of \(U,V\) are respectively
+\(Q,P\). Delete both ends and shortcut
+the red path by \(PQ\). The shortcut
+is not blue, since \(P,Q\) are the new
+blue ends and at least five supports
+remain. With \(P<Q\) in both reduced
+orders, insert to obtain the local
+orders \(PVQU\) and \(VPUQ\).
+They give the three required red
+agreements and two blue reversals.
+Reversing both orders covers \(Q<P\).
+
+Suppose exactly one blue end \(V\) is a
+red end and the deletion of the other,
+\(U\), is blocked. The red path contains
+\(P,U,V\), and the blue path begins
+\(V,P\) when oriented from \(V\).
+If \(P\) is interior, write \(T,P,U,V\)
+for its terminal red subpath, and let
+\(X\) be the next vertex after \(P\)
+on the blue path. Deleting \(P\)
+introduces red \(TU\) and blue \(VX\).
+The blue shortcut is available since
+\(V\)'s only red neighbor was \(U\) and
+\(X\ne U\). The red shortcut is available
+unless the blue neighbor of \(U\) is
+\(T\). The two shortcuts are distinct.
+The single-vertex inverse for compatible
+orders can also be seen directly. Put
+the two red neighbors in their common
+increasing order in the two coordinates.
+The two blue neighbors have opposing
+orders. The points reversing both blue
+comparisons lie in the northwest and
+southeast open regions and the open
+rectangle between the blue neighbors.
+If none of these intersects the open
+southwest region of the lower red
+neighbor or the northeast region of
+the upper red neighbor, the open
+rectangle between the red neighbors
+intersects the open rectangle between
+the blue neighbors. In coordinates,
+order the blue neighbors as \(b_x<c_x\)
+and \(b_y>c_y\). Failure in the two
+outer red regions implies that the
+lower red neighbor has \(x<c_x,y<b_y\)
+and the upper red neighbor has
+\(x>b_x,y>c_y\). These inequalities
+give the stated intersection.
+
+If the red shortcut is blocked, delete
+both \(P,U\). Restore red adjacency by
+\(TV\), and restore the blue path by
+\(VX\) at its beginning, leaving \(T\)
+as the other blue end. These shortcuts
+are allowed and distinct. In a reduced
+order pair orient both orders so that
+\(T<V\) in each. The two orders on
+\(T,V,X\) reverse the comparison
+\(VX\). The following four local
+reinsertions exhaust the possibilities:
+\[
+\begin{array}{c|c|c|c}
+\text{first retained}&\text{second retained}&
+\text{first extended}&\text{second extended}\\ \hline
+TXV&TVX&TXUVP&UTPVX\\
+TVX&TXV&TUVXP&UTPXV\\
+TVX&XTV&TUVPX&XUTPV\\
+XTV&TVX&XTUVP&UTPVX
+\end{array}
+\]
+They restore the red edges \(TP,PU,UV\)
+and blue edges \(VP,PX,TU\); all other
+old comparisons are kept. A local
+order inserts the new labels into
+gaps of the corresponding full order,
+so these tests suffice even when other
+retained supports intervene.
+
+Two short red paths require a direct
+construction. If both blue ends are
+red ends, the red path on them is
+\(P,V\). At least one of the two
+groups of \(W\) is marked in blue;
+call it \(\{P,C\}\), where \(C\) is
+one end of the other red path. Call
+its other end \(D\), paired with \(V\).
+The other red path and the remaining
+blue path span the long part and
+admit compatible orders by
+\cite[Theorem 14]{blocks}. Reverse
+both orders if needed so the intercept
+of \(C\) is below that of \(D\).
+Choose the intercept of \(P\) just
+above \(C\) and still below \(D\);
+place \(V\) above all old intercepts.
+Choose slopes of \(P,V\) below all
+old slopes, with \(P\)'s slope lower.
+The two new blue end edges reverse,
+and \(PV\) agrees.
+
+If the blocked neighbor \(P\) in the
+single protected end case is also a
+red end, the short red path is
+\(P,U,V\). The blue path begins
+\(V,P,C\) and ends at \(U\). Indeed
+the group containing \(V\) cannot be
+marked, because \(V\)'s only blue
+neighbor is \(P\) in the same red
+path. Thus the marked group is
+\(\{P,C\}\). Apply the two-spanning-
+path result to the long part as
+before. Place \(P\)'s intercept just
+above \(C\) and below \(D\);
+put \(V,U\) successively above all
+old intercepts. Give all three slopes
+below the old slopes in order
+\(m_V<m_P<m_U\). Both red edges
+agree, and the blue edges from
+\(V,P,U\) reverse, including \(VP\).
+Both short cases separate
+\(\{P,C\}\) from \(\{V,D\}\).
+
+Every reduction deletes one or two
+unprotected supports, leaving the
+marked group and both red paths.
+Each order extension preserves all
+retained labels in both orders and
+has a constant-size local test.
+Consequently the induction supplies
+compatible orders at arbitrary
+size and takes polynomial time.
+The rank construction and an open
+rational perturbation give the
+literal representation.
+\end{proof}
+
+The replay recalculates the 26 finite
+base profiles and exercises all four
+deletions and both short constructions.
+Its endpoint templates check the
+original block and parity conditions
+before and after lifting. Lean checks all 26 normalized base
+profiles and the four shifted-pair order lifts. The two
+orders are combinatorial certificates;
+the literal read-back checks all
+required and forbidden incidences.
+
+\section{Verification and scope}
+
+\texttt{SharedSubdivision.lean} checks the six order pairs and
+the general odd-cycle contradiction in
+\texttt{adjacentFarObstruction}. The latter takes the affine
+coordinate equalities and block signs as hypotheses. It verifies the
+determinant calculations at the surviving contacts and at the
+receiving line, and then checks the cyclic parity argument.
+Passing from a segment drawing to these affine hypotheses, constructing
+the positive lifts and reducing recognition to the cycle squares
+are part of the written proof. The Lean file also verifies the
+opposite receiving-line determinant relation and the even-cycle
+parity contradiction from the affine sign hypotheses.
+The exact Python replay constructs rational positive layouts,
+rebuilds the literal hypergraphs and checks every point against
+every segment. It also checks a smoothing that holds eight retained
+contact coordinates fixed. A separate finite crossing-order
+search checks the six-line and eight-line negative controls
+and the seven-line even rewiring.
+The analytic proof supplies the obstruction at unbounded size.
+\texttt{blocked-replay.py} independently sweeps the two fixed
+layouts in Proposition~\ref{prop:changed} and checks the
+literal positive certificates. It also compares the full sweep with
+one restricted to the neighboring contacts of Theorem~\ref{thm:signature}.
+For Theorem~\ref{thm:double-blocked}, \texttt{DoubleBlocked.lean}
+checks all 224 base order certificates and verifies completeness
+of the table. It also verifies the four switched residual
+certificates used in Theorem~\ref{thm:full-double}. Its geometric use and the unbounded shortening
+are in the text. \texttt{double-blocked-replay.py} separately
+constructs the corresponding literal rational layouts.
+The additional finite expansion test in Theorem~\ref{thm:full-single}
+is in \texttt{one-blocked-expansions.py}. Its positive
+certificates and graph checks are verified by exact code,
+and the bounded-inverse argument is in the text.
+\texttt{blue-path-replay.py} provides the exact data for
+Theorem~\ref{thm:open-blue} and the finite path controls.
+The small negative case of that theorem also passes
+the independent finite crossing-order check. The Lean file also checks
+its slope-sign contradiction and the terminal count after the stated
+charge inequalities. The free-block and free-port replays give
+literal rational checks for the additional constructions.
+\texttt{MultiSmoothing.lean} checks the first-order
+coefficient, the pinned intersection and a quantitative
+displacement step for Theorem~\ref{thm:simultaneous-smoothing}.
+\texttt{multi-smoothing-replay.py} checks exact layouts with
+one and two pinned classes, a shared path pair, six adjacent
+deleted supports, and a three-connected nine-support
+carrier with three repeated supports. Its reduced layout
+fixes the six retained real marks. The replay also applies
+the earlier four-port construction to a doubly connected
+bundle blocked by the localization test. In the marked
+shortcut control for Theorem~\ref{thm:unrestricted-refinement},
+the replay checks all 540 point--segment pairs and preserves
+the first-stage contact \(JK\). The full lifting arguments
+are in the text.
+\texttt{anchored-smoothing-replay.py} checks the terminal
+row-span certificates and reconstructs rational lifts at
+two radii for a case requiring two perturbation orders.
+It verifies the rational drawing attaining projected
+radius \(1/3\) in Proposition~\ref{prop:triangle-localization-radius}.
+\texttt{MultiSmoothing.lean} also verifies the finite-sum
+inequality giving the \(1/C\) radius bound from the row
+identities and the slope cancellation for the triangle.
+The characterization of localized lifts and the sharp
+triangle inequality are in the written proof.
+Lean checks the separation of the three intervals and the
+two interior-case inequalities for the slope table used by
+Theorem~\ref{thm:cyclic-three-anchored} and
+Corollary~\ref{cor:three-anchored-minimal}. Their realization
+and extension arguments are in the text.
+It also verifies the closing factor and its strict gap in
+Theorem~\ref{thm:four-anchored}. The construction of the
+four-path lift and the limitation in
+Proposition~\ref{prop:single-template-boundary} are written
+proofs.
+\texttt{four-support-templates.json} stores the 64 rational
+certificates for Theorem~\ref{thm:four-supports-three-anchored}.
+\texttt{four-support-templates.py} independently checks the
+profiles and certificates and reconstructs 64 literal rational
+layouts with 16,128 exact point--segment checks.
+\texttt{FourSupportCertificates.lean} checks the table and
+coverage separately, and proves the positive affine-extension
+inequality and the projective order comparison. The
+normalization, geometric lifting and generic perturbation
+follow the written proof.
+\texttt{separated-shortening-replay.py} checks the
+fixed-coordinate return and the two forward obstructions
+for the two-color setting. Lean verifies the crossing
+signs of the affine coefficient orders and the interior
+sign condition for the middle boundary contact. The
+bounded reduction is proved in the text.
+
+Corollary~\ref{cor:two-path-all} and Theorem~\ref{thm:open-blue}
+cover specified single-receiver cases. Proposition~\ref{prop:nonclosable}
+only transfers positive evidence for a path with red-adjacent ends.
+Theorem~\ref{thm:free} covers free supports under partial
+separation. The unrestricted recognition problem also permits
+several interacting receivers and cases in which repeated
+prescribed supports are unavoidable, as in
+Proposition~\ref{prop:mandatory-repeat}.
+
+\paragraph{AI assistance.}
+GPT-6.2 Sol assisted with proof development, independent proof
+checks, the exact replays, Lean code and exposition.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal and M. Nöllenburg.
+Representing Hypergraphs by Point-Line Incidences.
+\emph{Discrete Mathematics \& Theoretical Computer Science} 28(3), 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{orders}
+C. C. Hsu.
+A Line-Order Reduction for Rank-Four Segment Representability.
+Research manuscript, 2026.
+
+\bibitem{separator}
+C. C. Hsu.
+Four Interface States for Rank-Four Segment Representation.
+Research manuscript, 2026.
+
+\bibitem{blocks}
+C. C. Hsu.
+Clustered Realizations of Block Cycles in Rank-Four Segment Orders.
+Research manuscript, 2026.
+\end{thebibliography}
+\end{document}

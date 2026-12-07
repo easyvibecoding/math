@@ -1,0 +1,144 @@
+{
+  "small": {
+    "K5": {
+      "affirmative": 147,
+      "profiles": 243,
+      "relabeled": 243
+    },
+    "K5-minus-edge-plus-isolate": {
+      "affirmative": 225,
+      "profiles": 243,
+      "relabeled": 243
+    },
+    "octahedron": {
+      "affirmative": 595,
+      "profiles": 729,
+      "relabeled": 729
+    },
+    "octahedron-minus-edge": {
+      "affirmative": 727,
+      "profiles": 729,
+      "relabeled": 729
+    }
+  },
+  "structural": {
+    "additional_contact_in_overlap_path": {
+      "branch": "additional_contact_in_overlap_path",
+      "realizable": false
+    },
+    "cut_four_matching": {
+      "direct_carrier": "dense_essential_4_cut",
+      "hypergraph_entry_point": {
+        "branch": "dense_essential_4_cut",
+        "realizable": true
+      }
+    },
+    "cut_four_repeated": {
+      "direct_carrier": "dense_essential_4_cut",
+      "hypergraph_entry_point": {
+        "branch": "dense_essential_4_cut",
+        "realizable": true
+      }
+    },
+    "cut_three": {
+      "direct_carrier": "dense_essential_3_cut",
+      "hypergraph_entry_point": {
+        "branch": "dense_essential_3_cut",
+        "realizable": true
+      }
+    },
+    "cut_two_affirmative": {
+      "direct_carrier": "small_cut_factorization",
+      "hypergraph_entry_point": {
+        "branch": "small_cut_factorization",
+        "realizable": true
+      }
+    },
+    "cut_two_obstruction": {
+      "direct_carrier": "high_cut_nearquartic",
+      "hypergraph_entry_point": {
+        "branch": "high_cut_nearquartic",
+        "realizable": false
+      }
+    },
+    "even_rewiring": {
+      "direct_carrier": "cycle_square",
+      "hypergraph_entry_point": {
+        "branch": "cycle_square",
+        "realizable": false
+      }
+    },
+    "even_rewiring_with_erasure": {
+      "direct_carrier": "high_cut_nearquartic",
+      "hypergraph_entry_point": {
+        "branch": "high_cut_nearquartic",
+        "realizable": true
+      }
+    },
+    "even_square": {
+      "direct_carrier": "cycle_square",
+      "hypergraph_entry_point": {
+        "branch": "cycle_square",
+        "realizable": true
+      }
+    },
+    "invalid_point_degree": {
+      "exit_code": 2
+    },
+    "long_contact_path": {
+      "branch": "tiny_carrier",
+      "realizable": true,
+      "segments": 1100
+    },
+    "multiple_contacts_between_overlap_paths": {
+      "branch": "multiple_contacts_between_overlap_paths",
+      "realizable": false
+    },
+    "odd_square": {
+      "direct_carrier": "cycle_square",
+      "hypergraph_entry_point": {
+        "branch": "cycle_square",
+        "realizable": false
+      }
+    },
+    "odd_subdivision": {
+      "direct_carrier": "cycle_square",
+      "hypergraph_entry_point": {
+        "branch": "cycle_square",
+        "realizable": false
+      }
+    },
+    "odd_subdivision_with_erasure": {
+      "direct_carrier": "high_cut_nearquartic",
+      "hypergraph_entry_point": {
+        "branch": "high_cut_nearquartic",
+        "realizable": true
+      }
+    },
+    "overlap_cycle": {
+      "branch": "overlap_cycle",
+      "realizable": false
+    },
+    "seven_support_obstruction": {
+      "direct_carrier": "seven_support_obstruction",
+      "hypergraph_entry_point": {
+        "branch": "seven_support_obstruction",
+        "realizable": false
+      }
+    },
+    "square_with_erasure": {
+      "direct_carrier": "high_cut_nearquartic",
+      "hypergraph_entry_point": {
+        "branch": "high_cut_nearquartic",
+        "realizable": true
+      }
+    },
+    "tiny": {
+      "direct_carrier": "tiny_carrier",
+      "hypergraph_entry_point": {
+        "branch": "tiny_carrier",
+        "realizable": true
+      }
+    }
+  }
+}

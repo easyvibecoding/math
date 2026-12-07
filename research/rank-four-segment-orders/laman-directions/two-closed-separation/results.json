@@ -1,0 +1,397 @@
+{
+  "bipartite_families": {
+    "5": {
+      "color_modes": [
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        },
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        }
+      ],
+      "compression_halvings": 8,
+      "generic_halvings": 8,
+      "literal_pairs": 3200,
+      "points": 80,
+      "segments": 40,
+      "supports": 20,
+      "tie_constraints_checked": 0
+    },
+    "8": {
+      "color_modes": [
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        },
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        }
+      ],
+      "compression_halvings": 8,
+      "generic_halvings": 9,
+      "literal_pairs": 8192,
+      "points": 128,
+      "segments": 64,
+      "supports": 32,
+      "tie_constraints_checked": 0
+    },
+    "12": {
+      "color_modes": [
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        },
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        }
+      ],
+      "compression_halvings": 9,
+      "generic_halvings": 12,
+      "literal_pairs": 18432,
+      "points": 192,
+      "segments": 96,
+      "supports": 48,
+      "tie_constraints_checked": 0
+    }
+  },
+  "constructive_modes": {
+    "uvttuv": {
+      "blue_trail": [
+        "h",
+        "s09",
+        "i",
+        "s10",
+        "s08",
+        "h",
+        "s01",
+        "j",
+        "s00",
+        "s03",
+        "s06",
+        "i",
+        "s02",
+        "s11",
+        "s04",
+        "j",
+        "s07",
+        "s05"
+      ],
+      "color_modes": [
+        {
+          "cancelled": 1,
+          "route": "four_parallel"
+        },
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        }
+      ],
+      "compression_halvings": 8,
+      "generic_halvings": 0,
+      "literal_pairs": 2592,
+      "points": 72,
+      "red_trail": [
+        "u",
+        "s09",
+        "s02",
+        "v",
+        "s00",
+        "s01",
+        "s04",
+        "s03",
+        "t",
+        "s06",
+        "s08",
+        "s05",
+        "s11",
+        "t",
+        "s10",
+        "u",
+        "v",
+        "s07"
+      ],
+      "segments": 36,
+      "supports": 18,
+      "tie_constraints_checked": 2
+    },
+    "uvttwuvw": {
+      "blue_trail": [
+        "h",
+        "s09",
+        "s04",
+        "s10",
+        "s00",
+        "i",
+        "s06",
+        "s05",
+        "h",
+        "s07",
+        "s11",
+        "s08",
+        "s03",
+        "j",
+        "s02",
+        "i",
+        "j",
+        "s01"
+      ],
+      "color_modes": [
+        {
+          "cancelled": 1,
+          "route": "inconsistent_doubled_cycle"
+        },
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        }
+      ],
+      "compression_halvings": 8,
+      "generic_halvings": 26,
+      "literal_pairs": 2888,
+      "points": 76,
+      "red_trail": [
+        "u",
+        "v",
+        "s01",
+        "s07",
+        "t",
+        "s11",
+        "s10",
+        "s09",
+        "t",
+        "w",
+        "s03",
+        "u",
+        "s05",
+        "s08",
+        "s06",
+        "s04",
+        "v",
+        "s00",
+        "s02",
+        "w"
+      ],
+      "segments": 38,
+      "supports": 19,
+      "tie_constraints_checked": 0
+    },
+    "uvttwwxuvx": {
+      "blue_trail": [
+        "h",
+        "s10",
+        "s04",
+        "i",
+        "s00",
+        "s07",
+        "s11",
+        "s03",
+        "s06",
+        "s08",
+        "h",
+        "s01",
+        "j",
+        "i",
+        "s05",
+        "s02",
+        "j",
+        "s09"
+      ],
+      "color_modes": [
+        {
+          "cancelled": 2,
+          "route": "inconsistent_doubled_cycle"
+        },
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        }
+      ],
+      "compression_halvings": 8,
+      "generic_halvings": 0,
+      "literal_pairs": 3200,
+      "points": 80,
+      "red_trail": [
+        "u",
+        "s04",
+        "v",
+        "s00",
+        "t",
+        "s03",
+        "s09",
+        "s06",
+        "t",
+        "s05",
+        "s07",
+        "w",
+        "s02",
+        "s11",
+        "s08",
+        "w",
+        "s10",
+        "x",
+        "s01",
+        "u",
+        "v",
+        "x"
+      ],
+      "segments": 40,
+      "supports": 20,
+      "tie_constraints_checked": 0
+    },
+    "uvuwvw": {
+      "blue_trail": [
+        "h",
+        "s00",
+        "i",
+        "s07",
+        "s10",
+        "h",
+        "s04",
+        "s09",
+        "s11",
+        "j",
+        "s03",
+        "s06",
+        "s02",
+        "s05",
+        "i",
+        "s08",
+        "j",
+        "s01"
+      ],
+      "color_modes": [
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        },
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        }
+      ],
+      "compression_halvings": 8,
+      "generic_halvings": 11,
+      "literal_pairs": 2592,
+      "points": 72,
+      "red_trail": [
+        "u",
+        "s00",
+        "s11",
+        "v",
+        "s10",
+        "u",
+        "s08",
+        "s03",
+        "s01",
+        "w",
+        "s09",
+        "s02",
+        "v",
+        "s04",
+        "w",
+        "s07",
+        "s06",
+        "s05"
+      ],
+      "segments": 36,
+      "supports": 18,
+      "tie_constraints_checked": 0
+    },
+    "uvvu": {
+      "blue_trail": [
+        "h",
+        "s03",
+        "s02",
+        "i",
+        "s07",
+        "s10",
+        "h",
+        "s04",
+        "s01",
+        "j",
+        "s11",
+        "i",
+        "s08",
+        "s00",
+        "s05",
+        "j",
+        "s06",
+        "s09"
+      ],
+      "color_modes": [
+        {
+          "cancelled": 1,
+          "route": "one_retained_support"
+        },
+        {
+          "cancelled": 0,
+          "route": "compatible_bands"
+        }
+      ],
+      "compression_halvings": 8,
+      "generic_halvings": 0,
+      "literal_pairs": 2312,
+      "points": 68,
+      "red_trail": [
+        "u",
+        "s10",
+        "v",
+        "s00",
+        "s01",
+        "s07",
+        "s09",
+        "v",
+        "s11",
+        "s05",
+        "s04",
+        "u",
+        "s03",
+        "s06",
+        "s08",
+        "s02"
+      ],
+      "segments": 34,
+      "supports": 17,
+      "tie_constraints_checked": 2
+    }
+  },
+  "overlap_control": {
+    "color_modes": [
+      {
+        "route": "overlapping_ranks"
+      },
+      {
+        "route": "gaps"
+      }
+    ],
+    "compression_halvings": 8,
+    "generic_halvings": 17,
+    "literal_pairs": 968,
+    "points": 44,
+    "segments": 22,
+    "supports": 11,
+    "tie_constraints_checked": 0
+  },
+  "rank_test_failure": {
+    "blue_order": [
+      "A",
+      "C",
+      "B",
+      "D"
+    ],
+    "fixed_ranks": "ADBC",
+    "red_order": [
+      "U",
+      "A",
+      "B",
+      "U",
+      "C",
+      "D"
+    ],
+    "shared_tie_graph_has_cycle": true
+  }
+}

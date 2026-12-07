@@ -1,0 +1,248 @@
+{
+  "loopless_tie_boundary": {
+    "compatible_double_cycle": {
+      "components": 1,
+      "cycle_length": 5,
+      "kept_supports": [],
+      "literal_pairs": 800,
+      "lower_bound_on_relations": 3,
+      "pinned_rank": 17,
+      "points": 40,
+      "segments": 20,
+      "supports": 10
+    },
+    "four_parallel": {
+      "full_five_line_catalogue": 3720,
+      "pinned_rank_after_tie": 8,
+      "profile": {
+        "0": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "1": [
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "2": [
+          [
+            4,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "3": [
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "4": [
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "same_order_catalogue_witnesses": 480
+    },
+    "mixed_direct_doubles": {
+      "4": {
+        "pinned_rank_after_tie": 14,
+        "untouched_outer_cycle": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "zero_direct_contact_checked": true
+      },
+      "5": {
+        "pinned_rank_after_tie": 18,
+        "untied": {
+          "literal_pairs": 800,
+          "points": 40,
+          "segments": 20,
+          "supports": 10
+        },
+        "untouched_outer_cycle": [
+          5,
+          7,
+          9,
+          6,
+          8
+        ],
+        "zero_direct_contact_checked": true
+      },
+      "7": {
+        "pinned_rank_after_tie": 26,
+        "untouched_outer_cycle": [
+          7,
+          10,
+          13,
+          9,
+          12,
+          8,
+          11
+        ],
+        "zero_direct_contact_checked": true
+      }
+    }
+  },
+  "square_torus_cycle_with_chord": {
+    "components": 1,
+    "cycle_length": 6,
+    "kept_supports": [],
+    "literal_pairs": 2048,
+    "lower_bound_on_relations": 3,
+    "pinned_rank": 29,
+    "points": 64,
+    "segments": 32,
+    "supports": 16
+  },
+  "tied_cycle_barriers": {
+    "5": {
+      "components": 1,
+      "cycle_length": 10,
+      "kept_supports": [
+        9
+      ],
+      "lower_bound_on_relations": 2,
+      "pinned_rank": 28,
+      "supports": 15
+    },
+    "7": {
+      "components": 1,
+      "cycle_length": 14,
+      "kept_supports": [
+        13
+      ],
+      "lower_bound_on_relations": 2,
+      "pinned_rank": 40,
+      "supports": 21
+    },
+    "11": {
+      "components": 1,
+      "cycle_length": 22,
+      "kept_supports": [
+        21
+      ],
+      "lower_bound_on_relations": 2,
+      "pinned_rank": 64,
+      "supports": 33
+    }
+  },
+  "torus_4": {
+    "components": 1,
+    "cycle_length": 4,
+    "kept_supports": [],
+    "literal_pairs": 2048,
+    "lower_bound_on_relations": 3,
+    "pinned_rank": 29,
+    "points": 64,
+    "segments": 32,
+    "supports": 16
+  },
+  "torus_5": {
+    "components": 1,
+    "cycle_length": 4,
+    "kept_supports": [],
+    "literal_pairs": 5000,
+    "lower_bound_on_relations": 3,
+    "pinned_rank": 47,
+    "points": 100,
+    "segments": 50,
+    "supports": 25
+  },
+  "torus_7": {
+    "components": 1,
+    "cycle_length": 4,
+    "kept_supports": [],
+    "literal_pairs": 19208,
+    "lower_bound_on_relations": 3,
+    "pinned_rank": 95,
+    "points": 196,
+    "segments": 98,
+    "supports": 49
+  },
+  "two_repaired_components": {
+    "components": 2,
+    "cycle_length": 6,
+    "kept_supports": [
+      7,
+      10
+    ],
+    "literal_pairs": 1152,
+    "lower_bound_on_relations": 3,
+    "pinned_rank": 21,
+    "points": 48,
+    "segments": 24,
+    "supports": 12
+  },
+  "untied_cycle_realizations": {
+    "5": {
+      "literal_pairs": 1800,
+      "points": 60,
+      "segments": 30,
+      "supports": 15
+    },
+    "7": {
+      "copy_halvings": 3,
+      "literal_pairs": 3528,
+      "points": 84,
+      "regularization_halvings": 6,
+      "retained_support_lines": 15,
+      "segments": 42,
+      "supports": 21
+    },
+    "9": {
+      "copy_halvings": 5,
+      "literal_pairs": 5832,
+      "points": 108,
+      "regularization_halvings": 8,
+      "retained_support_lines": 21,
+      "segments": 54,
+      "supports": 27
+    },
+    "11": {
+      "copy_halvings": 6,
+      "literal_pairs": 8712,
+      "points": 132,
+      "regularization_halvings": 9,
+      "retained_support_lines": 27,
+      "segments": 66,
+      "supports": 33
+    },
+    "13": {
+      "copy_halvings": 9,
+      "literal_pairs": 12168,
+      "points": 156,
+      "regularization_halvings": 12,
+      "retained_support_lines": 33,
+      "segments": 78,
+      "supports": 39
+    }
+  }
+}

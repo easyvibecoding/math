@@ -1,0 +1,406 @@
+{
+  "cut_examples": {
+    "one": [
+      [
+        "-27343/34048",
+        "-14891/7600"
+      ]
+    ],
+    "two_matching": [
+      [
+        "-6/7",
+        "-19/10"
+      ],
+      [
+        "8/7",
+        "-39/10"
+      ]
+    ],
+    "two_with_shared_endpoint": [
+      [
+        "-6/7",
+        "-19/10"
+      ],
+      [
+        "8/7",
+        "-39/10"
+      ]
+    ],
+    "three_matching": [
+      [
+        "-6/7",
+        "-19/10"
+      ],
+      [
+        "8/7",
+        "-39/10"
+      ],
+      [
+        "22/7",
+        "-59/10"
+      ]
+    ],
+    "three_with_one_repeated": [
+      [
+        "-6/7",
+        "-19/10"
+      ],
+      [
+        "8/7",
+        "-39/10"
+      ],
+      [
+        "22/7",
+        "-59/10"
+      ]
+    ],
+    "three_with_both_repeated": [
+      [
+        "-16675611/20206592",
+        "-26823/14095"
+      ],
+      [
+        "149923133/128644096",
+        "-348699/89735"
+      ],
+      [
+        "16675611/5426176",
+        "-43983/7570"
+      ]
+    ],
+    "star_excluded": true
+  },
+  "triangle_chains": [
+    {
+      "layers": 2,
+      "supports": 6,
+      "contacts": 9,
+      "maximum_support_degree": 3,
+      "literal_hypergraph": {
+        "marked_points": 21,
+        "segments": 12,
+        "maximum_point_degree": 2
+      }
+    },
+    {
+      "layers": 3,
+      "supports": 9,
+      "contacts": 15,
+      "maximum_support_degree": 4,
+      "literal_hypergraph": {
+        "marked_points": 33,
+        "segments": 18,
+        "maximum_point_degree": 2
+      }
+    },
+    {
+      "layers": 5,
+      "supports": 15,
+      "contacts": 27,
+      "maximum_support_degree": 4,
+      "literal_hypergraph": {
+        "marked_points": 57,
+        "segments": 30,
+        "maximum_point_degree": 2
+      }
+    },
+    {
+      "layers": 8,
+      "supports": 24,
+      "contacts": 45,
+      "maximum_support_degree": 4,
+      "literal_hypergraph": {
+        "marked_points": 93,
+        "segments": 48,
+        "maximum_point_degree": 2
+      }
+    }
+  ],
+  "comparator": {
+    "strict_lp_cases": 49,
+    "feasible": 21,
+    "full_contact_example": {
+      "u": "2/3",
+      "v": "1/3",
+      "W": [
+        "1/2",
+        "2/5",
+        "3"
+      ],
+      "T": [
+        "3/4",
+        "1/4",
+        "9/8"
+      ],
+      "literal_hypergraph": {
+        "marked_points": 17,
+        "segments": 9,
+        "maximum_point_degree": 2
+      }
+    },
+    "feasible_after_omission": {
+      "TX": {
+        "u": "1/3",
+        "v": "2/3",
+        "W": [
+          "1/5",
+          "4/5",
+          "-1/15"
+        ],
+        "T": [
+          "-1/2",
+          "-1",
+          "-2"
+        ],
+        "literal_hypergraph": {
+          "marked_points": 16,
+          "segments": 9,
+          "maximum_point_degree": 2
+        }
+      },
+      "TY": {
+        "u": "1/3",
+        "v": "2/3",
+        "W": [
+          "1/5",
+          "4/5",
+          "-1/15"
+        ],
+        "T": [
+          "2/5",
+          "3/5",
+          "-4/5"
+        ],
+        "literal_hypergraph": {
+          "marked_points": 14,
+          "segments": 8,
+          "maximum_point_degree": 2
+        }
+      },
+      "TZ": {
+        "u": "1/3",
+        "v": "2/3",
+        "W": [
+          "1/5",
+          "4/5",
+          "-1/15"
+        ],
+        "T": [
+          "1/2",
+          "1/4",
+          "3/2"
+        ],
+        "literal_hypergraph": {
+          "marked_points": 16,
+          "segments": 9,
+          "maximum_point_degree": 2
+        }
+      },
+      "XZ": {
+        "u": "1/3",
+        "v": "2/3",
+        "W": [
+          "-1/4",
+          "3/4",
+          "1/16"
+        ],
+        "T": [
+          "1/2",
+          "1/4",
+          "3/2"
+        ],
+        "literal_hypergraph": {
+          "marked_points": 16,
+          "segments": 9,
+          "maximum_point_degree": 2
+        }
+      },
+      "YZ": {
+        "u": "1/3",
+        "v": "2/3",
+        "W": [
+          "-1/4",
+          "3/4",
+          "1/16"
+        ],
+        "T": [
+          "2",
+          "1/5",
+          "8/9"
+        ],
+        "literal_hypergraph": {
+          "marked_points": 16,
+          "segments": 9,
+          "maximum_point_degree": 2
+        }
+      },
+      "XY_without_fixed_lower_anchor": {
+        "u": "-1",
+        "v": "2/3",
+        "W": [
+          "-2",
+          "2",
+          "-1/2"
+        ],
+        "T": [
+          "-1/2",
+          "-1",
+          "-2"
+        ],
+        "literal_hypergraph": {
+          "marked_points": 16,
+          "segments": 9,
+          "maximum_point_degree": 2
+        }
+      }
+    }
+  },
+  "four_fixed_open_windows": {
+    "coordinate_radius": "1/20",
+    "strict_area_error_bound": "41/50",
+    "left_frame_oriented_areas": [
+      "4",
+      "2",
+      "1",
+      "1"
+    ],
+    "right_frame_oriented_areas": [
+      "4",
+      "-4",
+      "4",
+      "4"
+    ],
+    "invertible_affine_alignment_of_four_windows": false
+  },
+  "opposite_heavy_carrier": {
+    "supports": 7,
+    "maximum_degree": 4,
+    "three_connected": true,
+    "minimum_nonsingleton_edge_cut": 4,
+    "outside_components_at_XYZ": [
+      "PQ",
+      "RS"
+    ],
+    "geometric_classification": "every prescription has an exact rational certificate"
+  },
+  "opposite_heavy_positive_certificates": {
+    "prescriptions": 2187,
+    "finite_wing_tables": [
+      2160,
+      2160
+    ],
+    "distinct_full_layouts_replayed": 417,
+    "needed_exact_perturbation": 66,
+    "source_pair_index_sha256": "cf4ef181862c8cc1c31a5b070e75709dd3848a8459fab5895368f8a163a99477",
+    "layout_for_0000000": {
+      "X": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1/8",
+          "0"
+        ]
+      ],
+      "Y": [
+        [
+          "0",
+          "3/4"
+        ],
+        [
+          "0",
+          "-3/32"
+        ]
+      ],
+      "Z": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "3/8",
+          "-3/8"
+        ]
+      ],
+      "P": [
+        [
+          "3/8",
+          "15/32"
+        ],
+        [
+          "1/8",
+          "-3/16"
+        ]
+      ],
+      "Q": [
+        [
+          "9/8",
+          "-3/32"
+        ],
+        [
+          "1/4",
+          "-9/32"
+        ]
+      ],
+      "R": [
+        [
+          "5/6",
+          "1/10"
+        ],
+        [
+          "-1/3",
+          "2/5"
+        ]
+      ],
+      "S": [
+        [
+          "-2/3",
+          "1"
+        ],
+        [
+          "-1/6",
+          "3/10"
+        ]
+      ]
+    },
+    "literal_hypergraph_for_0000000": {
+      "marked_points": 26,
+      "segments": 14,
+      "maximum_point_degree": 2
+    }
+  },
+  "next_eight_line_cut_candidates": {
+    "XY": {
+      "two_vertex_cuts": [
+        "UZ"
+      ],
+      "minimum_nonsingleton_edge_cut": 4
+    },
+    "XZ": {
+      "two_vertex_cuts": [],
+      "minimum_nonsingleton_edge_cut": 4
+    },
+    "YZ": {
+      "two_vertex_cuts": [],
+      "minimum_nonsingleton_edge_cut": 4
+    }
+  },
+  "capacity_matrices_with_no_singleton_and_no_three_edge_cut": {
+    "triangle": {
+      "2": 0
+    },
+    "path": {
+      "2": 2
+    },
+    "one_edge": {
+      "2": 31,
+      "3": 0
+    },
+    "no_edges": {
+      "2": 163,
+      "3": 6,
+      "4": 0
+    }
+  }
+}

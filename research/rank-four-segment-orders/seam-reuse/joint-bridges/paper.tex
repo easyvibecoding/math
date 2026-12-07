@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,
+  pdftitle={Joint Bridge Constraints for Rank-Four Segment Realizations},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Joint Bridge Constraints for Rank-Four Segment Realizations}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two marked contacts can couple the two sides of a rank-four
+segment configuration without any fixed supporting lines. In an
+explicit affine region, they force a strict ratio inequality between
+two crossing distances and force the right-hand center contacts
+across the two shared supporting lines. Either added contact alone
+permits the positive placement at both centers. Exact rational
+witnesses give realizations of the combined hypergraph with both
+shared contact orders. One retains the left-hand affine conditions
+and exhibits both forced changes of side on the right.
+\end{abstract}
+
+\section{The incidence instance}
+
+We use non-strict segment representations with crossings allowed
+as in Dobler et al.~\cite[Sections 4.2 and 7]{dobler}. Vertices
+are distinct points, hyperedges are distinct closed segments,
+and membership agrees exactly with point-on-segment incidence.
+Rank is at most four and point degree is at most two.
+
+The support graph in Table~\ref{tab:fixture} starts with
+the sixteen-support seam of~\cite{seam}. A displayed letter
+represents a marked intersection with that support. The two
+blocks in each row are separated in either direction. One
+point per marked intersection and two fresh points in the
+gap between a support's blocks give the original hypergraph
+encoding~\cite[Theorem 1]{lineorders}. Each segment is the hull of
+one block and the two fresh points. The two fresh points
+fix a common line for the segments of one support.
+
+Add the marked contacts \(PR\) and \(QS\). The added marks
+go in the old singleton blocks and bring \(P,Q,R,S\) to four
+marks each. The other counts and the old block prescriptions
+on restriction stay the same. In particular \(RY,RW,RS\)
+remain marked. The complete encoding has 28 shared points and
+32 fresh points on 32 segments. Each added contact is a mark
+on exactly two segments. The intersections \(Y\cap Z\),
+\(X\cap Z\) and \(W\cap Z\) need not be designated marks.
+
+Lemma~\ref{lem:sign} gives a side restriction when \(S\) has
+positive slope. Theorem~\ref{thm:bridge} uses the left-hand window
+of the preceding argument to derive its own slope signs and
+a strict separation of two ratios. Proposition~\ref{prop:witnesses}
+shows that both bridge constraints are needed to exclude the
+specified positive region and that the unrestricted incidence
+instance has representations.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c l c l c l c l}
+\toprule
+Line & Blocks & Line & Blocks & Line & Blocks & Line & Blocks\\
+\midrule
+\(X\)&\(AP\mid BQ\)&\(Y\)&\(ER\mid FP\)&\(Z\)&\(GS\mid HQ\)&\(W\)&\(CR\mid DS\)\\
+\(P\)&\(X\boldsymbol{R}\mid QY\)&\(Q\)&\(X\boldsymbol{S}\mid PZ\)&
+\(R\)&\(Y\boldsymbol{P}\mid SW\)&\(S\)&\(Z\boldsymbol{Q}\mid RW\)\\
+\(A\)&\(X\mid BH\)&\(B\)&\(C\mid AX\)&\(C\)&\(B\mid DW\)&\(D\)&\(E\mid CW\)\\
+\(E\)&\(D\mid FY\)&\(F\)&\(E\mid GY\)&\(G\)&\(Z\mid FH\)&\(H\)&\(Z\mid AG\)\\
+\bottomrule
+\end{tabular}
+\caption{The two new marks are bold on their incident supports.
+Deleting the bold entries recovers every old split.}
+\label{tab:fixture}
+\end{table}
+
+\section{The joint inequality}
+
+Work in affine coordinates \(Y:x=0,\ Z:y=0\). The axes are
+chosen afresh for each layout. They impose no fixed support
+positions beyond the coordinate normalization. Let
+\[
+ p=y(PY),\quad r=y(RY),\qquad q=x(QZ),\quad s=x(SZ).
+\]
+Write \(P(x)=p+h x\), \(R(x)=r+k x\), \(Q(x)=m(x-q)\),
+and \(S(x)=n(x-s)\). In the following statements the support
+layouts are generic. The results also exclude any original
+segment layout satisfying the same strict positive-region
+conditions, since the marked support reduction preserves
+strict inequalities under generic perturbation
+\cite[Theorem 1]{lineorders}. Define
+\[
+ t=x(PQ),\quad u=x(PR),\quad v=x(QS),\quad w=x(RS).
+\]
+
+\begin{lemma}\label{lem:sign}
+If \(p>r>0,\ q>s>0\) and \(n>0\), then \(w\) lies strictly
+between \(0\) and \(t\). Also \(PX\) and \(RW\) are on
+opposite sides of \(Y\).
+\end{lemma}
+
+\begin{proof}
+The split at \(P\) puts \(0,t\) on the same side of \(u\).
+As \(P(0)>R(0)\) and \(P-R\) is affine with its unique zero
+at \(u\), it follows that \(P(t)>R(t)\).
+The split at \(Q\) puts \(q,t\) on the same side of \(v\).
+Here \(Q(q)=0<S(q)\), so \(Q(t)<S(t)\).
+Thus \(R(t)<P(t)=Q(t)<S(t)\).
+At zero we have \(R(0)>S(0)\). The unique zero \(w\) of
+\(R-S\) lies strictly between zero and \(t\).
+
+If \(0<w<t\), the block on \(R\) containing \(0,u\) precedes
+the one containing \(w,x(RW)\), giving \(u<w\) and
+\(x(RW)>0\). Since \(u<t\), the split at \(P\) then gives
+\(x(PX),u<0\). For \(t<w<0\) the two split directions reverse,
+giving \(x(RW)<0<x(PX)\).
+\end{proof}
+
+\begin{theorem}[Separation from the left-hand order]\label{thm:bridge}
+Suppose both new marks are present, \(p>r>0,\ q>s>0\),
+and the left center marks satisfy
+\[
+         0<x(PX)<x(QX),\qquad 0<y(QX)<y(PX).
+\]
+Then the slopes and crossing distances obey
+\[
+0<n<m<h<k,\qquad
+0<\frac{r+ns}{k-n}=-w<-t=\frac{p+mq}{h-m}.
+\]
+In addition, \(x(RW)<0\) and \(y(SW)<0\).
+\end{theorem}
+
+\begin{proof}
+Set \(\xi=x(PX)\) and \(\eta=x(QX)\). At \(P\),
+\(0<\xi\) orients the two blocks, giving \(t<\xi\) and
+\(u>0\). Now \(t<\xi<\eta\) orients the blocks on \(Q\),
+giving \(q<\eta\) and \(v>q\). The numerator
+\(Q(\eta)=y(QX)>0\) in the slope formula for \(Q\) gives
+\(m>0\). At \(\xi\),
+\[
+  P(\xi)=y(PX)>y(QX)=Q(\eta)>Q(\xi).
+\]
+Together with \(P(t)=Q(t)\) and \(t<\xi\), this implies
+\(h>m\). Because \(P(u)=R(u)\), \(u>0\) and \(p>r\),
+we get \(k-h=(p-r)/u>0\). Similarly
+\(Q(v)=S(v)>0\) and \(v>q>s\) give \(n>0\), and
+\(m(v-q)=n(v-s)\) gives \(n<m\).
+
+The equations \(P(t)=Q(t)\) and \(R(w)=S(w)\)
+give the two displayed ratios. Their numerators are positive,
+with \(r+ns<p+mq\). Their denominators are positive, with
+\(k-n>h-m\). This proves \(t<w<0\).
+The split on \(R\) puts \(w,x(RW)\) strictly before \(0,u\)
+since \(w<0\), giving \(x(RW)<0\).
+The split on \(S\) puts \(w,x(SW)\) strictly before \(s,v\)
+since \(w<0<s\). Hence \(S(x(SW))=n(x(SW)-s)<0\).
+\end{proof}
+
+The theorem compares two distances along a common axis and
+does not require a relationship between the center intercepts.
+In the former proof the normalized quantity was
+\(\Xi=b(d-c)/(1-c)\) in each center's separate chart.
+The new ratio inequality uses the actual crossings \(PQ\)
+and \(RS\). It excludes the old positive placement when
+both bridges and the left conditions hold. The right-hand
+center may lie in another region of the plane, as the
+next proposition shows.
+
+\section{Exact realizations and the boundary}
+
+\begin{proposition}\label{prop:witnesses}
+Consider the same sixteen supports with the same old marked
+edges and splits. With only \(PR\) or only \(QS\) added,
+there is a rational realization with
+\[
+EY<RY<PY<FY,\qquad GZ<SZ<QZ<HZ,
+\]
+in the positive axis directions. Each satisfies the left
+conditions of Theorem~\ref{thm:bridge} and has
+\(x(RW)>0,\ y(SW)>0\).
+With both bridges added the two indicated orders are still
+feasible. There is a rational realization retaining the same
+left conditions in which \(x(RW)=-1/100,\ y(SW)=-1/20\)
+and the two crossing distances are \(2/25<9/20\).
+\end{proposition}
+
+\begin{proof}
+Table~\ref{tab:coefficients} gives four exact line layouts.
+For the single-bridge cases the two positive right-hand
+contact coordinates are \(2/45,6/25\) for \(PR\) and
+\(3/40,1/250\) for \(QS\). Both examples also meet the old
+normalized center-anchor inequalities
+\[
+      1/4<a_L<d_L<2/3,\qquad 0<a_R<1/5<3/4<d_R<1,
+\]
+and have \(0<b_i,c_i<1\) and \(b_L<b_R,\ d_L<d_R\).
+Here \(a,d\) are the horizontal positions of the first and
+second center contacts divided by the center's intercept
+on \(Z\), \(b\) is one minus the first remote contact's
+height divided by the intercept on \(Y\), and \(c\) is the
+second remote contact's abscissa divided by the intercept
+on \(Z\), as in~\cite{seam}. Their \(Y,Z\) marker positions
+may differ.
+Each layout alone fails a block test if the missing contact
+is added without moving the lines. Theorem~\ref{thm:bridge}
+handles arbitrary movement within the claimed positive region.
+
+In the column \emph{Both, left retained},
+\[
+  P(x)=1/5+2x,\quad Q(x)=x-1/4,\quad
+  R(x)=1/10+3x,\quad S(x)=\tfrac12(x-1/5).
+\]
+The two bridge abscissae are \(1/10,3/10\).
+The \(Y\) order is \(1/20,1/10,1/5,9/10\) and the \(Z\)
+order is \(1/20,1/5,1/4,4/5\).
+Here \(PX=(4/15,11/15)\), \(QX=(5/8,3/8)\),
+\(RW=(-1/100,7/100)\) and \(SW=(1/10,-1/20)\).
+The two crossing positions are \(w=-2/25\) and \(t=-9/20\).
+The final column gives a separate realization of the
+same two-bridge instance with the indicated \(Y,Z\) orders
+and with \(PX\) on the opposite side of \(Y\) from \(RW\).
+
+The exact checker intersects all pairs of lines, verifies that
+every marked block is separated, and creates the literal
+segments using the gap construction. For a point and a
+closed segment it tests the line determinant and the inclusive
+coordinate bounds. Every computed incidence must equal the
+prescribed one. The single-bridge representations have 59
+points and 32 segments, and the two-bridge representations have
+60 points and 32 segments. Rank is four, and every point in
+each witness has degree two.
+\end{proof}
+
+\section{Peeling and its scope}
+
+For an order test on \(Y\), protect \(Y\) and the opposite
+supports of all contacts whose order is tested, including
+the marks defining the two blocks. A deleted support of
+degree at most two can be reinserted in any generic layout
+of the retained graph. For each surviving neighbour choose a
+point in an open window respecting the retained block
+order. If the mark's block has vanished, an exterior window
+suffices. With two neighbours the chosen points determine the
+new line. After choosing the first point away from old
+crossings, only finitely many positions on the second line
+are excluded by parallelism and concurrence. One contact
+leaves the new direction free. Reinserting in reverse order
+recovers all the required contacts and preserves marked
+orders among neighbours already retained.
+
+If \(R\) itself has degree at most two after peeling the
+unprotected supports, temporarily remove it. The allowable
+open interval on \(Y\) contains \(EY\) in its interior, so
+the returning \(RY\) can be placed on either side of \(EY\)
+while maintaining the split. The other compared points stay
+on their supports. Any second contact on \(R\) has an
+independent open window on its other neighbour. Thus a
+standalone forcing core retaining the old \(R\) marks and
+at most one new one needs at least one of \(RW,RS\) in
+that core. The full sixteen-support construction uses both.
+
+\section{Verification and the remaining question}
+
+Run \texttt{python3 -B replay.py} from this note's directory.
+The replay uses exact rational arithmetic and records all
+points, segment endpoint pairs and incidence lists.
+\texttt{JointBridges.lean} proves Theorem~\ref{thm:bridge}'s
+slope chain, ratio inequality and right-side signs from the
+affine equations and separated blocks. The written proof
+gives the geometry-to-equation translation and the peeling
+argument. The exact replay checks the four representations
+independently of the Lean theorem.
+
+The remaining incidence question is whether the required
+shared orders and the left and right side conditions can be
+forced together by rank-four, degree-two constraints. The
+current combined instance allows both prescribed shared orders
+by changing sides at the right center. A route to an
+unrestricted reduction would need to prevent such a change
+or use the forced changes of side directly. The general
+recognition problem of~\cite[Section 7]{dobler} remains open.
+
+\paragraph{AI use.}
+OpenAI Codex assisted in derivation, implementation, verification
+and drafting. One independent GPT-6.2 Astra consultation supplied
+Lemma~\ref{lem:sign} and the final witness in
+Table~\ref{tab:coefficients}. This note extends that consultation
+with Theorem~\ref{thm:bridge} and the exact controls.
+
+\clearpage
+\appendix
+\section{Rational line specifications}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{c r r r r}
+\toprule
+Line & \(PR\) only & \(QS\) only & Both, left retained & Both, independent\\
+\midrule
+\(Y\)&\(1,0,0\)&\(1,0,0\)&\(1,0,0\)&\(1,0,0\)\\
+\(Z\)&\(0,1,0\)&\(0,1,0\)&\(0,1,0\)&\(0,1,0\)\\
+\(X\)&\(1,1,-1\)&\(1,1,-1\)&\(1,1,-1\)&\(1,1,-1\)\\
+\(W\)&\(45,10,-12\)&\(2,50,-1\)&\(240,220,-13\)&\(45,10,-12\)\\
+\(P\)&\(25,-15,3\)&\(155,-70,7\)&\(10,-5,1\)&\(-160,-100,81\)\\
+\(Q\)&\(4,-4,-1\)&\(800,-405,-318\)&\(4,-4,-1\)&\(-5900,-1000,2891\)\\
+\(R\)&\(495,-25,3\)&\(385,-1875,3\)&\(30,-10,1\)&\(-200,-100,78\)\\
+\(S\)&\(405,-10,-84\)&\(200,-250,-79\)&\(5,-10,-1\)&\(8400,-1000,-3696\)\\
+\(A\)&\(27,-1,-6\)&\(-238,-2,61\)&\(162,-2,-39\)&\(27,-1,-6\)\\
+\(B\)&\(36,3,-25\)&\(-258,-3,173\)&\(-243,-3,163\)&\(36,3,-25\)\\
+\(C\)&\(330,15,-32\)&\(-12750,-125,1277\)&\(31152,-264,-325\)&\(330,15,-32\)\\
+\(D\)&\(100,-10,-17\)&\(15200,-200,-5699\)&\(-22000,-220,897\)&\(100,-10,-17\)\\
+\(E\)&\(120,-20,1\)&\(-83000,-1000,1\)&\(-1200,-20,1\)&\(120,-20,1\)\\
+\(F\)&\(170,-10,9\)&\(-90,-10,9\)&\(-140,-10,9\)&\(170,-10,9\)\\
+\(G\)&\(20,-1,-1\)&\(780,-10,-39\)&\(980,-20,-49\)&\(20,-1,-1\)\\
+\(H\)&\(155,5,-124\)&\(-495,-5,396\)&\(-115,-1,92\)&\(155,5,-124\)\\
+\bottomrule
+\end{tabular}
+\caption{Integer triples for \(ax+by+c=0\). Every column is a
+certificate for Proposition~\ref{prop:witnesses} with the
+indicated added contacts.}
+\label{tab:coefficients}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \&
+Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{lineorders}
+C. C. Hsu.
+\emph{A Line-Order Reduction for Rank-Four Segment Representability}.
+Research manuscript, 2026.
+
+\bibitem{seam}
+C. C. Hsu.
+\emph{Forcing Orders at a Saturated Rank-Four Seam}.
+Local research draft at Git revision \texttt{7030631}, 2026.
+\end{thebibliography}
+\end{document}

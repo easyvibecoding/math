@@ -1,0 +1,32 @@
+{
+  "5": {
+    "carrier_types": 1,
+    "labelled_carriers": 1,
+    "rational_orbit_witnesses": 3,
+    "single_cycle_profiles": 132
+  },
+  "6": {
+    "carrier_types": 1,
+    "labelled_carriers": 15,
+    "rational_orbit_witnesses": 16,
+    "single_cycle_profiles": 372
+  },
+  "7": {
+    "carrier_types": 2,
+    "labelled_carriers": 465,
+    "rational_orbit_witnesses": 125,
+    "single_cycle_profiles": 2108
+  },
+  "8": {
+    "carrier_types": 6,
+    "labelled_carriers": 19355,
+    "rational_orbit_witnesses": 1559,
+    "single_cycle_profiles": 18032
+  },
+  "9": {
+    "carrier_types": 16,
+    "labelled_carriers": 1024380,
+    "rational_orbit_witnesses": 24611,
+    "single_cycle_profiles": 135900
+  }
+}

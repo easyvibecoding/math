@@ -1,0 +1,22 @@
+{
+  "2+2": {
+    "cores": 5,
+    "far_graphs": 16,
+    "sign_options_accepted": 20
+  },
+  "2+3": {
+    "cores": 16,
+    "far_graphs": 81,
+    "sign_options_accepted": 126
+  },
+  "3+3": {
+    "cores": 86,
+    "far_graphs": 532,
+    "sign_options_accepted": 868
+  },
+  "3+4": {
+    "cores": 524,
+    "far_graphs": 4136,
+    "sign_options_accepted": 7020
+  }
+}

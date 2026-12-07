@@ -1,0 +1,138 @@
+{
+  "bank_literal_pairs": 9072,
+  "beyond_constructor": {
+    "all_bad_three_cycle": "No eligible frame in the remaining exceptional subgraph",
+    "cubic_core": "No eligible frame in the remaining exceptional subgraph"
+  },
+  "cases": {
+    "all_MMM_with_one_twist": {
+      "exceptional_frames": 0,
+      "fixed_inputs_used": [],
+      "literal_pairs": 2592,
+      "points": 72,
+      "segments": 36,
+      "supports": 18
+    },
+    "digon_with_tree": {
+      "exceptional_frames": 3,
+      "fixed_inputs_used": [
+        0,
+        1,
+        2
+      ],
+      "literal_pairs": 2592,
+      "points": 72,
+      "segments": 36,
+      "supports": 18
+    },
+    "four_exceptions_in_two_trees": {
+      "exceptional_frames": 4,
+      "fixed_inputs_used": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "literal_pairs": 16200,
+      "points": 180,
+      "segments": 90,
+      "supports": 45
+    },
+    "three_alterations_on_path": {
+      "exceptional_frames": 3,
+      "fixed_inputs_used": [
+        0,
+        1,
+        1
+      ],
+      "literal_pairs": 16200,
+      "points": 180,
+      "segments": 90,
+      "supports": 45
+    },
+    "triangle_of_CCC": {
+      "exceptional_frames": 3,
+      "fixed_inputs_used": [
+        0,
+        1,
+        2
+      ],
+      "literal_pairs": 2592,
+      "points": 72,
+      "segments": 36,
+      "supports": 18
+    },
+    "two_cycles_in_one_component": {
+      "exceptional_frames": 5,
+      "fixed_inputs_used": [
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "literal_pairs": 5832,
+      "points": 108,
+      "segments": 54,
+      "supports": 27
+    },
+    "two_port_with_bad_neighbor": {
+      "exceptional_frames": 3,
+      "fixed_inputs_used": [
+        0,
+        1,
+        2
+      ],
+      "literal_pairs": 2592,
+      "points": 72,
+      "segments": 36,
+      "supports": 18
+    }
+  },
+  "seed_words": [
+    "CCC",
+    "CCM",
+    "CCT",
+    "CMM",
+    "CMT",
+    "CTM",
+    "CTT",
+    "MMM",
+    "MMT",
+    "MTT",
+    "TTT"
+  ],
+  "two_fixed_ear_words": [
+    "CCC",
+    "CCM",
+    "CCT",
+    "CMC",
+    "CMM",
+    "CMT",
+    "CTC",
+    "CTM",
+    "CTT",
+    "MCC",
+    "MCM",
+    "MCT",
+    "MMC",
+    "MMT",
+    "MTC",
+    "MTM",
+    "MTT",
+    "TCC",
+    "TCM",
+    "TCT",
+    "TMC",
+    "TMM",
+    "TTC",
+    "TTM",
+    "TTT"
+  ],
+  "unbalanced_TMT_with_crossing": {
+    "literal_pairs": 252,
+    "points": 21,
+    "segments": 12,
+    "supports": 6
+  }
+}

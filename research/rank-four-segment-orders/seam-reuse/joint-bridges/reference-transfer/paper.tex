@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={Transferring Oriented Sides Between Rank-Four References},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Transferring Oriented Sides Between Rank-Four References}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an incidence-only relay that transmits a
+point's oriented side to a new reference line in the
+non-strict segment model at rank four and point degree
+two. The relay extends every legal drawing of its
+input port, with optional trimming of its two reference
+segments, and renews the same port at the output.
+Two tracks preserve their sign comparison. Exact
+two-stage witnesses transfer both same-side and
+opposite-side configurations between common reference
+lines. With separate output references the paired
+port can be continued, while the common output of this
+construction exhausts its contact budget. We also
+give an exact obstruction to reuniting arbitrary
+separate ports with their geometry fixed.
+\end{abstract}
+
+\section{The original boundary and literal incidence}
+
+In the non-strict segment model of Dobler et al.~\cite[Sections 2, 4.2, and 7]{dobler}, vertices are
+distinct points and hyperedges are distinct closed
+segments. A point lies on a segment exactly when
+there is an incidence. Crossings and overlaps are
+allowed. In a split row the two hyperedges share
+two private overlap points and thus lie on one
+supporting line. Their exclusive blocks are strictly
+separated, and the private pair lies between the
+two blocks. Each row below lists the exclusive parts.
+Each segment receives the two overlap points of its
+row in addition to its exclusive vertices.
+
+The open piece of~\cite{side} has four supports in
+Table~\ref{tab:old}, with \(U=AT\) and degree-one
+boundary vertices \(D,V,W\). All 14 other vertices
+have degree two, including all eight overlap
+points. The \(C\) segment containing \(CZ\) is the
+only segment with an unused vertex slot. In
+particular each \(Z\) segment already has four
+vertices. We use that boundary in
+Proposition~\ref{prop:bypass}, then give the
+renewable oriented port in
+Theorem~\ref{thm:repeat}. The two-track conclusions
+are in Theorem~\ref{thm:diamond} and
+Proposition~\ref{prop:nonmerge}.
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{cccc}
+\toprule
+Support & Exclusive block 0 & Exclusive block 1 &
+Remaining slots in the two segments\\
+\midrule
+\(T\)&\(U,TZ\)&\(CT,V\)&\(0,0\)\\
+\(A\)&\(U,W\)&\(AZ,AC\)&\(0,0\)\\
+\(Z\)&\(CZ,D\)&\(AZ,TZ\)&\(0,0\)\\
+\(C\)&\(CZ\)&\(AC,CT\)&\(1,0\)\\
+\bottomrule
+\end{tabular}
+\caption{Boundary of the open source piece.
+Only \(D,V,W\) can each gain an incidence.
+Every other old point is at its degree bound.}
+\label{tab:old}
+\end{table}
+
+\clearpage
+\section{Reusing the boundary, and removing a seam}
+
+Normalize the old contact triangle by
+\[
+ Z:y=0,\qquad C:x=0,\qquad A:x+y=1.
+\]
+Write \(TZ=(a,0)\), \(CT=(0,b)\), \(D=(d,0)\),
+\(V=(x,f)\), and \(W=(1-w,w)\). The original proof
+gives \(f>0\), \(y(U),w<0\), \(d<\min(a,1)\), and
+the intercept branches \(0<b<a<1\) or \(1<a<b\).
+
+\begin{proposition}\label{prop:bypass}
+The new reference \(B=DW\) can be added as a single
+segment, or as two overlapping segments with \(D,W\)
+as their separate exclusive marks, to every old open
+drawing. The old segments and points can stay fixed.
+On the large intercept branch, \(V\) and \(AZ\) are
+on the same side of \(B\), and both have positive
+area sign when \(B\) is directed from \(D\) to \(W\)
+in the normalized frame. On the small branch this
+same-side statement is false in some legal drawings
+and true in others.
+\end{proposition}
+\begin{proof}
+The segment from \(D\) to \(W\) has negative height
+except at \(D\). It intersects \(A\) only at \(W\)
+and \(Z\) only at \(D\). The \(C\) marks have
+nonnegative height, including its overlap pair.
+On \(T\), the overlap points are above \(TZ\), and
+only \(U\) has negative height. Since \(U\) is on
+\(A\), it lies off \(B\). Thus no old mark other
+than \(D,W\) belongs to this closed segment.
+If splitting it, choose its two private marks
+in the interior away from all old supports.
+The new incidences use the spare degrees of \(D,W\).
+
+At height \(y\) the new line has horizontal
+coordinate
+\[
+ x_B(y)=d+k y,\qquad
+ k=\frac{1-d}{w}-1<-1 .
+\]
+On the large branch \(x_T(y)=a-(a/b)y\), where
+\(a/b<1\). For \(y>0\), \(x_T(y)-x_B(y)>0\)
+from \(a>d\) and \(-a/b>k\).
+The directed area at \(V\) on \(D\) to \(W\) is
+\(-w(x_T(f)-x_B(f))>0\). At \(AZ=(1,0)\) it
+is \(-w(1-d)>0\).
+
+For the small branch fix
+\[
+ (a,b)=(2/3,1/3),\quad
+ D=(3/5,0),\quad V=(1/3,1/6).
+\]
+The choices \(w=-1/2,-3/4\) give areas
+\(1/60,-1/120\) at \(V\), respectively.
+At \(AZ\) the area is positive in both drawings.
+The exact replay checks the whole open
+hypergraph and the new reference segment in
+each case. Here \(V,W\) stay on opposite sides
+of the old \(Z\).
+\end{proof}
+
+The split \(B\) leaves one slot in each new
+hyperedge and leaves \(V\) a degree-one vertex
+off \(B\) throughout the large branch. It
+starts the renewable port below. The old
+\(AZ\) has degree two and serves only as a
+comparison mark in Proposition~\ref{prop:bypass}.
+The new output does not have a second open
+signal from this adapter.
+
+A different attempt deletes the seam vertex
+\(U\) from both old segments that contain it,
+hoping to free space on \(A,T\). This loses
+the old side constraint. With the small
+\(T\), \(V=(1/3,1/6)\) and \(D=(1/10,0)\),
+the choices
+\[
+ W=(5/4,-1/4)\quad\text{and}\quad
+ W=(-1/4,5/4)
+\]
+are both legal after deleting \(U\).
+The split on \(A\) only requires the remaining
+singleton \(W\) to be outside the interval
+from \(AZ\) to \(AC\). The two choices give
+opposite and same sides of \(Z\), respectively.
+Both full incidence tables are checked by the
+replay.
+
+\clearpage
+\section{A renewable oriented reference}
+
+An input port consists of a split support \(R\)
+with exclusive marks \(\{p\}\) and \(\{a\}\)
+and a private pair \(g_0,g_1\). Its oriented
+direction is from \(p\) to \(a\). Its signal \(S\)
+is off \(R\) and has degree one on an existing
+hyperedge. The port's side is the sign of
+\(\det(a-p,S-p)\). A reflection reverses every
+such sign together, so agreement between port
+signs is affine invariant.
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{c|c|c|c}
+\toprule
+Support & Before & After & Segment sizes after\\
+\midrule
+Old reference \(R\)&\(p\mid a\)&\(p,O\mid a,A\)&\(4,4\)\\
+New carrier \(L\)&absent&\(A,B\mid S,S'\)&\(4,4\)\\
+New reference \(R'\)&absent&\(O\mid B\)&\(3,3\)\\
+\bottomrule
+\end{tabular}
+\caption{One relay. The private pair on \(R\) is
+retained. New pairs belong only to their respective
+two \(L\) or two \(R'\) segments. The new vertices
+\(O,A,B\) and the consumed signal \(S\) have two
+incidences, while \(S'\) has one. No old pivot or
+anchor gains another incidence.}
+\label{tab:relay}
+\end{table}
+
+\begin{theorem}\label{thm:repeat}
+The relay of Table~\ref{tab:relay} is sound in
+every legal drawing. The oriented side of \(S\)
+on \(R\) agrees with the oriented side of \(S'\)
+on \(R'\), directed from \(O\) to \(B\).
+Every legal drawing of the input port can be
+extended with old marked coordinates unchanged,
+possibly trimming the input reference segments
+to their incident-point hulls. Other old
+segments can stay fixed. Each relay adds eight
+vertices and four hyperedges and leaves the
+same kind of input port at its new reference.
+\end{theorem}
+\begin{proof}
+The support intervals on \(R,R',L\) form a
+contact triangle at \(O,A,B\), with each mark
+excluded from the third support interval.
+Thus their three marked contacts are
+noncollinear. Let \(u,v\) be positive direction
+vectors on \(R,R'\). Relative to the origin
+\(O\), the two carrier anchors have coordinates
+\(\alpha u\) and \(\beta v\) with \(\alpha,\beta>0\)
+by the reference splits. Parameterize the
+carrier by
+\[
+ L(t)=\alpha(1-t)u+\beta t v .
+\]
+The split on the carrier puts \(S=L(t)\) and
+\(S'=L(s)\) strictly on the same exterior tail
+of \(L([0,1])\). Thus both \(t,s<0\) or both \(t,s>1\).
+It follows that
+\[
+ \det(u,L(t))\det(v,L(s))
+ =\alpha\beta\,t(s-1)\det(u,v)^2>0.
+\]
+This proves sign preservation without a
+generic-position assumption on the input.
+
+For extension, trim the two input reference
+segments to the hulls of their labelled vertices
+if needed. The common overlap interval is now
+exactly between \(g_0,g_1\). Both private points
+are excluded from all other old closed segments.
+Near the private point closer to \(p\) is a
+nonempty open interval in the exclusive
+part of the first segment, free of other old
+segments. The corresponding interval toward
+\(a\) gives an exclusive slot in the second
+segment. Put \(O\) and \(A\) in these slots.
+
+Choose \(A\) so the line \(AS\) is distinct from
+the old supporting lines and contains no other
+old mark. The finitely many lines through \(S\)
+excluded by these conditions meet the available
+interval in finitely many choices, since \(S\)
+is off \(R\). Set \(L=AS\).
+Pick \(B\) in \((A,S)\) on \(L\) away from the
+old supports, and so that \(R'=OB\) avoids every
+old mark and is distinct from the old supports.
+This again excludes
+only finitely many choices, since \(O\) and
+\(A\) are distinct and \(O\notin L\).
+Place \(S'\) on \(L\) near \(S\), past \(B\),
+away from the old supports. Then \(S,S'\)
+are on the same exterior tail of the two
+anchors. Place the two new overlap pairs in
+their gaps, away from all unrelated supports,
+and take the new interval hulls.
+This constructs precisely the listed
+incidences. For rational input the new points
+can all be rational.
+
+The new vertices consist of \(O,A,B,S'\)
+and the four private points. Each old reference
+segment gains one mark, and the old signal
+gains one incidence. The new reference segments
+have one exclusive mark each, their overlap
+pair, and a degree-one signal off the line.
+Hence the construction can be repeated.
+\end{proof}
+
+The replay installs this port on \(B=DW\), with
+\(p=D\), \(a=W\), \(S=V\), and attaches two
+consecutive relays. It checks the literal
+incidence table at 27 vertices and 14 segments,
+then at 35 vertices and 18 segments. These
+examples preserve all old segment endpoints
+at both attachments. The large branch gives a
+positive oriented signal for every input.
+A selected negative-area small-branch witness
+exhibits the other signal value.
+
+\clearpage
+\section{Two tracks and a common output}
+
+Use two copies of the carrier relay. An
+initial common reference has the split
+consisting of its two pivots against its two
+carrier anchors. Each track has its own
+intermediate reference. The second carriers
+meet one common final reference, whose split
+again puts both pivots in one block and both
+carrier anchors in the other. In the diamond
+below all references are directed from the
+pivot block to the anchor block. This makes
+their orientations consistent with the
+per-track definitions from the previous
+section. The format is specified in
+Table~\ref{tab:diamond}. A mark such as \(ZX\)
+is the contact of its two support labels.
+The six signal points are \(v_0,v_1,v_2\) and
+\(w_0,w_1,w_2\).
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{c|cc}
+\toprule
+Support & Exclusive block 0 & Exclusive block 1\\
+\midrule
+\(Z\)&\(ZX,ZY\)&\(ZF,ZH\)\\
+\(P\)&\(PX,PY\)&\(PG,PI\)\\
+\(X\)&\(ZX,PX\)&\(FX,GX\)\\
+\(Y\)&\(ZY,PY\)&\(HY,IY\)\\
+\(F\)&\(ZF,FX\)&\(v_0,v_1\)\\
+\(G\)&\(GX,PG\)&\(v_1,v_2\)\\
+\(H\)&\(ZH,HY\)&\(w_0,w_1\)\\
+\(I\)&\(IY,PI\)&\(w_1,w_2\)\\
+\bottomrule
+\end{tabular}
+\caption{The paired two-layer transfer with common
+input \(Z\) and common output \(P\). Each row
+has two additional private overlap points. All
+16 hyperedges have size four. The four end
+signals have degree one, and the other 30
+vertices have degree two.}
+\label{tab:diamond}
+\end{table}
+
+\begin{theorem}\label{thm:diamond}
+In every legal realization of Table~\ref{tab:diamond},
+\(v_0,w_0\) are on the same side of \(Z\) exactly
+when \(v_2,w_2\) are on the same side of \(P\).
+There are rational realizations with both side
+relations. If the second layer is omitted, the
+two intermediate reference ports are separate
+renewable ports: arbitrary legal drawings of that
+pair can continue in the separated port format
+and preserve the comparison of their oriented sides.
+\end{theorem}
+\begin{proof}
+Apply the area sign argument of
+Theorem~\ref{thm:repeat} twice to each track.
+The two track inputs use the same orientation
+on \(Z\), since the two anchors are after both
+pivots. The two track outputs also use the same
+orientation on \(P\). Thus the sign of the product
+of the two sides agrees at the input and output.
+The argument covers every legal realization,
+including cases where \(Z\) and \(P\) are parallel.
+
+For existence use the rational data in
+Appendix~\ref{sec:diamond}. Removing the second
+layer leaves the 20-vertex, ten-segment prefix
+with \(X,Y\) as open ports. For a separated
+continuation apply Theorem~\ref{thm:repeat}
+first to one port, then to the other. The
+new supports are fresh and the other old signal
+has no new incidence until its own attachment.
+The two output signs can therefore be compared
+again at their respective labeled orientations.
+The replay checks two paired continuations in
+each of the two signal modes.
+\end{proof}
+
+The final common reference \(P\) in the full
+diamond has four distinct shared contacts, and both of
+its hyperedges have size four. A new band with fresh
+supports would require a new pivot on \(P\) and a
+new carrier anchor on \(P\). Reusing an old label
+as either new contact would add a third incidence
+unless the corresponding old support were reused.
+In this interface even lengthening its forced
+overlap path leaves at most two external marks
+at each end~\cite{lineorders}. The common output
+is saturated in this construction. The repeatable
+paired output uses two separate oriented
+references.
+
+\begin{proposition}\label{prop:nonmerge}
+There are legal drawings of two separate open
+ports for which the two bands cannot enter a
+common new baseline without changing the
+old geometry. This remains true with all
+available input slots and with new private
+overlap points free to move.
+\end{proposition}
+\begin{proof}
+Take distinct parallel input references \(x=0\)
+and \(x=1\), with both signals strictly between
+them. These are legal port data: on each
+vertical reference put the pivot at height zero
+and the anchor at height two, with its overlap
+pair between them. Put the first signal at
+\((1/4,1)\), the second at \((3/4,1)\), each
+incident to its own vertical segment from
+height one to height three. The four segments
+on the input references are separate from
+these two signal segments.
+
+Suppose there were a common output line. Its
+two pivots with the input references have
+abscissae \(0\) and \(1\). Both incoming carrier
+anchors on the output would have to be left of
+\(0\) or both right of \(1\), by the required
+output split. The first carrier has its old
+anchor on \(x=0\) and its old signal at \(x=1/4\).
+A new anchor at \(x>1\) places this signal
+between the two anchors, which violates the
+carrier split. The second carrier has its old
+anchor on \(x=1\) and its old signal at \(x=3/4\).
+A new anchor at \(x<0\) has the same violation.
+Both permitted output orders are excluded.
+\end{proof}
+
+The fixed-geometry counterexample concerns the
+attempted reunion of a pair of separate ports.
+The examples with common references prove
+existence in both signal modes. For example a
+chosen reunion can be certified by checking
+the old reference slots for the two new pivots
+and two new anchors, drawing the common line
+through the selected pivots, and checking that
+both of its carrier contacts lie in the same
+extreme block and each old signal is on an
+exterior carrier tail. Choose the new overlap
+and signal points away from unrelated supports
+and check every retained incidence. We do not
+use a general common-output extension theorem.
+The general recognition complexity remains
+open~\cite[Section 7]{dobler}.
+
+\paragraph{Verification.}
+The \texttt{replay.py} program generates the
+exact literal incidence certificates under
+\texttt{results.json}. It verifies rank, point
+degrees, retained geometry in the single-lane
+attachments, the two-layer diamond in both
+modes, and two paired separated continuations
+from its prefix. The same program checks the
+old seam deletion and the fixed-geometry
+nonmerge example. In \texttt{ReferenceTransfer.lean},
+Lean checks the oriented-area identity and
+preservation, composition of the two sign
+comparisons, the old adapter calculations,
+and the parallel-reference obstruction.
+The text proves the passage from arbitrary
+literal incidences to these algebraic hypotheses
+and the geometric extension.
+
+\paragraph{AI use.}
+OpenAI Codex assisted mathematical derivation,
+certification, formalization and drafting.
+
+\clearpage
+\appendix
+\section{Rational data for both common-reference modes}
+\label{sec:diamond}
+
+Take \(Z:y=0\), \(P:y=10\), \(X:x=0\) and \(Y:x=1\).
+The carriers \(F,G\) pass through \(v_1=(12,-2)\)
+and the points \(FX=(0,12)\), \(GX=(0,14)\),
+respectively. The carriers \(H,I\) pass through
+\(w_1\) and \(HY=(1,13)\), \(IY=(1,15)\),
+respectively. Set \(w_1=(11,-5)\) for the
+same-side mode and \(w_1=(-7,22)\) for the
+opposite-side mode. All named line contacts are
+then intersections of the indicated supports.
+Choose \(v_0,v_2\) slightly beyond \(v_1\) on
+their tails away from the corresponding
+anchors on \(X\). Choose \(w_0,w_2\) in the
+same way using the anchors on \(Y\).
+The replay uses an exact dyadic choice and
+avoids intersections with unrelated supports.
+Private points are chosen in their open gaps.
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Mode & Signed areas of \(v_0,w_0\) on \(Z\) &
+ Signed areas of \(v_2,w_2\) on \(P\)\\
+\midrule
+Same side & \(-648/7,\ -144\)&\(-60,\ -75\)\\
+Opposite sides & \(-648/7,\ 1908/7\)&\(-60,\ 93/2\)\\
+\bottomrule
+\end{tabular}
+\caption{Areas use the directed reference from \(ZX\)
+to \(ZF\) and from \(PX\) to \(PG\), respectively.
+These normalizations are for the two exact
+witnesses.}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \&
+Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{side}
+C. C. Hsu. \emph{Gluing Same-Side and Opposite-Side
+Constraints at Rank Four}. Local research draft at
+revision \texttt{4d9f306}, 2026.
+
+\bibitem{lineorders}
+C. C. Hsu. \emph{A Line-Order Reduction for Rank-Four
+Segment Representability}. Research manuscript, 2026.
+\end{thebibliography}
+\end{document}

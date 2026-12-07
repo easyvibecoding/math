@@ -1,0 +1,154 @@
+{
+  "broken_tap_ring": {
+    "5": {
+      "certified_relations": 2,
+      "full_direction_rank": 27,
+      "guaranteed_relations": 2,
+      "leaf_paths_dropped_for_count": 1,
+      "literal_pairs": 1770,
+      "outside_components": 1,
+      "points": 59,
+      "segments": 30,
+      "supports": 15
+    },
+    "7": {
+      "certified_relations": 2,
+      "full_direction_rank": 39,
+      "guaranteed_relations": 2,
+      "leaf_paths_dropped_for_count": 1,
+      "literal_pairs": 3486,
+      "outside_components": 1,
+      "points": 83,
+      "segments": 42,
+      "supports": 21
+    },
+    "9": {
+      "certified_relations": 2,
+      "full_direction_rank": 51,
+      "guaranteed_relations": 2,
+      "leaf_paths_dropped_for_count": 1,
+      "literal_pairs": 5778,
+      "outside_components": 1,
+      "points": 107,
+      "segments": 54,
+      "supports": 27
+    }
+  },
+  "chord_diagrams": {
+    "1": {
+      "clique_component": 1
+    },
+    "2": {
+      "clique_component": 3
+    },
+    "3": {
+      "clique_component": 12,
+      "pass": 3,
+      "perturbed_extensions": 0
+    },
+    "4": {
+      "clique_component": 79,
+      "pass": 26,
+      "perturbed_extensions": 0
+    },
+    "5": {
+      "clique_component": 698,
+      "pass": 247,
+      "perturbed_extensions": 50
+    },
+    "6": {
+      "clique_component": 7512,
+      "pass": 2883,
+      "perturbed_extensions": 1286
+    }
+  },
+  "high_cut_quartic": {
+    "certified_relations": 4,
+    "full_direction_rank": 14,
+    "literal_pairs": 648,
+    "points": 36,
+    "segments": 18,
+    "supports": 9
+  },
+  "near_quartic_one_cycle": {
+    "certified_relations": 3,
+    "full_direction_rank": 14,
+    "guaranteed_relations": 2,
+    "leaf_paths_dropped_for_count": 0,
+    "literal_pairs": 630,
+    "outside_components": 0,
+    "points": 35,
+    "segments": 18,
+    "supports": 9
+  },
+  "near_quartic_two_cycles": {
+    "certified_relations": 3,
+    "full_direction_rank": 14,
+    "literal_pairs": 630,
+    "points": 35,
+    "segments": 18,
+    "supports": 9
+  },
+  "nonconstant_port_control": {
+    "distinct_projection_words": 5,
+    "literal_pairs": 336,
+    "port_words_for_matchings": [
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        false,
+        false,
+        true
+      ]
+    ]
+  },
+  "projection_word_controls": {
+    "enclosing_origin": 192,
+    "open_halfplane": 192
+  },
+  "two_circuit_cut_port_control": {
+    "distinct_projection_words": 4,
+    "literal_pairs": 1836,
+    "port_words_for_matchings": [
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  "unit_stress_only_negative": {
+    "clique": [
+      0,
+      1
+    ],
+    "literal_pairs": 96,
+    "points": 12,
+    "segments": 8,
+    "supports": 6
+  }
+}

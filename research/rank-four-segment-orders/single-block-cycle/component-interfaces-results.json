@@ -1,0 +1,199 @@
+{
+  "matching": [
+    {
+      "between_removed_poles": 3,
+      "cycle": [
+        0,
+        10,
+        1,
+        2,
+        11,
+        3,
+        4,
+        10,
+        5,
+        6,
+        11,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15
+      ],
+      "joint_assignments": 4096,
+      "literal_pairs": 396,
+      "middle_returns": 4,
+      "points": 22,
+      "segments": 18,
+      "supports": 16,
+      "unmarked_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          15
+        ]
+      ]
+    },
+    {
+      "between_removed_poles": 1,
+      "cycle": [
+        0,
+        20,
+        1,
+        2,
+        21,
+        3,
+        4,
+        5,
+        20,
+        6,
+        7,
+        8,
+        21,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "joint_assignments": 4096,
+      "literal_pairs": 480,
+      "middle_returns": 2,
+      "points": 24,
+      "segments": 20,
+      "supports": 18,
+      "unmarked_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          13,
+          15
+        ]
+      ]
+    },
+    {
+      "between_removed_poles": 0,
+      "cycle": [
+        0,
+        20,
+        1,
+        21,
+        7,
+        2,
+        21,
+        3,
+        4,
+        20,
+        5,
+        6,
+        8,
+        9
+      ],
+      "joint_assignments": 256,
+      "literal_pairs": 252,
+      "middle_returns": 2,
+      "points": 18,
+      "segments": 14,
+      "supports": 12,
+      "unmarked_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          9
+        ]
+      ]
+    }
+  ],
+  "skeleton": {
+    "branch": {
+      "active_counts": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "fixed_supports": 3,
+      "literal_pairs": 432,
+      "points": 24,
+      "segments": 18,
+      "supports": 15
+    },
+    "cycle": {
+      "active_counts": [
+        2,
+        2,
+        2
+      ],
+      "fixed_supports": 3,
+      "literal_pairs": 216,
+      "points": 18,
+      "segments": 12,
+      "supports": 9
+    },
+    "three_active_control": {
+      "private_piece_active": [
+        0,
+        1,
+        2
+      ],
+      "skeleton_supports": [
+        0,
+        1,
+        2
+      ]
+    }
+  }
+}

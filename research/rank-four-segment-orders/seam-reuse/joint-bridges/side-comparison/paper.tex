@@ -1,0 +1,1310 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={Comparing Oriented Sides in Rank-Four Segment Representations},
+  pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Comparing Oriented Sides in Rank-Four Segment Representations}
+\author{Chia Chuan Hsu}
+\date{6 December 2026 \\ Local research draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare the oriented sides of two signals on separate reference lines using only incidences in the non-strict segment model of rank four and point degree two. Two carriers transmit the signs to one auxiliary reference whose prescribed blocks impose agreement or disagreement in every legal drawing. Direct comparison cannot attach to co-oriented parallel references in the disagreement mode. A relay on each lane allows exact extensions of selected fixed inputs in both modes. Comparisons glued around a signed cycle admit a rational realization exactly when the cycle has an even number of disagreements. A separate relay transmits an oriented turn between intersecting supports and extends every nondegenerate input of its stated type. On a core cycle of at least four supports, all combinations of signs at the defined open ports have rational realizations. A two-row placement theorem and an elimination rule construct networks of three-ear frames with changed splits.
+\end{abstract}
+
+\section{Literal segments and labelled directions}
+
+A representation places distinct labelled points and distinct closed segments in the plane. A labelled point belongs to a segment exactly when prescribed by the hypergraph. Intersections and overlaps between segments are permitted. Dobler et al.~\cite[Section~7]{dobler} ask for the complexity of this recognition problem at rank four and maximum point degree two. Theorem~\ref{thm:compare} gives a local sign constraint and Theorem~\ref{thm:cycle} classifies its cyclic compositions. Proposition~\ref{prop:parallel} addresses the stronger request of extending a prescribed drawing. Theorem~\ref{thm:turn-relay} gives a renewable turn interface with a general nondegenerate extension. Theorem~\ref{thm:cycle-arms} describes the signs at a different collection of ports on a support cycle.
+
+A row \(X\mid Y\) describes two segments on a support, with two private shared marks added to each of \(X\) and \(Y\). The common marks force the segments to be collinear. When each exclusive block is nonempty, neither segment contains the other. Along the line, each block lies in the exclusive interval of its own segment. All points of one block are strictly before all points of the other, up to reversal of the line. The union of the segments is an interval and contains every mark on the row.
+
+An open port has reference row \(\{p\}\mid\{a\}\) and a signal \(S\) off the reference with one existing incidence on a different support. The direction from pivot \(p\) to anchor \(a\) is part of the labelled interpretation of the row. Its sign is \(\operatorname{sgn}\det(a-p,S-p)\). A global affine reflection reverses both signs in a comparison. No choice of coordinate direction can reverse just one of the two signs while keeping the two directed port vectors fixed.
+
+\section{A comparison on separate references}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Support & First block & Second block\\
+\midrule
+Old reference \(R_i\) & \(p_i,O_i\) & \(a_i,A_i\)\\
+Carrier \(L_i\) & \(A_i,B_i\) & \(S_i,U\)\\
+Auxiliary \(P\), agreement & \(O_1,O_2\) & \(B_1,B_2\)\\
+Auxiliary \(P\), disagreement & \(O_1,B_2\) & \(B_1,O_2\)\\
+\bottomrule
+\end{tabular}
+\caption{The first two rows are used for both \(i=1,2\). Use one of the last two rows. Every row also has its own private overlap pair, retained on each old reference. Only \(P\) is shared between the two contact triangles as a support.}
+\label{tab:comparison}
+\end{table}
+
+\begin{theorem}\label{thm:compare}
+In every legal drawing of the incidences in Table~\ref{tab:comparison}, the two oriented port signs agree in the agreement mode and disagree in the disagreement mode. The input references remain distinct. No prescribed coordinates, assigned line directions beyond the labelled blocks, or planarity conditions are necessary.
+\end{theorem}
+\begin{proof}
+For each lane, \(O_i,A_i,B_i\) lie on the three pairs of \(R_i,L_i,P\). These contacts are noncollinear. If they were collinear, their middle point would lie in the union interval of the third row, which forbids that incidence. In particular all three supports in a lane are distinct. If \(R_1=R_2\) as supporting lines, their two distinct contacts \(O_1,O_2\) with \(P\) would imply \(R_1=P\), also impossible.
+
+Center coordinates at \(O_i\). Let \(u_i\) be a positive direction on \(R_i\) from its pivot block to its anchor block, and \(v_i\) a positive direction on \(P\) from \(O_i\) to \(B_i\). The two anchors are \(A_i=\alpha_i u_i\) and \(B_i=\beta_i v_i\) with \(\alpha_i,\beta_i>0\). The carrier is parameterized by
+\[
+ C_i(t)=\alpha_i(1-t)u_i+\beta_i t v_i.
+\]
+The split on \(L_i\) places \(S_i=C_i(t_i)\) and \(U=C_i(s_i)\) on the same exterior ray of \(C_i([0,1])\). The oriented-area transfer calculation of~\cite{transfer} gives
+\[
+ \det(u_i,C_i(t_i))\det(v_i,C_i(s_i))
+ =\alpha_i\beta_i\,t_i(s_i-1)\det(u_i,v_i)^2>0.
+\]
+Thus the input sign equals the sign of \(U\) on the locally directed auxiliary. This proof also applies to a larger reference row if the two marks \(O_i,A_i\) belong to its pivot and anchor blocks.
+
+Let \(o_i,b_i\) be scalar coordinates on \(P\) in either affine orientation. The value \(\det(w,U-O_i)\) for the common positive vector \(w\) on that axis is independent of \(i\) and nonzero. Hence the product of the two port signs has the sign of \((b_1-o_1)(b_2-o_2)\). The two forms of the \(P\) split make this product strictly positive and strictly negative, respectively. Block ordering is a consequence of literal incidence, so independently reversing the orientation used in a calculation cannot change the forced comparison.
+\end{proof}
+
+Each old reference segment gains one vertex and has size four. The old signals \(S_i\) gain one incidence each. The old pivot, anchor, and private points gain none. The new points \(O_i,A_i,B_i\) each join exactly their two named rows. The point \(U\) joins the two carrier rows only. Each of the six new private points belongs just to its own two segments. Thus the direct construction adds 13 vertices and six segments, keeping rank four and point degree at most two. It does not add a degree-one signal for a third comparison.
+
+\section{Extension with an input drawing held fixed}
+
+\begin{proposition}\label{prop:parallel}
+The direct disagreement comparator admits no extension of two parallel co-oriented input references. In the earlier two-signal fixed input with references \(x=0,1\) directed upward, pivots at height \(0\), anchors at height \(2\), overlap marks at heights \(1/2,1\), and signals \((1/4,1),(3/4,1)\), the prescribed relation is disagreement. The direct comparator in either mode cannot extend that input even if old segment endpoints may change while the marks remain fixed.
+\end{proposition}
+\begin{proof}
+Normalize the parallel axes to \(x=0,1\), in the upward orientation, and write \(h(x,y)=y-y_P(x)\) for the residual from the line through the two pivots \(O_1,O_2\) of the comparison. Let \(a_i=h(A_i)>0\). On \(P\) use the \(x\) coordinate. Since \(O_1\) has coordinate \(0\) and \(O_2\) coordinate \(1\), the crossed blocks require \(b_1>0\), \(b_2<1\), and \(b_2<b_1\). Write \(U=(1-t_i)A_i+t_iB_i\). Exclusivity puts \(t_i<0\) or \(t_i>1\). The sign of \(h(U)=(1-t_i)a_i\) is common, so the two parameters are on the same exterior ray. For \(t_1,t_2<0\), the first lane gives \(x(U)=t_1 b_1<0\) and the second gives \(x(U)=1+t_2(b_2-1)>1\). For \(t_1,t_2>1\), these coordinates instead imply \(x(U)>b_1>b_2>x(U)\). Both are impossible.
+
+For the specified fixed input, let \(o_i=y(O_i)<1/2\) and \(c_i=y(A_i)>1\). These inequalities follow from the unchanged overlap marks. If \(o_1\le o_2\), the height of \(P\) at the first signal is at least \(o_1\) and at most \(o_2\), so its signal residual lies strictly between \(0\) and \(c_1-o_1\), the first anchor residual. If \(o_2\le o_1\), the corresponding statement holds for the second lane. In either case the residual vanishes along the ray from that anchor toward its signal only at a parameter strictly larger than the signal's parameter. This would put the signal between the two carrier anchors, forbidden by the split on \(L_i\) in both modes. The original sign areas are \(-1/2,+1/2\).
+\end{proof}
+
+\begin{proposition}\label{prop:buffer}
+A relay on each lane followed by the comparator extends the fixed parallel example of Proposition~\ref{prop:parallel} in the disagreement mode. Moving only the right signal and its old owner segment one half unit right gives an agreement input with an extension in the agreement mode. The extensions keep all twelve original point coordinates and all six original segment hulls. For each mode the construction works on an open relative neighbourhood of its input drawing with its old incidence structure, which includes nonparallel examples.
+\end{proposition}
+\begin{proof}
+Use the relay of~\cite{transfer} at both ports. For \(i=1,2\), put its input contacts on \(x=i-1\) at heights \(1/4\) and \(3/2\), calling the upper contact \(a_i^*\). Let \(b_i^*\) be the midpoint of \(a_i^* S_i\). The new reference \(N_i\) joins the lower contact to \(b_i^*\). Choose its private marks at heights \(7/16,1/2\). The new signal \(S_i^*\) is at parameter \(12/5\) on \(a_i^*+t(S_i-a_i^*)\) in the disagreement example and at parameter \(8\) in the agreement example. In both cases \(S_i,S_i^*\) are past the two carrier anchors. The comparator joins the two distinct \(N_i\), with \(P:y=3/8\). Take \(U=(1/2,-9/2)\) in the disagreement case and \(U=(4,-10)\) for agreement. Each new carrier through \(U,S_i^*\) gives \(A_i\) at its intersection with \(N_i\) and \(B_i\) at its intersection with \(P\). Their exact auxiliary coordinates and input areas are listed in Table~\ref{tab:witness}. All marks and segment hulls, including the remaining private marks, are recorded in \texttt{results.json}. The exact rational replay checks every prescribed incidence and every unrelated point--segment pair. The completed extension has 41 vertices and 20 segments.
+
+For nearby drawings choose the original relay contacts by the same fixed affine interpolations on the old split segments, and choose \(b_i^*, S_i^*\) by the same formulas. Choose \(O_i\) and the new reference pins by fixed affine interpolations on \(N_i\). The line \(O_1O_2\) varies continuously. Keep the chosen \(U\) and compute the new carrier intersections continuously. All required intersections are transverse at the examples. Place the remaining private marks by the strict affine weights used in that example. Point distinctness, the strict block gaps and the nonincidences with closed segments all persist for sufficiently small perturbations of that incidence drawing. This holds with the coordinates of each perturbed input fixed during its extension. The newly added intermediate anchor segments may be enlarged when the comparator is attached. The construction does not assert an extension for arbitrary fixed input geometry.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Input mode & Auxiliary order and \(x\)-coordinates & Original areas\\
+\midrule
+Disagreement & \(O_1(1/64), B_2(51/128), B_1(77/128), O_2(63/64)\) & \(-1/2,\,1/2\)\\
+Agreement & \(O_1(1/64), O_2(65/64), B_1(37/30), B_2(157/60)\) & \(-1/2,\,-1/2\)\\
+\bottomrule
+\end{tabular}
+\caption{The two original parallel-input extensions after one relay per lane. The replay also checks them with the right input reference tilted.}
+\label{tab:witness}
+\end{table}
+
+\section{A cyclic composition with an exact criterion}
+
+Consider a loopless signed graph \(G\) of maximum degree two without isolated vertices. Parallel graph edges are allowed. Each graph vertex \(v\) has a shared reference row \(R_v\) and a single signal \(S_v\). For an edge \(e=vw\), make a new auxiliary \(P_e\), two new carriers and a new point \(U_e\). Denote the lane marks by \(O_{ev},A_{ev},B_{ev}\) and \(O_{ew},A_{ew},B_{ew}\). The reference row is
+\[
+ R_v\quad \{O_{ev}:e\ni v\}\;\mid\;\{A_{ev}:e\ni v\}.
+\]
+The carrier on lane \(v\) has split \(\{A_{ev},B_{ev}\}\mid\{S_v,U_e\}\), and the auxiliary follows Table~\ref{tab:comparison} with agreement for a positive edge and disagreement for a negative edge. These sets and their private pairs specify the hypergraph \(H(G)\), without geometric restrictions. A shared \(S_v\) belongs to one carrier per incident graph edge and has no separate owner segment.
+
+\begin{theorem}\label{thm:cycle}
+The hypergraph \(H(G)\) has rank at most four and maximum point degree at most two. It has a legal segment drawing if and only if every cycle of \(G\) has an even number of negative edges. In the affirmative case a rational drawing with \(O(\log(N+2))\) bits per coordinate can be constructed in polynomial time for \(N=|V(G)|+|E(G)|\). For an \(n\)-edge cycle, including the two-edge multigraph cycle, \(H(G)\) has \(16n\) vertices and \(8n\) segments.
+\end{theorem}
+\begin{proof}
+Each reference block has size \(\deg_G(v)\) before adding its two private marks. Every other block has size two before adding its private marks. Each \(S_v\) has degree \(\deg_G(v)\). Every \(O_{ev}, A_{ev}, B_{ev}\) has one incidence on its designated carrier or reference and one on its other designated row. Every \(U_e\) belongs to its two carriers, and private pair members belong exactly to their row's two segments. On a cycle there are \(4n\) rows, \(7n\) lane contacts and auxiliary signals, \(n\) shared signals and \(8n\) private marks.
+
+In any legal drawing both edges at a shared reference use the same pivot-to-anchor direction and the same point \(S_v\). Theorem~\ref{thm:compare} shows that the sign product for the two endpoints of each graph edge is its label. Multiplying around a cycle makes every vertex sign occur twice, proving the necessity. This excludes an odd number of disagreements in any drawing, even if separate contacts happen to have a different order within their own block.
+
+For sufficiency choose vertex signs such that their products equal the edge signs. The assignment is obtained by propagation along paths and closes on cycles exactly by the parity condition. This is the usual balance criterion for signed graphs~\cite{harary}. We give geometry that realizes the assignment. Use the following two prototype reference lines and signals, taken from the disagreement example of Table~\ref{tab:witness}.
+\[
+\begin{array}{ll}
+ R_-:x=(y-1/4)/8, & S_-=(3/5,3/10),\\
+ R_+:x=1-(y-1/4)/8, & S_+=(2/5,3/10).
+\end{array}
+\]
+The common prototype auxiliary is \(y=3/8\) and the common prototype point is \((1/2,-9/2)\). For each type the pivot contact has height \(3/8\) and the anchor contact height \(6\). On the auxiliary the contact coordinates are \((o_-,b_-)=(1/64,77/128)\) and \((o_+,b_+)=(63/64,51/128)\). Two copies of the same type strictly separate the \(O\)-block from the \(B\)-block. Two unlike types strictly separate the crossed blocks, including when the two lanes are exchanged. In all cases the carrier separates its two anchor contacts from its two signals. The only coincident marks in this prototype can be separated by the choices below. Its strict inequalities concern different blocks, so those inequalities have a common open neighbourhood for every combination of types.
+
+Give each graph vertex a distinct rational support close to the reference of its assigned type and a distinct rational \(S_v\) close to its signal, off all chosen references. Process graph edges one at a time. Choose the height of a new horizontal \(P_e\) near \(3/8\) so that it contains no previously placed mark (including any \(S_v\)). Exclude the heights of intersections of its two endpoint references with any other existing support. This excludes finitely many heights and ensures its newly marked pivots lie on the intended supports only. Then choose \(U_e\) near the prototype point off every existing support. For each lane, the line through \(S_v\) and \(U_e\) must avoid all other placed marks and the finite set of intersections of the designated reference or auxiliary with unrelated existing supports. These restrictions exclude finitely many lines for \(U_e\), since \(S_v\) is off both its new auxiliary and its own reference. Exclude parallelism of the carrier with its intended reference or auxiliary as well. The two new carriers are distinct because neither passes through the other lane's \(S\), and meet only at \(U_e\); their new marked contacts on the reference or auxiliary are therefore distinct from each other's. The construction keeps every previously placed incidence, and the new marks occur exactly on their designated supports. Ordinary unmarked intersections are immaterial.
+
+All choices can be rational. The anchors remain above all pivots on each reference, the carrier splits retain their strict gaps, and each auxiliary realizes its appropriate split because of the open prototype conditions. Finally choose each private overlap pair in its open gap avoiding all other support lines and old points, and take the two closed hulls. This gives exactly the hypergraph's incidences. Distinct rows have distinct supports by the construction, and the two hulls on a row differ because each has an exclusive mark. Thus the drawing is legal.
+
+The neighbourhoods of the two prototypes can be fixed rational boxes, independently of \(G\). Use small distinct horizontal shifts for the references and for the signal coordinates in each type. The height and overlap-point choices exclude \(O(N)\) scalar values at a time. The choice of \(U_e\) excludes \(O(N)\) affine lines. A rational grid with \(m\) choices per coordinate in its box has \(m^2\) points, at most \(m\) on any excluded line, so a grid with \(m\) larger than the number of exclusions suffices. Each selected grid parameter has \(O(\log(N+2))\) bits. Intersections for new contacts use a bounded number of rational operations on these parameters and the original reference and signal coordinates. Earlier intersections are used only to reject candidates. The private pins then use one rational interpolation inside their gap. All resulting coordinates and hull endpoints have the stated bit bound. Enumerating the grids and checking all exclusions takes polynomial time.
+\end{proof}
+
+The two-edge cycle is an explicit two-comparison join. The two copies share only the two reference rows, their private overlap pairs and the two signal points. The original pivot and anchor labels of an \emph{open} port are not reused as extra contacts here. Instead each copy supplies one of the two pivots and one of the two anchors. The three-edge controls replay 48 vertices and 24 segments for zero or two crossed comparisons. The same six shared reference segments and the same contact pattern, with one crossed comparison, give the first simple-cycle obstruction in this construction. Deleting any one comparison and its incident marks leaves a path covered by the sufficiency proof.
+
+\section{A renewable turn on two intersecting references}
+
+Orient each split support from its first labelled block
+to its second. A turn input consists of two such rows
+\(A,B\) with a shared exclusive mark \(Q\).
+On \(A\), the block of \(Q\) has size two and the
+other block has size one. On \(B\), both blocks
+have size one. The turn is
+\(\sigma=\operatorname{sgn}\det(u_A,u_B)\) for
+positive direction vectors \(u_A,u_B\) on those rows.
+Call it nondegenerate if the supporting lines are distinct.
+The shared mark makes distinct supports transverse.
+
+\begin{theorem}[Turn relay]\label{thm:turn-relay}
+Add \(X\) to the block of \(A\) opposite \(Q\)
+and \(Y\) to either block of \(B\).
+Add a split row \(W\) with exclusive marks \(X\mid Y\).
+In every legal extended drawing both the input
+\((A,B)\) and the output \((B,W)\) are nondegenerate.
+The output turn is \(\sigma\) if \(Q\) is in the
+first block of \(A\) and \(-\sigma\) if it is in
+the second. Reversing the named blocks on \(W\)
+reverses the output turn. The output has the
+same input type, now with shared mark \(Y\).
+Every nondegenerate legal input extends with all
+old marks fixed. The old rows may first be trimmed
+to their marked-point hulls. The addition has
+four new marks and two new segments.
+\end{theorem}
+
+\begin{proof}
+The points \(Q,X,Y\) are noncollinear. Otherwise
+their middle point would lie on the union of
+segments on the third row, to which it does not
+belong. The two segments of a split row overlap
+and their union contains the hull of its row marks.
+Write \(X=Q+xu_A\) and \(Y=Q+yu_B\). The output
+vector on \(W\) is \(yu_B-xu_A\), so
+\begin{equation}\label{eq:turn-dets}
+\begin{aligned}
+\det(u_A,u_W)&=y\,\det(u_A,u_B),\\
+\det(u_B,u_W)&=x\,\det(u_A,u_B).
+\end{aligned}
+\end{equation}
+The sign of \(x\) is positive for \(Q\) in
+the first block of \(A\) and negative otherwise.
+Each of \(X,Y\) has exactly two
+incidences, the old mark \(Q\) receives none, and
+the new private pair belongs just to the two
+segments of \(W\). Row \(A\) is full. Row \(B\)
+has a size-two block at \(Y\) and a size-one
+opposite block, while \(W\) has two singletons.
+
+For extension, in a required exclusive block
+there is a small open interval from its nearer
+private overlap mark toward that block. After
+trimming, it lies inside its own segment and
+outside the other segment of the row. Its
+private end does not belong to any unrelated
+old closed segment, so an open subinterval
+avoids all those segments. Choose \(X\) and \(Y\)
+in the two corresponding intervals, avoiding all
+old marked positions. Since \(X\) is off \(B\),
+each forbidden old mark excludes at most one
+\(Y\) from the pencil through \(X\). Choose
+\(W=XY\) distinct from every old supporting line.
+Two new private marks can be chosen strictly
+between \(X\) and \(Y\) away from all old supports.
+The resulting hulls on \(W\) have exactly the
+specified marks. All choices can be rational
+for rational input.
+\end{proof}
+
+Coincident input supports can be legal in
+isolation. On the horizontal axis use \(Q=0\),
+with \(A\)'s other exclusive marks at \(-1,-4\)
+and \(B\)'s at \(4\). The private pairs
+\((-2,-3)\) and \((1,2)\) give a legal input.
+In this fixed drawing \(Q,X,Y\) must be collinear,
+so the relay cannot be added. Two distinct fresh
+copies cannot branch directly at the same
+nondegenerate input either. Each would use
+the unique remaining slot on \(A\). Identifying
+the two new marks there would give the
+mark three incidences.
+
+\begin{proposition}[Writing and reading a turn]\label{prop:turn-io}
+A legal open side port with its signal off the
+reference extends to an input of
+Theorem~\ref{thm:turn-relay} with the same sign.
+Conversely, a nondegenerate turn input extends
+to an open side port. Its sign equals the input
+turn times \((-1)^{i+j}\), where \(i,j\in\{0,1\}\)
+are the block indices of the shared mark on
+the first and second input supports. Both
+constructions fix old marks after optional
+trimming and preserve the rank and point degree.
+\end{proposition}
+\begin{proof}
+For writing, add a point \(Q\) in the anchor
+block of the old reference. Make a new row
+with split \(Q\mid S\) for the old signal \(S\).
+The direction \(S-Q\) on the new row has the
+same signed area against the old reference
+direction as \(S-p\). The old reference
+now has a size-two block at \(Q\).
+The signal gains its second incidence.
+This adds three points, including the overlap
+pair, and two segments. Choose \(Q\) in the
+same type of interval as in the relay proof.
+Since \(S\) is off the reference its pencil
+through these choices can avoid old marks
+other than \(S\).
+
+For reading, choose a pivot \(P\) on \(A\)
+opposite the block of \(Q\), and a new anchor
+\(T\) and signal \(S\) respectively in the
+opposite and same blocks of \(Q\) on \(B\).
+Use the split \(P\mid T\) on the new
+reference. The points \(Q,P,T\) force a
+noncollinear triangle in any extended
+drawing. Writing \(Q=0,\ P=p u_A,\ T=a u_B\)
+and \(S=s u_B\), the signed area of the
+output port is \(p(a-s)\det(u_A,u_B)\).
+The first two factors have signs \((-1)^i\)
+and \((-1)^j\) respectively. The new marks
+\(P,T\) are doubly incident and \(S\) is
+singly incident. There are five added marks
+and two added segments. The interval and
+pencil choices from the relay proof give
+the required extension.
+\end{proof}
+
+\section{Sign freedom at open ports on a support cycle}
+
+Use \(n\) core supports \(L_i\), indexed modulo
+\(n\), and mark the cycle contacts
+\(C_i=L_i\cap L_{i+1}\). On \(L_i\) use
+\(C_{i-1}\) in the first block and \(C_i\) in
+the second. An arm at corner \(i\) adds
+a reference with split \(P_i\mid A_i\).
+Place \(P_i\) in the first block of \(L_i\)
+and \(A_i\) in the second block of \(L_{i+1}\).
+Its signal \(S_i\) is an exclusive mark in
+the second block of \(L_i\) or the first block
+of \(L_{i+1}\). It has just one incidence.
+Choose the owner of each signal and require
+that no exclusive block exceeds two marks.
+The arm is an open port for the comparison
+of Theorem~\ref{thm:compare}.
+
+\begin{theorem}[Independent cycle ports]\label{thm:cycle-arms}
+Every legal drawing of an arm gives a port sign
+opposite the turn from \(L_i\) to \(L_{i+1}\).
+For \(n=3\), all arms have the same sign.
+For \(n\geq4\), every joint sign assignment
+of budget-compatible arms has a rational
+realization of the original incidences.
+\end{theorem}
+
+\begin{proof}
+The three contacts of \(L_i,L_{i+1},P_iA_i\)
+are noncollinear by the middle-point argument.
+Take \(C_i=0\), \(P_i=p u\) and \(A_i=a v\)
+with \(p<0<a\) and directed core vectors \(u,v\).
+If \(S_i=s u\), then \(s>p\) and the port area
+is \(-a(s-p)\det(u,v)\). If \(S_i=s v\), then
+\(s<a\) and the area is \(p(a-s)\det(u,v)\).
+Both scalar factors are negative. On a core
+triangle all three directed turns have the
+sign of its orientation.
+
+For \(k\) arms their core slots satisfy
+\(3k\leq 2n\). Give unassigned turns the
+majority sign among the prescribed turns.
+After a global reflection if needed, the word
+has at least \(n-\lfloor k/2\rfloor\geq3\)
+positive turns. Start with a strictly convex
+rational polygon having one vertex per positive
+turn. Between successive such vertices, use
+rational samples at increasing \(t\) of
+\[
+           p+td+\varepsilon t(1-t)Jd,
+\]
+where \(d\) is the side vector and \(J\)
+is a counterclockwise quarter-turn. The
+slope along \(Jd\) decreases strictly,
+so inserted turns are negative. For small
+\(\varepsilon>0\) the original turns stay
+positive. A small rational generic perturbation
+keeps all signs and makes the side lines
+pairwise nonparallel and nonconcurrent in triples.
+
+Use these sides as the \(L_i\) and choose each
+new core mark near the corner of its block.
+Choose successive pivots and anchors so the
+new reference misses every unrelated old
+mark, and so its anchors lie off unrelated
+supports. These exclusions remove finitely
+many choices in each interval. Choose the
+signals in their required blocks by the
+same finite avoidance. Add the private
+overlap pairs in the block gaps. The marked
+hulls give exactly the incidences of the
+open ports. There are \(3n+5k\) marks
+and \(2(n+k)\) segments.
+\end{proof}
+
+\begin{proposition}[Bounds for related cores]\label{prop:turn-budgets}
+An edge-connected union of core triangles can
+carry at most two arms costing three core
+slots each. For a six-support core cycle with
+one chord, all sign triples occur at three
+arms of the specified type whenever their
+slot allocation fits.
+\end{proposition}
+
+\begin{proof}
+A triangle union connected by shared edges
+has at least \(2n-3\) edges. Start with one
+triangle and add adjacent triangles, each
+new vertex requiring two new edges. This
+leaves at most six free core slots.
+
+For six supports rotate and reflect the chord
+to \(02\) or \(03\). Use the parametrization
+on each core side with its incoming corner at
+zero and outgoing corner at one. A chord
+must have parameter less than one in the
+first block, and greater than zero in the
+second. In that case choose the arm marks
+near the two corners by the preceding proof.
+The replay enumerates the four chord block
+choices, all three distinct arm positions,
+and both signal owners at each arm. It
+checks the eight sign triples wherever the
+slots fit. The 64 rational core certificates
+lift to 96 literal drawings, verified at
+58,752 point--segment pairs.
+\end{proof}
+
+\section{Comparing two frames through three shared rows}
+
+For a frame, take three cyclic core supports
+\(A_i\) with marked corners \(Q_i=A_i\cap A_{i+1}\).
+Add three exterior rows \(E_i\) with split \(X_i\mid Y_i\).
+The core split on \(A_i\) is
+\(\{Q_{i-1},X_i\}\mid\{Q_i,Y_{i-1}\}\).
+Define the frame orientation \(\sigma\) by
+successive directed core sides.
+
+The three \(Q_i\) are noncollinear in every
+legal drawing by the middle-point argument.
+Write \(u_i=Q_i-Q_{i-1}\). For \(s_i,t_i>0\),
+the chosen blocks give
+\[
+ X_i=Q_i-s_i u_i,\qquad
+ Y_i=Q_i+t_i u_{i+1},\qquad
+ e_i=Y_i-X_i=s_i u_i+t_i u_{i+1}.
+\]
+The other comparison on \(A_i\) gives
+\(s_i+t_{i-1}>1\). As the three \(u_i\)
+sum to zero, their successive determinants
+equal the same nonzero number \(D\).
+With \(r_i=s_i/t_i\) one obtains
+\[
+ \det(e_i,e_{i+1})
+   =D\,t_i t_{i+1}(r_i r_{i+1}-r_i+1).
+\]
+If the parenthesis is nonpositive, then
+\(r_i>1\) and \(r_{i+1}<1\).
+This cannot hold at two cyclic positions.
+At least two successive exterior determinants
+therefore have the frame sign \(\sigma\),
+even when one pair of exterior rays is parallel.
+
+\begin{theorem}[Three shared rows]\label{thm:ear-frames}
+Take two frames and identify their three
+exterior rows by any permutation \(\pi\).
+On a shared row, put both marks of type \(X\)
+in the first block and both of type \(Y\)
+in the second, or exchange the two block
+roles of the second frame. If the choice is
+uniform across all three rows, the product of
+the two frame orientations is
+\(\operatorname{sgn}(\pi)\) in every legal
+realization. If the choice is mixed, either
+product has a rational realization. The
+allowed product in each uniform case also has
+a rational realization.
+\end{theorem}
+
+\begin{proof}
+The nine supports have four exclusive marks
+each. Every contact label belongs to its
+designated two segments, and the private
+pairs on the shared rows are identified.
+This gives 36 points and 18 segments.
+With uniform choices, the second triple
+of exterior directions consists of the first
+triple, permuted and possibly all negated,
+up to positive scales. Simultaneous negation
+preserves determinant signs. An odd
+permutation negates all three signs up to
+reordering. Thus the majority calculation
+gives the claimed relation.
+
+For existence, independent cyclic renumbering
+of the two triples reduces the permutation
+to the identity or \(0,2,1\). Simultaneous
+cyclic renumbering reduces the reversed rows
+to an initial set of size \(0,1,2\) or \(3\).
+The exact replay checks one rational layout
+for each of the 12 proposed products in
+these normal forms, including both products
+in each of the four mixed forms. This checks
+7,776 point--segment pairs. Lean proves the
+polynomial identity and excludes two
+nonpositive factors. The reduction from
+the incidences to these factors is given above.
+\end{proof}
+
+\begin{proposition}[Deleting a contact]
+With the identity identification and no
+individual reversals, removing any one marked
+contact permits opposite frame orientations.
+There is one rational control for a deleted
+core corner and one for a deleted exterior
+contact.
+\end{proposition}
+\begin{proof}
+Swapping the frames and cyclically renumbering
+them covers every core corner by one case.
+Simultaneously sending \(E_i\) to \(E_{-i}\)
+and \(A_i\) to \(A_{1-i}\) swaps the roles of
+\(X\) and \(Y\) on the exterior rows. This
+covers all exterior contacts by the second
+case. It reverses both measured frame
+orientations, preserving their product.
+The replay measures the orientations from the
+remaining named blocks and verifies both
+negative-product drawings. Each has 35 points
+and 18 segments.
+\end{proof}
+
+Every row of the intact two-frame construction
+is full. The contact-deletion controls rule
+out freeing a slot by deleting one contact
+while retaining the pure orientation relation.
+The result concerns this particular shared-row
+interface and imposes no planarity condition.
+
+\section{Networks of frames}
+
+Take any number of the three-ear frames of the
+previous section. Their cores are private.
+Each exterior support is used once or is shared by
+two distinct frames, in either of the two block
+alignments. Thus the frame graph is a loopless
+multigraph, with three half-edges at each vertex,
+including an unpaired half-edge for a private ear.
+Write \(\epsilon_{ve}\in\{-1,1\}\) for the direction
+convention of ear \(e\) at frame \(v\).
+
+Call three directions balanced if they lie in
+no common closed half-plane through the origin.
+For three directions this means there is a
+strictly positive dependence, and all pairs
+are independent.
+
+\begin{proposition}[Common-pole layouts]\label{prop:frame-pole}
+A choice of directions \(w_e\) for which
+each triple \((\epsilon_{ve}w_e)_{e\ni v}\)
+is balanced gives a layout of the network.
+The exterior lines can all pass through an
+unmarked point in all their block gaps.
+Conversely, any layout with this common
+point gives balanced triples.
+\end{proposition}
+
+\begin{proof}
+At a frame, scale its three local directions by
+positive factors to vectors \(w_0,w_1,w_2\)
+whose sum is zero. On the shared line for
+ear \(i\), take \(X_i=-w_i,\ Y_i=w_i\),
+putting the common point at zero. Core \(A_i\)
+joins \(X_i\) to \(Y_{i-1}\), with positive
+vector \(w_i+w_{i-1}=-w_{i+1}\). In the
+coordinate on \(A_i\) with \(X_i=0,\ Y_{i-1}=1\),
+the two core corners have parameters
+\(-1,2\), respectively. This follows by
+substituting \(w_i+w_{i-1}+w_{i+1}=0\)
+in the two line equations. Both required
+blocks are separated and every exterior
+block on its assigned ray is separated from
+the other block. An initial perturbation
+makes different exterior directions
+nonparallel. All marked order comparisons
+are strict. Perturb the core lines in their
+open feasible neighbourhood to make
+unrelated incidences absent. The common point
+does not have to move. Add the private pairs
+in the gaps and take the marked-point hulls.
+
+Conversely, at a common point, each vector
+from \(X_i\) to \(Y_{i-1}\) is a positive
+combination of two local exterior directions.
+It points in the direction of the actual
+side \(Q_{i-1}Q_i\), by the split on \(A_i\).
+If the exterior directions were in one
+closed half-plane, so would all three
+directed core sides. Their sum is zero,
+forcing all three onto its boundary.
+This contradicts the core triangle.
+\end{proof}
+
+\begin{theorem}[Realizability of frame networks]\label{thm:frame-networks}
+Every frame network defined above has a rational
+segment representation. It can be constructed in
+polynomial time in the network size. The rank
+is at most four and the point degree at most
+two. A common-pole layout exists exactly when
+there is no component of two frames joined
+on all three ears with mixed alignment. Such a
+component has the layouts of
+Theorem~\ref{thm:ear-frames}.
+\end{theorem}
+
+\begin{proof}
+Here is a method to assign balanced directions.
+Use the rational matrix \(M\) whose entries are
+\(M_{ve}=\epsilon_{ve}\) for incidences and zero
+otherwise. If the two coordinate functionals
+for every pair at a vertex are independent on
+\(\ker M\), select \(x,y\in\ker M\) so that
+\(x_e y_f-x_f y_e\ne0\) on each such pair.
+For \(w_e=(x_e,y_e)\) each row of \(M\)
+gives the desired positive balance with unit
+coefficients. To see the selection is effective,
+first choose \(x\) with no required coordinate
+zero. With \(x\) fixed, each forbidden determinant
+is a nonzero linear form in \(y\).
+In a basis of the kernel, the vectors with
+coordinates \(1,t,\ldots,t^{d-1}\) avoid any
+finite list of nonzero forms for some positive
+integer \(t\) bounded by one plus the sum of the
+degrees. This also works when only certain
+vertices need independent pairs.
+
+\paragraph{Components with free ears.}
+Delete all bridges of the frame graph.
+Every remaining component is internally
+bridgeless. A cut shared ear becomes a free
+ear in each of its two components. In a
+nontrivial internally bridgeless component,
+deleting two internal edges incident to a
+vertex of internal degree three keeps the
+component connected. Otherwise the third
+edge there would be a bridge. If the
+vertex has internal degree two, removing
+its two edges isolates just that vertex:
+deleting the vertex cannot disconnect the
+rest without making its two old edges bridges.
+
+If there are at least two free ears, removing
+any two columns incident to one vertex leaves
+a free-ear column in each remaining component.
+For two internal columns use the preceding
+observation. For one internal column and one
+free ear, the internal graph stays connected.
+Two free ears at one vertex can occur only in
+a singleton component, which has three.
+A row combination of \(M\) supported on
+the two removed columns must therefore vanish.
+The coefficient at every retained free ear is
+zero, and an internal edge propagates zero
+to its other endpoint. This proves the
+independence of the two coordinate functionals
+on the kernel.
+
+With just one free ear, the same proof works
+at every other vertex. Its two internal
+edges touch those vertices and can be chosen
+nonzero. If necessary, perturb one of
+their directions slightly at the free-ear
+vertex so the two are independent, preserving
+strict balances elsewhere. Take the local
+free-ear direction to be the negative of
+their sum. Along each bridge, match the
+two chosen directions by a rational
+orientation-preserving similarity of one
+entire component. The bridge graph is a
+tree, so these matches can be made successively.
+
+\paragraph{Internally bridgeless components with no free ears.}
+Switching multiplies any row of \(M\)
+by \(-1\) and preserves the balance requirement.
+If two coordinate functionals of adjacent
+edges are dependent, there is a nonzero
+row combination supported on those two
+columns. After deleting the pair the graph
+is still connected. Along every remaining
+edge the two row coefficients cancel with
+their signs, so all row coefficients have
+one common absolute value. Switch at the
+negative coefficients. Every edge outside
+the pair now has opposite endpoint signs.
+If both edges in the pair have equal endpoint
+signs, switch at their common vertex,
+leaving just its third edge exceptional.
+Thus either the kernel selection works or
+we can switch so just one edge has equal
+signs at its two ends. In the ordinary
+opposite-sign case, the same argument
+forces every row combination supported
+on an adjacent pair to be zero, since all
+its row coefficients agree on the remaining
+connected graph.
+
+Delete the exceptional edge \(uv\).
+Any bridge of the remaining graph separates
+\(u,v\), since restoring the edge eliminates
+all bridges. The internally bridgeless
+parts form a path. Including the two ends of
+\(uv\), each part now has two external ears
+at distinct vertices of internal degree two.
+Assign pairwise nonparallel rational
+directions to the cut ears, the two ends
+of \(uv\) using the same global direction.
+
+In a part with an interior vertex, use
+ordinary circulations of its internal
+graph. They give independent pairs at
+each ordinary degree-three vertex, by the
+no-adjacent-cut argument. Each internal
+edge can be chosen nonzero. At a boundary
+vertex its two internal vectors are
+opposite. Apply a single rational rotation
+and positive rescaling so these directions
+are not parallel to the prescribed external
+directions. At each boundary vertex select an
+internal edge that avoids the other boundary
+vertex. Such choices exist because a part
+with both internal edges between its
+boundary vertices would be a two-edge digon.
+If the local vectors are \(x,-x\) and
+the prescribed incoming vector is \(p\),
+perturb the chosen internal vector to
+\(-x-\delta p\). The local positive dependence
+uses coefficients \(1,1,\delta\), and
+all interior balances persist for small
+\(\delta>0\).
+
+In a digon part, let \(p,q\) denote the
+two prescribed local external vectors.
+Take the two internal vectors at the
+first boundary so that their positive
+cone contains \(-p,q\) strictly. This
+is possible when the two external
+directions are nonparallel, and the
+vectors are negated at the other end.
+For example, take \(P-\eta Q,Q-\eta P\)
+with \(P=-p,Q=q\) and \(0<\eta<1\).
+The exception is a lone digon whose two
+external ends are the same exceptional
+ear. The original component then has just
+two frames and three shared ears. The finite
+paired-frame certificate applies.
+For the converse, when a balanced triple
+has one direction reversed, that direction
+is a positive combination of the other two.
+The new triple lies in a half-plane. Reversing
+two directions is equivalent to reversing one
+and negating the entire triple. Thus mixed
+alignment on three shared ears cannot have
+a common-pole layout.
+
+\paragraph{Construction and verification.}
+The decomposition, sign switches, and
+kernel computations use polynomial time.
+All chosen rational vectors have polynomial
+bit lengths. In particular the similarities
+along a tree compose as products of rational
+complex ratios. The strict perturbation
+steps can use dyadic parameters of polynomial
+bit length. The comparisons and determinants
+each give rational polynomials of bounded
+degree in a perturbation parameter, with
+polynomial coefficient heights. After a
+possible initial power of the parameter
+is removed, the first nonzero coefficient
+controls their signs for sufficiently
+small positive dyadics. A generic target
+for the core-line perturbation is obtained
+by choosing each new slope and intercept
+away from the finite forbidden lists.
+Disconnected components can be translated
+apart. Every shared row uses two marks
+per participating frame and two shared
+private pins per segment, so each segment
+has size at most four. Each contact belongs
+to its two designated segments.
+\end{proof}
+
+The graph replay includes the Petersen graph,
+a signed block with no single defect,
+both the one-block and separated-digon
+single-defect cases, and a 14-frame
+network with bridges. It checks 58,320
+point--segment pairs in six constructed
+layouts. The exceptional two-frame case
+uses the earlier paired-frame certificate.
+Lean checks the planar cofactor identity,
+the local boundary perturbation identity
+and the two-vector cone calculation.
+The graph decomposition and common-pole
+construction are proved in the text.
+
+\begin{corollary}[Single-flip complementation for NAE clauses]
+Consider not-all-equal clauses on triples
+of distinct signed Boolean variables, each
+variable occurring in at most two clauses.
+There is a satisfying assignment connected
+to its complement by single-variable flips
+through satisfying assignments exactly when
+no two clauses on the same three variables
+differ in the signs of one or two of those
+variables. Whenever there is a path, there
+is one that flips each variable exactly once.
+\end{corollary}
+\begin{proof}
+View clauses as frames, and their variables
+as ears, with signs given by their literals.
+The construction of Theorem~\ref{thm:frame-networks}
+gives balanced direction triples in the
+absence of the stated pair. Choose a generic
+projection direction and rotate it through a
+half-turn. The variable signs change one
+at a time, each exactly once. A balanced
+triple has mixed projection signs at every
+angle between the flips. This gives
+the required path.
+
+For a pair differing in one literal, the
+other two literals must have opposite
+values in every satisfying assignment.
+Neither can ever be flipped alone.
+Differing in two literals reduces to one by
+negating every literal in one clause.
+Such a pair precludes any single-flip path
+to the complement.
+\end{proof}
+
+\section{Changing the three core splits}
+
+For this section, each core row \(A_i\) may
+choose any of the three partitions of its four
+exclusive marks. Denote the original split by
+\(\mathrm{T}\), the split pairing \(X_i\)
+with \(Q_i\) by \(\mathrm{M}\), and the split
+pairing the two corners by \(\mathrm{C}\).
+The exterior splits remain \(X_i\mid Y_i\).
+A common pole belongs to all three exterior
+lines and lies strictly between \(X_i,Y_i\)
+on each line.
+
+\begin{theorem}[Common-pole classification]\label{thm:other-core-splits}
+All 27 words of three core splits have
+rational realizations. With a common pole and
+balanced exterior directions, precisely the
+rotations of
+\[
+ \mathrm{TTT},\quad\mathrm{TCC},\quad
+ \mathrm{TCM},\quad\mathrm{TMC},\quad\mathrm{MCC}
+\]
+are realizable. Allowing unbalanced directions
+adds precisely the three rotations of
+\(\mathrm{MTT}\), giving 16 common-pole words.
+\end{theorem}
+
+\begin{proof}
+Fix the three core corners of a noncollinear
+triangle and put \(X_i=Q_i-s_i u_i\),
+\(Y_{i-1}=Q_{i-1}+t_{i-1}u_i\), where
+\(u_i=Q_i-Q_{i-1}\). One can choose each pair
+\((s_i,t_{i-1})\) independently in an open
+region. Examples are \((3/4,3/4)\) for
+\(\mathrm{T}\), \((1/4,1/4)\) for
+\(\mathrm{M}\), and \((2,-1/2)\) for
+\(\mathrm{C}\). Each exterior row needs
+only its two given points. Generic rational
+choices within the open regions give the
+required incidences. The finite replay
+verifies all 27 cases.
+
+For a common pole, take it at zero and write
+\(X_i=-a_i w_i,\ Y_i=b_i w_i\), with positive
+\(a_i,b_i\) and oriented exterior directions
+\(w_i\). Two exterior rows cannot be collinear:
+on one of their shared rays the nearer of
+their two distinct marks would belong to the
+other row's hull. The core supports are
+distinct by the marked triangle argument.
+Put
+\[
+ v_i=a_i w_i+b_{i-1}w_{i-1},\qquad
+ D_i=\det(w_i,w_{i+1}),\qquad K_i=\det(v_i,v_{i+1}).
+\]
+In the coordinate \(X_i+\lambda v_i\),
+write \(p_i,q_i\) for the parameters of
+\(Q_{i-1},Q_i\), respectively. Intersections give
+\begin{align*}
+ q_i&=\frac{(a_i+b_i)a_{i+1}D_i}{K_i},\\
+ p_i&=1-
+       \frac{(a_{i-1}+b_{i-1})b_{i-2}D_{i-2}}{K_{i-1}},\\
+ q_i-p_i&=\frac{H}{K_iK_{i-1}},
+ \qquad H=\sum_i a_i b_{i-1}D_{i-1}K_{i+1}.
+\end{align*}
+For the last identity use the affine line forms
+\(\ell_i(z)=\det(v_i,z-X_i)\).
+Their constant entries are
+\(a_i b_{i-1}D_{i-1}\); their row determinant
+is \(H\). Evaluating \(\ell_{i+1}\) at
+the intersection \(Q_{i-1}\) gives
+\(H/K_{i-1}\); it decreases by \(K_i\)
+per unit of the parameter along \(A_i\).
+The cut on this row is the separation of two
+pairs among \(\{p_i,q_i,0,1\}\).
+
+\paragraph{Balanced directions.}
+After positive scaling and reflection if needed,
+\(D_0=D_1=D_2=1\). Expanding the determinant gives
+\[
+ K_i=a_i a_{i+1}-b_{i-1}a_{i+1}+b_{i-1}b_i.
+\]
+A negative \(K_i\) implies \(b_{i-1}>a_i\)
+and \(a_{i+1}>b_i\), so at most one is negative.
+If all are positive then \(H>0\), \(q_i>0\),
+\(p_i<1\) and \(q_i>p_i\) at every row.
+The word is \(\mathrm{TTT}\).
+
+Suppose \(K_0<0\). If \(H<0\), the table of
+corner positions gives \(\mathrm{CCM}\):
+on row zero both corners precede zero, on
+row one both follow one, and on row two their
+order is reversed with \(q_2>0\) and \(p_2<1\).
+If \(H>0\), row two is \(\mathrm{T}\);
+each of rows zero and one is \(\mathrm{M}\)
+or \(\mathrm{C}\). If both are \(\mathrm{M}\),
+\(p_0>0\) and \(q_1<1\). The first inequality
+gives
+\((a_2-b_1)a_0>a_2b_1\), hence \(a_2>b_1\).
+The second gives
+\((b_0+b_1)a_2<b_0b_1\), hence \(a_2<b_1\).
+Thus the two \(\mathrm{M}\)'s cannot occur together.
+
+\paragraph{Unbalanced directions.}
+Rotate the indices and reflect if necessary
+so the rays \(w_0,w_1,w_2\) occur in that order
+in an open half-plane. An invertible linear
+map and positive rescalings give \(w_i=(1,i)\):
+the middle vector is in the open cone of
+the two extremes. Now \(D=(1,1,-2)\).
+Let \(m_i\) be the slope of \(v_i\).
+Always \(m_1<m_2\), since
+\(0<m_1<1<m_2<2\). The signs in the three
+position formulas give the following possibilities.
+\[
+\begin{array}{c|c|l}
+\text{Slope order} & \operatorname{sgn}(H) & \text{Words}\\ \hline
+m_0<m_1<m_2 & + & \mathrm{CCM}\\
+m_0<m_1<m_2 & - & \mathrm{CMT},\ \mathrm{CCT}\\
+m_1<m_0<m_2 & - & \mathrm{MTT}\\
+m_1<m_2<m_0 & + & \mathrm{CMC}\\
+m_1<m_2<m_0 & - & \mathrm{CTM},\ \mathrm{CTC}
+\end{array}
+\]
+In the first order \(K_0<a_0a_1\), so
+\(q_0>1\); also \(p_0>1\). In the last
+order \(K_2<b_1b_2\), giving \(p_0<0\);
+also \(q_0<0\). In the middle order
+row zero has \(q_0<0\) and \(p_0>1\).
+Then \(K_0,K_2<0\) and \(q_0-p_0<0\)
+force \(H<0\). These facts and the signs of
+the other corner differences give the table.
+
+The replay gives positive rational scales for
+the five balanced orbit representatives and
+the seven entries of the unbalanced table.
+All certificates verify the complete incidence
+and nonincidence conditions. The only new orbit
+from the unbalanced table is that of
+\(\mathrm{MTT}\). The scalar contradiction
+between the two bounds on \(a_2\) is checked
+in Lean.
+\end{proof}
+
+\section{An incidence constraint for disjoint segments}
+
+\begin{theorem}[Fixed-input separation]\label{thm:noncross-frame}
+Use the split \(\mathrm{M}\) on all three core
+rows. In every legal drawing, the three
+closed segments \([X_i,Y_i]\) on the exterior
+rows are pairwise disjoint.
+
+Conversely, fix two exterior rows of this frame
+in isolation, with their labelled endpoints
+and private pairs. Suppose their two closed
+segments are disjoint. The line through the
+joining endpoints \(Y_{i-1},X_i\) must contain
+neither of the other endpoints. Under this
+nondegeneracy condition, the two rows extend
+to the full frame with their marks and
+segments fixed. A rational input has a
+rational extension.
+\end{theorem}
+
+\begin{proof}
+The literal contacts of the core triangle,
+and those of each triangle involving an ear
+and its two receiving cores, are noncollinear
+by the middle-point argument. Normalize the
+two successive core corners \(Q_{i-1},Q_i\)
+to \((0,0),(1,0)\) and the third corner
+to \((0,1)\). The two exterior segments in
+question then run from \((0,s)\) to \((y,0)\)
+and from \((x,0)\) to \((1-t,t)\).
+The \(\mathrm{M}\) splits give
+\(x>0,\ y<1,\ y<x,\ s<1,\ t<1\).
+If \(s,t\) have opposite signs, the two
+segments are separated by their base line
+apart from their distinct endpoints on it.
+When the signs agree, compare horizontal
+positions at equal height. At zero the
+first lies strictly to the left. If the
+first finishes at the earlier absolute
+height, its abscissa is zero and the
+second abscissa is a convex combination
+of the positive numbers \(x,1-t\).
+If the second finishes first, compare
+\(y(1-t/s)\) with \(1-t\).
+For \(0<t\leq s<1\), the first is at most
+\(1-t/s<1-t\). For negative \(t\) it is
+at most \(1<1-t\).
+The difference of abscissas is affine in
+the height, so it stays strictly positive
+throughout the overlapping height range.
+This proves disjointness for each pair
+without restrictions on unrelated crossings.
+
+For extension normalize the given endpoints
+on the joining line to \(Y_{i-1}=(0,0)\),
+\(X_i=(1,0)\). Write the other endpoints as
+\(X_{i-1}=(a,h),\ Y_i=(b,k)\) with \(hk\ne0\).
+Reflect vertically if necessary so \(h>0\).
+Choose the new third corner \((z,\eta)\)
+with \(\eta>\max(h,k,0)\). The lines from it
+through \(X_{i-1},Y_i\) meet the base at
+\[
+ p=\frac{\eta a-hz}{\eta-h},\qquad
+ q=\frac{\eta b-kz}{\eta-k}.
+\]
+We require \(p<1,\ q>0,\ p<q\).
+If \(b-ka/h>0\), take \(z=\eta a/h\).
+Then \(p=0<q\). Otherwise take
+\(z=1+\eta(b-1)/k\), which gives \(q=1\).
+For \(k>0\), disjointness and the failure of
+the first case imply \(h<k\).
+At height \(h\), disjointness gives
+\(a<1+(b-1)h/k\), so \(p<1\).
+For \(k<0\) the failure of the first case
+gives \(a\le hb/k\), hence
+\(a-h(b-1)/k\le h/k<1\) and again \(p<1\).
+All required inequalities are strict.
+Perturb the two base corners slightly so
+they are distinct from the existing marks
+and no new supporting line contains an
+unrelated old mark. The corner height still
+lies above \(h,k,0\).
+
+The parameters at the two remaining core
+sides are \(s=h/\eta<1\) and \(t=k/\eta<1\)
+for their fixed exterior endpoints.
+The other endpoint on each of those sides
+can be placed just past the new third corner
+in its required block. The third exterior
+line joins these two new endpoints.
+Choose the two points and all remaining
+overlap pairs generically in their open
+intervals. The old segments stay fixed.
+Each old endpoint gains exactly one
+incidence. The final frame has 21 marks
+and 12 segments.
+\end{proof}
+
+The joining-line nondegeneracy is necessary
+by the ear triangle argument. Disjointness
+alone does not suffice when all three rows
+are fixed. In the replay the endpoints
+are \(X_i=(i,0)\) and the three \(Y_i\) are
+\((1/10,1),(11/10,3/2),(19/10,1)\).
+The three core lines would be forced through
+\(X_i,Y_{i-1}\). On the third core the corner
+parameters are \(-20/9,8/15\), with \(X_2\)
+at zero and \(Y_1\) at one. This orders the
+corners in the wrong blocks for \(\mathrm{M}\).
+The fixed segments are nevertheless pairwise
+disjoint and their supports are nonparallel.
+
+The replay covers unequal heights, opposite
+height signs, parallel ear supports and the
+closed intersection and collinearity controls.
+Lean checks the comparison at the first
+endpoint height and the opposite-height
+bound used in the extension.
+
+\section{Joining frames with changed splits}
+
+Number the two chosen exterior rows \(E_0,E_1\)
+by cyclic relabelling. The two rows meet at a
+point in both of their split gaps when they
+meet inside both marked spans. The two
+descriptions use the same strict interval
+between the only two exclusive marks of
+each frame on that row.
+
+\begin{proposition}[Two fixed exterior rows]\label{prop:two-fixed-ears}
+Fix any balanced triple of directed exterior
+directions and two affine lines in the first
+two directions. Mark an arbitrary reference
+point on each of those two lines. For exactly
+the 25 words other than \(\mathrm{MMM}\)
+and \(\mathrm{TMT}\), every such input
+extends to a frame with both reference points
+in their corresponding split gaps. The input
+fixes the directions, lines and gap points.
+The exclusive marks and the third line's
+offset may be chosen by the construction.
+\end{proposition}
+
+\begin{proof}
+For existence, it suffices to exhibit one
+balanced drawing whose two chosen gaps
+contain the intersection of their lines.
+After positive rescaling, any balanced
+ordered triple of vectors has sum zero.
+The first two are independent, so a linear
+isomorphism takes such a normalized triple
+to the three required directions with
+positive scales. Translate the first two
+lines' intersection to the required one.
+A sufficiently large positive homothety
+about that intersection puts both prescribed
+points strictly between the respective
+endpoints. The third offset is free.
+
+The exact witness bank gives these drawings
+for 25 words. The replay checks the
+direction determinants and both strict
+gap conditions by rational arithmetic,
+along with the complete hypergraph
+incidences. For example, the three
+\(X_i\) for \(\mathrm{TMM}\) are
+\((0,2),(9/10,0),(-2,3)\), and the three
+\(Y_i\) are \((4/5,0),(1/2,1/2),(0,9/10)\).
+The consecutive exterior determinants are
+\(-2/5,-4/25,-58/25\).
+
+For the two exceptions, choose both
+reference points at the same intersection.
+Theorem~\ref{thm:noncross-frame} gives
+impossibility for \(\mathrm{MMM}\).
+For \(\mathrm{TMT}\) normalize the
+successive core corners to
+\((0,0),(1,0),(0,1)\).
+Write the six exterior marks as
+\[
+ X_0=(0,s),\quad Y_0=(y,0),\quad
+ X_1=(x,0),\quad Y_1=(1-t,t),\quad
+ X_2=(1-v,v),\quad Y_2=(0,u).
+\]
+The middle \(\mathrm M\) gives
+\(0<x,\ y<x,\ y<1\). The two \(\mathrm T\)
+rows give \(s,t>0\) and \(u,v<1\).
+If \(s,t<1\), the endpoint comparison
+in Theorem~\ref{thm:noncross-frame}
+already prevents overlap of the two spans.
+Interchanging the two base corners and
+reversing the cyclic labelling exchanges
+\(s,t\) and reverses all three exterior
+directions. This preserves balance, so it
+suffices to take \(s\geq1\).
+An intersection in both open spans has
+height \(h>0\) and \(h<s,t\). Put
+\(e_i=Y_i-X_i\). Equating the abscissae
+at that height gives
+\[
+ h\det(e_0,e_1)=(y-x)st<0.
+\]
+Balance would give
+\(\det(e_2,e_0)<0\). For \(y>0\)
+this contradicts
+\[
+ \det(e_2,e_0)=(s-y)(1-v)+y(1-u)>0.
+\]
+For \(y\leq0\) the first span has no
+positive abscissa. Since the second starts
+at \(x>0\), intersection requires
+\(1-t-x<0\). All three exterior directions
+then have nonpositive abscissa, and two
+have strictly negative abscissa.
+They cannot be balanced. Lean checks
+this scalar contradiction. The replay
+also gives an unbalanced
+\(\mathrm{TMT}\) drawing in which the
+two spans do cross.
+\end{proof}
+
+Call a frame exceptional for the following
+construction if its word is neither
+\(\mathrm{MMM}\) nor one of the balanced
+common-pole words of
+Theorem~\ref{thm:other-core-splits}.
+Take the subgraph on exceptional frames,
+retaining parallel edges. Delete any vertex
+with at most one incident edge. Also delete
+any vertex with two incident edges
+if their corresponding word after cyclic
+relabelling falls under
+Proposition~\ref{prop:two-fixed-ears}.
+Continue until no such vertex remains.
+
+\begin{theorem}[Eliminating changed frames]\label{thm:altered-elimination}
+Suppose the network of frames admits a
+balanced direction assignment, and the
+deletion process removes every exceptional
+frame. Then the literal rank-four network
+has a rational representation. This
+construction works for every choice of the
+alignments satisfying these conditions.
+It includes forests of exceptional frames
+and unicyclic components with at least one
+eligible two-edge vertex on their cycle.
+\end{theorem}
+
+\begin{proof}
+Choose balanced rational directions by
+Theorem~\ref{thm:frame-networks} and
+perturb them so distinct exterior lines
+are nonparallel. In reverse deletion
+order, an earlier placement has imposed
+at most two lines and their reference
+points on the next frame. A frame with
+zero or one such line uses an unrestricted
+balanced prototype. The replay supplies one
+for each of the eleven cyclic word classes.
+For one line, translate along with its
+reference point so the midpoint of the
+prototype's gap lands there. For two lines
+use Proposition~\ref{prop:two-fixed-ears},
+preserving both reference points. Choose the
+midpoint as reference on each new line.
+After all placements, every exterior
+line shared by two placed frames has a
+nonempty open interval in both of their
+gaps. Assign any line with its given
+direction to an ear still without a
+support.
+
+Choose a point \(g_e\) in each common open
+interval, or on an unassigned line.
+Choose these points with no three
+collinear. This is possible by first
+avoiding the other exterior lines when
+choosing each point, and then the finitely
+many lines through pairs of previous
+points. If a frame is a balanced
+common-pole type, start with its common-pole
+prototype in the required directions.
+On each of its ears put the two endpoints
+of a large positive dilation of its
+prototype span, translated to the
+corresponding \(g_e\).
+After scaling back, the three distinct
+translations tend to zero. Every core
+order comparison tends to a strict one
+in the common-pole prototype.
+
+For an \(\mathrm{MMM}\) frame, place the
+exterior endpoints very close to \(g_e\)
+on opposite sides, with their prescribed
+orientations. The limiting core lines
+form the triangle through the three
+assigned gap points. On each core,
+\(Q_i,X_i\) tend to one vertex and
+\(Q_{i-1},Y_{i-1}\) to the other.
+These are exactly the two required blocks,
+so the separation holds for small
+positive spans. This argument permits
+arbitrary noncollinear gap points,
+including those placed on ears shared
+with other \(\mathrm{MMM}\) frames.
+
+All block separations are now strict,
+including separation at every chosen gap
+point. Perturb the private core lines
+without moving the exterior supports
+to prevent every unintended marked
+concurrence and parallel contact.
+No ear-only concurrence is marked.
+Each shared exterior block has at most
+two exclusive marks. Add two overlap
+points inside each gap and take the
+marked-point hulls. This gives rank at
+most four, point degree at most two,
+and the exact prescribed incidences.
+All choices can be made rational.
+\end{proof}
+
+The deletion test is a sufficient
+condition on the constructed family.
+The replay includes a two-cycle component,
+a cycle where one vertex lacks its
+two-ear prototype, and two graphs where
+this procedure stops. A stopped deletion
+test imposes no conclusion on the
+existence of a segment representation.
+
+\section{Evidence and scope}
+
+The Python replay uses rational arithmetic and covers both direct comparator modes on compatible separated inputs, the buffered parallel and tilted examples, two compatible two-edge cycles, and the three-edge cases just described. The Lean 4 file \texttt{SideComparison.lean} checks the following claims.
+\begin{itemize}
+\item \texttt{splitOrderFromClosedIntervals} derives the block separation.
+\item \texttt{incidenceComparatorSigns} checks the two oriented comparisons.
+\item \texttt{parallelCoOrientedNoCrossedComparison} and\newline
+  \texttt{fixedParallelInputsNoDirectComparison} check the residual obstructions.
+\item \texttt{noNegativeComparisonCycle} checks the product obstruction for a finite permutation of the lanes.
+\item \texttt{rationalPrototypeBlocks} checks the strict auxiliary gaps of the two prototype types.
+\end{itemize}
+The geometric derivation of its hypotheses and the generic rational construction are in the written proofs. Commands and the incidence data accompany this draft.
+
+The turn relay is tested at each input block
+choice with four successive extensions and
+unchanged old hulls. Both signs are also
+tested on a side port taken through a writer,
+two turn relays and a reader. A separate Lean file,
+\texttt{TurnPorts.lean}, checks the two
+determinant identities, their sign
+consequences, both arm area identities, and
+the triangle slot inequality. The geometrical
+implications and rational constructions are
+in the text. The \texttt{turn-replay.py}
+program handles the finite checks.
+
+The signed-cycle criterion gives an exact, polynomial-time test for these constructed hypergraphs when the signed graph is given. An additional comparator on an internal lane would require a third incidence at its signal and a third contact in each exclusive reference block. Even unrestricted agreement and disagreement impose only signed-graph balance. A recognition complexity classification for the full problem of~\cite{dobler} will require a structural argument or additional representable constraints. The proof makes no use of split planarity.
+
+\paragraph{AI assistance.} GPT-6.2 Sol assisted with the conjecture checks, derivations, replay program, Lean proofs, and manuscript text.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+\emph{Representing Hypergraphs by Point-Line Incidences}.
+\href{https://doi.org/10.46298/dmtcs.15876}{Discrete Mathematics \& Theoretical Computer Science 28(3)}, 2026.
+\href{https://arxiv.org/html/2411.13985v4\#S7}{arXiv:2411.13985v4, Section 7}.
+
+\bibitem{harary}
+F. Harary. \emph{On the notion of balance of a signed graph}.
+\href{https://doi.org/10.1307/mmj/1028989917}{Michigan Mathematical Journal 2(2), 143--146}, 1953.
+
+\bibitem{transfer}
+C. C. Hsu. \emph{Transferring Oriented Sides Between Rank-Four References}.
+Local research draft at revision \texttt{342b272}, 2026.
+\end{thebibliography}
+\end{document}

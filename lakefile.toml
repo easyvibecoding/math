@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "DawarShahCounterexamples", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "QutritSatisfiability", "BasisBound", "OrthogonalCycleObstructions", "OrthogonalCycleStability", "SharedPerturbation", "WidthThreeFixedAlphabet", "GramGap", "PerlesOrthogonality", "PriorityCapacity", "PlanarElimination", "DegreeFourPSD", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "WidthTwoReLU", "CollisionFloor", "SyntheticAxis", "GroundedResidual", "CoupledAttention", "AttentionMinimum", "CertifiedEditDistance", "OptionalCycles", "RangeSpanningForest", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry", "StrictSegmentDegree", "CommonSupports", "ForcedExtra", "K8Conflict", "CycleClosure", "FourCut", "FiveCut", "CubicLabels", "QuadrilateralPorts", "CycleSign", "CycleFlex", "AxisLinearPatches", "RepresentationCollisions", "BagPhases", "TokenOrder", "DirectionalDiameter", "ReflectPlaquette", "FiveLineObstruction"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "DawarShahCounterexamples", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "QutritSatisfiability", "BasisBound", "OrthogonalCycleObstructions", "OrthogonalCycleStability", "SharedPerturbation", "WidthThreeFixedAlphabet", "GramGap", "PerlesOrthogonality", "PriorityCapacity", "PlanarElimination", "DegreeFourPSD", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "WidthTwoReLU", "CollisionFloor", "SyntheticAxis", "GroundedResidual", "CoupledAttention", "AttentionMinimum", "CertifiedEditDistance", "OptionalCycles", "RangeSpanningForest", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry", "StrictSegmentDegree", "CommonSupports", "ForcedExtra", "K8Conflict", "CycleClosure", "FourCut", "FiveCut", "CubicLabels", "QuadrilateralPorts", "CycleSign", "CycleFlex", "AxisLinearPatches", "RepresentationCollisions", "BagPhases", "TokenOrder", "DirectionalDiameter", "ReflectPlaquette", "FiveLineObstruction", "TwoSeparator", "TriangleCuts", "AdjacentPair"]
 
 [[require]]
 name = "mathlib"
@@ -450,4 +450,19 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "FiveLineObstruction"
 srcDir = "research/value-ranked-extensions-2026-12-03/segments"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "TwoSeparator"
+srcDir = "research/rank-four-segment-orders/two-separator"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "TriangleCuts"
+srcDir = "research/rank-four-segment-orders/three-contact-cuts"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "AdjacentPair"
+srcDir = "research/rank-four-segment-orders/eight-line-cuts"
 leanOptions = { warningAsError = true }

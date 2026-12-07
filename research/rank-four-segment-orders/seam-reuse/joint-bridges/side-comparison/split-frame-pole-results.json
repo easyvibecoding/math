@@ -1,0 +1,113 @@
+{
+  "common_pole_words": [
+    "CCM",
+    "CCT",
+    "CMC",
+    "CMT",
+    "CTC",
+    "CTM",
+    "MCC",
+    "MCT",
+    "MTC",
+    "MTT",
+    "TCC",
+    "TCM",
+    "TMC",
+    "TMT",
+    "TTM",
+    "TTT"
+  ],
+  "free_layouts": 27,
+  "free_literal_pairs": 6804,
+  "representatives": {
+    "balanced": {
+      "MCC": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "TCC": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "TCM": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "TMC": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "TTT": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      }
+    },
+    "ordered_halfplane": {
+      "CCM": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "CCT": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "CMC": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "CMT": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "CTC": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "CTM": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      },
+      "MTT": {
+        "literal_pairs": 252,
+        "points": 21,
+        "segments": 12,
+        "supports": 6
+      }
+    }
+  },
+  "without_common_pole": [
+    "CCC",
+    "CMM",
+    "CTT",
+    "MCM",
+    "MMC",
+    "MMM",
+    "MMT",
+    "MTM",
+    "TCT",
+    "TMM",
+    "TTC"
+  ]
+}

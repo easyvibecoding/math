@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A One-Sided Virtual Corner for Four-Contact Cuts},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A One-Sided Virtual Corner for Four-Contact Cuts}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a four-contact matching cut in a rank-four
+segment-order carrier, it suffices to realize the
+restriction on one side and a restriction with one
+additional virtual corner on the other. We use a
+projective map with positive denominator on the
+marked geometry. Only one side needs the corner.
+This gives an unbounded gluing class when one side
+has two block paths with unmarked endpoints across
+the paths and the other side is \((2,2)\)-sparse.
+\end{abstract}
+
+\section{One-side gluing}
+
+We use the reduction for non-strict segment
+representability at rank at most four and point
+degree at most two~\cite[Theorem 1]{orders}.
+A carrier is a simple graph of maximum degree four.
+A vertex is a supporting line and each edge marks
+the intersection of its endpoints. A prescribed
+split requires all the marks of one block to lie
+strictly before all the marks of the other block,
+in either orientation. Blocks have size at most
+two. At a free support there is no order condition.
+A layout is generic if the supports are distinct
+and nonparallel, with no three concurrent.
+The segment model allows overlap and crossing.
+
+Let four cut edges form a matching between
+the shores, with supports \(a_i,b_i\) for
+\(i=1,\ldots,4\).
+Deleting a cut edge leaves a waiting position at
+each of its two supports: a new mark placed in
+that position should maintain the prescribed
+block separations. In a fixed generic drawing
+of the restriction, each waiting position
+contains an open half-ray. At a prescribed
+support, take the side beyond the surviving
+marks of the desired block and away from the
+opposite block. If the desired block is empty,
+either side beyond all surviving marks works.
+If just one point is restored at a support,
+this argument is independent of all other
+waiting positions.
+
+\begin{theorem}[One-sided virtual corner]\label{thm:one}
+Assume the restriction on the \(b\) side has a
+generic layout. Assume the \(a\) side has a
+generic layout after a virtual mark is made
+at \(P=a_1\cap a_2\), replacing the two
+deleted marks at ports 1 and 2 in their
+prescribed blocks. Either \(a_1a_2\) is a new
+marked pair, or its existing mark lies strictly
+away from the opposite block at each endpoint
+and can also be used as the virtual mark.
+Then the full profile has a generic rational
+layout. The \(b\) side can use any generic
+drawing of its restriction.
+\end{theorem}
+
+For an existing mark, using it as a virtual
+mark means that points close to it can be added
+in the positions of the restored cut marks. The
+existing mark itself remains after gluing.
+If the augmented \(a\) side uses a new marked
+pair, we remove that pair when restoring the cut.
+The theorem does not require that such a corner
+be available in an arbitrary layout of a shore.
+
+\begin{proof}
+Take the initial layouts rational, by openness
+of the strict inequalities and genericity.
+Choose \(C\) on \(a_3\) and \(D\) on \(a_4\)
+in the waiting positions, avoiding the
+finitely many crossings with the other
+supports and collinearity with \(P\).
+Remove unmarked isolated supports of the \(b\)
+restriction that have no port and put them back
+generically after assembly. Choose finite legal and distinct \(s_1,s_2\)
+in the waiting positions on \(b_1,b_2\),
+away from all earlier marks. On \(b_3,b_4\)
+choose \(s_j=x_j+t d_j\) along legal rays.
+Their directions \(d_3,d_4\) are nonparallel.
+For each old mark \(z\) and for \(s_1,s_2\),
+\[
+ \det(s_4-s_3,z-s_3)
+     =t^2\det(d_3,d_4)+O(t).
+\]
+Thus a sufficiently large rational \(t\)
+places them all strictly on the same side
+of \(s_3s_4\). In particular \(s_1,s_3,s_4\)
+are noncollinear. In the corresponding
+barycentric frame the first weight of
+each such point is strictly positive.
+
+Write \((\lambda,\mu,\nu)\) for the weights
+of \(s_2\), so \(\lambda>0\).
+Let \(e\) be a direction of \(a_1\) and let
+\(\ell\) be an affine equation for \(a_2\).
+Use \(P_u=P+u e\). Send the homogeneous
+basis from \(s_1,s_3,s_4\) to
+\[
+          (P_u,1),\qquad
+          \epsilon(C,1),\qquad
+          \epsilon(D,1).
+\]
+Take
+\[
+        u=-\epsilon\frac{\mu\ell(C)+\nu\ell(D)}
+                          {\lambda\,\ell^{\mathrm{lin}}(e)}.
+\]
+The denominator in this expression is
+nonzero because \(a_1,a_2\) are transverse.
+The target basis remains independent for
+all sufficiently small positive \(\epsilon\)
+because \(P,C,D\) are noncollinear.
+The image of \(s_2\) belongs to \(a_2\):
+the value of the target line equation on
+its homogeneous image is
+\(\lambda u\ell^{\mathrm{lin}}(e)+
+  \epsilon\mu\ell(C)+\epsilon\nu\ell(D)=0\).
+The point \(s_1\) maps to \(P_u\) on \(a_1\);
+both images approach \(P\) as
+\(\epsilon\) tends to zero. The other two
+images are exactly \(C,D\).
+
+For all sufficiently small \(\epsilon>0\)
+the projective denominator is positive at
+every old \(b\)-side mark and at \(s_1,s_2\),
+since its constant term is the positive first
+barycentric weight. At \(s_3,s_4\) the
+denominator is \(\epsilon\).
+The denominator is affine, so it is positive
+throughout each segment between any two of
+these points. A projectivity in this chart
+preserves betweenness there. All source
+block comparisons and waiting positions
+therefore survive. On the target side
+the two contacts near \(P\) preserve the
+comparisons of the virtual mark, and
+the other slots were chosen strictly.
+
+All four cross pairs now have the required
+marked point on both supports. Some support
+lines from opposite sides could coincide at
+this stage. For each target support with a
+port, make a small pivot about its one
+assigned port point to avoid coincidence.
+Internal marked pairs on either side
+are already transverse. The pivot can
+be arbitrarily small, preserving those
+intersections continuously and hence all
+strict comparisons. If the used corner
+is an existing mark, it and a restored
+mark might initially agree inside one
+block. A small perturbation can make
+them distinct while preserving all
+comparisons across blocks. Once all
+marked pairs are transverse, a generic
+rational perturbation of the supports
+preserves all the strict comparisons
+and removes triple concurrence and
+parallelism. The carrier lift recovers
+the original point and segment incidences.
+\end{proof}
+
+\section{A combinatorial sufficient condition}
+
+\begin{corollary}\label{cor:paths}
+Suppose one shore of a four-contact matching
+cut has precisely two block occurrence paths
+after the cut. Suppose two distinct cut ports
+have their waiting blocks at endpoints of
+different paths, on supports with no existing
+mark joining them. If the other restricted
+shore is \((2,2)\)-sparse, the full profile has
+a generic rational layout.
+\end{corollary}
+\begin{proof}
+Prescribe a virtual mark between that pair,
+at the original waiting positions. The
+new contact joins two paths into one.
+The block-path construction~\cite[Theorem 8]{cycle}
+realizes this augmented side.
+All \((2,2)\)-sparse carriers are
+realizable~\cite[Theorem 2]{sparse}.
+These drawings meet Theorem~\ref{thm:one}.
+\end{proof}
+
+In particular, in a connected four-regular
+carrier with minimum cut at least four,
+either restriction of a four-cut is
+\((2,2)\)-sparse. For every nonempty
+proper set \(S\) of the whole carrier the
+cut identity gives
+\(2|E(S)|=4|S|-|\delta(S)|\le4|S|-4\).
+
+An unbounded example takes a square of a
+cycle on \(n\ge7\) supports and prescribes
+its single Euler trail pairing. Delete two
+vertex-disjoint contacts. The restriction
+consists of two occurrence paths. Either
+deleted edge can join those paths using
+the two inherited waiting positions.
+The other shore can be any realizable
+restriction with four matching ports.
+In the \((2,2)\)-sparse case no geometric
+input on the other shore is needed.
+
+\section{Exact checks and scope}
+
+The replay constructs four rational layouts
+on up to 28 supports and verifies 11,088
+literal point--segment relations. Two controls
+use \(K_4\) on the source side, which has
+no unmarked pair of distinct receiving
+supports. Thus a common pairing of two
+new virtual marks on both sides is
+unavailable. The one-sided construction
+still produces the given layouts.
+Lean checks the equation for the moving
+anchor, positivity at a barycentric point
+and positivity along a segment. The geometric
+argument and the combinatorial gluing
+criterion are written proofs.
+
+\begin{verbatim}
+dir=research/rank-four-segment-orders/three-contact-cuts/one-sided-corner
+out=$(mktemp)
+python3 -B "$dir/replay.py" > "$out"
+cmp "$dir/results.json" "$out"
+lake env lean -DwarningAsError=true "$dir/OneSidedCorner.lean"
+\end{verbatim}
+
+Repeated receiving supports and matching
+cuts without a compatible corner remain
+outside the criterion. General four- and
+five-contact factorization remain open.
+
+\paragraph{AI use.}
+GPT-6.2 Astra developed the one-sided
+projective alignment. GPT-6.2 Sol checked
+the chart and degeneracy arguments and
+implemented the exact replay.
+
+\begin{thebibliography}{9}
+\bibitem{orders}
+C. C. Hsu. A line-order reduction for rank-four segment representability.
+Companion manuscript, 2026. \texttt{../../paper.pdf}.
+\bibitem{cycle}
+C. C. Hsu. One block cycle in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../../single-block-cycle/paper.pdf}.
+\bibitem{sparse}
+C. C. Hsu. Segment realizations of subquartic rigidity circuits.
+Companion manuscript, 2026.
+\texttt{../../laman-directions/circuit-construction/paper.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,81 @@
+{
+  "literal_pairs": 7776,
+  "one_contact_omitted": {
+    "missing_corner": {
+      "literal_pairs": 630,
+      "points": 35,
+      "segments": 18,
+      "supports": 9,
+      "turn_ratio": -1
+    },
+    "missing_ear_contact": {
+      "literal_pairs": 630,
+      "points": 35,
+      "segments": 18,
+      "supports": 9,
+      "turn_ratio": -1
+    }
+  },
+  "paired_outcomes": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      -1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      2,
+      -1
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      1
+    ],
+    [
+      1,
+      0,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      -1
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      3,
+      -1
+    ]
+  ]
+}

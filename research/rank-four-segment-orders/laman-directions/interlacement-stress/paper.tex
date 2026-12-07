@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Direction Dependencies from Interlaced Block Cycles},
+  pdfauthor={Chia Chuan Hsu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Direction Dependencies from Interlaced Block Cycles}
+\author{Chia Chuan Hsu}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A closed trail of marked contacts may visit a support
+twice in a rank-four segment profile. Its unit circulation
+can give a direction-row dependence with strict block
+separation exactly when no component of its interlacement
+graph is complete. This criterion is constructive over
+the rationals. Independent dependencies from such trails
+imply realizability on highly connected dense carriers.
+A cycle passing the test also gives enough four-point
+types to join two rigidity circuits across a matching
+of four contacts.
+\end{abstract}
+
+\section{Unit circulations}
+
+We use a simple carrier of maximum degree four for the
+non-strict segment problem~\cite[Section 7]{dobler}.
+A vertex represents a supporting line and an edge marks
+the intersection of its two lines. A prescribed split
+requires two blocks of at most two contacts to occur in
+disjoint intervals. Either block may occur first.
+A free support may be split for a sufficient construction.
+A generic line layout gives literal rank-at-most-four,
+point-degree-at-most-two segment incidences by adding two
+private marks in each split gap~\cite[Theorem 1]{orders}.
+Ordinary crossings and overlaps are allowed.
+
+Fix one refinement of every free support into blocks of
+at most two contacts before building the occurrence graph.
+A support of degree one or two may use one block.
+Replace each support by its block occurrences and attach
+each edge to the two occurrences containing its contact.
+The occurrence graph has maximum degree two. A cycle of occurrences projects to a
+closed trail \(C\) of distinct carrier edges. A support can
+occur twice, once in each of its two blocks.
+In a nonvertical chart the direction equation on an
+edge \(uv\) with proposed contact abscissa \(t\) is
+\[
+                     (s_u-s_v)t+b_u-b_v=0 .
+\]
+Orient each edge of \(C\) by its traversal. The unit
+circulation is the sum of these oriented rows, each
+taken with coefficient one. Let the interlacement graph
+of \(C\) have a vertex for each repeated support, with an
+edge when their two occurrence pairs alternate along the
+trail. It is an ordinary circle graph. Signed
+interlacement matrices in the theory of circuit
+partitions are classical~\cite{traldi}. Here the
+condition tested is strict separation of actual contact
+blocks for a particular row relation.
+
+\begin{theorem}\label{thm:main}
+There exist scalar labels \(t_e\) on \(C\) for which its
+unit circulation vanishes and its two block intervals
+are strictly separated wherever it visits a support
+twice if and only if no connected component of the
+interlacement graph is complete. A singleton component
+counts as complete. If there are no repeated supports
+the condition is vacuous. In the affirmative case,
+rational labels can be found in polynomial time.
+\end{theorem}
+
+\begin{proof}
+Cut the cyclic word between two occurrences, and write
+\(t_i\) for the edge leaving occurrence \(i\). A jump is
+\(t_i-t_{i-1}\). The intercept coefficients cancel.
+The slope coefficients cancel exactly when the jumps
+sum to zero at each support. Each single visit therefore
+has jump zero. At a repeated support \(u\), give jumps
+\(d_u,-d_u\) to its first and second visit, respectively.
+The edge labels are prefix sums of the jumps, with a
+common additive constant. Any \(d\) has total jump zero.
+
+Suppose that \(p<q\) are the positions of \(u\). If the
+incoming edge at \(p\) has label \(a\), the block at
+\(p\) has labels \(a,a+d_u\). Put
+\(D_u=\sum_{p<i<q}(t_i-t_{i-1})\).
+The second block has labels \(a+D_u,a+D_u+d_u\).
+The blocks are strictly separated exactly when
+\[
+                       |D_u|>|d_u| .                 \tag{1}
+\]
+Both jumps of a different repeated support cancel when
+both are between \(p\) and \(q\).
+A single jump between them gives \(+d_v\) at a first
+visit or \(-d_v\) at a second. Consequently \(D=Bd\),
+where the skew-symmetric matrix \(B\) has nonzero
+entries \(\pm1\) precisely on interlaced pairs.
+Different connected components are independent.
+
+On a complete component, order the repeated supports
+by their first visits. Every first visit precedes every
+second visit, and the second visits are in the same
+order. This follows because every pair must alternate.
+In this order \(B_{ij}=1\) for \(i<j\). If \(S_i\) is
+the partial sum of the first \(i\) coordinates and \(S\)
+the total, (1) becomes
+\[
+                       (S-2S_i)(S-2S_{i-1})>0
+\]
+at every step. It follows by comparing squares in (1).
+These factors would have the same strict sign throughout
+the sequence. The first and last are \(S,-S\), which
+cannot meet that condition.
+
+A connected noncomplete component contains an induced
+three-vertex path \(a,v,b\): the first three vertices of
+a shortest path between some nonadjacent vertices
+give one. Start with \(d_v=3/2\), and take
+\(d_a=B_{va}\), \(d_b=B_{vb}\). The leaves get
+\(|(Bd)_a|=|(Bd)_b|=3/2>1\), while the center gets
+\(2>3/2\). The remaining coordinates are initially zero.
+Add a new vertex \(w\) adjoining the current set.
+If \((Bd)_w\ne0\), keep \(d_w=0\). Otherwise, change the
+coordinate of a current neighbor by
+\(\min(1,\delta)/4\), where \(\delta>0\) is the smallest
+current strict gap \(|(Bd)_i|-|d_i|\).
+Each old gap drops by at most \(\delta/2\), and the new
+gap is positive because the changed coefficient on
+row \(w\) is \(1\) or \(-1\). Iterate. Starting from
+dyadic numbers, each perturbation raises the needed
+denominator exponent by at most two. The coordinates grow
+by at most \(1/4\) per step and each row is a sum of
+linearly many terms. The graph and arithmetic operations
+therefore have polynomial bit cost.
+\end{proof}
+
+\section{Pooling cycles in dense carriers}
+
+The simultaneous closure criterion~\cite[Theorem 1]{abscissas}
+lifts any rational \(t\) with strict blocks if every induced
+set \(S\) of at least two supports has direction rank at
+most \(2|S|-3\). This rank may be computed after pinning
+one support's coefficients.
+
+\begin{corollary}\label{cor:pool}
+Let \(G\) be a simple four-regular carrier, or a carrier
+with exactly two degree-three supports and the rest
+degree four. Suppose every edge cut with at least two
+supports in each part has size at least six in the
+first case or at least five in the second. If the
+block occurrence graph has respectively three or two
+cycles passing Theorem~\ref{thm:main}'s test, the
+profile has a generic rational realization.
+\end{corollary}
+
+\begin{proof}
+Different occurrence cycles are edge-disjoint. Rescale
+and translate their labels to disjoint, ordered open
+intervals. Their row dependencies remain valid and
+are linearly independent because of the disjoint edge
+supports. In the graph of contacts outside the selected
+cycles, apply the static block assignment
+\cite[Lemma 3]{abscissas} to the restricted profile.
+Put all these remaining labels in a single interval
+disjoint from the cycle intervals. At an already
+occupied support, any remaining contacts form the
+other block. Thus every required separation holds.
+
+There are \(2n\) or \(2n-1\) rows, so the prescribed
+number of dependencies gives rank at most \(2n-3\).
+For a proper set \(S\) with at most \(n-2\) supports,
+use
+\[
+  2|E(S)|=4|S|-D(S)-|\partial S|,
+\]
+where \(D(S)\) is the number of degree-three supports
+in \(S\). The subtracted sum is even and at least
+six. For \(S=V-\{v\}\), pin a different support. The two columns of \(v\)
+are independent on two incident rows with distinct
+labels, and are zero on all rows of \(S\). Every support has two nonempty blocks
+in the fixed refinement, so such labels exist. This lowers the rank
+bound by at least two on \(S\). Apply the closure
+criterion and the literal segment lift.
+\end{proof}
+
+\begin{corollary}\label{cor:near}
+In the degree-three-exception case of
+Corollary~\ref{cor:pool}, one passing cycle \(C\) suffices
+under the following conditions. After deleting its
+edges, suppress degree-two supports that occur on
+\(C\) within components reaching a support outside
+\(C\), preserving the resulting parallel contacts.
+Suppression must create no loop. There must either be
+a support outside \(C\) or a remaining component
+entirely of degree two.
+\end{corollary}
+
+\begin{proof}
+A remaining all-degree-two cycle can be tied at one
+abscissa in a band separate from \(C\). Alternatively
+retain a component that meets a support outside \(C\).
+After suppression it has only the outside supports
+and possibly degree-one ends at the original cubic
+supports on \(C\). Drop those leaf paths temporarily.
+The remaining component on \(r\) supports has total
+degree deficit \(D\le2\) from degree four: each
+cubic support was either outside, a leaf, or
+contributed no loss on this component. In particular
+\(D=0\) or \(2\). The remaining graph is connected
+and loopless.
+
+Use the parallel-bundle labeling argument
+of~\cite[Lemma 3]{short}. A bundle of two or
+three contacts can impose a binary relative flip to
+avoid directed digons. A contradictory cycle of
+those obligations saturates degree four at each
+participant, so can only be an entire four-regular
+component. The four-parallel-edge exception also
+saturates degree four. Thus a component with \(D=2\)
+needs no repaired bundle. A component with \(D=0\)
+needs at most one intermediate support kept on a
+parallel path. At such a support the two path contacts
+are already in the same block.
+With \(h\le1\) kept support, the edge and vertex
+counts guarantee at least
+\[
+               (2r-D/2+h)-2(r+h)+2=2-D/2-h
+\]
+relations, since the row system always has the two
+constant solutions in the coefficient columns.
+In each case the lower bound is at least one.
+Lift any such relation onto the original paths,
+copying its coefficient to every original row in
+the path. Interior columns cancel. Contacts on
+dropped leaf paths can receive a label in the
+appropriate open half-line at their retained end.
+Their leaf support uses just one complementary
+contact. Assign the other complementary components
+with the static block lemma when necessary, and
+rescale all complementary labels to one band.
+This gives a second relation disjoint from \(C\).
+The rank argument in Corollary~\ref{cor:pool} then applies.
+\end{proof}
+
+\section{Four contacts between two rigidity circuits}
+
+A subquartic Laman circuit has exactly four cubic
+supports, since its minimum degree is three and
+it has \(2n-2\) edges. Give each cubic support a
+new contact in the block of its old singleton.
+In any rational layout its allowed far tail is the
+ray beyond that singleton away from the old pair.
+The labelled types of four far contacts are the
+three convex orders, up to reversal and rotation,
+or the four possible interior labels. We use the
+far-tail gluing theorem~\cite[Section 5]{cuts}:
+if the sets of available types of the two sides
+intersect, a matching cut combines rationally.
+
+\begin{corollary}\label{cor:ports}
+Suppose a subquartic Laman circuit with each cubic
+support split has a block cycle passing
+Theorem~\ref{thm:main}'s test. Its four tails, over
+its legal layouts, have at least four available
+types. Two such circuits can be joined by any
+matching of their four tails. The join preserves
+all split blocks and hence the original segment
+rank and point-degree bounds.
+\end{corollary}
+
+\begin{proof}
+On the selected cycle use its labels from
+Theorem~\ref{thm:main}, scaled into \((0,1)\).
+At a repeatedly visited support both blocks are
+already complete and no other edge touches it.
+At each remaining split support, name the block
+with the selected marks \(T\), or choose a block
+if there are none. At each of the four cubic ports
+take \(T\) to be the pair, and the singleton to be
+\(U\). This is consistent because any visit of
+the cycle to a cubic support uses its pair. Name
+the other block \(U\) at every support.
+
+For any one of the three pairings of the four
+ports, add one artificial \(UU\) link per pair
+in the threshold calculation of
+\cite[Lemma 3]{abscissas}. It uses the unused
+second \(U\) slot at each port. These are links
+for assigning signs to the thresholds. They are
+not marked carrier edges. An original mixed
+arc still cannot form a directed digon on two
+original supports, and each component of the
+augmented \(UU\) graph has at most two outgoing
+mixed arcs. The directed coloring proof of the
+static assignment lemma applies unchanged.
+Choose threshold magnitudes larger than one,
+increasing along same-sign mixed arcs, so the
+nonselected labels can be chosen as before while
+all selected labels belong to \(T\). The artificial
+links ensure that the projection signs of the
+two port tails in each pair agree.
+
+The unit circulation of the selected cycle supplies
+one row dependence. This suffices for the full rank
+of a Laman circuit, and all proper induced sets are
+sparse. The closure lift keeps the block
+inequalities and the projection signs. Do this for
+each of the three pairings. If any resulting word
+is constant, the four rays lie in an open half-plane
+and give four types by the far-tail classification.
+Otherwise all three different \(2+2\) partitions are
+obtained. If any of those layouts has its rays in
+an open half-plane, it again supplies four types.
+In the enclosing case the alternating partition
+of the unique convex order cannot be a projection
+partition, and exactly two of the \(2+2\) partitions
+are available. Thus the convex order differs in
+at least two of the obtained layouts. Each
+enclosing layout also has two possible interior
+labels, so their union has at least four types.
+Two sets of size at least four in the seven-type
+universe must intersect. Apply far-tail gluing.
+\end{proof}
+
+\section{Checking the claims}
+
+The replay enumerates 11,464 matched double-occurrence
+orders through six repeated supports, with 3,159 passing. It constructs
+coordinates in the passing cases and checks the
+block separation and the resulting row dependence.
+A nine-support quartic example uses a repeated cycle
+whose interlacement graph is a three-vertex path
+and two nonrepeating cycles. Deleting one contact
+gives the two-degree-three test. Broken odd tap rings
+from~\cite{short} illustrate the one-cycle criterion.
+The four-port replay checks the three pairings on two
+explicit Laman circuits, including a nonconstant projection
+word. The literal realizations check 15,210 point--segment
+pairs. A separate drawable single
+block cycle with a two-vertex complete interlacement
+component demonstrates the limit of a unit
+circulation certificate.
+
+From the repository root run
+\begin{verbatim}
+base=research/rank-four-segment-orders/laman-directions
+dir=$base/interlacement-stress
+python3 -B "$dir/replay.py" > /tmp/rank-four-interlacement.json
+cmp /tmp/rank-four-interlacement.json "$dir/results.json"
+lake env lean -DwarningAsError=true "$dir/InterlacementStress.lean"
+\end{verbatim}
+Lean checks the interval product, the complete-component
+arithmetic obstruction, the three-vertex seed and the
+rank count. The graph-to-matrix construction, extension
+argument, and geometric consequences are written proofs.
+The obstruction in Theorem~\ref{thm:main} applies to one
+unit circulation. Unequal row weights may behave
+differently. General rank-four recognition remains open.
+
+\paragraph{AI use.}
+GPT-6.2 Sol assisted with the interlacement criterion,
+the dense-core arguments, exact replay, and writing.
+GPT-6.2 Astra supplied the idea of pairing the four
+ports by auxiliary threshold links.
+
+\begin{thebibliography}{9}
+\bibitem{dobler}
+A. Dobler, S. Kobourov, D. Mondal, and M. N\"ollenburg.
+Representing hypergraphs by point-line incidences.
+\emph{Discrete Math. Theor. Comput. Sci.}, 28(3), 2026.
+\href{https://arxiv.org/html/2411.13985v4#S7}{Section 7}.
+\bibitem{traldi}
+L. Traldi. Circuit partitions and signed interlacement in 4-regular
+graphs. \emph{Contrib. Discrete Math.}, 20:456--480, 2025.
+\href{https://arxiv.org/abs/1607.04233v8}{arXiv version 8}.
+\bibitem{orders}
+C. C. Hsu. A line-order reduction for rank-four segment representability.
+Companion manuscript, 2026. \texttt{../../paper.pdf}.
+\bibitem{abscissas}
+C. C. Hsu. Contact abscissas and rigidity in rank-four segment orders.
+Companion manuscript, 2026. \texttt{../paper.pdf}.
+\bibitem{short}
+C. C. Hsu. Short block cycles in quartic segment orders.
+Companion manuscript, 2026. \texttt{../high-connectivity-stress/paper.pdf}.
+\bibitem{cuts}
+C. C. Hsu. Three-contact cuts in rank-four segment representation.
+Companion manuscript, 2026. \texttt{../../three-contact-cuts/paper.pdf}.
+\end{thebibliography}
+\end{document}

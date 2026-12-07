@@ -1,0 +1,167 @@
+{
+  "all_induced_sets_crosscheck": {
+    "feasible": 67,
+    "infeasible": 53
+  },
+  "binary_assignments_miss_both_signs": {
+    "endpoint_values": [
+      "-38",
+      "21"
+    ],
+    "level_sizes": [
+      4
+    ],
+    "literal_pairs": 112,
+    "moves": 2,
+    "pinned_ranks": [
+      5
+    ],
+    "points": 14,
+    "regularization_halvings": 0,
+    "segments": 8,
+    "supports": 4,
+    "weak_binary_assignments": 14,
+    "zero": [
+      "0",
+      "462/25",
+      "21",
+      "22",
+      "23",
+      "24"
+    ]
+  },
+  "circuit_sign_certificate": {
+    "endpoint_values": [
+      "-1/28",
+      "1/28"
+    ],
+    "level_sizes": [
+      4
+    ],
+    "literal_pairs": 24,
+    "moves": 7,
+    "pinned_ranks": [
+      5
+    ],
+    "points": 6,
+    "regularization_halvings": 0,
+    "segments": 4,
+    "supports": 4,
+    "zero": [
+      "1",
+      "-1",
+      "-1/7",
+      "-2",
+      "-1/3",
+      "1/2"
+    ]
+  },
+  "deleted_tori": {
+    "4": {
+      "level_sizes": [
+        16
+      ],
+      "literal_pairs": 1952,
+      "odd_symmetric_quotients": 0,
+      "pinned_ranks": [
+        29
+      ],
+      "points": 61,
+      "regularization_halvings": 0,
+      "sample_attempts": 1,
+      "segments": 32,
+      "supports": 16
+    },
+    "5": {
+      "level_sizes": [
+        25
+      ],
+      "literal_pairs": 4850,
+      "odd_symmetric_quotients": 0,
+      "pinned_ranks": [
+        47
+      ],
+      "points": 97,
+      "regularization_halvings": 0,
+      "sample_attempts": 1,
+      "segments": 50,
+      "supports": 25
+    },
+    "7": {
+      "level_sizes": [
+        49
+      ],
+      "literal_pairs": 18914,
+      "odd_symmetric_quotients": 0,
+      "pinned_ranks": [
+        95
+      ],
+      "points": 193,
+      "regularization_halvings": 0,
+      "sample_attempts": 1,
+      "segments": 98,
+      "supports": 49
+    }
+  },
+  "hidden_full_rank_subset": {
+    "pinned_rank": 6,
+    "supports": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "necessary_refinement": {
+    "level_sizes": [
+      4,
+      2
+    ],
+    "literal_pairs": 112,
+    "pinned_ranks": [
+      5,
+      1
+    ],
+    "points": 14,
+    "regularization_halvings": 22,
+    "segments": 8,
+    "supports": 4
+  },
+  "odd_symmetric_quotient": {
+    "level_sizes": [
+      6
+    ],
+    "literal_pairs": 252,
+    "odd_symmetric_quotients": 1,
+    "pinned_ranks": [
+      9
+    ],
+    "points": 21,
+    "regularization_halvings": 0,
+    "sample_attempts": 1,
+    "segments": 12,
+    "supports": 6
+  },
+  "tied_sparse_cut": {
+    "level_sizes": [
+      8,
+      3,
+      3,
+      2,
+      2
+    ],
+    "literal_pairs": 240,
+    "odd_symmetric_quotients": 0,
+    "pinned_ranks": [
+      10,
+      3,
+      3,
+      1,
+      1
+    ],
+    "points": 20,
+    "regularization_halvings": 43,
+    "segments": 12,
+    "supports": 8
+  }
+}
