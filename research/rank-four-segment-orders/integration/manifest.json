@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "baseline": "9d76e0df0d658fc8bde5f679ddacf0b032096326",
+  "claim": {
+    "id": "rank-four.non-strict-recognition",
+    "statement": "There is a deterministic polynomial-time algorithm to recognize hypergraphs of rank at most four and maximum vertex degree at most two whose distinct vertices and distinct hyperedges can be represented by distinct planar points and distinct closed straight segments, with a point on a segment exactly for the prescribed incidences. The segments may cross and overlap. Every affirmative instance has a rational representation.",
+    "limits": [
+      "Polynomial time is a decision bound, not a polynomial bit-length bound for output coordinates.",
+      "Rational realizability for YES inputs is existential; the CLI returns a decision, not coordinates.",
+      "Lean checks local degree-sum parity and positive projective denominators; the full theorem is a written proof with exact finite certificates, not a fully formalized Lean theorem."
+    ]
+  },
+  "lemmas": {
+    "model-equivalence": {
+      "requires": [],
+      "handoff": "Replace exact point/closed-segment incidences by a simple marked-contact carrier of degree at most four, and lift back. Distinct points and segments, ordinary crossings and overlaps are retained; neither planarity nor fixed coordinates is an input assumption.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/paper.tex",
+          "label": "thm:reduction",
+          "coverage": "Polynomial reduction in both directions, including forced collinearity, interval overlaps and the split-order lift."
+        }
+      ]
+    },
+    "rigidity-clusters": {
+      "requires": [
+        "model-equivalence"
+      ],
+      "handoff": "The geometry left for a rigid cluster is its induced contact profile with restricted blocks. Local feasible profiles can be assembled; this is not a complete classification of the large clusters.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/laman-directions/rigidity-clusters/paper.tex",
+          "label": "thm:glue",
+          "coverage": "Exact decomposition and gluing of rigidity clusters."
+        }
+      ]
+    },
+    "sparse-carriers": {
+      "requires": [
+        "rigidity-clusters"
+      ],
+      "handoff": "(2,2)-sparse maximum-degree-four profiles admit generic rational layouts. This statement applies to the restrictions passed to small-cut gluing, not arbitrary dense profiles.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/laman-directions/circuit-construction/paper.tex",
+          "label": "thm:circuit",
+          "coverage": "All subquartic Laman circuits, and then all (2,2)-sparse profiles, are feasible."
+        },
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/laman-directions/circuit-construction/paper.tex",
+          "label": "thm:sparse",
+          "coverage": "Sparse-carrier feasibility and the test for its hypothesis."
+        },
+        {
+          "kind": "exact",
+          "path": "research/rank-four-segment-orders/laman-directions/circuit-construction/results.json",
+          "label": null,
+          "coverage": "Finite rational examples and sparsity controls; the unbounded conclusion uses the written proof."
+        }
+      ]
+    },
+    "dense-core": {
+      "requires": [
+        "model-equivalence",
+        "sparse-carriers"
+      ],
+      "handoff": "After low-degree peeling and splitting at essential cuts of size one or two, either sparsity settles the case or the dense connected core is quartic or has exactly two cubic supports.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/laman-directions/circuit-construction/paper.tex",
+          "label": "cor:dense",
+          "coverage": "Reduction to the two dense degree patterns."
+        },
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+          "label": "sec:recognition",
+          "coverage": "Degree-sum sparsity argument for the remaining carrier and its induced cut shores."
+        }
+      ]
+    },
+    "high-cut-quartic": {
+      "requires": [
+        "dense-core"
+      ],
+      "handoff": "On a connected simple quartic carrier with every essential cut of size at least six, classify the allowed block profiles. A free support always permits a layout. This decision has no access to fixed coordinates.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/laman-directions/low-private-trail/paper.tex",
+          "label": "thm:highcut",
+          "coverage": "Complete high-cut recognition, including the free-support case."
+        },
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/laman-directions/low-private-trail/paper.tex",
+          "label": "thm:exception",
+          "coverage": "The two-trail exceptional quotient and its seven-support obstruction."
+        },
+        {
+          "kind": "review",
+          "path": "research/rank-four-segment-orders/laman-directions/low-private-trail/REVIEW.md",
+          "label": null,
+          "coverage": "Independent PDF audit of the high-cut classifier and replay of the seven-support refutation."
+        }
+      ]
+    },
+    "one-contact-deletion": {
+      "requires": [
+        "high-cut-quartic"
+      ],
+      "handoff": "Deleting any single contact from the high-cut quartic class with at least seven supports is affirmative, even if the closed profile was negative. The other contacts and their restricted blocks stay prescribed.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+          "label": "thm:deletion",
+          "coverage": "Deletion theorem for the high-cut quartic class."
+        },
+        {
+          "kind": "exact",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/results.json",
+          "label": null,
+          "coverage": "Exact positive deletion examples, including all fourteen contacts of the seven-support negative instance."
+        }
+      ]
+    },
+    "high-cut-two-cubic": {
+      "requires": [
+        "one-contact-deletion"
+      ],
+      "handoff": "In the two-cubic-support case with all essential cuts at least five, completing between the cubic supports lifts the cut bound to six. Restrict the deletion proof. Only the two small catalogues can be negative.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+          "label": "cor:nearquartic",
+          "coverage": "Complete high-cut two-cubic case, including the five- and six-support catalogues."
+        },
+        {
+          "kind": "exact",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/small-results.json",
+          "label": null,
+          "coverage": "Five- and six-support rational witnesses and necessary sign refutations."
+        }
+      ]
+    },
+    "peeling-and-small-cuts": {
+      "requires": [
+        "model-equivalence",
+        "sparse-carriers",
+        "dense-core"
+      ],
+      "handoff": "Peel a support of degree at most two. Split at essential one- and two-contact cuts with equivalence in both directions. For a dense minimum essential three-cut, both restrictions are sparse and the gluing hypotheses hold.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/paper.tex",
+          "label": "thm:cut",
+          "coverage": "Contact-cut factorization, with the exact endpoint hypotheses."
+        },
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/paper.tex",
+          "label": "cor:chain",
+          "coverage": "Application to three-contact cuts."
+        },
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+          "label": "sec:recognition",
+          "coverage": "Low-degree peeling and one-, two-, and three-cut integration."
+        }
+      ]
+    },
+    "four-cut-gluing": {
+      "requires": [
+        "sparse-carriers",
+        "dense-core",
+        "one-contact-deletion"
+      ],
+      "handoff": "The chosen minimal all-quartic shore is a four-port Laman circuit, and the opposite shore has at most two cut contacts per support. Non-claw pairing and claw/triangle completions handle large shores; certified corners and waiting positions handle six and smaller. The allowed transformations and perturbations do not require fixed old geometry.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+          "label": "thm:pairing",
+          "coverage": "Pairing completion, permissible two-corner transport and the claw case."
+        },
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+          "label": "cor:alllarge",
+          "coverage": "All shores with at least six supports under the repeated receiver condition."
+        },
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+          "label": "thm:small",
+          "coverage": "Four-support K4 and five-support wheel shores, including repeated receivers."
+        },
+        {
+          "kind": "exact",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/port-certificates.json",
+          "label": null,
+          "coverage": "2,226 rational port placements for four/five supports; finite local coverage, not a proof of the global induction."
+        },
+        {
+          "kind": "exact",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/pdf-review/ray-results.json",
+          "label": null,
+          "coverage": "Independent exact distant-ray type coverage for repeated receiver branches."
+        }
+      ]
+    },
+    "decision-time": {
+      "requires": [
+        "model-equivalence",
+        "peeling-and-small-cuts",
+        "four-cut-gluing",
+        "high-cut-quartic",
+        "high-cut-two-cubic"
+      ],
+      "handoff": "Disjoint recursive shores and peeling give a linear number of subproblems. Bounded-cardinality essential-cut search and the terminal classifiers yield polynomial decision time. Rational reconstruction is an existence claim, not an output bit-complexity result.",
+      "evidence": [
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+          "label": "thm:main",
+          "coverage": "Assembled deterministic polynomial-time decision theorem with rational existence."
+        },
+        {
+          "kind": "paper",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+          "label": "sec:recognition",
+          "coverage": "Exhaustive recursion, cut search and polynomial decision-time accounting."
+        },
+        {
+          "kind": "lean-local",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/PairingCaps.lean",
+          "label": null,
+          "coverage": "Only degree-sum cut parity and positive denominator on a segment are covered by this Lean file."
+        },
+        {
+          "kind": "implementation",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/recognize.py",
+          "label": null,
+          "coverage": "Decision-only hypergraph CLI and separate carrier entry mode."
+        },
+        {
+          "kind": "review",
+          "path": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/REVIEW.md",
+          "label": null,
+          "coverage": "Final proof, finite-port and implementation reviews for the identified PDF hash."
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "id": "normalize",
+      "revision": "9d76e0df0d658fc8bde5f679ddacf0b032096326",
+      "takes": [],
+      "gives": [
+        "model-equivalence"
+      ],
+      "note": "Deliver an equivalent combinatorial input, not a particular drawing."
+    },
+    {
+      "id": "sparse-and-dense",
+      "revision": "9d76e0df0d658fc8bde5f679ddacf0b032096326",
+      "takes": [
+        "model-equivalence"
+      ],
+      "gives": [
+        "rigidity-clusters",
+        "sparse-carriers",
+        "dense-core"
+      ],
+      "note": "Pass valid degree patterns and sparse side profiles to both cut branches."
+    },
+    {
+      "id": "high-cuts",
+      "revision": "9d76e0df0d658fc8bde5f679ddacf0b032096326",
+      "takes": [
+        "dense-core"
+      ],
+      "gives": [
+        "high-cut-quartic",
+        "one-contact-deletion",
+        "high-cut-two-cubic"
+      ],
+      "note": "Supply the high-cut decision and the one-contact deletion used to obtain a drawable corner."
+    },
+    {
+      "id": "low-cuts",
+      "revision": "9d76e0df0d658fc8bde5f679ddacf0b032096326",
+      "takes": [
+        "dense-core",
+        "model-equivalence",
+        "one-contact-deletion",
+        "sparse-carriers"
+      ],
+      "gives": [
+        "peeling-and-small-cuts",
+        "four-cut-gluing"
+      ],
+      "note": "Supply reversible recursion for low cuts and affirmative geometry for the remaining three/four-cut dense cores."
+    },
+    {
+      "id": "combine",
+      "revision": "9d76e0df0d658fc8bde5f679ddacf0b032096326",
+      "takes": [
+        "four-cut-gluing",
+        "high-cut-quartic",
+        "high-cut-two-cubic",
+        "model-equivalence",
+        "peeling-and-small-cuts"
+      ],
+      "gives": [
+        "decision-time"
+      ],
+      "note": "Exhaust the terminal cases and bound recognition time; preserve coordinate and formalization limits."
+    }
+  ],
+  "assembly": {
+    "claim": "rank-four.non-strict-recognition",
+    "takes": [
+      "model-equivalence",
+      "peeling-and-small-cuts",
+      "four-cut-gluing",
+      "high-cut-quartic",
+      "high-cut-two-cubic",
+      "decision-time"
+    ]
+  }
+}

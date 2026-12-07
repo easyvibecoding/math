@@ -8,6 +8,8 @@
 
 ## 研究
 
+[多階段研究整合](research/integration-workflow/README.zh-TW.md) · [秩四驗收案例](research/rank-four-segment-orders/integration/README.zh-TW.md)
+
 [同機低負載效能重測](research/benchmark-replay/README.zh-TW.md)
 
 [B–F 軌延伸研究](research/six-track-followups-2026-12-03/README.zh-TW.md)

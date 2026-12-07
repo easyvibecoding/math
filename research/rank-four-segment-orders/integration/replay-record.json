@@ -1,0 +1,178 @@
+{
+  "environment": {
+    "mac": "MacBook Pro Mac14,7, Apple M2, 8 cores, 16 GB",
+    "os": "macOS 27.2.1 (26B131), arm64",
+    "python": "3.15.2",
+    "lean": "4.19.0",
+    "note": "Existing Lean dependency objects were read from the local cache; no package fetch or repo-wide rebuild."
+  },
+  "started_utc": "2026-12-07T16:38:45+00:00",
+  "runs": {
+    "core": {
+      "exit_code": 0,
+      "wall_seconds": 0.57
+    },
+    "full": {
+      "exit_code": 0,
+      "wall_seconds": 36.63
+    },
+    "controls": {
+      "exit_code": 0,
+      "wall_seconds": 3.93
+    }
+  },
+  "schema_controls": {
+    "tests": 15,
+    "passed": 15
+  },
+  "core_receipt": {
+    "baseline": "9d76e0df0d658fc8bde5f679ddacf0b032096326",
+    "checks": 3,
+    "claim": "rank-four.non-strict-recognition",
+    "claim_lock_sha256": "23afcecd8ff6a238c02db75a67331c70e2d72a04671715fa4c2820d134ba8033",
+    "implementation_sha256": "97b29773899788f40e1ceeda26634ff9807062999f4de58eaa1882fc747fa4b4",
+    "lemmas": 10,
+    "manifest_sha256": "259a0c1df1acff2fc38a1f7fa9b2c9888ef1bb94feb75fe9df98211738a3316b",
+    "pinned_files": 625,
+    "replays": [
+      {
+        "id": "positive-cli",
+        "result": {
+          "branch": "dense_essential_4_cut",
+          "realizable": true
+        },
+        "seconds": 0.059
+      },
+      {
+        "id": "negative-cli",
+        "result": {
+          "branch": "seven_support_obstruction",
+          "realizable": false
+        },
+        "seconds": 0.129
+      },
+      {
+        "id": "seven-lines-independent-signs",
+        "seconds": 0.052
+      }
+    ],
+    "reviewed_pdf_sha256": "84fefa2b1b8ee0d4ed6ba42e6265e2242db6a81cdfe95ea50895ca506bb07cce",
+    "stages": [
+      "normalize",
+      "sparse-and-dense",
+      "high-cuts",
+      "low-cuts",
+      "combine"
+    ],
+    "status": "PASS",
+    "tier": "core"
+  },
+  "full_receipt": {
+    "baseline": "9d76e0df0d658fc8bde5f679ddacf0b032096326",
+    "checks": 13,
+    "claim": "rank-four.non-strict-recognition",
+    "claim_lock_sha256": "23afcecd8ff6a238c02db75a67331c70e2d72a04671715fa4c2820d134ba8033",
+    "implementation_sha256": "97b29773899788f40e1ceeda26634ff9807062999f4de58eaa1882fc747fa4b4",
+    "lemmas": 10,
+    "manifest_sha256": "259a0c1df1acff2fc38a1f7fa9b2c9888ef1bb94feb75fe9df98211738a3316b",
+    "pinned_files": 625,
+    "replays": [
+      {
+        "id": "positive-cli",
+        "result": {
+          "branch": "dense_essential_4_cut",
+          "realizable": true
+        },
+        "seconds": 0.059
+      },
+      {
+        "id": "negative-cli",
+        "result": {
+          "branch": "seven_support_obstruction",
+          "realizable": false
+        },
+        "seconds": 0.128
+      },
+      {
+        "id": "seven-lines-independent-signs",
+        "seconds": 0.053
+      },
+      {
+        "id": "contact-deletions",
+        "seconds": 1.074
+      },
+      {
+        "id": "small-boundary",
+        "seconds": 2.149
+      },
+      {
+        "id": "repeated-receivers",
+        "seconds": 0.11
+      },
+      {
+        "id": "port-types",
+        "seconds": 0.76
+      },
+      {
+        "id": "recognizer-regression",
+        "seconds": 11.575
+      },
+      {
+        "id": "independent-ports",
+        "seconds": 0.811
+      },
+      {
+        "id": "independent-rays",
+        "seconds": 0.681
+      },
+      {
+        "id": "independent-integer-inputs",
+        "seconds": 6.171
+      },
+      {
+        "id": "independent-small-decisions",
+        "seconds": 12.102
+      },
+      {
+        "id": "independent-cut-decisions",
+        "seconds": 0.642
+      }
+    ],
+    "reviewed_pdf_sha256": "84fefa2b1b8ee0d4ed6ba42e6265e2242db6a81cdfe95ea50895ca506bb07cce",
+    "stages": [
+      "normalize",
+      "sparse-and-dense",
+      "high-cuts",
+      "low-cuts",
+      "combine"
+    ],
+    "status": "PASS",
+    "tier": "full"
+  },
+  "supplementary": [
+    {
+      "check": "PairingCaps.lean",
+      "result": "local cut parity and denominator lemmas"
+    },
+    {
+      "check": "OneSidedCorner.lean",
+      "result": "local projective transport lemmas"
+    },
+    {
+      "check": "main PDF and two companion PDFs",
+      "result": "rebuilt layout text matches the pinned PDF text in all three cases"
+    },
+    {
+      "check": "inverse expansions",
+      "result": "9,825 exact cases, with output byte-for-byte identical to the archived JSON"
+    },
+    {
+      "check": "larger port kernel",
+      "result": "output byte-for-byte identical to the archived JSON"
+    },
+    {
+      "check": "terminal LRAT",
+      "result": "32 proofs accepted by the Lean checker, with output byte-for-byte identical to the archived log"
+    }
+  ]
+}

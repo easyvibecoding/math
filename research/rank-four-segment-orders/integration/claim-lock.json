@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "baseline": "9d76e0df0d658fc8bde5f679ddacf0b032096326",
+  "baseline_paths": [
+    "research/rank-four-segment-orders",
+    "research/value-ranked-extensions-2026-12-03/segments/six-line-witnesses.json",
+    "scripts/build-papers.sh",
+    "lean-toolchain",
+    "lakefile.toml",
+    "lake-manifest.json"
+  ],
+  "fixtures": {
+    "research/rank-four-segment-orders/integration/fixtures/four-cut-positive.json": "1696625297546b35beb617c6cea4f1ccbdd9267be57725839e7e490cf1acaf25",
+    "research/rank-four-segment-orders/integration/fixtures/seven-lines-negative.json": "917a4dae514c0a3b4bb01e4754aeae284e20bd913964c558c29647cba84f517f"
+  },
+  "claim": {
+    "id": "rank-four.non-strict-recognition",
+    "source": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.tex",
+    "label": "thm:main",
+    "limits": [
+      "Polynomial time is a decision bound, not a polynomial bit-length bound for output coordinates.",
+      "Rational realizability for YES inputs is existential; the CLI returns a decision, not coordinates.",
+      "Lean checks local degree-sum parity and positive projective denominators; the full theorem is a written proof with exact finite certificates, not a fully formalized Lean theorem."
+    ]
+  },
+  "dependencies": {
+    "model-equivalence": [],
+    "rigidity-clusters": [
+      "model-equivalence"
+    ],
+    "sparse-carriers": [
+      "rigidity-clusters"
+    ],
+    "dense-core": [
+      "model-equivalence",
+      "sparse-carriers"
+    ],
+    "high-cut-quartic": [
+      "dense-core"
+    ],
+    "one-contact-deletion": [
+      "high-cut-quartic"
+    ],
+    "high-cut-two-cubic": [
+      "one-contact-deletion"
+    ],
+    "peeling-and-small-cuts": [
+      "model-equivalence",
+      "sparse-carriers",
+      "dense-core"
+    ],
+    "four-cut-gluing": [
+      "sparse-carriers",
+      "dense-core",
+      "one-contact-deletion"
+    ],
+    "decision-time": [
+      "model-equivalence",
+      "peeling-and-small-cuts",
+      "four-cut-gluing",
+      "high-cut-quartic",
+      "high-cut-two-cubic"
+    ]
+  },
+  "assembly_inputs": [
+    "model-equivalence",
+    "peeling-and-small-cuts",
+    "four-cut-gluing",
+    "high-cut-quartic",
+    "high-cut-two-cubic",
+    "decision-time"
+  ],
+  "acceptance": {
+    "pdf": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.pdf",
+    "review": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/REVIEW.md",
+    "implementation": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/recognize.py",
+    "checks": {
+      "positive-cli": {
+        "tier": "core",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/recognize.py",
+        "args": [
+          "research/rank-four-segment-orders/integration/fixtures/four-cut-positive.json"
+        ],
+        "expect": {
+          "json": {
+            "branch": "dense_essential_4_cut",
+            "realizable": true
+          }
+        }
+      },
+      "negative-cli": {
+        "tier": "core",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/recognize.py",
+        "args": [
+          "research/rank-four-segment-orders/integration/fixtures/seven-lines-negative.json"
+        ],
+        "expect": {
+          "json": {
+            "branch": "seven_support_obstruction",
+            "realizable": false
+          }
+        }
+      },
+      "seven-lines-independent-signs": {
+        "tier": "core",
+        "script": "research/rank-four-segment-orders/laman-directions/two-closed-separation/pdf-review-seven-lines.py",
+        "args": [],
+        "expect": {
+          "file": "research/rank-four-segment-orders/laman-directions/two-closed-separation/pdf-review-seven-lines-results.txt"
+        }
+      },
+      "contact-deletions": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/replay.py",
+        "args": [],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/results.json"
+        }
+      },
+      "small-boundary": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/small_boundary.py",
+        "args": [],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/small-results.json"
+        }
+      },
+      "repeated-receivers": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/repeated_controls.py",
+        "args": [],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/repeated-results.json"
+        }
+      },
+      "port-types": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/small_port_types.py",
+        "args": [],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/port-results.json"
+        }
+      },
+      "recognizer-regression": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/recognition_replay.py",
+        "args": [],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/recognition-results.json"
+        }
+      },
+      "independent-ports": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/pdf-review/check_ports.py",
+        "args": [
+          "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/port-certificates.json",
+          "--negative-controls"
+        ],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/pdf-review/port-results.json"
+        }
+      },
+      "independent-rays": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/pdf-review/check_ray_coverage.py",
+        "args": [
+          "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/port-certificates.json"
+        ],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/pdf-review/ray-results.json"
+        }
+      },
+      "independent-integer-inputs": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/implementation-review/check_integer_inputs.py",
+        "args": [],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/implementation-review/integer_inputs.txt"
+        }
+      },
+      "independent-small-decisions": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/implementation-review/check_small_decisions.py",
+        "args": [],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/implementation-review/small_decisions.txt"
+        }
+      },
+      "independent-cut-decisions": {
+        "tier": "full",
+        "script": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/implementation-review/check_cut_decisions.py",
+        "args": [],
+        "expect": {
+          "file": "research/rank-four-segment-orders/three-contact-cuts/pairing-caps/implementation-review/cut_decisions.txt"
+        }
+      }
+    }
+  }
+}

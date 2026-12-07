@@ -8,6 +8,8 @@ A workspace for ongoing mathematics research. Each topic has a directory with a 
 
 ## Research
 
+[Multi-stage research integration](research/integration-workflow/README.md) · [Rank-four acceptance case](research/rank-four-segment-orders/integration/README.md)
+
 [Low-load benchmark replay](research/benchmark-replay/README.md)
 
 [Research follow-ups B–F](research/six-track-followups-2026-12-03/README.md)
