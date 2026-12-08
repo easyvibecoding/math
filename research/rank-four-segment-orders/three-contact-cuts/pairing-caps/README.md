@@ -1,6 +1,6 @@
 # Polynomial-time recognition of rank-four segment representations
 
-[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Independent review](REVIEW.md) · [Recognizer](recognize.py)
+[繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Independent review](REVIEW.md) · [Recognizer](recognize.py) · [Zenodo v2](https://doi.org/10.5281/zenodo.24961301) · [Zenodo v1 archive](https://doi.org/10.5281/zenodo.24945448)
 
 Theorem 1 gives a polynomial-time decision algorithm for the non-strict segment problem in Dobler et al., Section 7. Each hyperedge contains at most four points and each point belongs to at most two hyperedges. The output geometry uses distinct points and distinct closed straight segments with exactly the prescribed incidences. The segments may cross and overlap. Every affirmative instance admits rational coordinates. [Original problem, Section 7](https://arxiv.org/html/2411.13985v4#S7)
 

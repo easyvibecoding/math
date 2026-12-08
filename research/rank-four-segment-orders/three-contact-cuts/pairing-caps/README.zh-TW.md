@@ -1,6 +1,6 @@
 # 秩四線段表示的多項式時間辨識
 
-[English](README.md) · [論文](paper.pdf) · [獨立複審](REVIEW.md) · [辨識程式](recognize.py)
+[English](README.md) · [論文](paper.pdf) · [獨立複審](REVIEW.md) · [辨識程式](recognize.py) · [Zenodo v2](https://doi.org/10.5281/zenodo.24961301) · [Zenodo v1 封存](https://doi.org/10.5281/zenodo.24945448)
 
 定理 1 回答 Dobler 等人第 7 節的辨識問題。每條超邊最多四點，每點最多屬於兩條超邊。以互異平面點及互異閉線段實現指定隸屬，允許線段相交與重疊。判定可在多項式時間內完成，可行實例有有理座標實現。 [原始問題第 7 節](https://arxiv.org/html/2411.13985v4#S7)
 

@@ -1,6 +1,12 @@
 # Independent verification
 
-Final PDF SHA-256 `84fefa2b1b8ee0d4ed6ba42e6265e2242db6a81cdfe95ea50895ca506bb07cce`.
+## Version 2 bibliography review
+
+An independent PDF-only review passed the 11-page revision. PDF SHA-256 `13fd36c157474b775494b414374e64506b1a1c95c447710f02d1f74f0fa16d36`. The body, citation numbers, and AI statement match v1. Each of the 13 references has an absolute HTTPS link annotation. Reference 10 separates the journal DOI from the Queen Mary author manuscript. Page 11 fits within the original page layout. [Reviewed PDF on Zenodo](https://doi.org/10.5281/zenodo.24961301)
+
+## Version 1 proof and implementation review
+
+Version 1 PDF SHA-256 `84fefa2b1b8ee0d4ed6ba42e6265e2242db6a81cdfe95ea50895ca506bb07cce`.
 
 The fresh GPT-6.2 Astra review passed the general recognition theorem in the PDF-only audit. It checked the original incidence model, the passage to generic supporting lines, the repeated-receiver gluing and its positive projective denominators, the claw triangle and its switch, and the sparse-shore recursion. The final readback verified the enlarged cycle-square proof for the two repeated-support cases and the resulting triangle-switch coverage. This review used the PDF and the cited results.
 

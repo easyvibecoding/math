@@ -4,6 +4,7 @@ Each DOI identifies a specific version archived on Zenodo. Paper records contain
 
 | Manuscript or software | DOI and preprint links |
 | --- | --- |
+| [Polynomial-Time Recognition of Rank-Four Segment Representations (v2, bibliography revision)](https://github.com/easyvibecoding/math/blob/f45d2020a5521ae30de2bd2bfe636b7194739005/research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.pdf) | [10.5281/zenodo.24961301](https://doi.org/10.5281/zenodo.24961301) |
 | [Polynomial-Time Recognition of Rank-Four Segment Representations (v1)](https://github.com/easyvibecoding/math/blob/9d76e0df0d658fc8bde5f679ddacf0b032096326/research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.pdf) | [10.5281/zenodo.24945448](https://doi.org/10.5281/zenodo.24945448) |
 | [Certified Split Points for Exact Edit Distance Between Revisions (v2)](https://github.com/easyvibecoding/math/blob/251a0ee492fe56d39501babd000fd55cdaec8fd5/research/certified-edit-distance/paper.pdf) | [10.5281/zenodo.24855300](https://doi.org/10.5281/zenodo.24855300) |
 | [One-Query Maximum-Matching Counting in Biconnected High-Girth Graphs (v2)](https://github.com/easyvibecoding/math/blob/251a0ee492fe56d39501babd000fd55cdaec8fd5/research/graph-counting/biconnected-counting.pdf) | [10.5281/zenodo.24855308](https://doi.org/10.5281/zenodo.24855308) |
