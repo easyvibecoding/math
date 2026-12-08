@@ -1,0 +1,30 @@
+{
+  "catalog": [
+    [
+      5,
+      1,
+      2
+    ],
+    [
+      13,
+      2,
+      3
+    ]
+  ],
+  "cycles_checked_against_two_oracles": 100,
+  "cycles_positive": 4,
+  "delta_one_regular_exact_cover_outcomes": [
+    true,
+    false
+  ],
+  "exponent_137_denominator_bits": 319,
+  "max_cycle_dp_frontier": 84,
+  "nonclosing_products_pass_denominator_gap": true,
+  "out_of_scope_or_invalid_rejected": 3,
+  "round_trips": 196,
+  "seed": 773,
+  "subset_sum_instances_checked": 69,
+  "subset_sum_positive": 42,
+  "subset_sum_rank_at_most_three_witnesses": 69,
+  "three_quarter_turns_close": false
+}
