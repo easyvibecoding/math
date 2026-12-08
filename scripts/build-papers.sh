@@ -181,6 +181,8 @@ compile_paper "$repo/research/verification-representations/dobrushin/geometry" p
 
 compile_paper "$repo/research/six-track-screening-2026-12-03/gram-arithmetic" note.tex gram-cycle-arithmetic
 
+compile_paper "$repo/research/six-track-screening-2026-12-03/orthogonal-degree" note.tex orthogonality-stress-propagation
+
 for source in CYCLE-FLEX CYCLE-SIGN QUADRILATERAL-PORTS; do
   name=$(printf '%s' "$source" | tr '[:upper:]' '[:lower:]')
   compile_paper "$repo/research/cg-open15" "$source.md" "cg-open15-$name"

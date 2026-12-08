@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Smoothness and stresses of finite orthogonality graphs},pdfauthor={Chia Chuan Hsu}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+
+\title{Smoothness and stresses of finite orthogonality graphs}
+\author{Chia Chuan Hsu}
+\date{3 December 2026 \quad\textit{Screening note}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For finite graphs, the distinct-ray orthogonal realization scheme of a
+2-degenerate graph is smooth and rational whenever nonempty. In
+particular, a planar graph of girth at least six can be realized by
+rational rays whenever it can be realized by real rays. This applies
+to both edge-only and faithful realizations. For a connected subcubic
+graph, the edge Jacobian has at most one independent row dependency at
+each realization, so the local scheme is smooth or a hypersurface. At
+maximum degree four, bridges can join faithful Pappus configurations
+to give arbitrarily many independent row dependencies. Their existence
+alone gives no singularity universality theorem.
+\end{abstract}
+
+\section{Definitions and scope}
+
+For a finite simple graph \(G=(V,E)\) and \(K=\QQ\) or \(\RR\), assign a
+ray \([v_i]\in\PP^2_K\) to each vertex, using nonzero homogeneous
+representatives. Require distinct rays and
+\(v_i^{\mathsf T}v_j=0\) on every edge. The faithful scheme further
+requires \(v_i^{\mathsf T}v_j\ne0\) on nonedges between distinct
+vertices. Injectivity and faithfulness cut out open subschemes of the
+edge-equation locus. There is no unit-norm constraint. These conventions
+are those of the distinct-direction realization papers
+\cite{embed,spaces}. The different readings of CG-Open16 are described
+by the compendium and its cited source \cite{compendium,aow}.
+
+The rank-three PSD problem with unit diagonal, edge entries zero
+and free nonedges allows repeated rays. A real PSD completion of
+rank at most three is exactly a Gram matrix of unit vectors in
+\(\RR^3\) realizing the weak edge conditions. The prior degree-four
+PSD note gives a subcubic classification for rank at most three and
+hardness on connected 4-regular inputs of clique number three even for
+exact rank three \cite{degreefour}. Its copy gadget equates terminal
+directions. For example, the 4-cycle has an exact-rank-three realization
+by \(e_1,e_2,e_1,e_2+e_3\) in cyclic order. Both nonedges in this
+example already have nonzero dot products, and normalizing over
+\(\RR\) gives unit diagonal. Distinct rays make the 4-cycle infeasible
+because two independent neighbors have only one common perpendicular
+ray in three dimensions. Thus exact rank and even prescribed nonzero
+nonedges cannot replace injectivity. The countable sharp threshold in
+\cite{countable} concerns a separate problem.
+
+\section{Planar exclusion and the subcubic bound}
+
+\begin{theorem}\label{thm:rational}
+For a finite 2-degenerate graph, each of its two distinct-ray realization
+schemes over \(\QQ\) is either empty or smooth and rational of dimension
+\(2|V|-|E|\). If a scheme has a real point then it has a rational point.
+\end{theorem}
+
+\begin{proof}
+Choose an order with at most two earlier neighbors at every vertex.
+Assume the final scheme is nonempty, so every prefix scheme is
+nonempty. Before removing the prohibited incidences and diagonals
+involving the new vertex, its choices form a projective bundle over
+the previous prefix. The bundle comes from the kernel of the zero,
+one, or two earlier neighbor linear forms. The forms are independent
+in the two-neighbor case because the earlier rays are distinct, so
+the rank is constant. For \(d\) earlier neighbors the projective
+fiber has dimension \(2-d\). Over a smooth, irreducible, rational
+base a projective bundle is smooth, irreducible and rational.
+The new open conditions preserve all three properties on the nonempty
+prefix. The initial space is a point and the dimension increments sum
+to \(2|V|-|E|\). A nonempty open affine chart of a rational variety
+over the infinite field \(\QQ\) has a rational point. Real
+feasibility implies nonemptiness of the scheme over \(\QQ\).
+\end{proof}
+
+\begin{corollary}\label{cor:planar}
+The theorem applies to planar graphs of girth at least six,
+including planar bipartite graphs without four-cycles, and to
+connected subcubic graphs that are not 3-regular.
+\end{corollary}
+
+\begin{proof}
+If a finite planar graph of girth at least six had a subgraph of
+minimum degree at least three, take a connected such subgraph.
+Every facial walk is cyclically nonbacktracking and hence has
+length at least six. The rotation at a vertex permits immediate
+backtracking in a facial walk only at degree one. Euler's formula
+with \(2m\ge 6f\) gives \(m\le 3(n-2)/2\), incompatible with
+\(2m\ge3n\). The subcubic assertion follows because a subgraph
+of minimum degree three contains all neighbors of each of its
+vertices in the original graph and must therefore be the whole
+connected graph.
+\end{proof}
+
+In particular this conclusion applies to every finite planar
+bipartite graph with a nonempty distinct-ray realization scheme.
+A four-cycle already makes that scheme empty, so nonemptiness forces
+girth at least six. These planar subclasses cannot force an irrational
+field extension by real feasibility, and their realization schemes
+have no singular points. This uses projective rational coordinates.
+
+\begin{theorem}\label{thm:stress}
+At a real distinct-ray realization of a connected finite
+subcubic graph, the edge Jacobian has row-corank at most one.
+A nonzero dependence is possible only for a 3-regular graph,
+and every edge then has a nonzero coefficient in that dependence.
+Consequently the local realization scheme is regular or a hypersurface.
+The assertion holds also on the faithful open.
+\end{theorem}
+
+\begin{proof}
+Choose a homogeneous representative at each vertex and freeze one
+nonzero coordinate in its affine chart. Differentiating
+\(v_a^{\mathsf T}v_b\) gives one row \(J_{ab}\) for each edge. A row
+dependence \(\lambda\) is equivalent to
+\[
+       \sum_{b\sim a}\lambda_{ab}v_b=0
+             \quad\text{for every }a.
+\]
+The derivative tests this sum against the two chart directions.
+Each summand is also orthogonal to \(v_a\), which together with those
+chart directions spans the full space. This proves the equivalence.
+At a vertex with at most two incident edges the listed neighbors are
+independent, so all its incident coefficients vanish. At degree
+three, one vanishing coefficient forces the other two to vanish by
+the same independence. In a connected graph with at least one edge,
+these implications propagate along edge adjacency. In particular a
+nonzero dependence has full edge support, and the difference of two
+dependences normalized to agree on one edge is zero. This proves
+the corank claims, with the edgeless case immediate.
+
+At a point of row rank \(r\), select \(r\) equations with independent
+differentials. By the Jacobian criterion they cut out a smooth
+ambient scheme locally at that point. There is at most one
+remaining equation, so the original local ring is regular if
+that equation vanishes identically, and otherwise is a hypersurface
+in a regular local ring.
+\end{proof}
+
+Thus a connected subcubic graph cannot have arbitrary local
+singularity types up to smooth equivalence. For example the ring
+\(\RR[x,y]/(x,y)^2\) at its origin has embedding codimension two, whereas
+regular local rings and hypersurfaces have embedding codimension at
+most one. Embedding codimension is unchanged by adjoining smooth
+variables or passing along a smooth morphism at such a point. Another
+way to bound row-corank is to delete a set of \(s\) edges leaving a
+2-degenerate graph. A dependence vanishing on the deleted edges
+vanishes throughout the residual graph by peeling, so restriction
+to those \(s\) coefficients is injective. This argument does not
+classify realization spaces of cubic graphs.
+
+\section{Degree-four examples and subdivisions}
+
+\begin{proposition}\label{prop:bridge}
+For every positive \(k\), there is a connected bipartite graph with
+maximum degree at most four and no four-cycles, and a faithful
+real realization at which the edge Jacobian has row-corank \(k\).
+It has maximum degree four for \(k\ge2\).
+\end{proposition}
+\begin{proof}
+Take \(k\) faithful realizations of the cubic Pappus graph, whose
+projective incidence stress was computed in \cite{berman}. The
+coordinates in the exact replay below also confirm one independent
+stress in the faithful orthogonality graph. Join the copies in a chain
+by bridge edges using two different vertices of an internal copy.
+Degrees are at most four, bridges add no cycles, and bipartitions
+can be flipped across each bridge.
+
+For the geometric gluing, let \(a\) be the endpoint ray in the
+existing realization and \(b\) the endpoint ray in the incoming
+copy. Rotate the incoming copy so that \(b\) reaches a unit
+direction \(c\) perpendicular to \(a\). Choose \(c\) on this circle
+away from coincidences with old rays and away from orthogonality
+to every old ray other than \(a\). Only finitely many \(c\) are
+forbidden, since all old rays are distinct. The rotations with
+\(b\) at \(c\) still have a spin parameter about \(c\). The image
+of any incoming ray other than \(b\) sweeps a circle of nonzero
+radius. Since no old ray is parallel to \(c\), its dot product
+with that image is nonconstant. Excluding its zeroes and all
+cross-copy coincidences excludes finitely many spin angles.
+The rotated union therefore has exactly the bridge adjacency
+between the existing vertices and the incoming copy.
+
+Any stress is zero on a bridge. To see this, vary one side by an
+infinitesimal common rotation moving its endpoint toward the other,
+orthogonal endpoint. This makes the bridge derivative nonzero and
+every other edge derivative zero. A row dependence must annihilate
+this variation. On removing the bridges, dependencies are precisely
+the direct sum of those on the copies. Thus the corank is \(k\).
+\end{proof}
+
+Corank can reflect redundant incidences. The examples therefore
+do not show that the local schemes are singular. In particular
+they give no universality result in degree four without planarity.
+
+There is also an explicit rational faithful realization for every
+1-subdivision of a finite simple graph. Give each original vertex a
+distinct positive integer parameter \(t\) and vector \(p(t)=(1,t,t^2)\).
+Give the subdivision vertex on the edge with parameters \(a,b\) the
+vector \(n(a,b)=(ab,-a-b,1)\). Their mixed dot product is
+\((t-a)(t-b)\), so only the endpoints are perpendicular to that
+subdivision ray. Same-type dot products are positive, all original
+rays are distinct, and the new rays determine their unordered roots
+\(\{a,b\}\). The sign of the middle coordinate separates the two
+types of rays. If each edge is replaced by a path of any positive
+even length, the result is the 1-subdivision of a shorter subdivision.
+Taking large enough even lengths constructs arbitrarily high girth
+while preserving planarity and degree when present in the input.
+These subdivisions are always feasible. They give no way to transfer
+infeasibility by padding every edge.
+
+\section{Replay and formal coverage}
+
+An explicit rational Pappus witness consists of the columns of the
+following two matrices. The columns denote distinct rays, and the graph
+has an edge exactly when two columns have dot product zero.
+\[\begin{pmatrix}4 & 7 & 11 & 1 & 2 & 4 & 10 & 40 & 5 \\
+3 & 6 & 10 & 0 & 1 & 3 & 6 & 30 & 4 \\
+6 & 9 & 13 & 0 & 1 & 3 & 9 & 39 & 5\end{pmatrix}\qquad\begin{pmatrix}-3 & 0 & 0 & 0 & 3 & 1 & 3 & 3 & -6 \\
+2 & -3 & -13 & -1 & -8 & -5 & -4 & -5 & -5 \\
+1 & 2 & 10 & 1 & 2 & 3 & 0 & 1 & 10\end{pmatrix}.\]
+From the Math repository revision carrying this note, run the exact replay
+using the accompanying certificate:
+\begin{verbatim}
+d=research/six-track-screening-2026-12-03/orthogonal-degree
+python3 -B "$d/verify.py" | diff -u "$d/evidence.json" -
+\end{verbatim}
+
+The standard-library replay computes rational coordinates, checks
+faithfulness, verifies graph restrictions and computes the exact
+edge-Jacobian ranks. It also checks the row dependences against the
+vector equilibrium equations and that the bridge coefficient is zero.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Graph & Vertices & Edges & Rank & Row-corank\\
+\midrule
+Pappus & 18 & 27 & 26 & 1\\
+Two Pappus copies joined by a bridge & 36 & 55 & 53 & 2\\
+The 1-subdivision of \(K_4\) & 10 & 12 & 12 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean 4 checks the two-independent-neighbors deduction, propagation of
+zero along edge adjacency, and proportionality when a nonzero
+dependence exists. The projective bundle argument, Jacobian
+identification, local-ring step and geometric bridge gluing are
+proved above. The finite computations use exact rational arithmetic.
+
+\paragraph{AI use.}
+OpenAI Codex agents assisted with derivation, implementation,
+formalization and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{embed} C. C. Hsu. \emph{Three-Dimensional Orthogonal
+Embeddability Is \(\exists\mathbb R\)-Complete}.
+\href{https://doi.org/10.5281/zenodo.24682369}{Preprint}.
+\bibitem{spaces} C. C. Hsu. \emph{Orthogonal Realization Spaces and
+the Cubic Grid Conjecture}.
+\href{https://hexagonmath.org/2612.00181v1}{Hexagon v1}.
+\bibitem{degreefour} C. C. Hsu. \emph{The Degree-Four Threshold for
+Rank-Three PSD Completion at Zero Edges}.
+\href{https://doi.org/10.5281/zenodo.24746617}{Preprint}.
+\bibitem{countable} C. C. Hsu. \emph{The Compactness Threshold for
+Countable Orthogonal Graphs}.
+\href{https://doi.org/10.5281/zenodo.24692580}{Preprint v2}.
+\bibitem{compendium} M. Schaefer, J. Cardinal and T. Miltzow.
+\emph{The Existential Theory of the Reals as a Complexity Class}.
+\href{https://arxiv.org/html/2407.18006v1}{CG-Open15 and CG-Open16}.
+\bibitem{aow} F. Arends, J. Ouaknine and C. W. Wampler.
+\emph{On Searching for Small Kochen--Specker Vector Systems}.
+\href{https://people.mpi-sws.org/~joel/publications/ks11.pdf}{Section 2}.
+\bibitem{berman} L. W. Berman et al. \emph{Counting for Rigidity
+under Projective Transformations in the Plane}.
+\href{https://arxiv.org/html/2503.07228v1}{Sections 2.2 and 7}.
+\end{thebibliography}
+\end{document}
