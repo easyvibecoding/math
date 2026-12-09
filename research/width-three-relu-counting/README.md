@@ -1,6 +1,6 @@
 # Counting zeros at hidden width three
 
-English · [繁體中文](README.zh-TW.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766957)
+English · [繁體中文](README.zh-TW.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.24766957) · [Combined publication](../narrow-relu-verification/README.md)
 
 Counting isolated zeros on the **entire** interval [0,1] is #P-complete for explicitly layered, single-input ReLU networks of hidden width at most three. Every weight and bias, including the affine readout, can come from `{-1, 0, 1, 2}`. The reduction produces a finite set of isolated zeros in one-to-one correspondence with the indexed Subset Sum solutions. It also gives a decision gap. A YES network attains zero. A NO network is identically one.
 

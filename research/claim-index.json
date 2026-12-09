@@ -67,6 +67,32 @@
       "artifacts": ["research/width-two-relu/paper.pdf", "research/width-two-relu/polyhedral-verifier.md", "research/width-two-relu/check_certificate.py"]
     },
     {
+      "id": "RELU3.FIXED-ALPHABET",
+      "scope": "lean-and-exact",
+      "statement": "The explicit width-three compiler uses only the four allowed coefficients. For a nonnegative input, its output is zero exactly when a unique Boolean word of the specified length has the target sum and encodes the input. If no word attains the target, the output is one.",
+      "coverage": "The typed Lean declarations check the alphabet, the zero-to-word equivalence and the constant-one guarantee. The exact replay uses finite networks and an independent rational input partition. The manuscript supplies the parsimonious source reduction and the counting complexity bounds.",
+      "anchor": "research/narrow-relu-verification/README.md",
+      "source": "research/width-three-relu-counting/WidthThreeFixedAlphabet.lean",
+      "paper_label": null,
+      "lean": ["WidthThreeFixedAlphabet.compile_uses_alphabet", "WidthThreeFixedAlphabet.network_zero_iff_unique_word", "WidthThreeFixedAlphabet.network_constant_one_of_no_word"],
+      "depends_on": [],
+      "replay": [["lake", "env", "lean", "-DwarningAsError=true", "research/ClaimContracts.lean"], ["python3", "-B", "research/width-three-relu-counting/fixed_alphabet.py"]],
+      "artifacts": ["research/width-three-relu-counting/verification.json", "research/narrow-relu-verification/paper.pdf"]
+    },
+    {
+      "id": "NARROW-RELU.WIDTH-THRESHOLD",
+      "scope": "paper",
+      "statement": "In the explicit rational scalar-input ReLU model, zero existence on a closed rational interval is in P at width at most two. On [0,1] it is NP-complete at width at most three with weights and biases in {-1,0,1,2}, and counting isolated zeros is #P-complete under parsimonious reductions with that alphabet. On the specified radix-four domain, zero existence is NP-complete at width at most two for unary or binary word length.",
+      "coverage": "Theorem 1 gives the complexity classifications. Its dependencies register the two earlier proof components and their replays. Lean checks the stated geometric, digit and compiler ingredients. The combined manuscript supplies the bit bounds, complexity reductions and certificates for class membership.",
+      "anchor": "research/narrow-relu-verification/README.md",
+      "source": "research/narrow-relu-verification/paper.tex",
+      "paper_label": "thm:main",
+      "lean": [],
+      "depends_on": ["RELU2.DOMAIN-SEPARATION", "RELU3.FIXED-ALPHABET"],
+      "replay": [["lake", "env", "lean", "-DwarningAsError=true", "research/ClaimContracts.lean"]],
+      "artifacts": ["research/narrow-relu-verification/paper.pdf", "research/narrow-relu-verification/REVIEW.md"]
+    },
+    {
       "id": "QUANT.FLOOR",
       "scope": "lean",
       "statement": "For a finite set of codes with natural-number counts of two labels, every deterministic Boolean prediction rule makes at least the sum of the two counts' minimum in each code. Code-wise majority attains that count.",

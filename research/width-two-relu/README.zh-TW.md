@@ -1,6 +1,6 @@
 # 寬度二 ReLU 驗證的輸入域分界
 
-[English](README.md) · 繁體中文
+[English](README.md) · 繁體中文 · [整合論文](../narrow-relu-verification/README.zh-TW.md)
 
 ReLU 網路每個隱藏層只有兩個神經元，能判定是否存在讓輸出為零的輸入嗎？對明列有理權重、單輸入、標量輸出的網路，如果輸入是整段有理端點閉區間，問題在多項式時間內可解。如果輸入限於四進位長度 $n$、每一位只能是 $1$ 或 $3$，問題是 NP-complete，$n$ 用二進位表示也成立。[論文](paper.pdf) · [LaTeX 原稿](paper.tex) · [Lean 4](WidthTwoReLU.lean)
 

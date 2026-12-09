@@ -1,9 +1,9 @@
 # Claim index
 
-[Width-Two ReLU v2](width-two-relu/README.md) and [representation quantization](representation-quantization/README.md) use stable IDs in their English README files. The [index](claim-index.json) gives the statement, source, evidence, direct dependencies between indexed claims, and replay commands.
+[Width-Two ReLU v2](width-two-relu/README.md), [the combined narrow ReLU paper](narrow-relu-verification/README.md), and [representation quantization](representation-quantization/README.md) use stable IDs in their English README files. The [index](claim-index.json) gives the statement, source, evidence, direct dependencies between indexed claims, and replay commands.
 
 - `lean` links to [explicit Lean signatures](ClaimContracts.lean) and the exported theorems that satisfy them.
-- `lean-and-exact` adds rational certificates for the synthetic example.
+- `lean-and-exact` adds exact finite replays for the indexed formal claims.
 - `paper` links to a numbered manuscript theorem and finite exact replays. The complexity proofs and associated bit bounds are in the manuscript.
 - `empirical` links to named values in the saved results and a numerical audit. Re-encoding Tiny BERT is a separate [experiment replay](representation-quantization/README.md#reproduce).
 

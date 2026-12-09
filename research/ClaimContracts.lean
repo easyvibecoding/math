@@ -1,4 +1,5 @@
 import WidthTwoReLU
+import WidthThreeFixedAlphabet
 import CollisionFloor
 import SyntheticAxis
 import Lean
@@ -110,6 +111,25 @@ universe u v w
   ∀ (ds : List (Bool × ℝ)) (target : ℝ), (∀ d ∈ ds, 0 ≤ d.2) →
     weightSum ds ≤ 1 →
     (runDigits (ds.map Prod.snd) (digits ds) - target = 0 ↔ chosenSum ds = target)
+
+#claim "RELU3.FIXED-ALPHABET" WidthThreeFixedAlphabet.compile_uses_alphabet :
+  ∀ (weights : List (List Bool)) (target : List Bool),
+    (WidthThreeFixedAlphabet.compile weights target).all WidthThreeFixedAlphabet.layerOK = true ∧
+      WidthThreeFixedAlphabet.rowOK WidthThreeFixedAlphabet.readout = true
+
+#claim "RELU3.FIXED-ALPHABET" WidthThreeFixedAlphabet.network_zero_iff_unique_word :
+  ∀ (weights : List (List Bool)) (target : List Bool) {x : ℝ}, 0 ≤ x →
+    (WidthThreeFixedAlphabet.network weights target x = 0 ↔
+      ∃! word : List Bool, word.length = weights.length ∧
+        WidthThreeFixedAlphabet.selectedSum (weights.map WidthThreeFixedAlphabet.littleEndian) word =
+          WidthThreeFixedAlphabet.bigEndian target ∧ WidthThreeFixedAlphabet.encode word (1 / 2) = x)
+
+#claim "RELU3.FIXED-ALPHABET" WidthThreeFixedAlphabet.network_constant_one_of_no_word :
+  ∀ (weights : List (List Bool)) (target : List Bool) {x : ℝ}, 0 ≤ x →
+    (∀ word : List Bool, word.length = weights.length →
+      WidthThreeFixedAlphabet.selectedSum (weights.map WidthThreeFixedAlphabet.littleEndian) word ≠
+        WidthThreeFixedAlphabet.bigEndian target) →
+    WidthThreeFixedAlphabet.network weights target x = 1
 
 #claim "QUANT.FLOOR" CollisionFloor.empirical_floor_le :
   ∀ {Code : Type u} (codes : Finset Code) (negative positive : Code → ℕ)

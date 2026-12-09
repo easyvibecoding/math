@@ -156,6 +156,7 @@ compile_paper "$repo/research/rank-four-segment-orders/seam-reuse/joint-bridges/
 compile_paper "$repo/research/rank-four-segment-orders/seam-reuse/joint-bridges/side-comparison" paper.tex rank-four-side-comparison
 compile_paper "$repo/research/orthogonal-cycle-stability" paper.tex orthogonal-cycle-stability
 compile_paper "$repo/research/width-three-relu-counting" paper.tex width-three-relu-counting
+compile_paper "$repo/research/narrow-relu-verification" paper.tex narrow-relu-verification
 compile_paper "$repo/research/rank-two-gram-approximation" paper.tex rank-two-gram-approximation
 compile_paper "$repo/research/perles-orthogonality" paper.tex perles-orthogonality
 compile_paper "$repo/research/perles-orthogonality/minimum" paper.tex orthogonality-minimum

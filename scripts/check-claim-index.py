@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = Path("research/claim-index.json")
 ANCHORS = (
     "research/width-two-relu/README.md",
+    "research/narrow-relu-verification/README.md",
     "research/representation-quantization/README.md",
 )
 LEAN_COMMAND = ("lake", "env", "lean", "-DwarningAsError=true", "research/ClaimContracts.lean")

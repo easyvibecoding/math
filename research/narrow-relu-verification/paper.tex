@@ -1,0 +1,680 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Relu}{\sigma}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\Pclass}{\mathrm P}
+\newcommand{\shP}{\#\mathrm P}
+
+\title{Verification and Zero Counting in Narrow ReLU Networks}
+\author{Chia Chuan Hsu}
+\date{9 December 2026 \\ Version 1}
+\hypersetup{
+  pdfauthor={Chia Chuan Hsu},
+  pdftitle={Verification and Zero Counting in Narrow ReLU Networks}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify zero existence for explicitly layered, single-input ReLU networks
+on \([0,1]\). At hidden width two it is in polynomial time by propagating a
+connected union of quadratically many segments. At width three it is
+\(\NP\)-complete with weights and biases in \(\{-1,0,1,2\}\). The same
+reduction gives one input for each accepted Boolean word, so counting isolated
+zeros is \(\shP\)-complete even for finite zero sets. Restricting the input
+to radix-four words over \(\{1,3\}\) makes zero existence \(\NP\)-complete at
+width two, including for a binary-encoded word length.
+\end{abstract}
+
+\section{The width threshold and the input domain}
+
+Apply \(\sigma(u)=\max(0,u)\) coordinatewise. Layers are explicit, with no
+skip connections. After padding with zero units to hidden width \(w\), write
+\[
+ f=A_{\mathrm{out}}\circ R_L\circ\cdots\circ R_1,
+ \qquad R_i(y)=\sigma(W_i y+b_i)
+\]
+with \(W_1\) a column, later \(W_i\) square, and \(A_{\mathrm{out}}\) an affine
+scalar readout. With no hidden layers the network is affine. The encoding
+lists each weight and bias by its binary numerator and positive denominator.
+The alphabet restriction applies to every encoded weight and bias, including
+those of the first layer and the readout.
+
+Write \textsc{Interval-Zero} for the existence of a zero on a closed
+rational interval. For \(n\ge 1\), define
+\[
+ D_n=\left\{\sum_{i=1}^n d_i4^{-i}:d_i\in\{1,3\}\right\},
+ \qquad D_0=\{0\}.
+\]
+Write \textsc{Digit-Zero} for the existence of a zero in \(D_n\), given \(n\).
+For counting on \([0,1]\), a zero is isolated if a neighbourhood relative
+to the interval contains no other zero.
+
+\begin{theorem}[Decision threshold and isolated zero counting]\label{thm:main}
+For the explicit network model above, the following hold.
+\begin{enumerate}
+\item \textsc{Interval-Zero} is in \(\Pclass\) at hidden width at most two.
+On \([0,1]\) it is \(\NP\)-complete at hidden width at most three,
+even when all weights and biases belong to \(\{-1,0,1,2\}\). The
+hardness reduction gives output identically one on every negative instance.
+\item On \([0,1]\), counting isolated zeros at hidden width at most three
+with the same four allowed coefficients is \(\shP\)-complete under
+parsimonious reductions. The networks in the reduction have finite zero sets.
+\item \textsc{Digit-Zero} with rational coefficients is \(\NP\)-complete
+at hidden width at most two, for either unary or binary \(n\).
+\end{enumerate}
+\end{theorem}
+
+Sections~\ref{sec:interval} and~\ref{sec:folding} prove the two sides of
+the threshold on the same interval. Section~\ref{sec:digits} addresses
+the discrete domain. The interval algorithm records the set of reachable
+values. The counting reduction controls how many input points reach
+zero. This distinction explains why the proofs use different representations.
+
+Bournez, J.~Cohen, L.~Cohen, and Wurm classify width one on the interval
+\cite[arXiv v1, Proposition 5.16]{bournez} and prove \(\NP\)-completeness at width three for zero existence on the
+same \(D_n\) defined above \cite[arXiv v1, Definition 4.1 and Theorem 4.2]{bournez}.
+Their Section~6 asks about width two and about lifting counting to real
+inputs.
+The earlier AFTD OP-75 construction already gives width-three decision
+hardness on \([0,1]\) by reducing Subset Sum \cite[Lemmas 5--6 and Section 5]{aftd}. With the
+usual activation-pattern verification it yields \(\NP\)-completeness in the
+explicit rational model. In its Definitions~4--5, the map
+\(x\mapsto\min(1,4x,|4x-3|)\) takes both \(9/16\) and \(15/16\) to \(3/4\),
+then to \(0\). Its selector \(\clip(4x-1)\) is \(1\) at all three inputs
+\(9/16,15/16,3/4\). Thus both starting inputs select both items when the
+weights are \(1,1\) and the target is \(2\). The reduction here preserves
+counts and restricts every coefficient to the same four values. Sälzer and
+Lange study coefficient restrictions in a more general input and output
+reachability model \cite{salzer}.
+
+This manuscript combines the earlier width-two and width-three preprints
+\cite{widthtwo,widththree}. It includes their polyhedral, unary-horizon,
+and sublevel-measure consequences. The unary-horizon result addresses the
+bounded iteration case discussed by Bournez, J.~Cohen, and Wurm
+\cite[Section 6]{iterated}.
+
+\section{Exact image propagation on an interval}\label{sec:interval}
+
+For a closed segment \([p,q]\subset\R^2\) and one hidden layer, parameterize the segment by
+\(p+t(q-p)\), \(0\le t\le1\). Each preactivation is affine in \(t\).
+At each of its at most two distinct interior zeros, split the segment. A preactivation
+identically zero needs no split. The layer is affine on every closed subsegment,
+including its boundary points. Its image is the segment joining the two exact
+endpoint images, possibly a singleton. To start, embed the scalar interval
+as the segment of points \((x,0)\) and extend the first affine map to ignore
+the second coordinate. Layerwise exact propagation is a
+standard reachability operation \cite{xiang}; the bound below uses the geometry
+of a connected image at width two.
+
+\begin{lemma}\label{lem:segments}
+At depth \(\ell\), the image of a nonempty closed input interval is a finite union of
+closed segments on at most \(1+2\ell\) distinct lines, with singleton pieces allowed.
+It has a normalized representation by at most \(1+\binom{1+2\ell}{2}\) segments.
+\end{lemma}
+\begin{proof}
+The initial image has at most one carrier line. Suppose a nondegenerate input
+segment lies on a line \(C\). Its image where both coordinates are active lies in
+the affine image of \(C\). This is at most one line, and can be a point when the
+linear part collapses \(C\). Wherever a coordinate clamps to zero, the image is on
+one of the two coordinate axes. A singleton remains a singleton. Thus the number
+of nondegenerate carriers grows by at most two per layer.
+
+At each depth the image is connected, because it is a continuous image of the
+input interval. If it is a finite union of points, it consists of one point.
+Otherwise every singleton piece is covered by a nondegenerate segment.
+A singleton outside the finite closed union of segments and other singleton
+points would be a separate connected component.
+
+On each line, merge intervals that overlap or touch. This leaves disjoint
+intervals on that line. Put one vertex in an auxiliary graph for each remaining
+segment and join two vertices when their segments intersect. The graph is
+connected. Otherwise its components would split the image into disjoint nonempty
+closed unions. Two disjoint intervals on a common line contribute no edge.
+Two distinct lines intersect in at most one point, which belongs to at most one
+merged interval on either line. Thus there is at most one edge for each unordered
+pair of carriers. With \(m\) segments and \(k\) carriers, connectedness gives
+\(m-1\le\binom{k}{2}\).
+\end{proof}
+
+\paragraph{Exact implementation.}
+A nonvertical key is \((\text{slope},\text{intercept})\).
+A vertical key is the fixed first coordinate. Lexicographic endpoint order agrees
+with order along either carrier, so the same interval merge works on both. Sorting and merging a constant number of fragments per current segment
+takes \(O(\ell^2\log(\ell+2))\) rational operations at depth \(\ell\).
+The final affine output attains its minimum and maximum at stored endpoints.
+Its range on the connected reachable set is the entire interval between them.
+
+\paragraph{Bit cost.}
+Let \(B\) be the input length in bits, including interval endpoints. For a fixed
+activation pattern, represent every masked affine layer by a \(3\times3\) homogeneous
+matrix. Clear denominators by taking the product of the entry denominators of its
+underlying affine map. The logarithm of the product of these scales is \(O(B)\).
+Similarly the sum of the logarithms of the cleared matrices' entry bounds is
+\(O(B)\). A product of \(\ell\) matrices multiplies the entry bound by at most
+\(3^{\ell-1}\) beyond the product of these bounds. Consequently each affine
+formula on an input activation interval, and each affine preactivation before
+clamping, has numerator and denominator bit length \(O(B+L)\).
+An endpoint of the conceptual input partition is an input-domain endpoint or a
+root of a nonconstant affine preactivation formula. Its bit length is also
+\(O(B+L)\), as are its image coordinates under an adjacent affine formula.
+
+To transfer this bound to the computed representation, fix a carrier line.
+The union of its nondegenerate pieces is the same in any two finite segment
+representations of the reachable set. Indeed pieces on other lines contribute
+only finitely many intersection points to that carrier. A nondegenerate segment
+cannot be covered by such a finite set plus a closed union of collinear intervals
+while leaving any of its points outside that closed union. Thus the merged
+endpoints are endpoints of pieces from the conceptual input partition.
+In the singleton case its coordinate is also the image of an input endpoint.
+A layer's temporary coordinates use only a fixed number of rational operations
+on the preceding merged endpoints and the layer entries. Line keys, clipping
+parameters and arithmetic intermediates therefore also have polynomial bit size.
+This gives the polynomial-time decision bound of Theorem~\ref{thm:main} in the bit model.
+
+\paragraph{A counterexample to filling gaps.}
+Consider three hidden layers with the states
+\[
+ (a,b)=(\Relu(2x),\Relu(2x-1)),\qquad
+ (a,y)=(a,\Relu(a-2b-1/2)),\qquad
+ \bigl(\Relu(3/4-a+y),\Relu(a+y-5/4)\bigr).
+\]
+The output is the sum of the third-layer coordinates. The second-layer image
+contains two separated intervals on the horizontal axis. Joining them invents
+\((1,0)\), which would give zero. On the genuine image the minimum is \(1/4\).
+Figure~\ref{fig:gap} shows the missing point. A separate family comes from
+iterating \(x\mapsto \Relu(2x)-2\Relu(2x-1)\) on \([0,1]\).
+It has \(2^L\) input affine pieces after \(L\) iterations and just two segments
+in the hidden image at every positive depth.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=3cm,y=3cm]
+\draw[->,gray] (-0.13,0)--(2.23,0) node[right] {\(a\)};
+\draw[->,gray] (0,-0.12)--(0,.77) node[above] {\(y\)};
+\draw[teal,very thick] (0,0)--(.5,0)--(1,.5)--(1.5,0)--(2,0);
+\draw[red!65!black,thick,dashed] (.5,0)--(1.5,0);
+\fill[red!65!black] (1,0) circle (.025) node[below=3pt] {\((1,0)\)};
+\node[teal,above right] at (1,.5) {Reachable};
+\node[red!65!black,below] at (1,-.18) {Gap on the same line};
+\end{tikzpicture}
+\caption{Exact width-two image after the second layer in the gap example.}
+\label{fig:gap}
+\end{figure}
+
+\section{Width three on the whole interval}\label{sec:folding}
+
+\subsection{Two inverse branches}
+The reduction keeps the current folded input and the selected weight sum.
+A third coordinate is available for intermediate computations.
+
+Put \(I=[1/3,2/3]\), let \(\rho(u)=\max(0,u)\), and let
+\(\clip(u)=\min(1,\rho(u))\). Use
+\[
+ F(x)=\min(1,|4x-2|),\qquad E(x)=\clip(16x-7).
+\]
+For every \(y\in I\), the equation \(F(x)=y\) has precisely the two
+solutions
+\[
+ x_0=(2-y)/4\in[1/3,5/12],\qquad
+ x_1=(2+y)/4\in[7/12,2/3].
+\]
+Indeed \(y<1\), so the equality is equivalent to \(|4x-2|=y\).
+Both solutions lie in \(I\), and \(E(x_b)=b\) for \(b=0,1\).
+Figure~\ref{fig:folding} shows the two preimage bands and the strict
+separation from the selector's transition.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=2.5cm]
+  \fill[gray!14] (0,{1/3}) rectangle (1,{2/3});
+  \fill[blue!12] ({1/3},0) rectangle ({5/12},1);
+  \fill[blue!12] ({7/12},0) rectangle ({2/3},1);
+  \draw[->] (0,0) -- (1.045,0) node[right] {\(x\)};
+  \draw[->] (0,0) -- (0,1.14);
+  \foreach \t/\label in {0/0,{1/3}/{1/3},{1/2}/{1/2},{2/3}/{2/3},1/1}
+    \draw (\t,0.02) -- (\t,-0.02) node[below] {\(\label\)};
+  \draw (0.01,1) -- (-0.01,1) node[left] {\(1\)};
+  \draw[thick,blue!65!black] (0,1) -- (0.25,1) -- (0.5,0) -- (0.75,1) -- (1,1);
+  \draw[thick,orange!80!black,dashed] (0,0) -- ({7/16},0) -- (0.5,1) -- (1,1);
+  \node[blue!65!black,fill=white,inner sep=2pt] at (0.16,0.82) {\(F\)};
+  \node[orange!80!black,fill=white,inner sep=2pt] at (0.90,0.82) {\(E\)};
+\end{tikzpicture}
+\caption{The fold \(F\) and the selector \(E\). The horizontal band is the
+terminal interval \(I\). The two vertical bands are its preimages.}
+\label{fig:folding}
+\end{figure}
+
+Given an indexed nonnegative integer Subset Sum instance
+\(a_1,\ldots,a_n,t\), start with \(x_0=x\) and \(p_0=0\), and set
+\[
+ x_i=F(x_{i-1}),\qquad p_i=p_{i-1}+a_iE(x_{i-1}).
+\]
+Read out the scalar
+\[
+ N(x)=\clip\bigl(4|2x_n-1|+|p_n-t|\bigr).
+\]
+It is zero exactly when \(x_n=1/2\) and \(p_n=t\). Starting back from
+\(1/2\), at each step there are exactly two predecessor states, in
+\(I\), with the appropriate distinct selector values. Every word
+\(b_1\cdots b_n\) therefore gives a legal input in \(I\), uniquely
+determined by successive backward choices. Distinct words have
+distinct inputs since the forward iterate reads their words
+deterministically. At those inputs \(p_n=\sum_{i=1}^n a_i b_i\).
+This gives the bijection between zeros and index subsets attaining
+\(t\), including repeated or zero-valued weights. It also gives
+one zero for the empty list with target zero.
+
+If there is no solution and \(x_n\in I\), the same backwards property
+forces all selectors to be binary and hence \(|p_n-t|\ge1\).
+If \(x_n\notin I\) then \(4|2x_n-1|>4/3\).
+Thus an unsatisfiable instance yields \(N\equiv1\) everywhere on the
+interval.
+
+\subsection{Fixed-coefficient compilation}
+
+The state follows the three nonnegative coordinates \((x,p,z)\), where
+\(z\) is a scratch register. The initial hidden layer reads \((x,0,0)\).
+All assignments on a line are parallel and apply coordinatewise
+\(\rho\) to the displayed affine commands. Omitted coordinates are
+copied. The following commands implement one update.
+
+\begin{enumerate}
+\item With \(x,p\) held, use \(z\gets2x\), double \(z\) three more
+  times, apply \(z\gets z-1\) seven times, then apply
+  \(z\gets1-z\) twice. The identity
+  \(\rho(1-\rho(1-v))=\clip(v)\) makes \(z=E(x)\).
+\item For the binary digits \(b\) of \(a_i\), in least-significant-first
+  order, apply \((p,z)\gets(p+bz,2z)\). This adds \(a_iE(x)\) to \(p\).
+\item With \(p\) held, apply \(x\gets2x\) twice. Write \(q=4x_{\mathrm{old}}\)
+  for the resulting value. Apply consecutively
+  \[
+  \begin{array}{rl}
+  (x,z)&\gets(q-1,1-q),\\
+  (x,z)&\gets(x-z-1,z-x+1),\\
+  (x,z)&\gets(1-x-z,0),\\
+  x&\gets1-x .
+  \end{array}
+  \]
+  After the first command \(x-z=q-1\). After the second,
+  \(x+z=|q-2|\). The last two produce \(F(x_{\mathrm{old}})\) and
+  leave the scratch register zero.
+\end{enumerate}
+
+At the end, the binary digits \(b\) of \(t\), most-significant first,
+are used in \(z\gets2z+b\). Then \((p,z)\gets(p-z,z-p)\) followed
+by \((x,p,z)\gets(2x,p+z,0)\) stores \(|p_n-t|\) in \(p\).
+Apply \((x,z)\gets(x-1,1-x)\) and double \(x,z\) twice.
+The last hidden layer puts \(\rho(1-x-p-z)\) in the first coordinate,
+and the affine readout is \(1\) minus that coordinate. These operations
+realize \(N\) above. Every entry of every affine command is in
+\(\{-1,0,1,2\}\).
+There are \(7+19n+\sum_i\operatorname{bits}(a_i)+\operatorname{bits}(t)\)
+hidden layers, where \(\operatorname{bits}(0)=0\).
+The ordered array of all rows can be written in polynomial time from
+the binary integers.
+
+\subsection{Decision and counting bounds}\label{sec:counting}
+
+We prove the two width-three assertions of Theorem~\ref{thm:main}.
+The same construction gives ordinary decision hardness and counting hardness,
+with the constant-one output on negative decision instances.
+
+\begin{proof}
+For counting hardness, the familiar reduction from 3-SAT to nonnegative
+binary Subset Sum can preserve counts. In decimal columns enforce one
+of the two complementary items per variable by a column target of
+\(1\). In each clause column the chosen items contribute the number
+\(s\) of satisfied literal occurrences. Add two slack items of
+clause-column values \(1\) and \(2\), and impose the clause target \(4\).
+For each \(s=1,2,3\) the slack choice attaining \(4-s\) is unique, while
+\(s=0\) cannot attain it. No column carries, even with arbitrary choices
+of items. The digits have polynomial binary encoding length. Thus
+\(\shP\)-complete \(\#3\)-SAT \cite{countsat} reduces parsimoniously to
+the indexed Subset Sum problem. The map above preserves every solution.
+Its zero set is finite, with each point isolated. Subset Sum decision
+hardness and the constant negative output give the decision lower bound.
+
+For the decision upper bound, guess an activation pattern. With rational
+coefficients, the homogeneous-matrix argument of Section~\ref{sec:interval}
+uses matrices of order four at width three and again gives polynomial bit
+length for each affine formula. With the fixed alphabet the coefficients
+are integers of \(O(L+1)\) bits, where \(L\) is the depth. Indeed a row uses
+at most three weights of absolute value at most \(2\) and one bias, so
+every affine-coefficient maximum \(M\ge1\) increases to at most \(8M\) per
+layer. The pattern defines a closed subinterval of \([0,1]\) by nonstrict
+linear inequalities, which agree at zero preactivation on either mask
+choice. Intersect it with the equation that the final affine expression
+vanishes and test feasibility.
+
+For the counting upper bound, an isolated root in the interior is a
+zero of at least one nonconstant affine piece with integer coefficients
+bounded as above. Thus it has a unique reduced rational representation
+with \(O(L+1)\) bits. The endpoints already have such a representation.
+A nondeterministic machine guesses two fixed-length binary blocks for the
+numerator \(p\) and denominator \(q\). It checks \(q>0\), \(0\le p\le q\),
+that \(p/q\) is reduced, and that the network value there is zero. Isolation is
+verified on the feasible sides of the root. Using \(h>0\), propagate each
+preactivation's value at the root and its slope as a function of \(h\).
+When that value is positive the pair passes through ReLU unchanged.
+When it is negative the output pair vanishes. At value zero the new
+slope is the positive part of the incoming one. Inductively these
+pairs describe the network exactly for all sufficiently small \(h>0\).
+An isolated root has nonzero output slope on each side available
+inside \([0,1]\). This takes polynomial-time rational arithmetic with
+one accepting path per isolated root.
+\end{proof}
+
+This counting statement defines a total function even for a network
+with a zero interval. The reduction itself yields only finite zero
+sets, so it also gives hardness under that promise.
+
+\subsection{Exact sublevel measures}
+
+For \(0\le c<1\), the condition \(N(x)\le c\) implies \(x_n\in I\),
+so the selected sum is an integer. The target discrepancy must be zero
+and the terminal point must lie in
+\[
+ J_c=[1/2-c/8,\,1/2+c/8].
+\]
+Conversely, every inverse word having the target sum maps every
+point of \(J_c\) to the sublevel set. Different words give disjoint
+intervals since a forward orbit has a unique word. Each inverse map
+has absolute slope \(1/4\). Thus for \(S\) target subsets,
+\[
+\lambda\{x\in[0,1]:N(x)\le c\}
+  = \frac{c}{4\cdot 4^n}\,S .
+\]
+In particular the exact uniform sublevel probability at \(c=1/2\)
+determines the subset count by multiplication by \(8\cdot4^n\).
+The reduction also gives PP-hardness of comparing this probability
+to an input rational threshold, by composing with the count-preserving
+3-CNF reduction and comparing with the desired count scaled by
+\(1/(8\cdot4^n)\). The zero set itself has Lebesgue measure zero.
+This probability comparison has an input threshold. Majority over
+the original prescribed finite encoding and a uniform threshold of
+one-half probability are separate problems.
+
+\section{Width two on radix-four words}\label{sec:digits}
+The domain now specifies which real inputs are legal. This lets a width-two
+network process the digits and accumulate the selected weights in one scalar
+state. The construction below uses rational coefficients.
+
+Reduce from nonnegative integer \textsc{Subset Sum}. Given \(n\ge1\) weights
+\(a_1,\dots,a_n\) and target \(s\), set
+\[
+ S=\sum_i a_i,\qquad \eta=\frac{1}{2(1+S)},\qquad
+ \gamma_i=4^{i-n}\eta a_i.
+\]
+Given a digit word, digit \(3\) selects its weight. A hidden state \((z,0)\)
+is transformed in four consecutive width-two layers as follows, with
+\(\gamma=\gamma_i\).
+\[
+\begin{aligned}
+ (z,0)&\longmapsto (z,q),& q&=\Relu((8-4\gamma)z+2\gamma-4),\\
+ (z,q)&\longmapsto (z,r),& r&=\Relu(2-\gamma-q),\\
+ (z,r)&\longmapsto (p,h),& p&=\Relu(4z+r-3+\gamma),\quad h=\Relu(4z+r-4+\gamma),\\
+ (p,h)&\longmapsto (\Relu(p-h),0).
+\end{aligned}
+\]
+In the first two layers the copied \(z\) is itself a ReLU of \(z\).
+The state is nonnegative whenever used. The scalar update is
+\[
+ T_\gamma(z)=\min\!\left(1,\max\!\left(0,
+ \max\!\left(4z-3+\gamma,\,
+          \min\!\left(4z-1,\ 1+4(\gamma-1)(z-\tfrac12)\right)\right)\right)\right).
+\]
+For the identity put \(U=4z-1\), \(V=1+4(\gamma-1)(z-\tfrac12)\), and \(A=4z-3+\gamma\).
+Then \(U-q=\min(U,V)\), \(A+r=\max(A,\min(U,V))\), and the last two layers
+clamp \(A+r\) to \([0,1]\). If \(1/4\le z\le1/2\), then \(U\le1\le V\) and \(A\le U\),
+so \(T_\gamma(z)=4z-1\). If \(3/4\le z\le1\), then \(V\le\gamma\le A\).
+The update is \(4z-3+\gamma\) provided this is at most one.
+
+After processing \(i\) digits the state is
+\[
+ z_i=\sum_{j=i+1}^n d_j4^{i-j}
+       +4^{i-n}\eta\sum_{\substack{j\le i\\d_j=3}} a_j .
+\]
+The claim holds at \(i=0\) by initialization. Before step \(i\) the pure suffix
+is in the band of its leading digit, with right-endpoint slack at least
+\(4^{i-1-n}\). The state perturbation is nonnegative and less than half this
+slack because \(\eta S<1/2\). Hence the appropriate branch applies.
+After removing the leading digit, the new pure suffix is at most \(1-4^{i-n}\),
+including zero for the empty suffix. The new perturbation is less than
+\(\tfrac12 4^{i-n}\), so the upper clamp does not change the recurrence.
+Algebra gives the displayed invariant at step \(i\).
+The final affine output \(z_n-\eta s\) vanishes exactly on the words selecting
+a subset of sum \(s\).
+
+Substitute the initial state \((x,0)\) in the first affine rows.
+The network uses \(4n\) hidden layers of width two. Every nonconstant
+coefficient in the update has denominator dividing \(2(1+S)4^{n-i}\)
+and has bounded magnitude.
+Thus these coefficients have \(O(n+\log(2+S))\) bits, and the final bias
+has bit length \(O(\log(2+S)+\log(2+s))\). The network and its domain parameter
+can be produced in polynomial time. For example, with weights \((2)\) and target
+\(1\), the two legal inputs fail, while \(x=7/24\) is a root in the full interval.
+
+\begin{lemma}\label{lem:digit-interval}
+Given a closed rational interval \(I\) and binary \(n\), deciding
+\(I\cap D_n\ne\varnothing\) takes polynomial time.
+\end{lemma}
+\begin{proof}
+For a singleton interval and \(n>0\), write its point in reduced form \(p/q\).
+A code point has \(0\le p<q=4^n\) because its last radix-four digit is odd.
+Check the range and test \(q\) for power-of-two form and bit length \(2n+1\).
+A match bounds \(n\) by the denominator bit length. Read exactly \(n\)
+radix-four digits of \(p\) and accept if all belong to \(\{1,3\}\).
+For \(n=0\) the only point is zero.
+
+Suppose \(I=[a,b]\) with \(a<b\). For a prefix of length \(m\le n\), write \(p\) for
+its value. Its two extreme completions in \(D_n\) are
+\[
+ p+\tfrac13(4^{-m}-4^{-n}),\qquad p+(4^{-m}-4^{-n}).
+\]
+If either lies in \(I\), accept. If their closed hull misses \(I\), discard the
+prefix. The only other case is that the hull strictly contains \(I\). The two
+child hulls have a positive gap, so at most one child can continue to contain
+\(I\). Start with the empty prefix. After \(O(\operatorname{bits}(a)+
+\operatorname{bits}(b))\) steps the width of each remaining hull is smaller than
+\(b-a\), since its width is at most \(4^{-m}\) and \(b-a\) is a nonzero rational
+with denominator at most the product of the endpoint denominators.
+
+For each endpoint comparison, write the extreme as \(r-c4^{-n}\) with
+\(c\) equal to \(1/3\) or \(1\). Compare \((r-u)/c\) with \(4^{-n}\) for the
+query endpoint \(u\). A nonpositive ratio has known sign in this comparison.
+For a positive ratio \(v/w\), compare \(v4^n\) with \(w\) first by bit lengths
+\(\operatorname{bits}(v)+2n\) and \(\operatorname{bits}(w)\). If the lengths
+coincide, constructing \(v4^n\) is polynomial in the endpoint bit lengths.
+Thus no step expands an exponentially long digit word.
+\end{proof}
+
+\paragraph{Membership in \(\NP\).}
+Guess the active mask for every hidden layer. Substituting the mask makes the
+network affine on its mask-feasible subset of the scalar input line.
+Its constraints are the affine preactivation sign inequalities and the final
+affine zero equation. At equality either sign choice is allowed and computes
+the same output. Intersect the constraints with \([0,1]\) to obtain an empty set,
+a closed rational interval or a rational singleton. The bit analysis from the
+interval algorithm applies to these coefficients and endpoints. Apply
+Lemma~\ref{lem:digit-interval} to the nonempty result. The mask has \(2L\) bits.
+This proves the discrete assertion of Theorem~\ref{thm:main}.
+
+\section{Verification and reproduction}
+
+For width two, Lean 4 verifies carrier propagation, connectedness of
+reachable interval images, a quadratic bound under the line-intersection
+hypotheses, the four-layer gadget identities and digit-accumulator invariant.
+It also verifies the first-clipping decomposition used in
+Appendix~\ref{sec:polytope}. The manuscript supplies the sharper segment bound,
+the bit complexity, the linear-programming reduction, and the binary-length
+certificate argument. The exact replays compare 640 networks layer by layer
+against a separate input partition, check 1,555 digit evaluations and 1,600
+interval queries, and compare 240 planar cases to exhaustive mask refinement.
+The binary-length stress tests use \(n=10^{100}\).
+The \href{https://github.com/easyvibecoding/math/tree/16bf7aa6c6fd0ab4cd50a04dbd300140f728e267/research/width-two-relu}{fixed width-two source}
+includes the Lean file and the commands to recover these checks.
+
+For width three, Lean 4 verifies the layer compilation, the coefficient
+alphabet and layer count, the unique-word characterization, the constant
+negative output, and the membership and disjointness of the sublevel intervals.
+The manuscript supplies the bit-length analysis, the parsimonious source
+reduction and the computation of the interval lengths. An independent
+exact-arithmetic oracle recovers 105 roots, checks each of the 82
+half-sublevel measures, and verifies all 29 negative instances.
+The \href{https://github.com/easyvibecoding/math/tree/16a73e93f7ab90f41b98cf5002d8820047fb73c0/research/width-three-relu-counting}{fixed width-three source}
+includes the Lean file, the Python replay and its recorded output.
+Both archives use Lean 4.19.0 with the project Mathlib dependencies.
+The Python checks use exact rational and integer arithmetic.
+
+\paragraph{AI use.}
+OpenAI Codex assisted with proof development, implementation, Lean formalization,
+and drafting of the original width-two study. GPT-6.2 Sol assisted with its
+polyhedral extension and with derivation, implementation and drafting of the
+width-three study. Codex assisted with integrating the two manuscripts.
+
+\appendix
+
+\section{Polyhedral verification and unary-bounded iteration}\label{sec:polytope}
+
+Let the hidden layers have at most two ReLU units, with rational
+parameters and no skip connections. The first affine map can take an
+arbitrary number of input coordinates and the final affine map can
+produce an arbitrary number of output coordinates. The input domain
+\(P\) and output target \(Q\) are given by explicit rational linear
+inequalities on their respective coordinates.
+
+\begin{theorem}\label{thm:polytope}
+Deciding whether some input from \(P\) maps into \(Q\) is in \(\Pclass\).
+If the input dimension is part of the encoding, the problem is
+\(\Pclass\)-complete under log-space reductions, even with one hidden
+layer and a nonempty bounded input polytope.
+\end{theorem}
+
+\begin{proof}
+First assume \(P\) is bounded. Pad any width-one layer by a zero unit.
+There are at most \(3L+1\) branches. One branch uses the both-active mask
+in every layer. For each layer \(j\), the other three branches use the
+both-active mask before \(j\) and one of the masks \(00,01,10\) at \(j\).
+All active sign tests use \(\ge0\) and all inactive tests use \(\le0\).
+Every input belongs to a branch by considering the first strictly
+negative preactivation, if one occurs. Branches that meet at a zero
+preactivation agree on its output.
+
+Up to the start of layer \(j\), every state in a branch is affine in
+the input. In a linear program we can retain the two state variables
+per layer, linked by affine equations and the sign tests. Impose
+the two signs at layer \(j\) and discard the branch if infeasible.
+For mask \(00\) the state at \(j\) is the origin. Otherwise compute
+the minimum and maximum of the one active preactivation on the branch
+by exact rational linear programming. The branch domain is compact
+and convex. The extrema are attained, and every intermediate value
+is attained on the segment between two optimizing inputs. The resulting
+state set is exactly the corresponding closed interval on a coordinate
+axis. This argument includes singleton and lower-dimensional domains.
+
+Use the interval algorithm on the remaining suffix for each such
+interval. The reachable set after the suffix is a polynomial-size
+union of rational segments, and its final affine image preserves that
+description. Intersect each image segment with \(Q\) by imposing its
+inequalities on the single segment parameter. In the always-active
+branch there is just one linear feasibility problem with the full
+prefix and \(Q\). This branch's image can have dimension two.
+The case \(L=0\) uses a single LP, and an empty input is infeasible.
+A bounded input given by a vertex list is also supported by
+introducing nonnegative convex-combination weights summing to one.
+
+Each LP keeps a polynomial number of original-size rational
+coefficients. Finite optima have polynomial bit length by the
+basic-feasible-solution bound for rational LP, including for
+domains of lower affine dimension. The resulting rational interval
+endpoints therefore have polynomial bit length, so each suffix call
+takes polynomial time by the interval result.
+
+For unbounded \(P\), consider a feasible full mask in the same lifted
+LP formulation with the input and output constraints included.
+In this formulation the total number \(m\) of rows and an upper bound
+\(H\ge1\) on the integer coefficients and right-hand sides after clearing row denominators
+are uniform in the mask, with \(\log H\) polynomial in the input
+description. Split signed variables into positive and negative
+parts and introduce nonnegative slacks. In the resulting system
+of linear equalities, a nonnegative solution with minimum support
+uses independent columns. Indeed a dependence permits motion
+in one sign until a positive coefficient becomes zero.
+A nonsingular minor and Cramer's rule then bound all chosen
+coordinates by \(m!H^m\). Consequently a feasible mask has an
+input with each coordinate bounded in magnitude by \(2m!H^m\).
+If there are no constraints one may take the zero input. Intersect \(P\) with
+this explicitly writable rational box and apply the bounded result.
+
+To see \(\Pclass\)-hardness, reduce from the monotone circuit value
+problem \cite{goldschlager}. Use one variable per gate, bound all
+variables in \([0,1]\), and fix input variables to their given bits.
+For an AND gate \(z=x\land y\), add \(z\le x,y\) and \(z\ge x+y-1\).
+For an OR gate add \(z\ge x,y\) and \(z\le x+y\). Induction in circuit
+order forces the unique Boolean gate assignment. The inequalities
+define a nonempty bounded singleton. Use one hidden layer with
+\((\Relu(z_{\rm out}),0)\) and test whether its first output equals \(1\).
+All rows and the network can be generated in logarithmic space.
+\end{proof}
+
+\paragraph{Unary-bounded iteration.}
+For a rational self-map given by such a feedforward network,
+unroll its first \(t\) iterates by concatenating \(t\) copies, merging
+each neighboring pair of affine maps at the copy boundary.
+This does not increase hidden width, and the encoding size remains
+polynomial in \(t\) and the original map size. Apply
+Theorem~\ref{thm:polytope} for each \(0\le t\le T\), including the
+identity case \(t=0\). This resolves the unary-horizon width-two case of
+the bounded reachability question in \cite[Section 6]{iterated}.
+Binary horizons require a different complexity argument.
+
+\begin{thebibliography}{9}
+\bibitem{bournez} O.~Bournez, J.~Cohen, L.~Cohen, and A.~Wurm.
+\emph{Fractal Gadgets for Neural Networks: The Complexity of the Narrow Regime}.
+In \emph{FSTTCS 2026}, LIPIcs 400, article 12.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2026.12}{Proceedings}.
+\href{https://arxiv.org/html/2610.06092v1#S6}{arXiv v1, Section 6}.
+\bibitem{aftd} AFTD project.
+\emph{Verification of Width-3 ReLU Networks on the Unit Interval Decides
+Nonnegative Integer Subset Sum}. OP-75, November 16, 2026.
+\href{https://rainwangphy.github.io/aftd-platform/blog/2026-11-16-op-75/}{Research note and Lean source}.
+\bibitem{iterated} O.~Bournez, J.~Cohen, and A.~Wurm.
+\emph{Iterated Narrow Networks: Turing Completeness at Width 4 on Convex Input
+Spaces and the Complexity of Verification}. arXiv:2611.02840v1 (2026).
+\url{https://arxiv.org/abs/2611.02840v1}.
+\bibitem{xiang} W.~Xiang, H.-D.~Tran, and T.~T.~Johnson.
+\emph{Reachable Set Computation and Safety Verification for Neural Networks
+with ReLU Activations}. arXiv:1712.08163 (2017).
+\url{https://arxiv.org/abs/1712.08163}.
+\bibitem{salzer}
+M. Sälzer and M. Lange. Reachability in Simple Neural Networks.
+\href{https://arxiv.org/abs/2203.07941}{arXiv:2203.07941}, 2022.
+\bibitem{countsat}
+N. Creignou and M. Hermann. Complexity of Generalized Satisfiability
+Counting Problems.
+\href{https://www.lix.polytechnique.fr/~hermann/publications/sat-abs.html}{Information and
+Computation 125(1), 1--12}, 1996.
+\bibitem{goldschlager} L.~M.~Goldschlager.
+\emph{The monotone and planar circuit value problems are log space complete
+for P}. ACM SIGACT News 9(2), 25--29, 1977.
+\href{https://doi.org/10.1145/1008354.1008356}{doi:10.1145/1008354.1008356}.
+\bibitem{widthtwo}
+C. C. Hsu. An Input-Domain Separation for Width-Two ReLU Verification.
+\href{https://doi.org/10.5281/zenodo.24747196}{Zenodo 24747196, v2}, 2026.
+\bibitem{widththree}
+C. C. Hsu. Counting Zeros of Width-Three ReLU Networks with Four Allowed Coefficients.
+\href{https://doi.org/10.5281/zenodo.24766957}{Zenodo 24766957, v2}, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,6 +1,6 @@
 # An Input-Domain Separation for Width-Two ReLU Verification
 
-English · [繁體中文](README.zh-TW.md)
+English · [繁體中文](README.zh-TW.md) · [Combined publication](../narrow-relu-verification/README.md)
 
 Does a single-input ReLU network with two neurons per hidden layer ever output zero? With explicit rational layer weights, the answer is decidable in polynomial time on a closed rational interval. On the finite radix-four domain of length-$n$ words over $\{1,3\}$, the same decision is NP-complete even with binary $n$. [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](WidthTwoReLU.lean)
 
