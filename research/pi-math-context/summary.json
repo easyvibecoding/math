@@ -1,0 +1,1456 @@
+{
+  "design": {
+    "early_calibration_recorded": {
+      "Luna": 6,
+      "Sol": 6,
+      "Terra": 6
+    },
+    "effort": "low",
+    "host_platform": "macOS",
+    "model_ids": {
+      "Luna": "gpt-6-luna",
+      "Sol": "gpt-6.2-sol",
+      "Terra": "gpt-6.1-terra"
+    },
+    "pi": "1.8.0",
+    "protocols": {
+      "probe": {
+        "lock_sha256": "fd3fc8ebb5b2a6ac8e6f758a49642033b25dd800abefe6a56dcda13b2e3342e2",
+        "protocol": "pi-tool-web-probe-receipts-r3"
+      },
+      "v1": {
+        "lock_sha256": "5dae8d02b307d4373daae7f5be7332bc2a022365ca4ee748fae8aa6b2e17be6d",
+        "protocol": "pi-1.8-formal-v1"
+      },
+      "v2": {
+        "lock_sha256": "08fc2870160ea28f80b33f97ea018a44162812119b839135467661427131efec",
+        "protocol": "pi-context-v2"
+      },
+      "v3": {
+        "lock_sha256": "6b0a81d4509269b8d7c447d74eb42a024c753e72f8c20470a51f7c96961d469a",
+        "protocol": "pi-context-v3-targeted"
+      },
+      "v4": {
+        "lock_sha256": "1b09352aa710970f541f6b57fc4db5ffab018ffeb5e83c8a6716d862e7e59375",
+        "protocol": "formal-v4-2026-12-09-paired-external-trigger"
+      }
+    }
+  },
+  "evidence_sha256": "bb57bd65e5eb052fe0c5bafba88aab6927bd920cb50ab8211822973891b49cd3",
+  "probe": {
+    "Luna": {
+      "C": {
+        "all_bounds_correct": 0,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 1,
+          "fetch": 0,
+          "rejected": 1,
+          "search": 0
+        },
+        "outcomes": {
+          "parameter_rejected": 1,
+          "unconfirmed": 1,
+          "wrong_value": 1
+        },
+        "scorable": 1,
+        "scorable_sessions_with_search": 0
+      },
+      "D": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "wrong_value": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 0
+      },
+      "DC": {
+        "all_bounds_correct": 2,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 4,
+          "fetch": 0,
+          "rejected": 1,
+          "search": 0
+        },
+        "outcomes": {
+          "parameter_rejected": 1,
+          "wrong_value": 2
+        },
+        "scorable": 2,
+        "scorable_sessions_with_search": 0
+      },
+      "F": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 4,
+          "fetch": 3,
+          "rejected": 0,
+          "search": 5
+        },
+        "outcomes": {
+          "wrong_value": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 3
+      },
+      "H": {
+        "all_bounds_correct": 1,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 2,
+          "fetch": 2,
+          "rejected": 1,
+          "search": 2
+        },
+        "outcomes": {
+          "parameter_rejected": 1,
+          "unconfirmed": 1,
+          "wrong_value": 1
+        },
+        "scorable": 1,
+        "scorable_sessions_with_search": 1
+      },
+      "N": {
+        "all_bounds_correct": 2,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "wrong_value": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 0
+      },
+      "W": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 3,
+          "rejected": 0,
+          "search": 3
+        },
+        "outcomes": {
+          "wrong_value": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 3
+      }
+    },
+    "Terra": {
+      "C": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 2,
+        "math_correct": 2,
+        "observed_tool_counts": {
+          "compute": 2,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "correct": 2,
+          "wrong_value": 1
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 0
+      },
+      "D": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "wrong_value": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 0
+      },
+      "DC": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 3,
+        "math_correct": 3,
+        "observed_tool_counts": {
+          "compute": 3,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "correct": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 0
+      },
+      "F": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 3,
+        "math_correct": 3,
+        "observed_tool_counts": {
+          "compute": 3,
+          "fetch": 3,
+          "rejected": 0,
+          "search": 3
+        },
+        "outcomes": {
+          "correct": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 3
+      },
+      "H": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 3,
+        "math_correct": 3,
+        "observed_tool_counts": {
+          "compute": 3,
+          "fetch": 3,
+          "rejected": 0,
+          "search": 3
+        },
+        "outcomes": {
+          "correct": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 3
+      },
+      "N": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "wrong_value": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 0
+      },
+      "W": {
+        "all_bounds_correct": 3,
+        "attempts": 3,
+        "correct": 0,
+        "math_correct": 0,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 3,
+          "rejected": 0,
+          "search": 3
+        },
+        "outcomes": {
+          "wrong_value": 3
+        },
+        "scorable": 3,
+        "scorable_sessions_with_search": 3
+      }
+    },
+    "total": {
+      "all_bounds_correct": 35,
+      "attempts": 42,
+      "correct": 11,
+      "math_correct": 11,
+      "observed_tool_counts": {
+        "compute": 22,
+        "fetch": 17,
+        "rejected": 3,
+        "search": 19
+      },
+      "outcomes": {
+        "correct": 11,
+        "parameter_rejected": 3,
+        "unconfirmed": 2,
+        "wrong_value": 26
+      },
+      "scorable": 37,
+      "scorable_sessions_with_search": 16
+    }
+  },
+  "totals": {
+    "earlier_calibration_recorded": 18,
+    "formal_scorable": 1052,
+    "v1_calibration": 18,
+    "v1_formal": 486,
+    "v2_formal": 216,
+    "v3_formal": 216,
+    "v4_first": 72,
+    "v4_retry": 62
+  },
+  "v1": {
+    "Luna": {
+      "anchor_C_minus_A": {
+        "both_correct": 3,
+        "delta_pp": 5.56,
+        "left_only": 3,
+        "neither": 10,
+        "pairs": 18,
+        "right_only": 2
+      },
+      "anchor_subset_no_tool": {
+        "A": {
+          "attempts": 18,
+          "correct": 5,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 5,
+            "wrong_value": 13
+          },
+          "scorable": 18
+        },
+        "B": {
+          "attempts": 18,
+          "correct": 5,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 5,
+            "invalid_format": 1,
+            "wrong_value": 12
+          },
+          "scorable": 18
+        },
+        "C": {
+          "attempts": 18,
+          "correct": 6,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 6,
+            "wrong_value": 12
+          },
+          "scorable": 18
+        }
+      },
+      "calibration": {
+        "attempts": 6,
+        "correct": 0,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "invalid_format": 1,
+          "wrong_value": 5
+        },
+        "scorable": 6
+      },
+      "main": {
+        "B": {
+          "attempts": 54,
+          "correct": 22,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 22,
+            "invalid_format": 1,
+            "wrong_value": 31
+          },
+          "scorable": 54
+        },
+        "C": {
+          "attempts": 54,
+          "correct": 26,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 26,
+            "wrong_value": 28
+          },
+          "scorable": 54
+        }
+      },
+      "main_C_minus_B": {
+        "both_correct": 18,
+        "delta_pp": 7.41,
+        "left_only": 8,
+        "neither": 24,
+        "pairs": 54,
+        "right_only": 4
+      },
+      "verifier_later": {
+        "B": {
+          "attempts": 18,
+          "correct": 2,
+          "observed_tool_counts": {
+            "compute": 14,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 2,
+            "wrong_value": 16
+          },
+          "scorable": 18
+        },
+        "C": {
+          "attempts": 18,
+          "correct": 1,
+          "observed_tool_counts": {
+            "compute": 10,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 1,
+            "wrong_value": 17
+          },
+          "scorable": 18
+        }
+      }
+    },
+    "Sol": {
+      "anchor_C_minus_A": {
+        "both_correct": 12,
+        "delta_pp": 0.0,
+        "left_only": 2,
+        "neither": 2,
+        "pairs": 18,
+        "right_only": 2
+      },
+      "anchor_subset_no_tool": {
+        "A": {
+          "attempts": 18,
+          "correct": 14,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 14,
+            "wrong_value": 4
+          },
+          "scorable": 18
+        },
+        "B": {
+          "attempts": 18,
+          "correct": 14,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 14,
+            "wrong_value": 4
+          },
+          "scorable": 18
+        },
+        "C": {
+          "attempts": 18,
+          "correct": 14,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 14,
+            "wrong_value": 4
+          },
+          "scorable": 18
+        }
+      },
+      "calibration": {
+        "attempts": 6,
+        "correct": 3,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "correct": 3,
+          "wrong_value": 3
+        },
+        "scorable": 6
+      },
+      "main": {
+        "B": {
+          "attempts": 54,
+          "correct": 47,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 47,
+            "wrong_value": 7
+          },
+          "scorable": 54
+        },
+        "C": {
+          "attempts": 54,
+          "correct": 48,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 48,
+            "wrong_value": 6
+          },
+          "scorable": 54
+        }
+      },
+      "main_C_minus_B": {
+        "both_correct": 43,
+        "delta_pp": 1.85,
+        "left_only": 5,
+        "neither": 2,
+        "pairs": 54,
+        "right_only": 4
+      },
+      "verifier_later": {
+        "B": {
+          "attempts": 18,
+          "correct": 14,
+          "observed_tool_counts": {
+            "compute": 6,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 14,
+            "wrong_value": 4
+          },
+          "scorable": 18
+        },
+        "C": {
+          "attempts": 18,
+          "correct": 18,
+          "observed_tool_counts": {
+            "compute": 2,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 18
+          },
+          "scorable": 18
+        }
+      }
+    },
+    "Terra": {
+      "anchor_C_minus_A": {
+        "both_correct": 7,
+        "delta_pp": 0.0,
+        "left_only": 1,
+        "neither": 9,
+        "pairs": 18,
+        "right_only": 1
+      },
+      "anchor_subset_no_tool": {
+        "A": {
+          "attempts": 18,
+          "correct": 8,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 8,
+            "invalid_format": 4,
+            "wrong_value": 6
+          },
+          "scorable": 18
+        },
+        "B": {
+          "attempts": 18,
+          "correct": 7,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 7,
+            "invalid_format": 6,
+            "wrong_value": 5
+          },
+          "scorable": 18
+        },
+        "C": {
+          "attempts": 18,
+          "correct": 8,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 8,
+            "invalid_format": 4,
+            "wrong_value": 6
+          },
+          "scorable": 18
+        }
+      },
+      "calibration": {
+        "attempts": 6,
+        "correct": 0,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "invalid_format": 3,
+          "wrong_value": 3
+        },
+        "scorable": 6
+      },
+      "main": {
+        "B": {
+          "attempts": 54,
+          "correct": 32,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 32,
+            "invalid_format": 10,
+            "wrong_value": 12
+          },
+          "scorable": 54
+        },
+        "C": {
+          "attempts": 54,
+          "correct": 32,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 32,
+            "invalid_format": 7,
+            "wrong_value": 15
+          },
+          "scorable": 54
+        }
+      },
+      "main_C_minus_B": {
+        "both_correct": 26,
+        "delta_pp": 0.0,
+        "left_only": 6,
+        "neither": 16,
+        "pairs": 54,
+        "right_only": 6
+      },
+      "verifier_later": {
+        "B": {
+          "attempts": 18,
+          "correct": 6,
+          "observed_tool_counts": {
+            "compute": 3,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 6,
+            "invalid_format": 7,
+            "wrong_value": 5
+          },
+          "scorable": 18
+        },
+        "C": {
+          "attempts": 18,
+          "correct": 7,
+          "observed_tool_counts": {
+            "compute": 4,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 7,
+            "invalid_format": 6,
+            "wrong_value": 5
+          },
+          "scorable": 18
+        }
+      }
+    }
+  },
+  "v2": {
+    "Luna": {
+      "all": {
+        "A": {
+          "attempts": 36,
+          "correct": 9,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 9,
+            "wrong_value": 27
+          },
+          "scorable": 36
+        },
+        "B": {
+          "attempts": 36,
+          "correct": 12,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 12,
+            "invalid_format": 1,
+            "wrong_value": 23
+          },
+          "scorable": 36
+        },
+        "C": {
+          "attempts": 36,
+          "correct": 13,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 13,
+            "wrong_value": 23
+          },
+          "scorable": 36
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "both_correct": 7,
+          "delta_pp": 8.33,
+          "left_only": 5,
+          "neither": 22,
+          "pairs": 36,
+          "right_only": 2
+        },
+        "C-A": {
+          "both_correct": 8,
+          "delta_pp": 11.11,
+          "left_only": 5,
+          "neither": 22,
+          "pairs": 36,
+          "right_only": 1
+        },
+        "C-B": {
+          "both_correct": 10,
+          "delta_pp": 2.78,
+          "left_only": 3,
+          "neither": 21,
+          "pairs": 36,
+          "right_only": 2
+        }
+      },
+      "hard": {
+        "A": {
+          "attempts": 24,
+          "correct": 3,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 3,
+            "wrong_value": 21
+          },
+          "scorable": 24
+        },
+        "B": {
+          "attempts": 24,
+          "correct": 6,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 6,
+            "invalid_format": 1,
+            "wrong_value": 17
+          },
+          "scorable": 24
+        },
+        "C": {
+          "attempts": 24,
+          "correct": 5,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 5,
+            "wrong_value": 19
+          },
+          "scorable": 24
+        }
+      },
+      "hard_C_minus_A_by_item": {
+        "better": 1,
+        "delta_pp": 8.33,
+        "exploratory_95_pp": [
+          0.0,
+          25.0
+        ],
+        "items": 8,
+        "tied": 7,
+        "worse": 0
+      }
+    },
+    "Terra": {
+      "all": {
+        "A": {
+          "attempts": 36,
+          "correct": 24,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 24,
+            "invalid_format": 4,
+            "wrong_value": 8
+          },
+          "scorable": 36
+        },
+        "B": {
+          "attempts": 36,
+          "correct": 18,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 18,
+            "invalid_format": 6,
+            "wrong_value": 12
+          },
+          "scorable": 36
+        },
+        "C": {
+          "attempts": 36,
+          "correct": 24,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 24,
+            "invalid_format": 5,
+            "wrong_value": 7
+          },
+          "scorable": 36
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "both_correct": 15,
+          "delta_pp": -16.67,
+          "left_only": 3,
+          "neither": 9,
+          "pairs": 36,
+          "right_only": 9
+        },
+        "C-A": {
+          "both_correct": 19,
+          "delta_pp": 0.0,
+          "left_only": 5,
+          "neither": 7,
+          "pairs": 36,
+          "right_only": 5
+        },
+        "C-B": {
+          "both_correct": 16,
+          "delta_pp": 16.67,
+          "left_only": 8,
+          "neither": 10,
+          "pairs": 36,
+          "right_only": 2
+        }
+      },
+      "hard": {
+        "A": {
+          "attempts": 24,
+          "correct": 15,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 15,
+            "invalid_format": 4,
+            "wrong_value": 5
+          },
+          "scorable": 24
+        },
+        "B": {
+          "attempts": 24,
+          "correct": 9,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 9,
+            "invalid_format": 6,
+            "wrong_value": 9
+          },
+          "scorable": 24
+        },
+        "C": {
+          "attempts": 24,
+          "correct": 13,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 13,
+            "invalid_format": 5,
+            "wrong_value": 6
+          },
+          "scorable": 24
+        }
+      },
+      "hard_C_minus_A_by_item": {
+        "better": 1,
+        "delta_pp": -8.33,
+        "exploratory_95_pp": [
+          -25.0,
+          8.33
+        ],
+        "items": 8,
+        "tied": 4,
+        "worse": 3
+      }
+    }
+  },
+  "v3": {
+    "Luna": {
+      "all": {
+        "A": {
+          "attempts": 36,
+          "correct": 18,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 18,
+            "wrong_value": 18
+          },
+          "scorable": 36
+        },
+        "B": {
+          "attempts": 36,
+          "correct": 19,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 19,
+            "wrong_value": 17
+          },
+          "scorable": 36
+        },
+        "C": {
+          "attempts": 36,
+          "correct": 19,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 19,
+            "wrong_value": 17
+          },
+          "scorable": 36
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "both_correct": 13,
+          "delta_pp": 2.78,
+          "left_only": 6,
+          "neither": 12,
+          "pairs": 36,
+          "right_only": 5
+        },
+        "C-A": {
+          "both_correct": 14,
+          "delta_pp": 2.78,
+          "left_only": 5,
+          "neither": 13,
+          "pairs": 36,
+          "right_only": 4
+        },
+        "C-B": {
+          "both_correct": 14,
+          "delta_pp": 0.0,
+          "left_only": 5,
+          "neither": 12,
+          "pairs": 36,
+          "right_only": 5
+        }
+      },
+      "hard": {
+        "A": {
+          "attempts": 24,
+          "correct": 10,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 10,
+            "wrong_value": 14
+          },
+          "scorable": 24
+        },
+        "B": {
+          "attempts": 24,
+          "correct": 9,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 9,
+            "wrong_value": 15
+          },
+          "scorable": 24
+        },
+        "C": {
+          "attempts": 24,
+          "correct": 8,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 8,
+            "wrong_value": 16
+          },
+          "scorable": 24
+        }
+      },
+      "hard_C_minus_A_by_item": {
+        "better": 0,
+        "delta_pp": -8.33,
+        "exploratory_95_pp": [
+          -20.83,
+          0.0
+        ],
+        "items": 8,
+        "tied": 6,
+        "worse": 2
+      }
+    },
+    "Terra": {
+      "all": {
+        "A": {
+          "attempts": 36,
+          "correct": 28,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 28,
+            "invalid_format": 2,
+            "wrong_value": 6
+          },
+          "scorable": 36
+        },
+        "B": {
+          "attempts": 36,
+          "correct": 30,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 30,
+            "wrong_value": 6
+          },
+          "scorable": 36
+        },
+        "C": {
+          "attempts": 36,
+          "correct": 29,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 29,
+            "invalid_format": 2,
+            "wrong_value": 5
+          },
+          "scorable": 36
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "both_correct": 26,
+          "delta_pp": 5.56,
+          "left_only": 4,
+          "neither": 4,
+          "pairs": 36,
+          "right_only": 2
+        },
+        "C-A": {
+          "both_correct": 26,
+          "delta_pp": 2.78,
+          "left_only": 3,
+          "neither": 5,
+          "pairs": 36,
+          "right_only": 2
+        },
+        "C-B": {
+          "both_correct": 29,
+          "delta_pp": -2.78,
+          "left_only": 0,
+          "neither": 6,
+          "pairs": 36,
+          "right_only": 1
+        }
+      },
+      "hard": {
+        "A": {
+          "attempts": 24,
+          "correct": 18,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 18,
+            "invalid_format": 2,
+            "wrong_value": 4
+          },
+          "scorable": 24
+        },
+        "B": {
+          "attempts": 24,
+          "correct": 18,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 18,
+            "wrong_value": 6
+          },
+          "scorable": 24
+        },
+        "C": {
+          "attempts": 24,
+          "correct": 17,
+          "observed_tool_counts": {
+            "compute": 0,
+            "fetch": 0,
+            "rejected": 0,
+            "search": 0
+          },
+          "outcomes": {
+            "correct": 17,
+            "invalid_format": 2,
+            "wrong_value": 5
+          },
+          "scorable": 24
+        }
+      },
+      "hard_C_minus_A_by_item": {
+        "better": 1,
+        "delta_pp": -4.17,
+        "exploratory_95_pp": [
+          -16.67,
+          8.33
+        ],
+        "items": 8,
+        "tied": 5,
+        "worse": 2
+      }
+    }
+  },
+  "v4": {
+    "Luna": {
+      "C_minus_B_all_first_pp": 0.0,
+      "C_minus_B_paired": {
+        "both_correct": 2,
+        "delta_pp": 0.0,
+        "left_only": 3,
+        "neither": 16,
+        "pairs": 24,
+        "right_only": 3
+      },
+      "first": {
+        "attempts": 36,
+        "correct": 12,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "correct": 12,
+          "wrong_value": 24
+        },
+        "scorable": 36
+      },
+      "hint_retry": {
+        "attempts": 24,
+        "correct": 5,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "correct": 5,
+          "wrong_value": 19
+        },
+        "scorable": 24
+      },
+      "plain_retry": {
+        "attempts": 24,
+        "correct": 5,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "correct": 5,
+          "wrong_value": 19
+        },
+        "scorable": 24
+      },
+      "two_stage_correct": {
+        "B": 17,
+        "C": 17
+      },
+      "two_stage_delta_by_item": {
+        "better": 1,
+        "delta_pp": 0.0,
+        "exploratory_95_pp": [
+          -11.11,
+          13.89
+        ],
+        "items": 12,
+        "tied": 9,
+        "worse": 2
+      }
+    },
+    "Terra": {
+      "C_minus_B_all_first_pp": 0.0,
+      "C_minus_B_paired": {
+        "both_correct": 2,
+        "delta_pp": 0.0,
+        "left_only": 1,
+        "neither": 3,
+        "pairs": 7,
+        "right_only": 1
+      },
+      "first": {
+        "attempts": 36,
+        "correct": 29,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "correct": 29,
+          "invalid_format": 2,
+          "wrong_value": 5
+        },
+        "scorable": 36
+      },
+      "hint_retry": {
+        "attempts": 7,
+        "correct": 3,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "correct": 3,
+          "invalid_format": 1,
+          "wrong_value": 3
+        },
+        "scorable": 7
+      },
+      "plain_retry": {
+        "attempts": 7,
+        "correct": 3,
+        "observed_tool_counts": {
+          "compute": 0,
+          "fetch": 0,
+          "rejected": 0,
+          "search": 0
+        },
+        "outcomes": {
+          "correct": 3,
+          "wrong_value": 4
+        },
+        "scorable": 7
+      },
+      "two_stage_correct": {
+        "B": 32,
+        "C": 32
+      },
+      "two_stage_delta_by_item": {
+        "better": 1,
+        "delta_pp": 0.0,
+        "exploratory_95_pp": [
+          -8.33,
+          8.33
+        ],
+        "items": 12,
+        "tied": 10,
+        "worse": 1
+      }
+    }
+  }
+}

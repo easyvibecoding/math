@@ -12,6 +12,8 @@ A workspace for ongoing mathematics research. Each topic has a directory with a 
 
 [Low-load benchmark replay](research/benchmark-replay/README.md)
 
+[Pi math prompting, retry, and tools study](research/pi-math-context/README.md)
+
 [Research follow-ups B–F](research/six-track-followups-2026-12-03/README.md)
 
 [December research extensions](research/value-ranked-extensions-2026-12-03/README.md)

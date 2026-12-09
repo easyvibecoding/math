@@ -12,6 +12,8 @@
 
 [同機低負載效能重測](research/benchmark-replay/README.zh-TW.md)
 
+[Pi 數學提示、重試與工具研究](research/pi-math-context/README.zh-TW.md)
+
 [B–F 軌延伸研究](research/six-track-followups-2026-12-03/README.zh-TW.md)
 
 [十二月研究延伸](research/value-ranked-extensions-2026-12-03/README.zh-TW.md)

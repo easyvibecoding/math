@@ -1,0 +1,37 @@
+{
+  "early_calibration_recorded": {
+    "Luna": 6,
+    "Sol": 6,
+    "Terra": 6
+  },
+  "effort": "low",
+  "host_platform": "macOS",
+  "model_ids": {
+    "Luna": "gpt-6-luna",
+    "Sol": "gpt-6.2-sol",
+    "Terra": "gpt-6.1-terra"
+  },
+  "pi": "1.8.0",
+  "protocols": {
+    "probe": {
+      "lock_sha256": "fd3fc8ebb5b2a6ac8e6f758a49642033b25dd800abefe6a56dcda13b2e3342e2",
+      "protocol": "pi-tool-web-probe-receipts-r3"
+    },
+    "v1": {
+      "lock_sha256": "5dae8d02b307d4373daae7f5be7332bc2a022365ca4ee748fae8aa6b2e17be6d",
+      "protocol": "pi-1.8-formal-v1"
+    },
+    "v2": {
+      "lock_sha256": "08fc2870160ea28f80b33f97ea018a44162812119b839135467661427131efec",
+      "protocol": "pi-context-v2"
+    },
+    "v3": {
+      "lock_sha256": "6b0a81d4509269b8d7c447d74eb42a024c753e72f8c20470a51f7c96961d469a",
+      "protocol": "pi-context-v3-targeted"
+    },
+    "v4": {
+      "lock_sha256": "1b09352aa710970f541f6b57fc4db5ffab018ffeb5e83c8a6716d862e7e59375",
+      "protocol": "formal-v4-2026-12-09-paired-external-trigger"
+    }
+  }
+}
