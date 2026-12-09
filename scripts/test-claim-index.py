@@ -14,18 +14,25 @@ checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
 
+RELU_ANCHOR = "research/width-two-relu/README.md"
+NARROW_ANCHOR = "research/narrow-relu-verification/README.md"
+QUANT_ANCHOR = "research/representation-quantization/README.md"
+
+
 class ClaimIndexTests(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        for anchor, contents in zip(checker.ANCHORS, (
-                "<!-- claim: RELU2.PROOF lean -->\n<!-- claim: RELU2.PAPER paper -->\n",
-                "<!-- claim: QUANT.REPLAY empirical -->\n<!-- claim: BRIDGE.PROOF lean-and-exact -->\n"),
-                strict=True):
+        fixture_markers = {
+            RELU_ANCHOR: "<!-- claim: RELU2.PROOF lean -->\n<!-- claim: RELU2.PAPER paper -->\n",
+            NARROW_ANCHOR: "<!-- claim: NARROW.PAPER paper -->\n",
+            QUANT_ANCHOR: "<!-- claim: QUANT.REPLAY empirical -->\n<!-- claim: BRIDGE.PROOF lean-and-exact -->\n",
+        }
+        for anchor in checker.ANCHORS:
             path = self.root / anchor
             path.parent.mkdir(parents=True)
-            path.write_text(contents, encoding="utf-8")
+            path.write_text(fixture_markers[anchor], encoding="utf-8")
             (path.parent / "paper.tex").write_text(
                 "\\begin{theorem}\\label{thm:fixture}\n% \\label{thm:commented}\n",
                 encoding="utf-8",
@@ -39,7 +46,7 @@ class ClaimIndexTests(unittest.TestCase):
         )
         self.data = {"version": 1, "claims": [
             self.claim("RELU2.PAPER", "paper", depends_on=["RELU2.PROOF"]),
-            self.claim("QUANT.REPLAY", "empirical", anchor=checker.ANCHORS[1], observations={
+            self.claim("QUANT.REPLAY", "empirical", anchor=QUANT_ANCHOR, observations={
                 "file": "research/fixture.json", "checks": [
                     {"path": ["counts", "test_n"], "equals": 908},
                     {"path": ["counts", "complete"], "equals": True},
@@ -47,8 +54,10 @@ class ClaimIndexTests(unittest.TestCase):
                 ],
             }),
             self.claim("RELU2.PROOF", "lean", lean=["Test.reused"]),
-            self.claim("BRIDGE.PROOF", "lean-and-exact", anchor=checker.ANCHORS[1],
+            self.claim("BRIDGE.PROOF", "lean-and-exact", anchor=QUANT_ANCHOR,
                        lean=["Test.specialization"], depends_on=["RELU2.PROOF"]),
+            self.claim("NARROW.PAPER", "paper", anchor=NARROW_ANCHOR,
+                       depends_on=["RELU2.PAPER"]),
         ]}
         self.output = (
             "research/ClaimContracts.lean:20:0: info: claim-contract RELU2.PROOF Test.reused\n"
@@ -56,7 +65,7 @@ class ClaimIndexTests(unittest.TestCase):
             "claim-uses Test.specialization Test.reused\n"
         )
 
-    def claim(self, claim_id, scope, anchor=checker.ANCHORS[0], **overrides):
+    def claim(self, claim_id, scope, anchor=RELU_ANCHOR, **overrides):
         folder = Path(anchor).parent
         evidence = ["python3", "-B", str(folder / "evidence.py")]
         source = folder / "paper.tex"
@@ -86,7 +95,7 @@ class ClaimIndexTests(unittest.TestCase):
         self.assertLess(ids.index("RELU2.PROOF"), ids.index("RELU2.PAPER"))
         self.assertEqual(checker.check_contracts(claims, self.output), (2, 1))
         commands = list(checker.replay_commands(claims))
-        self.assertEqual(len(commands), 3)
+        self.assertEqual(len(commands), 4)
         self.assertEqual(commands.count(tuple(self.data["claims"][0]["replay"][0])), 1)
 
     def test_missing_claim(self):
@@ -104,13 +113,13 @@ class ClaimIndexTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate indexed claim"):
             self.validated()
         self.data["claims"].pop()
-        file = self.root / checker.ANCHORS[1]
+        file = self.root / QUANT_ANCHOR
         file.write_text(file.read_text() + "<!-- claim: RELU2.PROOF lean -->\n")
         with self.assertRaisesRegex(ValueError, "duplicate anchor"):
             self.validated()
 
     def test_empirical_cannot_be_relabelled_as_lean(self):
-        self.data["claims"][1] = self.claim("QUANT.REPLAY", "lean", anchor=checker.ANCHORS[1],
+        self.data["claims"][1] = self.claim("QUANT.REPLAY", "lean", anchor=QUANT_ANCHOR,
                                           lean=["Test.reused"])
         with self.assertRaisesRegex(ValueError, "scope disagrees"):
             self.validated()
@@ -138,7 +147,7 @@ class ClaimIndexTests(unittest.TestCase):
             self.validated()
 
     def test_wrong_anchor(self):
-        self.data["claims"][0]["anchor"] = checker.ANCHORS[1]
+        self.data["claims"][0]["anchor"] = QUANT_ANCHOR
         with self.assertRaisesRegex(ValueError, "anchor or scope disagrees"):
             self.validated()
 

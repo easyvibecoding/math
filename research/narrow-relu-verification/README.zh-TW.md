@@ -2,7 +2,7 @@
 
 [English](README.md) · 繁體中文
 
-[第一版論文](paper.pdf) · [單檔 TeX](paper.tex) · [獨立 PDF 審閱](REVIEW.md)
+[第一版論文](paper.pdf) · [單檔 TeX](paper.tex) · [獨立 PDF 審閱](REVIEW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25007525)
 
 對逐層明列、單輸入、仿射純量輸出的有理係數 ReLU 網路，複雜度取決於隱藏層寬度和輸入域。
 

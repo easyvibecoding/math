@@ -2,7 +2,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Version 1 paper](paper.pdf) · [Single-file TeX](paper.tex) · [Independent PDF review](REVIEW.md)
+[Version 1 paper](paper.pdf) · [Single-file TeX](paper.tex) · [Independent PDF review](REVIEW.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25007525)
 
 For explicitly layered, rational ReLU networks with one input and an affine scalar readout, the classification depends on hidden width and the input domain.
 

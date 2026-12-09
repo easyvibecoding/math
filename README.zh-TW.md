@@ -30,7 +30,7 @@
 | [三維正交實現的平面障礙](research/orthogonal-cycle-obstructions/README.zh-TW.md) | 在最大度數至多四的平面圖上，實數與複數三維正交實現都有任意大的極小障礙。刪掉內圈任一邊即可用有理射線實現。[論文](research/orthogonal-cycle-obstructions/paper.pdf) · [Lean 4](research/orthogonal-cycle-obstructions/OrthogonalCycleObstructions.lean) |
 | [平面正交障礙的誤差下界](research/orthogonal-cycle-stability/README.zh-TW.md) | 固定射線分離度後，偶環的最小誤差是三次方量級，奇環是線性量級。Lean 核驗所有邊可擾動時的實三維三次方界。[論文](research/orthogonal-cycle-stability/paper.pdf) |
 | [Tiny BERT 的可重播分類證書](research/tiny-bert-certificates/README.zh-TW.md) | 固定兩個模型輸入和一條共享嵌入擾動方向，精確重算分類分數差。 |
-| [窄版 ReLU 網路的驗證與零點計數](research/narrow-relu-verification/README.zh-TW.md) | 在整段區間，寬度二的零點判定在 P，寬度三是 NP 完全。四種係數已足以讓寬度三的孤立零點計數成為 #P 完全。[論文](research/narrow-relu-verification/paper.pdf) |
+| [窄版 ReLU 網路的驗證與零點計數](research/narrow-relu-verification/README.zh-TW.md) | 在整段區間，寬度二的零點判定在 P，寬度三是 NP 完全。四種係數已足以讓寬度三的孤立零點計數成為 #P 完全。[論文](research/narrow-relu-verification/paper.pdf) · [Zenodo v1](https://doi.org/10.5281/zenodo.25007525) |
 | [寬度三 ReLU 的孤立零點計數](research/width-three-relu-counting/README.zh-TW.md) | 四種整數係數已足以在整個連續區間精確編碼子集和計數。 [論文](research/width-three-relu-counting/paper.pdf) |
 | [秩二 Gram 補全的可驗證近似](research/rank-two-gram-approximation/README.zh-TW.md) | 固定精度下最大度數 2 可多項式近似，度數 3 已有 NP-hard 誤差空隙。串並聯圖有可驗上下界。 [論文](research/rank-two-gram-approximation/paper.pdf) |
 | [強制無理座標的十三頂點圖](research/perles-orthogonality/README.zh-TW.md) | 邊正交與忠實正交的全域最小值都是 13，二分圖的最小值是 18。 [構造](research/perles-orthogonality/paper.pdf) · [全域下界](research/perles-orthogonality/minimum/paper.pdf) |
