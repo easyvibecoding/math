@@ -1,6 +1,6 @@
 # 三個著色數之間的兩段差距可以同時任意大
 
-[English](README.md) · 繁體中文 · [論文](paper.pdf) · [手稿](paper.tex) · [審閱紀錄](review.md)
+[English](README.md) · 繁體中文 · [論文](paper.pdf) · [手稿](paper.tex) · [審閱紀錄](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25119634)
 
 Chia Chuan Hsu · 2026 年 12 月 12 日
 

@@ -1,6 +1,6 @@
 # An Edge-Critical Planar Separation of Adaptable and Single-Conflict Colouring
 
-English · [繁體中文](README.zh-TW.md) · [Preprint](paper.pdf) · [LaTeX manuscript](paper.tex) · [Review](review.md)
+English · [繁體中文](README.zh-TW.md) · [Preprint](paper.pdf) · [LaTeX manuscript](paper.tex) · [Review](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25119650)
 
 **A simple planar graph on 18 vertices and 38 edges answers [Problem 4.4 of Casselgren and Eriksson](https://arxiv.org/pdf/2509.13913v1#page=10).** Its separation choosability, adaptable choosability and single-conflict chromatic number are **(3, 3, 4)**. Deleting any one edge gives **(3, 3, 3)**. Every proper subgraph admits a solution for any three-entry conflict assignment. The construction gives no lower bound on the order of other planar examples.
 

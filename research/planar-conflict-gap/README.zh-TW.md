@@ -1,6 +1,6 @@
 # 一張能區分適應列表著色與單一衝突著色的邊臨界平面圖
 
-[English](README.md) · 繁體中文 · [預印本](paper.pdf) · [LaTeX 手稿](paper.tex) · [審閱紀錄](review.md)
+[English](README.md) · 繁體中文 · [預印本](paper.pdf) · [LaTeX 手稿](paper.tex) · [審閱紀錄](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25119650)
 
 **一張 18 個頂點、38 條邊的簡單平面圖，回答了 [Casselgren 與 Eriksson 的第 4.4 題](https://arxiv.org/pdf/2509.13913v1#page=10)。** 它的分離列表著色數、適應列表著色數和單一衝突著色數依序是 **(3, 3, 4)**。任刪一條邊就變成 **(3, 3, 3)**。在任何真子圖上，任意三色禁對配置都有解。本文未判定是否還有更小的平面例子。
 

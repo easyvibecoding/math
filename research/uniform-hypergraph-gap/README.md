@@ -1,6 +1,6 @@
 # An Unbounded Gap between Separation and Adaptable Choosability in Uniform Hypergraphs
 
-English · [繁體中文](README.zh-TW.md) · [Preprint](paper.pdf) · [LaTeX](paper.tex) · [Lean](HyperGap.lean) · [Review](review.md)
+English · [繁體中文](README.zh-TW.md) · [Preprint](paper.pdf) · [LaTeX](paper.tex) · [Lean](HyperGap.lean) · [Review](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25119679)
 
 Chia Chuan Hsu · 12 December 2026 · Version 1
 

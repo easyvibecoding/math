@@ -1,6 +1,6 @@
 # Row Covers and Adaptable Choosability of Complete Bipartite Graphs
 
-English · [繁體中文](README.zh-TW.md) · [Preprint](paper.pdf) · [LaTeX](paper.tex) · [Lean](RowCovers.lean) · [Review](review.md)
+English · [繁體中文](README.zh-TW.md) · [Preprint](paper.pdf) · [LaTeX](paper.tex) · [Lean](RowCovers.lean) · [Review](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25119666)
 
 Chia Chuan Hsu · 12 December 2026 · Version 1
 

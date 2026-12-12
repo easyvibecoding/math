@@ -1,6 +1,6 @@
 # Sharp Thresholds for Separated Lists on Complete Bipartite Graphs with Four Left Vertices
 
-English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](ListThresholds.lean) · [Review](review.md)
+English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](ListThresholds.lean) · [Review](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25119660)
 
 Chia Chuan Hsu · 12 December 2026
 

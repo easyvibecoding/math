@@ -1,6 +1,6 @@
 # 完全二分圖的列覆蓋與適應列表著色
 
-[English](README.md) · 繁體中文 · [預印本](paper.pdf) · [LaTeX 原稿](paper.tex) · [Lean](RowCovers.lean) · [審閱紀錄](review.md)
+[English](README.md) · 繁體中文 · [預印本](paper.pdf) · [LaTeX 原稿](paper.tex) · [Lean](RowCovers.lean) · [審閱紀錄](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25119666)
 
 Chia Chuan Hsu · 2026 年 12 月 12 日 · 第 1 版
 

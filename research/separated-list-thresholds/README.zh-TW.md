@@ -1,6 +1,6 @@
 # 左側有四個頂點的完全二分圖，分離列表的精確著色門檻
 
-[English](README.md) · 繁體中文 · [論文](paper.pdf) · [LaTeX 原稿](paper.tex) · [Lean 4](ListThresholds.lean) · [審閱紀錄](review.md)
+[English](README.md) · 繁體中文 · [論文](paper.pdf) · [LaTeX 原稿](paper.tex) · [Lean 4](ListThresholds.lean) · [審閱紀錄](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25119660)
 
 Chia Chuan Hsu · 2026 年 12 月 12 日
 

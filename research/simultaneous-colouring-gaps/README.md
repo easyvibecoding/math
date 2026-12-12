@@ -1,6 +1,6 @@
 # Simultaneous Gaps in Separation, Adaptable and Single-Conflict Colouring
 
-English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Manuscript](paper.tex) · [Review](review.md)
+English · [繁體中文](README.zh-TW.md) · [Paper](paper.pdf) · [Manuscript](paper.tex) · [Review](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25119634)
 
 Chia Chuan Hsu · 12 December 2026
 
