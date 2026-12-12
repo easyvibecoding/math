@@ -1,0 +1,509 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdftitle={Sharp Thresholds for Separated Lists on Complete Bipartite Graphs with Four Left Vertices},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\T}{T_{m,j}(Q)}
+\newcommand{\Ssep}{\operatorname{ch}_{\mathrm{sep}}}
+\title{Sharp Thresholds for Separated Lists on Complete Bipartite Graphs with Four Left Vertices}
+\author{Chia Chuan Hsu}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $Q\ge j\ge1$. Give each vertex of $K_{4,n}$ a list of size between
+$j$ and $Q$, with at most one common colour across each edge.
+Whenever adjacent lists intersect, require their sizes to sum to at
+least $Q+j$. We determine the least $n$ for which such an assignment
+can be uncolourable. For $j=2$ the threshold is $\ceil{Q^2/2}$.
+A weighted family of covers bounds the probability that any right
+list blocks a left choice. For $m\ge3$ left vertices and $j=m-1$,
+the threshold is $Q^{m-3}\ceil{3Q^2/4}$. The formulas also determine
+separation choosability after joining an arbitrary graph to
+sufficiently many copies of $K_{4,n}$.
+\end{abstract}
+
+\section{The threshold problem}
+Suppose four vertices each have six available colours. On the other
+side of a complete bipartite graph, every vertex has two colours.
+If lists across an edge share at most one colour, how many two-colour
+lists can we always accommodate? The answer is seventeen. An alternating
+assignment around a four-cycle gives an obstruction at eighteen.
+Proving sufficiency requires taking the overlaps among the four long
+lists into account.
+
+We work with finite simple graphs. A list is a finite set of colours.
+A proper list colouring chooses a colour from each list, with different
+choices on adjacent vertices. A list assignment $L$ is \emph{separated}
+if $|L(u)\cap L(v)|\le 1$ on each edge $uv$. For integers $Q\ge j\ge1$
+we call a separated assignment \emph{admissible} if
+\begin{equation}\label{local}
+\begin{aligned}
+ j\le |L(v)|&\le Q &&\text{for every vertex }v,\\
+ |L(u)|+|L(v)|&\ge Q+j &&\text{for every edge }uv\text{ with }L(u)\cap L(v)\ne\varnothing.
+\end{aligned}
+\end{equation}
+Write $\T$ for the least $n\ge1$ such that some admissible assignment
+on $K_{m,n}$ has no proper list colouring. Set $\T=\infty$ if none
+exists. One can always add right vertices with fresh lists, so every
+assignment is colourable exactly when $n<\T$.
+
+\begin{theorem}\label{four}
+For all integers $Q\ge j\ge1$ the thresholds with four left vertices are
+\[
+ T_{4,j}(Q)=
+ \begin{cases}
+ 1 & j=1,\ Q\le4,\\
+ Q & j=1,\ Q\ge5,\\
+ \ceil{Q^2/2} & j=2,\\
+ Q\ceil{3Q^2/4} & j=3,\\
+ Q^4 & j=4,\\
+ \infty & j\ge5.
+ \end{cases}
+\]
+\end{theorem}
+
+The example above is the case $(Q,j)=(6,2)$ of
+Theorem~\ref{four}. The same threshold holds when the two sides have
+variable list sizes subject to~\eqref{local}. Section~\ref{pairs}
+constructs a probability distribution on left choices by assigning
+weights to covers of the four positions. The proof of the two
+highest finite thresholds works for any left size $m\ge3$.
+
+\begin{theorem}\label{high}
+For integers $m\ge3$ and $Q\ge j\ge m-1$,
+\[
+ T_{m,j}(Q)=
+ \begin{cases}
+ Q^{m-3}\ceil{3Q^2/4} & j=m-1,\\
+ Q^m & j=m,\\
+ \infty & j>m.
+ \end{cases}
+\]
+\end{theorem}
+
+Condition~\eqref{local} arises upon colouring $Q-j$ vertices adjacent
+to the entire bipartite graph and deleting their colours. Section~\ref{roots}
+uses the exact thresholds to compute separation choosability for joins
+with sufficiently many copies of $K_{4,n}$.
+
+\paragraph{Related results.}
+For $j=Q$ the problem is ordinary choosability with separation one.
+Casselgren and Eriksson~\cite[Proposition 3.1 and Corollary 3.3]{ce}
+report the separation threshold $m^m$ for $j=Q=m$ and the transitions at $21$ and
+$256$ for $K_{4,n}$ with uniform lists of size three and four,
+respectively. We recover these separation results independently. When $j<Q$,
+the size-sum condition on intersecting adjacent lists is equivalent to
+a union of size at least $Q+j-1$ on those edges. Kumbhat, Moss and
+Stolee~\cite[Section 1]{kms} require a lower bound on the union on
+\emph{every} edge in their definition of union separation. Here disjoint
+lists have no sum requirement, and we also impose the intersection
+bound. We give complete proofs below.
+
+\section{Blocking and the case of one available colour}\label{blocking}
+Number the left vertices $1,\ldots,m$. A choice of one colour at
+each of them extends to the right if and only if no right list is
+contained in the set of chosen colours. Call such containment a
+\emph{block}. The \emph{support} $I(x)$ of a colour $x$ is the set
+of left positions whose lists contain it. Within one right list $R$,
+these supports are pairwise disjoint by separation. A block requires
+all of them to be nonempty, so $k=|R|\le m$.
+
+If the left choices are independent and uniform, the probability of
+a block at $R$ satisfies
+\begin{equation}\label{prob}
+ \Pr(R\text{ blocks})\le
+ \prod_{x\in R}\frac{|I(x)|}{Q+j-k}.
+\end{equation}
+Indeed, each position in $I(x)$ has at least $Q+j-k$ choices
+by~\eqref{local}. A union bound over the positions gives the factor for
+$x$, and disjoint supports make the corresponding events independent.
+For any distribution on left choices, if each block has probability
+at most $1/B$ and $n<B$, the union bound gives a colouring.
+
+\paragraph{Proof of Theorem~\ref{four} for $j=1$.}
+For $Q\le4$, give the four left vertices distinct singleton lists
+and one right vertex the first $Q$ of their colours. For $Q\ge5$,
+give the left vertices pairwise disjoint lists of size $Q$ and put each
+colour of the first list alone at a different right vertex. Both
+assignments satisfy~\eqref{local} and force a block.
+
+Suppose $Q\ge5$ and $n<Q$. Each vertex $v$ has degree at most $Q-1$
+and is given $|L(v)|-1$ slots. Match each edge with intersecting lists
+to a distinct slot at one of its endpoints. To see that this is possible,
+take any set $B$ of these edges. The sum, over $B$, of the numbers
+of endpoint slots is at least $(Q-1)|B|$ by~\eqref{local}.
+Each slot is counted at most $Q-1$ times. Thus at least $|B|$ slots
+are available. For completeness, in a maximum matching an unmatched
+edge could reach only occupied slots by alternating paths, since a
+free slot would enlarge the matching. Following each occupied slot
+back to its matched edge would give more reached edges than neighbouring
+slots, a contradiction. Delete the common colour of each matched edge
+at its assigned endpoint. Every vertex retains a colour and adjacent
+lists are now disjoint. \hfill$\square$
+
+\section{Four positions and two available colours}\label{pairs}
+Throughout this section $Q\ge2$ and $j=2$. We first construct the
+obstruction, then bound the probability of each block by $2/Q^2$.
+Since $n$ is integral, this suffices for all $n<\ceil{Q^2/2}$.
+
+\subsection{The alternating construction}
+Take four disjoint colour classes indexed by the edges of a four-cycle.
+Give opposite edges classes of size $\lfloor Q/2\rfloor$ and the other
+two classes of size $\ceil{Q/2}$. Each left vertex receives the union
+of the two classes incident with it. Use as right lists all pairs
+drawn from opposite classes. These pairs meet any left list in at most
+one colour and their number is
+\[
+ \lfloor Q/2\rfloor^2+\ceil{Q/2}^2=\ceil{Q^2/2}.
+\]
+The edges represented by the four chosen colours must cover all four
+vertices. Any edge set of the cycle without opposite edges consists
+of at most two adjacent edges, so a pair from opposite classes is
+always chosen.
+
+\subsection{A short left list}
+If some left list has size less than $Q$, use independent uniform
+choices. For $k=2$ only full lists of size $Q$ can contribute to a
+block. The product of two nonempty support sizes with sum at most
+three is at most two. For $k=3$ the product is also at most two.
+When $Q\ge4$,~\eqref{prob} gives at most
+$2/(Q-1)^3\le2/Q^2$, since $(Q-1)^3\ge(3Q/4)^3\ge Q^2$.
+For $Q=3$ a support of size two is hit with probability at most
+$1-(1-1/2)^2=3/4$. The other two probabilities are at most $1/2$,
+giving $3/16\le2/9$, with the all-singleton case even smaller.
+Finally $k=4$ requires $Q\ge4$ and gives at most
+$1/(Q-2)^4\le 2/Q^2$ since $Q-2\ge Q/2$.
+
+\subsection{A distribution for full left lists}
+Assume all four left lists have size $Q$. Join two left positions
+in an auxiliary graph if their lists intersect. If one position is
+adjacent to all the others, choose all four colours from its list,
+using an intersection colour at each neighbour. No right list can
+block. Otherwise the graph has maximum degree at most two. It is a subgraph
+of a four-cycle or a triangle with an isolated vertex.
+
+Group colours by their exact nonempty support. Use a lower-case letter
+for a class and for its size when it occurs in a product. A \emph{cover}
+is a set of classes whose supports cover the four positions. In a
+cover label such as $\{a,b,r\}$ the letters denote the classes.
+
+\newpage
+\begin{lemma}\label{weight}
+Give covers nonnegative weights $w_F$ of total $W>0$. Use only nonempty
+classes in positive-weight covers. If for each pair of classes $u,v$
+with disjoint supports
+\begin{equation}\label{capacity}
+ \sum_{F\supseteq\{u,v\}} w_F\le uv,
+\end{equation}
+there is a distribution of left choices for which each block has
+probability at most $1/W$.
+\end{lemma}
+\begin{proof}
+Choose $F$ with probability $w_F/W$, draw one colour independently
+and uniformly from each of its classes, and at each position use any
+drawn colour covering it. Fix two colours of a potentially blocking
+right list. They belong to classes $u,v$ with disjoint supports.
+A block requires both to be drawn, an event of probability at most
+$uv/(Wuv)=1/W$ by~\eqref{capacity}. This also bounds blocks by lists
+of size three or four.
+\end{proof}
+
+We refer to $uv$ as the capacity of the pair. We now exhibit covers
+of total weight at least $Q^2/2$ in both cases. Zero-size classes
+are allowed in the formulas. Every cover involving one gets weight zero.
+
+\subsection{A subgraph of the four-cycle}\label{cycle}
+The classes at the four positions are
+\[
+ (a,b,p),\quad (a,d,q),\quad (c,d,r),\quad (c,b,s).
+\]
+Here $a,b,c,d$ are edge classes and $p,q,r,s$ occur at single positions.
+There is no triple support, as it would give a triangle. By symmetry
+take $a$ largest among the edge classes and $b\ge d$. Then
+\[
+ p=Q-a-b,\quad q=Q-a-d,\quad r=Q-c-d,\quad s=Q-c-b.
+\]
+In particular $p$ is smallest and $r$ largest among the private classes.
+Start with the following weights.
+\[
+\begin{array}{c|ccccc}
+F & \{a,c\} & \{b,d\} & \{a,b,r\} & \{a,d,s\} & \{a,r,s\} \\
+\hline
+w_F & ac & bd & br & ds & w
+\end{array}
+\qquad w=\min\{(a-b)r,(a-d)s,rs\}.
+\]
+The first two covers exhaust their opposite pairs. The next two
+exhaust $br$ and $ds$, leaving $(a-b)r$ and $(a-d)s$ for $ar$ and
+$as$. The definition of $w$ respects both remainders and $rs$.
+
+If $a+c\ge Q$, then $a-b\ge s$ and $a-d\ge r$. Hence $w=rs$ and
+\[
+ W=ac+(Q-c)^2\ge c^2+(Q-c)^2\ge Q^2/2.
+\]
+If $D=Q-a-c>0$, then $(a-b)r-(a-d)s=-(b-d)D\le0$
+and $a-b<s$. Thus $w=(a-b)r$ and the initial total is
+$W_0=Qa+dD$. This suffices when $a\ge Q/2$.
+
+For $a<Q/2$ put $X=Q-2a>0$. Add two covers with weights
+\[
+ w_{\{p,q,r,s\}}=\min\{pq,ps,rD\},\qquad
+ w_{\{b,c,q\}}=\min\{b,c\}q.
+\]
+Among private pairs only $rs$ was used, with remainder $rs-w=rD$.
+Each other private product is at least $\min\{pq,ps\}$.
+For the second cover, $b,c$ meet and $bq,cq$ were unused.
+
+We have $p,q,r,s,D\ge X$.
+If $b\le c$, the first extra weight is at least $pX$ since $r\ge p$.
+The second adds at least $bX$, for a gain of at least $(Q-a)X$.
+If $c<b$, the first adds at least $X\min\{q,D\}$ since $s\ge D$.
+Including the second weight and the term $dD$ in $W_0$, the gain over
+$Qa$ is at least
+\[
+ X(\min\{Q-a-d,Q-a-c\}+c+d)\ge X(Q-a).
+\]
+In both cases $W\ge Qa+(Q-a)X=a^2+(Q-a)^2\ge Q^2/2$.
+
+\subsection{A triangle and an isolated vertex}\label{triangle}
+Let $h$ be the class common to all three triangle positions, and let
+$a\ge b\ge c$ be the classes on the three edges alone.
+The private classes opposite those edges have sizes
+\[
+ p=Q-h-b-c\ge q=Q-h-a-c\ge r=Q-h-a-b.
+\]
+Every cover below also includes the isolated class of size $Q$,
+omitted from its label. Thus the total weight involving each triangle
+class $u$ must be at most $Qu$. Start with weight $Qh$ on $\{h\}$.
+The edge classes meet pairwise, so any two of them together cover
+the triangle without a capacity constraint between them.
+
+\paragraph{Case $a\ge b+c$.}
+Give $\{a,b\}$ and $\{a,c\}$ weights $Qb$ and $Qc$.
+Write $L=h+b+c$. If $L\ge Q/2$, the total $QL$ suffices.
+Otherwise add
+\[
+ w_{\{a,p\}}=\min\{ap,Q(a-b-c)\},\qquad
+ w_{\{p,q,r\}}=qr.
+\]
+The first weight respects the remaining capacity of $a$ with the
+isolated class. For $p$ we have $ap+qr\le ap+p(Q-a)=Qp$.
+The other constraints follow from $r\le q\le p\le Q$.
+
+If $a\ge Q/2$, both alternatives in the minimum are at least
+$Q(Q/2-L)$ since $p=Q-L$ and $b+c\le L$. Suppose $a<Q/2$.
+When the minimum is $ap$, put $z=a+L<Q$. Both $q,r$ are at least
+$Q-z$, so
+\[
+ W\ge Qz-aL+(Q-z)^2\ge Q^2-Qz+3z^2/4\ge 2Q^2/3.
+\]
+When the minimum is $Q(a-b-c)$, the total is $Qy+qr$ with $y=h+a$.
+
+\paragraph{Case $a<b+c$.}
+Give $\{a,b\},\{a,c\},\{b,c\}$ the respective weights
+\[
+ \tfrac Q2(a+b-c),\qquad \tfrac Q2(a+c-b),\qquad \tfrac Q2(b+c-a).
+\]
+These exhaust the capacities of all three edge classes with the
+isolated class. Add $qr$ on $\{p,q,r\}$. The total is $Qy+qr$ with
+$y=h+(a+b+c)/2$.
+
+\paragraph{The two remaining totals.}
+In either occurrence of $Qy+qr$ we have
+$y-h\ge\max\{a,(a+b+c)/2\}$. Thus
+$q,r\ge Q-2y$ and $q+r=2Q-2h-2a-b-c\ge2Q-3y$.
+If $y\ge Q/2$ we are done. Otherwise expand
+$(q-(Q-2y))(r-(Q-2y))\ge0$ to obtain
+$qr\ge(Q-2y)(Q-y)$. Consequently $W\ge y^2+(Q-y)^2\ge Q^2/2$.
+Lemma~\ref{weight} now finishes the proof for $j=2$.
+
+\newpage
+\section{The two highest finite thresholds}\label{highest}
+\begin{proof}[Proof of Theorem~\ref{high}]
+When $j>m$ no right list can block. When $j=m$, a block requires
+exactly $m$ colours with distinct singleton supports. All left lists
+must then have size $Q$ by~\eqref{local}, and each right list blocks
+at most one of their $Q^m$ choice vectors. Equality follows by taking
+disjoint left lists of size $Q$ and using every transversal as a right
+list.
+
+It remains to consider $j=m-1$. Write
+$B=Q^{m-3}\ceil{3Q^2/4}$. Suppose first that a left list has size
+less than $Q$. Use independent uniform choices as in~\eqref{prob}.
+For $k=m-1$ only full left lists can contribute, so a block needs
+$m-1$ singleton supports. Its probability is at most
+$Q^{1-m}\le1/B$. For $k=m$ we have $Q\ge m$ and the bound
+$(Q-1)^{-m}$. For $Q\ge4$, the inequality
+$(1-x)^k\ge 1-kx$ for $0\le x\le1$ and integers $k\ge0$
+follows by induction. Thus
+\[
+ \left(1-\frac1Q\right)^{m-2}\ge 1-\frac{m-2}{Q}\ge\frac2Q.
+\]
+Multiplying by $Q^{m-2}(Q-1)^2$ and using $2(Q-1)^2\ge Q^2$
+gives $(Q-1)^m\ge Q^{m-1}\ge B$.
+For $Q=m=3$, directly $(Q-1)^m=8\ge7=B$.
+The union bound therefore gives a colouring whenever $n<B$.
+
+Now take all left lists of size $Q$ and again form their intersection
+graph. A colour on three positions lets us use at most $m-2$ colours,
+as do two vertex-disjoint edges by choosing a common colour on each.
+For two edges meeting at a position, choose a shared colour on each,
+assigning one of the two to the common position. Both colours occur
+among the choices at the outer positions. With arbitrary choices
+elsewhere we use at most $m-1$ colours. If there are exactly $m-1$,
+a block would require both shared colours in one right list, impossible
+since they lie together in the middle left list.
+
+Thus for an uncolourable assignment there is at most one edge.
+Let positions 1 and 2 share $h$ colours, allowing $h=0$, with no other
+intersections. Consider two types of left choices.
+\begin{enumerate}
+\item When the first two positions use the same shared colour,
+there are exactly $m-1$ chosen colours. Each such set must itself
+be a right list. This requires $hQ^{m-2}$ distinct right lists.
+\item When both use private colours there are $(Q-h)^2Q^{m-2}$
+choice vectors. No list in the first batch blocks one. A blocking
+list specifies at least $m-1$ positions since every colour now chosen
+is private. Each right list therefore blocks at most $Q$ such vectors.
+\end{enumerate}
+The combined requirement is at least
+\begin{equation}\label{edge}
+ Q^{m-3}\bigl(hQ+(Q-h)^2\bigr)
+ =Q^{m-3}\bigl(3Q^2/4+(h-Q/2)^2\bigr)\ge B,
+\end{equation}
+where the expression in parentheses on the left is integral.
+
+For equality take $h=\lfloor Q/2\rfloor$ and exactly these left
+intersections. Include the first batch in full. For the second batch
+list all pairs of private colours from positions 1 and 2 together
+with one colour from each position $3,\ldots,m-1$. This last range
+is empty when $m=3$. The first batch already blocks any choice
+using a shared colour at even one of the first two positions.
+The second blocks every remaining choice. Each right list has
+size $m-1$ and meets each left list in at most one colour.
+The number of lists is exactly $B$.
+\end{proof}
+
+Taking $m=4$ proves the remaining cases of Theorem~\ref{four}.
+
+\newpage
+\section{Joining copies to a set of roots}\label{roots}
+Write $\Ssep(G)$ for the least positive $Q$ for which every separated
+assignment of lists of size $Q$ on $G$ is colourable. The guarantee
+persists for larger sizes by taking sublists. Let $H$ be any graph on
+$t\ge0$ vertices, called roots. Let $G=H\vee(MK_{m,n})$ consist of
+$H$ and $M\ge1$ disjoint copies of $K_{m,n}$, with all edges between
+the roots and the copies and no edges between different copies.
+Take $n\ge1$ and interpret $Q^0$ as one.
+
+\begin{theorem}\label{join}
+Let $Q=t+j$ with $j\ge1$. Suppose $m=4$, or $m\ge3$ and $j\ge m-1$.
+If $n<\T$ then $\Ssep(G)\le Q$ for every $M$.
+If $n\ge\T$ and $M\ge Q^t$ then $\Ssep(G)>Q$.
+\end{theorem}
+\begin{proof}
+Given separated lists of size $Q$, greedily colour the roots.
+At most $t$ distinct colours are used. Delete their set from each
+list in the copies. Every remaining size is at least $j$. If adjacent
+lists still intersect, no deleted colour could have belonged to both,
+by the original separation condition. Hence together they have lost
+at most $t$ colours, leaving total size at least $2Q-t=Q+j$.
+Theorem~\ref{four} or~\ref{high} applies in each copy separately.
+
+Conversely give the roots pairwise disjoint lists of size $Q$.
+Assign each of their $Q^t$ choice vectors a different copy.
+In that copy take the corresponding obstruction above, using colours
+outside all root lists. Each obstruction has one side of size-$Q$
+lists and the other of size-$j$ lists. The side with size-$j$ lists is
+the left side for $m=4$, $j=1$, $Q\le4$, and can be taken to be the right
+side otherwise. Add all $t$ colours of the vector to each list on
+that side. The resulting lists have size $Q$. Each meets a
+root list in at most one colour, and intersections across the copy
+are unchanged. Use fresh disjoint size-$Q$ lists for extra vertices
+and unused copies. Whatever the root choices, their designated copy
+reduces to the uncolourable obstruction.
+\end{proof}
+
+\begin{corollary}\label{formula}
+For $m=4$ and $M\ge(t+4)^t$ we have
+\[
+ \Ssep(G)=t+\min\{j\in\{1,2,3,4,5\}: n<T_{4,j}(t+j)\}.
+\]
+\end{corollary}
+\begin{proof}
+The minimum exists since the last threshold is infinite.
+Theorem~\ref{join} gives the upper bound at the minimum and rules out
+each smaller positive $j$. For $t\ge1$, give the roots disjoint
+lists of size $t$ and assign a distinct copy to each of their $t^t$
+choice vectors. Give one vertex there exactly the colours of the
+vector. Give all remaining vertices of the copies fresh disjoint
+lists of size $t$. This separated assignment cannot be coloured, so
+$\Ssep(G)>t$. For $t=0$ positivity suffices.
+\end{proof}
+
+For example, with $t=4$ and $M\ge 8^4$, the values at $n=17$ and
+$n=18$ are six and seven, respectively. The transition at eighteen
+uses the weights of Section~\ref{pairs}. For that transition alone
+$M\ge6^4$ suffices, by applying Theorem~\ref{join} at sizes five,
+six and seven, with only the upper bound needed at seven.
+
+\newpage
+\section{Scope and verification}
+Theorems~\ref{four} and~\ref{high} give the full table for four
+positions and the range $j\ge m-1$ in general. The lower values
+$j<m-1$ for $m\ge5$ remain outside this classification.
+Corollary~\ref{formula} gives a sufficient number of copies.
+It leaves the least sufficient number open.
+
+The proofs are independent of computation. The companion file
+\texttt{ListThresholds.lean} uses Lean 4.19.0. In namespace
+\texttt{ListThresholds}, \texttt{cycle\_weights} and
+\texttt{triangle\_weights} prove existence of nonnegative weights
+meeting the stated pair capacities and total bound for rational
+class sizes satisfying the ordering and list-size equations of
+Sections~\ref{cycle} and~\ref{triangle}. The declarations
+\texttt{cycle\_sharp}, \texttt{single\_edge\_min} and
+\texttt{single\_edge\_sharp} verify the alternating count and
+the integer minimum and equality case in~\eqref{edge}.
+The three declarations \texttt{nonuniform\_three},
+\texttt{nonuniform\_four} and \texttt{nonuniform\_high}
+verify the numerical bounds for short lists.
+At the graph level, \texttt{above\_left\_size} proves colourability
+for $j>m$. The declarations \texttt{full\_lower} and
+\texttt{full\_witness} prove both directions for $j=m$ using
+finite lists and simultaneous choices on the two sides.
+The support classification, the distribution in Lemma~\ref{weight}
+and the join argument are proved in the text.
+
+To reproduce the checks from the root of
+\href{https://github.com/easyvibecoding/math/tree/main/research/separated-list-thresholds}{\texttt{easyvibecoding/math}},
+run
+\begin{verbatim}
+lake build ListThresholds
+cd research/separated-list-thresholds
+(python3 -B thresholds.py && python3 -B general.py) | diff -u output.txt -
+\end{verbatim}
+The first program checks all ordered class-size tuples in the two
+normal forms for $2\le Q\le20$,
+the four-position obstructions for $Q\le10$, and root padding for all vectors with
+$0\le t\le2$, $1\le j\le4$ and for $(t,j)=(4,2)$. The second checks the obstructions in
+Theorem~\ref{high} for $3\le m\le6$ and $m-1\le Q\le6$.
+
+\paragraph{AI assistance.}
+OpenAI Codex (GPT-6) assisted with deriving and checking the
+arguments, literature searches, Lean proofs, verification programs,
+manuscript drafting and review.
+
+\begin{thebibliography}{2}
+\bibitem{ce} C. J. Casselgren and K. Eriksson.
+Single conflict coloring, adaptable choosability and separation choosability.
+\href{https://arxiv.org/abs/2509.13913v1}{arXiv:2509.13913v1}, 2025.
+\bibitem{kms} M. Kumbhat, K. Moss and D. Stolee.
+Choosability with union separation.
+\href{https://arxiv.org/abs/1512.07847v1}{arXiv:1512.07847v1}, 2015.
+\end{thebibliography}
+\end{document}

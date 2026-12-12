@@ -1,5 +1,5 @@
 name = "math_research"
-defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "DawarShahCounterexamples", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "QutritSatisfiability", "BasisBound", "OrthogonalCycleObstructions", "OrthogonalCycleStability", "SharedPerturbation", "WidthThreeFixedAlphabet", "GramGap", "PerlesOrthogonality", "PriorityCapacity", "PlanarElimination", "DegreeFourPSD", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "WidthTwoReLU", "CollisionFloor", "SyntheticAxis", "GroundedResidual", "CoupledAttention", "AttentionMinimum", "CertifiedEditDistance", "OptionalCycles", "RangeSpanningForest", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry", "StrictSegmentDegree", "CommonSupports", "ForcedExtra", "K4nConflict", "K8Conflict", "CycleClosure", "FourCut", "FiveCut", "CubicLabels", "QuadrilateralPorts", "CycleSign", "CycleFlex", "AxisLinearPatches", "RepresentationCollisions", "BagPhases", "TokenOrder", "DirectionalDiameter", "ReflectPlaquette", "FiveLineObstruction", "TwoSeparator", "TriangleCuts", "AdjacentPair", "ArithmeticBalance", "StressPropagation"]
+defaultTargets = ["RevisionSearch", "RoadRouting", "WindowJoins", "SudokuGirth", "Residues", "LeafCapResidues", "CorridorMerge", "BiconnectedRecovery", "PatchRank", "PatchReferences", "PatchTemplates", "SparseEdits", "SparseEditReduction", "ApproximateSparseEdits", "NonSymmetricSparseEdits", "SchlafliGap", "HiddenPairRealizations", "SparseRealizationComplexity", "RankTwoPSDCompletion", "NeuralInterventions", "SharedInterventions", "SilentQueries", "OrthogonalEmbeddability", "OrthogonalGuards", "ProjectiveArithmetic", "ProjectiveChart", "BoundedOrthogonality", "SparseEditHardness", "HardnessFeasibility", "PhysicalAffine", "PositiveStar", "MatroidOrthogonality", "OrthogonalConventions", "DawarShahCounterexamples", "OrthogonalRealizationSpaces", "IncidenceCompilation", "SharedIncidenceGeometry", "OrthogonalGluing", "SquareFreeCanonicity", "HermitianOrthogonality", "QutritContexts", "QutritSatisfiability", "BasisBound", "OrthogonalCycleObstructions", "OrthogonalCycleStability", "SharedPerturbation", "WidthThreeFixedAlphabet", "GramGap", "PerlesOrthogonality", "PriorityCapacity", "PlanarElimination", "DegreeFourPSD", "CountableOrthogonality", "OrthogonalChain", "DegreeFourChain", "BoundedArithmetic", "DegreeFourCells", "VerificationBounds", "RankTwoTheta", "ActivationCertificates", "WidthTwoReLU", "CollisionFloor", "SyntheticAxis", "GroundedResidual", "CoupledAttention", "AttentionMinimum", "CertifiedEditDistance", "OptionalCycles", "RangeSpanningForest", "CraigDobrushin", "OnsiteQuartic", "CraigGeometry", "StrictSegmentDegree", "CommonSupports", "ForcedExtra", "GapBase", "GapDefs", "SimultaneousGaps", "GapSeparation", "PlanarGap", "ListThresholds", "GapArithmetic", "GapTheorem", "RowCovers", "HyperGap", "K4nConflict", "K8Conflict", "CycleClosure", "FourCut", "FiveCut", "CubicLabels", "QuadrilateralPorts", "CycleSign", "CycleFlex", "AxisLinearPatches", "RepresentationCollisions", "BagPhases", "TokenOrder", "DirectionalDiameter", "ReflectPlaquette", "FiveLineObstruction", "TwoSeparator", "TriangleCuts", "AdjacentPair", "ArithmeticBalance", "StressPropagation"]
 
 [[require]]
 name = "mathlib"
@@ -480,4 +480,54 @@ leanOptions = { warningAsError = true }
 [[lean_lib]]
 name = "K4nConflict"
 srcDir = "research/k4n-single-conflict"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "GapDefs"
+srcDir = "research/simultaneous-colouring-gaps"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "SimultaneousGaps"
+srcDir = "research/simultaneous-colouring-gaps"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "GapSeparation"
+srcDir = "research/simultaneous-colouring-gaps"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "PlanarGap"
+srcDir = "research/planar-conflict-gap"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "ListThresholds"
+srcDir = "research/separated-list-thresholds"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "GapBase"
+srcDir = "research/simultaneous-colouring-gaps"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "GapArithmetic"
+srcDir = "research/simultaneous-colouring-gaps"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "GapTheorem"
+srcDir = "research/simultaneous-colouring-gaps"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "RowCovers"
+srcDir = "research/bipartite-row-covers"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "HyperGap"
+srcDir = "research/uniform-hypergraph-gap"
 leanOptions = { warningAsError = true }

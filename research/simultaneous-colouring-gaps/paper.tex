@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Chia Chuan Hsu},pdftitle={Simultaneous Gaps in Separation, Adaptable and Single-Conflict Colouring}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ch}{\operatorname{ch}}
+\title{Simultaneous Gaps in Separation, Adaptable and Single-Conflict Colouring}
+\author{Chia Chuan Hsu}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every nonnegative integer $k$ there is a connected graph on which
+the gap from separation choosability to
+adaptable choosability and the gap from adaptable choosability to
+the single-conflict chromatic number both exceed $k$. This answers Problems 2.7 and 2.11 of Casselgren
+and Eriksson. We prove an extension lemma for separated lists by
+matching edges to slots at their endpoints. The simultaneous
+unboundedness theorem is formalized in Lean 4. We also show by a
+written construction that any two fixed nonnegative differences
+occur at every sufficiently large separation choosability, even on
+three-colourable graphs.
+\end{abstract}
+\section{Two questions about the same graph}
+All graphs here are finite and simple. For a graph $G$ write $S(G)$,
+$A(G)$ and $C(G)$ for the least positive list size at which the
+following respective guarantees hold for every assignment.
+\begin{itemize}
+\item For separation choosability, adjacent lists intersect in at most
+one colour. Choose a colour from each list to obtain a proper colouring.
+\item For adaptable choosability, lists are arbitrary and each edge has
+a colour. Its endpoints may not both choose that edge colour.
+\item For single-conflict colouring, each edge forbids one pair of
+choices, one at each endpoint. Choices may be numbered locally.
+\end{itemize}
+We may restrict larger lists to the required size. A forbidden pair
+made impossible by restriction may be replaced by any pair. Thus
+$S\le A\le C$ by using the shared colour, when present, as the edge
+colour and translating edge colours into forbidden pairs. Also
+$A\le\ch$, where $\ch$ denotes ordinary list chromatic number.
+
+Casselgren and Eriksson~\cite[Problems 2.7 and 2.11]{ce} ask whether
+$A-S$ can be arbitrarily large and whether both comparisons can be
+strict at once. The unboundedness of $C-A$ alone is already known
+\cite{deko,ce}. We answer both questions affirmatively.
+\begin{theorem}\label{main}
+For every integer $k\ge0$ there is a connected graph $G$ with
+\[
+ S(G)+k<A(G) \qquad\text{and}\qquad A(G)+k<C(G).
+\]
+\end{theorem}
+The construction exploits the different effects of precolouring a
+common set of vertices. In the adaptable problem one can force the
+loss of a full set of colours at every vertex of one copy of a graph.
+Separation limits how often two neighbours can suffer the same loss.
+Theorem~\ref{exact} will also prescribe the two differences exactly.
+
+\section{Extending a choice at the roots}
+Take a nonempty graph $H$, a graph $F$ on $t\ge1$ vertices called
+roots, and $M\ge1$ disjoint copies of $H$. Join each root to every
+vertex of every copy. Denote this connected graph by $G$.
+Say that $H$ avoids $t$ colours if for every separated assignment of
+lists of size $t+1$ and every set $D$ of at most $t$ colours there is
+a proper list colouring using no member of $D$.
+
+\begin{lemma}\label{avoids}
+If $\Delta(H)\le t$, then $H$ avoids $t$ colours.
+\end{lemma}
+\begin{proof}
+Delete $D$ from each list and write $s_v\ge1$ for the remaining size
+at $v$. Retain only edges whose remaining lists still meet. On any
+retained edge $uv$, the two sets deleted at its ends are disjoint,
+since otherwise the original lists would have had two colours in
+common. Consequently
+\[
+ (s_u-1)+(s_v-1)\ \ge\ t.
+\]
+Give $v$ exactly $s_v-1$ slots. Each retained edge can use any slot
+at either endpoint. For any set $B$ of retained edges with endpoint set
+$U$, the displayed inequality gives
+\[
+ t|B|\le\sum_{v\in U}\deg_B(v)(s_v-1)
+       \le t\sum_{v\in U}(s_v-1).
+\]
+Hall's marriage theorem gives distinct slots to all retained edges.
+At the endpoint receiving an edge, discard its unique shared colour.
+At least one choice survives at each vertex. The choices are now
+independent.
+\end{proof}
+
+The degree condition is sharp as a uniform guarantee. On the star
+$K_{1,t+1}$ give the centre $t+1$ distinct colours $c_i$ outside a
+set $D$ of size $t$ and leaf $i$ the list $D\cup\{c_i\}$.
+Avoiding $D$ leaves the centre no choice.
+
+\begin{lemma}\label{transfer}
+In the construction above, $S(G)\ge t+1$ if $M\ge t^t$.
+If $H$ avoids $t$ colours then $S(G)\le t+1$, with the converse
+when $M\ge(t+1)^t$. For $X\in\{A,C\}$ and integers $r\ge1$,
+\[
+ X(G)\le t+X(H),\qquad
+ X(G)>t+r\ \ \text{if}\ \ X(H)>r\ge1\ \text{and}\ M\ge(t+r)^t .
+\]
+In particular, if $a=A(H)$, $c=C(H)$, $\Delta(H)\le t$ and
+$M\ge(t+c-1)^t$, then $(S,A,C)(G)=(t+1,t+a,t+c)$.
+\end{lemma}
+\begin{proof}
+For the first bound give the roots pairwise disjoint $t$-lists.
+For every vector of root choices give one vertex in its own copy
+exactly these $t$ colours. Give all other vertices outside the roots
+private fresh lists. The assignment is separated and no vector extends.
+This is the complete bipartite obstruction of~\cite[Proposition 3.1]{ce}.
+
+For the upper bounds, colour the roots greedily. Every already
+coloured neighbour costs at most one choice. In the separated case
+use avoidance with $D$ the set of root colours. In the other two
+cases each vertex still has at least $X(H)$ choices. Solve the
+copies separately.
+
+For the converse take an arbitrary separated $(t+1)$-list assignment
+on $H$ and set $D$ as in the definition. Assign each member of $D$
+a different root. Give the roots disjoint fresh $(t+1)$-lists.
+For each vector of root choices use a distinct copy, renaming every
+colour of $D$ to the choice at its assigned root, and all other colours
+injectively to fresh colours. This preserves separation internally,
+and each root shares at most one colour with a given list. Extra copies
+can use private colours. Any solution on $G$ solves the matching copy
+while avoiding all renamed members of $D$.
+
+Finally give the roots disjoint lists of size $t+r$ and allocate a
+copy to each choice vector $z$. In this copy take a failing $r$-list
+instance for $X$ on fresh colours and add the $t$ entries of $z$ to
+every list. For $A$, colour every edge from root $i$ to this copy by
+$z_i$. For $C$, forbid the pair with both entries $z_i$ on each such
+edge. Preserve the internal restrictions and fill unused edges and
+copies arbitrarily. Every root vector leaves its own copy unsolvable.
+For the last assertion apply the lower bounds with $r=X(H)-1$,
+using $S(G)\ge t+1$ instead when $X(H)=1$.
+\end{proof}
+
+\section{A bipartite base}
+For $r\ge1$, the graph $K_{r,r^r}$ has $S=A=C=\ch=r+1$.
+Use the disjoint-list obstruction above with $r$ independent roots
+and singleton copies. For the upper bounds choose the left side
+first and then extend to the right.
+
+For $B=K_{d,d}$ we will use two elementary estimates. If $2d<2^s$
+then $\ch(B)\le s$. Indeed, independently assign every colour in
+the union of the lists to a uniformly random side. Each vertex misses
+its side with probability $2^{-s}$ for lists of size $s$. The union
+bound gives a split allowing a proper choice. In the other direction,
+the random forbidden pairs argument of~\cite[proof of Proposition 6]{deko} gives
+\begin{equation}\label{moment}
+ q^{2d}(1-1/q^2)^{d^2}<1\quad\Longrightarrow\quad C(B)>q.
+\end{equation}
+Independently sampling one uniform forbidden pair per edge makes
+the left side the expected number of legal assignments from $q$
+options. Some instance therefore has none.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set
+\[
+ r=k+1,\quad m=r^r,\quad s=32m,\quad q=s+k,\quad d=2q^3 .
+\]
+Take $H=K_{d,d}$. Since $d\ge m\ge r$, the induced $K_{r,m}$
+forces $A(H)>r$. A failing instance on an induced subgraph extends
+by giving other vertices private lists and filling unused restrictions.
+Since $q<2^{6+m}$, we have
+$2d=4q^3<2^{20+3m}\le 2^s$. Thus $A(H)\le s$.
+For $b=q^2$ we have $(1-1/b)^b\le1/2$ by the binomial inequality
+applied to $(1+1/(b-1))^b$. Since $q<2^q$ and $2dq=d^2/q^2$,
+the left side of~\eqref{moment} is strictly below
+$2^{2dq-d^2/q^2}=1$. Hence $C(H)>q$.
+
+Use $t=d$ independent roots and $M=(d+q)^d$ copies.
+Lemmas~\ref{avoids} and~\ref{transfer} give
+\[
+ S(G)=d+1,\qquad d+k+1<A(G)\le d+s,\qquad C(G)>d+s+k .
+\]
+These inequalities give both desired gaps.
+\end{proof}
+
+\section{Prescribing the differences}
+\begin{theorem}\label{exact}
+Fix integers $p,h\ge0$. For every sufficiently large integer $s$
+there is a graph $G$ with
+\[
+ (S,A,C)(G)=(s,s+p,s+p+h),\qquad \ch(G)=s+p,\qquad
+ \chi(G)\le3,\qquad \kappa(G)=s-1,
+\]
+where $\kappa$ is vertex connectivity. It suffices that $s\ge3$,
+$s-1\ge p^p$ if $p>0$, and $4(s+p+h-1)^3<2^s$ if $h>0$.
+\end{theorem}
+\begin{proof}
+Put $t=s-1$. Start with $t$ independent roots and $(t+p)^t$
+copies of $H$, fully joined to the roots as before. Use a singleton
+for $p=0$ and $K_{p,p^p}$ otherwise. Then $\Delta(H)\le t$ and
+$A(H)=C(H)=\ch(H)=p+1$. Lemma~\ref{transfer} gives the desired
+$S,A$ and $C=s+p$ on this initial graph. Its ordinary lists of
+size $s+p$ also suffice by colouring the roots first.
+
+When $h>0$, put $Q=s+p+h-1$ and $d=2Q^3$. As in the preceding
+proof, $C(K_{d,d})>Q$ and $\ch(K_{d,d})\le s$. Along the sequence
+$K_{1,d},K_{2,d},\ldots,K_{d,d}$, the value of $C$ starts at two,
+is nondecreasing and rises by at most one per step. Indeed the old
+graph is induced, and we can choose a value at the new vertex first,
+losing at most one option per old vertex. Hence some $B=K_{u,d}$
+has $C(B)=Q+1$. We have $u\ge Q$ since choosing the left side
+first gives $C(B)\le u+1$.
+
+Identify the roots with $t$ distinct left vertices of $B$, making
+no other identifications or extra edges. Both graphs remain induced,
+so their lower bounds persist. For the upper bounds solve $B$ first,
+using $\ch(B)\le s$ for separation, adaptable and ordinary lists,
+and $C(B)=Q+1$ for single conflicts. Any such root choices extend
+independently to every copy, by Lemma~\ref{avoids} in the separated
+case and the loss of at most $t$ options in all other cases.
+
+In either construction the roots may receive one common colour in
+an ordinary three-colouring. Use two other colours on the copies
+and, when present, two colours including the root colour on $B$.
+Deleting fewer than $t$ vertices leaves a root, a vertex in the
+copies, and both sides of $B$ when present. All remaining vertices
+can reach that root. Deleting all roots separates the copies, of
+which there are at least two. This proves the connectivity assertion.
+The sufficient conditions eventually hold since $p,h$ are fixed.
+\end{proof}
+
+\section{Verification}
+\raggedright
+From the \href{https://github.com/easyvibecoding/math/tree/main/research/simultaneous-colouring-gaps}{\texttt{easyvibecoding/math}} repository root run
+\texttt{lake build GapTheorem} with Lean 4.19.0.
+In the namespace \texttt{SimultaneousGaps}, the theorem
+\texttt{unbounded} in \texttt{GapTheorem.lean} proves
+Theorem~\ref{main}. The predicates in \texttt{GapDefs.lean} use
+lists of at least the specified size. Theorem \texttt{good\_iff\_local}
+in \texttt{SimultaneousGaps.lean} gives the local numbering formulation
+for positive list sizes. The same file proves the transfer statements
+including \texttt{sep\_lift\_iff} and \texttt{exact\_lift}.
+The proof uses \texttt{avoid\_of\_degree} in \texttt{GapSeparation.lean},
+the finite counts in \texttt{GapBase.lean} and the integer estimates
+in \texttt{GapArithmetic.lean}. Theorem~\ref{exact}, including its
+connectivity assertion, is a written extension. The construction
+does not determine the smallest graph for a given pair of gaps.
+
+\paragraph{AI assistance.}
+OpenAI Codex (GPT-6) assisted with the constructions, proofs,
+literature checks, formalization, manuscript preparation and review.
+
+\begin{thebibliography}{2}
+\bibitem{ce} C. J. Casselgren and K. Eriksson.
+Single conflict coloring, adaptable choosability and separation choosability.
+\href{https://arxiv.org/abs/2509.13913v1}{arXiv:2509.13913v1}, 2025.
+\bibitem{deko} Z. Dvo\v{r}\'ak, L. Esperet, R. J. Kang, and K. Ozeki.
+Single-conflict colouring. \emph{Journal of Graph Theory} 97 (2021), 148--160.
+\href{https://doi.org/10.1002/jgt.22646}{doi:10.1002/jgt.22646}.
+\end{thebibliography}
+\end{document}

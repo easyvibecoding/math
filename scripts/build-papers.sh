@@ -73,6 +73,11 @@ for topic in sudoku-girth candidate-excess sharp-girth; do
   compile_paper "$repo/research/sudoku-girth" "paper/$topic.tex" "$topic"
 done
 
+compile_paper "$repo/research/simultaneous-colouring-gaps" paper.tex simultaneous-colouring-gaps
+compile_paper "$repo/research/planar-conflict-gap" paper.tex planar-conflict-gap
+compile_paper "$repo/research/separated-list-thresholds" paper.tex separated-list-thresholds
+compile_paper "$repo/research/bipartite-row-covers" paper.tex bipartite-row-covers
+compile_paper "$repo/research/uniform-hypergraph-gap" paper.tex uniform-hypergraph-gap
 compile_paper "$repo/research/k4n-single-conflict" paper.tex k4n-single-conflict
 compile_paper "$repo/research/single-conflict-complete-graphs" paper.tex single-conflict-complete-graphs
 compile_paper "$repo/research/graph-counting" one-query.tex one-query

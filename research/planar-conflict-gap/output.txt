@@ -1,0 +1,7 @@
+vertices 18, distinct edges 38, deletion degree at most 3
+edge list agrees with TeX internal tables and Lean obstruction
+root 0 extensions in F0 F1 H 0 112 466
+root 1 extensions in F0 F1 H 112 0 466
+root 2 extensions in F0 F1 H 112 112 0
+edges violated alone in the displayed obstruction 38
+reduced prescriptions 300125 failures 48 symmetric difference with (1) 0

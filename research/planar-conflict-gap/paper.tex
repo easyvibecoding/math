@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{root}{HTML}{006575}
+\definecolor{ink}{HTML}{243841}
+\newcommand{\papertitle}{An Edge-Critical Planar Separation of Adaptable and Single-Conflict Colouring}
+\usepackage[colorlinks=true,linkcolor=root,citecolor=root,urlcolor=root,
+  pdftitle={\papertitle},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\triple}{(S,A,C)}
+\title{An Edge-Critical Planar Separation of\\ Adaptable and Single-Conflict Colouring}
+\author{Chia Chuan Hsu}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problem~4.4 of Casselgren and Eriksson by constructing
+a simple planar graph on 18 vertices and 38 edges with separation
+choosability three, adaptable choosability three and single-conflict
+chromatic number four. Deleting any edge brings the last parameter
+down to three and preserves the other two. The proof classifies the
+obstructions on four vertices left after eliminating a path and two
+vertices of a clique. In an adaptable instance, the path can exclude only
+a pair of distinct colours, whereas every obstruction requires
+this pair to have equal colours.
+\end{abstract}
+
+\section{Three ways of forbidding a pair}
+Casselgren and Eriksson~\cite[Theorem 4.3]{ce} constructed a planar
+multigraph with separation choosability and adaptable choosability
+both three, but single-conflict chromatic number four.
+Their Problem~4.4 asks whether the same triple occurs on a simple
+planar graph. Theorem~\ref{main} gives an affirmative answer.
+
+For a finite simple graph, give each vertex a list of $k$ distinct
+colours and choose one entry per vertex. We use the following
+parameters~\cite{deko,ce}, each the least positive $k$ for which
+every instance of the indicated kind has a solution.
+\begin{itemize}
+\item $S=\operatorname{ch}_{\rm sep}$ requires a proper colouring
+when adjacent lists have at most one colour in common.
+\item $A=\operatorname{ch}_{\rm ad}$ allows arbitrary lists and
+arbitrary edge labels. An edge labelled $t$ forbids just the choice
+of $t$ at both ends.
+\item $C=\chi_{\nleftrightarrow}$ allows one arbitrary forbidden
+pair of entries on each edge. Here lists can be numbered locally
+from $0$ to $k-1$, without regard to colour names.
+\end{itemize}
+All three guarantees persist for larger lists by restriction.
+A missing forbidden pair is harmless, since one may impose an extra
+restriction. Labelling each edge by the unique common colour when
+there is one, and translating labels into local pairs, gives
+$S\le A\le C$.
+
+\begin{theorem}\label{main}
+There is a connected simple planar graph $G$ with 18 vertices and
+38 edges for which
+\[
+ \triple(G)=(3,3,4)\qquad\text{and}\qquad
+ \triple(G-e)=(3,3,3)\quad\text{for every }e\in E(G).
+\]
+Every proper subgraph of $G$ is single-conflict three-colourable.
+\end{theorem}
+
+As in~\cite[Theorem 4.3]{ce}, we use three graphs sharing a root. Each can exclude one local
+choice at the root. In the adaptable setting, one of the three
+graphs must accept every root colour. The reason is a constraint on
+colour names. A path of length two can block a pair of different
+colours, but the rest of this graph would force those colours to
+agree.
+
+\newpage
+\section{The graph and a three-colour obstruction}
+Form $G$ from two copies $F_0,F_1$ of $F$ and one copy of $H$,
+identifying only their roots $r$. Letters other than $r$ refer to
+vertices within the indicated copy.
+\begin{itemize}
+\item In $F$, join $r$ to all five vertices of two triangles
+$wab$ and $wcd$ meeting only at $w$.
+\item In $H$, join $r$ to the four vertices of the cycle $xpbcx$.
+Add $z$ adjacent to $x,b,c$, then add $u,v$ to make $x,z,u,v$
+induce a complete graph.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1.08cm,
+  point/.style={circle,draw=ink,fill=white,text=ink,minimum size=5.7mm,
+    inner sep=0pt,font=\small,line width=0.65pt},
+  apex/.style={point,draw=root,fill=root,text=white},
+  normal/.style={draw=ink,line width=0.75pt},
+  spoke/.style={draw=root,line width=0.95pt}]
+\begin{scope}
+  \node[apex] (r) at (0,4.6) {$r$};
+  \foreach \t/\X/\Y in {w/0/0,a/-2.65/2.3,b/-1.00/2.3,c/2.65/2.3,d/1.00/2.3}
+    \node[point] (\t) at (\X,\Y) {$\t$};
+  \foreach \t in {w,a,b,c,d} \draw[spoke] (r)--(\t);
+  \draw[normal] (w)--(a)--(b)--(w)--(c)--(d)--(w);
+  \node at (0,-0.85) {$F$};
+\end{scope}
+\begin{scope}[xshift=4.65cm]
+  \node[apex] (r) at (3.2,4.6) {$r$};
+  \foreach \t/\X/\Y in {x/0/0,p/2.35/2.62,b/4.05/2.62,c/6.4/0,z/3.2/1.86,u/4.15/0.60,v/2.55/0.91}
+    \node[point] (\t) at (\X,\Y) {$\t$};
+  \foreach \t in {x,p,b,c} \draw[spoke] (r)--(\t);
+  \draw[normal] (x)--(p)--(b)--(c)--(x)--(z)--(c) (z)--(b)
+    (x)--(u)--(z)--(v)--(u) (v)--(x);
+  \node at (3.2,-0.85) {$H$};
+\end{scope}
+\end{tikzpicture}
+\caption{The rooted graphs. Two copies of the left drawing and one
+of the right fit into disjoint sectors meeting at $r$.}\label{fig}
+\end{figure}
+
+To see the embedding in Figure~\ref{fig}, draw the two copies of
+$K_4$ in $F$ on opposite sides of $rw$. In $H$, put $r$ and $z$
+on opposite sides of the cycle. Draw $u$ in the triangular face
+$xzc$ and join it to $x,z$. Insert $v$ in $xzu$ and join it to
+all three corners. In both drawings we can choose an outer face
+containing $r$.
+The copies share only one vertex, so $G$ is simple, with $1+5+5+7=18$ vertices and
+$11+11+16=38$ edges. Delete $a,b,c,d,w$ in each $F_i$, then
+$v,u,p,b,c,x,z$ in $H$, then $r$. Each deletion has degree at most
+three. In reverse order each earlier neighbour forbids at most one
+choice, so $C(G)\le4$.
+
+For the opposite bound use local entries $0,1,2$. On every edge
+from $r$ forbid $(i,2)$, with $i=0,1,2$ in $F_0,F_1,H$ respectively.
+The remaining pairs are below. The entry $10$ under $pb$, for
+example, forbids $p=1$ together with $b=0$.
+\[
+\begin{array}{c|cccccc}
+ F_i & wa & wb & ab & wc & wd & cd \\
+ \hline & 00 & 00 & 11 & 10 & 10 & 11
+\end{array}
+\quad
+\begin{array}{c|cccccccccccc}
+ H & px & pb & xc & bc & xz & bz & cz & xu & xv & zu & zv & uv \\
+ \hline & 00 & 10 & 00 & 11 & 11 & 00 & 00 & 10 & 10 & 21 & 22 & 21
+\end{array}
+\]
+If $r=i\in\{0,1\}$, every other vertex of $F_i$ has only $0,1$.
+Then $w=0$ forces $a=b=1$, whereas $w=1$ forces $c=d=1$.
+Both violate a triangle edge.
+
+If $r=2$, the cycle in $H$ has only $0,1$. Now $x=0$ forces
+$p=c=1$ and then $b=1$, violating $bc$. Thus $x=1$, excluding
+$z=1$. At least one of $b,c$ is zero, excluding $z=0$.
+But $x=1,z=2$ force $u=2,v=1$, violating $uv$. Hence $C(G)=4$.
+
+\newpage
+\section{Which root choices can fail?}
+Throughout this section take any spanning subgraph of $F$ or $H$,
+allowing arbitrary edge deletions. Give each vertex three entries
+and each remaining edge at most one forbidden pair. A copy
+\emph{blocks} a root choice if there is no extension to that copy.
+After fixing the choice, remove the entry it forbids at each
+neighbour, if any. Each neighbour retains at least two entries.
+Call an edge \emph{active at the root} if it removed an entry.
+
+\begin{lemma}\label{fan}
+If $F$ blocks a root choice, every edge must be present and all
+five root edges must be active at the root.
+\end{lemma}
+\begin{proof}
+For a given choice at $w$, each of $a,b$ retains at least one
+entry after taking account of $wa,wb$. The triangle can fail only
+if both sets are singletons forming the forbidden pair on $ab$.
+This requires both $a,b$ to have started with two entries after
+the root step, both edges from $w$ to remove an entry, and $ab$ to
+be present. In particular the triangle can exclude at most one
+choice at $w$. The same holds for $wcd$. To exclude every choice,
+$w$ must therefore have only two entries and both triangles must
+exclude one. This requires all the stated conditions.
+\end{proof}
+
+For $H$, restrict each remaining list on $xpbcx$ to any two
+entries. Leave the three entries at each of $z,u,v$ unchanged.
+Eliminate $p$ and then $u,v$ as follows.
+\begin{itemize}
+\item The path $xpb$ forbids at most one pair on $xb$. Indeed, to
+leave $p$ without a choice, both edges must remove distinct entries
+there, fixing the choices at $x,b$. In an adaptable instance these
+two endpoint colours must therefore be \emph{different}.
+\item Temporarily ignoring the edge $xz$, the extension to $u,v$
+forbids at most one pair on $xz$. Each of $u,v$ retains at least
+one entry. Failure requires the two remaining sets to be singletons
+in conflict on $uv$. Thus all five edges are necessary. The two
+deletions at $u$ require the specific choices at $x,z$ named
+on $xu,zu$, respectively.
+\end{itemize}
+These eliminations are exact. Any solution avoiding the resulting
+pairs extends independently to the two eliminated sets. The second
+restriction on $xz$ exists only in this calculation.
+
+\begin{lemma}\label{rigid}
+Give $x,b,c$ two entries each and $z$ three. Allow at most one
+forbidden pair in each of seven positions
+\[
+ xb,\quad xc,\quad bc,\quad xz,\quad xz,\quad bz,\quad cz .
+\]
+There is no solution exactly when, after naming the entries at
+$x,b,c$ by $X,X'$, $B,B'$, $D,D'$ respectively and those at $z$
+by $Z,U,V$, the seven pairs in order are
+\begin{equation}\label{shape}
+ (X,B),\ (X,D),\ (B',D'),\ (X',U),\ (X',V),\ (B,Z),\ (D,Z).
+\end{equation}
+The names specify local entries and imply no equality or
+inequality between different lists.
+\end{lemma}
+
+\begin{proof}
+The first three positions leave at least $8-3\cdot2=2$ allowed
+triples on the binary triangle $x,b,c$.
+If one vertex is fixed across all allowed triples, its unused value
+must trigger both incident restrictions. Otherwise at least two
+pairs at the other vertices would survive before applying the
+opposite edge, which forbids at most one. Thus the used value
+triggers neither restriction, leaving at least three pairs. In
+particular two vertices cannot both be fixed.
+
+Suppose no allowed triple extends to $z$. Some allowed choice at
+$x$ must exclude two distinct entries at $z$. Otherwise every
+allowed triple would have to trigger both $bz$ and $cz$, fixing
+both $b$ and $c$. Name this choice $X'$ and the excluded entries
+$U,V$. The other choice $X$ excludes nothing at $z$. Since $b,c$ can
+exclude at most two entries there, $X$ cannot occur in an allowed
+triple.
+
+\newpage
+Consequently $X$ forbids some $B$ and $D$ via $xb$ and $xc$,
+and $bc$ forbids the surviving pair $(B',D')$. With $X'$ the
+allowed pairs at $b,c$ are exactly
+\[
+ (B,D),\quad(B',D),\quad(B,D').
+\]
+For each of these, $bz$ or $cz$ must exclude the remaining entry
+$Z$. One restriction alone covers at most two pairs. Together they
+must cover one row and one column of the two-by-two array, missing
+only $(B',D')$. This forces $(B,Z)$ and $(D,Z)$, as claimed.
+
+Conversely, in~\eqref{shape}, $X$ is impossible on the triangle
+and $X'$ leaves no entry at $z$ for any of the three allowed pairs.
+\end{proof}
+
+\begin{lemma}\label{seven}
+If $H$ blocks a root choice, every edge must be present and all
+four root edges must be active at the root. In an adaptable instance
+$H$ blocks no root choice.
+\end{lemma}
+\begin{proof}
+A failure persists under every binary restriction of the cycle.
+By Lemma~\ref{rigid} all seven positions are needed, so all
+twelve internal edges are needed by the elimination argument.
+If any cycle vertex retained three entries after the root step,
+restrict it to two that omit the forbidden entry on one incident
+cycle edge. That edge would be ineffective, a contradiction.
+
+In an adaptable instance, each direct edge forbids only equal
+colours. Applying this to $xc,cz,bz$ in~\eqref{shape} gives
+\[
+ X=D=Z=B
+\]
+as global colours. But the pair $(X,B)$ arises from $xpb$, which
+requires distinct colours. This contradiction proves the second
+assertion.
+\end{proof}
+
+\section{Putting the three copies together}
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemmas~\ref{fan} and~\ref{seven}, each copy blocks at most
+one root choice, since even a single specified root edge can be
+active for at most one choice. A copy missing any edge blocks none.
+
+In an adaptable instance $H$ blocks none even when intact. The
+two copies of $F$ together block at most two of the three colours
+at $r$. Choose a remaining colour and extend independently in the
+three copies, proving $A(G)\le3$. For an arbitrary single-conflict
+instance on $G-e$, the copy containing the deleted edge blocks
+none, and the same argument gives $C(G-e)\le3$.
+Every proper subgraph is contained in some $G-e$ because $G$ has
+no isolated vertices. Its conflict pairs extend arbitrarily to
+$G-e$, so the upper bound passes to it.
+
+It remains to show $S\ge3$ both before and after any one edge
+deletion. Choose two intact copies. In each take the four-cycle
+$rstqr$, using $(s,t,q)=(a,w,c)$ in $F$ and $(x,z,b)$ in $H$.
+Give $r$ the list $\{\alpha,\beta\}$. Use $T=\alpha$ for the first
+cycle and $T=\beta$ for the second. With fresh colours $P,Q$
+specific to each cycle, set
+\[
+ L(s)=\{T,P\},\qquad L(t)=\{P,Q\},\qquad L(q)=\{Q,T\}.
+\]
+Give all other vertices pairwise disjoint fresh lists of size two.
+There is no edge $sq$, and the possible chord $rt$ has disjoint
+lists. Thus adjacent lists meet in at most one colour.
+If $r$ takes $T$, then $s,q$ must take $P,Q$ respectively, leaving
+$t$ no colour. Both root choices fail. Together with $S\le A\le C$
+and $C(G)=4$ this proves all assertions.
+\end{proof}
+
+\newpage
+\section{Scope and verification}
+Theorem~\ref{main} settles the case $(3,3,4)$ among the two triples
+set aside in~\cite[Corollary 4.8]{ce}. It leaves the case $(4,4,4)$
+untouched. Criticality here concerns proper subgraphs of the
+displayed graph. The proof gives no minimum order among all planar
+examples.
+
+\paragraph{Finite checks.}
+The proof is independent of computation. For a check of
+Lemma~\ref{rigid}, each position on the binary triangle admits four possible pairs
+or none, and each position involving $z$ admits six or none.
+The script \texttt{check.py} compares all $5^3\cdot7^4=300{,}125$
+prescriptions, on all $2^3\cdot3=24$ assignments, with
+the family in~\eqref{shape}. The sets of failures agree exactly.
+There are $2^3\cdot3!=48$ failures, from the two ways to name
+each binary list and the six ways to name the list at $z$.
+
+For the 38 forbidden pairs of Section~2, the same script checks
+the edge list in \texttt{edges.txt} against the Lean encoding and
+counts extensions of each root choice in each copy.
+\[
+\begin{array}{c|rrr}
+r & F_0 & F_1 & H \\ \hline
+0 & 0 & 112 & 466 \\
+1 & 112 & 0 & 466 \\
+2 & 112 & 112 & 0
+\end{array}
+\]
+Every edge is the unique violated edge of some assignment for
+these particular pairs. The assertion of Theorem~\ref{main}
+for $G-e$ quantifies over \emph{all} conflict pairs on the
+remaining edges and follows from Lemmas~\ref{fan} and~\ref{seven}.
+
+\paragraph{Lean verification.}
+The file \texttt{PlanarGap.lean} encodes all edges of $G$ by
+their endpoints in the two copies of $F$ and the copy of $H$,
+sharing the root. In the namespace \texttt{PlanarGap},
+\texttt{compact} proves the three-entry obstruction and
+\texttt{adaptable\_upper} constructs an adapted colouring for
+arbitrary edge labels and lists with at least three colours.
+The latter uses \texttt{seven\_extension}, which allows any
+prescribed root colour. The declaration \texttt{conflict\_upper}
+handles arbitrary pairs with four local entries even with the
+root fixed. Finally, \texttt{separation\_lower} checks the separated
+two-list obstruction using the two copies of $F$ in the intact
+graph, including list sizes and all 38 intersections.
+The embedding and the argument for arbitrary edge deletions
+are given on paper.
+
+From the root of
+\href{https://github.com/easyvibecoding/math/tree/main/research/planar-conflict-gap}{\texttt{easyvibecoding/math}},
+run \texttt{lake build PlanarGap} with Lean 4.19.0.
+In \texttt{research/planar-conflict-gap}, run
+\texttt{python3 -B check.py} with Python 3.10 or later and
+compare the result with \texttt{output.txt}.
+
+\paragraph{AI assistance.}
+OpenAI Codex (GPT-6) assisted with the construction, proof
+development, verification code, Lean formalization, manuscript
+drafting and review.
+
+\begin{thebibliography}{2}
+\bibitem{ce}
+C. J. Casselgren and K. Eriksson.
+Single conflict coloring, adaptable choosability and separation choosability.
+\href{https://arxiv.org/abs/2509.13913v1}{arXiv:2509.13913v1}, 2025.
+\bibitem{deko}
+Z. Dvo\v{r}ák, L. Esperet, R. J. Kang, and K. Ozeki.
+Single-conflict colouring.
+\emph{Journal of Graph Theory} 97 (2021), 148--160.
+\href{https://doi.org/10.1002/jgt.22646}{doi:10.1002/jgt.22646}.
+\end{thebibliography}
+\end{document}

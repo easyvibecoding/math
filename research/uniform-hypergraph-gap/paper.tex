@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdftitle={An Unbounded Gap between Separation and Adaptable Choosability in Uniform Hypergraphs},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Sp}{S_{\mathrm{pair}}}
+\newcommand{\Se}{S_{\mathrm{edge}}}
+\title{An Unbounded Gap between Separation and\\Adaptable Choosability in Uniform Hypergraphs}
+\author{Chia Chuan Hsu}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix integers $r\ge2$ and $k\ge1$. For every sufficiently large $s$
+we construct a connected $r$-uniform hypergraph of chromatic number
+three whose separation choice number is $s$ and whose adaptable
+and ordinary choice numbers are both $s+k$. The separation value
+holds whether the intersection bound of one colour is imposed on
+each pair of vertices in an edge or only on the entire edge.
+This gives an exact form of the gap in Problem~2.10 of Casselgren
+and Eriksson for $r\ge2$. For fixed $r\ge3$ we also explain how
+complete hypergraphs give an unbounded ratio.
+\end{abstract}
+
+\section{Two separation conditions}
+Casselgren and Eriksson~\cite[p.~7, Problem 2.10]{ce} ask whether
+adaptable choosability can exceed separation choosability by an
+arbitrarily large amount at each fixed uniformity. Theorem~\ref{main}
+prescribes both numbers for every uniformity at least two.
+Section~\ref{complete} discusses the known estimates behind the
+pairwise gap for $r\ge3$ and the degenerate case $r=1$.
+
+A hypergraph $G$ has a finite vertex set and a set of distinct edges,
+each an $r$-element subset of the vertices. Connectivity means
+connectivity of the incidence graph. The chromatic number $\chi(G)$
+is the fewest colours in a colouring with no monochromatic edge. We do not require linearity,
+the condition that distinct edges meet in at most one vertex.
+
+Assign each vertex $v$ a finite list $L(v)$ of colours. A selection
+chooses one colour from each list. It is \emph{proper} if no edge is
+monochromatic. If every edge $e$ also has a prescribed colour
+$\lambda(e)$, a selection is \emph{adapted} if no $e$ is monochromatic
+in $\lambda(e)$. Write $\ch(G)$ and $A(G)$ for the least positive
+list sizes guaranteeing proper and adapted selections, respectively,
+for all lists of at least that size and, for $A$, all edge labels.
+
+Define $\Sp(G)$ and $\Se(G)$ by requiring proper selections only
+for lists satisfying the respective conditions
+\begin{align*}
+ \text{pairwise separation}\quad&
+ |L(u)\cap L(v)|\le1
+ &&\text{for distinct }u,v\text{ in a common edge},\\
+ \text{edgewise separation}\quad&
+ \left|\bigcap_{v\in e}L(v)\right|\le1
+ &&\text{for each edge }e.
+\end{align*}
+The proof of Proposition~2.5 of~\cite[p.~5]{ce} uses pairwise
+separation. For $r\ge2$,
+\[
+ \Sp(G)\le\Se(G)\le A(G)\le\ch(G).
+\]
+Indeed, on edgewise separated lists, label each edge by its unique
+common colour if one exists and arbitrarily otherwise. Every adapted
+selection is then proper. Lists may always be trimmed to the size
+under consideration.
+
+\begin{theorem}\label{main}
+For all integers $r\ge2$ and $k\ge1$ there is an integer $t_0$
+such that for every integer $t\ge t_0$ there is a connected
+$r$-uniform hypergraph $G$ without repeated edges, with $\chi(G)=3$ and
+\[
+ \Sp(G)=\Se(G)=t+1,\qquad A(G)=\ch(G)=t+k+1 .
+\]
+\end{theorem}
+
+The graph construction in~\cite{graph} uses roots adjacent to
+all vertices of many copies of a fixed graph. Here a group of roots
+takes the place of each individual root. A colour used at least $r-1$
+times in one group can prevent its use throughout a copy. We first
+show how to control the number of such colours.
+
+\section{Controlling the colours excluded by the roots}
+
+\begin{lemma}\label{root}
+Let $s,b\ge1$ be integers. Given lists of size $s$ on a set of
+$n\le2sb$ vertices, one can select a colour at each vertex so that
+at most one colour is selected more than $b$ times.
+\end{lemma}
+\begin{proof}
+If $n\le sb$, choose greedily while keeping every multiplicity at
+most $b$. Before each choice fewer than $s$ colours have reached
+capacity. Otherwise put $h=n-sb$, so $1\le h\le sb$.
+If a colour occurs in at least $h$ lists, give it to every vertex
+whose list contains it. The remaining at most $sb$ vertices can
+be handled greedily as above.
+
+If every colour occurs in fewer than $h$ lists, give each colour
+$b$ slots. Join each vertex to all slots of its listed colours.
+Each vertex has $sb$ neighbours and each slot has fewer than
+$h\le sb$ neighbours. Counting incidences from any set of vertices
+shows that it has at least as many neighbouring slots as vertices.
+Hall's marriage theorem gives a matching saturating the vertices.
+\end{proof}
+
+\begin{lemma}\label{avoid}
+Let $H$ be $r$-uniform with $r\ge2$ and maximum vertex degree
+$\Delta(H)\le t$, where $t\ge1$. From any edgewise separated
+lists of size at least $t+1$ there is a proper selection avoiding
+any prescribed set $D$ of at most $t$ colours.
+\end{lemma}
+\begin{proof}
+Delete $D$ from every list. Write $c_v=|L(v)\setminus D|-1\ge0$.
+Retain only edges on which the remaining lists have a common colour.
+For each retained edge $e$, every member of $D$ occurred in at most
+$r-1$ of the original lists on $e$. Otherwise it and the surviving
+common colour would violate edgewise separation. Thus
+\[
+ \sum_{v\in e} c_v
+ \ \ge\ rt-\sum_{v\in e}|L(v)\cap D|
+ \ \ge\ rt-(r-1)|D|\ \ge\ t.
+\]
+Give $v$ exactly $c_v$ slots and let each retained edge use any
+slot at an incident vertex. For a family $F$ of retained edges let
+$U$ be their union. Then
+\[
+ t|F|\le\sum_{v\in U}\deg_F(v)c_v
+          \le t\sum_{v\in U}c_v.
+\]
+Hall's theorem assigns distinct slots to all retained edges.
+At the vertex of each assigned slot discard the unique surviving
+common colour of its edge. Each vertex still has at least one choice,
+and no edge can be monochromatic.
+\end{proof}
+
+\section{An auxiliary family with equal choice numbers}
+We need both a source of bad adaptable lists and a way to force
+a lower bound under pairwise separation. The following construction
+serves both purposes. Compare the degeneracy construction
+in~\cite[Proposition 2.6]{ce}.
+
+\begin{lemma}\label{base}
+For integers $r\ge2$ and $d\ge1$ there is a connected $r$-uniform
+hypergraph $B_{r,d}$ with at least one edge and
+\[
+ \Sp(B_{r,d})=\ch(B_{r,d})=d+1.
+\]
+It admits pairwise separated lists of size $d$ with no proper
+selection and exactly one common colour on every edge.
+\end{lemma}
+\begin{proof}
+For $r=2$ take $K_{d,d^d}$. Give the $d$ left vertices disjoint
+$d$-lists. For each tuple of left choices make its set of colours
+the list of one right vertex. These lists have the claimed properties.
+With arbitrary $(d+1)$-lists, choose on the left first and then
+avoid those choices on the right.
+
+For $r\ge3$ take $d$ disjoint copies $R_i$ of $B_{r-1,d}$.
+For every tuple $\mathbf e=(e_1,\ldots,e_d)$ with $e_i\in E(R_i)$
+add a new vertex $z_{\mathbf e}$ and the $d$ edges
+\[
+ e_i\cup\{z_{\mathbf e}\},\qquad 1\le i\le d .
+\]
+Only these new edges belong to $B_{r,d}$. They are distinct since
+each contains its tuple vertex and vertices from exactly one copy.
+Every old edge occurs in a tuple, so vertices connected in one copy
+remain connected. Each tuple vertex joins all the copies.
+
+Give the copies the bad lists from the induction hypothesis, with
+disjoint palettes between copies. Write $a_i(e_i)$ for the unique
+common colour of $e_i$ and set
+\[
+ L(z_{\mathbf e})=\{a_i(e_i):1\le i\le d\}.
+\]
+This list meets the palette of $R_i$ only in $a_i(e_i)$. Hence
+separation holds for every pair in a new edge, and that edge has
+exactly one common colour. In any selection, each $R_i$ has some
+old edge $e_i$ monochromatic in $a_i(e_i)$. No choice at the
+corresponding $z_{\mathbf e}$ avoids a monochromatic new edge.
+
+For the upper bound, given arbitrary $(d+1)$-lists, colour the
+$R_i$ properly with respect to their old edges using induction.
+Every new edge now contains a nonmonochromatic old edge, so every
+tuple vertex may choose freely.
+\end{proof}
+
+\section{Forcing the gap}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $H=B_{r,k}$ and put
+\[
+ t_0=\max\{k,\Delta(H)\},\qquad t\ge t_0,\qquad
+ q=t+k,\qquad b=r-2 .
+\]
+By Lemma~\ref{base}, $A(H)=\ch(H)=k+1$. In particular, $H$ has
+a failing instance of adaptable $k$-lists, obtained by labelling
+each edge with its unique common colour in that lemma.
+
+\paragraph{Construction.}
+Form $t$ disjoint groups $U_1,\ldots,U_t$ of $qb+1$ roots each
+and $q^t$ disjoint copies of $H$. Keep the internal edges of the
+copies. For every $i$, every $(r-1)$-subset $X$ of $U_i$ and every
+vertex $v$ in any copy, add the edge $X\cup\{v\}$.
+Call this hypergraph $G_0$. Since $qb+1\ge r-1$, every root is
+connected to every copy. The added edges are distinct and cannot
+be internal edges.
+
+\paragraph{A failing adaptable assignment.}
+Give all roots in $U_i$ the same $q$-list $P_i$, with the palettes
+$P_i$ pairwise disjoint. Index the copies by
+$w\in P_1\times\cdots\times P_t$. In copy $w$ use the failing
+instance on $H$, renaming colours away from the root palettes.
+Keep the internal edge labels and add $w_1,\ldots,w_t$ to each
+list. Label every edge from group $U_i$ to this copy by $w_i$.
+
+In any selection, some colour $w_i$ occurs at least $b+1=r-1$
+times in $U_i$ because $|U_i|=qb+1$. Choose one such colour per
+group. In the resulting copy $w$, each vertex must avoid every $w_i$
+to satisfy the edge labels. This leaves precisely the failing instance,
+so $A(G_0)>q$.
+
+\paragraph{Upper bounds.}
+Consider either edgewise separated lists of size $s=t+1$ or arbitrary
+lists of size $s=q+1$. In each group we can choose so that at most
+one colour occurs at least $r-1$ times. For $r=2$ each group is a
+singleton. For $r\ge3$, since $k\le t$,
+\[
+ qb+1\le 2tb+1\le2sb,
+\]
+so Lemma~\ref{root} applies. Let $D$ consist of the colours occurring
+at least $r-1$ times within some group. Then $|D|\le t$.
+
+Avoid $D$ in every copy. This prevents every monochromatic crossing
+edge. For the separated lists Lemma~\ref{avoid} yields the required
+proper selection in each copy. For the arbitrary lists, deletion
+leaves at least $q+1-t=k+1=\ch(H)$ choices. We obtain
+\[
+ \Se(G_0)\le t+1,\qquad A(G_0)=\ch(G_0)=q+1.
+\]
+
+\paragraph{Forcing pairwise separation choosability.}
+If $r=2$, select one vertex in each of $t^t$ distinct copies
+and retain the edges to the $t$ roots. This gives $K_{t,t^t}$.
+The bad lists of Lemma~\ref{base} extend by private fresh lists
+at every other vertex. Take $G=G_0$.
+
+For $r\ge3$, take a disjoint copy of $B_{r,t}$ as constructed in
+Lemma~\ref{base}. Choose an old edge $e_1$ in its first copy
+$R_1=B_{r-1,t}$, and a vertex $v$ of $G_0$. Add the single
+connecting edge $e_1\cup\{v\}$ to form $G$. This edge meets both
+parts, so it is new and $G$ is connected.
+The bad pairwise separated $t$-lists on $B_{r,t}$ extend to $G$
+by private fresh lists on $G_0$. The vertices of $e_1$ already
+satisfied pairwise separation, and $v$ shares no colour with them.
+Thus $\Sp(G)>t$. Likewise the bad adaptable assignment on $G_0$
+extends by arbitrary $q$-lists and labels on the new part.
+
+For either upper bound, colour $G_0$ as above. On $B_{r,t}$ use
+the upper-bound construction of Lemma~\ref{base}, restricting to
+$t+1$ colours per list if necessary. The old edges of every $R_i$
+are properly coloured, so $e_1$ prevents the connecting edge from
+being monochromatic, independently of the colour at $v$.
+This proves the list equalities.
+
+\paragraph{Chromatic number.}
+Every $B_{r,d}$ is two-colourable. For $r=2$ use the bipartition,
+and for $r\ge3$ give all old vertices one colour and all tuple
+vertices the other. Colour each copy of $H$ this way and give the
+roots a third colour. In the attached $B_{r,t}$ choose the colour
+of the old vertices different from that of $v$, so the connecting
+edge is safe. Conversely, in any two-colouring of one root group
+some colour occurs at least $b+1$ times since $qb+1\ge2b+1$.
+Every vertex in every copy must then receive the other colour.
+This makes an internal edge monochromatic, proving $\chi(G)=3$.
+\end{proof}
+
+\section{Comparison with complete hypergraphs}\label{complete}
+For $r\ge3$ the unbounded pairwise gap alone already follows from
+known estimates. On the complete $r$-uniform hypergraph $K_n^{(r)}$,
+$n\ge r$, every pair lies in an edge. Hence pairwise separated
+lists are separated on $K_n$, where an $O(\sqrt n)$ bound is due to
+Kratochv\'il, Tuza and Voigt, as recorded in~\cite[Theorem 1]{fkk}.
+Kostochka and Zhu~\cite[Proposition 2.3]{kz} give
+\[
+ A(K_n^{(r)})=\Omega_r\!\left(
+ (n^{r-1}/\log n)^{1/r}\right)
+\]
+as a lower bound. Indeed, the degree $\binom{n-1}{r-1}$ exceeds
+$2r m^r\log m$ for large $n$ if $m$ is the integer part of a
+sufficiently small positive constant times $(n^{r-1}/\log n)^{1/r}$.
+
+The ratio diverges even under edgewise separation. Let $Q$ be the
+least positive integer with $Q(Q-1)\ge n/(r-1)$. Consider any $m$ vertices
+with edgewise separated $Q$-lists whose union has size $u$.
+A pair of colours occurs together in at most $r-1$ lists,
+since any $r$ vertices form an edge. Counting colour pairs gives
+\[
+ (r-1)u(u-1)\ge mQ(Q-1)\ge\frac{mn}{r-1}.
+\]
+Thus $(r-1)u\ge\sqrt{mn}\ge m$. With $r-1$ slots per colour,
+Hall's theorem supplies a selection in which no colour occurs $r$
+times. Hence $\Se(K_n^{(r)})\le Q=O_r(\sqrt n)$, and $A/\Se$ tends to infinity
+for fixed $r\ge3$. The complete examples have unbounded chromatic
+number. Theorem~\ref{main} prescribes the gap at chromatic number
+three.
+
+The bound $Q$ is exact when $n=(r-1)p(p+1)$ for a prime power
+$p$. Use the points of $\mathbb F_p^2$ as colours, taking each
+affine line as a list on $r-1$ vertices. There are $p^2$ lines
+$y=ax+c$ and $p$ vertical lines. Each list has size $p$, and each
+pair of points lies on exactly one line. Hence the lists are edgewise
+separated. A proper selection could use each of the $p^2$ colours
+at most $r-1$ times, too few for $n$ vertices. Thus the value is
+$p+1$. The repeated lists here need not be pairwise separated.
+
+\paragraph{Uniformity one.}
+Problem~2.10 in~\cite{ce} also includes $r=1$ literally.
+With a singleton edge, no selection is proper. Pairwise separation
+is vacuous, so no finite $\Sp$ exists. Under edgewise separation
+there are no admissible lists of minimum size two, giving $\Se=2$
+by vacuity. Without repeated edges each vertex is subject to at
+most one forbidden colour, so $A=2$ when any edge is present.
+On an edgeless hypergraph all three parameters are one. Thus this
+boundary case yields no positive finite gap.
+
+\newpage
+\section{Scope of the formal verification}
+Theorem~\ref{main} has a written proof. In the accompanying
+\texttt{HyperGap.lean}, the declarations \texttt{root\_group} and
+\texttt{avoid\_of\_degree} in namespace \texttt{HyperGap} prove
+Lemmas~\ref{root} and~\ref{avoid}. The latter allows arbitrary
+nonempty finite edges. The theorem \texttt{separated\_upper} proves
+the separated upper bound for $G_0$ with arbitrary copies, maximum
+internal degree at most $t$, and root groups of size at most
+$\max\{1,2(t+1)b\}$. It needs edgewise separation only within
+the copies.
+
+For the same construction, \texttt{ordinary\_upper} proves the
+ordinary upper bound assuming every $(k+1)$-list assignment on the
+base is colourable and group sizes are at most $\max\{1,2(q+1)b\}$.
+The theorem \texttt{adaptable\_lower} starts from a failing adaptable
+$k$-list instance, takes groups of size greater than $qb$, and checks
+the obstruction on the copies indexed by all $q^t$ patterns.
+Here $q=t+k$ and $b=r-2$ as in Section~4.
+The auxiliary family, the pairwise lower bound, connectivity,
+chromatic number and complete-hypergraph comparison are proved on paper.
+
+With Lean 4.19.0, run \texttt{lake build HyperGap} from the root of
+\href{https://github.com/easyvibecoding/math/tree/main/research/uniform-hypergraph-gap}{\texttt{easyvibecoding/math}}.
+The construction uses no numerical search.
+
+\paragraph{AI assistance.}
+OpenAI Codex (GPT-6) assisted with the constructions, proofs,
+literature checks, Lean formalization, drafting and review.
+
+\begin{thebibliography}{4}
+\bibitem{ce}
+C. J. Casselgren and K. Eriksson.
+Single conflict coloring and palette sparsification of uniform hypergraphs.
+\href{https://arxiv.org/abs/2601.06990v1}{arXiv:2601.06990v1}, 2026.
+
+\bibitem{fkk}
+Z. F\"uredi, A. Kostochka and M. Kumbhat.
+Choosability with separation of complete multipartite graphs and hypergraphs.
+\href{https://arxiv.org/abs/1109.2969v1}{arXiv:1109.2969v1}, 2011.
+
+\bibitem{graph}
+C. C. Hsu.
+\href{https://github.com/easyvibecoding/math/tree/main/research/simultaneous-colouring-gaps}{Simultaneous gaps in separation, adaptable and single-conflict colouring}.
+Companion preprint, 2026.
+
+\bibitem{kz}
+A. V. Kostochka and X. Zhu.
+\href{https://kostochk.web.illinois.edu/docs/2008/sidma08z.pdf}{Adapted list coloring of graphs and hypergraphs}.
+\emph{SIAM Journal on Discrete Mathematics} 22 (2008), 398--408.
+\end{thebibliography}
+\end{document}

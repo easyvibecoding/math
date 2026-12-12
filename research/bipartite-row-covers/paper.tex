@@ -1,0 +1,471 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdftitle={Row Covers and Adaptable Choosability of Complete Bipartite Graphs},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ad}{\ch_{\mathrm{ad}}}
+\newcommand{\F}{\mathbb F}
+\title{Row Covers and Adaptable Choosability\\of Complete Bipartite Graphs}
+\author{Chia Chuan Hsu}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For $q\ge2$, the least $n$ for which $K_{q+1,n}$ fails to be
+adaptably $q$-choosable is \mbox{$q^q-(q-1)^q$}, the Hoffman--Johnson
+threshold for ordinary lists. In particular, $K_{4,19}$ and
+$K_{4,20}$ have adaptable and ordinary choice number four.
+An explicit assignment of nineteen rows gives a counterexample
+to two entries in Corollary~3.3 of Casselgren and Eriksson
+(arXiv:2509.13913v1). We also study $q+r$ left vertices when
+$1\le r=o(\sqrt q)$. Products of stars give adaptable obstructions
+with at most $(1+o(1))(1-e^{-1})^r q^q$ rows. For single-conflict
+colouring the minimum number of rows is asymptotic to $2^{-r}q^q$.
+The latter estimate uses a cover by pairs of coordinate lines.
+\end{abstract}
+
+\section{The threshold problem}\label{intro}
+Let the two parts of $K_{m,n}$ have $m$ left vertices and $n$ right
+vertices. A list assignment gives each vertex a finite set of colours.
+A proper list colouring selects a colour from each list so that adjacent
+vertices get distinct colours. In the \emph{adaptable} problem each edge
+also has a prescribed colour. A selection is adapted if, on every
+edge, the two endpoints and the edge do not all have the same colour.
+The edge colours are arbitrary and the colour names are global.
+
+Write $\ch$ and $\ad$ for the least list size guaranteeing a proper
+colouring and an adapted colouring, respectively, for all lists of at
+least that size and, in the latter case, all edge colours. It suffices
+to consider lists of exactly the given size by taking subsets.
+Every proper colouring is adapted, so $\ad\le\ch$.
+
+\begin{theorem}\label{main}
+For integers $q\ge2$ and $n\ge1$,
+\[
+ \ad(K_{q+1,n})>q
+ \quad\Longleftrightarrow\quad
+ \ch(K_{q+1,n})>q
+ \quad\Longleftrightarrow\quad
+ n\ge H(q):=q^q-(q-1)^q.
+\]
+\end{theorem}
+
+The ordinary threshold is due to Hoffman and Johnson, as recorded
+in~\cite[Theorem 2]{allagan} and~\cite[p.~2]{beyond}.
+Hoffman, Johnson and Wantland~\cite[pp.~252--254]{hjw} give the
+ordinary value at $K_{4,19}$ explicitly and describe the star and
+triangle cases used below. We give a self-contained proof. The key to the adaptable result is
+to assign a single edge colour at the centre of a star of intersecting
+lists. The same edge colour must serve many left choices.
+
+Corollary~\ref{four} gives the correction for four left vertices.
+For $q+r$ left vertices, Theorem~\ref{stars} bounds the adaptable
+threshold and Theorem~\ref{singlebound} determines the asymptotic
+threshold when each edge may forbid an arbitrary pair of local choices.
+
+\section{The adaptable obstruction}\label{obstruction}
+A \emph{row} consists of a right list $R$ and its incident edge colours
+$e_i$, one for each left position $i$. It blocks a left choice $x$ if
+\begin{equation}\label{blocking}
+ R\subseteq\{e_i:x_i=e_i\}.
+\end{equation}
+Each colour on the right is then forbidden by at least one edge.
+For proper colouring the criterion is simply $R\subseteq\{x_i:i\le m\}$,
+with positions numbered from $1$. Right vertices are independent, so a
+left choice extends exactly when no row blocks it. An obstruction
+is therefore a cover of the left choices by rows.
+
+Take pairwise disjoint $q$-element lists $B_1,\ldots,B_q$ on the
+left, with a distinguished colour $c_i$ in $B_i$ for $i<q$.
+The remaining left vertex, the centre, has list
+$C=\{c_1,\ldots,c_{q-1},c_q\}$, where $c_q$ is fresh.
+Use two families of rows.
+\begin{enumerate}
+\item For each $w\in\prod_i B_i$ with $w_i=c_i$ for some $i<q$,
+use the list $\{w_1,\ldots,w_q\}$. Give the edge to $B_i$ colour
+$w_i$ for every $i$, and give the edge to $C$ colour $c_j$ for
+the least $j$ with $w_j=c_j$.
+\item For each choice $w_i\in B_i\setminus\{c_i\}$ for $i<q$,
+use the list $\{c_q,w_1,\ldots,w_{q-1}\}$. Give the centre edge
+colour $c_q$, the edges to the first $q-1$ lists colours $w_i$,
+and the edge to $B_q$ any fixed colour in $B_q$.
+\end{enumerate}
+The last edge cannot forbid a right colour. The row count is
+\[
+ \bigl(q^q-q(q-1)^{q-1}\bigr)+(q-1)^{q-1}=H(q).
+\]
+If any $B_i$ chooses $c_i$, its tuple of block choices indexes a
+first-family row blocked by the blocks alone. Otherwise, if the
+centre chooses $c_q$, the second family blocks. In the remaining
+case the centre chooses $c_j$ with $j<q$. Change just entry $j$
+of the tuple to $c_j$ to find the index of a first-family row.
+The original choice blocks that row since the centre supplies $c_j$
+and the other blocks supply all remaining colours.
+Adding right vertices preserves failure.
+
+\paragraph{A variant with every edge colour in both endpoint lists.}
+Put $c_q$ in $B_q$ in place of a private colour. Use only the first
+family, now testing all $q$ positions. It has $H(q)$ rows, and the
+same index change works for every centre choice when no block chooses
+its distinguished colour. The two constructions need no restriction
+on the number of colours shared across an edge.
+
+\begin{corollary}\label{four}
+For $n\ge4$ the common value of $\ad(K_{4,n})$ and $\ch(K_{4,n})$
+is $3$ for $4\le n\le18$, $4$ for $19\le n\le255$, and $5$ for
+$n\ge256$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{main} at $q=2,3$, extending the two-colour
+obstruction from three left vertices to four. For four-element lists,
+two intersecting left lists allow a choice using at most three colours.
+With disjoint left lists each right list blocks at most one of $4^4$
+left choices even for proper colouring. Conversely, use disjoint lists
+and one row per choice, with that choice as the edge colours and its
+image as the right list. This blocks every choice in the adaptable
+problem. Five colours always suffice by colouring the left side first.
+\end{proof}
+
+\newpage
+\paragraph{A nineteen-row certificate.}
+The first construction at $q=3$ has left lists
+$abc,ade,bfg,hij$, where a string denotes the set of its letters.
+The complete list of rows is specified by the following table, with
+edge colours in the displayed left order.
+\begin{center}
+\begin{tabular}{cllc}
+\toprule
+Right list & Edge colours & Index choices & Count\\
+\midrule
+$ayz$ & $(a,a,y,z)$ & $y\in bfg,\ z\in hij$ & 9\\
+$xbz$ & $(b,x,b,z)$ & $x\in de,\ z\in hij$ & 6\\
+$cxy$ & $(c,x,y,h)$ & $x\in de,\ y\in fg$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Corollary~\ref{four} corrects the ordinary and adaptable entries at
+$n=19,20$ in Casselgren and Eriksson~\cite[p.~8, Corollary 3.3]{ce},
+which gives three in both cases. The row $abh$ shares two colours
+with $abc$. Thus this obstruction does not apply to separation
+choosability, which requires at most one common colour across each edge.
+
+\section{Why fewer rows cannot suffice}\label{lower}
+We complete the proof of Theorem~\ref{main} by showing that any
+ordinary obstruction requires at least $H(q)$ rows.
+If three left lists share a colour, assign it to all three. Likewise,
+for two disjoint pairs of intersecting lists, assign a common colour
+within each pair. Either choice uses at most $q-1$ colours after
+the other vertices are coloured, and hence extends.
+
+We may therefore assume each colour occurs in at most two left
+lists, and any two edges of the intersection graph on left lists meet.
+Ignoring isolated vertices, the graph is a star or a triangle.
+Indeed, for two edges meeting at $v$, an edge avoiding $v$ must
+join their other endpoints. Once it occurs, every edge lies on this
+triangle. Include graphs with at most one edge in the star case.
+Call a colour \emph{private} if it occurs in just one left list.
+
+\paragraph{Star.}
+The $q$ lists other than the centre are pairwise disjoint.
+Let $h_i$ count the colours of list $i$ shared with the centre,
+with $h_1$ minimal, and put $h=\sum_i h_i\le q$.
+Whenever a choice from these $q$ lists contains a shared colour,
+the centre can choose that same colour. The resulting set of $q$
+colours must occur as a right list, and distinct choices give distinct
+sets. This forces $q^q-\prod_i(q-h_i)$ rows.
+
+There are also $(q-h)\prod_i(q-h_i)$ choices using only private
+colours. None of the forced rows blocks any of them. A row that
+blocks one must specify the choices at $q$ distinct positions,
+leaving at most $q-h_1$ choices at the omitted position. This maximum
+is positive since $q h_1\le h\le q$. Therefore
+\[
+ n\ \ge\ q^q-\prod_i(q-h_i)
+       + (q-h)\prod_{i=2}^{q}(q-h_i)
+   \ =\ q^q-(h-h_1)\prod_{i=2}^{q}(q-h_i).
+\]
+The $q$ factors in the subtracted product are nonnegative and sum
+to $q(q-1)$. Their product is at most $(q-1)^q$ by AM--GM.
+
+\paragraph{Triangle.}
+Let $a,b,c$ be the three pairwise intersection sizes.
+They are positive, their pairwise sums are at most $q$, and the
+three intersections are disjoint. Give two triangle vertices a common
+colour and the third any colour. This gives
+\[
+ D=q(a+b+c)-(ab+bc+ca)
+\]
+distinct two-colour sets. Exactly the pairs from two different
+intersection classes have been counted twice. Including the $q-2$
+isolated positions forces $Dq^{q-2}$ distinct right lists.
+Counting the all-private choices separately as before, with at most
+$q$ choices blocked per additional row, gives
+\begin{equation}\label{triangle}
+ n\ge q^{q-2}\left(D+
+      \frac{(q-a-b)(q-b-c)(q-c-a)}{q}\right).
+\end{equation}
+For $q=2$ the only triple is $(1,1,1)$, giving three rows.
+For $q=3$ the possibilities up to order are $(1,1,1)$ and $(1,1,2)$,
+giving lower bounds $19$ and $21$, respectively.
+
+For $q\ge4$ put $(x,y,z)=(a,b,c)/q$ and $t=x+y+z\le3/2$.
+Expanding~\eqref{triangle} and applying AM--GM yields
+\begin{align*}
+ n/q^q &\ge 1-t+t^2-(x+y)(y+z)(z+x)\\
+ &\ge 1-t+t^2-(2t/3)^3\\
+ &=\frac{11}{16}+\frac{(4t-3)^2(15-8t)}{432}
+ \ \ge\ \frac{11}{16}.
+\end{align*}
+Since $(1-1/q)^q\ge(3/4)^4>5/16$, this exceeds $H(q)/q^q$.
+Indeed, for real $u>1$ the derivative of $u\log(1-1/u)$ is
+$1/(u-1)-\log(1+1/(u-1))>0$. This finishes the proof of
+Theorem~\ref{main}.\hfill$\square$
+
+\section{Products of adaptable obstructions}\label{products}
+For $q\ge2$ and $r\ge0$ let $A_r(q)$ be the least $n$ with
+$\ad(K_{q+r,n})>q$. It is finite since disjoint lists on the first
+$q$ left vertices give an obstruction using $q^q$ rows.
+A product of stars gives the following bound.
+
+\begin{theorem}\label{stars}
+Partition $q$ into $r$ positive parts $d_1,\ldots,d_r$, and for
+each $i$ write $q=\sum_{j=1}^{d_i}h_{ij}$ with positive integers
+$h_{ij}$. Then
+\[
+ A_r(q)\le q^q \prod_{i=1}^{r}
+ \left(1-\prod_{j=1}^{d_i}(1-h_{ij}/q)\right).
+\]
+In particular, as $q\to\infty$ with $1\le r=o(\sqrt q)$,
+\[
+ A_r(q)\le (1+o(1))(1-e^{-1})^r q^q.
+\]
+\end{theorem}
+\begin{proof}
+Take $q$ pairwise disjoint left lists $B_{ij}$ of size $q$.
+Add one centre list $C_i$ per group, comprising $h_{ij}$ marked
+colours from each $B_{ij}$ in the group. Use a row for every tuple
+of block choices hitting a marked colour in each group. The right list
+consists of all $q$ block choices, and each block edge receives its
+corresponding choice. Each centre edge receives the first marked choice
+in its group. These rows have the stated count.
+
+Given a left selection, keep each group with a marked choice unchanged.
+In each remaining group, replace the coordinate containing the chosen
+centre colour in its list by that colour to obtain the row index.
+In an unchanged group the blocks forbid all corresponding right
+colours. In a changed group the centre forbids the replacement, since
+it is the only marked entry, and the other blocks forbid the rest.
+
+Choose the $d_i$ as equally as possible and do the same for the
+$h_{ij}$ within each group. Then $\max_{i,j} h_{ij}/q=O(r/q)$.
+Since $\sum_j h_{ij}/q=1$, summing
+$\log(1-u)=-u+O(u^2)$ gives $-1+O(r/q)$ in each group, uniformly.
+The displayed product of $r$ outer factors is thus
+$(1-e^{-1})^r\exp(O(r^2/q))$, as required.
+\end{proof}
+
+For ordinary choosability, Allagan et al.~\cite[Section 6]{beyond}
+study the corresponding fixed-$r$ limit and give the same upper
+constant. Theorem~\ref{stars} supplies compatible edge colours and
+allows $r$ to grow. It gives no matching lower bound for $r>1$.
+
+\section{Single-conflict rows}\label{single}
+In the single-conflict model of~\cite[Section 1]{ce}, each vertex
+chooses an element of $[q]=\{1,\ldots,q\}$, and each edge forbids
+one ordered pair of choices, left endpoint first. Let $N_r(q)$ be
+the least $n$ admitting an unsatisfiable assignment on $K_{q+r,n}$.
+Numbering the colours locally in each list converts an adaptable
+constraint into at most one forbidden pair. Edges with no constraint
+can be given arbitrary forbidden pairs, so $N_r(q)\le A_r(q)$.
+
+\begin{theorem}\label{singlebound}
+For integers $q\ge2$ and $1\le r\le q$,
+\[
+ N_r(q)\ge \frac{q^q}{(2-1/q)^r}.
+\]
+If $s\ge2$ is a prime power with $rs\le q$ and $a=\lfloor q/s\rfloor$,
+then
+\[
+ N_r(q)\le q^q\left(\frac{s+1+q/(sa)}{2s}\right)^r
+          \le q^q\left(\frac{s+3}{2s}\right)^r .
+\]
+When $s$ is odd and divides $q$, the term $q/(sa)$ may be omitted.
+Consequently, for $q\to\infty$ and $1\le r=o(\sqrt q)$,
+\[
+ N_r(q)\sim 2^{-r}q^q.
+\]
+\end{theorem}
+
+\paragraph{The volume bound.}
+Suppose a row forbids pairs $(u_i,b_i)$ for $1\le i\le q+r$.
+It blocks a word $x$ precisely when the values $b_i$ with $x_i=u_i$
+exhaust $[q]$. If $b_i=j$ at $k_j$ positions, the number of blocked
+words is $\prod_{j=1}^q f(k_j)$ with $f(k)=q^k-(q-1)^k$.
+Indeed, each group of positions requires at least one match.
+An empty group makes the count zero, so a maximizing row has all groups nonempty. For $k\ge1$ the ratio
+\[
+ f(k+1)/f(k)=q+\frac{1}{(q/(q-1))^k-1}
+\]
+decreases with $k$. Moving one position from a larger group to a
+smaller one increases the product whenever their sizes differ by at
+least two. Thus $r$ pairs and $q-r$ singletons give the maximum
+$(2q-1)^r$. Dividing $q^{q+r}$ by this maximum proves the lower bound.
+
+\paragraph{Crosses.}
+In a block of $s+1$ left positions with $s$ right values to forbid,
+assign one right value to a pair of positions and the remaining
+values bijectively to the other positions. A word forbids all $s$
+values if it agrees with the prescribed left word $u$ off the pair
+and in at least one position of the pair. This is a \emph{cross},
+the union of the two full coordinate lines through $u$ in those
+directions.
+
+Sawhney and Stoner~\cite[Definition 1.1 and Theorem 3.5]{rooks}
+use covering codes for a related problem with rooks attacking in
+selected directions. They require distinct centres and take the
+alphabet size to infinity at fixed dimension before varying the
+dimension~\cite[Corollary 3.6]{rooks}. Here different right vertices
+can use the same centre. A finite count for boxes of unequal sides
+lets the dimension vary with $q$.
+
+\begin{lemma}\label{box}
+Under the hypotheses on $s$ in Theorem~\ref{singlebound},
+$[q]^{s+1}$ can be covered by at most
+$q^s(s+1+q/(sa))/(2s)$ crosses. If $s$ is odd and divides $q$,
+$q^s(s+1)/(2s)$ suffice.
+\end{lemma}
+\begin{proof}
+Partition $[q]$ into $s$ classes of size $a$ or $a+1$ indexed by
+the field $\F_s$. For $s$ a power of a prime $p$, one may take the
+roots of $X^s-X$ in a splitting field over $\F_p$. The derivative
+is $-1$, and the $s$ roots are closed under the field operations,
+including inversion of nonzero elements.
+
+A class word $z\in\F_s^{s+1}$ determines a box $B(z)$ by taking
+the product of its indicated classes. Form the two-row matrix $M$
+with columns $(1,t)^{\mathsf T}$ for $t\in\F_s$ and
+$(0,1)^{\mathsf T}$. Fix $w\in\F_s^2$ and select the boxes with
+$Mz=w$. Every class word is within Hamming distance one of a
+selected word, since every nonzero difference $w-Mz$ is a multiple
+of a column. Thus every point of $[q]^{s+1}$ lies on a full
+coordinate line meeting a selected box. A full line allows all $q$
+values at the varying coordinate.
+
+For a box with lengths $n_i$ and volume $V=\prod_i n_i$, the number
+of such lines meeting it is $T=\sum_i V/n_i$. Pair directions of
+equal length as far as possible. For a pair of length $b$, fix the
+remaining coordinates inside the box. In this two-dimensional slice there are
+$b$ lines of each direction. Place $b$ crosses on the graph of a
+bijection between the two classes, covering these $2b$ lines.
+
+At most one direction of each length remains. A single remaining
+direction costs one cross per line, using any second direction.
+This adds at most $V/(2a)$ above the budget $T/2$. If two remain,
+their lengths are $a$ and $a+1$. In each slice use the graph of
+a surjection from the larger class onto the smaller. The $a+1$
+crosses cover $2a+1$ lines, costing an extra half per slice,
+or $V/(2a(a+1))$ in total. Thus $(T+V/a)/2$ crosses always suffice
+for the box. If $s$ is odd and divides $q$, all $s+1$ directions
+pair off and $T/2$ suffice.
+
+As $w$ ranges over its $s^2$ values, every box occurs once.
+The volumes sum to $q^{s+1}$. Each full line meets exactly $s$
+boxes, so the line counts sum to $(s+1)sq^s$. Some $w$ therefore
+uses at most
+\[
+ \frac{(s+1)sq^s+q^{s+1}/a}{2s^2}
+ =q^s\frac{s+1+q/(sa)}{2s}
+\]
+crosses. The second assertion follows by omitting the volume term.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{singlebound}]
+Use $r$ disjoint blocks of $s+1$ positions and $q-rs$ singletons.
+Give each block its own $s$ right values and each singleton one
+of the remaining values. Take all products of the cross covers from
+Lemma~\ref{box} with all $q^{q-rs}$ prescriptions on the singletons.
+Each left word lies in a cross in each block and matches one singleton
+prescription, so some row forbids all $q$ right values. Multiplication
+gives the asserted upper bounds since $q/(sa)<2$.
+
+When $1\le r=o(\sqrt q)$, take $s$ to be the largest power of two
+at most $q/r$. Eventually $s\ge2$ and $s>q/(2r)$, so
+\[
+ 1\le \frac{N_r(q)}{2^{-r}q^q}
+ \le (1+3/s)^r\le \exp(6r^2/q)\longrightarrow1 .
+\]
+\end{proof}
+
+For one extra left vertex the two limits are now distinct,
+$A_1(q)/q^q\to 1-e^{-1}$ and $N_1(q)/q^q\to 1/2$.
+At $q=3$, $s=3$, the cross construction gives eighteen rows,
+whereas the exact single-conflict threshold is seventeen
+by~\cite[Theorem 1]{four}. The adaptable threshold is nineteen.
+
+\newpage
+\section{Verification and scope}
+The proofs above are independent of computation. For the concrete
+counterexample in Section~\ref{obstruction}, the accompanying
+\texttt{RowCovers.lean} encodes $a,\ldots,j$ by $0,\ldots,9$.
+In namespace \texttt{RowCovers}, \texttt{list\_sizes} checks the list
+sizes and \texttt{cover} checks~\eqref{blocking} for every left choice.
+The theorems \texttt{not\_adaptable\_19} and
+\texttt{not\_choosable\_19} refute the two universal guarantees at
+$n=19$ and list size three.
+The variable-$q$ arguments and the asymptotics are written proofs.
+An independent enumeration of the table gives 75 left choices blocked
+once and six blocked twice, accounting for $15\cdot5+4\cdot3=87$
+incidences. Each of the first fifteen rows has two ways to forbid
+one colour and single witnesses for the other two. The last four
+rows leave the final position unrestricted.
+
+From the root of
+\href{https://github.com/easyvibecoding/math/tree/main/research/bipartite-row-covers}{\texttt{easyvibecoding/math}},
+run \texttt{lake build RowCovers} with Lean 4.19.0.
+In \texttt{research/bipartite-row-covers}, run
+\texttt{python3 -B reproduce.py} to check the nineteen rows
+directly against the edge rule and to test finite examples of the
+product and cross constructions. The output is recorded in
+\texttt{output.txt}.
+
+\paragraph{AI assistance.}
+OpenAI Codex (GPT-6) assisted with the derivations, literature search,
+Lean proofs, verification code, drafting and review.
+
+\begin{thebibliography}{6}
+\bibitem{allagan}
+J. Allagan, B. Bobga, J. Su, W. Gao and S. Gao.
+Sharp choice number thresholds for complete bipartite graphs.
+\emph{Axioms} 15 (2026), 252.
+\href{https://doi.org/10.3390/axioms15040252}{doi:10.3390/axioms15040252}.
+
+\bibitem{beyond}
+J. Allagan, B. Bobga Jr., K. Pereyra, F. F. Ngwane and S. Gao.
+Beyond the first two choice-number thresholds of complete bipartite graphs.
+\href{https://arxiv.org/abs/2612.00371v1}{arXiv:2612.00371v1}, 2026.
+
+\bibitem{ce}
+C. J. Casselgren and K. Eriksson.
+Single conflict coloring, adaptable choosability and separation choosability.
+\href{https://arxiv.org/abs/2509.13913v1}{arXiv:2509.13913v1}, 2025.
+
+\bibitem{hjw}
+D. G. Hoffman, P. D. Johnson Jr. and E. B. Wantland.
+\href{https://ajc.maths.uq.edu.au/pdf/13/ocr-ajc-v13-p247.pdf}{Thwart numbers of some bipartite graphs}.
+\emph{Australasian Journal of Combinatorics} 13 (1996), 247--258.
+
+\bibitem{four}
+C. C. Hsu. The single-conflict chromatic number of $K_{4,n}$.
+Zenodo, version 1 (2026).
+\href{https://doi.org/10.5281/zenodo.25116874}{doi:10.5281/zenodo.25116874}.
+
+\bibitem{rooks}
+M. Sawhney and D. Stoner.
+\href{https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p009.pdf}{Hypercube packings and coverings with higher dimensional rooks}.
+\emph{Australasian Journal of Combinatorics} 77 (2020), 9--34.
+\end{thebibliography}
+\end{document}

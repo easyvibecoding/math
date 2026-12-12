@@ -74,6 +74,16 @@ import PriorityCapacity
 import PlanarElimination
 import StrictSegmentDegree
 import CommonSupports
+import GapBase
+import GapDefs
+import SimultaneousGaps
+import GapSeparation
+import PlanarGap
+import ListThresholds
+import GapArithmetic
+import GapTheorem
+import RowCovers
+import HyperGap
 import K4nConflict
 import K8Conflict
 import DegreeFourPSD
@@ -126,7 +136,9 @@ elab "#audit_research" : command => do
     `ForcedExtra,
     `PriorityCapacity,
     `PlanarElimination,
-    `StrictSegmentDegree, `CommonSupports, `K4nConflict, `K8Conflict,
+    `StrictSegmentDegree, `CommonSupports, `GapBase, `GapDefs, `SimultaneousGaps, `GapSeparation, `PlanarGap, `ListThresholds,
+    `GapArithmetic, `GapTheorem, `RowCovers, `HyperGap,
+    `K4nConflict, `K8Conflict,
     `VerificationBounds, `RankTwoTheta, `ActivationCertificates, `WidthTwoReLU, `CollisionFloor, `SyntheticAxis,
     `GroundedResidual,
     `CoupledAttention, `AttentionMinimum,
