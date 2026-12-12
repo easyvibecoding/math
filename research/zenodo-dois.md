@@ -4,6 +4,7 @@ Each DOI identifies a specific version archived on Zenodo. Paper records contain
 
 | Manuscript or software | DOI and preprint links |
 | --- | --- |
+| [The Single-Conflict Chromatic Number of K(4,n) (v1)](https://github.com/easyvibecoding/math/blob/2f50f751ca92f2f3a98a1d6e063e392dfaab8985/research/k4n-single-conflict/paper.pdf) | [10.5281/zenodo.25116874](https://doi.org/10.5281/zenodo.25116874) |
 | [Verification and Zero Counting in Narrow ReLU Networks (v1)](https://github.com/easyvibecoding/math/blob/b577c659b440d09b8c871c4b53737e1e4fd3ee7b/research/narrow-relu-verification/paper.pdf) | [10.5281/zenodo.25007525](https://doi.org/10.5281/zenodo.25007525) |
 | [Polynomial-Time Recognition of Rank-Four Segment Representations (v2, bibliography revision)](https://github.com/easyvibecoding/math/blob/f45d2020a5521ae30de2bd2bfe636b7194739005/research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.pdf) | [10.5281/zenodo.24961301](https://doi.org/10.5281/zenodo.24961301) |
 | [Polynomial-Time Recognition of Rank-Four Segment Representations (v1)](https://github.com/easyvibecoding/math/blob/9d76e0df0d658fc8bde5f679ddacf0b032096326/research/rank-four-segment-orders/three-contact-cuts/pairing-caps/paper.pdf) | [10.5281/zenodo.24945448](https://doi.org/10.5281/zenodo.24945448) |

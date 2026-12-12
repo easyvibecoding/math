@@ -1,6 +1,6 @@
 # 完全二分圖 K(4,n) 的單一衝突著色數
 
-[English](README.md) · 繁體中文 · [預印本](paper.pdf) · [LaTeX 手稿](paper.tex) · [審閱紀錄](review.md)
+[English](README.md) · 繁體中文 · [預印本](paper.pdf) · [LaTeX 手稿](paper.tex) · [審閱紀錄](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25116874)
 
 **右側至少要有 17 個頂點，才可能讓三色無解。** [Casselgren 與 Eriksson 推論 3.4 後列出的 14 個未知值](https://arxiv.org/pdf/2509.13913v1#page=8) 中，n = 5–16 的答案是 3，n = 17–18 的答案是 4。對所有 n ≥ 4，色數在 17 和 256 分別升到 4 和 5。
 

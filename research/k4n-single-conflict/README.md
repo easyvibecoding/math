@@ -1,6 +1,6 @@
 # The Single-Conflict Chromatic Number of K(4,n)
 
-English · [繁體中文](README.zh-TW.md) · [Preprint](paper.pdf) · [LaTeX manuscript](paper.tex) · [Review](review.md)
+English · [繁體中文](README.zh-TW.md) · [Preprint](paper.pdf) · [LaTeX manuscript](paper.tex) · [Review](review.md) · [Zenodo v1](https://doi.org/10.5281/zenodo.25116874)
 
 **Seventeen right vertices are necessary and sufficient to defeat three colours.** This gives 3 for n = 5–16 and 4 for n = 17–18, filling the range identified after [Corollary 3.4 of Casselgren and Eriksson](https://arxiv.org/pdf/2509.13913v1#page=8). The full formula for n ≥ 4 has breakpoints at 17 and 256.
 
