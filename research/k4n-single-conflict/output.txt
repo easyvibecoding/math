@@ -1,0 +1,13 @@
+blocked count -> number of possible rows [(0, 3645), (5, 2916)]
+multiplicity -> number of words [(1, 77), (2, 4)]
+uncovered after deleting row j, j=1..17 [4, 4, 4, 5, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4]
+first blocking row, prefixes 00..22 down, suffixes 00..22 across
+ 1  8 12  8  8  8  5  8 16
+ 2  7 12  3  3  3  5  5  5
+ 2 11 12  4 11 12  5 11 12
+ 1  9 13  1  9 15  1  9 16
+ 2  7 13  3  9 15 17 17 17
+13 13 13  4  9 15  6 11 17
+ 1 10 14 10 10 10  6 10 16
+ 2  7 14  3  7 15  6  7 16
+14 14 14  4  4  4  6 11 16

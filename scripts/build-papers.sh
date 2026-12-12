@@ -73,6 +73,7 @@ for topic in sudoku-girth candidate-excess sharp-girth; do
   compile_paper "$repo/research/sudoku-girth" "paper/$topic.tex" "$topic"
 done
 
+compile_paper "$repo/research/k4n-single-conflict" paper.tex k4n-single-conflict
 compile_paper "$repo/research/single-conflict-complete-graphs" paper.tex single-conflict-complete-graphs
 compile_paper "$repo/research/graph-counting" one-query.tex one-query
 compile_paper "$repo/research/path-solve" corridor-scenarios.tex corridor-scenarios

@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdftitle={The Single-Conflict Chromatic Number of K(4,n)},pdfauthor={Chia Chuan Hsu}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The Single-Conflict Chromatic Number of \(K_{4,n}\)}
+\author{Chia Chuan Hsu}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Seventeen is the least $n$ for which a single-conflict assignment
+on $K_{4,n}$ can rule out all three-colour choices. A right vertex
+blocks at most five of the 81 left words. We exhibit a cover by
+seventeen such sets and give a certificate that can be checked by
+hand. This determines the fourteen values left open by Casselgren
+and Eriksson for $5\le n\le18$. The three-colour threshold is
+formalized in Lean 4.
+\end{abstract}
+
+Casselgren and Eriksson~\cite[Section 3, following Corollary 3.4]{casselgren}
+give the single-conflict chromatic number of $K_{4,n}$ for $n=4$
+and $n\ge19$, leaving a gap between these ranges.
+Theorem~\ref{thm} locates the transition within that gap.
+The key is that each effective restriction on the four left vertices
+has the same shape in the ternary grid.
+
+\section{The threshold}
+Label the left vertices of $K_{4,n}$ by $1,\ldots,4$ and the right
+vertices by $1,\ldots,n$. Put $[k]=\{0,\ldots,k-1\}$ for $k\ge1$.
+On each edge $ij$ prescribe a pair $(a_{ji},b_{ji})\in[k]^2$.
+A choice of $x\in[k]^4$ and $y\in[k]^n$ is valid if
+$(x_i,y_j)\ne(a_{ji},b_{ji})$ on every edge.
+Write $\chi_{\nleftrightarrow}$ for the least $k$ for which every
+such prescription has a valid choice~\cite{deko}.
+This guarantee persists with more colours: restrict to $k$ colours,
+discard impossible conflicts and fill any missing restrictions arbitrarily.
+
+\begin{theorem}\label{thm}
+For each integer $n\ge1$, the following are equivalent.
+\begin{enumerate}
+\item $n\le16$.
+\item Every three-colour single-conflict assignment on $K_{4,n}$ admits a valid choice.
+\end{enumerate}
+\end{theorem}
+
+For a fixed right vertex suppress $j$ and write $(a,b)$ for its
+two words of length four. This row blocks precisely the set
+\[
+ B(a,b)=\{x\in[k]^4:\{b_i:x_i=a_i\}=[k]\}.
+\]
+Indeed, the displayed inner set lists exactly the forbidden choices
+at that vertex. As there are no edges between right vertices,
+a left word extends if and only if it lies outside the union of all
+the blocked sets.
+
+\newpage
+\section{An optimal cover by coordinate lines}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+For $k=3$, if $b$ omits a colour then $B(a,b)$ is empty.
+Otherwise one colour occurs twice and two occur once.
+Both singleton positions must match $a$, and at least one of the
+two remaining positions must match. This gives $3^2-2^2=5$ words.
+Equivalently the row blocks two coordinate lines through $a$,
+one for each repeated position. Thus sixteen rows block at most
+$80$ of the $81$ words.
+
+Table~\ref{tab} gives seventeen rows. To check the cover, concatenate
+each two-digit row label of the grid with each two-digit column label.
+The indicated row number blocks this word: it agrees with $a$ wherever
+$b$ is 1 or 2 and in at least one position where $b$ is 0.
+For example, row 1 blocks $0000,1000,2000,1010,1020$.
+The grid therefore certifies that no left word extends.
+Extra right vertices preserve this obstruction.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rcc}
+\toprule
+$j$ & $a$ & $b$ \\\midrule
+1 & 1000 & 0102 \\
+2 & 0100 & 0012 \\
+3 & 0110 & 0120 \\
+4 & 2210 & 0120 \\
+5 & 0120 & 1020 \\
+6 & 2220 & 0012 \\
+7 & 2101 & 0102 \\
+8 & 0011 & 1200 \\
+9 & 1011 & 1002 \\
+10 & 2011 & 1200 \\
+11 & 0221 & 0102 \\
+12 & 0202 & 1002 \\
+13 & 1202 & 1020 \\
+14 & 2202 & 1020 \\
+15 & 1112 & 0012 \\
+16 & 2022 & 0012 \\
+17 & 1122 & 1020 \\
+\bottomrule
+\end{tabular}\hspace{8pt}
+\begin{tabular}{r|rrrrrrrrr}
+\toprule
+&00&01&02&10&11&12&20&21&22\\\midrule
+00 & 1 & 8 & 12 & 8 & 8 & 8 & 5 & 8 & 16 \\
+01 & 2 & 7 & 12 & 3 & 3 & 3 & 5 & 5 & 5 \\
+02 & 2 & 11 & 12 & 4 & 11 & 12 & 5 & 11 & 12 \\
+10 & 1 & 9 & 13 & 1 & 9 & 15 & 1 & 9 & 16 \\
+11 & 2 & 7 & 13 & 3 & 9 & 15 & 17 & 17 & 17 \\
+12 & 13 & 13 & 13 & 4 & 9 & 15 & 6 & 11 & 17 \\
+20 & 1 & 10 & 14 & 10 & 10 & 10 & 6 & 10 & 16 \\
+21 & 2 & 7 & 14 & 3 & 7 & 15 & 6 & 7 & 16 \\
+22 & 14 & 14 & 14 & 4 & 4 & 4 & 6 & 11 & 16 \\
+\bottomrule
+\end{tabular}
+\caption{A three-colour obstruction and a blocking row for each left word. The grid uses the first two digits vertically and the last two horizontally.}\label{tab}
+\end{table}
+
+The four words covered twice are $0000,0112,0220,1022$, with
+row pairs $(1,2)$, $(3,15)$, $(5,6)$ and $(16,17)$, respectively.
+All other words occur once. This accounts for all $17\cdot5=85$
+incidences. In particular every row has a private word.
+
+\newpage
+\section{The chromatic number}
+\begin{corollary}
+For $n\ge4$, the single-conflict chromatic number of $K_{4,n}$
+is $3$ for $4\le n\le16$, $4$ for $17\le n\le255$, and $5$ for $n\ge256$.
+\end{corollary}
+\begin{proof}
+With two colours take four rows, one for each possible prefix
+$a_1a_2$, with $b_1b_2=01$ and arbitrary remaining entries.
+Every word is blocked by its prefix row. With four colours a blocking
+row requires four distinct entries of $b$ and then blocks only $a$.
+Hence $255$ rows do not suffice, whereas taking every $a$ once
+with $b=0123$ suffices to block all $256$ words.
+Five colours always suffice as at most four are forbidden at each
+right vertex. Apply Theorem~\ref{thm} and monotonicity.
+\end{proof}
+
+In particular the values for $5\le n\le16$ are all three, and
+those for $n=17,18$ are four. By Corollary 3.3 of~\cite{casselgren},
+adaptable choosability and separation choosability both equal three
+at $n=17,18$. Thus the single-conflict parameter already exceeds
+both there.
+
+\paragraph{Verification.}
+The proof above uses only the displayed table and elementary counting.
+The accompanying Lean 4.19.0 file \texttt{K4nConflict.lean} proves
+Theorem~\ref{thm} as \texttt{K4nConflict.threshold}.
+It represents each right vertex by two functions from four indices to
+three colours. The lemma \texttt{five} bounds a blocked set by the
+union of two intersecting lines. The lemma \texttt{cover} checks the
+seventeen rows by kernel reduction. The theorem constructs simultaneous
+right choices below the threshold and extends the obstruction above it.
+The other palette sizes in Corollary~2 are proved here on paper.
+
+From the root of \href{https://github.com/easyvibecoding/math/tree/main/research/k4n-single-conflict}{\texttt{easyvibecoding/math}},
+run \texttt{lake build K4nConflict}. In the directory
+\texttt{research/k4n-single-conflict}, run \texttt{python3 reproduce.py}
+to enumerate all $3^8$ row types and rebuild the grid directly from
+the forbidden pairs in \texttt{witness.txt}. The search that found the
+rows is unnecessary for either verification.
+
+\paragraph{AI assistance.}
+OpenAI Codex (GPT-6) assisted with the reduction, the search for a
+cover, the Lean proof, verification code, manuscript drafting and
+review.
+
+\begin{thebibliography}{2}
+\bibitem{deko} Z. Dvo\v{r}\'ak, L. Esperet, R. J. Kang, and K. Ozeki.
+Single-conflict colouring. \emph{Journal of Graph Theory} 97 (2021), 148--160.
+\href{https://doi.org/10.1002/jgt.22646}{doi:10.1002/jgt.22646}.
+\bibitem{casselgren} C. J. Casselgren and K. Eriksson.
+Single conflict coloring, adaptable choosability and separation choosability.
+\href{https://arxiv.org/abs/2509.13913v1}{arXiv:2509.13913v1}, 2025.
+\end{thebibliography}
+\end{document}
